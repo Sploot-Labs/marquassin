@@ -20,6 +20,8 @@ export interface Depot {
 	/** Efface de l'appareil sans le signaler au serveur. */
 	oublier(type: TypeDocument, id: string): Promise<void>;
 	file(): Promise<Envoi[]>;
+	/** Contenu à envoyer, trace de suppression comprise. */
+	aEnvoyer(envoi: Envoi): Promise<Documents[TypeDocument] | null>;
 	/** Retire de la file, sauf si le document a changé depuis. */
 	envoye(envois: Envoi[]): Promise<void>;
 	reglage<T>(cle: string): Promise<T | undefined>;

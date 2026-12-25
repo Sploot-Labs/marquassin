@@ -6,8 +6,7 @@ import {
 	verifyAuthenticationResponse,
 	verifyRegistrationResponse,
 	type AuthenticationResponseJSON,
-	type AuthenticatorTransport,
-	type RegistrationResponseJSON
+		type RegistrationResponseJSON
 } from '@simplewebauthn/server';
 import { fusionner } from '../src/lib/moteur/fusion.ts';
 import { lireDocument, objet } from '../src/lib/moteur/lecture.ts';
@@ -154,6 +153,8 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	}
 
 	interface Refuse {
+		/** Dit au client quoi faire de sa copie. */
+		motif: 'format' | 'acces' | 'suppression' | 'horloge' | 'limite';
 		type: string;
 		id: string;
 		raison: string;
@@ -163,11 +164,17 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		const type = objet(d) ? (d.type as TypeDocument) : null;
 		const brut = objet(d) ? d.contenu : null;
 		const id = objet(brut) && typeof brut.id === 'string' ? brut.id.slice(0, 64) : '';
-		const refus = (raison: string, contenu?: unknown) => ({ type: String(type), id, raison, contenu });
-		if (!type || !TYPES.has(type) || !objet(brut)) return refus('Format inattendu.');
+		const refus = (motif: Refuse['motif'], raison: string, contenu?: unknown): Refuse => ({
+			motif,
+			type: String(type),
+			id,
+			raison,
+			contenu
+		});
+		if (!type || !TYPES.has(type) || !objet(brut)) return refus('format', 'Format inattendu.');
 		const present = un<Ligne>('SELECT * FROM documents WHERE type = ? AND id = ?', type, id);
-		if (present && !accessible(present.portee, compte)) return refus('Accès refusé.');
-		if (JSON.stringify(brut).length > TAILLE_DOCUMENT) return refus('Document trop volumineux.');
+		if (present && !accessible(present.portee, compte)) return refus('acces', 'Accès refusé.');
+		if (JSON.stringify(brut).length > TAILLE_DOCUMENT) return refus('limite', 'Document trop volumineux.');
 
 		let doc: Documents[TypeDocument];
 		if (typeof brut.supprimeLe === 'number') {
@@ -175,7 +182,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			const contenu = JSON.parse(present.contenu) as Documents[TypeDocument];
 			const groupe = present.portee.startsWith('groupe:') ? present.portee.slice(7) : null;
 			if (groupe && present.auteur !== compte && role(groupe, compte) !== 'admin')
-				return refus("Seuls l'auteur et les responsables du groupe peuvent supprimer.", contenu);
+				return refus('suppression', "Seuls l'auteur et les responsables du groupe peuvent supprimer.", contenu);
 			const t = maintenant();
 			doc = {
 				id,
@@ -186,19 +193,20 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			} as Documents[TypeDocument];
 		} else {
 			const l = lireDocument(type, brut);
-			if (!l.ok) return refus(l.message);
+			if (!l.ok) return refus('format', l.message);
 			doc = l.valeur;
 			/* Une horloge très en avance gagnerait toutes les fusions à venir. */
-			if (doc.modifieLe > maintenant() + JOUR) return refus("L'heure de cet appareil est fausse. Réglez-la, puis réessayez.");
+			if (doc.modifieLe > maintenant() + JOUR) return refus('horloge', "L'heure de cet appareil est fausse. Réglez-la, puis réessayez.");
 			if (present) doc = fusionner(type, JSON.parse(present.contenu), doc);
 		}
 		const p = portee(doc.partage);
-		if (p === null || !accessible(p, compte)) return refus('Accès refusé.');
+		if (p === null || !accessible(p, compte)) return refus('acces', 'Accès refusé.');
 		if (!present) {
 			const { n } = un<{ n: number }>('SELECT count(*) AS n FROM documents WHERE portee = ?', p)!;
-			if (n >= DOCUMENTS_MAX) return refus('Limite de documents atteinte.');
+			if (n >= DOCUMENTS_MAX) return refus('limite', 'Limite de documents atteinte.');
 		}
 		const contenu = JSON.stringify(doc);
+		faire('DELETE FROM retraits WHERE portee = ? AND type = ? AND id = ?', p, type, id);
 		if (present?.contenu === contenu) return null;
 		if (present && present.portee !== p)
 			faire('INSERT OR REPLACE INTO retraits VALUES (?, ?, ?, ?)', present.portee, type, id, suivante());
@@ -365,7 +373,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	}
 	function garderCle(
 		compte: string,
-		c: { id: string; publicKey: Uint8Array; counter: number; transports?: AuthenticatorTransport[] }
+		c: { id: string; publicKey: Uint8Array; counter: number; transports?: string[] }
 	) {
 		faire(
 			'INSERT INTO cles VALUES (?, ?, ?, ?, ?, ?)',

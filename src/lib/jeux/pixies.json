@@ -6,7 +6,7 @@
     { "id": "cartes", "type": "cases", "libelle": "Cartes validées", "unite": "la carte", "valeurs": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
     { "id": "spirales", "type": "compteur", "libelle": "Spirales", "unite": "une spirale", "min": 0, "max": 99, "aide": "Avec celles des cartes spéciales" },
     { "id": "croix", "type": "compteur", "libelle": "Croix", "unite": "une croix", "min": 0, "max": 99, "aide": "1 point perdu par croix" },
-    { "id": "zone", "type": "compteur", "libelle": "Plus grande zone", "unite": "une carte de zone", "valeurs": [0, 2, 3, 4, 5, 6, 7, 8, 9], "aide": "Cartes de même couleur qui se touchent, 2 au minimum" }
+    { "id": "zone", "type": "compteur", "libelle": "Plus grande zone", "unite": "une carte de zone", "valeurs": [0, 2, 3, 4, 5, 6, 7, 8, 9], "aide": "Même couleur, 2 cartes au minimum" }
   ],
   "calculs": [
     { "id": "points-zone", "libelle": "Points de zone", "valeur": { "produit": ["zone", { "parManche": [2, 3, 4] }] } }

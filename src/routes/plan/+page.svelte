@@ -1,1 +1,32 @@
-<h1>plan</h1>
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	const pages = [
+		['/', 'Jouer', 'parties en cours et bibliothèque de jeux'],
+		['/historique', 'Historique', 'toutes les parties'],
+		['/statistiques', 'Statistiques', 'records et classement'],
+		['/joueurs', 'Joueurs', 'noms, couleurs et symboles'],
+		['/feuilles', 'Mes feuilles', 'vos propres décomptes'],
+		['/feuilles/creer', 'Créer une feuille', 'sans code'],
+		['/imprimer', 'Imprimer', 'feuilles vierges en A4 ou A5'],
+		['/reglages', 'Réglages', 'thème, export et import'],
+		['/compte', 'Compte', 'synchronisation facultative'],
+		['/groupes', 'Groupes', 'classements en famille'],
+		['/confidentialite', 'Confidentialité', 'ce qui est enregistré, et où'],
+		['/accessibilite', 'Accessibilité', 'déclaration et contact']
+	] as const;
+</script>
+
+<svelte:head><title>Plan du site, Ardoise</title></svelte:head>
+<div class="pile">
+	<h1>Plan du site</h1>
+	<ul>
+		{#each pages as [route, nom, quoi] (route)}<li><a href={resolve(route)}>{nom}</a> : {quoi}</li>{/each}
+	</ul>
+</div>
+
+<style>
+	li {
+		min-height: 2.75rem;
+		align-content: center;
+	}
+</style>

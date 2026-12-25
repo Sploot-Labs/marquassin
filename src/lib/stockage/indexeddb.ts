@@ -131,6 +131,10 @@ export async function ouvrirDepot(nom = 'ardoise'): Promise<Depot> {
 			prevenir(type, id);
 		},
 		file: () => attendre(base.transaction('envoi').objectStore('envoi').getAll()),
+		async aEnvoyer({ type, id }) {
+			const b = await attendre(base.transaction(type).objectStore(type).get(id));
+			return b ? moderniser(type, b) : null;
+		},
 		async envoye(envois) {
 			const tx = base.transaction('envoi', 'readwrite');
 			const fin = finir(tx);

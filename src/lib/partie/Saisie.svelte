@@ -331,7 +331,6 @@
 	}
 	.titre {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
 		column-gap: 0.75rem;
 		min-height: 2.75rem;

@@ -1,1 +1,232 @@
-<h1>compte</h1>
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { appeler, direErreur } from '#lib/etat/api.ts';
+	import { app, messages, type Compte, type Groupe } from '#lib/etat/app.svelte.ts';
+	import { telecharger } from '#lib/etat/outils.ts';
+	import { synchro } from '#lib/etat/synchro.svelte.ts';
+	import Dialogue from '#lib/composants/Dialogue.svelte';
+
+	interface Entree {
+		compte: Compte;
+		groupes: Groupe[];
+		secours?: string;
+	}
+	let etat = $state<'charge' | 'pret' | 'sans-serveur'>('charge');
+	let nom = $state('');
+	let code = $state('');
+	let erreur = $state('');
+	let occupe = $state(false);
+	let secours = $state('');
+	let locaux = $state(0);
+	let quitter = $state(false);
+	let effacer = $state(false);
+
+	const compter = async () => (locaux = (await synchro.locaux()).length);
+	onMount(async () => {
+		try {
+			await app.depot();
+			await compter();
+			if (!app.compte) await appeler('GET', '/etat');
+			etat = 'pret';
+		} catch (e) {
+			etat = 'sans-serveur';
+			erreur = direErreur(e);
+		}
+	});
+
+	async function tenter(f: () => Promise<void>) {
+		if (occupe) return;
+		occupe = true;
+		erreur = '';
+		try {
+			await f();
+		} catch (e) {
+			const refus = e instanceof Error && ['NotAllowedError', 'AbortError'].includes(e.name);
+			erreur = refus ? "La demande a été annulée ou a expiré. Réessayez, ou utilisez un code de secours." : direErreur(e);
+		} finally {
+			occupe = false;
+		}
+	}
+	async function entrer(d: Entree) {
+		if (d.secours) secours = d.secours;
+		await synchro.connecte(d);
+		await compter();
+	}
+	const inscrire = (e: SubmitEvent) => {
+		e.preventDefault();
+		return tenter(async () => {
+			if (!nom.trim()) throw new Error('Écrivez votre nom, ou un pseudonyme.');
+			const { startRegistration } = await import('@simplewebauthn/browser');
+			const d = await appeler<{ defi: string; options: Parameters<typeof startRegistration>[0]['optionsJSON'] }>('POST', '/inscription', { nom });
+			const reponse = await startRegistration({ optionsJSON: d.options });
+			await entrer(await appeler<Entree>('POST', '/inscription/verifier', { defi: d.defi, reponse }));
+		});
+	};
+	const connecter = () =>
+		tenter(async () => {
+			const { startAuthentication } = await import('@simplewebauthn/browser');
+			const d = await appeler<{ defi: string; options: Parameters<typeof startAuthentication>[0]['optionsJSON'] }>('POST', '/connexion', {});
+			const reponse = await startAuthentication({ optionsJSON: d.options });
+			await entrer(await appeler<Entree>('POST', '/connexion/verifier', { defi: d.defi, reponse }));
+		});
+	const secourir = (e: SubmitEvent) => {
+		e.preventDefault();
+		return tenter(async () => entrer(await appeler<Entree>('POST', '/connexion/secours', { code })));
+	};
+	const nouvelleCle = () =>
+		tenter(async () => {
+			const { startRegistration } = await import('@simplewebauthn/browser');
+			const d = await appeler<{ defi: string; options: Parameters<typeof startRegistration>[0]['optionsJSON'] }>('POST', '/cles', {});
+			const reponse = await startRegistration({ optionsJSON: d.options });
+			await appeler('POST', '/cles/verifier', { defi: d.defi, reponse });
+			messages.dire("Clé d'accès ajoutée pour cet appareil.");
+		});
+	const nouveauCode = () =>
+		tenter(async () => {
+			secours = (await appeler<{ secours: string }>('POST', '/secours', {})).secours;
+		});
+	const importer = () =>
+		tenter(async () => {
+			await synchro.ajouterAuCompte();
+			await compter();
+			messages.dire('Vos données sont dans votre compte.');
+		});
+	const partir = (garder: boolean) =>
+		tenter(async () => {
+			await synchro.lancer();
+			const reste = (await (await app.depot()).file()).length;
+			if (!garder && reste) throw new Error(`${reste} modification${reste > 1 ? 's ne sont' : " n'est"} pas encore dans le compte. Retrouvez le réseau, ou gardez une copie ici.`);
+			await appeler('POST', '/deconnexion', {}).catch(() => {});
+			await synchro.oublierCompte(garder);
+			quitter = false;
+			await compter();
+		});
+	const supprimer = () =>
+		tenter(async () => {
+			await appeler('DELETE', '/compte');
+			await synchro.oublierCompte(true);
+			effacer = false;
+			await compter();
+			messages.dire('Compte supprimé. Vos parties restent sur cet appareil.');
+		});
+	const exporter = () =>
+		tenter(async () => telecharger('ardoise-compte.json', JSON.stringify(await appeler('GET', '/compte/export')), 'application/json'));
+</script>
+
+<svelte:head><title>Compte, Ardoise</title></svelte:head>
+<div class="pile large">
+	<h1>{app.compte ? app.compte.nom : 'Compte'}</h1>
+
+	{#if secours}
+		<section class="papier pile serre" aria-labelledby="code" role="alert">
+			<h2 id="code">Notez votre code de secours</h2>
+			<p>Il ouvre votre compte si vous perdez votre appareil. Il ne sera plus affiché, et un ancien code ne marche plus.</p>
+			<p class="code">{secours}</p>
+			<div class="rang">
+				<button class="btn" type="button" onclick={() => navigator.clipboard.writeText(secours).then(() => messages.dire('Code copié.'), () => messages.dire('Copie refusée. Recopiez le code à la main.'))}>Copier</button>
+				<button class="btn principal" type="button" onclick={() => (secours = '')}>C'est noté</button>
+			</div>
+		</section>
+	{/if}
+	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
+
+	{#if etat === 'charge'}
+		<p>Lecture du compte…</p>
+	{:else if etat === 'sans-serveur'}
+		<p>Vous pouvez jouer sans compte. Pour garder vos parties ailleurs, utilisez l'export dans les <a href={resolve('/reglages')}>réglages</a>.</p>
+	{:else if app.compte && synchro.etat !== 'deconnecte'}
+		<section class="papier pile serre" aria-labelledby="sync">
+			<h2 id="sync">Synchronisation</h2>
+			<p role="status">
+				{#if app.horsLigne}Hors ligne. Vos parties partiront au retour du réseau.
+				{:else if synchro.etat === 'en-cours'}Synchronisation en cours…
+				{:else if synchro.etat === 'erreur'}{synchro.message}
+				{:else}Tout est à jour{synchro.derniere ? `, ${new Date(synchro.derniere).toLocaleTimeString('fr-FR', { timeStyle: 'short' })}` : ''}.{/if}
+			</p>
+			{#if locaux}
+				<p>{locaux} élément{locaux > 1 ? 's sont' : ' est'} seulement sur cet appareil : parties, joueurs ou feuilles.</p>
+				<div><button class="btn principal" type="button" disabled={occupe} onclick={importer}>Tout ajouter à mon compte</button></div>
+			{/if}
+			<div class="rang">
+				<button class="btn" type="button" onclick={() => synchro.lancer()}>Synchroniser maintenant</button>
+				<a class="btn" href={resolve('/groupes')}>Mes groupes</a>
+			</div>
+		</section>
+		<section class="papier pile serre" aria-labelledby="acces">
+			<h2 id="acces">Accès et données</h2>
+			<div class="rang">
+				<button class="btn" type="button" disabled={occupe} onclick={nouvelleCle}>Ajouter une clé pour cet appareil</button>
+				<button class="btn" type="button" disabled={occupe} onclick={nouveauCode}>Nouveau code de secours</button>
+				<button class="btn" type="button" disabled={occupe} onclick={exporter}>Exporter mon compte</button>
+				<button class="btn" type="button" onclick={() => (quitter = true)}>Se déconnecter</button>
+				<button class="btn danger" type="button" onclick={() => (effacer = true)}>Supprimer le compte</button>
+			</div>
+		</section>
+	{:else}
+		<p>Le compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille. Pas de mot de passe : votre empreinte, votre visage ou le code de votre appareil suffit.</p>
+		<div class="deux">
+			<section class="papier pile serre" aria-labelledby="connexion">
+				<h2 id="connexion">J'ai un compte</h2>
+				<div><button class="btn principal" type="button" disabled={occupe} onclick={connecter}>Se connecter</button></div>
+				<details>
+					<summary>Utiliser un code de secours</summary>
+					<form class="pile serre" onsubmit={secourir}>
+						<div class="champ"><label for="secours">Code de secours</label><input id="secours" bind:value={code} autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" /></div>
+						<div><button class="btn" type="submit" disabled={occupe}>Ouvrir mon compte</button></div>
+					</form>
+				</details>
+			</section>
+			{#if !app.compte}
+				<section class="papier pile serre" aria-labelledby="inscription">
+					<h2 id="inscription">Créer un compte</h2>
+					<form class="pile serre" onsubmit={inscrire}>
+						<div class="champ">
+							<label for="nom">Nom ou pseudonyme</label>
+							<input id="nom" bind:value={nom} maxlength="40" autocomplete="nickname" aria-describedby="nom-aide" />
+							<p class="discret" id="nom-aide">Visible seulement par les membres de vos groupes.</p>
+						</div>
+						<div><button class="btn principal" type="submit" disabled={occupe}>Créer mon compte</button></div>
+					</form>
+				</section>
+			{/if}
+		</div>
+		<p><a href={resolve('/confidentialite')}>Ce que le serveur enregistre</a></p>
+	{/if}
+</div>
+
+<Dialogue titre="Se déconnecter" bind:ouvert={quitter}>
+	<p>Voulez-vous garder une copie de vos parties sur cet appareil ? Sur un téléphone prêté, retirez-les.</p>
+	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
+	<button class="btn principal" type="button" disabled={occupe} onclick={() => partir(true)}>Garder une copie ici</button>
+	<button class="btn" type="button" disabled={occupe} onclick={() => partir(false)}>Retirer de cet appareil</button>
+</Dialogue>
+<Dialogue titre="Supprimer le compte" bind:ouvert={effacer}>
+	<p>Le compte, ses parties et ses clés seront effacés du serveur pour toujours. Les parties partagées dans un groupe y restent, sans lien avec vous. Une copie de tout reste sur cet appareil.</p>
+	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
+	<button class="btn" type="button" onclick={() => (effacer = false)}>Garder mon compte</button>
+	<button class="btn danger" type="button" disabled={occupe} onclick={supprimer}>Supprimer définitivement</button>
+</Dialogue>
+
+<style>
+	.large {
+		max-width: 56rem;
+	}
+	.deux {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+		align-items: start;
+	}
+	.code {
+		font-size: 1.35rem;
+		font-weight: 750;
+		letter-spacing: 0.05em;
+		overflow-wrap: anywhere;
+	}
+	summary {
+		min-height: 2.75rem;
+		padding-block: 0.6rem;
+		cursor: pointer;
+	}
+</style>

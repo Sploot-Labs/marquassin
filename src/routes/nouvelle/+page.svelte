@@ -51,9 +51,8 @@
 	/* En groupe, on joue avec les profils du groupe : c'est ce qui relie les scores. */
 	const proposes = $derived(
 		joueurs.filter((j) =>
-			partage.type === 'groupe'
-				? j.partage.type === 'groupe' && j.partage.id === partage.id
-				: j.partage.type !== 'groupe'
+			partage.type !== 'groupe' ||
+				(j.partage.type === 'groupe' && j.partage.id === partage.id)
 		)
 	);
 	const selection = $derived(

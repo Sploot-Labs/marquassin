@@ -42,7 +42,7 @@
 			.then((l) => {
 				const g = partie.partage;
 				connus = l.filter((j) =>
-					g.type === 'groupe' ? j.partage.type === 'groupe' && j.partage.id === g.id : j.partage.type !== 'groupe'
+					g.type !== 'groupe' || (j.partage.type === 'groupe' && j.partage.id === g.id)
 				);
 			});
 	});

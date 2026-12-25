@@ -1,1 +1,316 @@
-<h1>imprimer</h1>
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { page } from '$app/state';
+	import { app } from '#lib/etat/app.svelte.ts';
+	import { chargerFeuille, ecrireDate } from '#lib/etat/outils.ts';
+	import { catalogue } from '#lib/jeux/index.ts';
+	import { aUneFinale, calculer, champsDe, type Manche } from '#lib/moteur/calcul.ts';
+	import { lireSaisie, nomManche } from '#lib/moteur/partie.ts';
+	import { ecrireNombre, ecrireValeur, phraseResultat } from '#lib/moteur/textes.ts';
+	import type { Feuille, Partie } from '#lib/moteur/types.ts';
+
+	let partie = $state.raw<Partie | null>(null);
+	let feuille = $state.raw<Feuille | null>(null);
+	let perso = $state.raw<{ id: string; nom: string }[]>([]);
+	let jeu = $state('pixies');
+	let joueurs = $state(4);
+	let manches = $state(10);
+	let papier = $state<'A4' | 'A5'>('A4');
+	let sens = $state<'portrait' | 'landscape'>('portrait');
+	let erreur = $state('');
+
+	async function choisir(id: string) {
+		erreur = '';
+		const f = await chargerFeuille(id).catch(() => null);
+		if (!f) {
+			erreur = 'Cette feuille ne se charge pas. Choisissez-en une autre, ou réessayez avec le réseau.';
+			return;
+		}
+		feuille = f;
+		joueurs = Math.min(Math.max(joueurs, f.mode === 'cooperatif' ? 1 : f.joueurs.min), f.joueurs.max);
+		sens = joueurs > 5 ? 'landscape' : 'portrait';
+	}
+	onMount(async () => {
+		const q = page.url.searchParams;
+		const depot = await app.depot();
+		perso = (await depot.lister('feuille')).map((x) => ({ id: x.id, nom: x.feuille.nom }));
+		const p = q.get('partie');
+		if (p) {
+			partie = await depot.lire('partie', p);
+			if (partie) {
+				feuille = partie.feuille;
+				sens = partie.participants.length > 5 ? 'landscape' : 'portrait';
+				return;
+			}
+			erreur = 'Cette partie est introuvable. Voici une feuille vierge à la place.';
+		}
+		jeu = q.get('jeu') ?? 'pixies';
+		await choisir(jeu);
+	});
+
+	/* Le format de page ne se règle qu'avec @page, jamais par un style de bloc. */
+	$effect(() => {
+		const regle = new CSSStyleSheet();
+		regle.replaceSync(`@page { size: ${papier} ${sens}; margin: ${papier === 'A4' ? 12 : 8}mm; }`);
+		document.adoptedStyleSheets = [...document.adoptedStyleSheets, regle];
+		return () => {
+			document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== regle);
+		};
+	});
+
+	const r = $derived(partie && calculer(partie));
+	const noms = $derived(partie ? partie.participants.map((p) => p.nom) : Array.from({ length: joueurs }, () => ''));
+	const lignes = $derived<Manche[]>(
+		feuille
+			? [
+					...Array.from({ length: partie ? partie.manches : (feuille.manches ?? manches) }, (_, i) => i),
+					...(aUneFinale(feuille) ? (['F'] as const) : [])
+				]
+			: []
+	);
+	/** Une seule case par manche : la ligne du score suffit. */
+	const simple = $derived(feuille !== null && feuille.champs.length === 1);
+	const nb = (n: number | null | undefined) => (n == null ? '' : ecrireNombre(n));
+</script>
+
+<svelte:head><title>{feuille ? `Imprimer ${feuille.nom}` : 'Imprimer une feuille'}, Ardoise</title></svelte:head>
+
+<div class="pile reglages">
+	<h1>Imprimer {partie ? 'la partie' : 'une feuille vierge'}</h1>
+	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
+	<div class="options">
+		{#if !partie}
+			<div class="champ">
+				<label for="jeu">Jeu</label>
+				<select id="jeu" bind:value={jeu} onchange={() => choisir(jeu)}>
+					{#each [...catalogue, ...perso] as j (j.id)}<option value={j.id}>{j.nom}</option>{/each}
+				</select>
+			</div>
+			<div class="champ">
+				<label for="joueurs">{feuille?.mode === 'equipes' ? 'Équipes' : 'Joueurs'}</label>
+				<select id="joueurs" bind:value={joueurs}>
+					{#each { length: feuille?.joueurs.max ?? 8 }, i}<option value={i + 1}>{i + 1}</option>{/each}
+				</select>
+			</div>
+			{#if feuille?.manches === null}
+				<div class="champ">
+					<label for="manches">Manches</label>
+					<select id="manches" bind:value={manches}>{#each [5, 10, 15, 20] as n (n)}<option value={n}>{n}</option>{/each}</select>
+				</div>
+			{/if}
+		{/if}
+		<div class="champ">
+			<label for="papier">Papier</label>
+			<select id="papier" bind:value={papier}><option>A4</option><option>A5</option></select>
+		</div>
+		<div class="champ">
+			<label for="sens">Orientation</label>
+			<select id="sens" bind:value={sens}><option value="portrait">Portrait</option><option value="landscape">Paysage</option></select>
+		</div>
+	</div>
+	<div class="rang">
+		<button class="btn principal" type="button" disabled={!feuille} onclick={() => print()}>Imprimer</button>
+		<p class="discret">Pour un fichier PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p>
+	</div>
+	<h2>Aperçu</h2>
+</div>
+
+{#if feuille}
+	{const f = $derived(feuille)}
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+	<div class="apercu" role="region" aria-label="Aperçu de la feuille" tabindex="0">
+		<article class="feuille" data-papier={papier} data-sens={sens}>
+			<div class="entete">
+				<p class="titre">{f.nom}</p>
+				<p>{partie ? ecrireDate(partie.termineeLe ?? partie.creeLe) : 'Date :'}</p>
+			</div>
+			{#if partie?.statut === 'terminee'}<p>{phraseResultat(partie)}</p>{/if}
+			<table>
+				<caption class="sr">Feuille de scores de {f.nom}</caption>
+				<thead>
+					<tr>
+						<th scope="col"><span class="sr">Catégorie</span></th>
+						{#each noms as n, i (i)}<th scope="col">{#if n}{n}{:else}<span class="sr">Joueur {i + 1}, nom à écrire</span>{/if}</th>{/each}
+					</tr>
+				</thead>
+				{#each lignes as m (m)}
+					<tbody>
+						{#if !simple}
+							{#if f.manches !== 1}
+								<tr class="manche"><th scope="rowgroup" colspan={noms.length + 1}>{nomManche(f, m)}</th></tr>
+							{/if}
+							{#each champsDe(f, m) as c, i (c.id)}
+								{#if f.manches === 1 && c.section && c.section !== champsDe(f, m)[i - 1]?.section}
+									<tr class="manche"><th scope="rowgroup" colspan={noms.length + 1}>{c.section}</th></tr>
+								{/if}
+								<tr>
+									<th scope="row">{c.libelle}</th>
+									{#each noms as _, k (k)}
+										<td>{#if partie}{ecrireValeur(c, lireSaisie(partie, m, partie.participants[k]!.id, c.id))}{:else if c.type === 'case'}<span class="carre"></span>{/if}</td>
+									{/each}
+								</tr>
+							{/each}
+							{#each (f.calculs ?? []).filter((c) => (c.portee ?? 'manche') === (m === 'F' ? 'partie' : 'manche')) as c (c.id)}
+								<tr class="calcul">
+									<th scope="row">{c.libelle}</th>
+									{#each noms as _, k (k)}<td>{nb(m === 'F' ? r?.participants[k]?.finale?.calculs[c.id] : r?.participants[k]?.manches[m]?.calculs[c.id])}</td>{/each}
+								</tr>
+							{/each}
+						{/if}
+						{#if simple || f.manches !== 1}
+							<tr class={{ score: !simple }}>
+								<th scope="row">{simple ? nomManche(f, m) : m === 'F' ? 'Points de fin' : 'Score de la manche'}</th>
+								{#each noms as _, k (k)}<td>{nb(m === 'F' ? r?.participants[k]?.finale?.score : r?.participants[k]?.manches[m]?.score)}</td>{/each}
+							</tr>
+						{/if}
+					</tbody>
+				{/each}
+				<tbody>
+					<tr class="total"><th scope="row">Total</th>{#each noms as _, k (k)}<td>{nb(r?.participants[k]?.total)}</td>{/each}</tr>
+					{#if r && f.mode !== 'cooperatif'}
+						<tr><th scope="row">Rang</th>{#each r.participants as x (x.participant.id)}<td>{x.participant.retire ? 'Retiré' : x.total === null ? '' : x.rang}</td>{/each}</tr>
+					{/if}
+				</tbody>
+			</table>
+			{#if partie?.note}<p>Note : {partie.note}</p>{/if}
+			{#if !partie}
+				<div class="pied">
+					{#each f.champs.filter((c) => c.aide) as c (c.id)}<p>{c.libelle} : {c.aide}.</p>{/each}
+					{#each f.remarques ?? [] as x (x)}<p>{x}</p>{/each}
+				</div>
+			{/if}
+		</article>
+	</div>
+{/if}
+
+<style>
+	.options {
+		display: grid;
+		gap: 0.75rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
+		max-width: 60rem;
+	}
+	.apercu {
+		overflow-x: auto;
+		margin-top: 0.5rem;
+		padding: 0.75rem;
+		background: var(--tapis-creux);
+		border-radius: 0.375rem;
+	}
+	.feuille {
+		background: #fff;
+		color: #000;
+		width: 210mm;
+		padding: 12mm;
+		font-size: 11pt;
+		line-height: 1.25;
+	}
+	.feuille[data-sens='landscape'] {
+		width: 297mm;
+	}
+	.feuille[data-papier='A5'] {
+		width: 148mm;
+		padding: 8mm;
+		font-size: 9pt;
+	}
+	.feuille[data-papier='A5'][data-sens='landscape'] {
+		width: 210mm;
+	}
+	.entete {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 2em;
+		padding-bottom: 3mm;
+	}
+	.entete p:last-child {
+		min-width: 12em;
+	}
+	.titre {
+		font-family: var(--titre);
+		font-size: 1.8em;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+		margin-block: 2mm;
+	}
+	th,
+	td {
+		border: 0.3mm solid #555;
+		height: 7.5mm;
+		padding: 0.5mm 1.5mm;
+		text-align: center;
+		overflow-wrap: anywhere;
+		font-variant-numeric: tabular-nums;
+	}
+	[data-papier='A5'] th,
+	[data-papier='A5'] td {
+		height: 6mm;
+	}
+	thead th {
+		height: 11mm;
+		border-bottom-width: 0.6mm;
+	}
+	th:first-child {
+		width: 45mm;
+		text-align: left;
+		font-weight: 500;
+	}
+	[data-papier='A5'] th:first-child {
+		width: 34mm;
+	}
+	tbody {
+		break-inside: avoid;
+	}
+	.manche th {
+		height: 6mm;
+		font-weight: 700;
+		border-inline-color: transparent;
+	}
+	.calcul th {
+		font-style: italic;
+	}
+	.score th,
+	.score td {
+		border-bottom-width: 0.6mm;
+		font-weight: 700;
+	}
+	.total th,
+	.total td {
+		height: 11mm;
+		border-width: 0.6mm;
+		font-size: 1.25em;
+		font-weight: 800;
+	}
+	.carre {
+		display: inline-block;
+		width: 4mm;
+		height: 4mm;
+		border: 0.4mm solid #000;
+		vertical-align: middle;
+	}
+	.pied {
+		font-size: 0.85em;
+	}
+	.pied p {
+		max-width: none;
+	}
+	@media print {
+		.reglages {
+			display: none;
+		}
+		.apercu {
+			overflow: visible;
+			margin: 0;
+			padding: 0;
+			background: none;
+		}
+		.feuille,
+		.feuille[data-papier][data-sens] {
+			width: 100%;
+			padding: 0;
+		}
+	}
+</style>
