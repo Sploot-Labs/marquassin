@@ -2,7 +2,7 @@
 # Lance un fichier de tests par processus, chacun avec son serveur, puis résume.
 cd "$(dirname "$0")/.." || exit 1
 port=4180; etat=0; pids=""; mkdir -p test-results
-for f in parcours accessibilite comptes; do
+for f in parcours accessibilite comptes mise-a-jour; do
 	port=$((port + 1))
 	PORT_E2E=$port npx playwright test "$f" --workers=4 "$@" >"test-results/$f.log" 2>&1 &
 	pids="$pids $!"

@@ -12,7 +12,7 @@
 			{#each lignes as l (l.id)}
 				<tr>
 					<th scope="row">{l.nom}</th>
-					<td class="chiffres fort">{#if l.place === null}<span class="sr">sans objet</span>{:else}{l.place}{#if l.classees < PARTIES_MIN}<small> provisoire</small>{/if}{/if}</td>
+					<td class="chiffres fort">{#if l.place === null}<span class="sr">sans objet</span>{:else}{l.place}{#if l.classees < PARTIES_MIN}<small>provisoire</small>{/if}{/if}</td>
 					<td class="chiffres">{l.victoires}</td>
 					<td class="chiffres">{l.parties}</td>
 				</tr>
@@ -26,6 +26,7 @@
 
 <style>
 	.defile {
+		position: relative;
 		overflow-x: auto;
 		padding: 0.25rem 0.75rem;
 	}
@@ -47,6 +48,7 @@
 	th:first-child {
 		text-align: left;
 		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 	thead th {
 		border-top: 0;
@@ -56,7 +58,12 @@
 		font-size: 1.25rem;
 		font-weight: 800;
 	}
+	thead th:first-child {
+		width: 45%;
+	}
 	small {
+		display: block;
+		line-height: 1.2;
 		font-size: 0.8125rem;
 		font-weight: 400;
 	}

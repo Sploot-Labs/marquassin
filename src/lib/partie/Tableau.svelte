@@ -93,6 +93,7 @@
 
 <style>
 	.defile {
+		position: relative;
 		overflow-x: auto;
 		background: var(--papier);
 		border-radius: 0.375rem;

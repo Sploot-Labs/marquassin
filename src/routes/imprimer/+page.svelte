@@ -187,10 +187,12 @@
 	.options {
 		display: grid;
 		gap: 0.75rem;
-		grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
 		max-width: 60rem;
 	}
 	.apercu {
+		/* Retient aussi les textes masqués, placés en absolu. */
+		position: relative;
 		overflow-x: auto;
 		margin-top: 0.5rem;
 		padding: 0.75rem;

@@ -1,0 +1,94 @@
+# Ardoise
+
+Feuilles de score pour jeux de société. On choisit un jeu, on choisit les joueurs, on compte. Le site fonctionne sans compte et sans réseau après la première visite. Un compte facultatif synchronise les appareils et ouvre les classements en famille.
+
+## Démarrer
+
+Il faut Node 24 ou plus récent (développé avec Node 26).
+
+```sh
+npm install
+npm run build
+npm start        # http://localhost:4173, site et comptes
+npm run dev      # développement, sans comptes ni mode hors ligne
+```
+
+Les contrôles se lancent ainsi, après `npm run build` pour les deux derniers :
+
+```sh
+npm run check    # types
+npm test         # calcul, stockage, fusion, serveur
+npx playwright install chromium   # une seule fois
+npm run e2e      # parcours à 360 et 1280 px, axe, clavier, hors ligne
+npm run perf     # budgets de performance
+```
+
+Sous Windows, `npm run e2e` demande le `sh` fourni avec Git. Sans lui, `npx playwright test` lance les mêmes tests, plus lentement.
+
+## Ajouter un jeu
+
+Un jeu est un fichier JSON dans `src/lib/jeux`, jamais du code. Partez d'un jeu proche, puis ajoutez dans `tests/unitaires/exemples.json` au moins une partie dont le résultat est connu, si possible l'exemple du livret. La commande `npm run jeux` régénère le catalogue. Elle refuse un fichier invalide, sans source ou sans exemple.
+
+Une feuille décrit ses champs (`nombre`, `compteur`, `cases`, `case`, `choix`), des calculs intermédiaires, puis le score. Les formules sont des arbres d'opérations prises dans une liste fermée : somme, produit, minimum, maximum, division entière, condition, table de points, comparaison avec les autres joueurs. Rien n'est évalué comme du code. Une case vide n'est pas un zéro. Changer une feuille impose d'augmenter `version` : une partie commencée garde celle de son début.
+
+Le créateur du site produit exactement ce format.
+
+## Jeux fournis
+
+Le décompte a été vérifié dans les livrets, dont l'adresse figure dans chaque fichier et sous « À savoir sur ce décompte ».
+
+- Pixies (Bombyx), avec l'exemple du livret en test.
+- Skyjo (Magilano). Le livret lu est une copie hébergée par une boutique. Le nombre de joueurs vient d'une fiche de ludothèque.
+- Yahtzee (Hasbro). Les versions anglaise et française divergent sur le bonus (plus de 63, ou 63 et plus) : 63 et plus est retenu. Le maximum de 10 joueurs est un choix du site.
+- Skull King (Grandpa Beck's Games), décompte classique.
+- 7 Wonders, première édition. L'édition de 2020 n'a pas été vérifiée et n'est pas proposée.
+- Trois feuilles libres : le plus haut gagne, le plus bas gagne, par équipes.
+
+Les livrets de Skyjo, Yahtzee et Skull King ne disent rien des égalités : la victoire y est partagée.
+
+## Mettre en ligne
+
+Le serveur est un seul programme Node, avec une base SQLite dans un fichier. Les clés d'accès exigent HTTPS, donc placez-le derrière un mandataire qui gère le certificat.
+
+```sh
+docker build -t ardoise .
+docker run -d -p 8080:8080 -v ardoise:/donnees \
+  -e ORIGINE=https://scores.exemple.fr -e MANDATAIRE=1 ardoise
+```
+
+`ORIGINE` est l'adresse publique exacte. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste.
+
+Sauvegardez la base avec `sqlite3 ardoise.db ".backup copie.db"`, pas en copiant le fichier pendant que le serveur tourne.
+
+Le dossier `build` peut aussi être déposé seul sur un hébergement statique. Tout fonctionne alors, sauf les comptes et les groupes.
+
+## Organisation
+
+`src/lib/moteur` contient des fonctions pures : calcul, partie, fusion, migrations, statistiques. `src/lib/stockage` est la seule partie qui connaît IndexedDB. `src/lib/etat` relie le tout à l'écran et à la synchronisation. `serveur` réutilise le moteur pour valider, fusionner et classer.
+
+Quelques choix à connaître. Chaque case porte sa date : quand deux appareils ont marqué hors ligne, les cases se réunissent, et la dernière saisie l'emporte si c'est la même. L'autre valeur reste dans le journal de la partie. Une nouvelle version du site attend que l'on quitte la partie. Un fichier importé est limité à 20 Mo, validé champ par champ et affiché comme du texte.
+
+Les dépendances livrées sont Svelte, Valibot (validation des fichiers importés et des envois au serveur) et SimpleWebAuthn (clés d'accès, chargé seulement sur la page Compte). Les polices Sansita et Atkinson Hyperlegible Next sont servies par le site, leurs licences sont dans `src/polices`.
+
+## Mesures
+
+Relevé du 25 décembre 2026 avec `npm run perf` : Chromium sur un ordinateur, processeur ralenti quatre fois, réseau à 1,6 Mbit/s et 150 ms, serveur local. Ce n'est pas un vrai téléphone.
+
+Le plus grand élément s'affiche en 1,1 s sur l'accueil et en 1,4 s sur les statistiques (budget 2,5 s). L'interaction la plus lente d'une partie de Yahtzee à 8 joueurs prend 80 ms (budget 200 ms). Aucun décalage de page n'a été relevé (budget 0,1). Une page charge environ 60 Ko de JavaScript compressé (budget 100 Ko).
+
+## Ce qui n'a pas été vérifié
+
+Aucun audit d'accessibilité n'a eu lieu, et la page Accessibilité du site le dit. Les tests automatiques n'ont utilisé que Chromium, donc ni Safari ni Firefox. Les clés d'accès ont été essayées avec une clé simulée. Le serveur n'a pas subi d'audit de sécurité ni d'essai de charge. L'impression a été contrôlée en PDF, pas sur papier. La lecture d'une photo de table n'existe pas encore : seul le format des saisies la prévoit.
+
+## Tests manuels à faire
+
+- [ ] NVDA avec Firefox et Chrome : créer une partie de Pixies, saisir, corriger depuis le tableau, vérifier que les totaux sont annoncés sans excès.
+- [ ] VoiceOver sur iPhone : même parcours, puis la feuille d'options et le changement de manche.
+- [ ] TalkBack sur Android : même parcours.
+- [ ] iPhone et Android d'entrée de gamme : usage à une main, faible lumière, texte agrandi dans les réglages du téléphone.
+- [ ] Installation sur l'écran d'accueil, puis usage en mode avion.
+- [ ] Écran maintenu allumé pendant une partie.
+- [ ] Clé d'accès réelle : création, connexion depuis un second appareil, code de secours.
+- [ ] Impression A4 et A5 sur papier, une feuille vierge et une partie finie.
+- [ ] Contraste élevé de Windows.
+- [ ] Une vraie soirée à 4 joueurs ou plus, avec le téléphone qui circule.
