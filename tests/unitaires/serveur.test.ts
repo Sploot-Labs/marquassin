@@ -2,9 +2,10 @@ import { createHash } from 'node:crypto';
 import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { creerApi } from '../../serveur/api.ts';
 import { copierBase, ouvrirBase } from '../../serveur/base.ts';
+import { chargerJeux, EchecLecture, type Lecteur } from '../../serveur/photo.ts';
 import { saisir, terminer, changerPartage } from '../../src/lib/moteur/partie.ts';
 import type { Joueur, Partage, Partie } from '../../src/lib/moteur/types.ts';
 import { avec, partie } from './aides.ts';
@@ -212,4 +213,69 @@ it('la copie de sauvegarde est une base complète, remplacée à chaque fois', a
 	expect(copie.prepare('SELECT count(*) AS n FROM comptes').get()).toEqual({ n: 4 });
 	copie.close();
 	rmSync(dossier, { recursive: true });
+});
+
+describe('photo', () => {
+	const vide = { lu: true, doute: '', elements: [] };
+	const lecture = { lisible: true, probleme: '', champs: { cartes: vide, spirales: vide, croix: vide, zone: vide } };
+	const lire = vi.fn<Lecteur>();
+	const jeux = chargerJeux();
+	const envoyer = (n: number, plus = {}) => appel(n, 'POST', '/photo', { jeu: 'pixies', version: 1, image: '/9j/AAAA', ...plus });
+	beforeEach(() => {
+		lire.mockReset().mockResolvedValue(lecture);
+		api = creerApi(base, { origine: ORIGINE, photo: { comptes: new Set([id(1)]), limite: 2, jeux, lire } }, () => maintenant);
+	});
+	const comptees = () => (base.prepare('SELECT coalesce(sum(n), 0) AS n FROM photos').get() as { n: number }).n;
+
+	it('/moi annonce les jeux lisibles aux seuls comptes autorisés', async () => {
+		expect((await appel(1, 'GET', '/moi')).corps.photos).toEqual({ pixies: 1 });
+		expect((await appel(2, 'GET', '/moi')).corps.photos).toEqual({});
+	});
+	it('rend la lecture en ne transmettant que le jeu et la photo', async () => {
+		expect(await envoyer(1)).toEqual({ statut: 200, corps: lecture });
+		expect(lire).toHaveBeenCalledExactlyOnceWith(jeux.get('pixies'), '/9j/AAAA');
+	});
+	it('refuse avant tout envoi, sans compter la demande', async () => {
+		expect((await envoyer(0)).statut).toBe(401);
+		expect((await envoyer(2)).statut).toBe(403);
+		expect((await envoyer(1, { jeu: 'uno' })).statut).toBe(404);
+		expect((await envoyer(1, { version: 2 })).statut).toBe(409);
+		expect((await envoyer(1, { image: undefined })).statut).toBe(400);
+		expect((await envoyer(1, { image: 'iVBORw0KGgo=' })).statut).toBe(400);
+		expect((await envoyer(1, { image: '/9j/<script>' })).statut).toBe(400);
+		expect((await envoyer(1, { image: '/9j/' + 'A'.repeat(5_000_000) })).statut).toBe(413);
+		expect(lire).not.toHaveBeenCalled();
+		expect(comptees()).toBe(0);
+	});
+	it('est éteinte sans configuration', async () => {
+		api = creerApi(base, { origine: ORIGINE }, () => maintenant);
+		expect((await envoyer(1)).statut).toBe(404);
+		expect((await appel(1, 'GET', '/moi')).corps.photos).toEqual({});
+	});
+	it('tient la limite du jour, même en parallèle', async () => {
+		const r = await Promise.all([envoyer(1), envoyer(1), envoyer(1)]);
+		expect(r.map((x) => x.statut).sort()).toEqual([200, 200, 429]);
+		expect(lire).toHaveBeenCalledTimes(2);
+		maintenant += 86_400_000;
+		expect((await envoyer(1)).statut).toBe(200);
+		expect(comptees()).toBe(1);
+	});
+	it('compte un échec, et ne journalise que sa nature', async () => {
+		const journal = vi.spyOn(console, 'error').mockImplementation(() => {});
+		lire.mockRejectedValueOnce(new EchecLecture('service', 'RateLimitError 429'));
+		expect((await envoyer(1)).statut).toBe(503);
+		lire.mockRejectedValueOnce(new EchecLecture('reponse', 'fin : refusal'));
+		expect((await envoyer(1)).statut).toBe(502);
+		expect(comptees()).toBe(2);
+		expect(journal.mock.calls).toEqual([
+			['Lecture de photo, service : RateLimitError 429'],
+			['Lecture de photo, reponse : fin : refusal']
+		]);
+		journal.mockRestore();
+	});
+	it('supprimer le compte efface son quota', async () => {
+		await envoyer(1);
+		base.prepare('DELETE FROM comptes WHERE id = ?').run(id(1));
+		expect(comptees()).toBe(0);
+	});
 });

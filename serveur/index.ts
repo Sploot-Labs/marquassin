@@ -2,8 +2,10 @@
 import { createReadStream, mkdirSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
-import { creerApi, DUREE_SESSION } from './api.ts';
+import Anthropic from '@anthropic-ai/sdk';
+import { creerApi, DUREE_SESSION, type Config } from './api.ts';
 import { copierBase, ouvrirBase } from './base.ts';
+import { chargerJeux, creerLecteur } from './photo.ts';
 
 const env = process.env;
 const port = Number(env.PORT ?? 4173);
@@ -23,7 +25,17 @@ const CORPS_MAX = 20_000_000;
 
 if (chemin !== ':memory:') mkdirSync(dirname(chemin), { recursive: true });
 const base = ouvrirBase(chemin);
-const api = creerApi(base, { origine });
+const api = creerApi(base, { origine, photo: configurerPhoto() });
+
+/** Sans clé, la lecture des photos est éteinte et rien ne part vers Anthropic. */
+function configurerPhoto(): Config['photo'] {
+	const apiKey = env.ANTHROPIC_API_KEY?.trim();
+	if (!apiKey) return undefined;
+	const limite = Number(env.PHOTO_LIMITE || 50);
+	if (!Number.isInteger(limite) || limite < 1) throw new Error('PHOTO_LIMITE doit être un nombre entier, 1 au moins.');
+	const comptes = new Set((env.PHOTO_COMPTES ?? '').split(',').map((c) => c.trim()).filter(Boolean));
+	return { comptes, limite, jeux: chargerJeux(), lire: creerLecteur(new Anthropic({ apiKey })) };
+}
 
 const TYPES: Record<string, string> = {
 	'.html': 'text/html; charset=utf-8',

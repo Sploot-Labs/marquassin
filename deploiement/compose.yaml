@@ -6,6 +6,10 @@ services:
     environment:
       ORIGINE: https://${ADRESSE:?à renseigner dans .env}
       MANDATAIRE: '1'
+      # Lecture des photos, facultative, voir README.md.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      PHOTO_COMPTES: ${PHOTO_COMPTES:-}
+      PHOTO_LIMITE: ${PHOTO_LIMITE:-50}
     volumes:
       - donnees:/donnees
       # Pack d'images facultatif, voir README.md. Sans dossier indiqué, un volume vide.

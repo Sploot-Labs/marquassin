@@ -50,6 +50,13 @@ const ETAPES = [
 		portee TEXT NOT NULL, type TEXT NOT NULL, id TEXT NOT NULL, seq INTEGER NOT NULL,
 		PRIMARY KEY (portee, type, id)
 	) STRICT;
+	`,
+	/* Photos envoyées par jour et par compte, pour tenir la limite après un redémarrage. */
+	`
+	CREATE TABLE photos (
+		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
+		jour TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (compte, jour)
+	) STRICT;
 	`
 ];
 

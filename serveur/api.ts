@@ -13,10 +13,19 @@ import { lireDocument, objet } from '../src/lib/moteur/lecture.ts';
 import { ligue, statistiques } from '../src/lib/moteur/stats.ts';
 import type { Documents, Partage, Partie, TypeDocument } from '../src/lib/moteur/types.ts';
 import { transaction } from './base.ts';
+import { EchecLecture, type JeuPhoto, type Lecteur } from './photo.ts';
 
 export interface Config {
 	/** Adresse publique du site, par exemple https://scores.exemple.fr */
 	origine: string;
+	/** Lecture des photos. Absente, la fonction est éteinte. */
+	photo?: {
+		comptes: ReadonlySet<string>;
+		/** Photos par jour et par compte. */
+		limite: number;
+		jeux: Map<string, JeuPhoto>;
+		lire: Lecteur;
+	};
 }
 export interface Requete {
 	methode: string;
@@ -49,6 +58,8 @@ const DUREE_INVITATION = 7 * JOUR;
 const LOT = 200;
 const DOCUMENTS_MAX = 20_000;
 const TAILLE_DOCUMENT = 1_000_000;
+/** Caractères en base64, soit environ 3,7 Mo. Le site envoie bien moins. */
+const TAILLE_PHOTO = 5_000_000;
 const TYPES = new Set(['partie', 'joueur', 'feuille']);
 
 const empreinte = (s: string) => createHash('sha256').update(s).digest('hex');
@@ -287,6 +298,49 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		).map((l) => JSON.parse(l.contenu) as Partie);
 	}
 
+	/** Jeux que ce compte peut lire en photo, avec la version de leur feuille. */
+	const photosDe = (compte: string): Record<string, number> =>
+		config.photo?.comptes.has(compte)
+			? Object.fromEntries([...config.photo.jeux].map(([jeu, x]) => [jeu, x.feuille.version]))
+			: {};
+
+	async function lirePhoto(compte: string, corps: unknown) {
+		if (!config.photo) throw new Refus(404, 'Adresse inconnue.');
+		const { comptes, limite, jeux, lire } = config.photo;
+		if (!comptes.has(compte))
+			throw new Refus(403, 'Ce compte ne peut pas lire de photo. Demandez à la personne qui gère ce site.');
+		if (!objet(corps)) throw new Refus(400, 'Demande incomplète.');
+		const jeu = jeux.get(String(corps.jeu));
+		if (!jeu) throw new Refus(404, 'Ce jeu ne se compte pas en photo.');
+		if (corps.version !== jeu.feuille.version)
+			throw new Refus(409, 'Cette partie suit une autre version de la feuille. Saisissez les points à la main.');
+		const { image } = corps;
+		if (typeof image === 'string' && image.length > TAILLE_PHOTO) throw new Refus(413, 'Cette photo est trop lourde.');
+		/* /9j/ : début de tout JPEG en base64. */
+		if (typeof image !== 'string' || !/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(image)) throw new Refus(400, 'Demande incomplète.');
+
+		/* Comptée avant l'appel, en une instruction : deux envois simultanés ne dépassent pas la limite. */
+		const jour = new Date(maintenant()).toISOString().slice(0, 10);
+		faire('DELETE FROM photos WHERE compte = ? AND jour < ?', compte, jour);
+		const prise = faire(
+			'INSERT INTO photos VALUES (?, ?, 1) ON CONFLICT (compte, jour) DO UPDATE SET n = n + 1 WHERE n < ?',
+			compte,
+			jour,
+			limite
+		);
+		if (!prise.changes)
+			throw new Refus(429, 'La limite de photos du jour est atteinte. Réessayez demain, ou saisissez les points à la main.');
+		try {
+			return await lire(jeu, image);
+		} catch (e) {
+			if (!(e instanceof EchecLecture)) throw e;
+			console.error(`Lecture de photo, ${e.motif} : ${e.message}`);
+			throw e.motif === 'service'
+				? new Refus(503, 'La lecture des photos ne répond pas. Réessayez, ou saisissez les points à la main.')
+				: new Refus(502, "La photo n'a pas pu être lue. Reprenez-la, ou saisissez les points à la main.");
+		}
+	}
+
 	/* Routes */
 
 	type Traitement = (r: Requete, compte: string, p: string[]) => unknown;
@@ -387,7 +441,8 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	}
 
 	const privees: [string, RegExp, Traitement][] = [
-		['GET', /^\/moi$/, (_, c) => moi(c)],
+		['GET', /^\/moi$/, (_, c) => ({ ...moi(c), photos: photosDe(c) })],
+		['POST', /^\/photo$/, (r, c) => lirePhoto(c, r.corps)],
 		[
 			'POST',
 			/^\/deconnexion$/,
