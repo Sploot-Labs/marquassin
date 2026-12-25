@@ -1,0 +1,7 @@
+[
+	{"nom":"victoire militaire de l'Ombre à 10 points","manches":1,"saisies":{"A":{"0":{"camp":0,"conquetes":3}},"B":{"0":{"camp":1,"conquetes":10}}},"totaux":{"A":3,"B":10},"gagnants":["B"]},
+	{"nom":"victoire militaire des Peuples Libres à 4 points contre 9","manches":1,"saisies":{"A":{"0":{"camp":0,"conquetes":4}},"B":{"0":{"camp":1,"conquetes":9}}},"totaux":{"A":4,"B":9},"gagnants":["A"]},
+	{"nom":"Anneau détruit malgré les conquêtes de l'Ombre","manches":1,"saisies":{"A":{"0":{"camp":0,"anneau":true,"conquetes":0}},"B":{"0":{"camp":1,"conquetes":8}}},"totaux":{"A":0,"B":8},"gagnants":["A"]},
+	{"nom":"porteurs corrompus, points de victoire non notés","manches":1,"saisies":{"A":{"0":{"camp":0}},"B":{"0":{"camp":1,"corruption":true}}},"totaux":{"A":null,"B":null},"gagnants":["B"]},
+	{"nom":"deux seuils atteints au même tour, l'Ombre passe devant","manches":1,"saisies":{"A":{"0":{"camp":0,"conquetes":4}},"B":{"0":{"camp":1,"conquetes":10}}},"totaux":{"A":4,"B":10},"gagnants":["B"]}
+]

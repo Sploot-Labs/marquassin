@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "id": "brass-birmingham",
+  "version": 1,
+  "nom": "Brass: Birmingham",
+  "symbole": "train",
+  "ambiance": "rails",
+  "motsCles": [
+    "roxley",
+    "funforge",
+    "martin wallace",
+    "révolution industrielle",
+    "canaux",
+    "charbon",
+    "bière",
+    "brass"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 2,
+  "nomManche": "Période",
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Niveau de revenu",
+      "valeur": "revenu",
+      "sens": "plus-haut"
+    },
+    {
+      "libelle": "Argent restant",
+      "valeur": "argent",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "liaisons",
+      "type": "nombre",
+      "libelle": "Points des liaisons",
+      "min": 0,
+      "max": 120,
+      "aide": "Pour chaque liaison, 1 point par icône de liaison dans les lieux adjacents"
+    },
+    {
+      "id": "industries",
+      "type": "nombre",
+      "libelle": "Points des industries",
+      "min": 0,
+      "max": 150,
+      "aide": "Tuiles retournées seulement, celles de niveau 2 et plus comptent aux deux périodes"
+    },
+    {
+      "id": "marchands",
+      "type": "nombre",
+      "libelle": "Bonus des marchands",
+      "min": 0,
+      "max": 40,
+      "aide": "Points gagnés pendant la période en utilisant la bière d'un marchand",
+      "facultatif": true
+    },
+    {
+      "id": "impayes",
+      "type": "compteur",
+      "libelle": "Livres impayées",
+      "min": 0,
+      "max": 30,
+      "aide": "Revenu négatif non réglé : 1 point perdu par livre",
+      "facultatif": true,
+      "unite": "une livre impayée"
+    },
+    {
+      "id": "revenu",
+      "type": "nombre",
+      "libelle": "Niveau de revenu",
+      "min": -10,
+      "max": 30,
+      "aide": "Sert seulement à départager une égalité",
+      "section": "Départage",
+      "portee": "partie",
+      "facultatif": true
+    },
+    {
+      "id": "argent",
+      "type": "nombre",
+      "libelle": "Argent restant",
+      "min": 0,
+      "max": 300,
+      "aide": "Sert seulement si le revenu est aussi à égalité",
+      "section": "Départage",
+      "portee": "partie",
+      "facultatif": true
+    }
+  ],
+  "score": {
+    "somme": [
+      "liaisons",
+      "industries",
+      {
+        "siVide": [
+          "marchands",
+          0
+        ]
+      },
+      {
+        "oppose": {
+          "siVide": [
+            "impayes",
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "source": {
+    "titre": "Livret français Brass: Birmingham, Roxley, version de juillet 2018",
+    "url": "https://c.tabletopia.com/games/brass-birmingham/rules/brass-birmingham-rulebook-fr-20180711/fr",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret français mise en ligne par Tabletopia. L'exemplaire imprimé de FunForge n'a pas pu être comparé."
+  },
+  "remarques": [
+    "Première période : les canaux. Seconde période : les chemins de fer.",
+    "Égalité : le plus haut niveau de revenu l'emporte, puis le plus d'argent, puis la victoire est partagée.",
+    "La partie d'introduction, arrêtée après les canaux, a un autre décompte qui n'est pas repris ici."
+  ]
+}

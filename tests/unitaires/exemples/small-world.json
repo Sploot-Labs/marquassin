@@ -1,0 +1,89 @@
+[
+  {
+    "nom": "décompte simple à trois",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "jetons": 96
+        }
+      },
+      "B": {
+        "0": {
+          "jetons": 104
+        }
+      },
+      "C": {
+        "0": {
+          "jetons": 88
+        }
+      }
+    },
+    "totaux": {
+      "A": 96,
+      "B": 104,
+      "C": 88
+    },
+    "gagnants": [
+      "B"
+    ]
+  },
+  {
+    "nom": "égalité départagée aux pions de Peuple, déclin compris",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "jetons": 92,
+          "pions": 9
+        }
+      },
+      "B": {
+        "0": {
+          "jetons": 92,
+          "pions": 12
+        }
+      },
+      "C": {
+        "0": {
+          "jetons": 90,
+          "pions": 15
+        }
+      }
+    },
+    "totaux": {
+      "A": 92,
+      "B": 92,
+      "C": 90
+    },
+    "gagnants": [
+      "B"
+    ]
+  },
+  {
+    "nom": "égalité parfaite, victoire partagée",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "jetons": 85,
+          "pions": 10
+        }
+      },
+      "B": {
+        "0": {
+          "jetons": 85,
+          "pions": 10
+        }
+      }
+    },
+    "totaux": {
+      "A": 85,
+      "B": 85
+    },
+    "gagnants": [
+      "A",
+      "B"
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "nom": "exemple du livret, Rouge +9 et Bleu -4",
+    "manches": 1,
+    "saisies": {
+      "Rouge": {
+        "0": {
+          "attrait": 79,
+          "conservation": 18
+        }
+      },
+      "Bleu": {
+        "0": {
+          "attrait": 72,
+          "conservation": 16
+        }
+      }
+    },
+    "totaux": {
+      "Rouge": 9,
+      "Bleu": -4
+    },
+    "gagnants": [
+      "Rouge"
+    ]
+  },
+  {
+    "nom": "zones de part et d'autre de 10 en conservation",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "attrait": 94,
+          "conservation": 10
+        }
+      },
+      "B": {
+        "0": {
+          "attrait": 94,
+          "conservation": 11
+        }
+      },
+      "C": {
+        "0": {
+          "attrait": 94,
+          "conservation": 9
+        }
+      },
+      "D": {
+        "0": {
+          "attrait": 30,
+          "conservation": 0
+        }
+      }
+    },
+    "totaux": {
+      "A": 0,
+      "B": 3,
+      "C": -2,
+      "D": -84
+    },
+    "gagnants": [
+      "B"
+    ]
+  },
+  {
+    "nom": "égalité départagée aux projets soutenus",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "attrait": 70,
+          "conservation": 20,
+          "projets": 4
+        }
+      },
+      "B": {
+        "0": {
+          "attrait": 85,
+          "conservation": 15,
+          "projets": 5
+        }
+      }
+    },
+    "totaux": {
+      "A": 6,
+      "B": 6
+    },
+    "gagnants": [
+      "B"
+    ]
+  }
+]

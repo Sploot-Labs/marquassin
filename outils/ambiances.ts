@@ -210,7 +210,7 @@ writeFileSync(
 	join(src, 'lib/emblemes.ts'),
 	'// Fichier produit par « npm run jeux » depuis lib/univers.json. Ne pas modifier à la main.\n' +
 		'/** Emblème de chaque jeu : forme pleine, puis tracé. */\n' +
-		`export const emblemes: Record<string, [string, string]> = ${JSON.stringify(Object.fromEntries(Object.entries(univers).map(([id, u]) => [id, [u.plein, u.trait]])), null, '\t')};\n` +
+		`export const emblemes: Record<string, [string, string]> = ${JSON.stringify(Object.fromEntries(Object.entries(univers).filter(([, u]) => u.plein || u.trait).map(([id, u]) => [id, [u.plein, u.trait]])), null, '\t')};\n` +
 		'/** Jeux dont le vrai logo et la vraie illustration sont dans src/visuels. */\n' +
 		'export interface Visuel {\n\tlogo: [number, number] | null;\n\tclair: boolean;\n\tcredit?: { texte: string; url: string };\n}\n' +
 		`export const visuels: Record<string, Visuel> = ${JSON.stringify(visuels, null, '\t')};\n`

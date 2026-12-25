@@ -1,0 +1,120 @@
+[
+  {
+    "nom": "deux périodes, bonus de marchand et livres impayées",
+    "manches": 2,
+    "saisies": {
+      "A": {
+        "0": {
+          "liaisons": 14,
+          "industries": 21,
+          "marchands": 3
+        },
+        "1": {
+          "liaisons": 38,
+          "industries": 57
+        }
+      },
+      "B": {
+        "0": {
+          "liaisons": 9,
+          "industries": 12,
+          "impayes": 2
+        },
+        "1": {
+          "liaisons": 41,
+          "industries": 60,
+          "marchands": 4
+        }
+      }
+    },
+    "totaux": {
+      "A": 133,
+      "B": 124
+    },
+    "gagnants": [
+      "A"
+    ]
+  },
+  {
+    "nom": "égalité départagée au revenu",
+    "manches": 2,
+    "saisies": {
+      "A": {
+        "0": {
+          "liaisons": 10,
+          "industries": 20
+        },
+        "1": {
+          "liaisons": 30,
+          "industries": 40
+        },
+        "F": {
+          "revenu": 12,
+          "argent": 50
+        }
+      },
+      "B": {
+        "0": {
+          "liaisons": 20,
+          "industries": 10
+        },
+        "1": {
+          "liaisons": 40,
+          "industries": 30
+        },
+        "F": {
+          "revenu": 15,
+          "argent": 3
+        }
+      }
+    },
+    "totaux": {
+      "A": 100,
+      "B": 100
+    },
+    "gagnants": [
+      "B"
+    ]
+  },
+  {
+    "nom": "égalité de points et de revenu, départagée à l'argent",
+    "manches": 2,
+    "saisies": {
+      "A": {
+        "0": {
+          "liaisons": 10,
+          "industries": 20
+        },
+        "1": {
+          "liaisons": 30,
+          "industries": 40
+        },
+        "F": {
+          "revenu": 12,
+          "argent": 50
+        }
+      },
+      "B": {
+        "0": {
+          "liaisons": 20,
+          "industries": 10
+        },
+        "1": {
+          "liaisons": 40,
+          "industries": 30
+        },
+        "F": {
+          "revenu": 12,
+          "argent": 3
+        }
+      }
+    },
+    "totaux": {
+      "A": 100,
+      "B": 100
+    },
+    "gagnants": [
+      "A"
+    ]
+  }
+]

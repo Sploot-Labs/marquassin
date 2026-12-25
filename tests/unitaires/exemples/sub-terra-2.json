@@ -1,0 +1,112 @@
+[
+  {
+    "nom": "légendaire, aucun explorateur perdu",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "artefact": true,
+          "perdus": 0,
+          "difficulte": 4
+        }
+      }
+    },
+    "totaux": {
+      "A": 4
+    }
+  },
+  {
+    "nom": "or, un explorateur perdu",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "artefact": true,
+          "perdus": 1,
+          "difficulte": 2
+        }
+      }
+    },
+    "totaux": {
+      "A": 3
+    }
+  },
+  {
+    "nom": "argent, deux explorateurs perdus",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "artefact": true,
+          "perdus": 2,
+          "difficulte": 1
+        }
+      }
+    },
+    "totaux": {
+      "A": 2
+    }
+  },
+  {
+    "nom": "bronze, trois explorateurs perdus",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "artefact": true,
+          "perdus": 3,
+          "difficulte": 3
+        }
+      }
+    },
+    "totaux": {
+      "A": 1
+    }
+  },
+  {
+    "nom": "bronze, cinq explorateurs perdus",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "artefact": true,
+          "perdus": 5,
+          "difficulte": 2
+        }
+      }
+    },
+    "totaux": {
+      "A": 1
+    }
+  },
+  {
+    "nom": "oubliés, artefact non sorti",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "artefact": false,
+          "perdus": 1,
+          "difficulte": 2
+        }
+      }
+    },
+    "totaux": {
+      "A": 0
+    }
+  },
+  {
+    "nom": "case de l'artefact laissée vide",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "perdus": 4
+        }
+      }
+    },
+    "totaux": {
+      "A": 0
+    }
+  }
+]

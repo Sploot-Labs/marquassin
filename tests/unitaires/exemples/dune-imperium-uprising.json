@@ -1,0 +1,164 @@
+[
+  {
+    "nom": "à quatre, un point de départ chacun, égalité départagée au Solari",
+    "manches": 3,
+    "saisies": {
+      "A": {
+        "0": {
+          "points": 2
+        },
+        "1": {
+          "points": 4
+        },
+        "2": {
+          "points": 3
+        },
+        "F": {
+          "epice": 2,
+          "solari": 3,
+          "eau": 4,
+          "troupes": 5
+        }
+      },
+      "B": {
+        "0": {
+          "points": 0
+        },
+        "1": {
+          "points": 1
+        },
+        "2": {
+          "points": 2
+        }
+      },
+      "C": {
+        "0": {
+          "points": 1
+        },
+        "1": {
+          "points": 2
+        },
+        "2": {
+          "points": 1
+        }
+      },
+      "D": {
+        "0": {
+          "points": 3
+        },
+        "1": {
+          "points": 3
+        },
+        "2": {
+          "points": 3
+        },
+        "F": {
+          "epice": 2,
+          "solari": 5,
+          "eau": 0,
+          "troupes": 0
+        }
+      }
+    },
+    "totaux": {
+      "A": 10,
+      "B": 4,
+      "C": 5,
+      "D": 10
+    },
+    "gagnants": [
+      "D"
+    ]
+  },
+  {
+    "nom": "à trois, départ à zéro, point perdu et intrigue de fin de partie",
+    "manches": 3,
+    "saisies": {
+      "A": {
+        "0": {
+          "points": 3
+        },
+        "1": {
+          "points": -1
+        },
+        "2": {
+          "points": 6
+        },
+        "F": {
+          "intrigues": 2
+        }
+      },
+      "B": {
+        "0": {
+          "points": 4
+        },
+        "1": {
+          "points": 2
+        },
+        "2": {
+          "points": 3
+        }
+      },
+      "C": {
+        "0": {
+          "points": 0
+        },
+        "1": {
+          "points": 0
+        },
+        "2": {
+          "points": 1
+        }
+      }
+    },
+    "totaux": {
+      "A": 10,
+      "B": 9,
+      "C": 1
+    },
+    "gagnants": [
+      "A"
+    ]
+  },
+  {
+    "nom": "égalité jusqu'aux troupes en garnison",
+    "manches": 2,
+    "saisies": {
+      "A": {
+        "0": {
+          "points": 5
+        },
+        "1": {
+          "points": 5
+        },
+        "F": {
+          "epice": 1,
+          "solari": 2,
+          "eau": 1,
+          "troupes": 3
+        }
+      },
+      "B": {
+        "0": {
+          "points": 4
+        },
+        "1": {
+          "points": 6
+        },
+        "F": {
+          "epice": 1,
+          "solari": 2,
+          "eau": 1,
+          "troupes": 4
+        }
+      }
+    },
+    "totaux": {
+      "A": 10,
+      "B": 10
+    },
+    "gagnants": [
+      "B"
+    ]
+  }
+]

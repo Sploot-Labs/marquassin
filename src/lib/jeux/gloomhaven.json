@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "gloomhaven",
+  "version": 1,
+  "nom": "Gloomhaven",
+  "symbole": "epee",
+  "ambiance": "nuit-etoilee",
+  "motsCles": ["coopératif","campagne","scénario","havrenuit","cephalofair","donjon"],
+  "joueurs": {"min":1,"max":4},
+  "mode": "cooperatif",
+  "manches": null,
+  "nomManche": "Scénario",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"reussite","type":"case","libelle":"Scénario réussi","points":1,"facultatif":true},
+    {"id":"niveau","type":"compteur","libelle":"Niveau du scénario","unite":"un niveau","min":0,"max":7,"facultatif":true,"aide":"Sert à calculer l'expérience bonus de chaque personnage"}
+  ],
+  "calculs": [
+    {"id":"bonus","libelle":"Expérience bonus par personnage","valeur":{"produit":["reussite",{"somme":[4,{"produit":[2,"niveau"]}]}]}}
+  ],
+  "score": "reussite",
+  "source": {"titre":"Gloomhaven Rule Book, Cephalofair Games","url":"https://cdn.1j1ju.com/medias/8d/c5/21-gloomhaven-rulebook.pdf","consulteLe":"2026-12-25","remarque":"Livret anglais de l'éditeur, copie hébergée par 1jour-1jeu, comparé à une traduction française de fans. Le livret de la version française éditée n'a pas été trouvé."},
+  "remarques": [
+    "Le total est le nombre de scénarios réussis.",
+    "L'expérience bonus ne va qu'aux scénarios réussis et ne compte pas dans le total.",
+    "L'or, l'expérience et les coches se notent sur les fiches de personnage du jeu."
+  ]
+}

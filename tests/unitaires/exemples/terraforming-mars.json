@@ -1,0 +1,84 @@
+[
+  {
+    "nom": "exemple du livret, Stanley à 64 points",
+    "manches": 1,
+    "saisies": {
+      "Stanley": {
+        "0": {
+          "nt": 38,
+          "objectifs": 1,
+          "premieres": 1,
+          "verdures": 3,
+          "cites": 5,
+          "cartes": 8
+        }
+      },
+      "Kim": {
+        "0": {
+          "nt": 35,
+          "objectifs": 0,
+          "premieres": 1,
+          "verdures": 4,
+          "cites": 3,
+          "cartes": 6
+        }
+      },
+      "Robinson": {
+        "0": {
+          "nt": 30,
+          "objectifs": 1,
+          "premieres": 0,
+          "secondes": 2,
+          "verdures": 2,
+          "cites": 4,
+          "cartes": -1
+        }
+      }
+    },
+    "totaux": {
+      "Stanley": 64,
+      "Kim": 53,
+      "Robinson": 44
+    },
+    "gagnants": [
+      "Stanley"
+    ]
+  },
+  {
+    "nom": "à deux, seconde place sans valeur et égalité départagée aux mégacrédits",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "nt": 40,
+          "objectifs": 2,
+          "premieres": 1,
+          "secondes": 2,
+          "verdures": 6,
+          "cites": 9,
+          "cartes": 10,
+          "megacredits": 12
+        }
+      },
+      "B": {
+        "0": {
+          "nt": 42,
+          "objectifs": 1,
+          "premieres": 2,
+          "secondes": 1,
+          "verdures": 5,
+          "cites": 8,
+          "cartes": 10,
+          "megacredits": 31
+        }
+      }
+    },
+    "totaux": {
+      "A": 80,
+      "B": 80
+    },
+    "gagnants": [
+      "B"
+    ]
+  }
+]

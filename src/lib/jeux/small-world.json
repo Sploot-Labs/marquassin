@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "small-world",
+  "version": 1,
+  "nom": "Small World",
+  "symbole": "couronne",
+  "ambiance": "prairie",
+  "motsCles": [
+    "smallworld",
+    "days of wonder",
+    "peuples",
+    "pouvoirs",
+    "déclin",
+    "conquête",
+    "keyaerts"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 5
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Pions de Peuple",
+      "valeur": "pions",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "jetons",
+      "type": "nombre",
+      "libelle": "Jetons de victoire",
+      "min": 0,
+      "max": 250,
+      "aide": "Valeur totale de vos jetons"
+    },
+    {
+      "id": "pions",
+      "type": "compteur",
+      "libelle": "Pions de Peuple en jeu",
+      "unite": "un pion",
+      "min": 0,
+      "max": 40,
+      "facultatif": true,
+      "section": "En cas d'égalité",
+      "aide": "Sur le plateau, ceux en déclin compris"
+    }
+  ],
+  "score": "jetons",
+  "source": {
+    "titre": "Livret de règles Small World, Days of Wonder, édition française 2018",
+    "url": "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/7921-SW-rules-FR-2018_lowres.pdf",
+    "consulteLe": "2026-12-25"
+  },
+  "remarques": [
+    "Égalité : le plus de pions de Peuple sur le plateau, actifs et en déclin. Si elle persiste, le livret ne dit rien et la victoire est partagée ici.",
+    "Les jetons restent cachés pendant la partie : comptez-les après le dernier tour."
+  ]
+}

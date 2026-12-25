@@ -191,6 +191,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "ark-nova",
+		"nom": "Ark Nova",
+		"symbole": "patte",
+		"ambiance": "prairie",
+		"motsCles": [
+			"zoo",
+			"animaux",
+			"super meeple",
+			"feuerland",
+			"capstone",
+			"mathias wigge",
+			"mondes marins"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "black-stories",
 		"nom": "Black Stories",
 		"symbole": "loupe",
@@ -229,6 +251,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "brass-birmingham",
+		"nom": "Brass: Birmingham",
+		"symbole": "train",
+		"ambiance": "rails",
+		"motsCles": [
+			"roxley",
+			"funforge",
+			"martin wallace",
+			"révolution industrielle",
+			"canaux",
+			"charbon",
+			"bière",
+			"brass"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 2
 	},
 	{
 		"id": "caesar",
@@ -504,6 +549,52 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "dune-imperium",
+		"nom": "Dune : Imperium",
+		"symbole": "goutte",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"cartes",
+			"deckbuilding",
+			"placement",
+			"arrakis",
+			"épice",
+			"dire wolf",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
+		"id": "dune-imperium-uprising",
+		"nom": "Dune : Imperium, Insurrection",
+		"symbole": "eclair",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"uprising",
+			"cartes",
+			"deckbuilding",
+			"placement",
+			"arrakis",
+			"épice",
+			"vers des sables",
+			"dire wolf",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "esquisse",
 		"nom": "Esquissé ?",
 		"symbole": "crayon",
@@ -579,6 +670,27 @@ export const catalogue: EntreeCatalogue[] = [
 		},
 		"mode": "individuel",
 		"gagnant": "plus-bas",
+		"manches": null
+	},
+	{
+		"id": "gloomhaven",
+		"nom": "Gloomhaven",
+		"symbole": "epee",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"coopératif",
+			"campagne",
+			"scénario",
+			"havrenuit",
+			"cephalofair",
+			"donjon"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
 		"manches": null
 	},
 	{
@@ -682,6 +794,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "guerre-de-l-anneau-2",
+		"nom": "La Guerre de l'Anneau : deuxième édition",
+		"symbole": "tour",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"seigneur des anneaux",
+			"tolkien",
+			"terre du milieu",
+			"ares games",
+			"nuts",
+			"war of the ring",
+			"duel"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "equipes",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "labyrinthe-en-bois",
@@ -807,6 +941,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "pandemic-legacy-saison-1",
+		"nom": "Pandemic Legacy : saison 1",
+		"symbole": "goutte",
+		"ambiance": "metropole",
+		"motsCles": [
+			"coopératif",
+			"campagne",
+			"legacy",
+			"pandémie",
+			"maladies",
+			"z-man",
+			"filosofia"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": 12
 	},
 	{
 		"id": "pina-coladice",
@@ -1033,6 +1189,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "small-world",
+		"nom": "Small World",
+		"symbole": "couronne",
+		"ambiance": "prairie",
+		"motsCles": [
+			"smallworld",
+			"days of wonder",
+			"peuples",
+			"pouvoirs",
+			"déclin",
+			"conquête",
+			"keyaerts"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "small-world-of-warcraft",
 		"nom": "Small World of Warcraft",
 		"symbole": "epee",
@@ -1095,6 +1273,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "star-wars-rebellion",
+		"nom": "Star Wars : Rébellion",
+		"symbole": "etoile",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"empire",
+			"rebelles",
+			"base rebelle",
+			"étoile de la mort",
+			"fantasy flight",
+			"asmodee",
+			"duel"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "equipes",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "star-wars-villainous",
 		"nom": "Star Wars Villainous",
 		"symbole": "couronne",
@@ -1113,6 +1313,53 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "sub-terra",
+		"nom": "Sub Terra",
+		"symbole": "loupe",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"subterra",
+			"coopératif",
+			"spéléologie",
+			"grotte",
+			"caverne",
+			"survie",
+			"nuts publishing",
+			"inside the box"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "sub-terra-2",
+		"nom": "Sub Terra II : Au bord de l'enfer",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"subterra",
+			"sub terra 2",
+			"inferno's edge",
+			"coopératif",
+			"volcan",
+			"temple",
+			"exploration",
+			"nuts publishing",
+			"inside the box"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "suburbia",
@@ -1156,6 +1403,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "terraforming-mars",
+		"nom": "Terraforming Mars",
+		"symbole": "hexagone",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"fryxgames",
+			"intrafin",
+			"jacob fryxelius",
+			"espace",
+			"planète rouge",
+			"corporations",
+			"nt"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "thats-not-a-hat",
 		"nom": "That's Not a Hat",
 		"symbole": "cartes",
@@ -1174,6 +1443,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "twilight-imperium-4",
+		"nom": "Twilight Imperium (quatrième édition)",
+		"symbole": "couronne",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"ti4",
+			"espace",
+			"mecatol rex",
+			"fantasy flight",
+			"asmodee",
+			"civilisation",
+			"prophétie des rois"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 8
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "uno",

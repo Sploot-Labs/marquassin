@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "id": "sub-terra",
+  "version": 1,
+  "nom": "Sub Terra",
+  "symbole": "loupe",
+  "ambiance": "nuit-etoilee",
+  "motsCles": [
+    "subterra",
+    "coopératif",
+    "spéléologie",
+    "grotte",
+    "caverne",
+    "survie",
+    "nuts publishing",
+    "inside the box"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 6
+  },
+  "mode": "cooperatif",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "abandonnes",
+      "type": "compteur",
+      "libelle": "Spéléos abandonnés",
+      "unite": "un spéléo",
+      "min": 0,
+      "max": 6,
+      "aide": "Ceux qui ne sont pas sur la tuile Sortie à la fin"
+    },
+    {
+      "id": "difficulte",
+      "type": "choix",
+      "libelle": "Difficulté",
+      "options": [
+        {
+          "valeur": 1,
+          "libelle": "Normal"
+        },
+        {
+          "valeur": 2,
+          "libelle": "Avancé"
+        },
+        {
+          "valeur": 3,
+          "libelle": "Expert"
+        }
+      ],
+      "facultatif": true,
+      "aide": "Pour mémoire, ne compte pas dans le total"
+    }
+  ],
+  "score": {
+    "table": {
+      "valeur": "abandonnes",
+      "points": [
+        3,
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  "source": {
+    "titre": "Sub Terra, manuel du spéléologue, version 1.0.1, Inside the Box Board Games et Nuts Publishing",
+    "url": "https://www.play-in.com/pdf/rules_games/sub_terra_regles_fr.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret français hébergée par Play-in."
+  },
+  "remarques": [
+    "Le total est le nombre d'étoiles de la médaille du livret : or (3) si personne n'est abandonné, argent (2) pour un spéléo, bronze (1) pour deux, défaite (0) à partir de trois.",
+    "À deux ou trois, chacun mène deux spéléos ; en solo, de quatre à six : comptez les spéléos, pas les joueurs."
+  ]
+}

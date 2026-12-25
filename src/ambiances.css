@@ -2946,3 +2946,432 @@
 	--haut-page: 70vh;
 }
 }
+[data-jeu='ark-nova'][data-jeu='ark-nova'][data-jeu='ark-nova'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='ark-nova'][data-jeu='ark-nova'][data-jeu='ark-nova'] {
+	--ardoise: #084013;
+	--ardoise-2: #21532b;
+	--cadre: #04afb8;
+	--tapis: light-dark(#ecf3e2, #062c0d);
+	--tapis-creux: light-dark(#d5e1cd, #041d08);
+	--papier: light-dark(#fefefe, #1f4125);
+	--encre: light-dark(#052a0c, #fdfefc);
+	--encre-2: light-dark(#435c44, #bfcac0);
+	--trait: light-dark(#637562, #829585);
+	--trait-doux: light-dark(#becbb7, #446149);
+	--bois: light-dark(#037e84, #04afb8);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#084013, #fdfefc);
+	--sur-choisi: light-dark(#f3f7f0, #062c0d);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/ark-nova-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/ark-nova-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/ark-nova-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='brass-birmingham'][data-jeu='brass-birmingham'][data-jeu='brass-birmingham'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='brass-birmingham'][data-jeu='brass-birmingham'][data-jeu='brass-birmingham'] {
+	--ardoise: #262727;
+	--ardoise-2: #3c3d3d;
+	--cadre: #dfa46c;
+	--tapis: light-dark(#eae8e5, #252626);
+	--tapis-creux: light-dark(#d6d5d2, #181919);
+	--papier: light-dark(#fefefe, #3b3c3c);
+	--encre: light-dark(#191919, #fcfcfc);
+	--encre-2: light-dark(#535251, #c6c7c7);
+	--trait: light-dark(#6d6c6b, #939393);
+	--trait-doux: light-dark(#c0bfbc, #5b5c5c);
+	--bois: light-dark(#866241, #dfa46c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#262727, #fcfcfc);
+	--sur-choisi: light-dark(#f3f7f0, #252626);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/brass-birmingham-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/brass-birmingham-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/brass-birmingham-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='dune-imperium'][data-jeu='dune-imperium'][data-jeu='dune-imperium'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='dune-imperium'][data-jeu='dune-imperium'][data-jeu='dune-imperium'] {
+	--ardoise: #252123;
+	--ardoise-2: #3b3739;
+	--cadre: #da9f4c;
+	--tapis: light-dark(#e2dbbf, #252123);
+	--tapis-creux: light-dark(#cfc8af, #181517);
+	--papier: light-dark(#fefdfc, #3b3739);
+	--encre: light-dark(#181517, #fbfaf7);
+	--encre-2: light-dark(#4e4a43, #c6c4c2);
+	--trait: light-dark(#676258, #908e8d);
+	--trait-doux: light-dark(#bab39d, #5b5758);
+	--bois: light-dark(#7e5c2c, #da9f4c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#252123, #fbfaf7);
+	--sur-choisi: light-dark(#f3f7f0, #252123);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/dune-imperium-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/dune-imperium-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/dune-imperium-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'] {
+	--ardoise: #2a231f;
+	--ardoise-2: #3f3935;
+	--cadre: #e2ca9c;
+	--tapis: light-dark(#e7d9be, #2a231f);
+	--tapis-creux: light-dark(#d4c7ae, #1b1714);
+	--papier: light-dark(#fdfdfb, #3f3935);
+	--encre: light-dark(#1b1714, #fbf9f5);
+	--encre-2: light-dark(#4f4940, #c7c4c0);
+	--trait: light-dark(#6a6256, #95908c);
+	--trait-doux: light-dark(#beb29c, #5e5955);
+	--bois: light-dark(#6c614b, #e2ca9c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2a231f, #fbf9f5);
+	--sur-choisi: light-dark(#f3f7f0, #2a231f);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/dune-imperium-uprising-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/dune-imperium-uprising-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/dune-imperium-uprising-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='gloomhaven'][data-jeu='gloomhaven'][data-jeu='gloomhaven'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='gloomhaven'][data-jeu='gloomhaven'][data-jeu='gloomhaven'] {
+	--ardoise: #351911;
+	--ardoise-2: #493029;
+	--cadre: #e05e2a;
+	--tapis: light-dark(#e7d7ce, #351911);
+	--tapis-creux: light-dark(#d5c4bb, #22100b);
+	--papier: light-dark(#fdfcfc, #493029);
+	--encre: light-dark(#22100b, #fbf9f7);
+	--encre-2: light-dark(#574742, #cac1be);
+	--trait: light-dark(#6d5f59, #988984);
+	--trait-doux: light-dark(#c0afa7, #67514b);
+	--bois: light-dark(#a6461f, #e47144);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#351911, #fbf9f7);
+	--sur-choisi: light-dark(#f3f7f0, #351911);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/gloomhaven-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/gloomhaven-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/gloomhaven-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'] {
+	--ardoise: #392e1a;
+	--ardoise-2: #4d4331;
+	--cadre: #bc8472;
+	--tapis: light-dark(#f0efdd, #2e2515);
+	--tapis-creux: light-dark(#dedcca, #1e180e);
+	--papier: light-dark(#fefefd, #433b2c);
+	--encre: light-dark(#251e11, #fdfdfb);
+	--encre-2: light-dark(#5a5648, #c9c7c2);
+	--trait: light-dark(#726f62, #98938a);
+	--trait-doux: light-dark(#c7c5b4, #625b4f);
+	--bois: light-dark(#9f4f35, #be8776);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#392e1a, #fdfdfb);
+	--sur-choisi: light-dark(#f3f7f0, #2e2515);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/guerre-de-l-anneau-2-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/guerre-de-l-anneau-2-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/guerre-de-l-anneau-2-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'] {
+	--ardoise: #0e1d41;
+	--ardoise-2: #263454;
+	--cadre: #c85c57;
+	--tapis: light-dark(#ebe8ec, #0e1d41);
+	--tapis-creux: light-dark(#d5d4db, #09132a);
+	--papier: light-dark(#fefefe, #263454);
+	--encre: light-dark(#09132a, #fdfcfd);
+	--encre-2: light-dark(#4d5364, #c1c4ce);
+	--trait: light-dark(#696c78, #868d9f);
+	--trait-doux: light-dark(#bebdc5, #4a5570);
+	--bois: light-dark(#bd3d37, #d27b77);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#0e1d41, #fdfcfd);
+	--sur-choisi: light-dark(#f3f7f0, #0e1d41);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/pandemic-legacy-saison-1-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/pandemic-legacy-saison-1-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/pandemic-legacy-saison-1-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='small-world'][data-jeu='small-world'][data-jeu='small-world'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='small-world'][data-jeu='small-world'][data-jeu='small-world'] {
+	--ardoise: #321f13;
+	--ardoise-2: #47352b;
+	--cadre: #ac7469;
+	--tapis: light-dark(#f6e286, #321f13);
+	--tapis-creux: light-dark(#e2cf7b, #21140c);
+	--papier: light-dark(#fffef9, #47352b);
+	--encre: light-dark(#21140c, #fefcf0);
+	--encre-2: light-dark(#5b4d2e, #cbc5b9);
+	--trait: light-dark(#76673d, #988e82);
+	--trait-doux: light-dark(#cbb96e, #65564a);
+	--bois: light-dark(#883929, #b8887f);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#321f13, #fefcf0);
+	--sur-choisi: light-dark(#f3f7f0, #321f13);
+	--alerte: light-dark(#962314, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/small-world-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/small-world-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/small-world-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'] {
+	--ardoise: #242735;
+	--ardoise-2: #3a3d49;
+	--cadre: #e77c3a;
+	--tapis: light-dark(#ecedf0, #232634);
+	--tapis-creux: light-dark(#d8d9dd, #171922);
+	--papier: light-dark(#fefefe, #393c48);
+	--encre: light-dark(#171922, #fdfdfd);
+	--encre-2: light-dark(#54555c, #c7c7cb);
+	--trait: light-dark(#6d6e73, #909299);
+	--trait-doux: light-dark(#c1c3c7, #5a5c66);
+	--bois: light-dark(#a6592a, #e77c3a);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#242735, #fdfdfd);
+	--sur-choisi: light-dark(#f3f7f0, #232634);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/star-wars-rebellion-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/star-wars-rebellion-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/star-wars-rebellion-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='sub-terra'][data-jeu='sub-terra'][data-jeu='sub-terra'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='sub-terra'][data-jeu='sub-terra'][data-jeu='sub-terra'] {
+	--ardoise: #121d39;
+	--ardoise-2: #2a344d;
+	--cadre: #1faed4;
+	--tapis: light-dark(#d2dce0, #121d39);
+	--tapis-creux: light-dark(#bfc9cf, #0c1325);
+	--papier: light-dark(#fbfcfc, #2a344d);
+	--encre: light-dark(#0c1325, #f5f7f8);
+	--encre-2: light-dark(#434a57, #bcc1c8);
+	--trait: light-dark(#5d656e, #848a99);
+	--trait-doux: light-dark(#aab4bb, #4b5469);
+	--bois: light-dark(#136c83, #1faed4);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#121d39, #f5f7f8);
+	--sur-choisi: light-dark(#f3f7f0, #121d39);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/sub-terra-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/sub-terra-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/sub-terra-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='sub-terra-2'][data-jeu='sub-terra-2'][data-jeu='sub-terra-2'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='sub-terra-2'][data-jeu='sub-terra-2'][data-jeu='sub-terra-2'] {
+	--ardoise: #47261f;
+	--ardoise-2: #593c35;
+	--cadre: #f25e22;
+	--tapis: light-dark(#f9eaa1, #3a1f19);
+	--tapis-creux: light-dark(#e7d694, #261410);
+	--papier: light-dark(#fffefa, #4e3530);
+	--encre: light-dark(#2e1914, #fefcf4);
+	--encre-2: light-dark(#604f38, #cdc5bd);
+	--trait: light-dark(#796b4b, #9e9089);
+	--trait-doux: light-dark(#d0c085, #6b5650);
+	--bois: light-dark(#bc4210, #f2652c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#47261f, #fefcf4);
+	--sur-choisi: light-dark(#f3f7f0, #3a1f19);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/sub-terra-2-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/sub-terra-2-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/sub-terra-2-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='terraforming-mars'][data-jeu='terraforming-mars'][data-jeu='terraforming-mars'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='terraforming-mars'][data-jeu='terraforming-mars'][data-jeu='terraforming-mars'] {
+	--ardoise: #48230d;
+	--ardoise-2: #5a3925;
+	--cadre: #d76f3d;
+	--tapis: light-dark(#f4e9c0, #3e1e0b);
+	--tapis-creux: light-dark(#e3d5ae, #281407);
+	--papier: light-dark(#fefefc, #513523);
+	--encre: light-dark(#2f1708, #fefcf7);
+	--encre-2: light-dark(#624f3a, #cec5bc);
+	--trait: light-dark(#786952, #a08f84);
+	--trait-doux: light-dark(#cdbf9b, #6e5646);
+	--bois: light-dark(#ad5024, #d9784a);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#48230d, #fefcf7);
+	--sur-choisi: light-dark(#f3f7f0, #3e1e0b);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/terraforming-mars-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/terraforming-mars-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/terraforming-mars-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'] {
+	--ardoise: #161415;
+	--ardoise-2: #2d2c2c;
+	--cadre: #f4631f;
+	--tapis: light-dark(#dcdcc0, #161415);
+	--tapis-creux: light-dark(#c8c8af, #0e0d0e);
+	--papier: light-dark(#fdfdfc, #2d2c2c);
+	--encre: light-dark(#0e0d0e, #fbfbf7);
+	--encre-2: light-dark(#4a4a42, #c2c1bf);
+	--trait: light-dark(#626257, #898886);
+	--trait-doux: light-dark(#b3b39c, #4f4e4e);
+	--bois: light-dark(#a64315, #f4631f);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#161415, #fbfbf7);
+	--sur-choisi: light-dark(#f3f7f0, #161415);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/twilight-imperium-4-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/twilight-imperium-4-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/twilight-imperium-4-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}

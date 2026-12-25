@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "id": "dune-imperium",
+  "version": 1,
+  "nom": "Dune : Imperium",
+  "symbole": "goutte",
+  "ambiance": "galaxie",
+  "motsCles": [
+    "cartes",
+    "deckbuilding",
+    "placement",
+    "arrakis",
+    "épice",
+    "dire wolf",
+    "lucky duck games"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": null,
+  "seuilFin": 10,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Épice",
+      "valeur": "epice",
+      "sens": "plus-haut"
+    },
+    {
+      "libelle": "Solari",
+      "valeur": "solari",
+      "sens": "plus-haut"
+    },
+    {
+      "libelle": "Eau",
+      "valeur": "eau",
+      "sens": "plus-haut"
+    },
+    {
+      "libelle": "Troupes en garnison",
+      "valeur": "troupes",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "points",
+      "type": "compteur",
+      "libelle": "Points de victoire gagnés",
+      "unite": "un point de victoire",
+      "min": -6,
+      "max": 12,
+      "aide": "Pendant cette manche, moins les points perdus (alliance, influence)"
+    },
+    {
+      "id": "intrigues",
+      "type": "compteur",
+      "libelle": "Intrigues de fin de partie",
+      "unite": "un point d'intrigue",
+      "min": 0,
+      "max": 12,
+      "portee": "partie",
+      "facultatif": true,
+      "aide": "Points des cartes Intrigue jouées à la toute fin"
+    },
+    {
+      "id": "epice",
+      "type": "nombre",
+      "libelle": "Épice",
+      "min": 0,
+      "max": 60,
+      "portee": "partie",
+      "facultatif": true,
+      "section": "Fin de partie : départage",
+      "aide": "À remplir seulement en cas d'égalité"
+    },
+    {
+      "id": "solari",
+      "type": "nombre",
+      "libelle": "Solari",
+      "min": 0,
+      "max": 60,
+      "portee": "partie",
+      "facultatif": true,
+      "section": "Fin de partie : départage"
+    },
+    {
+      "id": "eau",
+      "type": "nombre",
+      "libelle": "Eau",
+      "min": 0,
+      "max": 30,
+      "portee": "partie",
+      "facultatif": true,
+      "section": "Fin de partie : départage"
+    },
+    {
+      "id": "troupes",
+      "type": "nombre",
+      "libelle": "Troupes en garnison",
+      "min": 0,
+      "max": 16,
+      "portee": "partie",
+      "facultatif": true,
+      "section": "Fin de partie : départage"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "depart",
+      "libelle": "Point de départ",
+      "valeur": {
+        "si": {
+          "et": [
+            {
+              "compare": [
+                {
+                  "numeroManche": true
+                },
+                "=",
+                1
+              ]
+            },
+            {
+              "compare": [
+                {
+                  "nombreJoueurs": true
+                },
+                "=",
+                4
+              ]
+            }
+          ]
+        },
+        "alors": 1,
+        "sinon": 0
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "points",
+      "depart"
+    ]
+  },
+  "final": {
+    "siVide": [
+      "intrigues",
+      0
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Dune : Imperium, version française, Dire Wolf",
+    "url": "https://web.archive.org/web/2023id_/https://www.direwolfdigital.com/assets/dune/FR_DUNE_IMPERIUM_Rules_2021_5_4.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie archivée du fichier de l'éditeur, qui n'est plus en ligne. Les extensions n'ont pas été vérifiées."
+  },
+  "remarques": [
+    "La partie s'arrête à la fin de la manche où quelqu'un atteint 10 points, ou quand le paquet Conflit est vide.",
+    "À quatre, chaque personne commence avec 1 point, ajouté automatiquement à la première manche. Sinon, on part de 0.",
+    "Égalité : le plus d'épice, puis de Solari, puis d'eau, puis de troupes en garnison.",
+    "En solo, ajoutez les deux Rivaux comme participants pour suivre leurs points."
+  ]
+}

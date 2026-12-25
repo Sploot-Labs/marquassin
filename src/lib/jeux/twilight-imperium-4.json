@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "id": "twilight-imperium-4",
+  "version": 1,
+  "nom": "Twilight Imperium (quatrième édition)",
+  "symbole": "couronne",
+  "ambiance": "galaxie",
+  "motsCles": [
+    "ti4",
+    "espace",
+    "mecatol rex",
+    "fantasy flight",
+    "asmodee",
+    "civilisation",
+    "prophétie des rois"
+  ],
+  "joueurs": {
+    "min": 3,
+    "max": 8
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Ordre d'initiative",
+      "valeur": "initiative",
+      "sens": "plus-bas"
+    }
+  ],
+  "champs": [
+    {
+      "id": "objectifs-1",
+      "type": "compteur",
+      "libelle": "Objectifs publics de niveau I",
+      "unite": "un objectif de niveau I",
+      "min": 0,
+      "max": 5,
+      "section": "Objectifs",
+      "aide": "1 point chacun"
+    },
+    {
+      "id": "objectifs-2",
+      "type": "compteur",
+      "libelle": "Objectifs publics de niveau II",
+      "unite": "un objectif de niveau II",
+      "min": 0,
+      "max": 5,
+      "section": "Objectifs",
+      "aide": "2 points chacun"
+    },
+    {
+      "id": "secrets",
+      "type": "compteur",
+      "libelle": "Objectifs secrets",
+      "unite": "un objectif secret",
+      "min": 0,
+      "max": 3,
+      "section": "Objectifs",
+      "aide": "1 point chacun, trois au plus"
+    },
+    {
+      "id": "mecatol",
+      "type": "case",
+      "libelle": "Premier sur Mecatol Rex",
+      "points": 1,
+      "exclusive": true,
+      "facultatif": true,
+      "section": "Mecatol Rex",
+      "aide": "A retiré le jeton posé sur la planète en début de partie"
+    },
+    {
+      "id": "imperial",
+      "type": "compteur",
+      "libelle": "Points de la carte Impérial",
+      "unite": "un point de la carte Impérial",
+      "min": 0,
+      "max": 10,
+      "section": "Mecatol Rex",
+      "facultatif": true,
+      "aide": "1 point à chaque usage en contrôlant Mecatol Rex"
+    },
+    {
+      "id": "soutiens",
+      "type": "compteur",
+      "libelle": "Soutien pour le Trône",
+      "unite": "un Soutien pour le Trône",
+      "min": 0,
+      "max": 7,
+      "section": "Autres points",
+      "facultatif": true,
+      "aide": "Cartes reçues et encore devant vous, 1 point chacune"
+    },
+    {
+      "id": "autres",
+      "type": "compteur",
+      "libelle": "Lois, reliques et divers",
+      "unite": "un point divers",
+      "min": -3,
+      "max": 6,
+      "section": "Autres points",
+      "facultatif": true,
+      "aide": "Points gagnés moins points perdus"
+    },
+    {
+      "id": "initiative",
+      "type": "nombre",
+      "libelle": "Initiative",
+      "min": 0,
+      "max": 8,
+      "section": "Départage",
+      "facultatif": true,
+      "aide": "Plus petit numéro de vos cartes Stratégie, seulement en cas d'égalité"
+    }
+  ],
+  "score": {
+    "somme": [
+      "objectifs-1",
+      {
+        "produit": [
+          2,
+          "objectifs-2"
+        ]
+      },
+      "secrets",
+      "mecatol",
+      "imperial",
+      "soutiens",
+      "autres"
+    ]
+  },
+  "source": {
+    "titre": "Twilight Imperium Fourth Edition, Living Rules Reference 2.0, Fantasy Flight Games",
+    "url": "https://web.archive.org/web/2022id_/https://images-cdn.fantasyflightgames.com/filer_public/51/55/51552c7f-c05c-445b-84bf-4b073456d008/ti10_pok_living_rules_reference_20_web.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie archivée du guide de référence en anglais, avec l'extension Prophecy of Kings, complétée par le livret d'apprentissage. Le livret français n'a pas été trouvé en ligne, les termes français peuvent différer."
+  },
+  "remarques": [
+    "Ajustez les compteurs au fil de la partie : elle s'arrête dès que quelqu'un atteint 10 points, ou 14 avec l'autre face de la piste.",
+    "On ne dépasse jamais 10 points (ou 14) : un excédent affiché ici ne compte pas.",
+    "Égalité : la première personne dans l'ordre d'initiative l'emporte. Sans carte Stratégie en jeu, c'est la plus proche de l'Orateur dans le sens horaire, lui compris.",
+    "Si aucun objectif public ne peut plus être révélé, la partie s'arrête et le plus haut total gagne.",
+    "La boîte de base se joue de 3 à 6, l'extension Prophétie des Rois permet d'aller jusqu'à 8.",
+    "Les règles en alliance de l'extension Tonnerre hurlant ne sont pas couvertes."
+  ]
+}

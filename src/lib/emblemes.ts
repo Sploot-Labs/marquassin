@@ -228,10 +228,6 @@ export const emblemes: Record<string, [string, string]> = {
 	"les-hauts-fourneaux": [
 		"M24 24c5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 1-6 6-11z",
 		"M10 43V20l6-4V6h6v10h4V6h6v10l6 4v23zM5 43h38"
-	],
-	"revolver-noir": [
-		"",
-		""
 	]
 };
 /** Jeux dont le vrai logo et la vraie illustration sont dans src/visuels. */
@@ -645,6 +641,97 @@ export const visuels: Record<string, Visuel> = {
 		"logo": [
 			640,
 			316
+		],
+		"clair": true
+	},
+	"ark-nova": {
+		"logo": [
+			610,
+			360
+		],
+		"clair": true
+	},
+	"brass-birmingham": {
+		"logo": [
+			640,
+			191
+		],
+		"clair": true
+	},
+	"dune-imperium": {
+		"logo": [
+			640,
+			118
+		],
+		"clair": true
+	},
+	"dune-imperium-uprising": {
+		"logo": [
+			640,
+			187
+		],
+		"clair": true
+	},
+	"gloomhaven": {
+		"logo": [
+			640,
+			84
+		],
+		"clair": true
+	},
+	"guerre-de-l-anneau-2": {
+		"logo": [
+			640,
+			127
+		],
+		"clair": true
+	},
+	"pandemic-legacy-saison-1": {
+		"logo": [
+			640,
+			288
+		],
+		"clair": true
+	},
+	"small-world": {
+		"logo": [
+			640,
+			127
+		],
+		"clair": false
+	},
+	"star-wars-rebellion": {
+		"logo": [
+			640,
+			169
+		],
+		"clair": true
+	},
+	"sub-terra": {
+		"logo": [
+			417,
+			360
+		],
+		"clair": true
+	},
+	"sub-terra-2": {
+		"logo": [
+			410,
+			360
+		],
+		"clair": true
+	},
+	"terraforming-mars": {
+		"logo": [
+			640,
+			157
+		],
+		"clair": true
+	},
+	"twilight-imperium-4": {
+		"logo": [
+			640,
+			107
 		],
 		"clair": true
 	}

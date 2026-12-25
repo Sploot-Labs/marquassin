@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "guerre-de-l-anneau-2",
+  "version": 1,
+  "nom": "La Guerre de l'Anneau : deuxième édition",
+  "symbole": "tour",
+  "ambiance": "antiquite",
+  "motsCles": ["seigneur des anneaux","tolkien","terre du milieu","ares games","nuts","war of the ring","duel"],
+  "joueurs": {"min":2,"max":4},
+  "mode": "equipes",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"camp","type":"choix","libelle":"Camp","options":[{"valeur":0,"libelle":"Peuples Libres"},{"valeur":1,"libelle":"Ombre"}]},
+    {"id":"anneau","type":"case","libelle":"Anneau détruit","points":1,"exclusive":true,"facultatif":true,"section":"Victoire par l'Anneau","aide":"Pour les Peuples Libres, avec moins de 12 points de Corruption"},
+    {"id":"corruption","type":"case","libelle":"Porteurs de l'Anneau corrompus","points":1,"exclusive":true,"facultatif":true,"section":"Victoire par l'Anneau","aide":"Pour l'Ombre, dès 12 points de Corruption"},
+    {"id":"conquetes","type":"nombre","libelle":"Points de victoire","min":0,"max":30,"section":"Victoire militaire","aide":"1 par cité ennemie contrôlée, 2 par forteresse ennemie"}
+  ],
+  "score": "conquetes",
+  "victoires": [
+    {"libelle":"Porteurs de l'Anneau corrompus","valeur":"corruption"},
+    {"libelle":"Anneau détruit","valeur":"anneau"},
+    {"libelle":"Victoire militaire de l'Ombre","valeur":{"si":{"et":[{"compare":["camp","=",1]},{"compare":["conquetes",">=",10]}]},"alors":1,"sinon":0}},
+    {"libelle":"Victoire militaire des Peuples Libres","valeur":{"si":{"et":[{"compare":["camp","=",0]},{"compare":["conquetes",">=",4]}]},"alors":1,"sinon":0}}
+  ],
+  "source": {"titre":"La Guerre de l'Anneau, deuxième édition, livret de règles, Nuts! Publishing et Ares Games, mai 2025","url":"https://www.nutspublishing.com/eshop/doc/guerredelanneau/WOTR001-Rulebook-FR-Mai2025.pdf","consulteLe":"2026-12-25","remarque":"Livret français de l'éditeur. Extensions non prises en compte."},
+  "remarques": [
+    "L'Ombre gagne militairement avec 10 points de victoire, les Peuples Libres avec 4, à la vérification de fin de tour.",
+    "Une victoire par l'Anneau est immédiate et passe avant une victoire militaire.",
+    "Si les deux camps atteignent leur seuil au même tour, l'Ombre l'emporte."
+  ]
+}

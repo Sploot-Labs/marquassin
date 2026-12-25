@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "pandemic-legacy-saison-1",
+  "version": 1,
+  "nom": "Pandemic Legacy : saison 1",
+  "symbole": "goutte",
+  "ambiance": "metropole",
+  "motsCles": ["coopératif","campagne","legacy","pandémie","maladies","z-man","filosofia"],
+  "joueurs": {"min":2,"max":4},
+  "mode": "cooperatif",
+  "manches": 12,
+  "nomManche": "Mois",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"resultat","type":"choix","libelle":"Résultat du mois","aide":"Un mois perdu deux fois est passé, la campagne continue","options":[{"valeur":1,"libelle":"Gagné au premier essai"},{"valeur":2,"libelle":"Gagné au second essai"},{"valeur":0,"libelle":"Perdu deux fois"}]}
+  ],
+  "score": {"min":["resultat",1]},
+  "source": {"titre":"Pandemic Legacy saison 1, règles, Z-Man Games et Filosofia, 2015","url":"https://cdn.1j1ju.com/medias/d4/6c/fd-pandemic-legacy-saison-1-regle.pdf","consulteLe":"2026-12-25","remarque":"Livret français de l'éditeur, copie hébergée par 1jour-1jeu."},
+  "remarques": [
+    "Le total est le nombre de mois gagnés sur les douze de la campagne.",
+    "La manche 1 est janvier, la manche 12 est décembre."
+  ]
+}

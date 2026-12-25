@@ -58,9 +58,9 @@ Le décompte a été vérifié dans les livrets, dont l'adresse figure dans chaq
 - 7 Wonders, première édition et édition de 2020, 7 Wonders Duel, 7 Wonders Architects.
 - Trois feuilles libres : le plus haut gagne, le plus bas gagne, par équipes.
 
-Avec décompte aussi : 1754 La Conquête, 6 qui prend !, Abyss (Kraken et Leviathan compris), Agricola, Akropolis (Athena comprise), Carcassonne (Ponts, forteresses et bazars compris), Celestia, Challengers!, Collect!, Colorado, Concept, Courtisans, Destins, Dinosaur Island Rawr 'n Write, Dinosaur World, Dog Park, Esquissé ?, Hanabi, Harmonies (Crescendo compris), Imperial Steam, Les Hauts Fourneaux, Love Letter, Piña Coladice, Rummikub, Sabika, Salade 2 points, Small World of Warcraft, Space Aztecs, Suburbia, Symbiose, That's Not a Hat, UNO, Verdant et le labyrinthe en bois.
+Avec décompte aussi : 1754 La Conquête, 6 qui prend !, Abyss (Kraken et Leviathan compris), Agricola, Akropolis (Athena comprise), Ark Nova, Brass Birmingham, Carcassonne (Ponts, forteresses et bazars compris), Celestia, Challengers!, Collect!, Colorado, Concept, Courtisans, Destins, Dinosaur Island Rawr 'n Write, Dinosaur World, Dog Park, Dune Imperium, Dune Imperium Insurrection, Esquissé ?, La Guerre de l'Anneau (deuxième édition), Hanabi, Harmonies (Crescendo compris), Imperial Steam, Les Hauts Fourneaux, Love Letter, Piña Coladice, Rummikub, Sabika, Salade 2 points, Small World, Small World of Warcraft, Space Aztecs, Sub Terra, Sub Terra II, Suburbia, Symbiose, Terraforming Mars, That's Not a Hat, Twilight Imperium (quatrième édition), UNO, Verdant et le labyrinthe en bois.
 
-Sans points, une feuille simple compte les victoires ou les missions réussies : Black Stories, Bomb Busters, Caesar!, Jenga, Kronologic, Lucioles, Mr. Jack, Not Alone, Orages d'acier, Quoridor, Revolver Noir, Risk Star Wars, Sky Team, Stacking Chairs, Star Wars Villainous et Wonder Book.
+Sans points, une feuille simple compte les victoires ou les missions réussies : Black Stories, Bomb Busters, Caesar!, Gloomhaven, Jenga, Kronologic, Lucioles, Mr. Jack, Not Alone, Orages d'acier, Pandemic Legacy saison 1, Quoridor, Revolver Noir, Risk Star Wars, Sky Team, Stacking Chairs, Star Wars Rebellion, Star Wars Villainous et Wonder Book.
 
 Les réserves sont écrites dans la `remarque` de chaque source. Les plus importantes :
 
@@ -70,6 +70,11 @@ Les réserves sont écrites dans la `remarque` de chaque source. Les plus import
 - Rummikub : notice Lemada, pas la notice Parker. Le joker y vaut 25 en français et 30 en anglais.
 - Sabika, Colorado, Collect!, Verdant, Dog Park et Suburbia ont été lus en anglais : les termes de la boîte française peuvent différer.
 - Lucioles : le livret public ne dit pas ce que devient un chapitre raté.
+
+- Sub Terra II, Gloomhaven, Star Wars Rebellion et Twilight Imperium ont été lus en anglais, faute de livret français en ligne.
+- Dune Imperium Insurrection : le mode à six en équipes n'est pas calculé.
+
+Les dix premiers jeux du classement général de BoardGameGeek, relevé le 25 décembre 2026, sont tous fournis.
 
 Les livrets de Skyjo, Yahtzee et Skull King ne disent rien des égalités : la victoire y est partagée.
 

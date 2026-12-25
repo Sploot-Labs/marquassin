@@ -1,0 +1,80 @@
+[
+  {
+    "nom": "toutes les sources de points",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "objectifs-1": 3,
+          "objectifs-2": 2,
+          "secrets": 1,
+          "mecatol": true,
+          "soutiens": 1
+        }
+      },
+      "B": {
+        "0": {
+          "objectifs-1": 2,
+          "objectifs-2": 1,
+          "secrets": 2,
+          "imperial": 2,
+          "autres": -1
+        }
+      },
+      "C": {
+        "0": {
+          "objectifs-1": 4,
+          "objectifs-2": 0,
+          "secrets": 0
+        }
+      }
+    },
+    "totaux": {
+      "A": 10,
+      "B": 7,
+      "C": 4
+    },
+    "gagnants": [
+      "A"
+    ]
+  },
+  {
+    "nom": "égalité tranchée par l'initiative la plus basse",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "objectifs-1": 5,
+          "objectifs-2": 1,
+          "secrets": 2,
+          "initiative": 6
+        }
+      },
+      "B": {
+        "0": {
+          "objectifs-1": 4,
+          "objectifs-2": 2,
+          "secrets": 1,
+          "initiative": 2
+        }
+      },
+      "C": {
+        "0": {
+          "objectifs-1": 1,
+          "objectifs-2": 0,
+          "secrets": 3,
+          "autres": 1,
+          "initiative": 1
+        }
+      }
+    },
+    "totaux": {
+      "A": 9,
+      "B": 9,
+      "C": 5
+    },
+    "gagnants": [
+      "B"
+    ]
+  }
+]

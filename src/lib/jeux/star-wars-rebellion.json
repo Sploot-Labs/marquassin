@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "star-wars-rebellion",
+  "version": 1,
+  "nom": "Star Wars : Rébellion",
+  "symbole": "etoile",
+  "ambiance": "galaxie",
+  "motsCles": ["empire","rebelles","base rebelle","étoile de la mort","fantasy flight","asmodee","duel"],
+  "joueurs": {"min":2,"max":4},
+  "mode": "equipes",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"L'Empire prend la base rebelle, ou la réputation rejoint le temps"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Star Wars Rebellion, Learn to Play, Fantasy Flight Games, 2016","url":"https://cdn.1j1ju.com/medias/e5/7d/d0-star-wars-rebellion-rulebook.pdf","consulteLe":"2026-12-25","remarque":"Livret anglais de l'éditeur, copie hébergée par 1jour-1jeu. Le livret français n'a pas été trouvé."},
+  "remarques": [
+    "L'Empire gagne en conquérant le système de la base rebelle, ou en le détruisant avec une Étoile de la Mort.",
+    "L'Alliance rebelle gagne dès que les marqueurs de réputation et de temps sont sur la même case.",
+    "Le jeu ne donne pas de points : le total compte les parties gagnées."
+  ]
+}

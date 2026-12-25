@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "id": "sub-terra-2",
+  "version": 1,
+  "nom": "Sub Terra II : Au bord de l'enfer",
+  "symbole": "temple",
+  "ambiance": "antiquite",
+  "motsCles": [
+    "subterra",
+    "sub terra 2",
+    "inferno's edge",
+    "coopératif",
+    "volcan",
+    "temple",
+    "exploration",
+    "nuts publishing",
+    "inside the box"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 6
+  },
+  "mode": "cooperatif",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "artefact",
+      "type": "case",
+      "libelle": "Artefact sorti du temple",
+      "points": 1,
+      "facultatif": true,
+      "aide": "Un explorateur s'est échappé avec l'artefact"
+    },
+    {
+      "id": "perdus",
+      "type": "compteur",
+      "libelle": "Explorateurs perdus",
+      "unite": "un explorateur",
+      "min": 0,
+      "max": 6,
+      "aide": "Ceux qui n'ont pas survécu"
+    },
+    {
+      "id": "difficulte",
+      "type": "choix",
+      "libelle": "Difficulté",
+      "options": [
+        {
+          "valeur": 1,
+          "libelle": "Débutant"
+        },
+        {
+          "valeur": 2,
+          "libelle": "Normal"
+        },
+        {
+          "valeur": 3,
+          "libelle": "Avancé"
+        },
+        {
+          "valeur": 4,
+          "libelle": "Expert"
+        }
+      ],
+      "facultatif": true,
+      "aide": "Pour mémoire, ne compte pas dans le total"
+    }
+  ],
+  "score": {
+    "si": {
+      "compare": [
+        {
+          "siVide": [
+            "artefact",
+            0
+          ]
+        },
+        "=",
+        1
+      ]
+    },
+    "alors": {
+      "table": {
+        "valeur": "perdus",
+        "points": [
+          4,
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    "sinon": 0
+  },
+  "source": {
+    "titre": "Sub Terra II, Inferno's Edge, rulebook, Inside the Box Board Games, 2019",
+    "url": "https://c.tabletopia.com/games/sub-terra-ii-inferno-s-edge/rules/rules/en",
+    "consulteLe": "2026-12-25",
+    "remarque": "Livret anglais hébergé par Tabletopia, faute de livret français en ligne : les noms des rangs et des niveaux sont traduits ici."
+  },
+  "remarques": [
+    "Sans l'artefact, la partie est perdue et l'équipe est oubliée (0). Avec lui, le rang dépend des explorateurs perdus : légendaire (4) sans perte, or (3) pour un, argent (2) pour deux, bronze (1) à partir de trois.",
+    "Le livret donne des rangs, pas des points : les valeurs de 0 à 4 servent seulement à les classer.",
+    "L'extension L'Éveil de Typhaon, où un joueur affronte les autres, n'est pas prise en compte."
+  ]
+}

@@ -69,7 +69,7 @@
 	.illustree::after {
 		inset: 0;
 		height: auto;
-		background: radial-gradient(closest-side, var(--ardoise), transparent);
+		background: radial-gradient(60% 75%, var(--ardoise) 40%, transparent);
 		opacity: 0.75;
 		mask: none;
 	}
