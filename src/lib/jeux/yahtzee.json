@@ -1,0 +1,29 @@
+{
+  "format": 1, "id": "yahtzee", "version": 1, "nom": "Yahtzee", "symbole": "de",
+  "motsCles": ["dés", "yams", "yam's", "hasbro", "combinaisons"],
+  "joueurs": { "min": 2, "max": 10 }, "mode": "individuel", "manches": 1, "gagnant": "plus-haut",
+  "champs": [
+    { "id": "un", "type": "choix", "libelle": "Un", "section": "Section supérieure", "options": [{ "valeur": 0 }, { "valeur": 1 }, { "valeur": 2 }, { "valeur": 3 }, { "valeur": 4 }, { "valeur": 5 }] },
+    { "id": "deux", "type": "choix", "libelle": "Deux", "section": "Section supérieure", "options": [{ "valeur": 0 }, { "valeur": 2 }, { "valeur": 4 }, { "valeur": 6 }, { "valeur": 8 }, { "valeur": 10 }] },
+    { "id": "trois", "type": "choix", "libelle": "Trois", "section": "Section supérieure", "options": [{ "valeur": 0 }, { "valeur": 3 }, { "valeur": 6 }, { "valeur": 9 }, { "valeur": 12 }, { "valeur": 15 }] },
+    { "id": "quatre", "type": "choix", "libelle": "Quatre", "section": "Section supérieure", "options": [{ "valeur": 0 }, { "valeur": 4 }, { "valeur": 8 }, { "valeur": 12 }, { "valeur": 16 }, { "valeur": 20 }] },
+    { "id": "cinq", "type": "choix", "libelle": "Cinq", "section": "Section supérieure", "options": [{ "valeur": 0 }, { "valeur": 5 }, { "valeur": 10 }, { "valeur": 15 }, { "valeur": 20 }, { "valeur": 25 }] },
+    { "id": "six", "type": "choix", "libelle": "Six", "section": "Section supérieure", "options": [{ "valeur": 0 }, { "valeur": 6 }, { "valeur": 12 }, { "valeur": 18 }, { "valeur": 24 }, { "valeur": 30 }] },
+    { "id": "brelan", "type": "nombre", "libelle": "Brelan", "section": "Section inférieure", "min": 0, "max": 30, "aide": "3 dés identiques : total des 5 dés" },
+    { "id": "carre", "type": "nombre", "libelle": "Carré", "section": "Section inférieure", "min": 0, "max": 30, "aide": "4 dés identiques : total des 5 dés" },
+    { "id": "full", "type": "choix", "libelle": "Main pleine", "section": "Section inférieure", "options": [{ "valeur": 0 }, { "valeur": 25 }] },
+    { "id": "petite", "type": "choix", "libelle": "Petite suite", "section": "Section inférieure", "options": [{ "valeur": 0 }, { "valeur": 30 }] },
+    { "id": "grande", "type": "choix", "libelle": "Grande suite", "section": "Section inférieure", "options": [{ "valeur": 0 }, { "valeur": 40 }] },
+    { "id": "yahtzee", "type": "choix", "libelle": "Yahtzee", "section": "Section inférieure", "options": [{ "valeur": 0 }, { "valeur": 50 }] },
+    { "id": "chance", "type": "nombre", "libelle": "Chance", "section": "Section inférieure", "min": 5, "max": 30, "aide": "Total des 5 dés" },
+    { "id": "yahtzees", "type": "compteur", "libelle": "Yahtzee en plus", "unite": "un Yahtzee", "section": "Section inférieure", "min": 0, "max": 12, "facultatif": true, "aide": "100 points chacun, si la case Yahtzee vaut 50" }
+  ],
+  "calculs": [
+    { "id": "superieur", "libelle": "Section supérieure", "valeur": { "somme": ["un", "deux", "trois", "quatre", "cinq", "six"] } },
+    { "id": "bonus", "libelle": "Bonus à partir de 63", "valeur": { "paliers": { "valeur": "superieur", "seuils": [[63, 35]] } } },
+    { "id": "bonus-yahtzee", "libelle": "Bonus Yahtzee", "valeur": { "si": { "compare": [{ "siVide": ["yahtzee", 0] }, "=", 50] }, "alors": { "produit": [100, { "siVide": ["yahtzees", 0] }] }, "sinon": 0 } }
+  ],
+  "score": { "somme": ["superieur", "bonus", "brelan", "carre", "full", "petite", "grande", "yahtzee", "chance", "bonus-yahtzee"] },
+  "source": { "titre": "Règle Yahtzee C00950, Hasbro, 2014", "url": "https://consumercare.hasbro.com/api/download/00950_nl-be", "consulteLe": "2026-12-25", "remarque": "La version anglaise dit « over 63 », la française « 63 ou plus » : la seconde est retenue. La règle annonce 2 joueurs ou plus ; la limite de 10 est propre à cette feuille." },
+  "remarques": ["35 points de bonus à partir de 63 dans la section supérieure.", "La règle ne dit rien des égalités : la victoire est partagée ici."]
+}

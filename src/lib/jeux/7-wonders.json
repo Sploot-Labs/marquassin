@@ -1,0 +1,26 @@
+{
+  "format": 1, "id": "7-wonders", "version": 1, "nom": "7 Wonders (première édition)", "symbole": "temple",
+  "motsCles": ["cartes", "civilisation", "repos production", "merveille", "seven"],
+  "joueurs": { "min": 3, "max": 7 }, "mode": "individuel", "manches": 1, "gagnant": "plus-haut",
+  "departage": [{ "libelle": "Trésor", "valeur": "pieces", "sens": "plus-haut" }],
+  "champs": [
+    { "id": "merveille", "type": "nombre", "libelle": "Merveille", "min": 0, "max": 60 },
+    { "id": "pieces", "type": "nombre", "libelle": "Pièces du trésor", "min": 0, "max": 200, "aide": "Nombre de pièces : 1 point pour 3" },
+    { "id": "conflits", "type": "nombre", "libelle": "Conflits militaires", "min": -6, "max": 18, "aide": "Victoires moins défaites, peut être négatif" },
+    { "id": "bleues", "type": "nombre", "libelle": "Cartes bleues", "min": 0, "max": 100 },
+    { "id": "jaunes", "type": "nombre", "libelle": "Cartes jaunes", "min": 0, "max": 100 },
+    { "id": "violettes", "type": "nombre", "libelle": "Cartes violettes", "min": 0, "max": 100 },
+    { "id": "compas", "type": "compteur", "libelle": "Compas", "unite": "un compas", "section": "Cartes vertes", "min": 0, "max": 10 },
+    { "id": "roues", "type": "compteur", "libelle": "Roues", "unite": "une roue", "section": "Cartes vertes", "min": 0, "max": 10 },
+    { "id": "tablettes", "type": "compteur", "libelle": "Tablettes", "unite": "une tablette", "section": "Cartes vertes", "min": 0, "max": 10, "aide": "Un symbole au choix se compte là où il rapporte le plus" }
+  ],
+  "calculs": [
+    { "id": "tresor", "libelle": "Points du trésor", "valeur": { "quotient": ["pieces", 3] } },
+    { "id": "science", "libelle": "Points de science", "valeur": { "somme": [
+      { "produit": ["compas", "compas"] }, { "produit": ["roues", "roues"] }, { "produit": ["tablettes", "tablettes"] },
+      { "produit": [7, { "min": ["compas", "roues", "tablettes"] }] }] } }
+  ],
+  "score": { "somme": ["merveille", "tresor", "conflits", "bleues", "jaunes", "violettes", "science"] },
+  "source": { "titre": "Règle 7 Wonders, première édition, Repos Production", "url": "https://upinfo.univ-cotedazur.fr/assets/s1/travail-etude-recherche/7wonders-regles.pdf", "consulteLe": "2026-12-25", "remarque": "L'édition de 2020 n'a pas pu être vérifiée. Copie de la règle hébergée par une université." },
+  "remarques": ["Égalité : le plus gros trésor l'emporte, puis la victoire est partagée."]
+}

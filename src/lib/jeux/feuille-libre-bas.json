@@ -1,0 +1,7 @@
+{
+  "format": 1, "id": "feuille-libre-bas", "version": 1, "nom": "Feuille libre, le plus bas gagne", "symbole": "crayon",
+  "motsCles": ["générique", "libre", "simple", "tous les jeux", "plus bas"],
+  "joueurs": { "min": 1, "max": 12 }, "mode": "individuel", "manches": null, "gagnant": "plus-bas",
+  "champs": [{ "id": "points", "type": "nombre", "libelle": "Points", "min": -99999, "max": 99999 }],
+  "score": "points"
+}

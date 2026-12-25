@@ -1,0 +1,590 @@
+import { createHash, randomBytes } from 'node:crypto';
+import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
+import {
+	generateAuthenticationOptions,
+	generateRegistrationOptions,
+	verifyAuthenticationResponse,
+	verifyRegistrationResponse,
+	type AuthenticationResponseJSON,
+	type AuthenticatorTransport,
+	type RegistrationResponseJSON
+} from '@simplewebauthn/server';
+import { fusionner } from '../src/lib/moteur/fusion.ts';
+import { lireDocument, objet } from '../src/lib/moteur/lecture.ts';
+import { ligue, statistiques } from '../src/lib/moteur/stats.ts';
+import type { Documents, Partage, Partie, TypeDocument } from '../src/lib/moteur/types.ts';
+import { transaction } from './base.ts';
+
+export interface Config {
+	/** Adresse publique du site, par exemple https://scores.exemple.fr */
+	origine: string;
+}
+export interface Requete {
+	methode: string;
+	/** Chemin après /api, par exemple /synchro. */
+	chemin: string;
+	corps?: unknown;
+	session?: string;
+	/** En-tête Origin. */
+	origine?: string;
+	ip: string;
+}
+export interface Reponse {
+	statut: number;
+	corps: unknown;
+	/** Nouvelle session, ou `null` pour l'effacer. */
+	session?: string | null;
+}
+
+class Refus extends Error {
+	statut: number;
+	constructor(statut: number, message: string) {
+		super(message);
+		this.statut = statut;
+	}
+}
+
+const JOUR = 86_400_000;
+export const DUREE_SESSION = 180 * JOUR;
+const DUREE_INVITATION = 7 * JOUR;
+const LOT = 200;
+const DOCUMENTS_MAX = 20_000;
+const TAILLE_DOCUMENT = 1_000_000;
+const TYPES = new Set(['partie', 'joueur', 'feuille']);
+
+const empreinte = (s: string) => createHash('sha256').update(s).digest('hex');
+const nouvelId = () => randomBytes(16).toString('hex');
+/* Sans I, L, O ni U : un code se recopie à la main sans erreur. */
+const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const code = (n: number) => Array.from(randomBytes(n), (o) => ALPHABET[o % 32]).join('');
+const nettoyer = (c: string) =>
+	c.toUpperCase().replace(/[^0-9A-Z]/g, '').replaceAll('O', '0').replace(/[IL]/g, '1');
+
+interface Ligne {
+	type: TypeDocument;
+	id: string;
+	portee: string;
+	auteur: string;
+	contenu: string;
+	seq: number;
+}
+
+export function creerApi(base: DatabaseSync, config: Config, maintenant: () => number = Date.now) {
+	const rpID = new URL(config.origine).hostname;
+	const un = <T>(sql: string, ...p: SQLInputValue[]) => base.prepare(sql).get(...p) as T | undefined;
+	const tous = <T>(sql: string, ...p: SQLInputValue[]) => base.prepare(sql).all(...p) as T[];
+	const faire = (sql: string, ...p: SQLInputValue[]) => base.prepare(sql).run(...p);
+
+	/* Freins par adresse : ils protègent la connexion et les codes d'invitation. */
+	const essais = new Map<string, { n: number; jusqua: number }>();
+	function freiner(cle: string, max: number) {
+		const t = maintenant();
+		if (essais.size > 10_000) for (const [k, e] of essais) if (e.jusqua < t) essais.delete(k);
+		const e = essais.get(cle);
+		if (!e || e.jusqua < t) essais.set(cle, { n: 1, jusqua: t + 60_000 });
+		else if (++e.n > max) throw new Refus(429, 'Trop de tentatives. Attendez une minute, puis réessayez.');
+	}
+
+	const texte = (d: unknown, cle: string, max: number, message: string): string => {
+		const v = objet(d) ? d[cle] : undefined;
+		const t = typeof v === 'string' ? v.trim() : '';
+		if (!t || t.length > max) throw new Refus(400, message);
+		return t;
+	};
+
+	function ouvrirSession(compte: string): string {
+		const jeton = randomBytes(32).toString('base64url');
+		faire('DELETE FROM sessions WHERE expire_le < ?', maintenant());
+		faire('INSERT INTO sessions VALUES (?, ?, ?)', empreinte(jeton), compte, maintenant() + DUREE_SESSION);
+		return jeton;
+	}
+	function nouveauSecours(compte: string): string {
+		const c = code(24);
+		faire(
+			'INSERT INTO secours VALUES (?, ?) ON CONFLICT (compte) DO UPDATE SET empreinte = excluded.empreinte',
+			compte,
+			empreinte(c)
+		);
+		return c.match(/.{4}/g)!.join('-');
+	}
+	function noterDefi(defi: string, usage: string, compte: string | null, nom: string | null): string {
+		faire('DELETE FROM defis WHERE expire_le < ?', maintenant());
+		const id = nouvelId();
+		faire('INSERT INTO defis VALUES (?, ?, ?, ?, ?, ?)', id, defi, usage, compte, nom, maintenant() + 5 * 60_000);
+		return id;
+	}
+	/** Un défi ne sert qu'une fois. */
+	function prendreDefi(d: unknown, usage: string) {
+		const id = texte(d, 'defi', 64, 'Demande incomplète.');
+		const x = un<{ defi: string; compte: string | null; nom: string | null; expire_le: number }>(
+			'DELETE FROM defis WHERE id = ? AND usage = ? RETURNING *',
+			id,
+			usage
+		);
+		if (!x || x.expire_le < maintenant()) throw new Refus(400, 'La demande a expiré. Recommencez.');
+		return x;
+	}
+	const moi = (compte: string) => ({
+		compte: un('SELECT id, nom FROM comptes WHERE id = ?', compte),
+		groupes: tous(
+			'SELECT g.id, g.nom, m.role FROM groupes g JOIN membres m ON m.groupe = g.id WHERE m.compte = ? ORDER BY g.nom',
+			compte
+		)
+	});
+	const role = (groupe: string, compte: string) =>
+		un<{ role: string }>('SELECT role FROM membres WHERE groupe = ? AND compte = ?', groupe, compte)?.role;
+	function exiger(groupe: string, compte: string, admin = false) {
+		const r = role(groupe, compte);
+		/* Même réponse pour un groupe absent et un groupe interdit. */
+		if (!r) throw new Refus(404, "Ce groupe n'existe pas, ou vous n'en faites pas partie.");
+		if (admin && r !== 'admin') throw new Refus(403, "Seul un responsable du groupe peut faire cela.");
+	}
+
+	/* Documents */
+
+	const suivante = () => un<{ n: number }>('UPDATE sequence SET n = n + 1 RETURNING n')!.n;
+	const portee = (p: Partage) => (p.type === 'appareil' ? null : `${p.type}:${p.id}`);
+	const accessible = (p: string | null, compte: string) =>
+		p !== null &&
+		(p === `compte:${compte}` || (p.startsWith('groupe:') && Boolean(role(p.slice(7), compte))));
+
+	function retirer(l: Ligne) {
+		faire('DELETE FROM documents WHERE type = ? AND id = ?', l.type, l.id);
+		faire('INSERT OR REPLACE INTO retraits VALUES (?, ?, ?, ?)', l.portee, l.type, l.id, suivante());
+	}
+
+	interface Refuse {
+		type: string;
+		id: string;
+		raison: string;
+		contenu?: unknown;
+	}
+	function recevoirDocument(compte: string, d: unknown): Refuse | null {
+		const type = objet(d) ? (d.type as TypeDocument) : null;
+		const brut = objet(d) ? d.contenu : null;
+		const id = objet(brut) && typeof brut.id === 'string' ? brut.id.slice(0, 64) : '';
+		const refus = (raison: string, contenu?: unknown) => ({ type: String(type), id, raison, contenu });
+		if (!type || !TYPES.has(type) || !objet(brut)) return refus('Format inattendu.');
+		const present = un<Ligne>('SELECT * FROM documents WHERE type = ? AND id = ?', type, id);
+		if (present && !accessible(present.portee, compte)) return refus('Accès refusé.');
+		if (JSON.stringify(brut).length > TAILLE_DOCUMENT) return refus('Document trop volumineux.');
+
+		let doc: Documents[TypeDocument];
+		if (typeof brut.supprimeLe === 'number') {
+			if (!present) return null;
+			const contenu = JSON.parse(present.contenu) as Documents[TypeDocument];
+			const groupe = present.portee.startsWith('groupe:') ? present.portee.slice(7) : null;
+			if (groupe && present.auteur !== compte && role(groupe, compte) !== 'admin')
+				return refus("Seuls l'auteur et les responsables du groupe peuvent supprimer.", contenu);
+			const t = maintenant();
+			doc = {
+				id,
+				partage: contenu.partage,
+				creeLe: contenu.creeLe,
+				modifieLe: t,
+				supprimeLe: t
+			} as Documents[TypeDocument];
+		} else {
+			const l = lireDocument(type, brut);
+			if (!l.ok) return refus(l.message);
+			doc = l.valeur;
+			/* Une horloge très en avance gagnerait toutes les fusions à venir. */
+			if (doc.modifieLe > maintenant() + JOUR) return refus("L'heure de cet appareil est fausse. Réglez-la, puis réessayez.");
+			if (present) doc = fusionner(type, JSON.parse(present.contenu), doc);
+		}
+		const p = portee(doc.partage);
+		if (p === null || !accessible(p, compte)) return refus('Accès refusé.');
+		if (!present) {
+			const { n } = un<{ n: number }>('SELECT count(*) AS n FROM documents WHERE portee = ?', p)!;
+			if (n >= DOCUMENTS_MAX) return refus('Limite de documents atteinte.');
+		}
+		const contenu = JSON.stringify(doc);
+		if (present?.contenu === contenu) return null;
+		if (present && present.portee !== p)
+			faire('INSERT OR REPLACE INTO retraits VALUES (?, ?, ?, ?)', present.portee, type, id, suivante());
+		faire(
+			`INSERT INTO documents VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (type, id) DO UPDATE
+			 SET portee = excluded.portee, contenu = excluded.contenu, supprime = excluded.supprime, seq = excluded.seq`,
+			type,
+			id,
+			p,
+			compte,
+			contenu,
+			doc.supprimeLe ? 1 : 0,
+			suivante()
+		);
+		return null;
+	}
+
+	function synchroniser(compte: string, corps: unknown) {
+		if (!objet(corps)) throw new Refus(400, 'Demande incomplète.');
+		const documents = Array.isArray(corps.documents) ? corps.documents : [];
+		const retraits = Array.isArray(corps.retraits) ? corps.retraits : [];
+		const depuis = objet(corps.depuis) ? corps.depuis : {};
+		if (documents.length > LOT || retraits.length > LOT) throw new Refus(413, 'Trop de documents à la fois.');
+
+		return transaction(base, () => {
+			const refuses = documents.map((d) => recevoirDocument(compte, d)).filter((r) => r !== null);
+			for (const r of retraits) {
+				if (!objet(r)) continue;
+				const l = un<Ligne>('SELECT * FROM documents WHERE type = ? AND id = ?', String(r.type), String(r.id));
+				if (l?.portee === `compte:${compte}`) retirer(l);
+			}
+			const { groupes, compte: identite } = moi(compte) as { groupes: { id: string }[]; compte: unknown };
+			const recus: { type: string; contenu: unknown }[] = [];
+			const partis: { type: string; id: string; portee: string }[] = [];
+			const curseurs: Record<string, number> = {};
+			let encore = false;
+			for (const p of [`compte:${compte}`, ...groupes.map((g) => `groupe:${g.id}`)]) {
+				const brut = Object.hasOwn(depuis, p) ? depuis[p] : 0;
+				let seq = typeof brut === 'number' && Number.isSafeInteger(brut) ? brut : 0;
+				const place = LOT - recus.length;
+				if (place <= 0) {
+					encore = true;
+					curseurs[p] = seq;
+					continue;
+				}
+				const lignes = tous<Ligne>(
+					'SELECT * FROM documents WHERE portee = ? AND seq > ? ORDER BY seq LIMIT ?',
+					p,
+					seq,
+					place
+				);
+				const fini = lignes.length < place;
+				encore ||= !fini;
+				const borne = fini ? Number.MAX_SAFE_INTEGER : lignes.at(-1)!.seq;
+				for (const l of lignes) {
+					recus.push({ type: l.type, contenu: JSON.parse(l.contenu) });
+					seq = Math.max(seq, l.seq);
+				}
+				for (const r of tous<{ type: string; id: string; seq: number }>(
+					'SELECT * FROM retraits WHERE portee = ? AND seq > ? AND seq <= ? ORDER BY seq',
+					p,
+					typeof brut === 'number' ? brut : 0,
+					borne
+				)) {
+					partis.push({ type: r.type, id: r.id, portee: p });
+					seq = Math.max(seq, r.seq);
+				}
+				curseurs[p] = seq;
+			}
+			return { compte: identite, groupes, documents: recus, retraits: partis, curseurs, encore, refuses };
+		});
+	}
+
+	function partiesDuGroupe(groupe: string): Partie[] {
+		return tous<{ contenu: string }>(
+			"SELECT contenu FROM documents WHERE portee = ? AND type = 'partie' AND supprime = 0",
+			`groupe:${groupe}`
+		).map((l) => JSON.parse(l.contenu) as Partie);
+	}
+
+	/* Routes */
+
+	type Traitement = (r: Requete, compte: string, p: string[]) => unknown;
+	const publiques: Record<string, (r: Requete) => unknown> = {
+		'GET /etat': () => ({ ok: true }),
+
+		'POST /inscription': async (r) => {
+			freiner(`auth:${r.ip}`, 30);
+			const nom = texte(r.corps, 'nom', 40, 'Écrivez un nom de 40 caractères au plus.');
+			const compte = nouvelId();
+			const options = await optionsCle(compte, nom);
+			return { defi: noterDefi(options.challenge, 'inscription', compte, nom), options };
+		},
+		'POST /inscription/verifier': async (r) => {
+			freiner(`auth:${r.ip}`, 30);
+			const d = prendreDefi(r.corps, 'inscription');
+			const cle = await verifierCle(r.corps, d.defi);
+			return transaction(base, () => {
+				faire('INSERT INTO comptes VALUES (?, ?, ?)', d.compte, d.nom, maintenant());
+				garderCle(d.compte!, cle);
+				const secours = nouveauSecours(d.compte!);
+				return { session: ouvrirSession(d.compte!), corps: { ...moi(d.compte!), secours } };
+			});
+		},
+		'POST /connexion': async (r) => {
+			freiner(`auth:${r.ip}`, 30);
+			const options = await generateAuthenticationOptions({ rpID, userVerification: 'required' });
+			return { defi: noterDefi(options.challenge, 'connexion', null, null), options };
+		},
+		'POST /connexion/verifier': async (r) => {
+			freiner(`auth:${r.ip}`, 30);
+			const d = prendreDefi(r.corps, 'connexion');
+			const response = (r.corps as { reponse: AuthenticationResponseJSON }).reponse;
+			const cle = un<{ id: string; compte: string; publique: Uint8Array; compteur: number }>(
+				'SELECT * FROM cles WHERE id = ?',
+				String(response?.id)
+			);
+			if (!cle) throw new Refus(401, "Cette clé n'est plus reconnue. Utilisez votre code de secours.");
+			const v = await verifyAuthenticationResponse({
+				response,
+				expectedChallenge: d.defi,
+				expectedOrigin: config.origine,
+				expectedRPID: rpID,
+				credential: { id: cle.id, publicKey: new Uint8Array(cle.publique), counter: cle.compteur }
+			}).catch(() => null);
+			if (!v?.verified) throw new Refus(401, "La clé d'accès n'a pas été acceptée. Réessayez.");
+			faire('UPDATE cles SET compteur = ? WHERE id = ?', v.authenticationInfo.newCounter, cle.id);
+			return { session: ouvrirSession(cle.compte), corps: moi(cle.compte) };
+		},
+		'POST /connexion/secours': (r) => {
+			freiner(`secours:${r.ip}`, 10);
+			const c = nettoyer(texte(r.corps, 'code', 60, 'Écrivez votre code de secours.'));
+			return transaction(base, () => {
+				/* Le code sert une fois : un nouveau le remplace aussitôt. */
+				const x = un<{ compte: string }>('DELETE FROM secours WHERE empreinte = ? RETURNING compte', empreinte(c));
+				if (!x) throw new Refus(401, "Ce code n'est pas reconnu. Vérifiez-le, puis réessayez.");
+				const secours = nouveauSecours(x.compte);
+				return { session: ouvrirSession(x.compte), corps: { ...moi(x.compte), secours } };
+			});
+		}
+	};
+
+	async function optionsCle(compte: string, nom: string) {
+		const deja = tous<{ id: string }>('SELECT id FROM cles WHERE compte = ?', compte);
+		return generateRegistrationOptions({
+			rpName: 'Ardoise',
+			rpID,
+			userID: new TextEncoder().encode(compte),
+			userName: nom,
+			attestationType: 'none',
+			excludeCredentials: deja,
+			authenticatorSelection: { residentKey: 'required', userVerification: 'required' }
+		});
+	}
+	async function verifierCle(corps: unknown, defi: string) {
+		const v = await verifyRegistrationResponse({
+			response: (corps as { reponse: RegistrationResponseJSON }).reponse,
+			expectedChallenge: defi,
+			expectedOrigin: config.origine,
+			expectedRPID: rpID
+		}).catch(() => null);
+		if (!v?.verified) throw new Refus(400, "La clé d'accès n'a pas pu être créée. Réessayez.");
+		return v.registrationInfo.credential;
+	}
+	function garderCle(
+		compte: string,
+		c: { id: string; publicKey: Uint8Array; counter: number; transports?: AuthenticatorTransport[] }
+	) {
+		faire(
+			'INSERT INTO cles VALUES (?, ?, ?, ?, ?, ?)',
+			c.id,
+			compte,
+			c.publicKey,
+			c.counter,
+			JSON.stringify(c.transports ?? []),
+			maintenant()
+		);
+	}
+
+	const privees: [string, RegExp, Traitement][] = [
+		['GET', /^\/moi$/, (_, c) => moi(c)],
+		[
+			'POST',
+			/^\/deconnexion$/,
+			(r) => {
+				faire('DELETE FROM sessions WHERE empreinte = ?', empreinte(r.session!));
+				return { session: null, corps: { ok: true } };
+			}
+		],
+		[
+			'POST',
+			/^\/cles$/,
+			async (_, c) => {
+				const { nom } = un<{ nom: string }>('SELECT nom FROM comptes WHERE id = ?', c)!;
+				const options = await optionsCle(c, nom);
+				return { defi: noterDefi(options.challenge, 'cle', c, null), options };
+			}
+		],
+		[
+			'POST',
+			/^\/cles\/verifier$/,
+			async (r, c) => {
+				const d = prendreDefi(r.corps, 'cle');
+				if (d.compte !== c) throw new Refus(400, 'La demande a expiré. Recommencez.');
+				garderCle(c, await verifierCle(r.corps, d.defi));
+				return { ok: true };
+			}
+		],
+		['POST', /^\/secours$/, (_, c) => ({ secours: nouveauSecours(c) })],
+		[
+			'GET',
+			/^\/compte\/export$/,
+			(_, c) => ({
+				...moi(c),
+				documents: tous<Ligne>("SELECT * FROM documents WHERE portee = ? OR auteur = ?", `compte:${c}`, c).map(
+					(l) => ({ type: l.type, portee: l.portee, contenu: JSON.parse(l.contenu) as unknown })
+				)
+			})
+		],
+		[
+			'DELETE',
+			/^\/compte$/,
+			(_, c) =>
+				transaction(base, () => {
+					for (const g of tous<{ groupe: string }>('SELECT groupe FROM membres WHERE compte = ?', c))
+						quitter(g.groupe, c);
+					faire('DELETE FROM documents WHERE portee = ?', `compte:${c}`);
+					faire('DELETE FROM retraits WHERE portee = ?', `compte:${c}`);
+					faire("UPDATE documents SET auteur = '' WHERE auteur = ?", c);
+					faire('DELETE FROM comptes WHERE id = ?', c);
+					return { session: null, corps: { ok: true } };
+				})
+		],
+		['POST', /^\/synchro$/, (r, c) => synchroniser(c, r.corps)],
+		[
+			'POST',
+			/^\/groupes$/,
+			(r, c) => {
+				const nom = texte(r.corps, 'nom', 40, 'Écrivez un nom de 40 caractères au plus.');
+				if (moi(c).groupes.length >= 20) throw new Refus(400, 'Vous avez déjà 20 groupes.');
+				const id = nouvelId();
+				return transaction(base, () => {
+					faire('INSERT INTO groupes VALUES (?, ?, ?)', id, nom, maintenant());
+					faire("INSERT INTO membres VALUES (?, ?, 'admin', ?)", id, c, maintenant());
+					return { id, groupes: moi(c).groupes };
+				});
+			}
+		],
+		[
+			'GET',
+			/^\/groupes\/([0-9a-f]{32})$/,
+			(_, c, [g]) => {
+				exiger(g!, c);
+				const liees = tous<{ id: string; nom: string }>(
+					`SELECT id, nom FROM groupes WHERE id IN
+					 (SELECT b FROM liens WHERE a = ? UNION SELECT a FROM liens WHERE b = ?) ORDER BY nom`,
+					g!,
+					g!
+				);
+				const groupe = un<{ id: string; nom: string }>('SELECT id, nom FROM groupes WHERE id = ?', g!)!;
+				const s = statistiques(partiesDuGroupe(g!));
+				return {
+					groupe: { ...groupe, role: role(g!, c) },
+					membres: tous(
+						'SELECT c.id, c.nom, m.role FROM membres m JOIN comptes c ON c.id = m.compte WHERE m.groupe = ? ORDER BY m.depuis',
+						g!
+					),
+					familles: liees,
+					classement: s,
+					ligue: liees.length
+						? ligue([groupe, ...liees].map((x) => ({ id: x.id, parties: partiesDuGroupe(x.id) })))
+						: null
+				};
+			}
+		],
+		[
+			'POST',
+			/^\/groupes\/([0-9a-f]{32})\/invitations$/,
+			(r, c, [g]) => {
+				const usage = objet(r.corps) && r.corps.usage === 'ligue' ? 'ligue' : 'membre';
+				exiger(g!, c, true);
+				faire('DELETE FROM invitations WHERE expire_le < ?', maintenant());
+				const x = code(12);
+				faire('INSERT INTO invitations VALUES (?, ?, ?, ?)', empreinte(x), usage, g!, maintenant() + DUREE_INVITATION);
+				return { code: x.match(/.{4}/g)!.join('-'), expireLe: maintenant() + DUREE_INVITATION };
+			}
+		],
+		[
+			'POST',
+			/^\/invitations\/lire$/,
+			(r, _) => {
+				freiner(`code:${r.ip}`, 20);
+				const i = invitation(r.corps);
+				return { usage: i.usage, groupe: i.nom };
+			}
+		],
+		[
+			'POST',
+			/^\/invitations\/accepter$/,
+			(r, c) => {
+				freiner(`code:${r.ip}`, 20);
+				const i = invitation(r.corps);
+				if (i.usage === 'membre') {
+					if (moi(c).groupes.length >= 20) throw new Refus(400, 'Vous avez déjà 20 groupes.');
+					faire("INSERT OR IGNORE INTO membres VALUES (?, ?, 'membre', ?)", i.groupe, c, maintenant());
+					return { groupe: i.groupe, groupes: moi(c).groupes };
+				}
+				const avec = texte(r.corps, 'avec', 32, 'Choisissez le groupe à relier.');
+				exiger(avec, c, true);
+				if (avec === i.groupe) throw new Refus(400, 'Un groupe ne peut pas se comparer à lui-même.');
+				const [a, b] = [avec, i.groupe].sort();
+				faire('INSERT OR IGNORE INTO liens VALUES (?, ?, ?)', a!, b!, maintenant());
+				return { groupe: avec, groupes: moi(c).groupes };
+			}
+		],
+		[
+			'DELETE',
+			/^\/groupes\/([0-9a-f]{32})\/familles\/([0-9a-f]{32})$/,
+			(_, c, [g, autre]) => {
+				exiger(g!, c, true);
+				const [a, b] = [g!, autre!].sort();
+				faire('DELETE FROM liens WHERE a = ? AND b = ?', a!, b!);
+				return { ok: true };
+			}
+		],
+		[
+			'DELETE',
+			/^\/groupes\/([0-9a-f]{32})\/membres\/([0-9a-f]{32})$/,
+			(_, c, [g, qui]) => {
+				exiger(g!, c, qui !== c);
+				transaction(base, () => quitter(g!, qui!));
+				return { groupes: moi(c).groupes };
+			}
+		]
+	];
+
+	function invitation(d: unknown) {
+		const c = nettoyer(texte(d, 'code', 40, "Écrivez le code d'invitation."));
+		const i = un<{ usage: string; groupe: string; nom: string }>(
+			`SELECT i.usage, i.groupe, g.nom FROM invitations i JOIN groupes g ON g.id = i.groupe
+			 WHERE i.empreinte = ? AND i.expire_le > ?`,
+			empreinte(c),
+			maintenant()
+		);
+		if (!i) throw new Refus(404, "Ce code n'existe pas ou a expiré. Demandez-en un nouveau.");
+		return i;
+	}
+
+	/** Le dernier membre emporte le groupe ; sinon il reste toujours un responsable. */
+	function quitter(g: string, c: string) {
+		faire('DELETE FROM membres WHERE groupe = ? AND compte = ?', g, c);
+		const premier = un<{ compte: string }>(
+			"SELECT compte FROM membres WHERE groupe = ? ORDER BY role = 'admin' DESC, depuis LIMIT 1",
+			g
+		);
+		if (!premier) {
+			faire('DELETE FROM documents WHERE portee = ?', `groupe:${g}`);
+			faire('DELETE FROM retraits WHERE portee = ?', `groupe:${g}`);
+			faire('DELETE FROM groupes WHERE id = ?', g);
+		} else faire("UPDATE membres SET role = 'admin' WHERE groupe = ? AND compte = ?", g, premier.compte);
+	}
+
+	return async function traiter(r: Requete): Promise<Reponse> {
+		try {
+			/* Le navigateur envoie toujours Origin sur une écriture : on refuse les autres sites. */
+			if (r.methode !== 'GET' && r.origine !== config.origine) throw new Refus(403, 'Origine refusée.');
+			let rendu: unknown;
+			const publique = publiques[`${r.methode} ${r.chemin}`];
+			if (publique) rendu = await publique(r);
+			else {
+				const route = privees.find(([m, x]) => m === r.methode && x.test(r.chemin));
+				if (!route) throw new Refus(404, 'Adresse inconnue.');
+				const s = r.session
+					? un<{ compte: string }>('SELECT compte FROM sessions WHERE empreinte = ? AND expire_le > ?', empreinte(r.session), maintenant())
+					: undefined;
+				if (!s) throw new Refus(401, 'Votre session a expiré. Reconnectez-vous.');
+				freiner(`compte:${s.compte}`, 300);
+				rendu = await route[2](r, s.compte, route[1].exec(r.chemin)!.slice(1));
+			}
+			if (objet(rendu) && 'session' in rendu)
+				return { statut: 200, corps: rendu.corps, session: rendu.session as string | null };
+			return { statut: 200, corps: rendu };
+		} catch (e) {
+			if (e instanceof Refus) return { statut: e.statut, corps: { message: e.message } };
+			console.error(e);
+			return { statut: 500, corps: { message: 'Le serveur a rencontré une erreur. Réessayez plus tard.' } };
+		}
+	};
+}

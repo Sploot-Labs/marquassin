@@ -1,0 +1,160 @@
+/** Sert le site construit et l'API de comptes. Aucune dépendance de serveur web. */
+import { createReadStream, mkdirSync, statSync } from 'node:fs';
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
+import { creerApi, DUREE_SESSION } from './api.ts';
+import { ouvrirBase } from './base.ts';
+
+const env = process.env;
+const port = Number(env.PORT ?? 4173);
+const origine = env.ORIGINE ?? `http://localhost:${port}`;
+/** Sous-dossier public, par exemple /scores. Vide à la racine d'un domaine. */
+const prefixe = (env.SOUS_DOSSIER ?? '').replace(/\/$/, '');
+const site = resolve(env.SITE ?? join(import.meta.dirname, '../build'));
+const demandee = env.BASE_DONNEES ?? join(import.meta.dirname, '../donnees/ardoise.db');
+const chemin = demandee === ':memory:' ? demandee : resolve(demandee);
+const securise = origine.startsWith('https:');
+/* Le préfixe __Host- exige HTTPS. */
+const COOKIE = securise ? '__Host-session' : 'session';
+const CORPS_MAX = 20_000_000;
+
+if (chemin !== ':memory:') mkdirSync(dirname(chemin), { recursive: true });
+const base = ouvrirBase(chemin);
+const api = creerApi(base, { origine });
+
+const TYPES: Record<string, string> = {
+	'.html': 'text/html; charset=utf-8',
+	'.js': 'text/javascript; charset=utf-8',
+	'.css': 'text/css; charset=utf-8',
+	'.json': 'application/json; charset=utf-8',
+	'.webmanifest': 'application/manifest+json; charset=utf-8',
+	'.svg': 'image/svg+xml',
+	'.png': 'image/png',
+	'.woff2': 'font/woff2',
+	'.txt': 'text/plain; charset=utf-8'
+};
+const COMMUNS: Record<string, string> = {
+	'X-Content-Type-Options': 'nosniff',
+	'Referrer-Policy': 'no-referrer',
+	'Content-Security-Policy': "frame-ancestors 'none'",
+	'Cross-Origin-Opener-Policy': 'same-origin',
+	'Permissions-Policy': 'geolocation=(), microphone=(), camera=()',
+	...(securise ? { 'Strict-Transport-Security': 'max-age=31536000' } : {})
+};
+
+function fichier(p: string) {
+	try {
+		const s = statSync(p);
+		return s.isFile() ? s : null;
+	} catch {
+		return null;
+	}
+}
+
+function servir(req: IncomingMessage, res: ServerResponse, voie: string) {
+	if (req.method !== 'GET' && req.method !== 'HEAD') return void res.writeHead(405, COMMUNS).end();
+	let cible: string;
+	try {
+		cible = normalize(join(site, decodeURIComponent(voie)));
+	} catch {
+		return void res.writeHead(400, COMMUNS).end();
+	}
+	if ((cible !== site && !cible.startsWith(site + sep)) || cible.includes('\0'))
+		return void res.writeHead(404, COMMUNS).end();
+	let statut = 200;
+	if (voie.endsWith('/')) cible = join(cible, 'index.html');
+	else if (!fichier(cible) && fichier(join(cible, 'index.html')))
+		return void res.writeHead(308, { ...COMMUNS, Location: `${prefixe}${voie}/` }).end();
+	if (!fichier(cible)) {
+		statut = 404;
+		cible = join(site, '404.html');
+		if (!fichier(cible)) return void res.writeHead(404, COMMUNS).end('Page introuvable');
+	}
+	const ext = extname(cible);
+	const accepte = String(req.headers['accept-encoding'] ?? '');
+	const encodage = (['br', 'gzip'] as const).find(
+		(e) => accepte.includes(e) && fichier(`${cible}.${e === 'gzip' ? 'gz' : e}`)
+	);
+	const envoye = encodage ? `${cible}.${encodage === 'gzip' ? 'gz' : encodage}` : cible;
+	const s = fichier(envoye)!;
+	const etag = `W/"${s.size.toString(36)}-${Math.trunc(s.mtimeMs).toString(36)}"`;
+	const entetes: Record<string, string | number> = {
+		...COMMUNS,
+		'Content-Type': TYPES[ext] ?? 'application/octet-stream',
+		'Cache-Control': voie.includes('/immutable/') ? 'public, max-age=31536000, immutable' : 'no-cache',
+		ETag: etag,
+		Vary: 'Accept-Encoding',
+		...(encodage ? { 'Content-Encoding': encodage } : {})
+	};
+	if (statut === 200 && req.headers['if-none-match'] === etag) return void res.writeHead(304, entetes).end();
+	res.writeHead(statut, { ...entetes, 'Content-Length': s.size });
+	if (req.method === 'HEAD') return void res.end();
+	createReadStream(envoye).on('error', () => res.destroy()).pipe(res);
+}
+
+async function lireCorps(req: IncomingMessage): Promise<unknown> {
+	if (!String(req.headers['content-type']).startsWith('application/json')) return undefined;
+	const morceaux: Buffer[] = [];
+	let taille = 0;
+	for await (const m of req as AsyncIterable<Buffer>) {
+		taille += m.length;
+		if (taille > CORPS_MAX) throw new RangeError();
+		morceaux.push(m);
+	}
+	return taille ? (JSON.parse(Buffer.concat(morceaux).toString('utf8')) as unknown) : undefined;
+}
+
+async function repondreApi(req: IncomingMessage, res: ServerResponse, voie: string) {
+	const entetes: Record<string, string> = {
+		...COMMUNS,
+		'Content-Type': 'application/json; charset=utf-8',
+		'Cache-Control': 'no-store'
+	};
+	let corps: unknown;
+	try {
+		corps = await lireCorps(req);
+	} catch (e) {
+		const statut = e instanceof RangeError ? 413 : 400;
+		return void res.writeHead(statut, { ...entetes, Connection: 'close' }).end('{"message":"Demande illisible."}');
+	}
+	const session = new RegExp(`(?:^|; )${COOKIE}=([\\w-]+)`).exec(req.headers.cookie ?? '')?.[1];
+	/* Derrière un mandataire de confiance, la dernière adresse ajoutée fait foi. */
+	const transmise = env.MANDATAIRE ? String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)?.trim() : '';
+	const r = await api({
+		methode: req.method ?? 'GET',
+		chemin: voie,
+		corps,
+		session,
+		origine: req.headers.origin,
+		ip: transmise || req.socket.remoteAddress || ''
+	});
+	if (r.session !== undefined)
+		entetes['Set-Cookie'] =
+			`${COOKIE}=${r.session ?? ''}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${r.session ? DUREE_SESSION / 1000 : 0}${securise ? '; Secure' : ''}`;
+	res.writeHead(r.statut, entetes).end(JSON.stringify(r.corps));
+}
+
+const serveur = createServer((req, res) => {
+	let voie = (req.url ?? '/').split('?')[0]!;
+	if (prefixe) {
+		if (voie === prefixe) return void res.writeHead(308, { Location: `${prefixe}/` }).end();
+		if (!voie.startsWith(`${prefixe}/`)) return void res.writeHead(404).end();
+		voie = voie.slice(prefixe.length);
+	}
+	if (voie.startsWith('/api/'))
+		repondreApi(req, res, voie.slice(4)).catch((e) => {
+			console.error(e);
+			res.destroy();
+		});
+	else servir(req, res, voie);
+});
+serveur.listen(port, () => console.log(`Ardoise écoute sur ${origine}${prefixe}/`));
+
+for (const signal of ['SIGINT', 'SIGTERM'] as const)
+	process.on(signal, () => {
+		serveur.close(() => {
+			base.close();
+			process.exit(0);
+		});
+		serveur.closeAllConnections();
+	});

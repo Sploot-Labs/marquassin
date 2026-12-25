@@ -1,0 +1,17 @@
+{
+  "format": 1, "id": "pixies", "version": 1, "nom": "Pixies", "symbole": "feuille",
+  "motsCles": ["cartes", "nature", "bombyx", "zone"],
+  "joueurs": { "min": 2, "max": 5 }, "mode": "individuel", "manches": 3, "gagnant": "plus-haut",
+  "champs": [
+    { "id": "cartes", "type": "cases", "libelle": "Cartes validées", "unite": "la carte", "valeurs": [1, 2, 3, 4, 5, 6, 7, 8, 9] },
+    { "id": "spirales", "type": "compteur", "libelle": "Spirales", "unite": "une spirale", "min": 0, "max": 99, "aide": "Avec celles des cartes spéciales" },
+    { "id": "croix", "type": "compteur", "libelle": "Croix", "unite": "une croix", "min": 0, "max": 99, "aide": "1 point perdu par croix" },
+    { "id": "zone", "type": "compteur", "libelle": "Plus grande zone", "unite": "une carte de zone", "valeurs": [0, 2, 3, 4, 5, 6, 7, 8, 9], "aide": "Cartes de même couleur qui se touchent, 2 au minimum" }
+  ],
+  "calculs": [
+    { "id": "points-zone", "libelle": "Points de zone", "valeur": { "produit": ["zone", { "parManche": [2, 3, 4] }] } }
+  ],
+  "score": { "somme": ["cartes", "spirales", { "oppose": "croix" }, "points-zone"] },
+  "source": { "titre": "Livret de règles Pixies, Bombyx", "url": "https://ilo307.fidelio.ca/Public/img/catalog/PIXIES_rulebook_FR.pdf", "consulteLe": "2026-12-25" },
+  "remarques": ["La zone vaut 2, 3 puis 4 points par carte selon la manche.", "En cas d'égalité, la victoire est partagée."]
+}

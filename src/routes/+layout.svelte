@@ -1,0 +1,336 @@
+<script lang="ts">
+	import '../app.css';
+	import sansita from '../polices/sansita-700.woff2?url';
+	import atkinson from '../polices/atkinson-next.woff2?url';
+	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import Icone from '#lib/composants/Icone.svelte';
+	import { app, local, messages, type Theme } from '#lib/etat/app.svelte.ts';
+
+	let { children } = $props();
+
+	const liens = [
+		{ route: '/', nom: 'Jouer', icone: 'jouer' },
+		{ route: '/historique', nom: 'Historique', icone: 'historique' },
+		{ route: '/statistiques', nom: 'Stats', icone: 'stats' },
+		{ route: '/joueurs', nom: 'Joueurs', icone: 'joueurs' },
+		{ route: '/reglages', nom: 'Réglages', icone: 'reglages' }
+	] as const;
+	const enPartie = $derived(page.route.id === '/partie');
+
+	let attente = $state.raw<ServiceWorker | null>(null);
+
+	/* Après un changement d'écran, le focus part du titre de la page. */
+	afterNavigate((n) => {
+		if (n.type === 'enter' || n.from?.route.id === n.to?.route.id) return;
+		const titre = document.querySelector<HTMLElement>('main h1');
+		titre?.setAttribute('tabindex', '-1');
+		titre?.focus({ preventScroll: true });
+	});
+
+	onMount(() => {
+		app.theme = (local('theme') as Theme | null) ?? 'auto';
+		const reseau = () => (app.horsLigne = !navigator.onLine);
+		reseau();
+		addEventListener('online', reseau);
+		addEventListener('offline', reseau);
+		app
+			.depot()
+			.then(async () => {
+				if (app.compte) (await import('#lib/etat/synchro.svelte.ts')).synchro.demarrer();
+			})
+			.catch(console.error);
+
+		void navigator.serviceWorker?.ready.then((enregistrement) => {
+			const voir = () => {
+				attente = enregistrement.waiting;
+			};
+			voir();
+			enregistrement.addEventListener('updatefound', () => {
+				enregistrement.installing?.addEventListener('statechange', voir);
+			});
+		});
+		return () => {
+			removeEventListener('online', reseau);
+			removeEventListener('offline', reseau);
+		};
+	});
+
+	function mettreAJour() {
+		navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {
+			once: true
+		});
+		attente?.postMessage('activer');
+	}
+</script>
+
+<svelte:head>
+	<link rel="preload" as="font" type="font/woff2" href={atkinson} crossorigin="anonymous" />
+	<link rel="preload" as="font" type="font/woff2" href={sansita} crossorigin="anonymous" />
+</svelte:head>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<div class={['cadre', { partie: enPartie }]}>
+	{#if !enPartie}
+		<header>
+			<a class="marque" href={resolve('/')}>Ardoise</a>
+			<nav aria-label="Principale">
+				<ul>
+					{#each liens as l (l.route)}
+						<li>
+							<a href={resolve(l.route)} aria-current={page.route.id === l.route ? 'page' : undefined}>
+								<Icone nom={l.icone} />
+								{l.nom}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+		</header>
+	{/if}
+
+	<main id="contenu" tabindex="-1">
+		{#if app.panne}<p class="papier erreur" role="alert">{app.panne}</p>{/if}
+		{#if attente && !enPartie}
+			<div class="papier rang maj">
+				<p>Une nouvelle version du site est prête.</p>
+				<button class="btn" type="button" onclick={mettreAJour}>Mettre à jour</button>
+			</div>
+		{/if}
+		{@render children()}
+	</main>
+
+	{#if !enPartie}
+		<footer>
+			<ul class="rang">
+				<li><a href={resolve('/feuilles')}>Créer une feuille</a></li>
+				<li><a href={resolve('/imprimer')}>Imprimer</a></li>
+				<li><a href={resolve('/compte')}>Compte</a></li>
+				<li><a href={resolve('/groupes')}>Groupes</a></li>
+				<li><a href={resolve('/plan')}>Plan du site</a></li>
+				<li><a href={resolve('/confidentialite')}>Confidentialité</a></li>
+				<li><a href={resolve('/accessibilite')}>Accessibilité</a></li>
+			</ul>
+		</footer>
+	{/if}
+</div>
+
+<div class="messages" role="status">
+	{#each messages.liste as m (m.id)}
+		<div class="message">
+			<p>{m.texte}</p>
+			{#if m.action}
+				<button
+					type="button"
+					onclick={() => {
+						m.action?.faire();
+						messages.fermer(m.id);
+					}}>{m.action.libelle}</button
+				>
+				<button type="button" aria-label="Fermer le message" onclick={() => messages.fermer(m.id)}>
+					<Icone nom="fermer" />
+				</button>
+			{/if}
+		</div>
+	{/each}
+</div>
+
+<style>
+	.evitement {
+		position: absolute;
+		left: 0.5rem;
+		top: -10rem;
+		z-index: 30;
+		background: var(--ardoise);
+		color: var(--craie);
+		padding: 0.75rem 1rem;
+	}
+	.evitement:focus {
+		top: 0.5rem;
+	}
+	.cadre {
+		min-height: 100dvh;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	header {
+		padding: max(0.75rem, env(safe-area-inset-top)) 1rem 0;
+	}
+	.marque {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-family: var(--titre);
+		font-size: 1.5rem;
+		text-decoration: none;
+	}
+	main {
+		width: 100%;
+		max-width: 72rem;
+		margin-inline: auto;
+		padding: 0.5rem 1rem 2rem;
+		outline: none;
+	}
+	.maj {
+		justify-content: space-between;
+		margin-bottom: 1rem;
+	}
+	nav ul {
+		display: flex;
+	}
+	nav a {
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: 0.1rem;
+		min-height: var(--barre);
+		font-size: 0.8125rem;
+		text-decoration: none;
+		border-top: 0.25rem solid transparent;
+	}
+	nav a[aria-current] {
+		border-color: var(--cadre);
+		font-weight: 750;
+	}
+	footer {
+		padding: 1rem;
+	}
+	footer ul {
+		max-width: 70rem;
+		margin-inline: auto;
+		column-gap: 1.25rem;
+		row-gap: 0;
+	}
+	footer a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+	.partie {
+		grid-template-rows: 1fr;
+	}
+	.partie main {
+		max-width: none;
+		padding: 0;
+	}
+
+	@media (max-width: 47.99rem) {
+		nav {
+			position: fixed;
+			inset: auto 0 0;
+			z-index: 10;
+			background: var(--ardoise);
+			color: var(--craie);
+			padding-bottom: env(safe-area-inset-bottom);
+		}
+		nav li {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+		nav a:focus-visible {
+			outline-color: var(--focus-ardoise);
+			outline-offset: -4px;
+		}
+		.cadre:not(.partie) {
+			padding-bottom: calc(var(--barre) + env(safe-area-inset-bottom));
+		}
+	}
+	/* Texte très agrandi ou écran très bas : la barre rejoint le flux. */
+	@media (max-width: 18rem), (max-width: 47.99rem) and (max-height: 26rem) {
+		nav {
+			position: static;
+		}
+		nav ul {
+			flex-wrap: wrap;
+		}
+		nav li {
+			flex-basis: 5rem;
+		}
+		.cadre:not(.partie) {
+			padding-bottom: 0;
+		}
+	}
+	@media (min-width: 48rem) {
+		header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 2rem;
+			width: 100%;
+			max-width: 72rem;
+			margin-inline: auto;
+		}
+		nav ul {
+			gap: 1.5rem;
+		}
+		nav a {
+			font-size: 1rem;
+			border-top: 0;
+			border-bottom: 0.25rem solid transparent;
+			grid-auto-flow: column;
+			gap: 0.4rem;
+			align-items: center;
+		}
+	}
+
+	.messages {
+		position: fixed;
+		inset: auto 0 calc(var(--barre) + 0.75rem + env(safe-area-inset-bottom));
+		z-index: 20;
+		display: grid;
+		justify-items: center;
+		gap: 0.5rem;
+		padding-inline: 0.75rem;
+		pointer-events: none;
+	}
+	.message {
+		pointer-events: auto;
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		max-width: 34rem;
+		padding: 0.25rem 0.5rem 0.25rem 1rem;
+		min-height: var(--geste);
+		background: var(--ardoise);
+		color: var(--craie);
+		border: 2px solid var(--cadre);
+		border-radius: 0.5rem;
+		animation: poser 160ms ease-out;
+	}
+	.message button {
+		display: inline-grid;
+		place-items: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		background: none;
+		border: 0;
+		color: inherit;
+		font-weight: 700;
+		text-decoration: underline;
+	}
+	.message button:focus-visible {
+		outline-color: var(--focus-ardoise);
+	}
+	@keyframes poser {
+		from {
+			opacity: 0;
+			transform: translateY(0.5rem);
+		}
+	}
+	@media print {
+		header,
+		footer,
+		.messages,
+		.evitement {
+			display: none;
+		}
+		main {
+			max-width: none;
+			padding: 0;
+		}
+	}
+</style>

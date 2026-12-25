@@ -1,0 +1,20 @@
+{
+  "format": 1, "id": "skyjo", "version": 1, "nom": "Skyjo", "symbole": "grille",
+  "motsCles": ["cartes", "magilano", "colonne"],
+  "joueurs": { "min": 2, "max": 8 }, "mode": "individuel", "manches": null, "seuilFin": 100, "gagnant": "plus-bas",
+  "champs": [
+    { "id": "points", "type": "nombre", "libelle": "Points de la manche", "min": -24, "max": 144, "aide": "Avant doublement, il est calculé pour vous" },
+    { "id": "termine", "type": "case", "libelle": "A terminé la manche", "points": 1, "exclusive": true, "aide": "Première personne à avoir retourné toutes ses cartes" }
+  ],
+  "calculs": [
+    { "id": "penalite", "libelle": "Doublement", "valeur": {
+      "si": { "et": [
+        { "compare": ["termine", "=", 1] },
+        { "compare": ["points", ">", 0] },
+        { "compare": ["points", ">=", { "siVide": [{ "autres": { "operation": "min", "valeur": "points" } }, 9999] }] }
+      ] }, "alors": "points", "sinon": 0 } }
+  ],
+  "score": { "si": { "compare": ["points", ">=", -24] }, "alors": { "somme": ["points", "penalite"] }, "sinon": 0 },
+  "source": { "titre": "Livret de règles Skyjo, Magilano", "url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/skyjo-regle-du-jeu.pdf", "consulteLe": "2026-12-25", "remarque": "Copie du livret hébergée par une boutique. Le nombre de joueurs vient d'une fiche de ludothèque de la province de Liège." },
+  "remarques": ["La partie s'arrête à la fin de la manche où quelqu'un atteint 100 points.", "Le livret ne dit rien des égalités : la victoire est partagée ici."]
+}

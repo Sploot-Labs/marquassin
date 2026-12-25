@@ -1,0 +1,97 @@
+import { goto } from '$app/navigation';
+import { resolve } from '$app/paths';
+import { app, messages } from './app.svelte.ts';
+import { rejouer } from '../moteur/partie.ts';
+import type { Feuille, Joueur, Partage, Partie } from '../moteur/types.ts';
+import { chargerJeu } from '../jeux/index.ts';
+import { SYMBOLES } from '../composants/Icone.svelte';
+
+export const COULEURS = [
+	'rouge',
+	'bleu',
+	'vert',
+	'orange',
+	'violet',
+	'turquoise',
+	'rose',
+	'jaune',
+	'brun',
+	'gris'
+];
+const RANGS_SYMBOLES = ['triangle', 'rond', 'carre', 'etoile', 'losange', 'coeur', 'lune', 'goutte', 'trefle', 'eclair', 'croix', 'hexagone'].filter((s) => SYMBOLES.includes(s));
+export { RANGS_SYMBOLES as SYMBOLES };
+
+export const NOMS_SYMBOLES: Record<string, string> = {
+	carre: 'carré', etoile: 'étoile', coeur: 'cœur', trefle: 'trèfle', eclair: 'éclair'
+};
+
+/** Couleur et symbole les moins utilisés, pour distinguer d'emblée les joueurs. */
+export function apparence(existants: { couleur: string; symbole: string }[]) {
+	const rare = (liste: string[], de: (j: { couleur: string; symbole: string }) => string) => {
+		const n = (x: string) => existants.filter((j) => de(j) === x).length;
+		return liste.reduce((a, b) => (n(b) < n(a) ? b : a));
+	};
+	return {
+		couleur: rare(COULEURS, (j) => j.couleur),
+		symbole: rare(RANGS_SYMBOLES, (j) => j.symbole)
+	};
+}
+
+export async function chargerFeuille(id: string): Promise<Feuille | null> {
+	const jeu = await chargerJeu(id);
+	if (jeu) return jeu;
+	return (await (await app.depot()).lire('feuille', id))?.feuille ?? null;
+}
+
+export async function lancer(partie: Partie) {
+	const depot = await app.depot();
+	await depot.enregistrer('partie', partie);
+	void navigator.storage?.persist?.().catch(() => {});
+	await goto(resolve(`/partie?id=${partie.id}`));
+}
+
+/** Un geste : même jeu, mêmes joueurs, dernière version de la feuille. */
+export async function rejouerPartie(partie: Partie) {
+	const feuille = (await chargerFeuille(partie.feuille.id).catch(() => null)) ?? partie.feuille;
+	await lancer(rejouer(partie, feuille));
+}
+
+export function nomPartage(p: Partage): string {
+	if (p.type === 'appareil') return 'Cet appareil seulement';
+	if (p.type === 'compte') return 'Mon compte';
+	return `Groupe ${app.groupe(p.id)?.nom ?? 'quitté'}`;
+}
+
+export function nouveauJoueur(nom: string, existants: Joueur[], id: string, partage: Partage): Joueur {
+	const t = Date.now();
+	return { id, nom, ...apparence(existants), partage, creeLe: t, modifieLe: t };
+}
+
+const jour = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' });
+export const ecrireDate = (t: number) => jour.format(t);
+
+export async function copier(texte: string) {
+	try {
+		await navigator.clipboard.writeText(texte);
+		messages.dire('Résumé copié.');
+	} catch {
+		messages.dire("La copie a été refusée par le navigateur. Utilisez l'export CSV ou l'impression.");
+	}
+}
+
+export function telecharger(nom: string, contenu: string, type: string) {
+	const url = URL.createObjectURL(new Blob([contenu], { type }));
+	const a = document.createElement('a');
+	a.href = url;
+	a.download = nom;
+	a.click();
+	setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+export function nomFichier(partie: Partie): string {
+	const nom = partie.feuille.nom
+		.normalize('NFD')
+		.replace(/[^a-z0-9]+/gi, '-')
+		.toLowerCase();
+	return `${nom}-${new Date(partie.creeLe).toISOString().slice(0, 10)}.csv`;
+}

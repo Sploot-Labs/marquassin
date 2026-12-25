@@ -1,0 +1,34 @@
+{
+  "pixies": [
+    { "nom": "exemple de la mission", "manches": 1, "saisies": { "A": { "0": { "cartes": [1, 5, 7, 8], "spirales": 12, "croix": 1, "zone": 4 } }, "B": {} }, "totaux": { "A": 40, "B": null } },
+    { "nom": "exemple du livret", "manches": 1, "saisies": { "A": { "0": { "cartes": [1, 5, 7, 8], "spirales": 15, "croix": 4, "zone": 4 } }, "B": {} }, "totaux": { "A": 40, "B": null } },
+    { "nom": "multiplicateur 2, 3 puis 4", "manches": 3, "saisies": { "A": { "0": { "cartes": [], "spirales": 0, "croix": 0, "zone": 3 }, "1": { "cartes": [], "spirales": 0, "croix": 0, "zone": 3 }, "2": { "cartes": [], "spirales": 0, "croix": 0, "zone": 3 } }, "B": { "0": { "cartes": [], "spirales": 0, "croix": 5, "zone": 0 } } }, "totaux": { "A": 27, "B": -5 } }
+  ],
+  "skyjo": [
+    { "nom": "exemple du livret, égalité doublée", "manches": 1, "saisies": { "A": { "0": { "points": 10, "termine": true } }, "B": { "0": { "points": 24 } }, "C": { "0": { "points": 10 } } }, "totaux": { "A": 20, "B": 24, "C": 10 }, "gagnants": ["C"] },
+    { "nom": "strictement le plus bas", "manches": 1, "saisies": { "A": { "0": { "points": 5, "termine": true } }, "B": { "0": { "points": 9 } } }, "totaux": { "A": 5, "B": 9 }, "gagnants": ["A"] },
+    { "nom": "un score négatif n'est pas doublé", "manches": 1, "saisies": { "A": { "0": { "points": -2, "termine": true } }, "B": { "0": { "points": -5 } } }, "totaux": { "A": -2, "B": -5 }, "gagnants": ["B"] }
+  ],
+  "yahtzee": [
+    { "nom": "bonus à 63 exactement", "manches": 1, "saisies": { "A": { "0": { "un": 3, "deux": 6, "trois": 9, "quatre": 12, "cinq": 15, "six": 18 } }, "B": { "0": { "un": 2, "deux": 6, "trois": 9, "quatre": 12, "cinq": 15, "six": 18 } } }, "totaux": { "A": 98, "B": 62 } },
+    { "nom": "Yahtzee en plus, seulement après un premier à 50", "manches": 1, "saisies": { "A": { "0": { "yahtzee": 50, "yahtzees": 2 } }, "B": { "0": { "yahtzee": 0, "yahtzees": 1, "full": 25 } } }, "totaux": { "A": 250, "B": 25 } }
+  ],
+  "skull-king": [
+    { "nom": "annonce de 3 tenue", "manches": 3, "saisies": { "A": { "2": { "annonce": 3, "plis": 3 } }, "B": { "2": { "annonce": 2, "plis": 4, "bonus": 30 } } }, "totaux": { "A": 60, "B": -20 } },
+    { "nom": "zéro tenu en manche 7, et bonus", "manches": 7, "saisies": { "A": { "6": { "annonce": 0, "plis": 0, "bonus": 10 } }, "B": { "6": { "annonce": 1, "plis": 1, "bonus": 50 } } }, "totaux": { "A": 80, "B": 70 } },
+    { "nom": "zéro manqué en manche 9", "manches": 9, "saisies": { "A": { "8": { "annonce": 0, "plis": 2 } }, "B": { "8": { "annonce": 0 } } }, "totaux": { "A": -90, "B": null } }
+  ],
+  "7-wonders": [
+    { "nom": "science, trésor et conflits négatifs", "manches": 1, "saisies": { "A": { "0": { "merveille": 10, "pieces": 8, "conflits": -6, "bleues": 12, "jaunes": 3, "violettes": 5, "compas": 3, "roues": 2, "tablettes": 1 } }, "B": { "0": { "conflits": -3 } } }, "totaux": { "A": 47, "B": -3 } },
+    { "nom": "égalité départagée au trésor", "manches": 1, "saisies": { "A": { "0": { "bleues": 10, "pieces": 4 } }, "B": { "0": { "bleues": 10, "pieces": 5 } } }, "totaux": { "A": 11, "B": 11 }, "gagnants": ["B"] }
+  ],
+  "feuille-libre": [
+    { "nom": "négatifs et égalité", "manches": 2, "saisies": { "A": { "0": { "points": -5 }, "1": { "points": 15 } }, "B": { "0": { "points": 10 }, "1": { "points": 0 } } }, "totaux": { "A": 10, "B": 10 }, "gagnants": ["A", "B"] }
+  ],
+  "feuille-libre-bas": [
+    { "nom": "le plus bas gagne, une case vide ne vaut pas zéro", "manches": 1, "saisies": { "A": { "0": { "points": 3 } }, "B": {} }, "totaux": { "A": 3, "B": null }, "gagnants": ["A"] }
+  ],
+  "feuille-libre-equipes": [
+    { "nom": "deux camps", "manches": 1, "saisies": { "A": { "0": { "points": 82 } }, "B": { "0": { "points": 80 } } }, "totaux": { "A": 82, "B": 80 }, "gagnants": ["A"] }
+  ]
+}

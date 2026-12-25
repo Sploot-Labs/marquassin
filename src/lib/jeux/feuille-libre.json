@@ -1,0 +1,7 @@
+{
+  "format": 1, "id": "feuille-libre", "version": 1, "nom": "Feuille libre", "symbole": "crayon",
+  "motsCles": ["générique", "libre", "simple", "tous les jeux", "plus haut"],
+  "joueurs": { "min": 1, "max": 12 }, "mode": "individuel", "manches": null, "gagnant": "plus-haut",
+  "champs": [{ "id": "points", "type": "nombre", "libelle": "Points", "min": -99999, "max": 99999 }],
+  "score": "points"
+}

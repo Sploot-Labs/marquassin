@@ -1,0 +1,363 @@
+@font-face {
+	font-family: 'Sansita';
+	src: url('./polices/sansita-700.woff2') format('woff2');
+	font-weight: 700;
+	font-display: optional;
+}
+@font-face {
+	font-family: 'Atkinson';
+	src: url('./polices/atkinson-next.woff2') format('woff2');
+	font-weight: 200 800;
+	font-display: optional;
+}
+
+/* Feutrine, papier, ardoise, craie, bois : les matières de la table. */
+:root {
+	color-scheme: light;
+	--tapis: #d5e0d3;
+	--tapis-creux: #c3d2c2;
+	--papier: #fcfdf9;
+	--encre: #17262b;
+	--encre-2: #3f5156;
+	--trait: #5f7269;
+	--trait-doux: #b4c3b6;
+	--ardoise: #23363d;
+	--ardoise-2: #31484f;
+	--craie: #f3f7f0;
+	--craie-2: #bccdc9;
+	--cadre: #b9793a;
+	--bois: #84480f;
+	--sur-bois: #ffffff;
+	--choisi: #23363d;
+	--sur-choisi: #f3f7f0;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+
+	--texte: 'Atkinson', 'Segoe UI', system-ui, sans-serif;
+	--titre: 'Sansita', 'Trebuchet MS', var(--texte);
+	--geste: 3rem;
+	--barre: 4.25rem;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme='clair']) {
+		color-scheme: dark;
+		--tapis: #12302a;
+		--tapis-creux: #0c241f;
+		--papier: #1c4138;
+		--encre: #eef4eb;
+		--encre-2: #bed0c6;
+		--trait: #86a398;
+		--trait-doux: #38604f;
+		--ardoise: #0d1a1e;
+		--ardoise-2: #22363c;
+		--cadre: #8f5c2b;
+		--bois: #e9b06a;
+		--sur-bois: #221405;
+		--choisi: #eef4eb;
+		--sur-choisi: #12302a;
+		--alerte: #ffb3a3;
+		--focus: #ffd28a;
+	}
+}
+:root[data-theme='sombre'] {
+	color-scheme: dark;
+	--tapis: #12302a;
+	--tapis-creux: #0c241f;
+	--papier: #1c4138;
+	--encre: #eef4eb;
+	--encre-2: #bed0c6;
+	--trait: #86a398;
+	--trait-doux: #38604f;
+	--ardoise: #0d1a1e;
+	--ardoise-2: #22363c;
+	--cadre: #8f5c2b;
+	--bois: #e9b06a;
+	--sur-bois: #221405;
+	--choisi: #eef4eb;
+	--sur-choisi: #12302a;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+html {
+	background: var(--tapis);
+	color: var(--encre);
+	font-family: var(--texte);
+	line-height: 1.45;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding: 1rem 0 calc(var(--barre) + 1.5rem);
+}
+body {
+	margin: 0;
+	overflow-wrap: break-word;
+}
+.racine {
+	display: contents;
+}
+h1,
+h2,
+h3 {
+	font-family: var(--titre);
+	font-weight: 700;
+	line-height: 1.15;
+	margin: 0;
+	text-wrap: balance;
+}
+h1 {
+	font-size: 1.9rem;
+}
+h2 {
+	font-size: 1.35rem;
+}
+h3 {
+	font-size: 1.1rem;
+}
+p {
+	margin: 0;
+	max-width: 68ch;
+}
+ul,
+ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+}
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: inherit;
+}
+button {
+	cursor: pointer;
+	touch-action: manipulation;
+}
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+h1:focus,
+h2:focus {
+	outline: none;
+}
+h1:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 4px;
+}
+fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+}
+legend {
+	padding: 0;
+}
+
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.chiffres {
+	font-variant-numeric: tabular-nums lining-nums;
+}
+.pile {
+	display: grid;
+	gap: 1rem;
+	align-content: start;
+	min-width: 0;
+}
+.pile > * {
+	min-width: 0;
+}
+.serre {
+	gap: 0.5rem;
+}
+.rang {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	align-items: center;
+}
+.discret {
+	color: var(--encre-2);
+}
+.erreur {
+	color: var(--alerte);
+	font-weight: 600;
+}
+.papier {
+	background: var(--papier);
+	border-radius: 0.375rem;
+	padding: 1rem;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: var(--geste);
+	min-width: var(--geste);
+	padding: 0.5rem 1rem;
+	border: 2px solid var(--trait);
+	border-radius: 0.5rem;
+	background: var(--papier);
+	color: var(--encre);
+	font-weight: 650;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+}
+.btn:hover {
+	border-color: var(--encre);
+}
+.btn:active {
+	transform: translateY(1px);
+}
+.btn.principal {
+	background: var(--bois);
+	border-color: var(--bois);
+	color: var(--sur-bois);
+}
+.btn.danger {
+	color: var(--alerte);
+	border-color: var(--alerte);
+}
+.btn[aria-disabled='true'] {
+	border-style: dashed;
+	color: var(--encre-2);
+	cursor: default;
+}
+.btn.nu {
+	background: none;
+	border-color: transparent;
+	text-decoration: underline;
+	padding-inline: 0.5rem;
+}
+
+.champ {
+	display: grid;
+	gap: 0.25rem;
+}
+.champ > label,
+.champ > legend {
+	font-weight: 650;
+}
+.champ input:not([type='checkbox'], [type='radio']),
+.champ select,
+.champ textarea {
+	width: 100%;
+	min-height: var(--geste);
+	padding: 0.5rem 0.75rem;
+	border: 2px solid var(--trait);
+	border-radius: 0.5rem;
+	background: var(--papier);
+}
+
+/* Cases et choix natifs, habillés en boutons. */
+.bascule {
+	position: relative;
+	display: inline-flex;
+}
+.bascule input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.bascule span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	min-width: var(--geste);
+	min-height: var(--geste);
+	width: 100%;
+	padding: 0.25rem 0.6rem;
+	border: 2px solid var(--trait);
+	border-radius: 0.5rem;
+	background: var(--papier);
+	font-weight: 650;
+	text-align: center;
+	line-height: 1.15;
+}
+.bascule input:checked + span {
+	background: var(--choisi);
+	border-color: var(--choisi);
+	color: var(--sur-choisi);
+	box-shadow: inset 0 -0.3rem 0 var(--cadre);
+}
+.bascule input:focus-visible + span {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+.coche {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	min-height: var(--geste);
+	cursor: pointer;
+}
+.coche input {
+	width: 1.6rem;
+	height: 1.6rem;
+	flex: none;
+	margin: 0;
+	accent-color: var(--choisi);
+}
+
+/* Couleurs des joueurs : toujours doublées d'un symbole et du nom. */
+[data-couleur='rouge'] { --joueur: #b3261e; }
+[data-couleur='orange'] { --joueur: #a84b00; }
+[data-couleur='jaune'] { --joueur: #7a6000; }
+[data-couleur='vert'] { --joueur: #1f7032; }
+[data-couleur='turquoise'] { --joueur: #006f73; }
+[data-couleur='bleu'] { --joueur: #1d5fbf; }
+[data-couleur='violet'] { --joueur: #6d3fc0; }
+[data-couleur='rose'] { --joueur: #b02a78; }
+[data-couleur='brun'] { --joueur: #7a4a2b; }
+[data-couleur='gris'] { --joueur: #55626a; }
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+@media (forced-colors: active) {
+	.bascule input:checked + span {
+		outline: 3px solid Highlight;
+	}
+}
+@media print {
+	:root,
+	:root[data-theme] {
+		--tapis: #fff;
+		--papier: #fff;
+		--encre: #000;
+		--encre-2: #333;
+	}
+}

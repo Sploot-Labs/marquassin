@@ -1,0 +1,21 @@
+{
+  "format": 1, "id": "skull-king", "version": 1, "nom": "Skull King", "symbole": "ancre",
+  "motsCles": ["cartes", "plis", "pirates", "annonces", "grandpa beck"],
+  "joueurs": { "min": 2, "max": 8 }, "mode": "individuel", "manches": 10, "gagnant": "plus-haut",
+  "champs": [
+    { "id": "annonce", "type": "compteur", "libelle": "Annonce", "unite": "un pli annoncé", "min": 0, "max": 10 },
+    { "id": "plis", "type": "compteur", "libelle": "Plis gagnés", "unite": "un pli gagné", "min": 0, "max": 10 },
+    { "id": "bonus", "type": "nombre", "libelle": "Bonus", "min": -200, "max": 500, "raccourcis": [10, 20, 30, 40], "facultatif": true, "aide": "14 de couleur 10, 14 noir 20, sirène prise par un pirate 20, pirate pris par le Skull King 30, Skull King pris par une sirène 40" }
+  ],
+  "calculs": [
+    { "id": "cartes", "libelle": "Cartes distribuées", "valeur": { "min": [{ "numeroManche": true }, { "quotient": [70, { "nombreJoueurs": true }] }] } },
+    { "id": "contrat", "libelle": "Contrat", "valeur": {
+      "si": { "compare": ["annonce", "=", 0] },
+      "alors": { "si": { "compare": ["plis", "=", 0] }, "alors": { "produit": [10, "cartes"] }, "sinon": { "produit": [-10, "cartes"] } },
+      "sinon": { "si": { "compare": ["annonce", "=", "plis"] }, "alors": { "produit": [20, "plis"] }, "sinon": { "produit": [-10, { "absolu": { "difference": ["annonce", "plis"] } }] } } } },
+    { "id": "bonus-retenu", "libelle": "Bonus retenu", "valeur": { "si": { "compare": ["annonce", "=", "plis"] }, "alors": { "siVide": ["bonus", 0] }, "sinon": 0 } }
+  ],
+  "score": { "somme": ["contrat", "bonus-retenu"] },
+  "source": { "titre": "Livret Skull King, Grandpa Beck's Games", "url": "https://cdn.shopify.com/s/files/1/0565/3230/4053/files/sk_rulebook_optimized.pdf", "consulteLe": "2026-12-25", "remarque": "Décompte classique du livret anglais, sans la variante Rascal ni les pouvoirs avancés." },
+  "remarques": ["Les bonus ne comptent que si l'annonce est exacte.", "À 8 joueurs, on ne distribue jamais plus de 8 cartes.", "Le livret ne dit rien des égalités : la victoire est partagée ici."]
+}

@@ -1,0 +1,366 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { app, messages } from '#lib/etat/app.svelte.ts';
+	import { apparence, chargerFeuille, lancer, nomPartage, nouveauJoueur } from '#lib/etat/outils.ts';
+	import { creerPartie, nouvelId } from '#lib/moteur/partie.ts';
+	import type { Feuille, Joueur, Partage, Participant } from '#lib/moteur/types.ts';
+	import Icone from '#lib/composants/Icone.svelte';
+	import Jeton from '#lib/composants/Jeton.svelte';
+
+	let feuille = $state.raw<Feuille | null>(null);
+	let introuvable = $state(false);
+	let joueurs = $state.raw<Joueur[]>([]);
+	/** Identifiants choisis, dans l'ordre du tour de table. */
+	let choisis = $state.raw<string[]>([]);
+	let nom = $state('');
+	let erreurNom = $state('');
+	let erreur = $state('');
+	let ouPartager = $state('appareil');
+	let equipes = $state<Record<string, number>>({});
+	let nombreEquipes = $state(2);
+	let zoneErreur = $state<HTMLElement>();
+
+	onMount(async () => {
+		const id = page.url.searchParams.get('jeu') ?? 'feuille-libre';
+		try {
+			feuille = await chargerFeuille(id);
+			introuvable = !feuille;
+			const depot = await app.depot();
+			joueurs = (await depot.lister('joueur')).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+			const p = app.partage;
+			ouPartager = p.type === 'groupe' ? p.id : p.type;
+			if (p.type === 'groupe' && !app.groupe(p.id)) ouPartager = app.compte ? 'compte' : 'appareil';
+			if (p.type === 'compte' && !app.compte) ouPartager = 'appareil';
+			const demandes = page.url.searchParams.get('joueurs')?.split(',') ?? [];
+			choisis = demandes.filter((x) => joueurs.some((j) => j.id === x));
+		} catch (e) {
+			console.error(e);
+			introuvable = !feuille;
+		}
+	});
+
+	const partage = $derived<Partage>(
+		ouPartager === 'appareil'
+			? { type: 'appareil' }
+			: ouPartager === 'compte'
+				? { type: 'compte', id: app.compte?.id ?? '' }
+				: { type: 'groupe', id: ouPartager }
+	);
+	/* En groupe, on joue avec les profils du groupe : c'est ce qui relie les scores. */
+	const proposes = $derived(
+		joueurs.filter((j) =>
+			partage.type === 'groupe'
+				? j.partage.type === 'groupe' && j.partage.id === partage.id
+				: j.partage.type !== 'groupe'
+		)
+	);
+	const selection = $derived(
+		choisis.map((id) => proposes.find((j) => j.id === id)).filter((j) => j !== undefined)
+	);
+
+	function basculer(id: string) {
+		erreur = '';
+		choisis = choisis.includes(id) ? choisis.filter((x) => x !== id) : [...choisis, id];
+	}
+	function monter(i: number) {
+		const liste = selection.map((j) => j.id);
+		[liste[i - 1], liste[i]] = [liste[i]!, liste[i - 1]!];
+		choisis = liste;
+	}
+
+	async function ajouter(e: SubmitEvent) {
+		e.preventDefault();
+		const propre = nom.trim();
+		if (!propre) {
+			erreurNom = 'Écrivez un nom, par exemple « Zoé ».';
+			return;
+		}
+		if (proposes.some((j) => j.nom.toLowerCase() === propre.toLowerCase())) {
+			erreurNom = `« ${propre} » existe déjà. Choisissez un autre nom, ou touchez ce joueur dans la liste.`;
+			return;
+		}
+		const p: Partage =
+			partage.type === 'appareil' && app.compte ? { type: 'compte', id: app.compte.id } : partage;
+		const j = nouveauJoueur(propre, selection.length ? selection : proposes, nouvelId(), p);
+		try {
+			await (await app.depot()).enregistrer('joueur', j);
+		} catch (x) {
+			console.error(x);
+			erreurNom = "Le joueur n'a pas pu être enregistré. Libérez de la place, puis réessayez.";
+			return;
+		}
+		joueurs = [...joueurs, j].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+		choisis = [...choisis, j.id];
+		nom = '';
+		erreurNom = '';
+		erreur = '';
+	}
+
+	function composer(f: Feuille): Participant[] {
+		const membres = (l: Joueur[]) => l.map((j) => ({ id: j.id, nom: j.nom }));
+		if (f.mode === 'cooperatif')
+			return [
+				{ id: nouvelId(), nom: 'Le groupe', couleur: 'bleu', symbole: 'etoile', joueurs: membres(selection) }
+			];
+		if (f.mode === 'equipes') {
+			const camps: Participant[] = [];
+			for (let n = 0; n < nombreEquipes; n++) {
+				const l = selection.filter((j, i) => (equipes[j.id] ?? i % nombreEquipes) === n);
+				camps.push({
+					id: nouvelId(),
+					nom: l.map((j) => j.nom).join(' et ').slice(0, 40) || `Équipe ${n + 1}`,
+					...apparence(camps),
+					joueurs: membres(l)
+				});
+			}
+			return camps;
+		}
+		return selection.map(({ id, nom, couleur, symbole }) => ({
+			id,
+			nom,
+			couleur,
+			symbole,
+			joueurs: [{ id, nom }]
+		}));
+	}
+
+	async function commencer() {
+		if (!feuille) return;
+		const { min, max } = feuille.joueurs;
+		const n = selection.length;
+		erreur =
+			n < min
+				? `Il faut au moins ${min} joueur${min > 1 ? 's' : ''}. Ajoutez-en ${min - n}.`
+				: n > max
+					? `Cette feuille accepte ${max} joueurs au plus. Retirez-en ${n - max}.`
+					: '';
+		const participants = composer(feuille);
+		if (!erreur && participants.some((p) => p.joueurs.length === 0))
+			erreur = 'Une équipe est vide. Placez au moins un joueur dans chacune.';
+		if (erreur) {
+			zoneErreur?.focus();
+			return;
+		}
+		try {
+			await app.regler('partage', partage);
+			await lancer(creerPartie(feuille, participants, partage));
+		} catch (e) {
+			console.error(e);
+			messages.dire("La partie n'a pas pu être enregistrée. Libérez de la place, puis réessayez.");
+		}
+	}
+</script>
+
+<svelte:head><title>{feuille ? `Joueurs pour ${feuille.nom}` : 'Nouvelle partie'}, Ardoise</title></svelte:head>
+
+{#if introuvable}
+	<div class="pile">
+		<h1>Jeu introuvable</h1>
+		<p>Cette feuille n'existe pas ou a été supprimée. Choisissez un autre jeu.</p>
+		<div><a class="btn principal" href={resolve('/')}>Voir les jeux</a></div>
+	</div>
+{:else}
+	<div class="pile">
+		<h1>{feuille?.nom ?? 'Nouvelle partie'}</h1>
+
+		{#if app.compte}
+			<div class="champ partage">
+				<label for="partage">Enregistrer la partie dans</label>
+				<select id="partage" bind:value={ouPartager}>
+					<option value="appareil">{nomPartage({ type: 'appareil' })}</option>
+					<option value="compte">{nomPartage({ type: 'compte', id: '' })}</option>
+					{#each app.groupes as g (g.id)}<option value={g.id}>Groupe {g.nom}</option>{/each}
+				</select>
+			</div>
+		{/if}
+
+		<fieldset class="pile serre">
+			<legend><h2>Qui joue ?</h2></legend>
+			{#if proposes.length}
+				<ul class="joueurs">
+					{#each proposes as j (j.id)}
+						<li>
+							<label class="bascule">
+								<input
+									type="checkbox"
+									checked={choisis.includes(j.id)}
+									onchange={() => basculer(j.id)}
+								/>
+								<span><Jeton {...j} /> <span class="nom">{j.nom}</span></span>
+							</label>
+						</li>
+					{/each}
+				</ul>
+			{:else}
+				<p class="discret">Écrivez le nom des joueurs ci-dessous. Ils seront proposés la prochaine fois.</p>
+			{/if}
+		</fieldset>
+
+		<form class="ajout" onsubmit={ajouter}>
+			<div class="champ">
+				<label for="nom">Ajouter un joueur</label>
+				<input
+					id="nom"
+					bind:value={nom}
+					maxlength="40"
+					autocomplete="off"
+					autocapitalize="words"
+					enterkeyhint="done"
+					aria-invalid={erreurNom ? 'true' : undefined}
+					aria-describedby={erreurNom ? 'erreur-nom' : undefined}
+				/>
+			</div>
+			<button class="btn" type="submit"><Icone nom="plus" /> Ajouter</button>
+			{#if erreurNom}<p id="erreur-nom" class="erreur" role="alert">{erreurNom}</p>{/if}
+		</form>
+
+		{#if selection.length > 1 && feuille}
+			<section class="pile serre" aria-labelledby="ordre">
+				{#if feuille.mode === 'equipes'}
+					<div class="rang entre">
+						<h2 id="ordre">Équipes</h2>
+						<div class="rang">
+							<label for="nb">Nombre d'équipes</label>
+							<select id="nb" class="btn" bind:value={nombreEquipes}>
+								{#each [2, 3, 4] as n (n)}<option value={n}>{n}</option>{/each}
+							</select>
+						</div>
+					</div>
+				{:else}
+					<h2 id="ordre">Ordre du tour</h2>
+				{/if}
+				<ol class="ordre">
+					{#each selection as j, i (j.id)}
+						<li>
+							<span class="rang"><Jeton {...j} /> {j.nom}</span>
+							{#if feuille.mode === 'equipes'}
+								<select
+									class="btn"
+									aria-label="Équipe de {j.nom}"
+									value={equipes[j.id] ?? i % nombreEquipes}
+									onchange={(e) => (equipes[j.id] = Number(e.currentTarget.value))}
+								>
+									{#each { length: nombreEquipes }, n}<option value={n}>Équipe {n + 1}</option>{/each}
+								</select>
+							{:else if i > 0}
+								<button class="btn" type="button" aria-label="Avancer {j.nom} d'une place" onclick={() => monter(i)}>
+									<Icone nom="haut" />
+								</button>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			</section>
+		{/if}
+
+		{#if feuille?.remarques?.length || feuille?.source}
+			<details class="papier">
+				<summary>À savoir sur ce décompte</summary>
+				<div class="pile serre">
+					{#each feuille.remarques ?? [] as r (r)}<p>{r}</p>{/each}
+					{#if feuille.source}
+						<p class="discret">
+							Source :
+							{#if feuille.source.url}<a href={feuille.source.url} rel="noreferrer">{feuille.source.titre}</a
+								>{:else}{feuille.source.titre}{/if}.
+							{feuille.source.remarque ?? ''}
+						</p>
+					{/if}
+				</div>
+			</details>
+		{/if}
+
+		<div class="depart">
+			<p class="erreur" bind:this={zoneErreur} tabindex="-1" role="alert">{erreur}</p>
+			<button class="btn principal" type="button" onclick={commencer}>
+				{selection.length ? `Commencer à ${selection.length}` : 'Commencer'}
+			</button>
+		</div>
+	</div>
+{/if}
+
+<style>
+	.joueurs {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+		gap: 0.5rem;
+	}
+	.bascule {
+		width: 100%;
+	}
+	.bascule > span {
+		justify-content: flex-start;
+	}
+	.nom {
+		overflow-wrap: anywhere;
+		text-align: left;
+	}
+	.ajout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0.5rem;
+		align-items: end;
+		max-width: 34rem;
+	}
+	.ajout .erreur {
+		grid-column: 1 / -1;
+	}
+	.partage {
+		max-width: 34rem;
+	}
+	.entre {
+		justify-content: space-between;
+		max-width: 34rem;
+	}
+	.ordre {
+		display: grid;
+		gap: 0.5rem;
+		max-width: 34rem;
+		counter-reset: tour;
+	}
+	.ordre li {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 3.5rem;
+		padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+		background: var(--papier);
+		border-radius: 0.375rem;
+		overflow-wrap: anywhere;
+	}
+	summary {
+		min-height: 2.75rem;
+		display: list-item;
+		padding-block: 0.6rem;
+		cursor: pointer;
+		font-weight: 650;
+	}
+	.depart {
+		position: sticky;
+		bottom: calc(var(--barre) + env(safe-area-inset-bottom));
+		padding-block: 0.5rem;
+		background: var(--tapis);
+	}
+	.depart .btn {
+		width: 100%;
+		max-width: 34rem;
+		min-height: 3.5rem;
+		font-size: 1.15rem;
+	}
+	.depart .erreur:not(:empty) {
+		padding-bottom: 0.5rem;
+	}
+	@media (min-width: 48rem) {
+		.depart {
+			bottom: 0;
+		}
+	}
+	@media (max-height: 26rem) {
+		.depart {
+			position: static;
+		}
+	}
+</style>

@@ -1,0 +1,603 @@
+<script lang="ts">
+	import { onMount, tick } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { app, ecouterDocuments, messages } from '#lib/etat/app.svelte.ts';
+	import { copier, rejouerPartie } from '#lib/etat/outils.ts';
+	import { calculer, type Manche } from '#lib/moteur/calcul.ts';
+	import {
+		ajouterManche,
+		annuler,
+		nomManche,
+		peutAjouterManche,
+		retablir,
+		rouvrir,
+		saisir,
+		etapes,
+		suivant,
+		terminer
+	} from '#lib/moteur/partie.ts';
+	import { fusionnerPartie } from '#lib/moteur/fusion.ts';
+	import { ecrireNombre, resume } from '#lib/moteur/textes.ts';
+	import type { Champ, Partie, Position, Valeur } from '#lib/moteur/types.ts';
+	import Icone from '#lib/composants/Icone.svelte';
+	import Jeton from '#lib/composants/Jeton.svelte';
+	import Dialogue from '#lib/composants/Dialogue.svelte';
+	import Saisie from '#lib/partie/Saisie.svelte';
+	import Tableau from '#lib/partie/Tableau.svelte';
+	import Resultat from '#lib/partie/Resultat.svelte';
+	import Options from '#lib/partie/Options.svelte';
+
+	let partie = $state.raw<Partie | null>(null);
+	let etat = $state<'charge' | 'prete' | 'absente'>('charge');
+	let options = $state(false);
+	let annonce = $state('');
+	let echec = $state(false);
+
+	const r = $derived(partie && calculer(partie));
+	const pos = $derived(partie?.position);
+	const actif = $derived(
+		partie?.participants.find((p) => p.id === pos?.participant && !p.retire) ??
+			partie?.participants.find((p) => !p.retire)
+	);
+	const ra = $derived(r?.participants.find((x) => x.participant.id === actif?.id));
+	const caseActive = $derived(pos?.manche === 'F' ? ra?.finale : ra?.manches[pos?.manche ?? 0]);
+	const finie = $derived(partie?.statut === 'terminee');
+	const suite = $derived(partie && r ? suivant(partie, r.finAtteinte) : null);
+	const voisin = $derived(
+		suite && 'participant' in suite ? partie?.participants.find((p) => p.id === suite.participant) : null
+	);
+
+	const id = () => new URL(location.href).searchParams.get('id') ?? '';
+
+	async function charger() {
+		const depot = await app.depot();
+		const lue = await depot.lire('partie', id());
+		/* Une frappe a pu avoir lieu pendant la lecture : on fusionne. */
+		partie = lue && partie?.id === lue.id ? { ...fusionnerPartie(partie, lue), position: partie.position } : lue;
+		etat = lue ? 'prete' : 'absente';
+	}
+
+	/* Les écritures se suivent, dans l'ordre, sans bloquer l'écran. */
+	let file: Promise<unknown> = Promise.resolve();
+	function garder(p: Partie) {
+		file = file
+			.then(async () => {
+				await (await app.depot()).enregistrer('partie', p);
+				echec = false;
+			})
+			.catch((e) => {
+				console.error(e);
+				echec = true;
+			});
+	}
+	function modifier(f: (p: Partie) => Partie) {
+		if (!partie) return;
+		const avant = partie;
+		partie = f(partie);
+		if (partie !== avant) garder(partie);
+	}
+	function aller(p: Partial<Position>) {
+		modifier((x) => ({ ...x, position: { ...x.position, ...p } }));
+	}
+
+	let minuteur: ReturnType<typeof setTimeout> | undefined;
+	/** Un seul message après une rafale de touches. */
+	function annoncer(champ: string) {
+		clearTimeout(minuteur);
+		minuteur = setTimeout(() => {
+			const t = ra?.total;
+			annonce = `${champ}. Total de ${actif?.nom} : ${t == null ? 'vide' : ecrireNombre(t)}.`;
+		}, 900);
+	}
+	function noter(c: Champ, v: Valeur | null, fusion?: string) {
+		if (!partie || !actif || !pos) return;
+		const { id: qui } = actif;
+		const { manche } = pos;
+		modifier((x) => saisir(x, manche, qui, c.id, v, fusion));
+		const texte = v === null ? 'vide' : Array.isArray(v) ? v.join(', ') || 'aucune' : v === true ? 'oui' : v === false ? 'non' : ecrireNombre(v);
+		annoncer(`${c.libelle} : ${texte}`);
+	}
+	function reculer(f: typeof annuler, verbe: string) {
+		const action = f === annuler ? partie?.journal.at(-1) : partie?.refaire.at(-1);
+		if (!action) return;
+		modifier((x) => f(x));
+		clearTimeout(minuteur);
+		annonce = `${verbe} : ${action.libelle}.`;
+		/* Montre la case concernée, sinon l'annulation passerait inaperçue. */
+		const c = action.changements.find((x) => x.c.startsWith('s:'))?.c.slice(2).split('|');
+		if (c && partie) {
+			const manche: Manche = c[0] === 'F' ? 'F' : Number(c[0]);
+			if (manche === 'F' || manche < partie.manches) aller({ participant: c[1]!, manche });
+		}
+		if (partie && typeof partie.position.manche === 'number' && partie.position.manche >= partie.manches)
+			aller({ manche: partie.manches - 1 });
+	}
+	async function viser(selecteur: string) {
+		await tick();
+		document.querySelector<HTMLElement>(selecteur)?.focus({ preventScroll: true });
+		scrollTo({ top: 0 });
+	}
+	function avancer() {
+		if (!suite) return;
+		if (suite.type === 'terminer') {
+			modifier((x) => ({ ...terminer(x), position: { ...x.position } }));
+			void viser('#titre-partie');
+			return;
+		}
+		if (suite.type === 'nouvelle-manche')
+			modifier((x) => {
+				const y = ajouterManche(x);
+				return { ...y, position: { ...y.position, participant: suite.participant, manche: y.manches - 1 } };
+			});
+		else aller({ participant: suite.participant, manche: suite.manche });
+		scrollTo({ top: 0 });
+		const p = partie?.participants.find((x) => x.id === suite.participant);
+		annonce = `${p?.nom}, ${nomManche(partie!.feuille, partie!.position.manche).toLowerCase()}.`;
+	}
+	function corriger(participant: string, manche: Manche) {
+		if (partie?.participants.find((p) => p.id === participant)?.retire) {
+			messages.dire('Ce joueur est retiré. Remettez-le depuis les options pour corriger ses points.');
+			return;
+		}
+		if (finie) modifier((x) => rouvrir(x));
+		aller({ participant, manche, vue: 'saisie' });
+		void viser('#joueur-actif');
+	}
+	function choisirManche(v: string) {
+		if (v === '+')
+			modifier((x) => {
+				const y = ajouterManche(x);
+				return { ...y, position: { ...y.position, manche: y.manches - 1 } };
+			});
+		else aller({ manche: v === 'F' ? 'F' : Number(v) });
+	}
+
+	/* L'écran reste allumé tant que la page est visible et l'option active. */
+	$effect(() => {
+		if (!app.ecranAllume || !partie || finie || !('wakeLock' in navigator)) return;
+		let verrou: WakeLockSentinel | null = null;
+		let fini = false;
+		const demander = async () => {
+			if (document.visibilityState !== 'visible' || (verrou && !verrou.released)) return;
+			try {
+				const v = await navigator.wakeLock.request('screen');
+				if (fini) void v.release();
+				else verrou = v;
+			} catch {
+				/* Batterie faible ou refus : la partie continue normalement. */
+			}
+		};
+		void demander();
+		document.addEventListener('visibilitychange', demander);
+		return () => {
+			fini = true;
+			document.removeEventListener('visibilitychange', demander);
+			void verrou?.release();
+		};
+	});
+
+	let vu = $state('');
+	$effect(() => {
+		const voulu = page.url.searchParams.get('id') ?? '';
+		if (voulu === vu) return;
+		vu = voulu;
+		partie = null;
+		etat = 'charge';
+		charger().catch((e) => {
+			console.error(e);
+			etat = 'absente';
+		});
+	});
+	onMount(() =>
+		ecouterDocuments((type, qui) => {
+			if (type === 'partie' && qui === id()) void charger();
+		})
+	);
+
+	function clavier(e: KeyboardEvent) {
+		if (options || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+		const t = e.key.toLowerCase();
+		if (t === 'z' || t === 'y') {
+			e.preventDefault();
+			if (t === 'y' || e.shiftKey) reculer(retablir, 'Rétabli');
+			else reculer(annuler, 'Annulé');
+		}
+	}
+</script>
+
+<svelte:window onkeydown={clavier} />
+<svelte:head>
+	<title>{partie ? `${finie ? 'Résultat de' : 'Partie de'} ${partie.feuille.nom}` : 'Partie'}, Ardoise</title>
+</svelte:head>
+
+{#if etat === 'absente'}
+	<div class="pile vide">
+		<h1>Partie introuvable</h1>
+		<p>Elle a été supprimée, ou elle se trouve sur un autre appareil. Vous pouvez la chercher dans l'historique ou en commencer une autre.</p>
+		<div class="rang">
+			<a class="btn principal" href={resolve('/')}>Commencer une partie</a>
+			<a class="btn" href={resolve('/historique')}>Voir l'historique</a>
+		</div>
+	</div>
+{:else if !partie || !r || !pos || !actif}
+	<div class="pile vide"><h1>Partie</h1><p>Lecture de la partie…</p></div>
+{:else}
+	{const p = $derived(partie)}
+	<div class="tete">
+		<a class="btn nu" href={resolve('/')} aria-label="Quitter la partie, elle reste enregistrée"><Icone nom="retour" /></a>
+		<h1 id="titre-partie" tabindex="-1">{p.feuille.nom}{#if finie}<span class="sr">, résultat</span>{/if}</h1>
+		<button class="btn nu" type="button" onclick={() => (options = true)}><Icone nom="options" />Options</button>
+	</div>
+
+	{#if echec}
+		<p class="papier erreur alerte" role="alert">
+			La dernière saisie n'est pas enregistrée. Libérez de la place sur l'appareil, puis touchez une case pour réessayer. Ne fermez pas cette page.
+		</p>
+	{/if}
+
+	{#if finie}
+		<div class="fin pile">
+			<Resultat partie={p} resultats={r} />
+			<div class="rang actions">
+				<button class="btn principal" type="button" onclick={() => rejouerPartie(p)}>Rejouer avec les mêmes joueurs</button>
+				<button class="btn" type="button" onclick={() => copier(resume(p))}>Copier le résumé</button>
+				<a class="btn" href={resolve(`/imprimer?partie=${p.id}`)}>Imprimer</a>
+				<button class="btn" type="button" onclick={() => { modifier((x) => rouvrir(x)); void viser('#joueur-actif'); }}>Reprendre la partie</button>
+			</div>
+			<Tableau partie={p} resultats={r} {corriger} />
+			{#if p.note}<section class="papier"><h2>Note</h2><p class="note">{p.note}</p></section>{/if}
+			<div><a class="btn nu" href={resolve('/')}>Changer de jeu</a></div>
+		</div>
+	{:else}
+		<div class="plateau" data-vue={pos.vue}>
+			<div class="ardoise">
+				<h2 id="joueur-actif" tabindex="-1"><Jeton {...actif} grand /><span class="qui">{actif.nom}</span></h2>
+				<p class="total">
+					<span>Total</span>
+					<strong class={['chiffres', { rien: ra?.total == null }]} data-total>{ra?.total == null ? 'vide' : ecrireNombre(ra.total)}</strong>
+				</p>
+				{#if p.feuille.manches !== 1}
+					<div class="manche">
+						<select aria-label="Manche" value={String(pos.manche)} onchange={(e) => { choisirManche(e.currentTarget.value); e.currentTarget.value = String(partie!.position.manche); }}>
+							{#each etapes(p) as m (m)}
+								<option value={String(m)}>{nomManche(p.feuille, m)}{typeof m === 'number' && p.feuille.manches ? ` sur ${p.feuille.manches}` : ''}</option>
+							{/each}
+							{#if peutAjouterManche(p)}<option value="+">Ajouter une manche</option>{/if}
+						</select>
+						<span class="chiffres">{caseActive?.score == null ? 'vide' : `${ecrireNombre(caseActive.score)} ${Math.abs(caseActive.score) > 1 ? 'points' : 'point'}`}</span>
+					</div>
+				{/if}
+			</div>
+
+			<div class="saisie pile serre">
+				{#if p.participants.length > 1}
+					<ul class="ratelier" aria-label="Choisir un joueur">
+						{#each r.participants.filter((x) => !x.participant.retire) as x (x.participant.id)}
+							{const ici = $derived(x.participant.id === actif.id)}
+							<li>
+								<button type="button" aria-current={ici ? 'true' : undefined} onclick={() => aller({ participant: x.participant.id })}>
+									<Jeton {...x.participant} />
+									<span class="chiffres">{#if x.total === null}<span class="sr">vide</span>{:else}{ecrireNombre(x.total)}{/if}</span>
+									<span class="petit-nom">{x.participant.nom}</span>
+								</button>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				<Saisie partie={p} participant={actif} resultat={caseActive} saisir={noter} valider={avancer} />
+				{#if r.finAtteinte}
+					<div class="papier rang entre">
+						<p>{p.feuille.seuilFin !== undefined && p.feuille.manches === null ? `Un total a atteint ${p.feuille.seuilFin} : la partie peut s'arrêter.` : 'Tout est rempli.'}</p>
+						<button class="btn" type="button" onclick={() => { modifier((x) => terminer(x)); void viser('#titre-partie'); }}>Voir le résultat</button>
+					</div>
+				{:else}
+					<div class="rang">
+						<button class="btn nu" type="button" onclick={() => { modifier((x) => terminer(x)); void viser('#titre-partie'); }}>Terminer la partie maintenant</button>
+					</div>
+				{/if}
+			</div>
+
+			<section class="grille" aria-labelledby="t-tableau">
+				<h2 id="t-tableau" tabindex="-1" class="sr">Tableau des scores</h2>
+				<Tableau partie={p} resultats={r} {corriger} />
+			</section>
+		</div>
+
+		<div class="barre" role="group" aria-label="Actions de la partie">
+			<button type="button" aria-disabled={!p.journal.length} onclick={() => reculer(annuler, 'Annulé')}><Icone nom="annuler" />Annuler</button>
+			<button type="button" aria-disabled={!p.refaire.length} onclick={() => reculer(retablir, 'Rétabli')}><Icone nom="retablir" />Rétablir</button>
+			{#if pos.vue === 'saisie'}
+				<button class="vue" type="button" onclick={() => { aller({ vue: 'tableau' }); void viser('#t-tableau'); }}><Icone nom="tableau" />Tableau</button>
+			{:else}
+				<button class="vue" type="button" onclick={() => { aller({ vue: 'saisie' }); void viser('#joueur-actif'); }}><Icone nom="crayon" />Saisie</button>
+			{/if}
+			<button class="suivant" type="button" onclick={avancer}>
+				{#if suite?.type === 'terminer'}Voir le résultat
+				{:else if suite?.type === 'nouvelle-manche'}{nomManche(p.feuille, p.manches)}
+				{:else if suite && suite.manche !== pos.manche}{nomManche(p.feuille, suite.manche)}
+				{:else}<span class="sr">Joueur suivant : </span><span class="qui">{voisin?.nom}</span>{/if}
+				<span class="fleche"><Icone nom="retour" /></span>
+			</button>
+		</div>
+	{/if}
+
+	<Dialogue titre="Options de la partie" bind:ouvert={options}>
+		<Options partie={p} {modifier} fermer={() => (options = false)} />
+	</Dialogue>
+{/if}
+
+<p class="sr" aria-live="polite" data-annonce>{annonce}</p>
+
+<style>
+	.vide {
+		padding: 1.5rem 1rem;
+	}
+	.tete {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.25rem;
+		padding: env(safe-area-inset-top) 0.5rem 0;
+	}
+	.tete .btn {
+		color: var(--encre);
+	}
+	h1 {
+		font-size: 1.25rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.alerte {
+		margin: 0.5rem;
+	}
+	.fin {
+		padding: 0.5rem 0.75rem 2rem;
+		max-width: 60rem;
+		margin-inline: auto;
+	}
+	.actions .principal {
+		flex: 1 1 100%;
+		min-height: 3.5rem;
+	}
+	.actions .btn {
+		flex-grow: 1;
+	}
+	.note {
+		white-space: pre-wrap;
+	}
+
+	.plateau {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: 0.5rem;
+		padding: 0 0.5rem calc(var(--barre) + 1.5rem + env(safe-area-inset-bottom));
+	}
+	.ardoise {
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 0 0.75rem;
+		align-items: center;
+		padding: 0.4rem 0.75rem;
+		background: var(--ardoise);
+		color: var(--craie);
+		border: 0.5rem solid var(--cadre);
+		border-radius: 0.625rem;
+	}
+	.ardoise h2 {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-width: 0;
+		font-size: 1.35rem;
+	}
+	.qui {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow-wrap: anywhere;
+	}
+	.total {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		color: var(--craie-2);
+	}
+	.total strong {
+		font-size: 2.4rem;
+		line-height: 1.05;
+		font-weight: 800;
+		color: var(--craie);
+	}
+	.total .rien {
+		font-size: 1.35rem;
+		line-height: 2.52rem;
+		font-weight: 500;
+	}
+	.manche {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0 0.75rem;
+	}
+	.manche select {
+		min-height: 2.75rem;
+		background: var(--ardoise-2);
+		color: var(--craie);
+		border: 1px solid var(--craie-2);
+		border-radius: 0.375rem;
+		padding-inline: 0.5rem;
+		max-width: 100%;
+	}
+	.ardoise :focus-visible {
+		outline-color: var(--focus-ardoise);
+	}
+
+	.ratelier {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+		gap: 0.25rem;
+	}
+	.ratelier button {
+		width: 100%;
+		height: 100%;
+		min-height: 3.25rem;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0 0.3rem;
+		padding: 0.2rem 0.4rem;
+		border: 2px solid transparent;
+		border-radius: 0.375rem;
+		background: var(--tapis-creux);
+		font-weight: 750;
+		text-align: right;
+	}
+	.ratelier button[aria-current] {
+		background: var(--papier);
+		border-color: var(--encre);
+		box-shadow: inset 0 -0.25rem 0 var(--cadre);
+	}
+	.petit-nom {
+		grid-column: 1 / -1;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1.3;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		text-align: left;
+	}
+	.entre {
+		justify-content: space-between;
+	}
+
+	.barre {
+		position: fixed;
+		inset: auto 0 0;
+		z-index: 10;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(3.5rem, auto)) minmax(0, 1fr);
+		gap: 0.25rem;
+		padding: 0.375rem 0.375rem calc(0.375rem + env(safe-area-inset-bottom));
+		background: var(--ardoise);
+		color: var(--craie);
+	}
+	.barre button {
+		min-height: 3.5rem;
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: 0.1rem;
+		padding: 0.25rem;
+		border: 0;
+		border-radius: 0.375rem;
+		background: none;
+		font-size: 0.8125rem;
+	}
+	.barre button[aria-disabled='true'] {
+		color: var(--craie-2);
+		cursor: default;
+	}
+	.barre button:focus-visible {
+		outline-color: var(--focus-ardoise);
+		outline-offset: -3px;
+	}
+	.barre .suivant {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		min-width: 0;
+		background: var(--bois);
+		color: var(--sur-bois);
+		font-size: 1.0625rem;
+		font-weight: 750;
+		line-height: 1.15;
+	}
+	.fleche {
+		rotate: 180deg;
+	}
+
+	@media (max-width: 63.99rem) {
+		[data-vue='saisie'] .grille,
+		[data-vue='tableau'] .saisie,
+		[data-vue='tableau'] .ardoise {
+			display: none;
+		}
+	}
+	@media (min-width: 64rem) {
+		.plateau {
+			grid-template-columns: minmax(22rem, 30rem) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: 1.5rem;
+			max-width: 90rem;
+			margin-inline: auto;
+			padding-inline: 1.5rem;
+		}
+		.tete {
+			max-width: 90rem;
+			margin-inline: auto;
+			padding-inline: 1rem;
+		}
+		.grille {
+			grid-area: 1 / 2 / span 2;
+			position: sticky;
+			top: 0.5rem;
+			align-self: start;
+		}
+		.barre .vue {
+			display: none;
+		}
+		.barre {
+			padding-inline: max(1.5rem, calc((100vw - 90rem) / 2 + 1.5rem));
+			grid-template-columns: repeat(2, 5rem) minmax(0, 18rem);
+		}
+	}
+	/* Paysage bas, ou texte très agrandi : rien ne reste collé. */
+	@media (max-height: 26rem), (max-width: 18rem) {
+		.ardoise {
+			position: static;
+		}
+		.barre {
+			position: sticky;
+			bottom: 0;
+		}
+		.plateau {
+			padding-bottom: 1rem;
+		}
+	}
+	@media (max-height: 26rem) and (min-width: 30rem) {
+		.ardoise {
+			position: sticky;
+			padding-block: 0.1rem;
+			border-width: 0.25rem;
+			grid-template-columns: minmax(0, 1fr) auto auto;
+		}
+		.manche {
+			grid-column: auto;
+		}
+		.total strong {
+			font-size: 1.6rem;
+		}
+	}
+	@media (max-width: 18rem) {
+		.barre {
+			position: static;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.barre .suivant {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

@@ -1,0 +1,78 @@
+import { DatabaseSync } from 'node:sqlite';
+
+/** Une étape par version. Ne jamais modifier une étape publiée. */
+const ETAPES = [
+	`
+	CREATE TABLE comptes (id TEXT PRIMARY KEY, nom TEXT NOT NULL, cree_le INTEGER NOT NULL) STRICT;
+	CREATE TABLE cles (
+		id TEXT PRIMARY KEY,
+		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
+		publique BLOB NOT NULL, compteur INTEGER NOT NULL, transports TEXT NOT NULL, creee_le INTEGER NOT NULL
+	) STRICT;
+	CREATE INDEX cles_compte ON cles (compte);
+	CREATE TABLE secours (
+		compte TEXT PRIMARY KEY REFERENCES comptes ON DELETE CASCADE, empreinte TEXT NOT NULL UNIQUE
+	) STRICT;
+	CREATE TABLE sessions (
+		empreinte TEXT PRIMARY KEY,
+		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, expire_le INTEGER NOT NULL
+	) STRICT;
+	CREATE TABLE defis (
+		id TEXT PRIMARY KEY, defi TEXT NOT NULL, usage TEXT NOT NULL,
+		compte TEXT, nom TEXT, expire_le INTEGER NOT NULL
+	) STRICT;
+	CREATE TABLE groupes (id TEXT PRIMARY KEY, nom TEXT NOT NULL, cree_le INTEGER NOT NULL) STRICT;
+	CREATE TABLE membres (
+		groupe TEXT NOT NULL REFERENCES groupes ON DELETE CASCADE,
+		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
+		role TEXT NOT NULL CHECK (role IN ('admin', 'membre')), depuis INTEGER NOT NULL,
+		PRIMARY KEY (groupe, compte)
+	) STRICT;
+	CREATE INDEX membres_compte ON membres (compte);
+	CREATE TABLE invitations (
+		empreinte TEXT PRIMARY KEY, usage TEXT NOT NULL CHECK (usage IN ('membre', 'ligue')),
+		groupe TEXT NOT NULL REFERENCES groupes ON DELETE CASCADE, expire_le INTEGER NOT NULL
+	) STRICT;
+	CREATE TABLE liens (
+		a TEXT NOT NULL REFERENCES groupes ON DELETE CASCADE,
+		b TEXT NOT NULL REFERENCES groupes ON DELETE CASCADE,
+		cree_le INTEGER NOT NULL, PRIMARY KEY (a, b), CHECK (a < b)
+	) STRICT;
+	CREATE TABLE sequence (n INTEGER NOT NULL) STRICT;
+	INSERT INTO sequence VALUES (0);
+	CREATE TABLE documents (
+		type TEXT NOT NULL, id TEXT NOT NULL, portee TEXT NOT NULL, auteur TEXT NOT NULL,
+		contenu TEXT NOT NULL, supprime INTEGER NOT NULL, seq INTEGER NOT NULL, PRIMARY KEY (type, id)
+	) STRICT;
+	CREATE INDEX documents_portee ON documents (portee, seq);
+	CREATE TABLE retraits (
+		portee TEXT NOT NULL, type TEXT NOT NULL, id TEXT NOT NULL, seq INTEGER NOT NULL,
+		PRIMARY KEY (portee, type, id)
+	) STRICT;
+	`
+];
+
+export function ouvrirBase(chemin: string): DatabaseSync {
+	const base = new DatabaseSync(chemin);
+	base.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
+	const version = (base.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
+	if (version > ETAPES.length) throw new Error('Base créée par une version plus récente du serveur.');
+	for (let v = version; v < ETAPES.length; v++)
+		transaction(base, () => {
+			base.exec(ETAPES[v]!);
+			base.exec(`PRAGMA user_version = ${v + 1}`);
+		});
+	return base;
+}
+
+export function transaction<T>(base: DatabaseSync, f: () => T): T {
+	base.exec('BEGIN IMMEDIATE');
+	try {
+		const r = f();
+		base.exec('COMMIT');
+		return r;
+	} catch (e) {
+		base.exec('ROLLBACK');
+		throw e;
+	}
+}
