@@ -66,9 +66,19 @@
 	const lire = (c: Champ) => lireSaisie(partie, manche, participant.id, c.id);
 
 	function ouvrir(c: Champ) {
+		montrerPave(c);
 		if (active === c.id && fusion) return;
 		active = c.id;
 		fusion = nouvelId();
+	}
+	/** Près du bas de l'écran, le pavé s'ouvrirait derrière la barre : la page défile juste assez. */
+	function montrerPave(c: Champ) {
+		requestAnimationFrame(() => {
+			document.getElementById(`${uid}-${c.id}`)?.closest('.ligne')?.nextElementSibling?.scrollIntoView({
+				block: 'nearest',
+				behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+			});
+		});
 	}
 	/* Changer de joueur ou de manche commence une nouvelle frappe. */
 	$effect(() => {

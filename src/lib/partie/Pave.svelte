@@ -100,6 +100,8 @@
 		width: 100%;
 		margin-left: auto;
 		padding-top: 0.375rem;
+		/* Amené près de la barre du bas, il laisse voir la case remplie au-dessus. */
+		scroll-margin-bottom: -1rem;
 	}
 	.btn {
 		font-size: 1.5rem;
