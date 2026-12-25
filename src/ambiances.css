@@ -1,5 +1,10 @@
 /* Fichier produit par « npm run jeux » depuis lib/ambiances.json. Ne pas modifier à la main. */
 @font-face {
+	font-family: 'caprasimo';
+	src: url('./polices/caprasimo.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
 	font-family: 'fredoka';
 	src: url('./polices/fredoka.woff2') format('woff2');
 	font-display: swap;
@@ -22,11 +27,6 @@
 @font-face {
 	font-family: 'almendra';
 	src: url('./polices/almendra.woff2') format('woff2');
-	font-display: swap;
-}
-@font-face {
-	font-family: 'caprasimo';
-	src: url('./polices/caprasimo.woff2') format('woff2');
 	font-display: swap;
 }
 @font-face {
@@ -61,6 +61,7 @@
 	--motif-taille: 24px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V96h60l12-14 12 14h96l12-26 12 26h108l12-14 12 14h156v24z'/%3E%3C/svg%3E");
 	--lettres: var(--titre);
+	--chiffres: var(--texte);
 	--tapis: #edf0f3;
 	--tapis-creux: #dce2e8;
 	--papier: #ffffff;
@@ -80,6 +81,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #ffcf4a;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair']),
@@ -105,6 +107,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #e0b53c;
 }
 }
 :root[data-theme='sombre'],
@@ -130,13 +133,15 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #e0b53c;
 }
 [data-ambiance='sous-bois'] {
 	color-scheme: light;
 	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 40C14 22 25 12 42 11c0 17-9 29-28 29zM14 40l17-18M84 58c0 17-10 27-27 28 0-17 9-28 27-28zM57 86l16-17'/%3E%3Ccircle cx='74' cy='26' r='3.500'/%3E%3Ccircle cx='24' cy='70' r='3.500'/%3E%3Ccircle cx='34' cy='79' r='2'/%3E%3C/svg%3E");
 	--motif-taille: 96px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V98c40-14 70 4 110-4s60-12 110 0 80 2 120-4 90-4 140 8v22zM52 98V60c-22 0-26-26-6-32 2-24 38-24 40 0 20 6 16 32-6 32v38zM300 94V50l-22 8 14-20-12 4 24-36 24 36-12-4 14 20-22-8v44zM400 96V66c-16 0-18-20-4-24 2-18 28-18 30 0 14 4 12 24-4 24v30z'/%3E%3C/svg%3E");
-	--lettres: var(--titre);
+	--lettres: 'caprasimo', var(--titre);
+	--chiffres: 'caprasimo', var(--texte);
 	--tapis: #dfe6b8;
 	--tapis-creux: #cdd79f;
 	--papier: #fdfef3;
@@ -156,6 +161,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #bbc486;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='sous-bois'],
@@ -180,6 +186,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #909c55;
 }
 }
 :root[data-theme='sombre'][data-ambiance='sous-bois'],
@@ -204,6 +211,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #909c55;
 }
 [data-ambiance='mosaique'] {
 	color-scheme: light;
@@ -211,6 +219,7 @@
 	--motif-taille: 72px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V80h40V60h40v40h40V40h40v40h40v20h40V70h40V50h40v50h40V60h40v20h40V90h40v30z'/%3E%3C/svg%3E");
 	--lettres: 'fredoka', var(--titre);
+	--chiffres: 'fredoka', var(--texte);
 	--tapis: #d3e4f5;
 	--tapis-creux: #bcd3ea;
 	--papier: #fbfdff;
@@ -230,6 +239,7 @@
 	--alerte: #9c2415;
 	--focus: #a3146b;
 	--focus-ardoise: #ffd28a;
+	--vif: #f3ba55;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='mosaique'],
@@ -254,6 +264,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #c98a1d;
 }
 }
 :root[data-theme='sombre'][data-ambiance='mosaique'],
@@ -278,6 +289,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #c98a1d;
 }
 [data-ambiance='salon'] {
 	color-scheme: light;
@@ -285,6 +297,7 @@
 	--motif-taille: 80px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V100h480v20zM60 100V44l28-18 28 18v56zM140 100l10-60 46 8-9 52zM300 100V60h40v40zM310 60V30h20v30zM380 100c0-20 10-24 10-40h20c0 16 10 20 10 40z'/%3E%3C/svg%3E");
 	--lettres: 'abril-fatface', var(--titre);
+	--chiffres: 'abril-fatface', var(--texte);
 	--tapis: #ecd3d0;
 	--tapis-creux: #dfbdb9;
 	--papier: #fffbfa;
@@ -304,6 +317,7 @@
 	--alerte: #96200f;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #d1aa5b;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='salon'],
@@ -328,6 +342,7 @@
 	--alerte: #ffc0ae;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #ad8739;
 }
 }
 :root[data-theme='sombre'][data-ambiance='salon'],
@@ -352,6 +367,7 @@
 	--alerte: #ffc0ae;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #ad8739;
 }
 [data-ambiance='haute-mer'] {
 	color-scheme: light;
@@ -359,6 +375,7 @@
 	--motif-taille: 80px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V96c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12 30-12 60-12 30 12 60 12 30-12 60-12 30 12 60 12v24zM196 78h96l-14 20h-68zM240 74V14h4v60zM248 20c26 8 32 30 30 48h-30zM236 28c-20 8-26 24-26 40h26z'/%3E%3C/svg%3E");
 	--lettres: 'pirata-one', var(--titre);
+	--chiffres: var(--texte);
 	--tapis: #c5dcdf;
 	--tapis-creux: #adcbd0;
 	--papier: #fffbee;
@@ -378,6 +395,7 @@
 	--alerte: #8f1f12;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #bfa571;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='haute-mer'],
@@ -402,6 +420,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #a58d5e;
 }
 }
 :root[data-theme='sombre'][data-ambiance='haute-mer'],
@@ -426,6 +445,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #a58d5e;
 }
 [data-ambiance='antiquite'] {
 	color-scheme: light;
@@ -433,6 +453,7 @@
 	--motif-taille: 48px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V106h480v14zM40 106l60-70 60 70zM240 106v-6h6V58h-8v-6l52-22 52 22v6h-8v42h6v6h-22V58h-12v42h-12V58h-12v42h-12V58h-12v48zM390 106V70h10V56h10V44h14v12h10v14h10v36z'/%3E%3C/svg%3E");
 	--lettres: 'cinzel', var(--titre);
+	--chiffres: 'cinzel', var(--texte);
 	--tapis: #dcd9cf;
 	--tapis-creux: #d0ccbf;
 	--papier: #fefdf9;
@@ -452,6 +473,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #d4b870;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='antiquite'],
@@ -476,6 +498,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #af934a;
 }
 }
 :root[data-theme='sombre'][data-ambiance='antiquite'],
@@ -500,6 +523,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #af934a;
 }
 [data-ambiance='nuit-etoilee'] {
 	color-scheme: light;
@@ -507,6 +531,7 @@
 	--motif-taille: 88px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V104c60-34 100-10 150-20s80-34 130-8 100-14 200 12v32zM90 34l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1zM330 20a22 22 0 1 0 18 34 20 20 0 0 1-18-34zM210 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3C/svg%3E");
 	--lettres: 'almendra', var(--titre);
+	--chiffres: var(--texte);
 	--tapis: #dcdcf2;
 	--tapis-creux: #c9c9e8;
 	--papier: #fdfcff;
@@ -526,6 +551,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #d8a53c;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='nuit-etoilee'],
@@ -550,6 +576,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #b88a2c;
 }
 }
 :root[data-theme='sombre'][data-ambiance='nuit-etoilee'],
@@ -574,6 +601,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #b88a2c;
 }
 [data-ambiance='prairie'] {
 	color-scheme: light;
@@ -581,6 +609,7 @@
 	--motif-taille: 72px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V92c60-24 120-20 180-4s120 16 180-2 90-10 120 4v30zM250 92V62l22-16 22 16v32zM296 94V50c0-12 16-12 16 0v44zM70 80c-4-10 0-20 0-30 4 10 6 20 2 30zM82 80c0-10 6-18 10-26 0 12-2 20-8 26zM400 84c0-12-10-12-10-22s20-14 28-4 0 14-10 14v12z'/%3E%3C/svg%3E");
 	--lettres: 'caprasimo', var(--titre);
+	--chiffres: 'caprasimo', var(--texte);
 	--tapis: #e3e8c4;
 	--tapis-creux: #d2daa9;
 	--papier: #fefdf2;
@@ -600,6 +629,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #edd7ab;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='prairie'],
@@ -624,6 +654,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #b58d41;
 }
 }
 :root[data-theme='sombre'][data-ambiance='prairie'],
@@ -648,6 +679,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #b58d41;
 }
 [data-ambiance='jungle'] {
 	color-scheme: light;
@@ -655,6 +687,7 @@
 	--motif-taille: 96px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V100c80-16 160 6 240-4s160-10 240 2v22zM60 100c4-30 2-44-8-58-14-2-24 4-32 14 2-16 14-24 28-22-6-10-16-12-26-10 14-10 30-4 34 10 6-14 20-18 34-12-12 0-20 4-26 14 14 0 22 8 24 22-6-10-14-16-24-16 6 16 8 32 4 58zM250 98c10-26 34-34 56-30 14-4 10-34 26-46 10-8 26-2 22 8-2 4-12 4-16 8-6 12 0 34-14 48v14h-10V88h-28v12h-10V88c-8 0-14 4-26 10zM430 100c0-24-4-34-20-44 14 0 20 6 24 16 2-14 10-22 24-24-12 10-16 26-16 52z'/%3E%3C/svg%3E");
 	--lettres: 'bowlby-one', var(--titre);
+	--chiffres: 'bowlby-one', var(--texte);
 	--tapis: #cfe6da;
 	--tapis-creux: #b8d6c6;
 	--papier: #fbfffb;
@@ -674,6 +707,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #f6bb8e;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='jungle'],
@@ -698,6 +732,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #cb7f44;
 }
 }
 :root[data-theme='sombre'][data-ambiance='jungle'],
@@ -722,6 +757,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #cb7f44;
 }
 [data-ambiance='fete'] {
 	color-scheme: light;
@@ -729,6 +765,7 @@
 	--motif-taille: 80px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V104h480v16zM0 0c60 30 120 30 180 0h4c60 30 120 30 180 0h4c40 22 80 26 112 16v3c-34 10-76 6-114-14-62 28-122 28-182 0C122 34 62 34 0 4zM30 14l24 6-16 18zM80 22h24L92 44zM130 18l22-8-4 24zM214 12l24 8-16 16zM264 22h24l-12 22zM312 20l22-8-4 24zM400 16l24 4-14 18zM120 104V72h40v32zM135 72V56h10v16zM140 40c8 8 6 14 0 14s-8-6 0-14zM330 104l8-40h24l8 40z'/%3E%3C/svg%3E");
 	--lettres: 'luckiest-guy', var(--titre);
+	--chiffres: 'luckiest-guy', var(--texte);
 	--tapis: #fbe0cf;
 	--tapis-creux: #f3ccb5;
 	--papier: #fffcf8;
@@ -748,6 +785,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #f3b843;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='fete'],
@@ -772,6 +810,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #c98d1f;
 }
 }
 :root[data-theme='sombre'][data-ambiance='fete'],
@@ -796,6 +835,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #c98d1f;
 }
 [data-ambiance='rails'] {
 	color-scheme: light;
@@ -803,6 +843,7 @@
 	--motif-taille: 64px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120v-8h480v8zM0 112V84h30l8-34h60l10 34h34v28zM200 106V60h34v16h50V56h-6v-8h22v8h-4v20h8c10 0 14 8 14 18v12zM330 106V78h50v28zM390 106V78h50v28zM210 112a9 9 0 1 1 18 0zM240 112a9 9 0 1 1 18 0zM276 112a9 9 0 1 1 18 0zM340 112a7 7 0 1 1 14 0zM420 112a7 7 0 1 1 14 0zM290 40a8 8 0 1 1 16 0 10 10 0 1 1 20-6 12 12 0 1 1 24-6 60 30 0 0 1-60 12z'/%3E%3C/svg%3E");
 	--lettres: 'rye', var(--titre);
+	--chiffres: var(--texte);
 	--tapis: #ead7bd;
 	--tapis-creux: #dcc4a4;
 	--papier: #fffaf0;
@@ -822,6 +863,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #d9ad75;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='rails'],
@@ -846,6 +888,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #b1854f;
 }
 }
 :root[data-theme='sombre'][data-ambiance='rails'],
@@ -870,6 +913,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #b1854f;
 }
 [data-ambiance='metropole'] {
 	color-scheme: light;
@@ -877,6 +921,7 @@
 	--motif-taille: 64px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V70h30V50h24v20h16V30h10V14h6v16h10v90h14V60h36v60h12V40l20-14 20 14v80h14V74h40v46h10V24h34v96h12V56h28v64h10V36h12V20h14v16h12v84h16V66h30v54h18V80h22v40z'/%3E%3C/svg%3E");
 	--lettres: 'limelight', var(--titre);
+	--chiffres: var(--texte);
 	--tapis: #d9dde4;
 	--tapis-creux: #c8ced8;
 	--papier: #fcfdff;
@@ -896,6 +941,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #d4a84f;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='metropole'],
@@ -920,6 +966,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #af8a40;
 }
 }
 :root[data-theme='sombre'][data-ambiance='metropole'],
@@ -944,6 +991,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #af8a40;
 }
 [data-ambiance='galaxie'] {
 	color-scheme: light;
@@ -951,6 +999,7 @@
 	--motif-taille: 96px;
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V108c80-10 160-10 240-2s160 6 240-4v18zM110 60a28 28 0 1 1 56 0 28 28 0 0 1-56 0zM92 78c30 4 80-18 94-40 6 14-50 54-94 40zM320 106l12-40v-20c0-16 8-28 16-34 8 6 16 18 16 34v20l12 40-18-10h-20zM240 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM430 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM40 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3C/svg%3E");
 	--lettres: 'oxanium', var(--titre);
+	--chiffres: 'oxanium', var(--texte);
 	--tapis: #d3dbe8;
 	--tapis-creux: #bfcadb;
 	--papier: #fbfcff;
@@ -970,6 +1019,7 @@
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
+	--vif: #4eaec2;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair'])[data-ambiance='galaxie'],
@@ -994,6 +1044,7 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #4c94a6;
 }
 }
 :root[data-theme='sombre'][data-ambiance='galaxie'],
@@ -1018,11 +1069,13 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+	--vif: #4c94a6;
 }
 [data-jeu='7-wonders'][data-jeu='7-wonders'][data-jeu='7-wonders'] {
 	--ardoise: #233466;
 	--ardoise-2: #394875;
 	--cadre: #e0b545;
+	--vif: #e0b545;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='7-wonders'][data-jeu='7-wonders'][data-jeu='7-wonders'] {
@@ -1042,6 +1095,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #271213);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ba963f;
 	--image: url('./visuels/7-wonders-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1056,6 +1110,7 @@
 	--ardoise: #1f1f26;
 	--ardoise-2: #35353c;
 	--cadre: #d9a441;
+	--vif: #d9a441;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='7-wonders-2'][data-jeu='7-wonders-2'][data-jeu='7-wonders-2'] {
@@ -1075,6 +1130,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #061924);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f6e086;
 	--image: url('./visuels/7-wonders-2-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-2-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1089,6 +1145,7 @@
 	--ardoise: #2b3f6b;
 	--ardoise-2: #40527a;
 	--cadre: #e3a94a;
+	--vif: #ebc17d;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'] {
@@ -1108,6 +1165,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #002525);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f2bc55;
 	--image: url('./visuels/7-wonders-duel-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-duel-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1122,6 +1180,7 @@
 	--ardoise: #1a417c;
 	--ardoise-2: #315489;
 	--cadre: #f0c04a;
+	--vif: #f1c455;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'] {
@@ -1141,6 +1200,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #0d2233);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #609dd4;
 	--image: url('./visuels/7-wonders-architects-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-architects-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1155,6 +1215,7 @@
 	--ardoise: #4a3216;
 	--ardoise-2: #5c472d;
 	--cadre: #e9c04b;
+	--vif: #e9c04b;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='agricola'][data-jeu='agricola'][data-jeu='agricola'] {
@@ -1174,6 +1235,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #212019);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ec9424;
 	--image: url('./visuels/agricola-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/agricola-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1188,6 +1250,7 @@
 	--ardoise: #2a3a7a;
 	--ardoise-2: #3f4e87;
 	--cadre: #8fcf6a;
+	--vif: #9cd57c;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='suburbia'][data-jeu='suburbia'][data-jeu='suburbia'] {
@@ -1207,6 +1270,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #182127);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #5ea2cb;
 	--image: url('./visuels/suburbia-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/suburbia-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1221,6 +1285,7 @@
 	--ardoise: #0a2f38;
 	--ardoise-2: #23444c;
 	--cadre: #4fd0c0;
+	--vif: #4fd0c0;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='abyss'][data-jeu='abyss'][data-jeu='abyss'] {
@@ -1240,6 +1305,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #0b1325);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #659ca7;
 	--image: url('./visuels/abyss-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/abyss-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1254,6 +1320,7 @@
 	--ardoise: #1c3f73;
 	--ardoise-2: #335281;
 	--cadre: #e79159;
+	--vif: #f0bb98;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sabika'][data-jeu='sabika'][data-jeu='sabika'] {
@@ -1273,6 +1340,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #2f191b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #b39568;
 	--image: url('./visuels/sabika-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sabika-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1287,6 +1355,7 @@
 	--ardoise: #26365e;
 	--ardoise-2: #3c4a6e;
 	--cadre: #8ccf8a;
+	--vif: #8ccf8a;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='harmonies'][data-jeu='harmonies'][data-jeu='harmonies'] {
@@ -1306,6 +1375,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #142039);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f2cb57;
 	--image: url('./visuels/harmonies-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/harmonies-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1320,6 +1390,7 @@
 	--ardoise: #23406d;
 	--ardoise-2: #39537c;
 	--cadre: #f2c84b;
+	--vif: #f2c84b;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='carcassonne'][data-jeu='carcassonne'][data-jeu='carcassonne'] {
@@ -1339,6 +1410,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #141f39);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #cfbd4b;
 	--image: url('./visuels/carcassonne-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/carcassonne-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1353,6 +1425,7 @@
 	--ardoise: #1d4736;
 	--ardoise-2: #34594a;
 	--cadre: #a5d861;
+	--vif: #a5d861;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='verdant'][data-jeu='verdant'][data-jeu='verdant'] {
@@ -1372,6 +1445,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #082513);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #a6cb46;
 	--image: url('./visuels/verdant-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/verdant-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1386,6 +1460,7 @@
 	--ardoise: #324722;
 	--ardoise-2: #475938;
 	--cadre: #f0dba6;
+	--vif: #f0dba6;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dog-park'][data-jeu='dog-park'][data-jeu='dog-park'] {
@@ -1405,6 +1480,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1e2121);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ba8e73;
 	--image: url('./visuels/dog-park-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dog-park-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1419,6 +1495,7 @@
 	--ardoise: #68301b;
 	--ardoise-2: #774532;
 	--cadre: #f5d79a;
+	--vif: #f5d79a;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='akropolis'][data-jeu='akropolis'][data-jeu='akropolis'] {
@@ -1438,6 +1515,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #261a30);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #dc8075;
 	--image: url('./visuels/akropolis-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/akropolis-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1452,6 +1530,7 @@
 	--ardoise: #1c2f33;
 	--ardoise-2: #334447;
 	--cadre: #ffd95a;
+	--vif: #ffd95a;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='lucioles'][data-jeu='lucioles'][data-jeu='lucioles'] {
@@ -1471,6 +1550,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #012224);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e8c34b;
 	--image: url('./visuels/lucioles-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/lucioles-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1485,6 +1565,7 @@
 	--ardoise: #70254d;
 	--ardoise-2: #7e3b5f;
 	--cadre: #9fe07a;
+	--vif: #9fe07a;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='symbiose'][data-jeu='symbiose'][data-jeu='symbiose'] {
@@ -1504,6 +1585,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #281d20);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f87cab;
 	--image: url('./visuels/symbiose-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/symbiose-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1518,6 +1600,7 @@
 	--ardoise: #234915;
 	--ardoise-2: #395b2c;
 	--cadre: #ff8a65;
+	--vif: #ffb9a3;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='salade-2-points'][data-jeu='salade-2-points'][data-jeu='salade-2-points'] {
@@ -1537,6 +1620,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1b2216);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #56aa74;
 	--image: url('./visuels/salade-2-points-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/salade-2-points-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1551,6 +1635,7 @@
 	--ardoise: #811b28;
 	--ardoise-2: #8e323e;
 	--cadre: #ffc64d;
+	--vif: #ffc64d;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='6-qui-prend'][data-jeu='6-qui-prend'][data-jeu='6-qui-prend'] {
@@ -1570,6 +1655,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #111f40);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ef7683;
 	--image: url('./visuels/6-qui-prend-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/6-qui-prend-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1584,6 +1670,7 @@
 	--ardoise: #173b33;
 	--ardoise-2: #2e4f47;
 	--cadre: #e2bd62;
+	--vif: #e2bd62;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='courtisans'][data-jeu='courtisans'][data-jeu='courtisans'] {
@@ -1603,6 +1690,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #07242a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #b8964a;
 	--image: url('./visuels/courtisans-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/courtisans-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1617,6 +1705,7 @@
 	--ardoise: #7a1c64;
 	--ardoise-2: #873374;
 	--cadre: #ffd24d;
+	--vif: #ffd24d;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'] {
@@ -1636,6 +1725,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #070a06);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e552a6;
 	--image: url('./visuels/thats-not-a-hat-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/thats-not-a-hat-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1650,6 +1740,7 @@
 	--ardoise: #7a1420;
 	--ardoise-2: #872c36;
 	--cadre: #ffcf3f;
+	--vif: #ffcf3f;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='uno'][data-jeu='uno'][data-jeu='uno'] {
@@ -1669,6 +1760,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #2a1c19);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #df7e84;
 	--image: url('./visuels/uno-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/uno-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1683,6 +1775,7 @@
 	--ardoise: #6e1430;
 	--ardoise-2: #7d2c45;
 	--cadre: #f28ca0;
+	--vif: #f5a3b3;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='love-letter'][data-jeu='love-letter'][data-jeu='love-letter'] {
@@ -1702,6 +1795,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #3d0f1a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ba8f98;
 	--image: url('./visuels/love-letter-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/love-letter-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1716,6 +1810,7 @@
 	--ardoise: #0c474a;
 	--ardoise-2: #24595c;
 	--cadre: #ffb84d;
+	--vif: #ffb951;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='collect'][data-jeu='collect'][data-jeu='collect'] {
@@ -1735,6 +1830,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #271e26);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #d48769;
 	--image: url('./visuels/collect-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/collect-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1749,6 +1845,7 @@
 	--ardoise: #79280c;
 	--ardoise-2: #863e24;
 	--cadre: #ffe066;
+	--vif: #ffe066;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='esquisse'][data-jeu='esquisse'][data-jeu='esquisse'] {
@@ -1768,6 +1865,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #14143e);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e17f55;
 	--image: url('./visuels/esquisse-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/esquisse-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1782,6 +1880,7 @@
 	--ardoise: #3a3f52;
 	--ardoise-2: #4e5263;
 	--cadre: #7fd6e8;
+	--vif: #7fd6e8;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='concept'][data-jeu='concept'][data-jeu='concept'] {
@@ -1801,6 +1900,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1a1f2a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #c28b72;
 	--image: url('./visuels/concept-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/concept-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1815,6 +1915,7 @@
 	--ardoise: #5a2a6e;
 	--ardoise-2: #6b3f7d;
 	--cadre: #ff9b54;
+	--vif: #ffb580;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dinosaur-world'][data-jeu='dinosaur-world'][data-jeu='dinosaur-world'] {
@@ -1834,6 +1935,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #2f1830);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #df7d82;
 	--image: url('./visuels/dinosaur-world-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dinosaur-world-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1848,6 +1950,7 @@
 	--ardoise: #0c4851;
 	--ardoise-2: #245a62;
 	--cadre: #ffd166;
+	--vif: #ffd166;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'] {
@@ -1867,6 +1970,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #161e3e);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #66a2cb;
 	--image: url('./visuels/dinosaur-island-rawr-n-write-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dinosaur-island-rawr-n-write-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1881,6 +1985,7 @@
 	--ardoise: #1e4364;
 	--ardoise-2: #355674;
 	--cadre: #f0b03c;
+	--vif: #f3c167;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'] {
@@ -1900,6 +2005,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1a2221);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #c59646;
 	--image: url('./visuels/small-world-of-warcraft-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/small-world-of-warcraft-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1914,6 +2020,7 @@
 	--ardoise: #5c2f1c;
 	--ardoise-2: #6c4433;
 	--cadre: #6cc3e0;
+	--vif: #81cbe4;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='colorado'][data-jeu='colorado'][data-jeu='colorado'] {
@@ -1933,6 +2040,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #35190b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #63abd4;
 	--image: url('./visuels/colorado-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/colorado-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1947,6 +2055,7 @@
 	--ardoise: #4a2a1c;
 	--ardoise-2: #5c3f33;
 	--cadre: #d99a55;
+	--vif: #e0ac74;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='imperial-steam'][data-jeu='imperial-steam'][data-jeu='imperial-steam'] {
@@ -1966,6 +2075,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1b2124);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #cb8a67;
 	--image: url('./visuels/imperial-steam-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/imperial-steam-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -1980,6 +2090,7 @@
 	--ardoise: #1e3c86;
 	--ardoise-2: #355092;
 	--cadre: #f2cf63;
+	--vif: #f2cf63;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='rummikub'][data-jeu='rummikub'][data-jeu='rummikub'] {
@@ -1999,6 +2110,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #161f3e);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e47976;
 	--image: url('./visuels/rummikub-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/rummikub-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2013,6 +2125,7 @@
 	--ardoise: #4a2a86;
 	--ardoise-2: #5c3f92;
 	--cadre: #ff9f6b;
+	--vif: #ffb289;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='destins'][data-jeu='destins'][data-jeu='destins'] {
@@ -2032,6 +2145,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #0f1c4f);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ca8a89;
 	--image: url('./visuels/destins-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/destins-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2046,6 +2160,7 @@
 	--ardoise: #244919;
 	--ardoise-2: #3a5b30;
 	--cadre: #ffd23f;
+	--vif: #ffd23f;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='challengers'][data-jeu='challengers'][data-jeu='challengers'] {
@@ -2065,6 +2180,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #271e23);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #d68375;
 	--image: url('./visuels/challengers-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/challengers-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2079,6 +2195,7 @@
 	--ardoise: #1e1f4f;
 	--ardoise-2: #353561;
 	--cadre: #ff9a6b;
+	--vif: #ff9a6b;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='hanabi'][data-jeu='hanabi'][data-jeu='hanabi'] {
@@ -2098,6 +2215,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #251b35);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #04a7e2;
 	--image: url('./visuels/hanabi-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/hanabi-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2112,6 +2230,7 @@
 	--ardoise: #213e70;
 	--ardoise-2: #37517e;
 	--cadre: #f3b562;
+	--vif: #f4bb6f;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='celestia'][data-jeu='celestia'][data-jeu='celestia'] {
@@ -2131,6 +2250,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #022431);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e0c233;
 	--image: url('./visuels/celestia-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/celestia-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2145,6 +2265,7 @@
 	--ardoise: #114463;
 	--ardoise-2: #295773;
 	--cadre: #ff8f7a;
+	--vif: #ffb7aa;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sky-team'][data-jeu='sky-team'][data-jeu='sky-team'] {
@@ -2164,6 +2285,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1e1d3a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ef7478;
 	--image: url('./visuels/sky-team-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sky-team-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2178,6 +2300,7 @@
 	--ardoise: #2f3440;
 	--ardoise-2: #444853;
 	--cadre: #ff6f61;
+	--vif: #ffa097;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='bomb-busters'][data-jeu='bomb-busters'][data-jeu='bomb-busters'] {
@@ -2197,6 +2320,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #201919);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e97a76;
 	--image: url('./visuels/bomb-busters-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/bomb-busters-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2211,6 +2335,7 @@
 	--ardoise: #4b2f1a;
 	--ardoise-2: #5d4431;
 	--cadre: #e6c068;
+	--vif: #e6c068;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='kronologic'][data-jeu='kronologic'][data-jeu='kronologic'] {
@@ -2230,6 +2355,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #49010a);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #eba83c;
 	--image: url('./visuels/kronologic-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/kronologic-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2244,6 +2370,7 @@
 	--ardoise: #16407f;
 	--ardoise-2: #2d538c;
 	--cadre: #ffd45e;
+	--vif: #ffd45e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='wonder-book'][data-jeu='wonder-book'][data-jeu='wonder-book'] {
@@ -2263,6 +2390,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #321910);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f0bb08;
 	--image: url('./visuels/wonder-book-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/wonder-book-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2277,6 +2405,7 @@
 	--ardoise: #1f2a4a;
 	--ardoise-2: #353f5c;
 	--cadre: #f4c24d;
+	--vif: #f4c24d;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='mr-jack'][data-jeu='mr-jack'][data-jeu='mr-jack'] {
@@ -2296,6 +2425,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #18212c);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #d1896b;
 	--image: url('./visuels/mr-jack-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/mr-jack-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2310,6 +2440,7 @@
 	--ardoise: #57381d;
 	--ardoise-2: #684c34;
 	--cadre: #e8b36a;
+	--vif: #ecbf82;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='quoridor'][data-jeu='quoridor'][data-jeu='quoridor'] {
@@ -2329,6 +2460,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #391702);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #d38686;
 	--image: url('./visuels/quoridor-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/quoridor-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2343,6 +2475,7 @@
 	--ardoise: #6e1a26;
 	--ardoise-2: #7d313c;
 	--cadre: #d9b75a;
+	--vif: #dab85d;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='caesar'][data-jeu='caesar'][data-jeu='caesar'] {
@@ -2362,6 +2495,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #440327);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f07c69;
 	--image: url('./visuels/caesar-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/caesar-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2376,6 +2510,7 @@
 	--ardoise: #1d2b3a;
 	--ardoise-2: #34404e;
 	--cadre: #6fd6e8;
+	--vif: #6fd6e8;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='not-alone'][data-jeu='not-alone'][data-jeu='not-alone'] {
@@ -2395,6 +2530,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #111c2d);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #06a8dd;
 	--image: url('./visuels/not-alone-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/not-alone-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2409,6 +2545,7 @@
 	--ardoise: #241a2e;
 	--ardoise-2: #3a3143;
 	--cadre: #e0605a;
+	--vif: #e7837e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'] {
@@ -2428,6 +2565,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #182030);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #da847d;
 	--image: url('./visuels/star-wars-villainous-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/star-wars-villainous-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2442,6 +2580,7 @@
 	--ardoise: #2b2b2e;
 	--ardoise-2: #404043;
 	--cadre: #e3b778;
+	--vif: #e3b778;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='jenga'][data-jeu='jenga'][data-jeu='jenga'] {
@@ -2461,6 +2600,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #22192e);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f4754a;
 	--image: url('./visuels/jenga-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/jenga-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2475,6 +2615,7 @@
 	--ardoise: #7a2424;
 	--ardoise-2: #873a3a;
 	--cadre: #ffd9a0;
+	--vif: #ffd9a0;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='stacking-chairs'][data-jeu='stacking-chairs'][data-jeu='stacking-chairs'] {
@@ -2494,6 +2635,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #001e49);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ed7969;
 	--image: url('./visuels/stacking-chairs-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/stacking-chairs-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2508,6 +2650,7 @@
 	--ardoise: #17171b;
 	--ardoise-2: #2e2e32;
 	--cadre: #d85263;
+	--vif: #e17885;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='black-stories'][data-jeu='black-stories'][data-jeu='black-stories'] {
@@ -2527,6 +2670,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1b1617);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ec7289;
 	--image: url('./visuels/black-stories-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/black-stories-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2541,6 +2685,7 @@
 	--ardoise: #483e1f;
 	--ardoise-2: #5a5135;
 	--cadre: #e29786;
+	--vif: #ecbcb2;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'] {
@@ -2560,6 +2705,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #102515);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #c48d86;
 	--image: url('./visuels/1754-la-conquete-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/1754-la-conquete-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2574,6 +2720,7 @@
 	--ardoise: #3a4030;
 	--ardoise-2: #4e5345;
 	--cadre: #f0a83c;
+	--vif: #f4bd6b;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='orages-d-acier'][data-jeu='orages-d-acier'][data-jeu='orages-d-acier'] {
@@ -2593,6 +2740,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #181e28);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #67abc3;
 	--image: url('./visuels/orages-d-acier-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/orages-d-acier-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2607,6 +2755,7 @@
 	--ardoise: #1a2238;
 	--ardoise-2: #31384c;
 	--cadre: #ffcf4a;
+	--vif: #ffcf4a;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='risk-star-wars'][data-jeu='risk-star-wars'][data-jeu='risk-star-wars'] {
@@ -2626,6 +2775,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #151f3e);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #ff7302;
 	--image: url('./visuels/risk-star-wars-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/risk-star-wars-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2640,6 +2790,7 @@
 	--ardoise: #5f3719;
 	--ardoise-2: #6f4b30;
 	--cadre: #f0d3a0;
+	--vif: #f0d3a0;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'] {
@@ -2659,6 +2810,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #281d11);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #cd9d4e;
 	--image: url('./visuels/labyrinthe-en-bois-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/labyrinthe-en-bois-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2673,25 +2825,27 @@
 	--ardoise: #23401f;
 	--ardoise-2: #395335;
 	--cadre: #e58fb0;
+	--vif: #ecaec6;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='pixies'][data-jeu='pixies'][data-jeu='pixies'] {
-	--ardoise: #171b0d;
-	--ardoise-2: #2e3225;
-	--cadre: #b65f6e;
-	--tapis: light-dark(#f2e7e4, #1c2210);
-	--tapis-creux: light-dark(#dcd3cf, #3c4131);
-	--papier: light-dark(#fefefe, #2e3423);
-	--encre: light-dark(#0f1208, #fdfcfc);
-	--encre-2: light-dark(#53524a, #c5c6c1);
-	--trait: light-dark(#77736d, #8d8f86);
-	--trait-doux: light-dark(#c5bcb8, #54594b);
-	--bois: light-dark(#ab5967, #c57f8b);
+	--ardoise: #101c16;
+	--ardoise-2: #28332d;
+	--cadre: #8fd18a;
+	--tapis: light-dark(#eaf2e4, #14231b);
+	--tapis-creux: light-dark(#d4ddcf, #35423b);
+	--papier: light-dark(#fefefe, #27352d);
+	--encre: light-dark(#0a120e, #fcfdfc);
+	--encre-2: light-dark(#4d554e, #c2c7c4);
+	--trait: light-dark(#70786f, #88908c);
+	--trait-doux: light-dark(#bdc5b9, #4e5a53);
+	--bois: light-dark(#567d53, #8fd18a);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#171b0d, #fdfcfc);
-	--sur-choisi: light-dark(#f3f7f0, #1c2210);
+	--choisi: light-dark(#101c16, #fcfdfc);
+	--sur-choisi: light-dark(#f3f7f0, #14231b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #8fd18a;
 	--image: url('./visuels/pixies-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/pixies-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2706,6 +2860,7 @@
 	--ardoise: #102a3a;
 	--ardoise-2: #283f4e;
 	--cadre: #d8b04f;
+	--vif: #d8b04f;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='skull-king'][data-jeu='skull-king'][data-jeu='skull-king'] {
@@ -2725,6 +2880,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1d0f07);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e5b020;
 	--image: url('./visuels/skull-king-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/skull-king-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2739,6 +2895,7 @@
 	--ardoise: #1d3a78;
 	--ardoise-2: #344e86;
 	--cadre: #f0a92b;
+	--vif: #f3ba55;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='skyjo'][data-jeu='skyjo'][data-jeu='skyjo'] {
@@ -2758,6 +2915,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #092521);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #04aca6;
 	--image: url('./visuels/skyjo-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/skyjo-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2772,6 +2930,7 @@
 	--ardoise: #5a1526;
 	--ardoise-2: #6b2c3c;
 	--cadre: #e6b95a;
+	--vif: #e6b95a;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='yahtzee'][data-jeu='yahtzee'][data-jeu='yahtzee'] {
@@ -2791,6 +2950,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #3c110c);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e17e83;
 	--image: url('./visuels/yahtzee-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/yahtzee-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2805,6 +2965,7 @@
 	--ardoise: #2a2350;
 	--ardoise-2: #3f3962;
 	--cadre: #f2a83c;
+	--vif: #f2a83c;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='space-aztecs'][data-jeu='space-aztecs'][data-jeu='space-aztecs'] {
@@ -2824,6 +2985,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #2c0911);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e3853b;
 	--image: url('./visuels/space-aztecs-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/space-aztecs-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2838,6 +3000,7 @@
 	--ardoise: #0f4a4c;
 	--ardoise-2: #275c5e;
 	--cadre: #ffcf4a;
+	--vif: #ffcf4a;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='pina-coladice'][data-jeu='pina-coladice'][data-jeu='pina-coladice'] {
@@ -2857,6 +3020,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #371429);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #d9817e;
 	--image: url('./visuels/pina-coladice-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/pina-coladice-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2871,6 +3035,7 @@
 	--ardoise: #3a2420;
 	--ardoise-2: #4e3a36;
 	--cadre: #ff9a3c;
+	--vif: #ff9a3c;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'] {
@@ -2890,6 +3055,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #2e1c0b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #bf8e89;
 	--image: url('./visuels/les-hauts-fourneaux-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/les-hauts-fourneaux-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2904,6 +3070,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='revolver-noir'][data-jeu='revolver-noir'][data-jeu='revolver-noir'] {
@@ -2923,6 +3090,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #131311);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #fdfdfd;
 	--image: url('./visuels/revolver-noir-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/revolver-noir-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2937,6 +3105,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='ark-nova'][data-jeu='ark-nova'][data-jeu='ark-nova'] {
@@ -2956,6 +3125,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #05240b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #04afb8;
 	--image: url('./visuels/ark-nova-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/ark-nova-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -2970,6 +3140,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='brass-birmingham'][data-jeu='brass-birmingham'][data-jeu='brass-birmingham'] {
@@ -2989,6 +3160,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1f2020);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #dfa46c;
 	--image: url('./visuels/brass-birmingham-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/brass-birmingham-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3003,6 +3175,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dune-imperium'][data-jeu='dune-imperium'][data-jeu='dune-imperium'] {
@@ -3022,6 +3195,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #231f21);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #da9f4c;
 	--image: url('./visuels/dune-imperium-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dune-imperium-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3036,6 +3210,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'] {
@@ -3055,6 +3230,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #251f1b);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e2ca9c;
 	--image: url('./visuels/dune-imperium-uprising-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dune-imperium-uprising-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3069,6 +3245,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='gloomhaven'][data-jeu='gloomhaven'][data-jeu='gloomhaven'] {
@@ -3088,6 +3265,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #351911);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e67e55;
 	--image: url('./visuels/gloomhaven-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/gloomhaven-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3102,6 +3280,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'] {
@@ -3121,6 +3300,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #271f12);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #c28f7e;
 	--image: url('./visuels/guerre-de-l-anneau-2-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/guerre-de-l-anneau-2-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3135,6 +3315,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'] {
@@ -3154,6 +3335,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #0e1d41);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #d58380;
 	--image: url('./visuels/pandemic-legacy-saison-1-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/pandemic-legacy-saison-1-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3168,6 +3350,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='small-world'][data-jeu='small-world'][data-jeu='small-world'] {
@@ -3187,6 +3370,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #2d1c11);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #bc8f87;
 	--image: url('./visuels/small-world-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/small-world-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3201,6 +3385,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'] {
@@ -3220,6 +3405,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #1e202b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #e77c3a;
 	--image: url('./visuels/star-wars-rebellion-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/star-wars-rebellion-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3234,6 +3420,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sub-terra'][data-jeu='sub-terra'][data-jeu='sub-terra'] {
@@ -3253,6 +3440,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #121d39);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #1faed4;
 	--image: url('./visuels/sub-terra-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sub-terra-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3267,6 +3455,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sub-terra-2'][data-jeu='sub-terra-2'][data-jeu='sub-terra-2'] {
@@ -3286,6 +3475,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #301a15);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f4733e;
 	--image: url('./visuels/sub-terra-2-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sub-terra-2-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3300,6 +3490,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='terraforming-mars'][data-jeu='terraforming-mars'][data-jeu='terraforming-mars'] {
@@ -3319,6 +3510,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #341909);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #dd855a;
 	--image: url('./visuels/terraforming-mars-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/terraforming-mars-fond.webp') 50% 35% / cover;
 	--masque: none;
@@ -3333,6 +3525,7 @@
 	--ardoise: #23363d;
 	--ardoise-2: #394a50;
 	--cadre: #d59a5a;
+	--vif: #deb07e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'] {
@@ -3352,6 +3545,7 @@
 	--sur-choisi: light-dark(#f3f7f0, #161415);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
+	--vif: #f56c2c;
 	--image: url('./visuels/twilight-imperium-4-fond.webp');
 	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/twilight-imperium-4-fond.webp') 50% 35% / cover;
 	--masque: none;

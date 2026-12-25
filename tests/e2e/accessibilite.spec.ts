@@ -165,6 +165,6 @@ test('8 joueurs aux noms longs : 320 px, paysage et texte à 200 %', async ({ pa
 	await page.setViewportSize({ width: 320, height: 640 });
 	await page.getByRole('button', { name: 'Tableau', exact: true }).click();
 	await sansDebordement(page);
-	await expect(page.getByRole('row')).toHaveCount(9);
+	await expect(page.getByRole('columnheader')).toHaveCount(9);
 	await expect(suivant(page)).toBeInViewport();
 });

@@ -22,7 +22,11 @@ export const fondDe = (jeu: string): string | undefined => fonds[`../visuels/${j
 
 /** Prévient si une image manque, hors ligne par exemple. Pas d'attribut onerror : la politique de sécurité le refuse. */
 export const siAbsente = (faire: () => void) => (img: HTMLImageElement) => {
-	if (img.complete && !img.naturalWidth && img.loading !== 'lazy') faire();
 	img.addEventListener('error', faire);
+	if (img.complete && !img.naturalWidth) {
+		/* Une image différée peut n'être que pas encore demandée : la redemander dira si elle manque. */
+		if (img.loading === 'lazy') img.src = img.src;
+		else faire();
+	}
 	return () => img.removeEventListener('error', faire);
 };

@@ -4,6 +4,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { clarte, contraste } from './contraste.ts';
 
 type Couleurs = Record<string, string>;
 interface Ambiance {
@@ -13,6 +14,8 @@ interface Ambiance {
 	scene: string;
 	/** Police des titres, un fichier de src/polices. */
 	lettres?: string;
+	/** Les chiffres de cette police se lisent mal : ceux du texte les remplacent. */
+	chiffresDuTexte?: boolean;
 	clair: Couleurs;
 	sombre: Couleurs;
 }
@@ -46,17 +49,6 @@ const univers = JSON.parse(readFileSync(join(src, 'lib/univers.json'), 'utf8')) 
 const eclaircir = (hex: string) =>
 	'#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.9 + 25.5).toString(16).padStart(2, '0')).join('');
 
-function clarte(hex: string): number {
-	const [r, g, b] = [1, 3, 5].map((i) => {
-		const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-		return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-	});
-	return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-}
-export function contraste(a: string, b: string): number {
-	const [x, y] = [clarte(a), clarte(b)].sort((m, n) => n - m);
-	return (x! + 0.05) / (y! + 0.05);
-}
 /** [minimum, premiers plans, fonds] */
 const REGLES: [number, string[], string[]][] = [
 	[4.5, ['encre', 'encre-2', 'alerte'], ['tapis', 'tapis-creux', 'papier']],
@@ -163,7 +155,9 @@ if (defauts.length) {
 	process.exit(1);
 }
 
-const bloc = (c: Couleurs) => Object.entries(c).map(([k, v]) => `\t--${k}: ${v};\n`).join('');
+/** L'accent posé sur l'ardoise, ou l'inverse : assez clair pour porter du texte. */
+const vif = (cadre: string, ardoise: string) => pousser(cadre, BLANC, lisible(4.6, ardoise, eclaircir(ardoise)));
+const bloc = (c: Couleurs) => Object.entries(c).map(([k, v]) => `\t--${k}: ${v};\n`).join('') + `\t--vif: ${vif(c.cadre!, c.ardoise!)};\n`;
 const image = ({ taille: t, trait, svg }: Ambiance['motif']) =>
 	`url("data:image/svg+xml,${encodeURIComponent(
 		`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${t} ${t}' width='${t}' height='${t}' fill='none' stroke='#000' stroke-width='${trait}' stroke-linecap='round'>${svg}</svg>`
@@ -176,7 +170,7 @@ for (const p of new Set(Object.values(ambiances).flatMap((a) => a.lettres ?? [])
 for (const [id, a] of Object.entries(ambiances)) {
 	const s = `[data-ambiance='${id}']`;
 	const [clair, sombre] = [complet(a, 'clair'), complet(a, 'sombre')];
-	css += `${id === 'table' ? ':root,\n' : ''}${s} {\n\tcolor-scheme: light;\n\t--motif: ${image(a.motif)};\n\t--motif-taille: ${a.motif.taille}px;\n\t--scene: ${scene(a.scene)};\n\t--lettres: ${a.lettres ? `'${a.lettres}', ` : ''}var(--titre);\n${bloc(clair)}}\n`;
+	css += `${id === 'table' ? ':root,\n' : ''}${s} {\n\tcolor-scheme: light;\n\t--motif: ${image(a.motif)};\n\t--motif-taille: ${a.motif.taille}px;\n\t--scene: ${scene(a.scene)};\n\t--lettres: ${a.lettres ? `'${a.lettres}', ` : ''}var(--titre);\n\t--chiffres: ${a.lettres && !a.chiffresDuTexte ? `'${a.lettres}', ` : ''}var(--texte);\n${bloc(clair)}}\n`;
 	/* La racine et les vignettes portent toutes deux l'attribut. */
 	const pour = (r: string) => `${id === 'table' ? `${r},\n` : ''}${r}${s},\n${r} ${s}`;
 	css += `@media (prefers-color-scheme: dark) {\n${pour(":root:not([data-theme='clair'])")} {\n\tcolor-scheme: dark;\n${bloc(sombre)}}\n}\n`;
@@ -187,10 +181,11 @@ const visuels: Record<string, Visuel> = {};
 /* Les couleurs du jeu passent devant celles de son ambiance, dans les deux thèmes. */
 for (const [id, u] of Object.entries(univers)) {
 	const s = `[data-jeu='${id}']`.repeat(3);
-	css += `${s} {\n\t--ardoise: ${u.ardoise};\n\t--ardoise-2: ${eclaircir(u.ardoise)};\n\t--cadre: ${u.accent};\n}\n`;
+	css += `${s} {\n\t--ardoise: ${u.ardoise};\n\t--ardoise-2: ${eclaircir(u.ardoise)};\n\t--cadre: ${u.accent};\n\t--vif: ${vif(u.accent, u.ardoise)};\n}\n`;
 	if (!u.visuel) continue;
 	visuels[id] = { logo: u.visuel.logo, clair: u.visuel.clair, credit: u.visuel.credit };
 	const j = habiller(u.visuel);
+	for (const c of [j.clair, j.sombre]) c.vif = vif(c.cadre!, c.ardoise!);
 	for (const theme of ['clair', 'sombre'] as const) verifier(id, theme, { ...base[theme], ...j[theme] });
 	const couleurs = Object.keys(j.clair).map((k) => {
 		const [x, y] = [j.clair[k]!, j.sombre[k]!];

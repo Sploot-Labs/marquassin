@@ -47,6 +47,10 @@ Pour changer un visuel, `python -I outils/visuels.py <dossier>` lit un sous-doss
 
 Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les fonds disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
 
+## Présentation de chaque jeu
+
+`src/lib/presentations.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/composants/Picto.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
+
 ## Feuilles imprimées
 
 L'écran « Imprimer » propose une feuille vierge à la taille de la boîte du jeu. Les dimensions extérieures sont dans `src/lib/boites.json`, avec leur source ; `sur: false` signale celles à mesurer soi-même, et l'écran permet de les corriger. `src/lib/impression.ts` retire l'épaisseur des parois, puis cherche la feuille la plus simple à préparer : à plat plutôt que pliée, une page A4 entière plutôt qu'une découpe, plusieurs exemplaires par page quand il faut couper.

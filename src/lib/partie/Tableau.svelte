@@ -1,9 +1,12 @@
 <script lang="ts">
-	import type { Partie } from '#lib/moteur/types.ts';
-	import { aUneFinale, champsDe, type Manche, type Resultats } from '#lib/moteur/calcul.ts';
+	import type { Champ, Partie } from '#lib/moteur/types.ts';
+	import { aUneFinale, champsDe, type Manche, type ResultatParticipant, type Resultats } from '#lib/moteur/calcul.ts';
 	import { lireSaisie, nomManche } from '#lib/moteur/partie.ts';
 	import { ecrireNombre, ecrireValeur } from '#lib/moteur/textes.ts';
+	import { champPresente, presentationDe } from '#lib/presentation.ts';
+	import Badge from '#lib/composants/Badge.svelte';
 	import Jeton from '#lib/composants/Jeton.svelte';
+	import Picto from '#lib/composants/Picto.svelte';
 
 	let {
 		partie,
@@ -16,78 +19,117 @@
 	} = $props();
 
 	const uid = $props.id();
-	/** Une seule manche : on détaille les catégories. Sinon, une colonne par manche. */
-	const detail = $derived(partie.feuille.manches === 1);
+	const f = $derived(partie.feuille);
+	const presentation = $derived(presentationDe(f.id));
+	/** Une colonne par joueur, comme sur un carnet. Peu de manches : chacune montre ses lignes. */
+	const unique = $derived(f.manches === 1);
+	const detail = $derived(unique || (f.manches !== null && f.manches <= 4 && champsDe(f, 0).length > 1));
 	const manches = $derived<Manche[]>([
-		...Array.from({ length: partie.manches }, (_, i) => i),
-		...(aUneFinale(partie.feuille) ? (['F'] as const) : [])
+		...Array.from({ length: Math.max(partie.manches, detail && partie.statut !== 'terminee' ? (f.manches ?? 0) : 0) }, (_, i) => i),
+		...(aUneFinale(f) ? (['F'] as const) : [])
 	]);
 	const actuelle = $derived(partie.position);
+	const enCours = $derived(partie.statut !== 'terminee');
+	const joueurs = $derived(resultats.participants);
+	const casDe = (r: ResultatParticipant, m: Manche) => (m === 'F' ? r.finale : r.manches[m]);
+	const ici = (r: ResultatParticipant, m: Manche) => enCours && m === actuelle.manche && r.participant.id === actuelle.participant;
+
+	function court(c: Champ, v: ReturnType<typeof lireSaisie>): string {
+		return Array.isArray(v) ? ecrireNombre(v.reduce((a, b) => a + b, 0)) : ecrireValeur(c, v);
+	}
 </script>
+
+{#snippet lignes(m: Manche)}
+	{#each champsDe(f, m) as c (c.id)}
+		{const x = $derived(champPresente(presentation, c, m))}
+		<tr>
+			<th scope="row" class="fixe"><span class="qui">{#if x.icone}<Badge icone={x.icone} teinte={x.teinte} petit />{/if}<span>{x.tableau}</span></span></th>
+			{#each joueurs as r (r.participant.id)}
+				{const v = $derived(lireSaisie(partie, m, r.participant.id, c.id))}
+				<td class={{ ici: ici(r, m) }}>
+					<button type="button" class="chiffres" aria-label="{c.libelle} de {r.participant.nom} : {ecrireValeur(c, v) || 'vide'}. Corriger" onclick={() => corriger(r.participant.id, m)}
+						>{#if c.type === 'case'}{#if v === true}<Picto nom="coche" taille={1.2} />{/if}{:else}{court(c, v)}{/if}</button
+					>
+				</td>
+			{/each}
+		</tr>
+	{/each}
+{/snippet}
+
+{#snippet score(m: Manche, titre: string)}
+	<tr class={{ somme: detail }}>
+		<th scope="row" class="fixe">{titre}</th>
+		{#each joueurs as r (r.participant.id)}
+			{const x = $derived(casDe(r, m))}
+			{const partiel = $derived(x && x.score !== null && x.manquants.length > 0)}
+			<td class={{ ici: !detail && ici(r, m) }}>
+				<button
+					type="button"
+					class="chiffres"
+					aria-label="{nomManche(f, m)} de {r.participant.nom} : {x?.score == null ? 'vide' : ecrireNombre(x.score)}{partiel ? ', incomplet' : ''}. Corriger"
+					onclick={() => corriger(r.participant.id, m)}>{x?.score == null ? '' : ecrireNombre(x.score)}{#if partiel}<span class="partiel">…</span>{/if}</button
+				>
+			</td>
+		{/each}
+	</tr>
+{/snippet}
 
 <!-- Une zone qui défile doit pouvoir recevoir le focus au clavier. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 <div class="defile" role="region" aria-labelledby="{uid}-l" tabindex="0">
 	<table>
 		<caption id="{uid}-l">
-			<span class="legende">Scores de {partie.feuille.nom}. Touchez une case pour la corriger.</span>
+			<span class="legende">Scores de {f.nom}. Touchez une case pour la corriger.</span>
 		</caption>
 		<thead>
 			<tr>
-				<th scope="col" class="fixe">Joueur</th>
-				<th scope="col">Total</th>
-				<th scope="col">Rang</th>
-				{#if detail}
-					{#each partie.feuille.champs as c (c.id)}<th scope="col" class="cat">{c.libelle}</th>{/each}
-				{:else}
-					{#each manches as m (m)}
-						<th scope="col" class={{ ici: m === actuelle.manche }}>
-							{#if m === 'F'}Fin{:else}<abbr title={nomManche(partie.feuille, m)}
-									>{(partie.feuille.nomManche ?? 'Manche').charAt(0)}{m + 1}</abbr
-								>{/if}
-						</th>
-					{/each}
-				{/if}
+				<th scope="col" class="fixe">{f.mode === 'equipes' ? 'Équipes' : 'Joueurs'}</th>
+				{#each joueurs as r (r.participant.id)}
+					{const p = $derived(r.participant)}
+					<th scope="col" class={['joueur', { retire: p.retire }]}>
+						<Jeton {...p} /><span class="nom">{p.nom}{#if p.retire}<small> (retiré)</small>{/if}</span>
+					</th>
+				{/each}
 			</tr>
 		</thead>
-		<tbody>
-			{#each resultats.participants as r (r.participant.id)}
-				{const p = $derived(r.participant)}
-				<tr class={{ retire: p.retire }}>
-					<th scope="row" class="fixe">
-						<span class="qui"><Jeton {...p} /><span class="nom">{p.nom}{#if p.retire}<small> (retiré)</small>{/if}</span></span>
-					</th>
-					<td class="total chiffres">{#if r.total === null}<span class="sr">aucun score</span>{:else}{ecrireNombre(r.total)}{/if}</td>
-					<td class="chiffres">{#if p.retire || r.total === null}<span class="sr">non classé</span>{:else}{r.rang}{#if r.exAequo}<small> ex.</small>{/if}{/if}</td>
-					{#if detail}
-						{#each partie.feuille.champs as c (c.id)}
-							{const m = $derived(c.portee === 'partie' ? 'F' : 0)}
-							{const texte = $derived(ecrireValeur(c, lireSaisie(partie, m, p.id, c.id)))}
-							<td>
-								<button type="button" class="chiffres" aria-label="{c.libelle} de {p.nom} : {texte || 'vide'}. Corriger" onclick={() => corriger(p.id, m)}>{texte}</button>
-							</td>
-						{/each}
-					{:else}
-						{#each manches as m (m)}
-							{const x = $derived(m === 'F' ? r.finale : r.manches[m])}
-							{const partiel = $derived(x && x.score !== null && x.manquants.length > 0)}
-							<td class={{ ici: m === actuelle.manche && p.id === actuelle.participant }}>
-								<button
-									type="button"
-									class="chiffres"
-									aria-label="{nomManche(partie.feuille, m)} de {p.nom} : {x?.score == null ? 'vide' : ecrireNombre(x.score)}{partiel ? ', incomplet' : ''}. Corriger"
-									onclick={() => corriger(p.id, m)}
-									>{x?.score == null ? '' : ecrireNombre(x.score)}{#if partiel}<span class="partiel">…</span>{/if}</button
-								>
-							</td>
-						{/each}
+		{#if detail}
+			{#each manches as m (m)}
+				<tbody>
+					{#if !unique}
+						<tr class="manche">
+							<th scope="rowgroup" colspan={joueurs.length + 1}>
+								<span class="legende-manche">{nomManche(f, m)}{#if m !== 'F' && presentation.regles?.[m]}<small>, {presentation.regles[m]!.toLowerCase()}</small>{/if}</span>
+							</th>
+						</tr>
 					{/if}
-				</tr>
+					{@render lignes(m)}
+					{#if !unique && m !== 'F'}{@render score(m, 'Total')}{/if}
+				</tbody>
 			{/each}
-		</tbody>
+		{:else}
+			<tbody>
+				{#each manches as m (m)}{@render score(m, m !== 'F' && presentation.regles?.[m] ? presentation.regles[m]! : nomManche(f, m))}{/each}
+			</tbody>
+		{/if}
+		<tfoot>
+			<tr class="partie">
+				<th scope="row" class="fixe">Partie</th>
+				{#each joueurs as r (r.participant.id)}
+					<td class={['chiffres', { retire: r.participant.retire }]}>{#if r.total === null}<span class="sr">aucun score</span>{:else}{ecrireNombre(r.total)}{/if}</td>
+				{/each}
+			</tr>
+			{#if joueurs.length > 1}
+				<tr class="rang-ligne">
+					<th scope="row" class="fixe">Rang</th>
+					{#each joueurs as r (r.participant.id)}
+						<td class="chiffres">{#if r.participant.retire || r.total === null}<span class="sr">non classé</span>{:else}{r.rang}{#if r.exAequo}<small> ex.</small>{/if}{/if}</td>
+					{/each}
+				</tr>
+			{/if}
+		</tfoot>
 	</table>
 </div>
-{#if !detail && champsDe(partie.feuille, 0).length > 1}
+{#if !unique && champsDe(f, 0).length > 1}
 	<p class="discret note">Les points de suspension signalent une manche incomplète.</p>
 {/if}
 
@@ -97,6 +139,7 @@
 		overflow-x: auto;
 		background: var(--papier);
 		border-radius: var(--r2);
+		padding-bottom: 0.5rem;
 	}
 	table {
 		border-collapse: separate;
@@ -112,23 +155,14 @@
 		display: inline-block;
 		position: sticky;
 		left: 0;
-		padding: 0.75rem;
+		padding: 0.75rem 0.75rem 0.25rem;
 		max-width: calc(100vw - 2 * var(--gouttiere));
+		font-size: 0.9rem;
 	}
 	th,
 	td {
-		padding: 0.25rem 0.5rem;
-		text-align: right;
-		border-top: 1px solid var(--trait-doux);
-	}
-	thead th {
-		font-size: 0.9rem;
-		vertical-align: bottom;
-		border-top: 0;
-	}
-	.cat {
-		min-width: 5.25rem;
-		line-height: 1.15;
+		padding: 0.25rem;
+		text-align: center;
 	}
 	.fixe {
 		padding-left: 0.75rem;
@@ -137,17 +171,27 @@
 		z-index: 1;
 		background: var(--papier);
 		text-align: left;
-		width: 9.5rem;
-		min-width: 9.5rem;
-		max-width: 9.5rem;
-		border-right: 1px solid var(--trait-doux);
+		width: 9rem;
+		min-width: 7.5rem;
+		max-width: 11rem;
+		line-height: 1.2;
+		font-weight: 600;
+		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
-	.qui {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
+	thead th {
+		vertical-align: bottom;
+		padding-bottom: 0.5rem;
+		border-bottom: 2px solid var(--encre);
+	}
+	.joueur {
+		min-width: 3.75rem;
+	}
+	.joueur :global(.jeton) {
+		margin-inline: auto;
 	}
 	.nom {
+		font-size: 0.875rem;
 		line-height: 1.15;
 		overflow-wrap: anywhere;
 		display: -webkit-box;
@@ -155,50 +199,96 @@
 		-webkit-line-clamp: 3;
 		line-clamp: 3;
 		overflow: hidden;
+		padding-top: 0.25rem;
 	}
-	.total {
-		font-size: 1.3rem;
+	.qui {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.manche th {
+		padding: 0.9rem 0.75rem 0.15rem;
+		text-align: left;
+		font-size: 1.05rem;
+		font-weight: 780;
+	}
+	.legende-manche {
+		position: sticky;
+		left: 0.75rem;
+	}
+	.manche small {
+		color: var(--encre-2);
+	}
+	.somme th,
+	.somme td {
+		border-top: 1px solid var(--trait-doux);
 		font-weight: 800;
 	}
 	td:has(button) {
 		padding: 0.125rem;
 	}
 	button {
+		display: grid;
+		grid-auto-flow: column;
+		place-content: center;
 		width: 100%;
 		min-width: 3rem;
 		min-height: 2.75rem;
-		border: 0;
-		border-radius: 0.5rem;
+		border: 1.5px solid transparent;
+		border-radius: var(--r1);
 		background: none;
-		text-align: right;
-		padding: 0.25rem 0.4rem;
-		font-weight: 600;
+		padding: 0.25rem;
+		font-weight: inherit;
+	}
+	/* Une case vide se voit : un point au milieu. */
+	button:empty::before {
+		content: '';
+		width: 0.25rem;
+		height: 0.25rem;
+		border-radius: 50%;
+		background: var(--trait);
 	}
 	button:hover {
-		text-decoration: underline;
+		border-color: var(--trait);
 	}
 	td.ici button {
 		background: var(--tapis-creux);
 	}
-	th.ici {
-		text-decoration: underline;
-		text-decoration-thickness: 0.2em;
-		text-decoration-color: var(--cadre);
+	:not(.somme) > td {
+		font-weight: 600;
 	}
-	abbr {
-		text-decoration: none;
+	/* Le total de la partie, dans la couleur du jeu. */
+	.partie th,
+	.partie td {
+		background: var(--bois);
+		color: var(--sur-bois);
+		padding-block: 0.6rem;
+	}
+	.partie td {
+		font-family: var(--chiffres);
+		font-synthesis: none;
+		font-size: 1.6rem;
+		font-weight: 800;
+		line-height: 1.1;
+	}
+	.partie th {
+		font-weight: 800;
+	}
+	.partie td:last-child {
+		border-radius: 0 var(--r1) var(--r1) 0;
+	}
+	.rang-ligne > * {
+		padding-top: 0.5rem;
 	}
 	.retire .nom,
-	.retire .total {
+	td.retire {
 		text-decoration: line-through;
 	}
 	small {
 		font-weight: 400;
 	}
 	@media (min-width: 64rem) {
-		/* Sur grand écran, les colonnes restent près des noms. */
 		.defile {
-			width: fit-content;
 			min-width: min(28rem, 100%);
 			max-width: 100%;
 		}

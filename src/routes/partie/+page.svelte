@@ -22,6 +22,7 @@
 	import { fusionnerPartie } from '#lib/moteur/fusion.ts';
 	import { ecrireNombre, resume } from '#lib/moteur/textes.ts';
 	import type { Champ, Partie, Position, Valeur } from '#lib/moteur/types.ts';
+	import { presentationDe } from '#lib/presentation.ts';
 	import Icone from '#lib/composants/Icone.svelte';
 	import Jeton from '#lib/composants/Jeton.svelte';
 	import Dialogue from '#lib/composants/Dialogue.svelte';
@@ -49,6 +50,13 @@
 	const voisin = $derived(
 		suite && 'participant' in suite ? partie?.participants.find((p) => p.id === suite.participant) : null
 	);
+
+	const presentation = $derived(presentationDe(partie?.feuille.id ?? ''));
+	/** Garde l'onglet de la manche en cours visible, sans faire bouger la page. */
+	const centrer = (ici: boolean) => (b: HTMLElement) => {
+		const l = b.parentElement;
+		if (ici && l) l.scrollLeft = b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2;
+	};
 
 	const idJeu = $derived(partie?.feuille.id);
 	const ambiance = $derived(partie ? ambianceDe(partie.feuille) : etat === 'absente' ? 'table' : null);
@@ -154,16 +162,30 @@
 			return;
 		}
 		if (finie) modifier((x) => rouvrir(x));
+		modifier((x) => ouvrirManche(x, manche));
 		aller({ participant, manche, vue: 'saisie' });
 		void viser('#joueur-actif');
 	}
-	function choisirManche(v: string) {
-		if (v === '+')
-			modifier((x) => {
-				const y = ajouterManche(x);
-				return { ...y, position: { ...y.position, manche: y.manches - 1 } };
-			});
-		else aller({ manche: v === 'F' ? 'F' : Number(v) });
+	/** Nombre de manches connu : toutes ont leur onglet, même à venir. */
+	const toutes = (p: Partie): Manche[] => [
+		...Array.from({ length: Math.max(p.manches, p.feuille.manches ?? 0) }, (_, i) => i),
+		...(etapes(p).includes('F') ? (['F'] as const) : [])
+	];
+	const ouvrirManche = (x: Partie, m: Manche) => {
+		while (m !== 'F' && m >= x.manches && peutAjouterManche(x)) x = ajouterManche(x);
+		return x;
+	};
+	function choisirManche(m: Manche) {
+		modifier((x) => {
+			const y = ouvrirManche(x, m);
+			return { ...y, position: { ...y.position, manche: m } };
+		});
+	}
+	function nouvelleManche() {
+		modifier((x) => {
+			const y = ajouterManche(x);
+			return { ...y, position: { ...y.position, manche: y.manches - 1 } };
+		});
 	}
 
 	/* L'écran reste allumé tant que la page est visible et l'option active. */
@@ -271,14 +293,20 @@
 					<strong class={['chiffres', { rien: ra?.total == null }]} data-total>{ra?.total == null ? 'vide' : ecrireNombre(ra.total)}</strong>
 				</p>
 				{#if p.feuille.manches !== 1}
-					<div class="manche">
-						<select aria-label="Manche" value={String(pos.manche)} onchange={(e) => { choisirManche(e.currentTarget.value); e.currentTarget.value = String(partie!.position.manche); }}>
-							{#each etapes(p) as m (m)}
-								<option value={String(m)}>{nomManche(p.feuille, m)}{typeof m === 'number' && p.feuille.manches ? ` sur ${p.feuille.manches}` : ''}</option>
-							{/each}
-							{#if peutAjouterManche(p)}<option value="+">Ajouter une manche</option>{/if}
-						</select>
-						<span class="chiffres">{caseActive?.score == null ? 'vide' : `${ecrireNombre(caseActive.score)} ${Math.abs(caseActive.score) > 1 ? 'points' : 'point'}`}</span>
+					{const liste = $derived(toutes(p))}
+					<div class="manches" role="group" aria-label="Manche">
+						{#each liste as m (m)}
+							{const ici = $derived(m === pos.manche)}
+							{const nom = $derived(nomManche(p.feuille, m))}
+							{const regle = $derived(m === 'F' ? undefined : presentation.regles?.[m])}
+							<button type="button" aria-current={ici ? 'true' : undefined} onclick={() => choisirManche(m)} {@attach centrer(ici)}>
+								{#if liste.length <= 4 || ici || m === 'F'}<span>{nom}</span>{:else}<span class="sr">{nom}</span><span aria-hidden="true">{m + 1}</span>{/if}
+								{#if regle && (liste.length <= 4 || ici)}<small>{regle}</small>{/if}
+							</button>
+						{/each}
+						{#if p.feuille.manches === null && peutAjouterManche(p)}
+							<button type="button" aria-label="Ajouter : {nomManche(p.feuille, p.manches).toLowerCase()}" onclick={nouvelleManche}><Icone nom="plus" /></button>
+						{/if}
 					</div>
 				{/if}
 			</div>
@@ -312,7 +340,7 @@
 			</div>
 
 			<section class="grille" aria-labelledby="t-tableau">
-				<h2 id="t-tableau" tabindex="-1" class="sr">Tableau des scores</h2>
+				<h2 id="t-tableau" tabindex="-1">{presentation.titre ?? 'Tableau des scores'}</h2>
 				<Tableau partie={p} resultats={r} {corriger} />
 			</section>
 		</div>
@@ -461,22 +489,49 @@
 		line-height: 3rem;
 		font-weight: 500;
 	}
-	.manche {
+	/* Les manches en onglets, avec ce qu'elles changent. */
+	.manches {
 		grid-column: 1 / -1;
+		position: relative;
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: 0 0.75rem;
+		gap: 0.5rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+		margin: -4px;
+		padding: 4px;
 	}
-	.manche select {
+	.manches button {
+		flex: 1 0 auto;
+		min-width: 3rem;
 		min-height: 2.75rem;
-		background: var(--ardoise-2);
-		color: var(--craie);
-		border: 1px solid var(--craie-2);
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		padding: 0.25rem 0.75rem;
+		border: 1.5px solid color-mix(in srgb, var(--craie) 45%, transparent);
 		border-radius: var(--r1);
-		padding-inline: 0.6rem;
-		max-width: 100%;
+		background: var(--ardoise);
+		color: var(--craie);
+		font-weight: 700;
+		line-height: 1.15;
+	}
+	.manches small {
+		font-size: 0.8125rem;
+		font-weight: 450;
+	}
+	.manches [aria-current] {
+		border-color: var(--vif);
+		background: var(--vif);
+		color: var(--ardoise);
+	}
+	.grille h2 {
+		font-family: var(--lettres);
+		font-synthesis: none;
+		font-weight: 400;
+		font-size: 1.75rem;
+		line-height: 1.1;
+		padding: 0.25rem 0 0.75rem;
+		text-wrap: balance;
 	}
 	.ratelier {
 		display: grid;
@@ -621,8 +676,9 @@
 			padding-block: 0.1rem;
 			grid-template-columns: minmax(0, 1fr) auto auto;
 		}
-		.manche {
+		.manches {
 			grid-column: auto;
+			max-width: 45vw;
 		}
 		.total strong {
 			font-size: 1.6rem;

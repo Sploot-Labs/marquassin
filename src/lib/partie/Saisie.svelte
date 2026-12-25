@@ -1,8 +1,10 @@
 <script lang="ts">
 	import type { Champ, ChampCompteur, Participant, Partie, Valeur } from '#lib/moteur/types.ts';
 	import { champsDe, type ResultatCase } from '#lib/moteur/calcul.ts';
-	import { lireSaisie, nouvelId } from '#lib/moteur/partie.ts';
+	import { lireSaisie, nomManche, nouvelId } from '#lib/moteur/partie.ts';
 	import { ecrireNombre } from '#lib/moteur/textes.ts';
+	import { champPresente, presentationDe } from '#lib/presentation.ts';
+	import Badge from '#lib/composants/Badge.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
 	import Pave from './Pave.svelte';
 
@@ -33,6 +35,18 @@
 		}
 		return liste;
 	});
+	const presentation = $derived(presentationDe(partie.feuille.id));
+	const colonnes = $derived(presentation.colonnes ?? 1);
+	/** Les nombres qui se suivent deviennent des tuiles ; la dernière d'une série impaire prend la rangée. */
+	function tuile(liste: Champ[], i: number): false | 'simple' | 'seule' {
+		const nombre = (n: number) => liste[n]?.type === 'nombre';
+		if (colonnes < 2 || !nombre(i) || (!nombre(i - 1) && !nombre(i + 1))) return false;
+		let debut = i;
+		while (nombre(debut - 1)) debut--;
+		return !nombre(i + 1) && (i - debut) % colonnes === 0 ? 'seule' : 'simple';
+	}
+	/** Une aide longue passe sous la ligne, sur toute la largeur. */
+	const longue = (aide?: string) => (aide?.length ?? 0) > 14;
 	const nombres = $derived(champs.filter((c) => c.type === 'nombre'));
 	/** Case dont le pavé est ouvert. S'il n'y a qu'un nombre, il l'est d'office. */
 	let active = $state<string | null>(null);
@@ -117,21 +131,26 @@
 {#each sections as s, i (s.nom + i)}
 	<section class="papier" aria-labelledby={s.nom ? `${uid}-s${i}` : undefined} aria-label={s.nom ? undefined : `Points ${de}`}>
 		{#if s.nom}<h2 id="{uid}-s{i}">{s.nom}</h2>{/if}
-		{#each s.champs as c (c.id)}
+		<div class="lignes" style:--n={colonnes}>
+		{#each s.champs as c, rang (c.id)}
 			{const v = $derived(lire(c))}
 			{const vide = $derived(v === null)}
-			<div class="ligne">
+			{const x = $derived(champPresente(presentation, c, manche))}
+			{const place = $derived(tuile(s.champs, rang))}
+			<div class={['ligne', { tuile: place, seule: place === 'seule', serree: place && colonnes > 2, ouverte: place && ouverte === c.id }]} data-teinte={x.teinte}>
 				{#if c.type === 'cases'}
-					<fieldset class="paire">
+					<fieldset>
 						<legend class="nom">{c.libelle}<span class="sr">, {de}</span></legend>
 						<div class="cote">
-							{#if c.aide}<p class="aide">{c.aide}</p>{/if}
-							<output class="valeur somme chiffres">
-								{#if vide}<span class="vide">vide</span>{:else}{ecrireNombre((v as number[]).reduce((a, b) => a + b, 0))}{/if}
-							</output>
-							{#if vide}
-								<button class="btn petit" type="button" aria-label="{c.libelle} : aucune {de}" onclick={() => saisir(c, [])}>Aucune</button>
-							{:else}{@render vider(c)}{/if}
+							{#if x.aide}<p class="aide">{x.aide}</p>{/if}
+							<div class="bout">
+								<output class="valeur somme chiffres">
+									{#if vide}<span class="vide">vide</span>{:else}{ecrireNombre((v as number[]).reduce((a, b) => a + b, 0))}{/if}
+								</output>
+								{#if vide}
+									<button class="btn petit" type="button" aria-label="{c.libelle} : aucune {de}" onclick={() => saisir(c, [])}>Aucune</button>
+								{:else}{@render vider(c)}{/if}
+							</div>
 						</div>
 						<div class="cases">
 							{#each c.valeurs as n (n)}
@@ -149,10 +168,14 @@
 				{:else if c.type === 'compteur'}
 					{const moins = $derived(voisine(c, -1))}
 					{const plus = $derived(voisine(c, 1))}
-					<div class="cote">
-						<h3 class="nom">{c.libelle}</h3>
-						{#if c.aide}<p class="aide">{c.aide}</p>{/if}
+					<div class="tete">
+						{#if x.icone}<Badge icone={x.icone} teinte={x.teinte} />{/if}
+						<div>
+							<h3 class="nom">{@render nomDe(c, x.court)}</h3>
+							{#if x.aide && !longue(x.aide)}<p class="aide">{x.aide}</p>{/if}
+						</div>
 					</div>
+					{#if longue(x.aide)}<p class="aide dessous">{x.aide}</p>{/if}
 					<div class="compteur" role="group" aria-label="{c.libelle} {de}">
 						{#if vide}
 							<button class="btn chiffres" type="button" aria-label="0, noter zéro pour {c.libelle} {de}" onclick={() => saisir(c, 0)}>0</button>
@@ -181,14 +204,16 @@
 					</div>
 				{:else if c.type === 'nombre'}
 					{const avis = $derived(horsLimites(c))}
-					<div class="cote">
+					<div class="tete">
+						{#if x.icone}<Badge icone={x.icone} teinte={x.teinte} />{/if}
 						<div class="titre">
-							<label class="nom" for="{uid}-{c.id}">{c.libelle}<span class="sr">, {de}</span></label>
-							{#if !vide && ouverte !== c.id}{@render vider(c)}{/if}
+							<label class="nom" for="{uid}-{c.id}">{@render nomDe(c, x.court)}<span class="sr">, {de}</span></label>
+							{#if x.aide && (place || !longue(x.aide))}<p class={['aide', { sr: place && colonnes > 2 }]} id="{uid}-{c.id}-a">{x.aide}</p>{/if}
+							{#if avis}<p class="aide erreur" id="{uid}-{c.id}-e">{avis}</p>{/if}
 						</div>
-						{#if c.aide}<p class="aide" id="{uid}-{c.id}-a">{c.aide}</p>{/if}
-						{#if avis}<p class="aide erreur" id="{uid}-{c.id}-e">{avis}</p>{/if}
+						<div class="efface">{#if !vide && ouverte !== c.id}{@render vider(c)}{/if}</div>
 					</div>
+					{#if !place && longue(x.aide)}<p class="aide dessous" id="{uid}-{c.id}-a">{x.aide}</p>{/if}
 					<input
 						id="{uid}-{c.id}"
 						class={['nombre chiffres', { active: ouverte === c.id }]}
@@ -198,7 +223,7 @@
 						enterkeyhint="next"
 						placeholder="vide"
 						value={texteDe(c)}
-						aria-describedby={[c.aide && `${uid}-${c.id}-a`, avis && `${uid}-${c.id}-e`].filter(Boolean).join(' ') || undefined}
+						aria-describedby={[x.aide && `${uid}-${c.id}-a`, avis && `${uid}-${c.id}-e`].filter(Boolean).join(' ') || undefined}
 						onfocus={() => ouvrir(c)}
 						oninput={(e) => frapper(c, e.currentTarget)}
 						onkeydown={(e) => {
@@ -208,23 +233,12 @@
 							}
 						}}
 					/>
-					{#if ouverte === c.id}
-						<Pave
-							nom="{c.libelle} {de}"
-							valeur={typeof v === 'number' ? v : null}
-							negatif={(c.min ?? -1) < 0}
-							raccourcis={c.raccourcis ?? []}
-							changer={(n) => saisir(c, n, fusion)}
-							nouvelleFrappe={() => (fusion = nouvelId())}
-							cle="{participant.id}|{manche}|{c.id}"
-						/>
-					{/if}
 				{:else if c.type === 'choix'}
 					<fieldset>
-						<legend class="nom">{c.libelle}<span class="sr">, {de}</span></legend>
+						<legend class="nom avec">{#if x.icone}<Badge icone={x.icone} teinte={x.teinte} />{/if}{c.libelle}<span class="sr">, {de}</span></legend>
 						{#if !vide}<div class="coin">{@render vider(c)}</div>{/if}
-						{#if c.aide}<p class="aide">{c.aide}</p>{/if}
-						<div class="options">
+						{#if x.aide}<p class="aide">{x.aide}</p>{/if}
+						<div class={['options', { mots: c.options.some((o) => (o.libelle?.length ?? 0) > 3) }]}>
 							{#each c.options as o (o.valeur)}
 								<label class="bascule">
 									<input
@@ -239,124 +253,261 @@
 						</div>
 					</fieldset>
 				{:else}
-					<label class="coche">
-						<input type="checkbox" checked={v === true} onchange={(e) => saisir(c, e.currentTarget.checked)} />
-						<span>
+					<label class={['coche', { grande: champs.length === 1 }]}>
+						{#if x.icone}<Badge icone={x.icone} teinte={x.teinte} />{/if}
+						<span class="texte">
 							<span class="nom">{c.libelle}</span><span class="sr">, {participant.nom}</span>
-							{#if c.aide}<span class="aide">{c.aide}</span>{/if}
+							{#if x.aide}<span class="aide">{x.aide}</span>{/if}
 						</span>
+						<input type="checkbox" checked={v === true} onchange={(e) => saisir(c, e.currentTarget.checked)} />
 					</label>
 				{/if}
 			</div>
+			{#if c.type === 'nombre' && ouverte === c.id}
+				<Pave
+					nom="{c.libelle} {de}"
+					valeur={typeof v === 'number' ? v : null}
+					negatif={(c.min ?? -1) < 0}
+					raccourcis={c.raccourcis ?? []}
+					changer={(n) => saisir(c, n, fusion)}
+					nouvelleFrappe={() => (fusion = nouvelId())}
+					cle="{participant.id}|{manche}|{c.id}"
+				/>
+			{/if}
 		{/each}
+		</div>
 	</section>
 {/each}
 
-{#if calculs.length}
-	<dl class="calculs">
-		{#each calculs as c (c.id)}
-			{const v = $derived(resultat?.calculs[c.id] ?? null)}
-			<div>
-				<dt>{c.libelle}</dt>
-				<dd class="chiffres">{v === null ? 'à venir' : ecrireNombre(v)}</dd>
-			</div>
-		{/each}
-	</dl>
+{#if calculs.length || partie.feuille.manches !== 1}
+	<div class="bilan papier">
+		{#if calculs.length}
+			<dl>
+				{#each calculs as c (c.id)}
+					{const v = $derived(resultat?.calculs[c.id] ?? null)}
+					<div>
+						<dt>{c.libelle}</dt>
+						<dd class="chiffres">{v === null ? 'à venir' : ecrireNombre(v)}</dd>
+					</div>
+				{/each}
+			</dl>
+		{/if}
+		{#if partie.feuille.manches !== 1}
+			<p class="points">
+				<span>{participant.nom}, {nomManche(partie.feuille, manche).toLowerCase()}</span>
+				<strong class={['chiffres', { rien: resultat?.score == null }]} data-manche>{resultat?.score == null ? 'vide' : `${ecrireNombre(resultat.score)} ${Math.abs(resultat.score) > 1 ? 'points' : 'point'}`}</strong>
+			</p>
+		{/if}
+	</div>
 {/if}
 
+{#snippet nomDe(c: Champ, court: string)}
+	{#if court !== c.libelle}<span aria-hidden="true">{court}</span><span class="sr">{c.libelle}</span>{:else}{c.libelle}{/if}
+{/snippet}
 {#snippet vider(c: Champ)}
 	<button class="btn nu petit" type="button" aria-label="Vider {c.libelle} {de}" onclick={() => saisir(c, null)}>Vider</button>
 {/snippet}
 
 <style>
 	section {
-		padding: 0.25rem 1rem;
+		padding: 1rem;
 	}
 	section h2 {
-		padding-top: 0.75rem;
+		padding-bottom: 0.75rem;
+	}
+	.lignes {
+		display: grid;
+		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+		/* Une tuile ouverte pousse son pavé dessous : la suivante remonte à côté d'elle. */
+		grid-auto-flow: dense;
+		gap: 1rem 0.5rem;
+	}
+	.tuile {
+		margin-bottom: -0.5rem;
 	}
 	.ligne {
+		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 0.25rem 0.75rem;
 		align-items: center;
-		padding-block: 0.625rem;
+		min-width: 0;
 	}
-	.ligne + .ligne {
-		border-top: 1px solid var(--trait-doux);
+	.lignes > :global(.pave) {
+		grid-column: 1 / -1;
 	}
 	.ligne > fieldset,
 	.ligne > .coche {
 		grid-column: 1 / -1;
+	}
+	.tete {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+	.tete > :nth-child(2),
+	.titre {
+		flex: 1;
+		min-width: 0;
 	}
 	.nom {
 		font-family: var(--texte);
 		font-size: 1.0625rem;
 		font-weight: 700;
 		line-height: 1.25;
+		overflow-wrap: anywhere;
+		hyphens: auto;
+		hyphenate-limit-chars: 9 3 3;
+	}
+	.avec {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding-right: 3.25rem;
 	}
 	.aide {
 		display: block;
 		font-size: 0.9rem;
+		font-weight: 400;
 		line-height: 1.3;
 		color: var(--encre-2);
 	}
+	.dessous {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		max-width: none;
+	}
 	.aide.erreur {
 		color: var(--alerte);
+	}
+	/* Des touches au trait, comme sur un carnet. */
+	section .btn,
+	section .bascule > span,
+	section :global(.pave .btn:not([aria-pressed='true'])) {
+		background: transparent;
+		border: 1.5px solid var(--trait-doux);
+	}
+	section .btn:active,
+	section :global(.pave .btn:active) {
+		background: var(--tapis-creux);
 	}
 	.petit {
 		min-height: 2.75rem;
 		min-width: 2.75rem;
 	}
-	.nu.petit {
+	section .btn.nu.petit {
 		padding-inline: 0;
+		border: 0;
 	}
-	.paire {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 0.25rem 0.75rem;
-		align-items: center;
+
+	/* Tuiles : le nombre en grand sous son nom. */
+	.tuile {
+		grid-column: auto;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: space-between;
+		padding: 0.625rem;
+		border: 1.5px solid var(--trait-doux);
+		border-radius: var(--r2);
 	}
-	.paire legend {
-		/* Sort la légende de sa position imposée : elle devient une cellule. */
-		float: left;
-		align-self: end;
+	.tuile.seule {
+		grid-column: 1 / -1;
 	}
-	.paire .cote {
-		grid-column: 1;
-		align-self: start;
+	.tuile.ouverte {
+		border-color: var(--bois);
+		box-shadow: inset 0 0 0 1px var(--bois);
 	}
-	.paire .cases {
-		grid-area: 1 / 2 / span 2;
-	}
-	/* La place de « Vider » est gardée : rien ne bouge sous le doigt quand il apparaît. */
-	.titre {
+	.tuile .tete {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 2.75rem;
+		gap: 0.375rem;
 		align-items: center;
-		column-gap: 0.5rem;
-		min-height: 2.75rem;
+	}
+	.tuile .titre {
+		grid-row: 2;
+		grid-column: 1 / -1;
+	}
+	.tuile .nom {
+		font-size: 1rem;
+	}
+	.tuile .aide {
+		font-size: 0.8125rem;
+	}
+	.efface {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+	.tuile .nombre {
+		width: 100%;
+		border-color: transparent;
+		background: var(--tapis-creux);
+		text-align: center;
+		box-shadow: none;
+	}
+	.serree {
+		padding: 0.5rem 0.25rem;
+		text-align: center;
+	}
+	.serree .tete {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+	}
+	.serree .efface {
+		display: none;
+	}
+	.serree .nombre {
+		padding-inline: 0;
+	}
+
+	.cote {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+	.bout {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-left: auto;
 	}
 	.ligne > fieldset {
 		position: relative;
 	}
 	.coin {
 		position: absolute;
-		top: -0.5rem;
+		top: -0.2rem;
 		right: 0;
 	}
+	/* Les grands chiffres à toucher. */
 	.cases {
 		display: grid;
-		grid-template-columns: repeat(3, 3.25rem);
-		gap: 0.375rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.5rem;
+		padding-top: 0.5rem;
 	}
-	.cases .bascule span,
-	.options .bascule span {
+	.cases .bascule > span {
+		min-height: 3.75rem;
+		font-family: var(--chiffres);
+		font-weight: 800;
+		font-synthesis: none;
+		font-size: 1.75rem;
+	}
+	section .bascule input:checked + span {
+		background: var(--t, var(--choisi));
+		border-color: var(--encre);
+		color: var(--t-encre, var(--sur-choisi));
+	}
+	.cases .bascule input:checked + span {
+		background: var(--bois);
+		border-color: var(--bois);
+		color: var(--sur-bois);
+	}
+	.options .bascule > span {
 		font-size: 1.15rem;
-	}
-	.options .bascule span {
 		min-width: 0;
-		padding-inline: 0.1rem;
+		min-height: 3rem;
+		padding-inline: 0.25rem;
 	}
 	.valeur {
 		font-size: 1.5rem;
@@ -368,13 +519,12 @@
 		color: var(--encre-2);
 	}
 	.somme {
-		display: block;
-		font-size: 1.9rem;
+		font-size: 1.75rem;
 		line-height: 1.2;
 	}
 	.compteur {
 		display: grid;
-		grid-template-columns: minmax(44px, 3.25rem) minmax(2.75rem, auto) minmax(44px, 3.25rem);
+		grid-template-columns: 3.25rem 3rem 3.25rem;
 		column-gap: 0.25rem;
 		align-items: center;
 		text-align: center;
@@ -397,16 +547,18 @@
 	}
 	.options {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
-		max-width: 26rem;
+		grid-template-columns: repeat(auto-fit, minmax(2.75rem, 1fr));
 		gap: 0.375rem;
 		padding-top: 0.375rem;
 	}
+	.options.mots {
+		grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+	}
 	.nombre {
-		width: 6.5rem;
+		width: 5.5rem;
 		min-height: 3.25rem;
 		padding: 0.25rem 0.75rem;
-		border: 1px solid var(--trait);
+		border: 1.5px solid var(--trait);
 		border-radius: var(--r1);
 		background: var(--papier);
 		font-size: 1.6rem;
@@ -423,36 +575,92 @@
 		border-color: var(--bois);
 		box-shadow: inset 0 0 0 1px var(--bois);
 	}
-	.calculs {
-		margin: 0;
-		padding: 0.75rem 1rem;
-		background: var(--tapis-creux);
+	/* Une case à cocher prend toute la largeur : elle se touche sans viser. */
+	.coche {
+		padding: 0.625rem 0.75rem;
+		border: 1.5px solid var(--trait-doux);
 		border-radius: var(--r2);
+	}
+	.coche .texte {
+		flex: 1;
+		min-width: 0;
+	}
+	.coche:has(input:checked) {
+		border-color: var(--bois);
+		box-shadow: inset 0 0 0 1px var(--bois);
+		background: var(--tapis-creux);
+	}
+	.grande {
+		min-height: 6rem;
+	}
+	.grande .nom {
+		font-family: var(--lettres);
+		font-synthesis: none;
+		font-size: 1.5rem;
+		font-weight: 400;
+	}
+	.grande :global(.badge) {
+		width: 3.5rem;
+		height: 3.5rem;
+		font-size: 1.4rem;
+		border-radius: 1rem;
+	}
+	.bilan {
+		padding: 1rem;
+		display: grid;
+		gap: 0.75rem;
+	}
+	dl {
+		margin: 0;
 		display: grid;
 		gap: 0.375rem;
 	}
-	.calculs div {
+	dl div {
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
 	}
-	.calculs dd {
+	dd {
 		margin: 0;
 		font-weight: 700;
 	}
-	@media (max-width: 20rem) {
+	.points {
+		display: grid;
+		gap: 0.25rem;
+		max-width: none;
+	}
+	.points span {
+		overflow-wrap: anywhere;
+	}
+	dl + .points {
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--trait-doux);
+	}
+	.points strong {
+		font-family: var(--chiffres);
+		font-synthesis: none;
+		font-size: 2.25rem;
+		font-weight: 800;
+		line-height: 1.05;
+		color: var(--bois);
+	}
+	.points .rien {
+		font-family: var(--texte);
+		font-size: 1.25rem;
+		color: var(--encre-2);
+	}
+	@media (max-width: 21rem) {
 		section {
-			padding-inline: 0.5rem;
+			padding-inline: 0.75rem;
+		}
+		.ligne:not(.tuile) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.compteur {
 			grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
 		}
-		.paire,
-		.ligne {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.paire .cases {
-			grid-area: auto;
+		.nombre {
+			width: 100%;
 		}
 	}
 </style>

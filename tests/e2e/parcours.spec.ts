@@ -33,7 +33,7 @@ test('jouer une partie complète de Pixies, corriger, annuler, puis rejouer', as
 	await expect(total(page)).toHaveText('−1');
 
 	await suivant(page).click();
-	await expect(page.getByLabel('Manche', { exact: true })).toHaveValue('1');
+	await expect(page.getByRole('group', { name: 'Manche' }).locator('[aria-current]')).toContainText('Manche 2');
 	await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
 	await expect(total(page)).toHaveText('46');
 	await sansDebordement(page);
@@ -68,7 +68,7 @@ test('pavé numérique : négatif, remplacement, égalité et doublement au Skyj
 	await expect(page.locator('.ratelier li').first()).toContainText('24');
 	/* Entrée passe au tour suivant. */
 	await page.keyboard.press('Enter');
-	await expect(page.getByLabel('Manche', { exact: true })).toHaveValue('1');
+	await expect(page.getByRole('group', { name: 'Manche' }).locator('[aria-current]')).toContainText('Manche 2');
 	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 	await expect(page.getByText('Victoire de Bob avec 12 points.')).toBeVisible();
 });
@@ -267,4 +267,17 @@ test('imprimer une feuille à la taille de la boîte', async ({ page }) => {
 	expect(taille[1]).toBeLessThan(90);
 	const pdf = await page.pdf({ preferCSSPageSize: true });
 	expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+});
+
+test('les manches à venir ont leur onglet, avec leur règle', async ({ page }) => {
+	await demarrer(page, 'pixies', ['Zoé', 'Max']);
+	const manches = page.getByRole('group', { name: 'Manche' });
+	await expect(manches.getByRole('button')).toHaveCount(3);
+	await manches.getByRole('button', { name: /Manche 3/ }).click();
+	await expect(manches.locator('[aria-current]')).toContainText('Zone × 4');
+	/* 2 cartes de zone, à 4 points chacune dans la troisième manche. */
+	await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
+	await expect(page.locator('[data-manche]')).toHaveText('8 points');
+	await expect(total(page)).toHaveText('8');
+	await sansDebordement(page);
 });

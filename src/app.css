@@ -400,6 +400,20 @@ details.papier[open] {
 	accent-color: var(--choisi);
 }
 
+/* Couleurs des lignes de score. L'encre posée dessus garde 4,5 de contraste. */
+[data-teinte='rouge'] { --t: #b3261e; --t-encre: #fff; }
+[data-teinte='bleu'] { --t: #1f5fbf; --t-encre: #fff; }
+[data-teinte='vert'] { --t: #277339; --t-encre: #fff; }
+[data-teinte='jaune'] { --t: #f0b92b; --t-encre: #221700; }
+[data-teinte='violet'] { --t: #7a3fa8; --t-encre: #fff; }
+[data-teinte='orange'] { --t: #ee8a30; --t-encre: #221000; }
+[data-teinte='gris'] { --t: #5f6b78; --t-encre: #fff; }
+[data-teinte='brun'] { --t: #7b4a26; --t-encre: #fff; }
+[data-teinte='rose'] { --t: #b8326b; --t-encre: #fff; }
+[data-teinte='turquoise'] { --t: #0d7277; --t-encre: #fff; }
+[data-teinte='noir'] { --t: #22262b; --t-encre: #fff; }
+[data-teinte='blanc'] { --t: #ece7dc; --t-encre: #26231d; }
+
 /* Couleurs des joueurs : toujours doublées d'un symbole et du nom. */
 [data-couleur='rouge'] { --joueur: #b3261e; }
 [data-couleur='orange'] { --joueur: #a84b00; }

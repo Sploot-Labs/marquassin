@@ -1,0 +1,1660 @@
+{
+	"1754-la-conquete": {
+		"titre": "Qui tient la Nouvelle-France ?",
+		"champs": {
+			"controle": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"6-qui-prend": {
+		"titre": "Qui ramasse les bœufs ?",
+		"champs": {
+			"tetes": {
+				"icone": "boeuf",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"7-wonders-2": {
+		"titre": "Quelle cité entre dans l'histoire ?",
+		"colonnes": 2,
+		"champs": {
+			"merveille": {
+				"icone": "pyramide",
+				"teinte": "brun"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"conflits": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"bleues": {
+				"icone": "colonne",
+				"teinte": "bleu"
+			},
+			"jaunes": {
+				"icone": "tonneau",
+				"teinte": "jaune"
+			},
+			"compas": {
+				"icone": "compas",
+				"teinte": "vert"
+			},
+			"roues": {
+				"icone": "roue",
+				"teinte": "vert"
+			},
+			"tablettes": {
+				"icone": "tablette",
+				"teinte": "vert"
+			},
+			"violettes": {
+				"icone": "couronne",
+				"teinte": "violet"
+			}
+		}
+	},
+	"7-wonders": {
+		"titre": "Quelle cité entre dans l'histoire ?",
+		"colonnes": 2,
+		"champs": {
+			"merveille": {
+				"icone": "pyramide",
+				"teinte": "brun"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"conflits": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"bleues": {
+				"icone": "colonne",
+				"teinte": "bleu"
+			},
+			"jaunes": {
+				"icone": "tonneau",
+				"teinte": "jaune"
+			},
+			"compas": {
+				"icone": "compas",
+				"teinte": "vert"
+			},
+			"roues": {
+				"icone": "roue",
+				"teinte": "vert"
+			},
+			"tablettes": {
+				"icone": "tablette",
+				"teinte": "vert"
+			},
+			"violettes": {
+				"icone": "couronne",
+				"teinte": "violet"
+			}
+		}
+	},
+	"7-wonders-architects": {
+		"titre": "Quelle merveille est debout ?",
+		"champs": {
+			"merveille": {
+				"icone": "pyramide",
+				"teinte": "brun"
+			},
+			"chat": {
+				"icone": "patte",
+				"teinte": "noir"
+			},
+			"bleues": {
+				"icone": "colonne",
+				"teinte": "bleu"
+			},
+			"jetons-militaires": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"progres": {
+				"icone": "roue",
+				"teinte": "vert"
+			},
+			"etapes": {
+				"icone": "cube",
+				"teinte": "gris"
+			}
+		}
+	},
+	"7-wonders-duel": {
+		"titre": "Une seule cité restera",
+		"colonnes": 2,
+		"champs": {
+			"militaire-immediate": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"scientifique-immediate": {
+				"icone": "roue",
+				"teinte": "vert"
+			},
+			"bleues": {
+				"icone": "colonne",
+				"teinte": "bleu"
+			},
+			"vertes": {
+				"icone": "compas",
+				"teinte": "vert"
+			},
+			"jaunes": {
+				"icone": "tonneau",
+				"teinte": "jaune"
+			},
+			"violettes": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"merveilles": {
+				"icone": "pyramide",
+				"teinte": "brun"
+			},
+			"progres": {
+				"icone": "laurier",
+				"teinte": "vert"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"militaire": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"abyss": {
+		"titre": "Qui monte sur le trône des profondeurs ?",
+		"colonnes": 2,
+		"champs": {
+			"lieux": {
+				"icone": "ancre",
+				"teinte": "turquoise"
+			},
+			"seigneurs": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"allies": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"monstres": {
+				"icone": "tentacule",
+				"teinte": "rouge"
+			},
+			"butins": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"nebulis": {
+				"icone": "perle",
+				"teinte": "noir"
+			},
+			"kraken": {
+				"icone": "tentacule",
+				"teinte": "noir"
+			},
+			"blessures": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"fleau": {
+				"icone": "bouclier",
+				"teinte": "brun"
+			},
+			"perles": {
+				"icone": "perle",
+				"teinte": "blanc"
+			},
+			"seigneur-fort": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"agricola": {
+		"titre": "À qui la plus belle ferme ?",
+		"champs": {
+			"champs": {
+				"icone": "pelle",
+				"teinte": "brun"
+			},
+			"paturages": {
+				"icone": "barriere",
+				"teinte": "vert"
+			},
+			"cereales": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"legumes": {
+				"icone": "legume",
+				"teinte": "orange"
+			},
+			"moutons": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"sangliers": {
+				"icone": "sanglier",
+				"teinte": "noir"
+			},
+			"boeufs": {
+				"icone": "boeuf",
+				"teinte": "brun"
+			},
+			"cases-vides": {
+				"icone": "carre",
+				"teinte": "gris"
+			},
+			"etables": {
+				"icone": "barriere",
+				"teinte": "rouge"
+			},
+			"maison": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"personnes": {
+				"icone": "joueurs",
+				"teinte": "bleu"
+			},
+			"cartes": {
+				"icone": "main",
+				"teinte": "violet"
+			},
+			"mendicite": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "brun"
+			}
+		}
+	},
+	"akropolis": {
+		"titre": "Qui a bâti la plus belle cité ?",
+		"champs": {
+			"habitations": {
+				"icone": "maison",
+				"teinte": "bleu",
+				"court": "Valeur"
+			},
+			"habitations-etoiles": {
+				"icone": "etoile",
+				"teinte": "bleu",
+				"court": "Étoiles"
+			},
+			"marches": {
+				"icone": "tonneau",
+				"teinte": "jaune",
+				"court": "Valeur"
+			},
+			"marches-etoiles": {
+				"icone": "etoile",
+				"teinte": "jaune",
+				"court": "Étoiles"
+			},
+			"casernes": {
+				"icone": "epee",
+				"teinte": "rouge",
+				"court": "Valeur"
+			},
+			"casernes-etoiles": {
+				"icone": "etoile",
+				"teinte": "rouge",
+				"court": "Étoiles"
+			},
+			"temples": {
+				"icone": "temple",
+				"teinte": "violet",
+				"court": "Valeur"
+			},
+			"temples-etoiles": {
+				"icone": "etoile",
+				"teinte": "violet",
+				"court": "Étoiles"
+			},
+			"jardins": {
+				"icone": "arbre",
+				"teinte": "vert",
+				"court": "Valeur"
+			},
+			"jardins-etoiles": {
+				"icone": "etoile",
+				"teinte": "vert",
+				"court": "Étoiles"
+			},
+			"pierres": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"athena": {
+				"icone": "colonne",
+				"teinte": "blanc"
+			}
+		}
+	},
+	"ark-nova": {
+		"titre": "Quel zoo attire les foules ?",
+		"champs": {
+			"attrait": {
+				"icone": "ticket",
+				"teinte": "orange"
+			},
+			"conservation": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"projets": {
+				"icone": "patte",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"black-stories": {
+		"titre": "Qui a compris l'histoire ?",
+		"champs": {
+			"reussite": {
+				"icone": "crane",
+				"teinte": "noir"
+			}
+		}
+	},
+	"bomb-busters": {
+		"titre": "Le bon fil est coupé ?",
+		"champs": {
+			"reussite": {
+				"icone": "bombe",
+				"teinte": "vert"
+			},
+			"mission": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"brass-birmingham": {
+		"titre": "Qui fait tourner l'Angleterre ?",
+		"regles": [
+			"Canaux",
+			"Chemins de fer"
+		],
+		"champs": {
+			"liaisons": {
+				"icone": "rails",
+				"teinte": "gris"
+			},
+			"industries": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"marchands": {
+				"icone": "tonneau",
+				"teinte": "brun"
+			},
+			"impayes": {
+				"icone": "livre",
+				"teinte": "rouge"
+			},
+			"revenu": {
+				"icone": "stats",
+				"teinte": "vert"
+			},
+			"argent": {
+				"icone": "livre",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"caesar": {
+		"titre": "Rome est à qui ?",
+		"champs": {
+			"victoire": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"carcassonne": {
+		"titre": "Qui règne sur la contrée ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeaufin",
+				"teinte": "bleu"
+			},
+			"bazars": {
+				"icone": "tonneau",
+				"teinte": "orange"
+			},
+			"routes": {
+				"icone": "rails",
+				"teinte": "gris"
+			},
+			"villes": {
+				"icone": "tour",
+				"teinte": "brun"
+			},
+			"abbayes": {
+				"icone": "temple",
+				"teinte": "rouge"
+			},
+			"pres": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"forteresses": {
+				"icone": "bouclier",
+				"teinte": "violet"
+			}
+		}
+	},
+	"celestia": {
+		"titre": "Qui rentre avec le trésor ?",
+		"champs": {
+			"tresors": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"longues-vues": {
+				"icone": "longuevue",
+				"teinte": "brun"
+			}
+		}
+	},
+	"challengers": {
+		"titre": "Qui a gagné le public ?",
+		"colonnes": 2,
+		"champs": {
+			"fans": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"fans-trophees": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"trophees": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"manche-trophee": {
+				"icone": "etoile",
+				"teinte": "violet"
+			},
+			"finale": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"collect": {
+		"titre": "Qui porte la couronne ?",
+		"champs": {
+			"couronne": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"colorado": {
+		"titre": "Qui a ouvert la route de l'Ouest ?",
+		"colonnes": 2,
+		"champs": {
+			"drapeaux-rouge": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"drapeaux-bleu": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"drapeaux-vert": {
+				"icone": "drapeau",
+				"teinte": "vert"
+			},
+			"drapeaux-jaune": {
+				"icone": "drapeau",
+				"teinte": "jaune"
+			},
+			"points-medailles": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"medailles": {
+				"icone": "medaille",
+				"teinte": "gris"
+			},
+			"pepites": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"concept": {
+		"titre": "Tout le monde a compris ?",
+		"champs": {
+			"devines": {
+				"icone": "bulle",
+				"teinte": "bleu"
+			},
+			"transmis": {
+				"icone": "main",
+				"teinte": "orange"
+			}
+		}
+	},
+	"courtisans": {
+		"titre": "Qui brille à la table de la reine ?",
+		"champs": {
+			"lumiere": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"disgrace": {
+				"icone": "lune",
+				"teinte": "noir"
+			},
+			"missions": {
+				"icone": "enveloppe",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"destins": {
+		"titre": "La vie vous a souri ?",
+		"colonnes": 2,
+		"champs": {
+			"argent": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"titres": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"jetons": {
+				"icone": "boussole",
+				"teinte": "orange"
+			}
+		}
+	},
+	"dinosaur-island-rawr-n-write": {
+		"titre": "Quel parc fait rugir les foules ?",
+		"colonnes": 2,
+		"champs": {
+			"herbivores": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"petits": {
+				"icone": "viande",
+				"teinte": "orange"
+			},
+			"grands": {
+				"icone": "dino",
+				"teinte": "rouge"
+			},
+			"specialistes": {
+				"icone": "joueurs",
+				"teinte": "bleu"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"sorties": {
+				"icone": "ticket",
+				"teinte": "violet"
+			},
+			"fun": {
+				"icone": "ballon",
+				"teinte": "rose"
+			},
+			"fun-bonus": {
+				"icone": "etoile",
+				"teinte": "rose"
+			},
+			"adn": {
+				"icone": "adn",
+				"teinte": "turquoise"
+			},
+			"pertes": {
+				"icone": "crane",
+				"teinte": "rouge"
+			},
+			"objectifs": {
+				"icone": "drapeaufin",
+				"teinte": "noir"
+			}
+		}
+	},
+	"dinosaur-world": {
+		"titre": "Quel parc fait rugir les foules ?",
+		"champs": {
+			"piste": {
+				"icone": "dino",
+				"teinte": "vert"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"morts": {
+				"icone": "crane",
+				"teinte": "rouge"
+			},
+			"adn": {
+				"icone": "adn",
+				"teinte": "turquoise"
+			},
+			"ordre": {
+				"icone": "drapeaufin",
+				"teinte": "gris"
+			}
+		}
+	},
+	"dog-park": {
+		"titre": "Quelle belle promenade ?",
+		"colonnes": 2,
+		"champs": {
+			"reputation": {
+				"icone": "pouce",
+				"teinte": "bleu"
+			},
+			"chiens": {
+				"icone": "chien",
+				"teinte": "brun"
+			},
+			"experts": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"objectif": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"ressources": {
+				"icone": "ballon",
+				"teinte": "orange"
+			},
+			"meilleur-prix": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"dune-imperium-uprising": {
+		"titre": "Qui contrôle Arrakis ?",
+		"colonnes": 2,
+		"champs": {
+			"points": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"intrigues": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"epice": {
+				"icone": "epice",
+				"teinte": "orange"
+			},
+			"solari": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"eau": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"troupes": {
+				"icone": "pion",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"dune-imperium": {
+		"titre": "Qui contrôle Arrakis ?",
+		"colonnes": 2,
+		"champs": {
+			"points": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"intrigues": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"epice": {
+				"icone": "epice",
+				"teinte": "orange"
+			},
+			"solari": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"eau": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"troupes": {
+				"icone": "pion",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"esquisse": {
+		"titre": "Vous aviez reconnu, vous ?",
+		"champs": {
+			"mot": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"definitions": {
+				"icone": "bulle",
+				"teinte": "bleu"
+			},
+			"dessins": {
+				"icone": "pinceau",
+				"teinte": "orange"
+			}
+		}
+	},
+	"gloomhaven": {
+		"titre": "Les mercenaires s'en sortent ?",
+		"champs": {
+			"reussite": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"niveau": {
+				"icone": "crane",
+				"teinte": "gris"
+			}
+		}
+	},
+	"guerre-de-l-anneau-2": {
+		"titre": "Que devient la Terre du Milieu ?",
+		"champs": {
+			"camp": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			},
+			"anneau": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"corruption": {
+				"icone": "anneau",
+				"teinte": "noir"
+			},
+			"conquetes": {
+				"icone": "tour",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"hanabi": {
+		"titre": "Le ciel s'embrase ?",
+		"champs": {
+			"blanc": {
+				"icone": "artifice",
+				"teinte": "blanc"
+			},
+			"rouge": {
+				"icone": "artifice",
+				"teinte": "rouge"
+			},
+			"bleu": {
+				"icone": "artifice",
+				"teinte": "bleu"
+			},
+			"jaune": {
+				"icone": "artifice",
+				"teinte": "jaune"
+			},
+			"vert": {
+				"icone": "artifice",
+				"teinte": "vert"
+			},
+			"explosion": {
+				"icone": "bombe",
+				"teinte": "noir"
+			}
+		}
+	},
+	"harmonies": {
+		"titre": "Quel paysage prend vie ?",
+		"colonnes": 2,
+		"champs": {
+			"arbres": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"montagnes": {
+				"icone": "montagne",
+				"teinte": "gris"
+			},
+			"champs": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"riviere": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"iles": {
+				"icone": "ile",
+				"teinte": "turquoise"
+			},
+			"animaux": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"esprit": {
+				"icone": "lune",
+				"teinte": "violet"
+			},
+			"cubes": {
+				"icone": "cube",
+				"teinte": "orange"
+			},
+			"sanctuaires": {
+				"icone": "temple",
+				"teinte": "brun"
+			},
+			"murmures-seuls": {
+				"icone": "plume",
+				"teinte": "rose"
+			},
+			"murmures-duo": {
+				"icone": "coeur",
+				"teinte": "rose"
+			}
+		}
+	},
+	"imperial-steam": {
+		"titre": "La ligne est rentable ?",
+		"colonnes": 2,
+		"champs": {
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"marchandises": {
+				"icone": "tonneau",
+				"teinte": "brun"
+			},
+			"cles": {
+				"icone": "cle",
+				"teinte": "gris"
+			},
+			"metropoles": {
+				"icone": "immeuble",
+				"teinte": "violet"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"contrats-manques": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"liaisons-payees": {
+				"icone": "rails",
+				"teinte": "rouge"
+			},
+			"liaisons-recues": {
+				"icone": "rails",
+				"teinte": "vert"
+			},
+			"investisseurs": {
+				"icone": "compte",
+				"teinte": "noir"
+			}
+		}
+	},
+	"jenga": {
+		"titre": "La tour tient encore ?",
+		"champs": {
+			"victoire": {
+				"icone": "tour",
+				"teinte": "brun"
+			}
+		}
+	},
+	"kronologic": {
+		"titre": "L'affaire est résolue ?",
+		"champs": {
+			"victoire": {
+				"icone": "temoin",
+				"teinte": "brun"
+			},
+			"loupe": {
+				"icone": "loupe",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"labyrinthe-en-bois": {
+		"titre": "Jusqu'où va la bille ?",
+		"champs": {
+			"numero": {
+				"icone": "perle",
+				"teinte": "brun"
+			}
+		}
+	},
+	"les-hauts-fourneaux": {
+		"titre": "Qui a coulé le meilleur acier ?",
+		"colonnes": 2,
+		"champs": {
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "usine",
+				"teinte": "gris"
+			},
+			"ressources": {
+				"icone": "tonneau",
+				"teinte": "noir"
+			}
+		}
+	},
+	"love-letter": {
+		"titre": "La lettre est arrivée ?",
+		"champs": {
+			"gagnee": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"espionne": {
+				"icone": "masque",
+				"teinte": "violet"
+			}
+		}
+	},
+	"lucioles": {
+		"titre": "Elles brillent encore ?",
+		"champs": {
+			"reussite": {
+				"icone": "luciole",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"mr-jack": {
+		"titre": "Jack s'est échappé ?",
+		"champs": {
+			"victoire": {
+				"icone": "loupe",
+				"teinte": "noir"
+			}
+		}
+	},
+	"not-alone": {
+		"titre": "La Créature vous a eus ?",
+		"champs": {
+			"victoire": {
+				"icone": "planete",
+				"teinte": "violet"
+			}
+		}
+	},
+	"orages-d-acier": {
+		"titre": "La position est tenue ?",
+		"champs": {
+			"victoire": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"avantage": {
+				"icone": "bouclier",
+				"teinte": "gris"
+			}
+		}
+	},
+	"pandemic-legacy-saison-1": {
+		"titre": "Le monde tient bon ?",
+		"regles": [
+			"Janvier",
+			"Février",
+			"Mars",
+			"Avril",
+			"Mai",
+			"Juin",
+			"Juillet",
+			"Août",
+			"Septembre",
+			"Octobre",
+			"Novembre",
+			"Décembre"
+		],
+		"champs": {
+			"resultat": {
+				"icone": "planete",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"pina-coladice": {
+		"titre": "C'est votre tournée ?",
+		"champs": {
+			"combinaison": {
+				"icone": "cocktail",
+				"teinte": "orange"
+			},
+			"voisins": {
+				"icone": "pion",
+				"teinte": "turquoise"
+			},
+			"depart": {
+				"icone": "drapeau",
+				"teinte": "vert"
+			},
+			"happy-hour": {
+				"icone": "temoin",
+				"teinte": "rose"
+			},
+			"coladice": {
+				"icone": "cocktail",
+				"teinte": "jaune"
+			},
+			"dernier": {
+				"icone": "pion",
+				"teinte": "noir"
+			}
+		}
+	},
+	"pixies": {
+		"titre": "À vous de compter !",
+		"regles": [
+			"Zone × 2",
+			"Zone × 3",
+			"Zone × 4"
+		],
+		"champs": {
+			"cartes": {
+				"icone": "carte",
+				"teinte": "vert",
+				"aide": "Touchez chaque chiffre validé : il rapporte sa valeur",
+				"tableau": "Cartes"
+			},
+			"spirales": {
+				"icone": "spirale",
+				"teinte": "vert",
+				"aide": "+1 chacune, cartes spéciales comprises"
+			},
+			"croix": {
+				"icone": "x",
+				"teinte": "rouge",
+				"aide": "−1 chacune"
+			},
+			"zone": {
+				"icone": "zone",
+				"teinte": "violet",
+				"aide": [
+					"2 points par carte, 2 cartes au minimum",
+					"3 points par carte, 2 cartes au minimum",
+					"4 points par carte, 2 cartes au minimum"
+				],
+				"tableau": "Zone"
+			}
+		}
+	},
+	"quoridor": {
+		"titre": "Qui a trouvé la sortie ?",
+		"champs": {
+			"victoire": {
+				"icone": "pion",
+				"teinte": "brun"
+			}
+		}
+	},
+	"revolver-noir": {
+		"titre": "Qui descend du train ?",
+		"champs": {
+			"victoire": {
+				"icone": "as",
+				"teinte": "noir"
+			}
+		}
+	},
+	"risk-star-wars": {
+		"titre": "Qui tient la galaxie ?",
+		"champs": {
+			"victoire": {
+				"icone": "planete",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"rummikub": {
+		"titre": "Il vous reste quoi ?",
+		"champs": {
+			"reste": {
+				"icone": "jouer",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"sabika": {
+		"titre": "Qui embellit l'Alhambra ?",
+		"colonnes": 2,
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"poemes": {
+				"icone": "plume",
+				"teinte": "violet"
+			},
+			"commerce": {
+				"icone": "main",
+				"teinte": "bleu"
+			},
+			"sceaux": {
+				"icone": "anneau",
+				"teinte": "rouge"
+			},
+			"marchandises": {
+				"icone": "tonneau",
+				"teinte": "orange"
+			},
+			"marbres": {
+				"icone": "cube",
+				"teinte": "blanc"
+			},
+			"ceramiques": {
+				"icone": "vase",
+				"teinte": "turquoise"
+			},
+			"dinars": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"constructions": {
+				"icone": "temple",
+				"teinte": "brun"
+			}
+		}
+	},
+	"salade-2-points": {
+		"titre": "Elle est bonne, la salade ?",
+		"champs": {
+			"points": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"ordre": {
+				"icone": "drapeaufin",
+				"teinte": "gris"
+			}
+		}
+	},
+	"skull-king": {
+		"titre": "Annoncez, puis tenez parole",
+		"champs": {
+			"annonce": {
+				"icone": "bulle",
+				"teinte": "bleu"
+			},
+			"plis": {
+				"icone": "main",
+				"teinte": "vert"
+			},
+			"bonus": {
+				"icone": "crane",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"sky-team": {
+		"titre": "Train sorti, piste en vue ?",
+		"champs": {
+			"reussite": {
+				"icone": "avion",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"skyjo": {
+		"titre": "Qui a gardé la main basse ?",
+		"champs": {
+			"points": {
+				"icone": "grille",
+				"teinte": "bleu"
+			},
+			"termine": {
+				"icone": "drapeaufin",
+				"teinte": "vert"
+			}
+		}
+	},
+	"small-world-of-warcraft": {
+		"titre": "Qui a taillé son empire ?",
+		"champs": {
+			"jetons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"pions": {
+				"icone": "pion",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"small-world": {
+		"titre": "Qui a taillé son empire ?",
+		"champs": {
+			"jetons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"pions": {
+				"icone": "pion",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"space-aztecs": {
+		"titre": "La récolte a été bonne ?",
+		"colonnes": 2,
+		"champs": {
+			"codex": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"epis": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"villageois": {
+				"icone": "joueurs",
+				"teinte": "rose"
+			},
+			"guerriers": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"haute": {
+				"icone": "masque",
+				"teinte": "jaune"
+			},
+			"espions": {
+				"icone": "longuevue",
+				"teinte": "noir"
+			},
+			"enlevees": {
+				"icone": "soucoupe",
+				"teinte": "vert"
+			}
+		}
+	},
+	"stacking-chairs": {
+		"titre": "Tout s'est écroulé ?",
+		"champs": {
+			"victoire": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"star-wars-rebellion": {
+		"titre": "La base est découverte ?",
+		"champs": {
+			"victoire": {
+				"icone": "planete",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"star-wars-villainous": {
+		"titre": "Quel plan a réussi ?",
+		"champs": {
+			"victoire": {
+				"icone": "masque",
+				"teinte": "noir"
+			}
+		}
+	},
+	"sub-terra-2": {
+		"titre": "Sortis du temple à temps ?",
+		"champs": {
+			"artefact": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"perdus": {
+				"icone": "crane",
+				"teinte": "rouge"
+			},
+			"difficulte": {
+				"icone": "montagne",
+				"teinte": "gris"
+			}
+		}
+	},
+	"sub-terra": {
+		"titre": "Tout le monde est remonté ?",
+		"champs": {
+			"abandonnes": {
+				"icone": "crane",
+				"teinte": "rouge"
+			},
+			"difficulte": {
+				"icone": "montagne",
+				"teinte": "gris"
+			}
+		}
+	},
+	"suburbia": {
+		"titre": "Quelle ville a grandi ?",
+		"colonnes": 2,
+		"champs": {
+			"population": {
+				"icone": "joueurs",
+				"teinte": "bleu"
+			},
+			"objectifs": {
+				"icone": "drapeaufin",
+				"teinte": "orange"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"reputation": {
+				"icone": "pouce",
+				"teinte": "rouge"
+			},
+			"revenu": {
+				"icone": "stats",
+				"teinte": "vert"
+			}
+		}
+	},
+	"symbiose": {
+		"titre": "Votre mare est en équilibre ?",
+		"colonnes": 4,
+		"champs": {
+			"haut-gauche": {
+				"icone": "goutte",
+				"teinte": "turquoise",
+				"court": "1re"
+			},
+			"haut-centre-gauche": {
+				"icone": "feuille",
+				"teinte": "vert",
+				"court": "2e"
+			},
+			"haut-centre-droite": {
+				"icone": "poisson",
+				"teinte": "bleu",
+				"court": "3e"
+			},
+			"haut-droite": {
+				"icone": "spirale",
+				"teinte": "rose",
+				"court": "4e"
+			},
+			"bas-gauche": {
+				"icone": "goutte",
+				"teinte": "turquoise",
+				"court": "1re"
+			},
+			"bas-centre-gauche": {
+				"icone": "feuille",
+				"teinte": "vert",
+				"court": "2e"
+			},
+			"bas-centre-droite": {
+				"icone": "poisson",
+				"teinte": "bleu",
+				"court": "3e"
+			},
+			"bas-droite": {
+				"icone": "spirale",
+				"teinte": "rose",
+				"court": "4e"
+			}
+		}
+	},
+	"terraforming-mars": {
+		"titre": "Mars est habitable ?",
+		"colonnes": 2,
+		"champs": {
+			"nt": {
+				"icone": "planete",
+				"teinte": "rouge"
+			},
+			"objectifs": {
+				"icone": "drapeaufin",
+				"teinte": "brun"
+			},
+			"premieres": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"secondes": {
+				"icone": "trophee",
+				"teinte": "gris"
+			},
+			"verdures": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"cites": {
+				"icone": "immeuble",
+				"teinte": "gris"
+			},
+			"cartes": {
+				"icone": "main",
+				"teinte": "bleu"
+			},
+			"megacredits": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"thats-not-a-hat": {
+		"titre": "C'était bien un chapeau ?",
+		"champs": {
+			"penalites": {
+				"icone": "x",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"twilight-imperium-4": {
+		"titre": "Qui prend le trône de Mecatol ?",
+		"champs": {
+			"objectifs-1": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"objectifs-2": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"secrets": {
+				"icone": "enveloppe",
+				"teinte": "rouge"
+			},
+			"mecatol": {
+				"icone": "planete",
+				"teinte": "orange"
+			},
+			"imperial": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"soutiens": {
+				"icone": "anneau",
+				"teinte": "turquoise"
+			},
+			"autres": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"initiative": {
+				"icone": "drapeaufin",
+				"teinte": "gris"
+			}
+		}
+	},
+	"uno": {
+		"titre": "Vous avez bien dit « UNO » ?",
+		"champs": {
+			"termine": {
+				"icone": "main",
+				"teinte": "rouge"
+			},
+			"main": {
+				"icone": "carte",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"verdant": {
+		"titre": "Qui a la main verte ?",
+		"colonnes": 2,
+		"champs": {
+			"plantes": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"verdure": {
+				"icone": "feuille",
+				"teinte": "turquoise"
+			},
+			"pots": {
+				"icone": "pot",
+				"teinte": "orange"
+			},
+			"pieces": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"objets": {
+				"icone": "fauteuil",
+				"teinte": "brun"
+			},
+			"collection": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"decoration": {
+				"icone": "maison",
+				"teinte": "violet"
+			},
+			"objectifs": {
+				"icone": "drapeaufin",
+				"teinte": "rouge"
+			},
+			"pouces": {
+				"icone": "pouce",
+				"teinte": "vert"
+			}
+		}
+	},
+	"wonder-book": {
+		"titre": "Le chapitre finit bien ?",
+		"champs": {
+			"reussite": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"destin": {
+				"icone": "boussole",
+				"teinte": "violet"
+			}
+		}
+	},
+	"yahtzee": {
+		"titre": "Les dés ont parlé",
+		"champs": {
+			"un": {
+				"icone": "de1",
+				"teinte": "rouge"
+			},
+			"deux": {
+				"icone": "de2",
+				"teinte": "rouge"
+			},
+			"trois": {
+				"icone": "de3",
+				"teinte": "rouge"
+			},
+			"quatre": {
+				"icone": "de4",
+				"teinte": "rouge"
+			},
+			"cinq": {
+				"icone": "de5",
+				"teinte": "rouge"
+			},
+			"six": {
+				"icone": "de6",
+				"teinte": "rouge"
+			},
+			"brelan": {
+				"icone": "jouer",
+				"teinte": "bleu"
+			},
+			"carre": {
+				"icone": "jouer",
+				"teinte": "violet"
+			},
+			"full": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"petite": {
+				"icone": "stats",
+				"teinte": "turquoise"
+			},
+			"grande": {
+				"icone": "stats",
+				"teinte": "orange"
+			},
+			"yahtzee": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"chance": {
+				"icone": "trefle",
+				"teinte": "vert"
+			},
+			"yahtzees": {
+				"icone": "plus",
+				"teinte": "jaune"
+			}
+		}
+	}
+}
