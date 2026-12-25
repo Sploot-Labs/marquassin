@@ -288,26 +288,26 @@ test('les manches à venir ont leur onglet, avec leur règle', async ({ page }) 
 	await sansDebordement(page);
 });
 
-test('un compteur se règle avec − et +, au pavé ou au clavier', async ({ page }) => {
+test('un compteur se règle avec − et +, ou au clavier', async ({ page }) => {
 	await demarrer(page, 'pixies', ['Zoé', 'Max']);
-	const pave = page.locator('.pave');
 	const spirales = page.getByRole('textbox', { name: 'Spirales, de Zoé' });
 	const zone = page.getByRole('textbox', { name: 'Plus grande zone, de Zoé' });
-	await expect(pave).toHaveCount(0);
 	await spirales.click();
-	await pave.getByRole('button', { name: '1', exact: true }).click();
-	await pave.getByRole('button', { name: '2', exact: true }).click();
-	await expect(spirales).toHaveValue('12');
+	/* Le clavier numérique du téléphone, pas le pavé du site. */
+	await expect(spirales).toHaveAttribute('inputmode', 'numeric');
+	await expect(page.locator('.pave')).toHaveCount(0);
+	await page.keyboard.type('12');
 	await expect(total(page)).toHaveText('12');
 	await page.getByRole('button', { name: 'Ajouter une spirale à Zoé' }).click();
 	await expect(spirales).toHaveValue('13');
-	/* Après + ou −, le premier chiffre remplace la valeur. */
-	await pave.getByRole('button', { name: '7', exact: true }).click();
+	/* Revenir sur la case : taper remplace la valeur. */
+	await spirales.click();
+	await page.keyboard.type('7');
 	await expect(spirales).toHaveValue('7');
 	await sansDebordement(page);
 
-	/* Au clavier : Entrée passe au compteur suivant, puis au joueur suivant. */
-	await spirales.press('Enter');
+	/* Entrée passe au compteur suivant, puis au joueur suivant. */
+	await page.keyboard.press('Enter');
 	await page.keyboard.type('3');
 	await expect(total(page)).toHaveText('4');
 	await page.keyboard.press('Enter');
@@ -322,19 +322,21 @@ test('un compteur se règle avec − et +, au pavé ou au clavier', async ({ pag
 	await expect(zone).toHaveValue('9');
 	await zone.press('Enter');
 	await expect(page.locator('#joueur-actif')).toContainText('Max');
+	await expect(page.getByRole('textbox', { name: 'Plus grande zone, de Max' })).not.toBeFocused();
 });
 
-test('toucher un compteur en bas de l\'écran amène le pavé au-dessus de la barre', async ({ page }) => {
+test('toucher un nombre en bas de l\'écran amène le pavé au-dessus de la barre', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 700 });
-	await demarrer(page, 'pixies', ['Zoé', 'Max']);
+	await demarrer(page, '7-wonders', ['Ana', 'Bob', 'Cléo']);
 	const place = (s: string) => page.locator(s).evaluate((e) => { const { top, bottom } = e.getBoundingClientRect(); return { top, bottom }; });
-	await page.evaluate(() => scrollTo({ top: 60, behavior: 'instant' }));
-	/* Un vrai toucher : click() ferait défiler la page avant d'appuyer. */
-	const champ = (await page.getByRole('textbox', { name: 'Spirales, de Zoé' }).boundingBox())!;
-	expect(champ.y + champ.height).toBeLessThan((await place('.barre')).top);
-	await page.mouse.click(champ.x + champ.width / 2, champ.y + champ.height / 2);
+	const barre = (await place('.barre')).top;
+	/* Le dernier nombre visible. Un vrai toucher : click() ferait défiler la page avant d'appuyer. */
+	const milieux = await page.locator('.nombre').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2, bas: r.bottom })));
+	const bas = milieux.filter((m) => m.bas < barre).at(-1)!;
+	expect(barre - bas.bas).toBeLessThan(200);
+	await page.mouse.click(bas.x, bas.y);
 	await expect.poll(async () => (await place('.pave')).bottom - (await place('.barre')).top).toBeLessThanOrEqual(0);
 	expect((await place('.nombre.active')).top).toBeGreaterThanOrEqual((await place('.ardoise')).bottom);
 	await page.locator('.pave').getByRole('button', { name: '7', exact: true }).click();
-	await expect(total(page)).toHaveText('7');
+	await expect(page.locator('.nombre.active')).toHaveValue('7');
 });

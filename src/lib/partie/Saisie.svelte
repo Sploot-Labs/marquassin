@@ -53,8 +53,8 @@
 	/** Case dont le pavé est ouvert. S'il n'y a qu'un nombre, il l'est d'office. */
 	let active = $state<string | null>(null);
 	let fusion = $state('');
-	/** Augmente à chaque appui sur + ou − : le chiffre suivant remplace la valeur. */
-	let reprise = $state(0);
+	/** La case vient d'être touchée : son contenu est sélectionné, taper le remplace. */
+	let entree = false;
 	const ouverte = $derived(active ?? (champs.length <= 2 && nombres.length === 1 ? nombres[0]!.id : null));
 
 	const calculs = $derived(
@@ -66,7 +66,7 @@
 	const lire = (c: Champ) => lireSaisie(partie, manche, participant.id, c.id);
 
 	function ouvrir(c: Champ) {
-		montrerPave(c);
+		if (c.type === 'nombre') montrerPave(c);
 		if (active === c.id && fusion) return;
 		active = c.id;
 		fusion = nouvelId();
@@ -106,7 +106,11 @@
 		const i = aTaper.findIndex((x) => x.id === c.id);
 		const suivante = aTaper[i + 1];
 		if (suivante) document.getElementById(`${uid}-${suivante.id}`)?.focus();
-		else valider();
+		else {
+			/* Range le clavier du téléphone avant de passer au joueur suivant. */
+			if (c.type === 'compteur') document.getElementById(`${uid}-${c.id}`)?.blur();
+			valider();
+		}
 	}
 
 	function voisine(c: ChampCompteur, sens: 1 | -1): number | null {
@@ -125,10 +129,8 @@
 	}
 	function regler(c: Champ, valeur: number | null) {
 		fusion = nouvelId();
-		reprise++;
 		saisir(c, valeur);
 	}
-	const minimum = (c: Champ) => (c.type === 'compteur' ? (c.valeurs?.[0] ?? c.min) : c.type === 'nombre' ? c.min : undefined);
 	const unite = (c: Champ) => c.unite ?? `un point à ${c.libelle}`;
 	const horsLimites = (c: Champ) => {
 		const v = lire(c);
@@ -263,15 +265,15 @@
 					</label>
 				{/if}
 			</div>
-			{#if (c.type === 'nombre' || c.type === 'compteur') && ouverte === c.id}
+			{#if c.type === 'nombre' && ouverte === c.id}
 				<Pave
 					nom="{c.libelle} {de}"
 					valeur={typeof v === 'number' ? v : null}
-					negatif={(minimum(c) ?? -1) < 0}
-					raccourcis={c.type === 'nombre' ? (c.raccourcis ?? []) : []}
+					negatif={(c.min ?? -1) < 0}
+					raccourcis={c.raccourcis ?? []}
 					changer={(n) => saisir(c, n, fusion)}
 					nouvelleFrappe={() => (fusion = nouvelId())}
-					cle="{participant.id}|{manche}|{c.id}|{reprise}"
+					cle="{participant.id}|{manche}|{c.id}"
 				/>
 			{/if}
 		{/each}
@@ -308,15 +310,25 @@
 	<input
 		id="{uid}-{c.id}"
 		aria-label={nom}
-		class={['nombre chiffres', { active: ouverte === c.id }]}
+		class={['nombre chiffres', { active: c.type === 'nombre' && ouverte === c.id }]}
 		type="text"
-		inputmode="none"
+		inputmode={c.type === 'compteur' ? 'numeric' : 'none'}
 		autocomplete="off"
 		enterkeyhint="next"
 		placeholder="vide"
 		value={texteDe(c)}
 		aria-describedby={[aide && `${uid}-${c.id}-a`, avis && `${uid}-${c.id}-e`].filter(Boolean).join(' ') || undefined}
-		onfocus={() => ouvrir(c)}
+		onfocus={(e) => {
+			ouvrir(c);
+			if (c.type !== 'compteur') return;
+			entree = true;
+			e.currentTarget.select();
+		}}
+		onclick={(e) => {
+			/* Le toucher qui donne le focus replace le curseur : on sélectionne de nouveau. */
+			if (c.type === 'compteur' && entree) e.currentTarget.select();
+			entree = false;
+		}}
 		oninput={(e) => frapper(c, e.currentTarget)}
 		onkeydown={(e) => {
 			if (e.key === 'Enter') {
