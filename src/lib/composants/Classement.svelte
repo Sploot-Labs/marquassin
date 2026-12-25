@@ -1,6 +1,11 @@
 <script lang="ts">
 	import { PARTIES_MIN, type LigneJoueur } from '#lib/moteur/stats.ts';
-	let { lignes, legende }: { lignes: LigneJoueur[]; legende: string } = $props();
+	import Jeton from './Jeton.svelte';
+	let {
+		lignes,
+		legende,
+		apparences
+	}: { lignes: LigneJoueur[]; legende: string; apparences?: Map<string, { couleur: string; symbole: string }> } = $props();
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -10,8 +15,9 @@
 		<thead><tr><th scope="col">Joueur</th><th scope="col">Place</th><th scope="col">Victoires</th><th scope="col">Parties</th></tr></thead>
 		<tbody>
 			{#each lignes as l (l.id)}
+				{const a = $derived(apparences?.get(l.id))}
 				<tr>
-					<th scope="row">{l.nom}</th>
+					<th scope="row"><span class="qui">{#if a}<Jeton {...a} />{/if}<span>{l.nom}</span></span></th>
 					<td class="chiffres fort">{#if l.place === null}<span class="sr">sans objet</span>{:else}{l.place}{#if l.classees < PARTIES_MIN}<small>provisoire</small>{/if}{/if}</td>
 					<td class="chiffres">{l.victoires}</td>
 					<td class="chiffres">{l.parties}</td>
@@ -53,6 +59,11 @@
 	thead th {
 		border-top: 0;
 		font-size: 0.9rem;
+	}
+	.qui {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
 	}
 	.fort {
 		font-size: 1.25rem;

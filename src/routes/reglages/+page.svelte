@@ -53,8 +53,8 @@
 		<h2 id="affichage">Affichage</h2>
 		<fieldset>
 			<legend>Thème</legend>
-			<div class="rang">
-				{#each [['auto', 'Comme l\'appareil'], ['clair', 'Clair'], ['sombre', 'Sombre']] as const as [v, l] (v)}
+			<div class="segments">
+				{#each [['auto', 'Automatique'], ['clair', 'Clair'], ['sombre', 'Sombre']] as const as [v, l] (v)}
 					<label class="bascule"><input type="radio" name="theme" value={v} checked={app.theme === v} onchange={() => app.choisirTheme(v as Theme)} /><span>{l}</span></label>
 				{/each}
 			</div>

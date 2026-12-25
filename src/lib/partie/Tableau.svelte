@@ -96,7 +96,7 @@
 		position: relative;
 		overflow-x: auto;
 		background: var(--papier);
-		border-radius: 0.375rem;
+		border-radius: var(--r2);
 	}
 	table {
 		border-collapse: separate;
@@ -140,7 +140,7 @@
 		width: 9.5rem;
 		min-width: 9.5rem;
 		max-width: 9.5rem;
-		border-right: 2px solid var(--trait);
+		border-right: 1px solid var(--trait-doux);
 	}
 	.qui {
 		display: flex;
@@ -168,7 +168,7 @@
 		min-width: 3rem;
 		min-height: 2.75rem;
 		border: 0;
-		border-radius: 0.25rem;
+		border-radius: 0.5rem;
 		background: none;
 		text-align: right;
 		padding: 0.25rem 0.4rem;
@@ -178,7 +178,7 @@
 		text-decoration: underline;
 	}
 	td.ici button {
-		box-shadow: inset 0 -0.25rem 0 var(--cadre);
+		background: var(--tapis-creux);
 	}
 	th.ici {
 		text-decoration: underline;

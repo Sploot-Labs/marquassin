@@ -6,6 +6,8 @@
 	import { statistiques } from '#lib/moteur/stats.ts';
 	import { ecrireNombre, enumerer } from '#lib/moteur/textes.ts';
 	import type { Partie } from '#lib/moteur/types.ts';
+	import { catalogue } from '#lib/jeux/index.ts';
+	import Embleme from '#lib/composants/Embleme.svelte';
 	import Classement from '#lib/composants/Classement.svelte';
 
 	let parties = $state.raw<Partie[] | null>(null);
@@ -27,6 +29,14 @@
 		)
 	);
 	const s = $derived(statistiques(choisies));
+	/** L'apparence la plus récente de chacun. */
+	const apparences = $derived(
+		new Map(
+			(parties ?? [])
+				.toSorted((a, b) => a.creeLe - b.creeLe)
+				.flatMap((p) => p.participants.filter((x) => x.joueurs.length === 1).map((x) => [x.joueurs[0]!.id, { couleur: x.couleur, symbole: x.symbole }] as const))
+		)
+	);
 	const nomJoueur = $derived(tout.joueurs.find((j) => j.id === joueur)?.nom);
 </script>
 
@@ -35,14 +45,14 @@
 	<h1>Statistiques</h1>
 	{#if tout.parties}
 		<div class="rang">
-			<div class="champ">
+			<div class="champ dedans">
 				<label for="jeu">Jeu</label>
 				<select id="jeu" bind:value={jeu}>
 					<option value="">Tous</option>
 					{#each tout.jeux as j (j.id)}<option value={j.id}>{j.nom}</option>{/each}
 				</select>
 			</div>
-			<div class="champ">
+			<div class="champ dedans">
 				<label for="joueur">Avec</label>
 				<select id="joueur" bind:value={joueur}>
 					<option value="">Tout le monde</option>
@@ -54,14 +64,18 @@
 		{#if s.parties}
 			<section class="pile serre" aria-labelledby="qui">
 				<h2 id="qui">Par joueur</h2>
-				<Classement lignes={s.joueurs} legende="Classement des joueurs" />
+				<Classement lignes={s.joueurs} legende="Classement des joueurs" {apparences} />
 			</section>
 			<section class="pile serre" aria-labelledby="jeux">
 				<h2 id="jeux">Par jeu</h2>
 				<ul class="jeux">
 					{#each s.jeux as j (j.id)}
 						<li class="papier">
-							<h3>{j.nom}</h3>
+							{const e = $derived(catalogue.find((x) => x.id === j.id))}
+							<div class="titre">
+								<span class="vignette" data-ambiance={e?.ambiance ?? 'table'} data-jeu={j.id}><Embleme jeu={j.id} symbole={e?.symbole ?? 'crayon'} /></span>
+								<h3>{j.nom}</h3>
+							</div>
 							<dl>
 								<div><dt>Parties</dt><dd class="chiffres">{j.parties}</dd></div>
 								<div><dt>Score moyen</dt><dd class="chiffres">{j.moyenne === null ? 'aucun' : ecrireNombre(j.moyenne)}</dd></div>
@@ -86,11 +100,16 @@
 	}
 	.jeux {
 		display: grid;
-		gap: 0.5rem;
+		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
 	}
+	.titre {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
 	dl {
-		margin: 0.5rem 0;
+		margin: 0.75rem 0 0.5rem;
 	}
 	dl div {
 		display: flex;

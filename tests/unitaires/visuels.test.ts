@@ -8,7 +8,7 @@ const sources: Record<string, { logo?: { url?: string }; fond?: { url?: string }
 test('chaque jeu illustré a ses images et leur origine', () => {
 	for (const [id, { visuel }] of Object.entries(univers)) {
 		if (!visuel) continue;
-		for (const image of ['fond', 'vignette', ...(visuel.logo ? ['logo'] : [])])
+		for (const image of ['fond', 'vignette', 'couverture', ...(visuel.logo ? ['logo'] : [])])
 			expect(existsSync(`src/visuels/${id}-${image}.webp`), `${id}, ${image}`).toBe(true);
 		expect(sources[id]?.fond, `origine de l'illustration de ${id}`).toBeTruthy();
 		if (visuel.logo) expect(sources[id]?.logo, `origine du logo de ${id}`).toBeTruthy();
@@ -17,5 +17,5 @@ test('chaque jeu illustré a ses images et leur origine', () => {
 
 test('aucune image ne reste sans jeu', () => {
 	for (const f of readdirSync('src/visuels').filter((f) => f.endsWith('.webp')))
-		expect(univers[f.replace(/-(logo|fond|vignette)\.webp$/, '')]?.visuel, f).toBeTruthy();
+		expect(univers[f.replace(/-(logo|fond|vignette|couverture)\.webp$/, '')]?.visuel, f).toBeTruthy();
 });

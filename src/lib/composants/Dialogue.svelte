@@ -42,7 +42,7 @@
 		margin: auto auto 0;
 		padding: 0;
 		border: 0;
-		border-top: 0.5rem solid var(--cadre);
+		border-radius: var(--r3) var(--r3) 0 0;
 		background: var(--papier);
 		color: var(--encre);
 		overflow: auto;
@@ -52,7 +52,7 @@
 		background: rgb(8 20 22 / 0.6);
 	}
 	.corps {
-		padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+		padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
 	}
 	.tete {
 		display: flex;
@@ -63,6 +63,7 @@
 	@media (min-width: 40rem) {
 		dialog {
 			margin: auto;
+			border-radius: var(--r3);
 		}
 	}
 </style>

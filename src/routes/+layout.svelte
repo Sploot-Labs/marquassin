@@ -82,7 +82,7 @@
 					{#each liens as l (l.route)}
 						<li>
 							<a href={resolve(l.route)} aria-current={page.route.id === l.route ? 'page' : undefined}>
-								<Icone nom={l.icone} />
+								<span class="pastille"><Icone nom={l.icone} /></span>
 								{l.nom}
 							</a>
 						</li>
@@ -190,11 +190,21 @@
 		min-height: var(--barre);
 		font-size: 0.8125rem;
 		text-decoration: none;
-		border-top: 0.25rem solid transparent;
 	}
 	nav a[aria-current] {
-		border-color: var(--cadre);
 		font-weight: 750;
+	}
+	/* L'écran ouvert : son icône dans une pastille. */
+	.pastille {
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 1.9rem;
+		border-radius: 1rem;
+	}
+	[aria-current] .pastille {
+		background: var(--choisi);
+		color: var(--sur-choisi);
 	}
 	footer {
 		padding: 1rem var(--gouttiere);
@@ -204,6 +214,7 @@
 		margin-inline: auto;
 		column-gap: 1.25rem;
 		row-gap: 0;
+		color: var(--encre-2);
 	}
 	footer a {
 		display: inline-flex;
@@ -219,12 +230,21 @@
 	}
 
 	@media (max-width: 47.99rem) {
+		/* L'en-tête se pose sur l'illustration du jeu. */
+		.cadre:has(:global(.enseigne)) .marque {
+			position: relative;
+			z-index: 2;
+			color: var(--craie);
+		}
+		.cadre:has(:global(.enseigne)) .marque:focus-visible {
+			outline-color: var(--focus-ardoise);
+		}
 		nav {
 			position: fixed;
 			inset: auto 0 0;
 			z-index: 10;
-			background: var(--ardoise);
-			color: var(--craie);
+			background: var(--papier);
+			box-shadow: 0 -1px 0 var(--trait-doux);
 			padding-bottom: env(safe-area-inset-bottom);
 		}
 		nav li {
@@ -232,7 +252,6 @@
 			min-width: 0;
 		}
 		nav a:focus-visible {
-			outline-color: var(--focus-ardoise);
 			outline-offset: -4px;
 		}
 		.cadre:not(.partie) {
@@ -265,16 +284,27 @@
 			margin-inline: auto;
 		}
 		nav ul {
-			gap: 1.5rem;
+			gap: 0.25rem;
 		}
 		nav a {
 			font-size: 1rem;
 			min-height: 3rem;
-			border-top: 0;
-			border-bottom: 0.25rem solid transparent;
 			grid-auto-flow: column;
 			gap: 0.4rem;
 			align-items: center;
+			padding-inline: 0.9rem;
+			border-radius: var(--r1);
+		}
+		nav a:hover {
+			background: var(--tapis-creux);
+		}
+		nav a[aria-current] {
+			background: var(--choisi);
+			color: var(--sur-choisi);
+		}
+		.pastille {
+			width: auto;
+			height: auto;
 		}
 	}
 
@@ -298,8 +328,8 @@
 		min-height: var(--geste);
 		background: var(--ardoise);
 		color: var(--craie);
-		border: 2px solid var(--cadre);
-		border-radius: 0.5rem;
+		border-radius: var(--r1);
+		box-shadow: 0 0.5rem 1.5rem rgb(8 14 20 / 0.35);
 		animation: poser 160ms ease-out;
 	}
 	.message button {

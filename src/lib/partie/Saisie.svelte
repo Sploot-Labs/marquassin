@@ -270,7 +270,7 @@
 
 <style>
 	section {
-		padding: 0.25rem 0.75rem;
+		padding: 0.25rem 1rem;
 	}
 	section h2 {
 		padding-top: 0.75rem;
@@ -406,10 +406,10 @@
 		width: 6.5rem;
 		min-height: 3.25rem;
 		padding: 0.25rem 0.75rem;
-		border: 2px solid var(--trait);
-		border-radius: 0.5rem;
+		border: 1px solid var(--trait);
+		border-radius: var(--r1);
 		background: var(--papier);
-		font-size: 1.5rem;
+		font-size: 1.6rem;
 		font-weight: 750;
 		text-align: right;
 	}
@@ -420,14 +420,14 @@
 		opacity: 1;
 	}
 	.nombre.active {
-		border-color: var(--encre);
-		box-shadow: inset 0 -0.3rem 0 var(--cadre);
+		border-color: var(--bois);
+		box-shadow: inset 0 0 0 1px var(--bois);
 	}
 	.calculs {
 		margin: 0;
-		padding: 0.625rem 0.75rem;
+		padding: 0.75rem 1rem;
 		background: var(--tapis-creux);
-		border-radius: 0.375rem;
+		border-radius: var(--r2);
 		display: grid;
 		gap: 0.375rem;
 	}

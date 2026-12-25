@@ -244,3 +244,9 @@ test('le nom d\'un joueur choisi se lit sur le fond de sa case', async ({ page }
 	const nom = page.locator('.bascule .nom', { hasText: 'Zoé' });
 	await expect(nom).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
+
+test('une couverture absente laisse place à la vignette', async ({ page }) => {
+	await page.route(/-couverture\.[^/]*webp$/, (r) => r.abort());
+	await page.goto('');
+	await expect(page.locator('.jeux img').first()).toHaveAttribute('src', /-vignette\./);
+});

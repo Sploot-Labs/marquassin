@@ -11,7 +11,7 @@
 	<p class="phrase">{phraseResultat(partie, resultats)}</p>
 	<ol>
 		{#each resultats.classement as r (r.participant.id)}
-			<li class={{ gagnant: r.gagnant }}>
+			<li class={{ gagnant: r.gagnant }} data-couleur={r.participant.couleur}>
 				<span class="rang chiffres">{r.rang}<span class="sr">{r.rang === 1 ? 'er' : 'e'}{r.exAequo ? ' ex aequo' : ''}</span></span>
 				<Jeton {...r.participant} />
 				<span class="nom">{r.participant.nom}</span>
@@ -28,39 +28,67 @@
 
 <style>
 	.ardoise {
-		padding: 1.25rem 1rem;
+		padding: 1.5rem 1rem;
 		display: grid;
-		gap: 0.75rem;
+		gap: 1.25rem;
+	}
+	@media (max-width: 63.99rem) {
+		.ardoise {
+			margin-inline: calc(-1 * var(--gouttiere));
+			padding: 0.75rem var(--gouttiere) 1.5rem;
+			border-radius: 0 0 var(--r3) var(--r3);
+		}
+		.ardoise::before {
+			mask: linear-gradient(transparent, #000 3rem);
+		}
 	}
 	.phrase {
 		font-family: var(--titre);
-		font-size: 1.5rem;
-		line-height: 1.2;
+		font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
+		line-height: 1.1;
 		text-wrap: balance;
 	}
 	li {
 		display: grid;
-		grid-template-columns: 1.5rem auto minmax(0, 1fr) auto;
-		gap: 0.6rem;
+		grid-template-columns: 1.25rem auto minmax(0, 1fr) auto;
+		gap: 0.7rem;
 		align-items: center;
-		min-height: 3rem;
-		border-top: 1px dashed var(--craie-2);
+		min-height: 3.25rem;
+		padding-inline: 0.75rem;
 	}
 	.nom {
 		overflow-wrap: anywhere;
 		line-height: 1.2;
+		font-size: 1.05rem;
 	}
 	.total {
 		font-size: 1.35rem;
 		font-weight: 750;
 	}
+	/* Qui gagne occupe sa ligne, dans sa couleur. */
 	.gagnant {
+		min-height: 4.25rem;
+		margin-bottom: 0.25rem;
+		background: var(--joueur, var(--ardoise-2));
+		color: #fff;
+		border-radius: var(--r2);
 		font-weight: 750;
+		--jeton-fond: #fff;
+		--jeton-encre: var(--joueur);
+	}
+	.gagnant .nom {
+		font-size: 1.25rem;
 	}
 	.gagnant .total {
-		font-size: 1.9rem;
+		font-size: 2.2rem;
+		letter-spacing: -0.02em;
 	}
 	.discret {
 		color: var(--craie-2);
+	}
+	@media (forced-colors: active), print {
+		.gagnant {
+			border: 2px solid;
+		}
 	}
 </style>

@@ -1,4 +1,5 @@
 """Prépare les visuels des jeux : python -I outils/visuels.py <dossier>
+Sans dossier, refait seulement les couvertures.
 
 Le dossier contient un sous-dossier par jeu, avec logo.png, fond.jpg ou fond.png
 et fiche.json (couleurs, sources). Écrit src/visuels et complète univers.json.
@@ -8,7 +9,7 @@ import sys
 from multiprocessing import Pool
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 Image.MAX_IMAGE_PIXELS = 80_000_000
 racine = Path(__file__).resolve().parent.parent
@@ -21,6 +22,24 @@ def ecrire(im, nom, maximum):
         im.save(sortie / nom, 'WEBP', quality=q, alpha_quality=q, method=4)
         if (sortie / nom).stat().st_size <= maximum:
             return
+
+
+def couverture(jeu, visuel):
+    """La boîte sur l'étagère : l'illustration, un voile, le logo. Lit les images déjà réduites."""
+    im = ImageOps.fit(Image.open(sortie / f'{jeu}-fond.webp').convert('RGB'), (400, 300), Image.LANCZOS, centering=(0.5, 0.35))
+    if visuel['logo']:
+        lo = Image.open(sortie / f'{jeu}-logo.webp').convert('RGBA')
+        # Même surface visuelle pour un logo large ou carré.
+        r = lo.width / lo.height
+        l = min(344, (52000 * r) ** 0.5, 236 * r)
+        lo = lo.resize((round(l), round(l / r)), Image.LANCZOS)
+        x, y = (400 - lo.width) // 2, (300 - lo.height) // 2
+        voile = Image.new('L', im.size, 0)
+        voile.paste(200, (x + 14, y + 10, x + lo.width - 14, y + lo.height - 10))
+        voile = voile.filter(ImageFilter.GaussianBlur(26))
+        im.paste(visuel['sombre'] if visuel['clair'] else '#ffffff', (0, 0), voile)
+        im.paste(lo, (x, y), lo)
+    ecrire(im, f'{jeu}-couverture.webp', 22_000)
 
 
 def preparer(dossier):
@@ -55,6 +74,7 @@ def preparer(dossier):
     visuel = {'sombre': c['sombre'], 'accent': c['accent'], 'fond': c['fond'], 'logo': taille, 'clair': (f.get('logo') or {}).get('clair', True)}
     if f.get('credit'):
         visuel['credit'] = f['credit']
+    couverture(jeu, visuel)
     return jeu, visuel, {k: f.get(k) for k in ('edition', 'logo', 'fond', 'style', 'reserve') if f.get(k)}
 
 
@@ -62,6 +82,10 @@ if __name__ == '__main__':
     sortie.mkdir(exist_ok=True)
     chemin = racine / 'src/lib/univers.json'
     univers = json.loads(chemin.read_text('utf8'))
+    if len(sys.argv) < 2:
+        with Pool(6) as pool:
+            pool.starmap(couverture, [(j, u['visuel']) for j, u in univers.items() if u.get('visuel')])
+        sys.exit()
     p_sources = sortie / 'sources.json'
     sources = json.loads(p_sources.read_text('utf8')) if p_sources.exists() else {}
     dossiers = [d for d in sorted(Path(sys.argv[1]).iterdir()) if d.name[0] != '_' and (d / 'fiche.json').exists()]

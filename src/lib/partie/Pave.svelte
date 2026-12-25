@@ -97,13 +97,14 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 0.375rem;
-		max-width: 26rem;
+		max-width: 30rem;
 		width: 100%;
 		margin-left: auto;
 		padding-top: 0.375rem;
 	}
 	.btn {
-		font-size: 1.35rem;
+		font-size: 1.5rem;
+		min-height: 3.5rem;
 		min-width: 0;
 		padding: 0.25rem;
 	}

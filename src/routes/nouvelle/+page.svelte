@@ -183,7 +183,7 @@
 		<Enseigne {feuille} />
 
 		{#if app.compte}
-			<div class="champ partage">
+			<div class="champ dedans partage">
 				<label for="partage">Enregistrer la partie dans</label>
 				<select id="partage" bind:value={() => ouPartager, (v) => (partageChoisi = v)}>
 					<option value="appareil">{nomPartage({ type: 'appareil' })}</option>
@@ -200,13 +200,17 @@
 				<ul class="joueurs">
 					{#each proposes as j (j.id)}
 						<li>
-							<label class="bascule">
+							<label class="bascule tuile" data-couleur={j.couleur}>
 								<input
 									type="checkbox"
 									checked={choisis.includes(j.id)}
 									onchange={() => basculer(j.id)}
 								/>
-								<span><Jeton {...j} /> <span class="nom">{j.nom}</span></span>
+								<span>
+									<Jeton {...j} grand />
+									<span class="nom">{j.nom}</span>
+									{#if choisis.includes(j.id)}<b class="tour chiffres" aria-hidden="true">{choisis.indexOf(j.id) + 1}</b>{/if}
+								</span>
 							</label>
 						</li>
 					{/each}
@@ -250,10 +254,10 @@
 				{:else}
 					<h2 id="ordre">Ordre du tour</h2>
 				{/if}
-				<ol class="ordre">
+				<ol class="ordre papier">
 					{#each selection as j, i (j.id)}
 						<li>
-							<span class="rang"><Jeton {...j} /> {j.nom}</span>
+							<span class="place"><span class="chiffres discret">{i + 1}</span><Jeton {...j} /><span>{j.nom}</span></span>
 							{#if feuille.mode === 'equipes'}
 								<select
 									class="btn"
@@ -274,12 +278,13 @@
 			</section>
 		{/if}
 
-		{#if feuille?.remarques?.length || feuille?.source}
+		<!-- Présent dès la lecture de la feuille : le bouton ne saute pas. -->
+		{#if !feuille || feuille.remarques?.length || feuille.source}
 			<details class="papier plie">
 				<summary>À savoir sur ce décompte</summary>
 				<div class="pile serre">
-					{#each feuille.remarques ?? [] as r (r)}<p>{r}</p>{/each}
-					{#if feuille.source}
+					{#each feuille?.remarques ?? [] as r (r)}<p>{r}</p>{/each}
+					{#if feuille?.source}
 						<p class="discret">
 							Source :
 							{#if feuille.source.url}<a href={feuille.source.url} rel="noreferrer">{feuille.source.titre}</a
@@ -306,20 +311,47 @@
 {/if}
 
 <style>
+	/* Un joueur choisi s'allume dans sa couleur, avec sa place dans le tour. */
 	.joueurs {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
-		gap: 0.5rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(6.25rem, 100%), 1fr));
+		gap: 0.625rem;
 	}
-	.bascule {
-		width: 100%;
+	.joueurs li {
+		display: grid;
 	}
-	.bascule > span {
+	.tuile > span {
+		position: relative;
+		flex-direction: column;
 		justify-content: flex-start;
+		gap: 0.5rem;
+		padding: 1rem 0.4rem 0.75rem;
+		background: var(--papier);
+		border-radius: var(--r2);
+		transition: transform 140ms ease-out;
+	}
+	.tuile input:active + span {
+		transform: scale(0.96);
+	}
+	.tuile input:checked + span {
+		background: var(--joueur);
+		color: #fff;
+		--jeton-fond: #fff;
+		--jeton-encre: var(--joueur);
 	}
 	.nom {
+		max-width: 100%;
+		font-size: 0.95rem;
 		overflow-wrap: anywhere;
-		text-align: left;
+		hyphens: auto;
+		hyphenate-limit-chars: 11 4 4;
+	}
+	.tour {
+		position: absolute;
+		top: 0.4rem;
+		right: 0.6rem;
+		font-size: 1.05rem;
+		font-weight: 800;
 	}
 	.ajout {
 		display: grid;
@@ -339,21 +371,26 @@
 		max-width: 34rem;
 	}
 	.ordre {
-		display: grid;
-		gap: 0.5rem;
 		max-width: 34rem;
-		counter-reset: tour;
+		padding-block: 0.25rem;
 	}
 	.ordre li {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		gap: 0.5rem;
-		min-height: 3.5rem;
-		padding: 0.25rem 0.25rem 0.25rem 0.75rem;
-		background: var(--papier);
-		border-radius: 0.375rem;
+		min-height: 3.75rem;
 		overflow-wrap: anywhere;
+	}
+	.ordre li + li {
+		border-top: 1px solid var(--trait-doux);
+	}
+	.place {
+		display: grid;
+		grid-template-columns: 1rem auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0.6rem;
+		font-weight: 600;
 	}
 	summary {
 		min-height: 2.75rem;
@@ -367,24 +404,31 @@
 		scroll-padding-bottom: calc(var(--barre) + 6.5rem);
 	}
 	.depart {
-		max-width: 34rem;
 		position: sticky;
 		bottom: calc(var(--barre) + env(safe-area-inset-bottom));
-		padding-block: 0.75rem;
-		background: linear-gradient(transparent, var(--tapis) 0.75rem);
+		margin-inline: calc(-1 * var(--gouttiere));
+		padding: 1.5rem var(--gouttiere) 0.75rem;
+		background: linear-gradient(transparent, var(--tapis) 1.5rem);
 	}
 	.depart .btn {
 		width: 100%;
 		max-width: 34rem;
-		min-height: 3.5rem;
-		font-size: 1.15rem;
+		min-height: 3.75rem;
+		border-radius: var(--r2);
+		font-size: 1.2rem;
 	}
 	.depart .erreur:not(:empty) {
 		padding-bottom: 0.5rem;
 	}
 	@media (min-width: 48rem) {
+		.joueurs {
+			grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+		}
 		.depart {
 			bottom: 0;
+			max-width: 34rem;
+			margin-inline: 0;
+			padding-inline: 0;
 		}
 	}
 	@media (max-height: 26rem) {

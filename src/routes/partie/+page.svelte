@@ -289,7 +289,7 @@
 						{#each r.participants.filter((x) => !x.participant.retire) as x (x.participant.id)}
 							{const ici = $derived(x.participant.id === actif.id)}
 							<li>
-								<button type="button" aria-current={ici ? 'true' : undefined} onclick={() => aller({ participant: x.participant.id })}>
+								<button type="button" data-couleur={x.participant.couleur} aria-current={ici ? 'true' : undefined} onclick={() => aller({ participant: x.participant.id })}>
 									<Jeton {...x.participant} />
 									<span class="chiffres">{#if x.total === null}<span class="sr">vide</span>{:else}{ecrireNombre(x.total)}{/if}</span>
 									<span class="petit-nom">{x.participant.nom}</span>
@@ -354,7 +354,29 @@
 		padding: calc(0.25rem + env(safe-area-inset-top)) calc(var(--gouttiere) - 0.75rem) 0.25rem;
 	}
 	.tete .btn {
-		color: var(--encre);
+		color: inherit;
+	}
+	/* Au téléphone, l'en-tête et l'ardoise ne font qu'un, bord à bord. */
+	@media (max-width: 63.99rem) {
+		.tete {
+			background: var(--ardoise);
+			color: var(--craie);
+		}
+		.tete :focus-visible {
+			outline-color: var(--focus-ardoise);
+			outline-offset: -2px;
+		}
+		.plateau .ardoise {
+			margin-inline: calc(-1 * var(--gouttiere));
+			padding-inline: var(--gouttiere);
+			border-radius: 0 0 var(--r3) var(--r3);
+		}
+		.plateau .ardoise::before {
+			mask: linear-gradient(transparent, #000 3rem);
+		}
+		[data-vue='tableau'] {
+			padding-top: 0.75rem;
+		}
 	}
 	/* Les lettres évidées du western se brouillent en petit. */
 	:global([data-ambiance='rails']) h1 {
@@ -372,8 +394,8 @@
 		margin: 0.5rem;
 	}
 	.fin {
-		padding: 0.5rem var(--gouttiere) 2rem;
-		max-width: 60rem;
+		padding: 0 var(--gouttiere) 2rem;
+		max-width: 64rem;
 		margin-inline: auto;
 	}
 	.actions .principal {
@@ -402,14 +424,14 @@
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 0.5rem 0.75rem;
 		align-items: center;
-		padding: 0.625rem 0.75rem;
+		padding: 0.5rem 1rem 1rem;
 	}
 	.ardoise h2 {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
 		min-width: 0;
-		font-size: 1.35rem;
+		font-size: 1.45rem;
 	}
 	.qui {
 		overflow: hidden;
@@ -427,14 +449,16 @@
 		color: var(--craie-2);
 	}
 	.total strong {
-		font-size: 2.4rem;
-		line-height: 1.05;
+		font-size: 3rem;
+		letter-spacing: -0.03em;
+		line-height: 1;
 		font-weight: 800;
 		color: var(--craie);
 	}
 	.total .rien {
 		font-size: 1.35rem;
-		line-height: 2.52rem;
+		letter-spacing: 0;
+		line-height: 3rem;
 		font-weight: 500;
 	}
 	.manche {
@@ -450,8 +474,8 @@
 		background: var(--ardoise-2);
 		color: var(--craie);
 		border: 1px solid var(--craie-2);
-		border-radius: 0.375rem;
-		padding-inline: 0.5rem;
+		border-radius: var(--r1);
+		padding-inline: 0.6rem;
 		max-width: 100%;
 	}
 	.ratelier {
@@ -467,17 +491,18 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: center;
 		gap: 0 0.3rem;
-		padding: 0.2rem 0.4rem;
-		border: 2px solid transparent;
-		border-radius: 0.375rem;
-		background: var(--tapis-creux);
+		padding: 0.4rem 0.5rem;
+		border: 1px solid transparent;
+		border-radius: var(--r1);
+		background: var(--papier);
 		font-weight: 750;
 		text-align: right;
 	}
 	.ratelier button[aria-current] {
-		background: var(--papier);
-		border-color: var(--encre);
-		box-shadow: inset 0 -0.25rem 0 var(--cadre);
+		background: var(--joueur);
+		color: #fff;
+		--jeton-fond: #fff;
+		--jeton-encre: var(--joueur);
 	}
 	/* Le texte du bouton s'aligne sur celui des plaques. */
 	.saisie .btn.nu {
@@ -505,8 +530,8 @@
 		grid-template-columns: repeat(3, minmax(3.5rem, auto)) minmax(0, 1fr);
 		gap: 0.25rem;
 		padding: 0.375rem 0.375rem calc(0.375rem + env(safe-area-inset-bottom));
-		background: var(--ardoise);
-		color: var(--craie);
+		background: var(--papier);
+		box-shadow: 0 -1px 0 var(--trait-doux);
 	}
 	.barre button {
 		min-height: 3.5rem;
@@ -516,16 +541,15 @@
 		gap: 0.1rem;
 		padding: 0.25rem;
 		border: 0;
-		border-radius: 0.375rem;
+		border-radius: var(--r2);
 		background: none;
 		font-size: 0.8125rem;
 	}
 	.barre button[aria-disabled='true'] {
-		color: var(--craie-2);
+		color: var(--encre-2);
 		cursor: default;
 	}
 	.barre button:focus-visible {
-		outline-color: var(--focus-ardoise);
 		outline-offset: -3px;
 	}
 	.barre .suivant {
@@ -595,7 +619,6 @@
 		.ardoise {
 			position: sticky;
 			padding-block: 0.1rem;
-			border-width: 0.25rem;
 			grid-template-columns: minmax(0, 1fr) auto auto;
 		}
 		.manche {

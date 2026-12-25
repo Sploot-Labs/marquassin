@@ -7,6 +7,8 @@
 	import { nomManche } from '#lib/moteur/partie.ts';
 	import { enumerer } from '#lib/moteur/textes.ts';
 	import type { Partie } from '#lib/moteur/types.ts';
+	import Couverture from '#lib/composants/Couverture.svelte';
+	import Embleme from '#lib/composants/Embleme.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
 	import LigneJeu from '#lib/composants/LigneJeu.svelte';
 
@@ -62,13 +64,15 @@
 <div class="pile ecran">
 	<h1>À quoi jouez-vous ?</h1>
 
+	<div class="suite">
 	<div class="reprendre">
 		{#if enCours[0]}
 			{const p = $derived(enCours[0])}
 			<a class="ardoise" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id} href={resolve(`/partie?id=${p.id}`)}>
+				<span class="boite"><Couverture jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
 				<span class="texte">
 					<strong>Reprendre {p.feuille.nom}</strong>
-					<span class="une-ligne">{noms(p)}</span>
+					<span class="deux-lignes">{noms(p)}</span>
 					<span class="une-ligne craie-2">
 						{#if enCours.length > 1}
 							{nomManche(p.feuille, p.position.manche)}, et {enCours.length - 1} autre{enCours.length > 2 ? 's' : ''} en cours
@@ -84,25 +88,28 @@
 		{#if derniere}
 			{const p = $derived(derniere)}
 			<button class="btn" type="button" onclick={() => rejouerPartie(p)}>
+				<span class="vignette" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id}><Embleme jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
+				<span class="texte"><strong class="une-ligne">Rejouer à {p.feuille.nom}</strong> <span class="une-ligne discret">avec {noms(p)}</span></span>
 				<Icone nom="retablir" />
-				<span class="une-ligne">Rejouer à {p.feuille.nom} avec {noms(p)}</span>
 			</button>
 		{/if}
 	</div>
 
+	</div>
+
 	<form class="filtres" role="search" onsubmit={(e) => e.preventDefault()}>
-		<div class="champ">
+		<div class="champ dedans">
 			<label for="recherche">Chercher un jeu</label>
 			<input id="recherche" type="search" autocomplete="off" bind:value={recherche} />
 		</div>
-		<div class="champ">
+		<div class="champ dedans">
 			<label for="nombre">Joueurs</label>
 			<select id="nombre" bind:value={nombre}>
 				<option value={0}>Tous</option>
 				{#each { length: 12 }, i}<option value={i + 1}>{i + 1}</option>{/each}
 			</select>
 		</div>
-		<fieldset class="tri">
+		<fieldset class="tri segments">
 			<legend class="sr">Jeux affichés</legend>
 			{#each [['tous', 'Tous'], ['favoris', 'Favoris'], ['recents', 'Récents']] as const as [v, l] (v)}
 				<label class="bascule">
@@ -112,7 +119,7 @@
 		</fieldset>
 	</form>
 
-	<section class="pile serre" aria-labelledby="jeux">
+	<section class="pile" aria-labelledby="jeux">
 		<h2 id="jeux">Bibliothèque</h2>
 		<p class="sr" role="status">{jeux.length} {jeux.length > 1 ? 'jeux affichés' : 'jeu affiché'}</p>
 		{#if jeux.length}
@@ -138,22 +145,39 @@
 </div>
 
 <style>
+	.suite {
+		display: grid;
+		gap: 0.75rem;
+	}
+	.suite:not(:has(.ardoise, .btn)) {
+		display: none;
+	}
+	:global([data-accueil]:not([data-accueil=''])) .suite {
+		display: grid;
+	}
 	.ardoise {
-		display: block;
+		display: grid;
+		grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr);
+		align-items: center;
+		gap: 1rem;
 		height: 100%;
-		padding: 0.75rem 1rem;
+		padding: 0.75rem;
 		text-decoration: none;
 	}
 	.ardoise:hover strong {
 		text-decoration: underline;
 	}
 	.ardoise strong {
-		font-family: var(--titre);
-		font-size: 1.35rem;
-		line-height: 1.2;
+		font-size: 1.2rem;
+		font-weight: 780;
+		letter-spacing: -0.01em;
+		line-height: 1.15;
 	}
 	.texte {
 		display: grid;
+		gap: 0.15rem;
+		min-width: 0;
+		line-height: 1.3;
 	}
 	.craie-2 {
 		color: var(--craie-2);
@@ -163,16 +187,36 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
+	.deux-lignes {
+		overflow: hidden;
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+	}
 	.rejouer .btn {
 		width: 100%;
-		justify-content: flex-start;
+		height: 100%;
+		min-height: 5rem;
+		gap: 0.75rem;
+		padding: 0.75rem 1.25rem 0.75rem 0.75rem;
+		background: var(--papier);
+		border-radius: var(--r3);
+		text-align: left;
+		font-weight: 400;
+	}
+	.rejouer strong {
+		font-weight: 700;
+	}
+	.rejouer .texte {
+		flex: 1;
 	}
 	/* Hauteurs réservées avant la lecture de la base : l'accueil ne saute pas. */
 	:global([data-accueil~='reprise']) .reprendre {
-		min-height: 7.25rem;
+		min-height: 8.5rem;
 	}
 	:global([data-accueil~='rejouer']) .rejouer {
-		min-height: var(--geste);
+		min-height: 5rem;
 	}
 	.reprendre:empty,
 	.rejouer:empty {
@@ -182,43 +226,41 @@
 	:global([data-accueil~='rejouer']) .rejouer:empty {
 		display: block;
 	}
-	/* Reprendre et rejouer vont ensemble. */
-	.reprendre:not(:empty) + .rejouer {
-		margin-top: calc(var(--groupe) - var(--large));
-	}
 	.filtres {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto);
-		gap: var(--groupe) 0.75rem;
+		gap: 0.75rem;
 	}
 	.tri {
 		grid-column: 1 / -1;
-		display: flex;
-		flex-wrap: wrap;
-	}
-	.tri legend + .bascule,
-	.tri .bascule {
-		margin-right: 0.5rem;
+		justify-self: start;
 	}
 	.jeux {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
-		gap: 0.5rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+		gap: 1.25rem 0.875rem;
 	}
 	@media (min-width: 48rem) {
+		.suite {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.ardoise {
+			grid-template-columns: 10rem minmax(0, 1fr);
+		}
+		.rejouer .vignette {
+			width: 5rem;
+			height: 5rem;
+		}
 		.filtres {
-			grid-template-columns: minmax(0, 22rem) 7rem auto;
-			align-items: end;
+			grid-template-columns: minmax(0, 22rem) 8rem auto;
+			align-items: center;
 		}
 		.tri {
 			grid-column: auto;
 		}
-		.reprendre {
-			max-width: 34rem;
-		}
-		.rejouer .btn {
-			width: auto;
-			max-width: 34rem;
+		.jeux {
+			grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+			gap: 1.75rem 1.25rem;
 		}
 	}
 </style>

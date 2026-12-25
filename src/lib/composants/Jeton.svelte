@@ -14,13 +14,13 @@
 		width: 1.9em;
 		height: 1.9em;
 		border-radius: 50%;
-		border: 2px solid #fff;
-		box-shadow: 0 0 0 1px #17262b;
-		background: var(--joueur, #55626a);
-		color: #fff;
+		/* Sur sa propre couleur, le jeton s'inverse. */
+		background: var(--jeton-fond, var(--joueur, #55626a));
+		color: var(--jeton-encre, #fff);
+		box-shadow: 0 0 0 2px var(--jeton-cercle, transparent);
 		print-color-adjust: exact;
 	}
 	.grand {
-		font-size: 1.35rem;
+		font-size: 1.5rem;
 	}
 </style>

@@ -39,14 +39,14 @@
 	<h1>Historique</h1>
 	{#if parties?.length}
 		<div class="rang filtres">
-			<div class="champ">
+			<div class="champ dedans">
 				<label for="jeu">Jeu</label>
 				<select id="jeu" bind:value={jeu}>
 					<option value="">Tous</option>
 					{#each jeux as [id, nom] (id)}<option value={id}>{nom}</option>{/each}
 				</select>
 			</div>
-			<div class="champ">
+			<div class="champ dedans">
 				<label for="joueur">Joueur</label>
 				<select id="joueur" bind:value={joueur}>
 					<option value="">Tous</option>
@@ -87,22 +87,32 @@
 	}
 	.liste {
 		display: grid;
-		gap: 0.5rem;
+		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
 	}
 	a.papier {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
-		column-gap: 0.75rem;
+		column-gap: 1rem;
 		height: 100%;
-		align-content: start;
+		padding: 0.75rem;
+		align-content: center;
+		line-height: 1.35;
 		text-decoration: none;
 	}
 	.vignette {
 		grid-row: 1 / span 3;
+		width: 5rem;
+		height: 5rem;
 	}
 	a.papier > :not(.vignette) {
 		grid-column: 2;
+	}
+	a.papier strong {
+		font-size: 1.1rem;
+	}
+	a.papier .discret {
+		font-size: 0.9rem;
 	}
 	a:hover strong {
 		text-decoration: underline;

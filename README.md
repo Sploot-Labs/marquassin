@@ -37,13 +37,13 @@ Le créateur du site produit exactement ce format, sans `victoires`.
 
 ## Ambiances
 
-Chaque feuille peut citer une ambiance, décrite dans `src/lib/ambiances.json` : couleurs claires et sombres, motif de fond, paysage au pied de l'écran, police des titres et forme du cadre. Il y en a treize : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer`, `antiquite`, `nuit-etoilee`, `prairie`, `jungle`, `fete`, `rails`, `metropole` et `galaxie`. Elles sont proposées aussi dans le créateur de feuilles.
+Chaque feuille peut citer une ambiance, décrite dans `src/lib/ambiances.json` : couleurs claires et sombres, motif de fond, paysage au pied de l'écran et police des titres. Il y en a treize : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer`, `antiquite`, `nuit-etoilee`, `prairie`, `jungle`, `fete`, `rails`, `metropole` et `galaxie`. Elles sont proposées aussi dans le créateur de feuilles.
 
-À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème, ses deux couleurs et, sous `visuel`, les couleurs relevées sur sa boîte. Avec un visuel, l'écran de lancement montre le vrai logo sur l'illustration du jeu, et les pages prennent ses couleurs. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
+À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème, ses deux couleurs et, sous `visuel`, les couleurs relevées sur sa boîte. Avec un visuel, la bibliothèque montre la boîte du jeu (`-couverture.webp`, illustration et logo réunis), l'écran de lancement montre le vrai logo sur l'illustration du jeu, et les pages prennent ses couleurs. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
 
 Les logos et les illustrations de `src/visuels` appartiennent aux éditeurs des jeux. L'origine et les réserves de chaque image sont dans `src/visuels/sources.json`. Ils conviennent à un usage privé : avant une mise en ligne publique, il faut l'accord des éditeurs, ou retirer les clés `visuel` et le dossier d'images. Le site dessine alors ses emblèmes. La photo du labyrinthe est d'Alexander Hermes (Wikimedia Commons, CC BY-SA 3.0), créditée sur l'écran de lancement.
 
-Pour changer un visuel, `python -I outils/visuels.py <dossier>` lit un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`) et écrit les images réduites. Il demande Pillow. Lancez ensuite `npm run jeux`. Les vignettes sont gardées dès la première visite pour le hors ligne, les logos et les illustrations dès qu'ils ont été affichés.
+Pour changer un visuel, `python -I outils/visuels.py <dossier>` lit un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`) et écrit les images réduites. Sans dossier, il refait seulement les couvertures. Il demande Pillow. Lancez ensuite `npm run jeux`. Les vignettes sont gardées dès la première visite pour le hors ligne, les couvertures, les logos et les illustrations dès qu'ils ont été affichés.
 
 Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les fonds disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
 
@@ -106,7 +106,7 @@ Les dépendances livrées sont Svelte, Valibot (validation des fichiers importé
 
 Relevé du 25 décembre 2026 avec `npm run perf` : Chromium sur un ordinateur, processeur ralenti quatre fois, réseau à 1,6 Mbit/s et 150 ms, serveur local. Ce n'est pas un vrai téléphone.
 
-Le plus grand élément s'affiche en 1,2 s sur l'accueil, en 2,2 s sur le lancement d'un jeu illustré et en 1,5 s sur les statistiques (budget 2,5 s). L'interaction la plus lente d'une partie de Yahtzee à 8 joueurs prend 80 ms (budget 200 ms). Aucun décalage de page n'a été relevé (budget 0,1). Une page charge 65 à 73 Ko de JavaScript compressé (budget 100 Ko).
+Le plus grand élément s'affiche en 2,1 s sur l'accueil, en 2,3 s sur le lancement d'un jeu illustré et en 1,6 s sur les statistiques (budget 2,5 s). L'interaction la plus lente d'une partie de Yahtzee à 8 joueurs prend 80 ms (budget 200 ms). Aucun décalage de page n'a été relevé (budget 0,1). Une page charge 75 Ko de JavaScript compressé (budget 100 Ko).
 
 ## Ce qui n'a pas été vérifié
 

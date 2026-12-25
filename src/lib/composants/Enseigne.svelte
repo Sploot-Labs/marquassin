@@ -30,14 +30,25 @@
 </div>
 
 <style>
+	/* Bord à bord, sous l'en-tête : l'illustration ouvre l'écran. */
 	.enseigne {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: 1rem;
 		align-items: center;
-		height: 12rem;
-		padding: 1rem 1rem 1.75rem;
+		height: 17rem;
+		margin: calc(-3.75rem - max(0.5rem, env(safe-area-inset-top))) calc(-1 * var(--gouttiere)) 0;
+		padding: 4rem 1.25rem 1.25rem;
 		overflow: hidden;
+		border-radius: 0 0 var(--r3) var(--r3);
+	}
+	@media (min-width: 48rem) {
+		.enseigne {
+			height: 20rem;
+			margin: 0;
+			padding: 1.25rem;
+			border-radius: var(--r3);
+		}
 	}
 	/* La scène, au pied de l'enseigne. */
 	.enseigne::after {
@@ -60,7 +71,6 @@
 	/* L'illustration de la boîte, assombrie au centre sous le logo. */
 	.illustree {
 		grid-template-columns: minmax(0, 1fr);
-		padding: 1rem;
 	}
 	.illustree::before {
 		background: var(--image, var(--ardoise)) 50% 35% / cover;
@@ -69,8 +79,8 @@
 	.illustree::after {
 		inset: 0;
 		height: auto;
-		background: radial-gradient(60% 75%, var(--ardoise) 40%, transparent);
-		opacity: 0.75;
+		background: linear-gradient(var(--ardoise) 2.25rem, transparent 6.5rem), radial-gradient(60% 60% at 50% 58%, var(--ardoise) 35%, transparent);
+		opacity: 0.8;
 		mask: none;
 	}
 	.illustree h1 {
@@ -86,7 +96,7 @@
 	}
 	/* Un logo foncé se pose sur un halo clair. */
 	.pale::after {
-		background: radial-gradient(closest-side, #fff 45%, transparent);
+		background: linear-gradient(var(--ardoise) 2.25rem, transparent 6.5rem), radial-gradient(60% 60% at 50% 58%, #fff 35%, transparent);
 		opacity: 0.85;
 	}
 	/* Un nom écrit demande un fond uni sous toute sa longueur. */

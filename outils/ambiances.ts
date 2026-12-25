@@ -13,7 +13,6 @@ interface Ambiance {
 	scene: string;
 	/** Police des titres, un fichier de src/polices. */
 	lettres?: string;
-	rayon: string;
 	clair: Couleurs;
 	sombre: Couleurs;
 }
@@ -102,7 +101,7 @@ function pousser(c: string, vers: string, convient: (c: string) => boolean): str
 }
 const lisible = (min: number, ...fonds: string[]) => (c: string) => fonds.every((f) => contraste(c, f) >= min);
 /** Part de l'image dans le fond de page et dans l'ardoise. Les contrastes comptent le pire pixel possible. */
-const [IMAGE_PAGE, IMAGE_ARDOISE] = [0.14, 0.16];
+const [IMAGE_PAGE, IMAGE_ARDOISE] = [0.1, 0.26];
 
 /** Les deux thèmes d'un jeu, tirés des couleurs de sa boîte. */
 function habiller({ sombre, accent, fond }: { sombre: string; accent: string; fond: string }): { clair: Couleurs; sombre: Couleurs } {
@@ -134,14 +133,14 @@ function habiller({ sombre, accent, fond }: { sombre: string; accent: string; fo
 		};
 	}
 	{
-		const tapis = pousser(sombre, NOIR, (c) => clarte(c) <= 0.02);
-		const creux = melanger(tapis, NOIR, 0.35);
-		const papier = melanger(tapis, BLANC, 0.1);
+		const tapis = pousser(sombre, NOIR, (c) => clarte(c) <= 0.015);
+		const creux = melanger(tapis, BLANC, 0.14);
+		const papier = melanger(tapis, BLANC, 0.08);
 		const fonds = [tapis, creux, papier, melanger(tapis, BLANC, IMAGE_PAGE)];
 		const encre = melanger(BLANC, fond, 0.12);
 		j.sombre = {
 			...commun, tapis, 'tapis-creux': creux, papier,
-			encre: pousser(encre, BLANC, lisible(9, ...fonds)),
+			encre: pousser(encre, BLANC, lisible(7, ...fonds)),
 			'encre-2': pousser(melanger(encre, tapis, 0.25), BLANC, lisible(4.6, ...fonds)),
 			trait: pousser(melanger(encre, tapis, 0.5), BLANC, lisible(3.1, ...fonds)),
 			'trait-doux': melanger(tapis, encre, 0.25),
@@ -177,7 +176,7 @@ for (const p of new Set(Object.values(ambiances).flatMap((a) => a.lettres ?? [])
 for (const [id, a] of Object.entries(ambiances)) {
 	const s = `[data-ambiance='${id}']`;
 	const [clair, sombre] = [complet(a, 'clair'), complet(a, 'sombre')];
-	css += `${id === 'table' ? ':root,\n' : ''}${s} {\n\tcolor-scheme: light;\n\t--rayon: ${a.rayon};\n\t--motif: ${image(a.motif)};\n\t--motif-taille: ${a.motif.taille}px;\n\t--scene: ${scene(a.scene)};\n\t--lettres: ${a.lettres ? `'${a.lettres}', ` : ''}var(--titre);\n${bloc(clair)}}\n`;
+	css += `${id === 'table' ? ':root,\n' : ''}${s} {\n\tcolor-scheme: light;\n\t--motif: ${image(a.motif)};\n\t--motif-taille: ${a.motif.taille}px;\n\t--scene: ${scene(a.scene)};\n\t--lettres: ${a.lettres ? `'${a.lettres}', ` : ''}var(--titre);\n${bloc(clair)}}\n`;
 	/* La racine et les vignettes portent toutes deux l'attribut. */
 	const pour = (r: string) => `${id === 'table' ? `${r},\n` : ''}${r}${s},\n${r} ${s}`;
 	css += `@media (prefers-color-scheme: dark) {\n${pour(":root:not([data-theme='clair'])")} {\n\tcolor-scheme: dark;\n${bloc(sombre)}}\n}\n`;

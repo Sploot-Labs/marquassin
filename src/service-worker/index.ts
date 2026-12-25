@@ -12,7 +12,7 @@ const CACHE = PREFIXE + version;
 const racine = new URL('./', self.location.href);
 const adresse = (chemin: string) => new URL(chemin.replace(/^\//, ''), racine).href;
 
-const VISUEL = /-(logo|fond)\.[\w-]+\.webp$/;
+const VISUEL = /-(logo|fond|couverture)\.[\w-]+\.webp$/;
 const fichiers = [...immutable, ...assets, ...prerendered]
 	.map((f) => adresse(f.path))
 	.filter((u) => !/\.(br|gz)$/.test(u))

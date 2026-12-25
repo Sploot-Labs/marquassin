@@ -1,6 +1,6 @@
 import { visuels } from './emblemes.ts';
 
-const adresses = import.meta.glob<string>('../visuels/*-{logo,vignette}.webp', { eager: true, query: '?url', import: 'default' });
+const adresses = import.meta.glob<string>('../visuels/*-{logo,vignette,couverture}.webp', { eager: true, query: '?url', import: 'default' });
 
 /** Logo et vignette du jeu, ou rien : le site dessine alors son emblème. */
 export function visuelDe(jeu: string) {
@@ -10,6 +10,7 @@ export function visuelDe(jeu: string) {
 	const src = adresses[`../visuels/${jeu}-logo.webp`];
 	return {
 		vignette,
+		couverture: adresses[`../visuels/${jeu}-couverture.webp`],
 		credit: v.credit,
 		logo: src && v.logo ? { src, largeur: v.logo[0], hauteur: v.logo[1], clair: v.clair } : null
 	};

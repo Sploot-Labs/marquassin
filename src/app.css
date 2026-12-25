@@ -12,12 +12,16 @@
 	font-display: optional;
 }
 
-/* Feutrine, papier, ardoise, craie, bois : les matières de la table. */
+/* Le site s'efface : ce sont les boîtes et les joueurs qui portent la couleur. */
 
 :root {
 	--texte: 'Atkinson', 'Segoe UI', system-ui, sans-serif;
 	--titre: 'Sansita', 'Trebuchet MS', var(--texte);
 	--geste: 3rem;
+	/* Trois rondeurs : commande, carte, panneau. */
+	--r1: 0.75rem;
+	--r2: 1rem;
+	--r3: 1.5rem;
 	--barre: 4.25rem;
 	/* Une seule échelle d'espaces. Proche : dans un groupe. Large : entre deux parties. */
 	--proche: 0.5rem;
@@ -72,14 +76,20 @@ body {
 	mask: var(--masque-page, var(--scene) 50% 100% / auto 100% repeat-x);
 	pointer-events: none;
 }
-/* L'ardoise : cadre et motif suivent l'ambiance, les lettres restent à la craie. */
+@media (min-width: 48rem) {
+	[data-ambiance] body::after {
+		bottom: 0;
+	}
+}
+/* L'ardoise : l'illustration du jeu sous un voile, les lettres à la craie. */
 .ardoise {
 	position: relative;
 	isolation: isolate;
+	overflow: clip;
 	background: var(--ardoise);
 	color: var(--craie);
-	border: 0.5rem solid var(--cadre);
-	border-radius: var(--rayon);
+	border-radius: var(--r3);
+	--jeton-cercle: rgb(255 255 255 / 0.9);
 }
 .ardoise::before {
 	content: '';
@@ -98,16 +108,12 @@ body {
 	display: grid;
 	place-items: center;
 	flex: none;
-	width: 3rem;
-	height: 3rem;
+	overflow: hidden;
+	width: 3.5rem;
+	height: 3.5rem;
 	background: var(--ardoise);
 	color: var(--craie);
-	border-bottom: 0.25rem solid var(--cadre);
-	border-radius: 0.25rem;
-}
-/* Une illustration remplit la vignette. */
-.vignette {
-	overflow: hidden;
+	border-radius: var(--r1);
 }
 .racine {
 	display: contents;
@@ -122,10 +128,17 @@ h3 {
 	text-wrap: balance;
 }
 h1 {
-	font-size: 1.9rem;
+	font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+	letter-spacing: -0.01em;
+}
+h2,
+h3 {
+	font-family: var(--texte);
+	font-weight: 780;
+	letter-spacing: -0.015em;
 }
 h2 {
-	font-size: 1.35rem;
+	font-size: 1.3rem;
 }
 h3 {
 	font-size: 1.1rem;
@@ -225,8 +238,8 @@ legend {
 }
 .papier {
 	background: var(--papier);
-	border-radius: 0.375rem;
-	padding: 1rem;
+	border-radius: var(--r2);
+	padding: 1.125rem;
 }
 
 details.papier {
@@ -243,10 +256,11 @@ details.papier[open] {
 	gap: 0.5rem;
 	min-height: var(--geste);
 	min-width: var(--geste);
-	padding: 0.5rem 1rem;
-	border: 2px solid var(--trait);
-	border-radius: 0.5rem;
-	background: var(--papier);
+	padding: 0.5rem 1.125rem;
+	/* Invisible, sauf quand l'appareil impose ses couleurs. */
+	border: 1px solid transparent;
+	border-radius: var(--r1);
+	background: var(--tapis-creux);
 	color: var(--encre);
 	font-weight: 650;
 	line-height: 1.2;
@@ -254,10 +268,10 @@ details.papier[open] {
 	text-decoration: none;
 }
 .btn:hover {
-	border-color: var(--encre);
+	border-color: currentColor;
 }
 .btn:active {
-	transform: translateY(1px);
+	transform: scale(0.97);
 }
 .btn.principal {
 	background: var(--bois);
@@ -266,12 +280,12 @@ details.papier[open] {
 }
 .btn.danger {
 	color: var(--alerte);
-	border-color: var(--alerte);
 }
 .btn[aria-disabled='true'] {
-	border-style: dashed;
 	color: var(--encre-2);
+	border-color: transparent;
 	cursor: default;
+	transform: none;
 }
 .btn.nu {
 	background: none;
@@ -294,9 +308,31 @@ details.papier[open] {
 	width: 100%;
 	min-height: var(--geste);
 	padding: 0.5rem 0.75rem;
-	border: 2px solid var(--trait);
-	border-radius: 0.5rem;
+	border: 1px solid var(--trait);
+	border-radius: var(--r1);
 	background: var(--papier);
+}
+/* Le nom du champ dans le cadre : une ligne de gagnée. */
+.champ.dedans {
+	position: relative;
+}
+.champ.dedans label {
+	position: absolute;
+	top: 0.4rem;
+	left: 0.95rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--encre-2);
+	pointer-events: none;
+}
+.champ.dedans :is(input, select) {
+	min-height: 3.75rem;
+	padding: 1.4rem 0.85rem 0.35rem;
+	font-weight: 600;
+}
+.champ.dedans select {
+	padding-left: 0.65rem;
 }
 
 /* Cases et choix natifs, habillés en boutons. */
@@ -322,18 +358,28 @@ details.papier[open] {
 	min-height: var(--geste);
 	width: 100%;
 	padding: 0.25rem 0.6rem;
-	border: 2px solid var(--trait);
-	border-radius: 0.5rem;
-	background: var(--papier);
+	border: 1px solid transparent;
+	border-radius: var(--r1);
+	background: var(--tapis-creux);
 	font-weight: 650;
 	text-align: center;
 	line-height: 1.15;
 }
 .bascule input:checked + span {
 	background: var(--choisi);
-	border-color: var(--choisi);
 	color: var(--sur-choisi);
-	box-shadow: inset 0 -0.3rem 0 var(--cadre);
+}
+/* Quelques choix exclusifs, côte à côte. */
+.segments {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	padding: 0.25rem;
+	background: var(--tapis-creux);
+	border-radius: var(--r2);
+}
+.segments .bascule > span {
+	padding-inline: 0.9rem;
 }
 .bascule input:focus-visible + span {
 	outline: 3px solid var(--focus);
