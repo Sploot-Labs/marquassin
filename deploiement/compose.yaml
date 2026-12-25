@@ -1,0 +1,23 @@
+name: ardoise
+services:
+  ardoise:
+    image: ${IMAGE:?lancez mettre-a-jour.sh}
+    restart: unless-stopped
+    environment:
+      ORIGINE: https://${ADRESSE:?à renseigner dans .env}
+      MANDATAIRE: '1'
+    volumes:
+      - donnees:/donnees
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      ADRESSE: ${ADRESSE}
+    ports: ['80:80', '443:443', '443:443/udp']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificats:/data
+    depends_on: [ardoise]
+volumes:
+  donnees:
+  certificats:

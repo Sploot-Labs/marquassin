@@ -102,6 +102,21 @@ docker run -d -p 8080:8080 -v ardoise:/donnees \
 
 Sauvegardez la base avec `sqlite3 ardoise.db ".backup copie.db"`, pas en copiant le fichier pendant que le serveur tourne.
 
+### Avec GitHub
+
+`.github/workflows/livraison.yml` vérifie chaque envoi : types, calculs, puis parcours et accessibilité dans Chromium. Sur `main`, il construit ensuite l'image Docker, l'essaie et l'envoie au registre du dépôt (`ghcr.io`). Gardez le dépôt et l'image privés tant que les visuels des éditeurs s'y trouvent. Les mesures de `npm run perf` restent à lancer à la main, elles varient trop sur des machines partagées.
+
+La dernière étape met à jour un serveur par SSH. Elle ne fait rien tant que la variable `SERVEUR` n'existe pas. Il faut un serveur Linux avec Docker Compose, les ports 80 et 443 ouverts et un nom de domaine qui pointe dessus :
+
+1. Sur le serveur, créez un dossier `ardoise` chez un utilisateur qui a le droit d'utiliser Docker, et copiez-y `deploiement/env.exemple` sous le nom `.env`, avec votre adresse.
+2. Créez une clé réservée à cet usage (`ssh-keygen -t ed25519 -f cle-ardoise -N ""`) et ajoutez `cle-ardoise.pub` au fichier `~/.ssh/authorized_keys` du serveur.
+3. Dans les réglages du dépôt, sous Secrets and variables puis Actions, ajoutez les variables `SERVEUR` et `UTILISATEUR` (et `DOSSIER` si ce n'est pas `ardoise`), puis les secrets `CLE_SSH` (la clé privée) et `EMPREINTE_SSH` (le résultat de `ssh-keyscan votre-serveur`, à comparer avec l'empreinte affichée par l'hébergeur).
+4. Relancez Livraison depuis l'onglet Actions.
+
+Caddy obtient le certificat HTTPS. Avant chaque mise à jour, la base est copiée dans `/donnees/copies` (les dix dernières), et si la nouvelle version ne démarre pas, la précédente revient. Ces copies restent sur le même disque : gardez-en aussi une ailleurs.
+
+### Sans serveur
+
 Le dossier `build` peut aussi être déposé seul sur un hébergement statique. Tout fonctionne alors, sauf les comptes et les groupes.
 
 ## Organisation
