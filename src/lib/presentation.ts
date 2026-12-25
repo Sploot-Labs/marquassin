@@ -29,8 +29,11 @@ const SANS: Presentation = {};
 
 export const presentationDe = (jeu: string): Presentation => (Object.hasOwn(toutes, jeu) ? toutes[jeu]! : SANS);
 
+/** Pas de « : » ni de « ! » seuls en début de ligne. */
+const insecables = (t?: string) => t?.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0');
+
 export function champPresente(p: Presentation, c: Champ, manche: Manche): { icone?: string; teinte?: string; aide?: string; court: string; tableau: string } {
 	const x = p.champs && Object.hasOwn(p.champs, c.id) ? p.champs[c.id]! : {};
 	const aide = Array.isArray(x.aide) ? x.aide[manche === 'F' ? 0 : manche] : x.aide;
-	return { icone: x.icone, teinte: x.teinte, aide: aide ?? c.aide, court: x.court ?? c.libelle, tableau: x.tableau ?? c.libelle };
+	return { icone: x.icone, teinte: x.teinte, aide: insecables(aide ?? c.aide), court: x.court ?? c.libelle, tableau: x.tableau ?? c.libelle };
 }

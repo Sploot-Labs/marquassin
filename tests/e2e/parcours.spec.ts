@@ -1,6 +1,10 @@
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { demarrer, sansDebordement, suivant, total } from './aides.ts';
+
+/* Les images des éditeurs ne sont pas dans le dépôt public. */
+const pack = existsSync('visuels/visuels.json');
 
 test('jouer une partie complète de Pixies, corriger, annuler, puis rejouer', async ({ page }) => {
 	await page.goto('');
@@ -182,7 +186,7 @@ test('exporter puis importer sur un autre appareil, et CSV', async ({ page, brow
 	const p2 = await autre.newPage();
 	await p2.goto('reglages/');
 	await p2.getByLabel('Importer un export').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
-	await expect(p2.getByText("Ce fichier ne vient pas d'Ardoise")).toBeVisible();
+	await expect(p2.getByText("Ce fichier ne vient pas de Marquassin")).toBeVisible();
 	await p2.getByLabel('Importer un export').setInputFiles(fichier);
 	await expect(p2.getByText('3 éléments en plus')).toBeVisible();
 	await p2.goto('');
@@ -228,6 +232,7 @@ test('quitter la page juste après une saisie ne perd rien', async ({ page }) =>
 });
 
 test('le logo du jeu porte son nom, et le nom s\'écrit si le logo manque', async ({ page }) => {
+	test.skip(!pack, "Le pack d'images n'est pas installé.");
 	const titre = page.getByRole('heading', { level: 1 });
 	await page.goto('nouvelle/?jeu=celestia');
 	await expect(titre.getByRole('img', { name: 'Celestia' })).toBeVisible();
@@ -247,6 +252,7 @@ test('le nom d\'un joueur choisi se lit sur le fond de sa case', async ({ page }
 });
 
 test('une couverture absente laisse place à la vignette', async ({ page }) => {
+	test.skip(!pack, "Le pack d'images n'est pas installé.");
 	await page.route(/-couverture\.[^/]*webp$/, (r) => r.abort());
 	await page.goto('');
 	await expect(page.locator('.jeux img').first()).toHaveAttribute('src', /-vignette\./);

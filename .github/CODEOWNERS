@@ -1,0 +1,7 @@
+# Propriétaires par défaut du code. Un owner CODEOWNERS doit être un utilisateur
+# (@login) ou une équipe de l'org (@org/equipe), jamais l'organisation seule.
+# @LujienZ doit avoir accès en écriture au dépôt pour que GitHub le reconnaisse.
+# Une règle par ligne : motif puis owners. La dernière règle qui correspond
+# l'emporte.
+* @LujienZ
+

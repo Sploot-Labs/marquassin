@@ -1,0 +1,28 @@
+name: Nouveau jeu
+description: Proposer une feuille pour un jeu absent.
+labels: [jeu]
+body:
+  - type: markdown
+    attributes:
+      value: "Un jeu est un simple fichier de données : tu peux aussi le proposer toi-même, CONTRIBUTING.md explique comment."
+  - type: input
+    id: jeu
+    attributes:
+      label: Jeu, édition et éditeur
+      description: "Par exemple : Wingspan, édition française, Matagot."
+    validations:
+      required: true
+  - type: input
+    id: regle
+    attributes:
+      label: Lien vers le livret officiel
+      description: "De préférence sur le site de l'éditeur."
+    validations:
+      required: false
+  - type: textarea
+    id: decompte
+    attributes:
+      label: Comment les points se comptent
+      description: "Avec tes mots, sans recopier le livret."
+    validations:
+      required: true

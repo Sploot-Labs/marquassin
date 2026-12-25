@@ -25,8 +25,6 @@ export default defineConfig({
 			version: { pollInterval: 0 }
 		})
 	],
-	/* Les visuels restent des fichiers : en base64 ils alourdiraient chaque page. */
-	build: { assetsInlineLimit: (f) => (f.endsWith('.webp') ? false : undefined) },
-	server: { proxy: { '/api': 'http://localhost:4173' } },
+	server: { proxy: { '/api': 'http://localhost:4173', '/visuels': 'http://localhost:4173' } },
 	test: { include: ['tests/unitaires/**/*.test.ts'] }
 });

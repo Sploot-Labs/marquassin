@@ -3,7 +3,7 @@ import { createReadStream, mkdirSync, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { creerApi, DUREE_SESSION } from './api.ts';
-import { ouvrirBase } from './base.ts';
+import { copierBase, ouvrirBase } from './base.ts';
 
 const env = process.env;
 const port = Number(env.PORT ?? 4173);
@@ -11,7 +11,10 @@ const origine = env.ORIGINE ?? `http://localhost:${port}`;
 /** Sous-dossier public, par exemple /scores. Vide à la racine d'un domaine. */
 const prefixe = (env.SOUS_DOSSIER ?? '').replace(/\/$/, '');
 const site = resolve(env.SITE ?? join(import.meta.dirname, '../build'));
-const demandee = env.BASE_DONNEES ?? join(import.meta.dirname, '../donnees/ardoise.db');
+/** Pack d'images facultatif, servi à la place du dossier vide de l'application. */
+const visuels = resolve(env.VISUELS ?? join(import.meta.dirname, '../visuels'));
+const VISUEL = /^\/visuels\/(visuels\.js|[a-z0-9-]+\.webp)$/;
+const demandee = env.BASE_DONNEES ?? join(import.meta.dirname, '../donnees/marquassin.db');
 const chemin = demandee === ':memory:' ? demandee : resolve(demandee);
 const securise = origine.startsWith('https:');
 /* Le préfixe __Host- exige HTTPS. */
@@ -63,6 +66,8 @@ function servir(req: IncomingMessage, res: ServerResponse, voie: string) {
 	if ((cible !== site && !cible.startsWith(site + sep)) || cible.includes('\0'))
 		return void res.writeHead(404, COMMUNS).end();
 	let statut = 200;
+	const image = VISUEL.exec(voie)?.[1];
+	if (image && fichier(join(visuels, image))) cible = join(visuels, image);
 	if (voie.endsWith('/')) cible = join(cible, 'index.html');
 	else if (!fichier(cible) && fichier(join(cible, 'index.html')))
 		return void res.writeHead(308, { ...COMMUNS, Location: `${prefixe}${voie}/` }).end();
@@ -149,7 +154,14 @@ const serveur = createServer((req, res) => {
 		});
 	else servir(req, res, voie);
 });
-serveur.listen(port, () => console.log(`Ardoise écoute sur ${origine}${prefixe}/`));
+serveur.listen(port, () => console.log(`Marquassin écoute sur ${origine}${prefixe}/`));
+
+/* Une sauvegarde qui lit le dossier peut tomber au milieu d'une écriture : la copie, elle, est toujours saine. */
+if (chemin !== ':memory:') {
+	const copier = () => copierBase(base, `${chemin}.copie`).catch((e) => console.error('Copie de la base impossible', e));
+	copier();
+	setInterval(copier, 3_600_000).unref();
+}
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const)
 	process.on(signal, () => {

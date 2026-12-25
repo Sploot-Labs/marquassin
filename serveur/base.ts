@@ -1,4 +1,5 @@
-import { DatabaseSync } from 'node:sqlite';
+import { renameSync, rmSync } from 'node:fs';
+import { backup, DatabaseSync } from 'node:sqlite';
 
 /** Une étape par version. Ne jamais modifier une étape publiée. */
 const ETAPES = [
@@ -63,6 +64,14 @@ export function ouvrirBase(chemin: string): DatabaseSync {
 			base.exec(`PRAGMA user_version = ${v + 1}`);
 		});
 	return base;
+}
+
+/** Copie cohérente pendant que le serveur tourne. Le fichier final est toujours une base complète. */
+export async function copierBase(base: DatabaseSync, destination: string): Promise<void> {
+	const encours = `${destination}.encours`;
+	rmSync(encours, { force: true });
+	await backup(base, encours);
+	renameSync(encours, destination);
 }
 
 export function transaction<T>(base: DatabaseSync, f: () => T): T {

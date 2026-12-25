@@ -7,17 +7,16 @@ import { version } from '$app/env';
  * attend que l'utilisateur l'accepte, ou que tous les onglets soient fermés :
  * elle ne remplace jamais une page ouverte sur une partie.
  */
-const PREFIXE = 'ardoise-';
+const PREFIXE = 'marquassin-';
 const CACHE = PREFIXE + version;
 const racine = new URL('./', self.location.href);
 const adresse = (chemin: string) => new URL(chemin.replace(/^\//, ''), racine).href;
 
-const VISUEL = /-(logo|fond|couverture)\.[\w-]+\.webp$/;
+/* Le pack d'images change sans que l'application change de version. */
+const PACK = `${racine.pathname}visuels/`;
 const fichiers = [...immutable, ...assets, ...prerendered]
 	.map((f) => adresse(f.path))
-	.filter((u) => !/\.(br|gz)$/.test(u))
-	/* Logos et illustrations : trop lourds pour la première visite, gardés dès qu'on les voit. */
-	.filter((u) => !VISUEL.test(u));
+	.filter((u) => !/\.(br|gz)$/.test(u));
 
 self.addEventListener('install', (e) => {
 	e.waitUntil(
@@ -33,7 +32,7 @@ self.addEventListener('activate', (e) => {
 	e.waitUntil(
 		(async () => {
 			/* La version précédente reste : un onglet encore ouvert peut en avoir besoin. */
-			const anciens = (await caches.keys()).filter((c) => c.startsWith(PREFIXE) && c !== CACHE);
+			const anciens = (await caches.keys()).filter((c) => /^(marquassin|ardoise)-/.test(c) && c !== CACHE);
 			await Promise.all(anciens.slice(0, -1).map((c) => caches.delete(c)));
 			await self.clients.claim();
 		})()
@@ -50,8 +49,25 @@ self.addEventListener('fetch', (e) => {
 	if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 	if (!url.pathname.startsWith(racine.pathname)) return;
 	if (url.pathname.startsWith(`${racine.pathname}api/`)) return;
-	e.respondWith(repondre(request, url));
+	if (url.pathname.startsWith(PACK)) {
+		const suite = visuel(request, url);
+		e.respondWith(suite.then((s) => s.reponse));
+		e.waitUntil(suite.then((s) => s.revue).catch(() => {}));
+	} else e.respondWith(repondre(request, url));
 });
+
+/** Rend la copie gardée tout de suite, et la remplace pour la visite suivante. */
+async function visuel(request: Request, url: URL): Promise<{ reponse: Response; revue: Promise<unknown> }> {
+	const cache = await caches.open(CACHE);
+	const nu = url.origin + url.pathname;
+	const trouve = await cache.match(nu);
+	const revue = fetch(request).then(async (r) => {
+		if (r.ok) await cache.put(nu, r.clone());
+		return r;
+	});
+	if (!trouve) return { reponse: await revue, revue };
+	return { reponse: trouve, revue };
+}
 
 async function repondre(request: Request, url: URL): Promise<Response> {
 	const cache = await caches.open(CACHE);
@@ -62,9 +78,7 @@ async function repondre(request: Request, url: URL): Promise<Response> {
 		(await caches.match(nu));
 	if (trouve) return trouve;
 	try {
-		const reponse = await fetch(request);
-		if (reponse.ok && VISUEL.test(url.pathname)) await cache.put(nu, reponse.clone());
-		return reponse;
+		return await fetch(request);
 	} catch (erreur) {
 		if (request.mode === 'navigate') {
 			const accueil = await cache.match(racine.href);

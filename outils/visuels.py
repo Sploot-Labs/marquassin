@@ -2,7 +2,7 @@
 Sans dossier, refait seulement les couvertures.
 
 Le dossier contient un sous-dossier par jeu, avec logo.png, fond.jpg ou fond.png
-et fiche.json (couleurs, sources). Écrit src/visuels et complète univers.json.
+et fiche.json (couleurs, sources). Écrit le pack visuels, et les couleurs des boîtes dans univers.json.
 """
 import json
 import sys
@@ -13,7 +13,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 Image.MAX_IMAGE_PIXELS = 80_000_000
 racine = Path(__file__).resolve().parent.parent
-sortie = racine / 'src/visuels'
+sortie = racine / 'visuels'
 
 
 def ecrire(im, nom, maximum):
@@ -82,9 +82,11 @@ if __name__ == '__main__':
     sortie.mkdir(exist_ok=True)
     chemin = racine / 'src/lib/univers.json'
     univers = json.loads(chemin.read_text('utf8'))
+    p_pack = sortie / 'visuels.json'
+    pack = json.loads(p_pack.read_text('utf8')) if p_pack.exists() else {}
     if len(sys.argv) < 2:
         with Pool(6) as pool:
-            pool.starmap(couverture, [(j, u['visuel']) for j, u in univers.items() if u.get('visuel')])
+            pool.starmap(couverture, [(j, {**univers[j]['boite'], **v}) for j, v in pack.items()])
         sys.exit()
     p_sources = sortie / 'sources.json'
     sources = json.loads(p_sources.read_text('utf8')) if p_sources.exists() else {}
@@ -95,8 +97,10 @@ if __name__ == '__main__':
                 print(f'{jeu} : sans illustration, ignoré')
                 continue
             entree = univers.setdefault(jeu, {'ardoise': '#23363d', 'accent': '#d59a5a', 'plein': '', 'trait': ''})
-            entree['visuel'] = visuel
+            entree['boite'] = {k: visuel[k] for k in ('sombre', 'accent', 'fond')}
+            pack[jeu] = {k: v for k, v in visuel.items() if k not in entree['boite']}
             sources[jeu] = source
-    chemin.write_text('{\n' + ',\n'.join(f'\t{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in univers.items()) + '\n}\n', 'utf8', newline='\n')
+    for p, d in ((chemin, univers), (p_pack, pack)):
+        p.write_text('{\n' + ',\n'.join(f'\t{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in d.items()) + '\n}\n', 'utf8', newline='\n')
     p_sources.write_text(json.dumps(sources, ensure_ascii=False, indent='\t') + '\n', 'utf8', newline='\n')
     print(f"{len(sources)} jeux, {sum(p.stat().st_size for p in sortie.glob('*.webp')) // 1024} Ko")

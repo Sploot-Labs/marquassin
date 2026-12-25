@@ -1,0 +1,28 @@
+name: Décompte faux
+description: Le total calculé ne suit pas la règle du jeu.
+labels: [decompte]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci, c'est l'erreur la plus importante à corriger ici."
+  - type: input
+    id: jeu
+    attributes:
+      label: Jeu et édition
+      description: "L'édition compte, les barèmes changent parfois."
+    validations:
+      required: true
+  - type: textarea
+    id: saisie
+    attributes:
+      label: Ce que tu as saisi, et le total affiché
+      description: "Case par case si possible."
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Le total attendu, et pourquoi
+      description: "Avec la page du livret."
+    validations:
+      required: true

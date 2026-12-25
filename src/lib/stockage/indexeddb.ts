@@ -42,6 +42,7 @@ function moderniser<T extends TypeDocument>(type: T, brut: unknown): Documents[T
 	return d as unknown as Documents[T];
 }
 
+/* Premier nom du site : le changer ferait disparaître les parties déjà enregistrées. */
 export async function ouvrirDepot(nom = 'ardoise'): Promise<Depot> {
 	const demande = indexedDB.open(nom, VERSION);
 	demande.onupgradeneeded = (e) => {

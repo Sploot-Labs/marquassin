@@ -111,10 +111,10 @@
 			messages.dire('Compte supprimé. Vos parties restent sur cet appareil.');
 		});
 	const exporter = () =>
-		tenter(async () => telecharger('ardoise-compte.json', JSON.stringify(await appeler('GET', '/compte/export')), 'application/json'));
+		tenter(async () => telecharger('marquassin-compte.json', JSON.stringify(await appeler('GET', '/compte/export')), 'application/json'));
 </script>
 
-<svelte:head><title>Compte, Ardoise</title></svelte:head>
+<svelte:head><title>Compte, Marquassin</title></svelte:head>
 <div class="pile large">
 	<h1>{app.compte ? app.compte.nom : 'Compte'}</h1>
 

@@ -17,7 +17,7 @@
 	async function exporter() {
 		const { exporter: f } = await import('#lib/stockage/echange.ts');
 		const s = await f(await app.depot());
-		telecharger(`ardoise-${s.exporteLe.slice(0, 10)}.json`, JSON.stringify(s), 'application/json');
+		telecharger(`marquassin-${s.exporteLe.slice(0, 10)}.json`, JSON.stringify(s), 'application/json');
 		messages.dire('Export téléchargé. Gardez ce fichier en lieu sûr.');
 	}
 	async function importer(e: Event & { currentTarget: HTMLInputElement }) {
@@ -46,7 +46,7 @@
 	const pluriel = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 </script>
 
-<svelte:head><title>Réglages, Ardoise</title></svelte:head>
+<svelte:head><title>Réglages, Marquassin</title></svelte:head>
 <div class="pile large">
 	<h1>Réglages</h1>
 	<section class="papier pile" aria-labelledby="affichage">

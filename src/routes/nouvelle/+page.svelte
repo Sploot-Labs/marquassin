@@ -170,7 +170,7 @@
 	}
 </script>
 
-<svelte:head><title>{feuille ? `Joueurs pour ${feuille.nom}` : 'Nouvelle partie'}, Ardoise</title></svelte:head>
+<svelte:head><title>{feuille ? `Joueurs pour ${feuille.nom}` : 'Nouvelle partie'}, Marquassin</title></svelte:head>
 
 {#if introuvable}
 	<div class="pile">

@@ -7,7 +7,7 @@ import { demarrer, total } from './aides.ts';
 
 /* Un serveur à part, dont on remplace le site pendant une partie. */
 test("une mise à jour n'interrompt pas la partie", async ({ browser }, info) => {
-	const dossier = await mkdtemp(join(tmpdir(), 'ardoise-'));
+	const dossier = await mkdtemp(join(tmpdir(), 'marquassin-'));
 	await cp('build', dossier, { recursive: true });
 	const port = Number(process.env.PORT_E2E ?? 4174) + 100 + info.parallelIndex;
 	const serveur = spawn('node', ['serveur/index.ts'], {
@@ -44,7 +44,7 @@ test("une mise à jour n'interrompt pas la partie", async ({ browser }, info) =>
 		await page.getByRole('button', { name: /[Mm]ettre à jour/ }).click();
 		await expect
 			.poll(() => page.evaluate(() => caches.keys()).catch(() => []))
-			.toContain('ardoise-suivante');
+			.toContain('marquassin-suivante');
 		await expect
 			.poll(() => page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting)).catch(() => true))
 			.toBe(false);

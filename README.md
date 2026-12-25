@@ -1,6 +1,17 @@
-# Ardoise
+<div align="center">
 
-Feuilles de score pour jeux de société. On choisit un jeu, on choisit les joueurs, on compte. Le site fonctionne sans compte et sans réseau après la première visite. Un compte facultatif synchronise les appareils et ouvre les classements en famille.
+<img src="static/icone.svg" width="112" alt="" />
+
+# Marquassin
+
+### Il marque les points, vous jouez.
+
+[![CI](https://github.com/Sploot-Labs/marquassin/actions/workflows/ci.yml/badge.svg)](https://github.com/Sploot-Labs/marquassin/actions/workflows/ci.yml)
+[![Licence Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-3F7D57?style=flat-square)](./LICENSE)
+
+</div>
+
+Feuilles de score open source pour jeux de société. On choisit un jeu, on choisit les joueurs, on compte. Le site fonctionne sans compte et sans réseau après la première visite. Un compte facultatif synchronise les appareils et ouvre les classements en famille.
 
 ## Démarrer
 
@@ -39,11 +50,15 @@ Le créateur du site produit exactement ce format, sans `victoires`.
 
 Chaque feuille peut citer une ambiance, décrite dans `src/lib/ambiances.json` : couleurs claires et sombres, motif de fond, paysage au pied de l'écran et police des titres. Il y en a treize : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer`, `antiquite`, `nuit-etoilee`, `prairie`, `jungle`, `fete`, `rails`, `metropole` et `galaxie`. Elles sont proposées aussi dans le créateur de feuilles.
 
-À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème, ses deux couleurs et, sous `visuel`, les couleurs relevées sur sa boîte. Avec un visuel, la bibliothèque montre la boîte du jeu (`-couverture.webp`, illustration et logo réunis), l'écran de lancement montre le vrai logo sur l'illustration du jeu, et les pages prennent ses couleurs. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
+À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème, ses deux couleurs et, sous `boite`, trois couleurs accordées à sa boîte. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
 
-Les logos et les illustrations de `src/visuels` appartiennent aux éditeurs des jeux. L'origine et les réserves de chaque image sont dans `src/visuels/sources.json`. Ils conviennent à un usage privé : avant une mise en ligne publique, il faut l'accord des éditeurs, ou retirer les clés `visuel` et le dossier d'images. Le site dessine alors ses emblèmes. La photo du labyrinthe est d'Alexander Hermes (Wikimedia Commons, CC BY-SA 3.0), créditée sur l'écran de lancement.
+Le dépôt et l'image Docker ne contiennent aucune image d'éditeur, et n'en accepteront pas : chaque jeu y porte un emblème original.
 
-Pour changer un visuel, `python -I outils/visuels.py <dossier>` lit un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`) et écrit les images réduites. Sans dossier, il refait seulement les couvertures. Il demande Pillow. Lancez ensuite `npm run jeux`. Les vignettes sont gardées dès la première visite pour le hors ligne, les couvertures, les logos et les illustrations dès qu'ils ont été affichés.
+### Images des éditeurs
+
+Le serveur peut montrer votre propre pack de logos et d'illustrations. Donnez-lui son dossier dans `VISUELS` ; par défaut il lit `visuels`, à la racine, que Git ignore. Sans pack, rien ne change. Le serveur en lit `visuels.js` et les images `.webp`, et refuse le reste. `python -I outils/visuels.py <dossier>` le fabrique à partir d'un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`), avec Pillow, puis `npm run jeux` écrit `visuels.js`.
+
+Ces images appartiennent aux éditeurs. Avant de les montrer sur un site ouvert au public, demandez leur accord.
 
 Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les fonds disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
 
@@ -92,28 +107,13 @@ Les livrets de Skyjo, Yahtzee et Skull King ne disent rien des égalités : la v
 
 Le serveur est un seul programme Node, avec une base SQLite dans un fichier. Les clés d'accès exigent HTTPS, donc placez-le derrière un mandataire qui gère le certificat.
 
-```sh
-docker build -t ardoise .
-docker run -d -p 8080:8080 -v ardoise:/donnees \
-  -e ORIGINE=https://scores.exemple.fr -e MANDATAIRE=1 ardoise
-```
+Le dossier `deploiement` contient un exemple complet avec Caddy, qui obtient le certificat. Copiez-le sur le serveur, renommez `env.exemple` en `.env`, renseignez l'adresse et la version, puis lancez `docker compose up -d`.
 
-`ORIGINE` est l'adresse publique exacte. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste.
+`ORIGINE` est l'adresse publique exacte. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
 
-Sauvegardez la base avec `sqlite3 ardoise.db ".backup copie.db"`, pas en copiant le fichier pendant que le serveur tourne.
+Toutes les heures, le serveur écrit à côté de la base une copie saine, `marquassin.db.copie`. C'est elle qu'il faut sauvegarder et restaurer, pas `marquassin.db`, qui peut être en cours d'écriture.
 
-### Avec GitHub
-
-`.github/workflows/livraison.yml` vérifie chaque envoi : types, calculs, puis parcours et accessibilité dans Chromium. Sur `main`, il construit ensuite l'image Docker, l'essaie et l'envoie au registre du dépôt (`ghcr.io`). Gardez le dépôt et l'image privés tant que les visuels des éditeurs s'y trouvent. Les mesures de `npm run perf` restent à lancer à la main, elles varient trop sur des machines partagées.
-
-La dernière étape met à jour un serveur par SSH. Elle ne fait rien tant que la variable `SERVEUR` n'existe pas. Il faut un serveur Linux avec Docker Compose, les ports 80 et 443 ouverts et un nom de domaine qui pointe dessus :
-
-1. Sur le serveur, créez un dossier `ardoise` chez un utilisateur qui a le droit d'utiliser Docker, et copiez-y `deploiement/env.exemple` sous le nom `.env`, avec votre adresse.
-2. Créez une clé réservée à cet usage (`ssh-keygen -t ed25519 -f cle-ardoise -N ""`) et ajoutez `cle-ardoise.pub` au fichier `~/.ssh/authorized_keys` du serveur.
-3. Dans les réglages du dépôt, sous Secrets and variables puis Actions, ajoutez les variables `SERVEUR` et `UTILISATEUR` (et `DOSSIER` si ce n'est pas `ardoise`), puis les secrets `CLE_SSH` (la clé privée) et `EMPREINTE_SSH` (le résultat de `ssh-keyscan votre-serveur`, à comparer avec l'empreinte affichée par l'hébergeur).
-4. Relancez Livraison depuis l'onglet Actions.
-
-Caddy obtient le certificat HTTPS. Avant chaque mise à jour, la base est copiée dans `/donnees/copies` (les dix dernières), et si la nouvelle version ne démarre pas, la précédente revient. Ces copies restent sur le même disque : gardez-en aussi une ailleurs.
+Pousser une étiquette `vX.Y.Z` publie l'image `ghcr.io/sploot-labs/marquassin:X.Y.Z`.
 
 ### Sans serveur
 
@@ -149,3 +149,11 @@ Aucun audit d'accessibilité n'a eu lieu, et la page Accessibilité du site le d
 - [ ] Impression sur papier : A4, A5, une partie finie, et une feuille à la taille d'une boîte, coupée puis rangée dedans.
 - [ ] Contraste élevé de Windows.
 - [ ] Une vraie soirée à 4 joueurs ou plus, avec le téléphone qui circule.
+
+## Contribuer
+
+Ajouter un jeu ne demande pas d'écrire du code : voir [CONTRIBUTING.md](./CONTRIBUTING.md), le [code de conduite](./CODE_OF_CONDUCT.md) et la politique de [sécurité](./SECURITY.md).
+
+## Licence
+
+[Apache-2.0](./LICENSE), Sploot Labs. [LICENSING.md](./LICENSING.md) dit en clair ce qu'elle permet. Les noms des jeux appartiennent à leurs éditeurs, auxquels Marquassin n'est pas affilié.

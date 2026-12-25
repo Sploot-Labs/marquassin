@@ -1,4 +1,4 @@
-<svelte:head><title>Confidentialité, Ardoise</title></svelte:head>
+<svelte:head><title>Confidentialité, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Confidentialité</h1>
 	<p>Le site n'utilise ni traceur, ni mesure d'audience, ni service tiers.</p>

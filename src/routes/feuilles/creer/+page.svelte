@@ -99,7 +99,7 @@
 	}
 </script>
 
-<svelte:head><title>{origine ? 'Modifier une feuille' : 'Créer une feuille'}, Ardoise</title></svelte:head>
+<svelte:head><title>{origine ? 'Modifier une feuille' : 'Créer une feuille'}, Marquassin</title></svelte:head>
 
 {#snippet erreur(champ: string)}
 	{#if err(champ)}<p class="erreur" id="e-{champ}">{err(champ)}</p>{/if}

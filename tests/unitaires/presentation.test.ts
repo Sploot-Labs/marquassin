@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { contraste } from '../../outils/contraste.ts';
+import { emblemes } from '../../src/lib/emblemes.ts';
 import { TEINTES, presentationDe } from '../../src/lib/presentation.ts';
 import type { Feuille } from '../../src/lib/moteur/types.ts';
 
@@ -12,6 +13,7 @@ test('chaque jeu a sa phrase, et chaque ligne son pictogramme et sa couleur', ()
 	for (const f of jeux.filter((f) => !f.id.startsWith('feuille-libre'))) {
 		const p = presentationDe(f.id);
 		expect(p.titre, f.id).toBeTruthy();
+		expect(emblemes[f.id]?.join(''), `emblème de ${f.id}`).toBeTruthy();
 		expect(Object.keys(p.champs ?? {}).sort(), f.id).toEqual(f.champs.map((c) => c.id).sort());
 		if (p.regles) expect(p.regles, f.id).toHaveLength(f.manches!);
 		for (const [id, c] of Object.entries(p.champs!)) {

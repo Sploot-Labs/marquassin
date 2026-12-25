@@ -1,13 +1,15 @@
-name: ardoise
+name: marquassin
 services:
-  ardoise:
-    image: ${IMAGE:?lancez mettre-a-jour.sh}
+  marquassin:
+    image: ghcr.io/sploot-labs/marquassin:${VERSION:?à renseigner dans .env}
     restart: unless-stopped
     environment:
       ORIGINE: https://${ADRESSE:?à renseigner dans .env}
       MANDATAIRE: '1'
     volumes:
       - donnees:/donnees
+      # Pack d'images facultatif, voir README.md. Sans dossier indiqué, un volume vide.
+      - ${VISUELS:-visuels}:/visuels:ro
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -17,7 +19,8 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - certificats:/data
-    depends_on: [ardoise]
+    depends_on: [marquassin]
 volumes:
   donnees:
+  visuels:
   certificats:

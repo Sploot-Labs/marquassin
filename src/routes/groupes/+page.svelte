@@ -99,7 +99,7 @@
 		if (!invitation) return;
 		const url = `${location.origin}${resolve('/groupes')}#code=${invitation.code}`;
 		try {
-			if (navigator.share) await navigator.share({ title: 'Invitation Ardoise', url });
+			if (navigator.share) await navigator.share({ title: 'Invitation Marquassin', url });
 			else {
 				await navigator.clipboard.writeText(url);
 				messages.dire('Lien copié.');
@@ -133,7 +133,7 @@
 		});
 </script>
 
-<svelte:head><title>{detail ? `Groupe ${detail.groupe.nom}` : 'Groupes'}, Ardoise</title></svelte:head>
+<svelte:head><title>{detail ? `Groupe ${detail.groupe.nom}` : 'Groupes'}, Marquassin</title></svelte:head>
 <div class="pile ecran large">
 	<h1>Groupes</h1>
 	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}

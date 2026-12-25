@@ -40,7 +40,7 @@
 	const nomJoueur = $derived(tout.joueurs.find((j) => j.id === joueur)?.nom);
 </script>
 
-<svelte:head><title>Statistiques, Ardoise</title></svelte:head>
+<svelte:head><title>Statistiques, Marquassin</title></svelte:head>
 <div class="pile ecran">
 	<h1>Statistiques</h1>
 	{#if tout.parties}

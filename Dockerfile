@@ -6,7 +6,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 FROM node:26-slim
-ENV NODE_ENV=production PORT=8080 BASE_DONNEES=/donnees/ardoise.db
+ENV NODE_ENV=production PORT=8080 BASE_DONNEES=/donnees/marquassin.db VISUELS=/visuels
 WORKDIR /app
 COPY --from=construction /app/package.json ./
 COPY --from=construction /app/node_modules ./node_modules

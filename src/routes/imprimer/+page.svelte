@@ -97,7 +97,7 @@
 	const nb = (n: number | null | undefined) => (n == null ? '' : ecrireNombre(n));
 </script>
 
-<svelte:head><title>{feuille ? `Imprimer ${feuille.nom}` : 'Imprimer une feuille'}, Ardoise</title></svelte:head>
+<svelte:head><title>{feuille ? `Imprimer ${feuille.nom}` : 'Imprimer une feuille'}, Marquassin</title></svelte:head>
 
 <div class="pile reglages">
 	<h1>Imprimer {partie ? 'la partie' : 'une feuille vierge'}</h1>

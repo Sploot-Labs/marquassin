@@ -228,511 +228,61 @@ export const emblemes: Record<string, [string, string]> = {
 	"les-hauts-fourneaux": [
 		"M24 24c5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 1-6 6-11z",
 		"M10 43V20l6-4V6h6v10h4V6h6v10l6 4v23zM5 43h38"
+	],
+	"revolver-noir": [
+		"M20.5 24a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0zM21 13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM30.5 18.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM30.5 29.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM21 35a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM11.5 29.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0zM11.5 18.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z",
+		"M7 24a17 17 0 1 0 34 0a17 17 0 1 0-34 0z"
+	],
+	"ark-nova": [
+		"M9 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM17 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM26 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM34 20a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM16 34c0-7 4-11 9.500-11S35 27 35 34c0 5-5 6-9.500 4C21 40 16 39 16 34z",
+		"M8 43h32"
+	],
+	"brass-birmingham": [
+		"M10 41V26l9 6v-6l9 6v-6l10 6v9z",
+		"M30 25l1-13h6l1 15M34 7c3-3 6 1 9-2M7 42h34"
+	],
+	"dune-imperium": [
+		"M27 13a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z",
+		"M4 33c9-13 17-13 24-4s11 6 16 1M4 41c10-7 18-5 24-1s11 2 16-1"
+	],
+	"dune-imperium-uprising": [
+		"M17 40c-6-14 0-27 9-29 7-1 11 4 11 9-6-3-9 0-9 6 0 5 3 9 1 14z",
+		"M31 14l1 4M35 17l-2 3M4 41c6-3 9-3 13-1M29 40c5-2 9-1 15 1"
+	],
+	"gloomhaven": [
+		"M13 41V22a11 11 0 0 1 22 0v19z",
+		"M8 41h32M24 11v30M20 28v2M28 28v2M13 26h22"
+	],
+	"guerre-de-l-anneau-2": [
+		"M24 12l4-5h-8z",
+		"M12 28a12 12 0 1 0 24 0a12 12 0 1 0-24 0zM17 28a7 7 0 1 0 14 0a7 7 0 1 0-14 0z"
+	],
+	"pandemic-legacy-saison-1": [
+		"M16 24a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z",
+		"M24 16V7M24 41v-9M16 24H7M41 24h-9M18 18l-6-6M30 18l6-6M18 30l-6 6M30 30l6 6"
+	],
+	"small-world": [
+		"M12 17l5 5 7-10 7 10 5-5v11H12z",
+		"M12 28v3c0 6 5 10 12 10s12-4 12-10v-3M19 33h.1M29 33h.1M21 37h6"
+	],
+	"star-wars-rebellion": [
+		"M9 24a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z",
+		"M4 27c8 4 21 1 28-6M35 10v6M32 13h6M40 27v4M38 29h4M34 38v4M32 40h4"
+	],
+	"sub-terra": [
+		"M24 22l9 19H15z",
+		"M8 40c0-24 5-32 16-32s16 8 16 32M20 17h8v5h-8zM14 12v6M35 13v5"
+	],
+	"sub-terra-2": [
+		"M24 16c4 4 6 7 6 11a6 6 0 0 1-12 0c0-3 2-4 3-6 1 1 2 1 2 3 2-3 1-5 1-8z",
+		"M5 41h38M9 41v-7h6v-7M39 41v-7h-6v-7M13 20l11-12 11 12"
+	],
+	"terraforming-mars": [
+		"M8 26a16 16 0 0 1 32 0c-5 3-8-2-13 0s-9 5-19 0z",
+		"M8 26a16 16 0 0 0 32 0M24 10V4M24 5l5 2-5 2"
+	],
+	"twilight-imperium-4": [
+		"M24 6l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z",
+		"M6 42h36"
 	]
-};
-/** Jeux dont le vrai logo et la vraie illustration sont dans src/visuels. */
-export interface Visuel {
-	logo: [number, number] | null;
-	clair: boolean;
-	credit?: { texte: string; url: string };
-}
-export const visuels: Record<string, Visuel> = {
-	"7-wonders": {
-		"logo": [
-			640,
-			208
-		],
-		"clair": true
-	},
-	"7-wonders-2": {
-		"logo": [
-			640,
-			195
-		],
-		"clair": true
-	},
-	"7-wonders-duel": {
-		"logo": [
-			640,
-			312
-		],
-		"clair": true
-	},
-	"7-wonders-architects": {
-		"logo": [
-			640,
-			171
-		],
-		"clair": true
-	},
-	"agricola": {
-		"logo": [
-			640,
-			137
-		],
-		"clair": true
-	},
-	"suburbia": {
-		"logo": [
-			640,
-			224
-		],
-		"clair": true
-	},
-	"abyss": {
-		"logo": [
-			640,
-			283
-		],
-		"clair": true
-	},
-	"sabika": {
-		"logo": [
-			359,
-			360
-		],
-		"clair": true
-	},
-	"harmonies": {
-		"logo": [
-			640,
-			152
-		],
-		"clair": true
-	},
-	"carcassonne": {
-		"logo": [
-			640,
-			161
-		],
-		"clair": true
-	},
-	"verdant": {
-		"logo": [
-			640,
-			195
-		],
-		"clair": true
-	},
-	"dog-park": {
-		"logo": [
-			456,
-			360
-		],
-		"clair": false
-	},
-	"akropolis": {
-		"logo": [
-			640,
-			138
-		],
-		"clair": true
-	},
-	"lucioles": {
-		"logo": [
-			640,
-			213
-		],
-		"clair": true
-	},
-	"symbiose": {
-		"logo": [
-			640,
-			199
-		],
-		"clair": true
-	},
-	"salade-2-points": {
-		"logo": [
-			479,
-			296
-		],
-		"clair": true
-	},
-	"6-qui-prend": {
-		"logo": [
-			640,
-			159
-		],
-		"clair": true
-	},
-	"courtisans": {
-		"logo": [
-			615,
-			245
-		],
-		"clair": true
-	},
-	"thats-not-a-hat": {
-		"logo": [
-			640,
-			334
-		],
-		"clair": true
-	},
-	"uno": {
-		"logo": [
-			640,
-			331
-		],
-		"clair": true
-	},
-	"love-letter": {
-		"logo": [
-			359,
-			360
-		],
-		"clair": false
-	},
-	"collect": {
-		"logo": [
-			577,
-			225
-		],
-		"clair": true
-	},
-	"esquisse": {
-		"logo": [
-			640,
-			240
-		],
-		"clair": true
-	},
-	"concept": {
-		"logo": [
-			640,
-			99
-		],
-		"clair": true
-	},
-	"dinosaur-world": {
-		"logo": [
-			394,
-			360
-		],
-		"clair": true
-	},
-	"dinosaur-island-rawr-n-write": {
-		"logo": [
-			640,
-			317
-		],
-		"clair": true
-	},
-	"small-world-of-warcraft": {
-		"logo": [
-			640,
-			258
-		],
-		"clair": true
-	},
-	"colorado": {
-		"logo": [
-			629,
-			360
-		],
-		"clair": true
-	},
-	"imperial-steam": {
-		"logo": [
-			640,
-			316
-		],
-		"clair": true
-	},
-	"rummikub": {
-		"logo": [
-			640,
-			151
-		],
-		"clair": true
-	},
-	"destins": {
-		"logo": [
-			252,
-			76
-		],
-		"clair": true
-	},
-	"challengers": {
-		"logo": [
-			640,
-			160
-		],
-		"clair": true
-	},
-	"hanabi": {
-		"logo": [
-			640,
-			189
-		],
-		"clair": true
-	},
-	"celestia": {
-		"logo": [
-			639,
-			237
-		],
-		"clair": true
-	},
-	"sky-team": {
-		"logo": [
-			640,
-			110
-		],
-		"clair": true
-	},
-	"bomb-busters": {
-		"logo": [
-			640,
-			139
-		],
-		"clair": true
-	},
-	"kronologic": {
-		"logo": [
-			640,
-			192
-		],
-		"clair": true
-	},
-	"wonder-book": {
-		"logo": [
-			640,
-			143
-		],
-		"clair": true
-	},
-	"mr-jack": {
-		"logo": [
-			640,
-			263
-		],
-		"clair": true
-	},
-	"quoridor": {
-		"logo": [
-			640,
-			162
-		],
-		"clair": false
-	},
-	"caesar": {
-		"logo": [
-			640,
-			266
-		],
-		"clair": true
-	},
-	"not-alone": {
-		"logo": [
-			640,
-			216
-		],
-		"clair": true
-	},
-	"star-wars-villainous": {
-		"logo": [
-			640,
-			254
-		],
-		"clair": false
-	},
-	"jenga": {
-		"logo": [
-			546,
-			360
-		],
-		"clair": true
-	},
-	"stacking-chairs": {
-		"logo": [
-			608,
-			360
-		],
-		"clair": true
-	},
-	"black-stories": {
-		"logo": [
-			367,
-			360
-		],
-		"clair": true
-	},
-	"1754-la-conquete": {
-		"logo": [
-			324,
-			111
-		],
-		"clair": true
-	},
-	"orages-d-acier": {
-		"logo": [
-			537,
-			68
-		],
-		"clair": true
-	},
-	"risk-star-wars": {
-		"logo": [
-			308,
-			360
-		],
-		"clair": true
-	},
-	"labyrinthe-en-bois": {
-		"logo": null,
-		"clair": true,
-		"credit": {
-			"texte": "Photo : Alexander Hermes, Wikimedia Commons, CC BY-SA 3.0, recadrée",
-			"url": "https://commons.wikimedia.org/wiki/File:PuzzleOfDexterity.jpg"
-		}
-	},
-	"pixies": {
-		"logo": [
-			640,
-			285
-		],
-		"clair": true
-	},
-	"skull-king": {
-		"logo": [
-			515,
-			360
-		],
-		"clair": true
-	},
-	"skyjo": {
-		"logo": [
-			578,
-			212
-		],
-		"clair": true
-	},
-	"yahtzee": {
-		"logo": [
-			640,
-			216
-		],
-		"clair": true
-	},
-	"space-aztecs": {
-		"logo": [
-			333,
-			360
-		],
-		"clair": true
-	},
-	"pina-coladice": {
-		"logo": [
-			399,
-			240
-		],
-		"clair": true
-	},
-	"les-hauts-fourneaux": {
-		"logo": [
-			640,
-			167
-		],
-		"clair": false
-	},
-	"revolver-noir": {
-		"logo": [
-			640,
-			316
-		],
-		"clair": true
-	},
-	"ark-nova": {
-		"logo": [
-			610,
-			360
-		],
-		"clair": true
-	},
-	"brass-birmingham": {
-		"logo": [
-			640,
-			191
-		],
-		"clair": true
-	},
-	"dune-imperium": {
-		"logo": [
-			640,
-			118
-		],
-		"clair": true
-	},
-	"dune-imperium-uprising": {
-		"logo": [
-			640,
-			187
-		],
-		"clair": true
-	},
-	"gloomhaven": {
-		"logo": [
-			640,
-			84
-		],
-		"clair": true
-	},
-	"guerre-de-l-anneau-2": {
-		"logo": [
-			640,
-			127
-		],
-		"clair": true
-	},
-	"pandemic-legacy-saison-1": {
-		"logo": [
-			640,
-			288
-		],
-		"clair": true
-	},
-	"small-world": {
-		"logo": [
-			640,
-			127
-		],
-		"clair": false
-	},
-	"star-wars-rebellion": {
-		"logo": [
-			640,
-			169
-		],
-		"clair": true
-	},
-	"sub-terra": {
-		"logo": [
-			417,
-			360
-		],
-		"clair": true
-	},
-	"sub-terra-2": {
-		"logo": [
-			410,
-			360
-		],
-		"clair": true
-	},
-	"terraforming-mars": {
-		"logo": [
-			640,
-			157
-		],
-		"clair": true
-	},
-	"twilight-imperium-4": {
-		"logo": [
-			640,
-			107
-		],
-		"clair": true
-	}
 };

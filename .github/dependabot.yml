@@ -2,9 +2,32 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: monthly }
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    ignore:
+      # Les types Node suivent la version majeure de .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
-      dependances: { patterns: ['*'] }
+      minor-and-patch:
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: monthly }
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      codeql-action:
+        patterns: ['github/codeql-action/*']
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    ignore:
+      # Changer de version majeure de Node se décide à la main, vers une LTS seulement.
+      - dependency-name: node
+        update-types: ['version-update:semver-major']

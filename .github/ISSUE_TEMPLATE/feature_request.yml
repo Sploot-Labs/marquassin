@@ -1,0 +1,21 @@
+name: Proposition de fonctionnalité
+description: Une idée pour améliorer Marquassin.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci pour l'idée ! Décris le besoin avant la solution, ça aide."
+  - type: textarea
+    id: besoin
+    attributes:
+      label: Quel problème ça résout ?
+      description: "Le besoin réel, autour de la table."
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solution envisagée
+      description: "Si tu en as une."
+    validations:
+      required: false

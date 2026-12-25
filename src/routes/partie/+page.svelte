@@ -243,7 +243,7 @@
 
 <svelte:window onkeydown={clavier} />
 <svelte:head>
-	<title>{partie ? `${finie ? 'Résultat de' : 'Partie de'} ${partie.feuille.nom}` : 'Partie'}, Ardoise</title>
+	<title>{partie ? `${finie ? 'Résultat de' : 'Partie de'} ${partie.feuille.nom}` : 'Partie'}, Marquassin</title>
 </svelte:head>
 
 {#if etat === 'absente'}

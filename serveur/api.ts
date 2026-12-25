@@ -352,7 +352,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	async function optionsCle(compte: string, nom: string) {
 		const deja = tous<{ id: string }>('SELECT id FROM cles WHERE compte = ?', compte);
 		return generateRegistrationOptions({
-			rpName: 'Ardoise',
+			rpName: 'Marquassin',
 			rpID,
 			userID: new TextEncoder().encode(compte),
 			userName: nom,

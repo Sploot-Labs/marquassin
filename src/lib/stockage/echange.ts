@@ -6,7 +6,7 @@ export const TAILLE_MAX = 20 * 1024 * 1024;
 const NOMBRE_MAX = 20_000;
 
 export interface Sauvegarde {
-	application: 'ardoise';
+	application: 'marquassin';
 	format: 1;
 	exporteLe: string;
 	joueurs: unknown[];
@@ -23,7 +23,7 @@ export async function exporter(depot: Depot): Promise<Sauvegarde> {
 		depot.illisibles()
 	]);
 	return {
-		application: 'ardoise',
+		application: 'marquassin',
 		format: 1,
 		exporteLe: new Date().toISOString(),
 		joueurs,
@@ -54,8 +54,9 @@ export async function importer(depot: Depot, texte: string): Promise<Bilan> {
 	} catch {
 		throw new Error("Ce fichier n'est pas du JSON valide. Choisissez un export du site.");
 	}
-	if (!objet(brut) || brut.application !== 'ardoise')
-		throw new Error("Ce fichier ne vient pas d'Ardoise. Choisissez un export du site.");
+	/* « ardoise » : premier nom du site, ses exports restent lisibles. */
+	if (!objet(brut) || !['marquassin', 'ardoise'].includes(brut.application as string))
+		throw new Error("Ce fichier ne vient pas de Marquassin. Choisissez un export du site.");
 	if (brut.format !== 1)
 		throw new Error("Cet export vient d'une version plus récente. Mettez le site à jour, puis réessayez.");
 

@@ -1,8 +1,9 @@
 /**
  * Écrit src/ambiances.css et src/lib/emblemes.ts à partir de src/lib/ambiances.json et univers.json.
+ * Avec un pack d'images dans visuels, écrit aussi visuels/visuels.js.
  * Un contraste insuffisant arrête la construction : WCAG 1.4.3 et 1.4.11.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { clarte, contraste } from './contraste.ts';
 
@@ -20,11 +21,11 @@ interface Ambiance {
 	sombre: Couleurs;
 }
 const src = join(import.meta.dirname, '../src');
+const packDossier = join(src, '../visuels');
 const ambiances = JSON.parse(readFileSync(join(src, 'lib/ambiances.json'), 'utf8')) as Record<string, Ambiance>;
 const base = ambiances.table!;
 /**
- * Par jeu : ses deux couleurs et un emblème sur une grille de 48, qui sert sans visuel.
- * `visuel` : couleurs relevées sur la boîte et images de src/visuels, préparées par outils/visuels.py.
+ * Par jeu : ses deux couleurs et un emblème sur une grille de 48.
  */
 const univers = JSON.parse(readFileSync(join(src, 'lib/univers.json'), 'utf8')) as Record<
 	string,
@@ -33,17 +34,8 @@ const univers = JSON.parse(readFileSync(join(src, 'lib/univers.json'), 'utf8')) 
 		accent: string;
 		plein: string;
 		trait: string;
-		visuel?: {
-			sombre: string;
-			accent: string;
-			fond: string;
-			/** Largeur et hauteur du logo, `null` sans logo. */
-			logo: [number, number] | null;
-			/** Le logo se lit sur un fond sombre. */
-			clair: boolean;
-			/** Exigé par la licence de l'image. */
-			credit?: { texte: string; url: string };
-		};
+		/** Couleurs relevées sur la boîte. */
+		boite?: { sombre: string; accent: string; fond: string };
 	}
 >;
 const eclaircir = (hex: string) =>
@@ -176,27 +168,28 @@ for (const [id, a] of Object.entries(ambiances)) {
 	css += `@media (prefers-color-scheme: dark) {\n${pour(":root:not([data-theme='clair'])")} {\n\tcolor-scheme: dark;\n${bloc(sombre)}}\n}\n`;
 	css += `${pour(":root[data-theme='sombre']")} {\n\tcolor-scheme: dark;\n${bloc(sombre)}}\n`;
 }
-type Visuel = Pick<NonNullable<(typeof univers)[string]['visuel']>, 'logo' | 'clair' | 'credit'>;
-const visuels: Record<string, Visuel> = {};
 /* Les couleurs du jeu passent devant celles de son ambiance, dans les deux thèmes. */
 for (const [id, u] of Object.entries(univers)) {
 	const s = `[data-jeu='${id}']`.repeat(3);
 	css += `${s} {\n\t--ardoise: ${u.ardoise};\n\t--ardoise-2: ${eclaircir(u.ardoise)};\n\t--cadre: ${u.accent};\n\t--vif: ${vif(u.accent, u.ardoise)};\n}\n`;
-	if (!u.visuel) continue;
-	visuels[id] = { logo: u.visuel.logo, clair: u.visuel.clair, credit: u.visuel.credit };
-	const j = habiller(u.visuel);
+	if (!u.boite) continue;
+	const j = habiller(u.boite);
 	for (const c of [j.clair, j.sombre]) c.vif = vif(c.cadre!, c.ardoise!);
 	for (const theme of ['clair', 'sombre'] as const) verifier(id, theme, { ...base[theme], ...j[theme] });
 	const couleurs = Object.keys(j.clair).map((k) => {
 		const [x, y] = [j.clair[k]!, j.sombre[k]!];
 		return `\t--${k}: ${x === y ? x : `light-dark(${x}, ${y})`};\n`;
 	});
-	const image = `url('./visuels/${id}-fond.webp')`;
 	/* Sans light-dark(), le jeu garde les couleurs de son ambiance. */
-	css += `@supports (color: light-dark(#000, #fff)) {\n${s} {\n${couleurs.join('')}\t--image: ${image};\n\t--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) ${100 - IMAGE_ARDOISE * 100}%, transparent) 0 0), ${image} 50% 35% / cover;\n\t--masque: none;\n\t--motif-page: none;\n\t--fond-page: ${image} 50% 30% / cover;\n\t--masque-page: linear-gradient(to top, #000 35%, transparent);\n\t--opacite-page: ${IMAGE_PAGE};\n\t--haut-page: 70vh;\n}\n}\n`;
+	css += `@supports (color: light-dark(#000, #fff)) {\n${s} {\n${couleurs.join('')}}\n}\n`;
 }
 if (defauts.length) {
 	console.error(defauts.join('\n'));
+	process.exit(1);
+}
+const preparer = readFileSync(join(src, '../static/preparer.js'), 'utf8');
+if (!preparer.includes(`var(--ardoise) ${100 - IMAGE_ARDOISE * 100}%`) || !preparer.includes(`--opacite-page:${IMAGE_PAGE};`)) {
+	console.error("static/preparer.js n'emploie pas les opacités vérifiées ici.");
 	process.exit(1);
 }
 writeFileSync(join(src, 'ambiances.css'), css);
@@ -204,9 +197,10 @@ writeFileSync(
 	join(src, 'lib/emblemes.ts'),
 	'// Fichier produit par « npm run jeux » depuis lib/univers.json. Ne pas modifier à la main.\n' +
 		'/** Emblème de chaque jeu : forme pleine, puis tracé. */\n' +
-		`export const emblemes: Record<string, [string, string]> = ${JSON.stringify(Object.fromEntries(Object.entries(univers).filter(([, u]) => u.plein || u.trait).map(([id, u]) => [id, [u.plein, u.trait]])), null, '\t')};\n` +
-		'/** Jeux dont le vrai logo et la vraie illustration sont dans src/visuels. */\n' +
-		'export interface Visuel {\n\tlogo: [number, number] | null;\n\tclair: boolean;\n\tcredit?: { texte: string; url: string };\n}\n' +
-		`export const visuels: Record<string, Visuel> = ${JSON.stringify(visuels, null, '\t')};\n`
+		`export const emblemes: Record<string, [string, string]> = ${JSON.stringify(Object.fromEntries(Object.entries(univers).filter(([, u]) => u.plein || u.trait).map(([id, u]) => [id, [u.plein, u.trait]])), null, '\t')};\n`
 );
+if (existsSync(packDossier)) {
+	const liste = JSON.parse(readFileSync(join(packDossier, 'visuels.json'), 'utf8')) as object;
+	writeFileSync(join(packDossier, 'visuels.js'), `/* Fichier produit par « npm run jeux ». */\nself.visuels = ${JSON.stringify(liste)};\n`);
+}
 console.log(`${Object.keys(ambiances).length} ambiances, contrastes vérifiés.`);

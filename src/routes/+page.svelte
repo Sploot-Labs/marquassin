@@ -59,7 +59,7 @@
 	const noms = (p: Partie) => enumerer(p.participants.filter((x) => !x.retire).map((x) => x.nom));
 </script>
 
-<svelte:head><title>Jouer, Ardoise</title></svelte:head>
+<svelte:head><title>Jouer, Marquassin</title></svelte:head>
 
 <div class="pile ecran">
 	<h1>À quoi jouez-vous ?</h1>

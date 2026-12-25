@@ -16,7 +16,7 @@
 	] as const;
 </script>
 
-<svelte:head><title>Plan du site, Ardoise</title></svelte:head>
+<svelte:head><title>Plan du site, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Plan du site</h1>
 	<ul>

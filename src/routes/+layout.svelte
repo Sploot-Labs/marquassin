@@ -4,7 +4,7 @@
 	import atkinson from '../polices/atkinson-next.woff2?url';
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import Icone from '#lib/composants/Icone.svelte';
 	import { app, local, messages, type Theme } from '#lib/etat/app.svelte.ts';
@@ -76,7 +76,7 @@
 <div class={['cadre', { partie: enPartie }]}>
 	{#if !enPartie}
 		<header>
-			<a class="marque" href={resolve('/')}>Ardoise</a>
+			<a class="marque" href={resolve('/')}><img src={asset('icone.svg')} alt="" width="32" height="32" />Marquassin</a>
 			<nav aria-label="Principale">
 				<ul>
 					{#each liens as l (l.route)}
@@ -113,6 +113,7 @@
 				<li><a href={resolve('/plan')}>Plan du site</a></li>
 				<li><a href={resolve('/confidentialite')}>Confidentialité</a></li>
 				<li><a href={resolve('/accessibilite')}>Accessibilité</a></li>
+				<li><a href="https://marquassin.fr/" rel="noreferrer">Le projet</a></li>
 			</ul>
 		</footer>
 	{/if}
@@ -163,6 +164,7 @@
 	.marque {
 		display: inline-flex;
 		align-items: center;
+		gap: 0.5rem;
 		min-height: 2.75rem;
 		font-family: var(--titre);
 		font-size: 1.5rem;

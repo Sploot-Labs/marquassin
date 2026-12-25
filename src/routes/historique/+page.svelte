@@ -34,7 +34,7 @@
 	import Icone from '#lib/composants/Icone.svelte';
 </script>
 
-<svelte:head><title>Historique, Ardoise</title></svelte:head>
+<svelte:head><title>Historique, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Historique</h1>
 	{#if parties?.length}

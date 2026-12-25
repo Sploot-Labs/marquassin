@@ -9,7 +9,7 @@
 	let absente = $state(false);
 </script>
 
-<span class={['couverture', { dessin: !src }]}>
+<span class={['couverture', { dessin: !src }]} data-couverture={jeu}>
 	{#if src && !absente}
 		<img {src} alt="" width="400" height="300" loading="lazy" decoding="async" {@attach siAbsente(() => (absente = true))} />
 	{:else}<Embleme {jeu} {symbole} taille={4} />{/if}

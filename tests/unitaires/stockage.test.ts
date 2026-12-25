@@ -82,7 +82,7 @@ describe('export et import', () => {
 		expect(b.ajoutes).toBe(1);
 		expect(b.refuses).toHaveLength(3);
 	});
-	it.each(['', '[]', '{"application":"autre"}', '{"application":"ardoise","format":2}'])(
+	it.each(['', '[]', '{"application":"autre"}', '{"application":"marquassin","format":2}'])(
 		'explique le refus de « %s »',
 		async (t) => {
 			await expect(importer(depot, t)).rejects.toThrow(/Choisissez|Mettez/);

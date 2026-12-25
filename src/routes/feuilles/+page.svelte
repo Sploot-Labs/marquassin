@@ -15,7 +15,7 @@
 	});
 </script>
 
-<svelte:head><title>Mes feuilles, Ardoise</title></svelte:head>
+<svelte:head><title>Mes feuilles, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Mes feuilles</h1>
 	<p>Un jeu manque ? Décrivez son décompte en quelques réglages. La feuille s'ajoute à votre bibliothèque.</p>

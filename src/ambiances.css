@@ -1096,14 +1096,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ba963f;
-	--image: url('./visuels/7-wonders-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/7-wonders-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='7-wonders-2'][data-jeu='7-wonders-2'][data-jeu='7-wonders-2'] {
@@ -1131,14 +1123,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f6e086;
-	--image: url('./visuels/7-wonders-2-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-2-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/7-wonders-2-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'] {
@@ -1166,14 +1150,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f2bc55;
-	--image: url('./visuels/7-wonders-duel-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-duel-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/7-wonders-duel-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'] {
@@ -1201,14 +1177,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #609dd4;
-	--image: url('./visuels/7-wonders-architects-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/7-wonders-architects-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/7-wonders-architects-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='agricola'][data-jeu='agricola'][data-jeu='agricola'] {
@@ -1236,14 +1204,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ec9424;
-	--image: url('./visuels/agricola-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/agricola-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/agricola-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='suburbia'][data-jeu='suburbia'][data-jeu='suburbia'] {
@@ -1271,14 +1231,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #5ea2cb;
-	--image: url('./visuels/suburbia-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/suburbia-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/suburbia-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='abyss'][data-jeu='abyss'][data-jeu='abyss'] {
@@ -1306,14 +1258,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #659ca7;
-	--image: url('./visuels/abyss-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/abyss-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/abyss-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='sabika'][data-jeu='sabika'][data-jeu='sabika'] {
@@ -1341,14 +1285,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #b39568;
-	--image: url('./visuels/sabika-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sabika-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/sabika-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='harmonies'][data-jeu='harmonies'][data-jeu='harmonies'] {
@@ -1376,14 +1312,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f2cb57;
-	--image: url('./visuels/harmonies-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/harmonies-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/harmonies-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='carcassonne'][data-jeu='carcassonne'][data-jeu='carcassonne'] {
@@ -1411,14 +1339,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #cfbd4b;
-	--image: url('./visuels/carcassonne-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/carcassonne-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/carcassonne-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='verdant'][data-jeu='verdant'][data-jeu='verdant'] {
@@ -1446,14 +1366,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #a6cb46;
-	--image: url('./visuels/verdant-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/verdant-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/verdant-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='dog-park'][data-jeu='dog-park'][data-jeu='dog-park'] {
@@ -1481,14 +1393,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ba8e73;
-	--image: url('./visuels/dog-park-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dog-park-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/dog-park-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='akropolis'][data-jeu='akropolis'][data-jeu='akropolis'] {
@@ -1516,14 +1420,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #dc8075;
-	--image: url('./visuels/akropolis-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/akropolis-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/akropolis-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='lucioles'][data-jeu='lucioles'][data-jeu='lucioles'] {
@@ -1551,14 +1447,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e8c34b;
-	--image: url('./visuels/lucioles-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/lucioles-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/lucioles-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='symbiose'][data-jeu='symbiose'][data-jeu='symbiose'] {
@@ -1586,14 +1474,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f87cab;
-	--image: url('./visuels/symbiose-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/symbiose-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/symbiose-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='salade-2-points'][data-jeu='salade-2-points'][data-jeu='salade-2-points'] {
@@ -1621,14 +1501,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #56aa74;
-	--image: url('./visuels/salade-2-points-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/salade-2-points-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/salade-2-points-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='6-qui-prend'][data-jeu='6-qui-prend'][data-jeu='6-qui-prend'] {
@@ -1656,14 +1528,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ef7683;
-	--image: url('./visuels/6-qui-prend-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/6-qui-prend-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/6-qui-prend-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='courtisans'][data-jeu='courtisans'][data-jeu='courtisans'] {
@@ -1691,14 +1555,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #b8964a;
-	--image: url('./visuels/courtisans-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/courtisans-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/courtisans-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'] {
@@ -1726,14 +1582,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e552a6;
-	--image: url('./visuels/thats-not-a-hat-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/thats-not-a-hat-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/thats-not-a-hat-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='uno'][data-jeu='uno'][data-jeu='uno'] {
@@ -1761,14 +1609,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #df7e84;
-	--image: url('./visuels/uno-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/uno-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/uno-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='love-letter'][data-jeu='love-letter'][data-jeu='love-letter'] {
@@ -1796,14 +1636,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ba8f98;
-	--image: url('./visuels/love-letter-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/love-letter-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/love-letter-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='collect'][data-jeu='collect'][data-jeu='collect'] {
@@ -1831,14 +1663,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d48769;
-	--image: url('./visuels/collect-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/collect-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/collect-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='esquisse'][data-jeu='esquisse'][data-jeu='esquisse'] {
@@ -1866,14 +1690,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e17f55;
-	--image: url('./visuels/esquisse-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/esquisse-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/esquisse-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='concept'][data-jeu='concept'][data-jeu='concept'] {
@@ -1901,14 +1717,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c28b72;
-	--image: url('./visuels/concept-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/concept-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/concept-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='dinosaur-world'][data-jeu='dinosaur-world'][data-jeu='dinosaur-world'] {
@@ -1936,14 +1744,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #df7d82;
-	--image: url('./visuels/dinosaur-world-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dinosaur-world-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/dinosaur-world-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'] {
@@ -1971,14 +1771,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #66a2cb;
-	--image: url('./visuels/dinosaur-island-rawr-n-write-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dinosaur-island-rawr-n-write-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/dinosaur-island-rawr-n-write-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'] {
@@ -2006,14 +1798,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c59646;
-	--image: url('./visuels/small-world-of-warcraft-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/small-world-of-warcraft-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/small-world-of-warcraft-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='colorado'][data-jeu='colorado'][data-jeu='colorado'] {
@@ -2041,14 +1825,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #63abd4;
-	--image: url('./visuels/colorado-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/colorado-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/colorado-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='imperial-steam'][data-jeu='imperial-steam'][data-jeu='imperial-steam'] {
@@ -2076,14 +1852,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #cb8a67;
-	--image: url('./visuels/imperial-steam-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/imperial-steam-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/imperial-steam-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='rummikub'][data-jeu='rummikub'][data-jeu='rummikub'] {
@@ -2111,14 +1879,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e47976;
-	--image: url('./visuels/rummikub-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/rummikub-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/rummikub-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='destins'][data-jeu='destins'][data-jeu='destins'] {
@@ -2146,14 +1906,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ca8a89;
-	--image: url('./visuels/destins-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/destins-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/destins-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='challengers'][data-jeu='challengers'][data-jeu='challengers'] {
@@ -2181,14 +1933,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d68375;
-	--image: url('./visuels/challengers-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/challengers-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/challengers-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='hanabi'][data-jeu='hanabi'][data-jeu='hanabi'] {
@@ -2216,14 +1960,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #04a7e2;
-	--image: url('./visuels/hanabi-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/hanabi-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/hanabi-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='celestia'][data-jeu='celestia'][data-jeu='celestia'] {
@@ -2251,14 +1987,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e0c233;
-	--image: url('./visuels/celestia-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/celestia-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/celestia-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='sky-team'][data-jeu='sky-team'][data-jeu='sky-team'] {
@@ -2286,14 +2014,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ef7478;
-	--image: url('./visuels/sky-team-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sky-team-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/sky-team-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='bomb-busters'][data-jeu='bomb-busters'][data-jeu='bomb-busters'] {
@@ -2321,14 +2041,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e97a76;
-	--image: url('./visuels/bomb-busters-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/bomb-busters-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/bomb-busters-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='kronologic'][data-jeu='kronologic'][data-jeu='kronologic'] {
@@ -2356,14 +2068,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #eba83c;
-	--image: url('./visuels/kronologic-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/kronologic-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/kronologic-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='wonder-book'][data-jeu='wonder-book'][data-jeu='wonder-book'] {
@@ -2391,14 +2095,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f0bb08;
-	--image: url('./visuels/wonder-book-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/wonder-book-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/wonder-book-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='mr-jack'][data-jeu='mr-jack'][data-jeu='mr-jack'] {
@@ -2426,14 +2122,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d1896b;
-	--image: url('./visuels/mr-jack-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/mr-jack-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/mr-jack-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='quoridor'][data-jeu='quoridor'][data-jeu='quoridor'] {
@@ -2461,14 +2149,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d38686;
-	--image: url('./visuels/quoridor-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/quoridor-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/quoridor-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='caesar'][data-jeu='caesar'][data-jeu='caesar'] {
@@ -2496,14 +2176,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f07c69;
-	--image: url('./visuels/caesar-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/caesar-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/caesar-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='not-alone'][data-jeu='not-alone'][data-jeu='not-alone'] {
@@ -2531,14 +2203,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #06a8dd;
-	--image: url('./visuels/not-alone-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/not-alone-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/not-alone-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'] {
@@ -2566,14 +2230,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #da847d;
-	--image: url('./visuels/star-wars-villainous-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/star-wars-villainous-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/star-wars-villainous-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='jenga'][data-jeu='jenga'][data-jeu='jenga'] {
@@ -2601,14 +2257,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f4754a;
-	--image: url('./visuels/jenga-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/jenga-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/jenga-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='stacking-chairs'][data-jeu='stacking-chairs'][data-jeu='stacking-chairs'] {
@@ -2636,14 +2284,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ed7969;
-	--image: url('./visuels/stacking-chairs-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/stacking-chairs-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/stacking-chairs-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='black-stories'][data-jeu='black-stories'][data-jeu='black-stories'] {
@@ -2671,14 +2311,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ec7289;
-	--image: url('./visuels/black-stories-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/black-stories-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/black-stories-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'] {
@@ -2706,14 +2338,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c48d86;
-	--image: url('./visuels/1754-la-conquete-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/1754-la-conquete-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/1754-la-conquete-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='orages-d-acier'][data-jeu='orages-d-acier'][data-jeu='orages-d-acier'] {
@@ -2741,14 +2365,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #67abc3;
-	--image: url('./visuels/orages-d-acier-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/orages-d-acier-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/orages-d-acier-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='risk-star-wars'][data-jeu='risk-star-wars'][data-jeu='risk-star-wars'] {
@@ -2776,14 +2392,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ff7302;
-	--image: url('./visuels/risk-star-wars-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/risk-star-wars-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/risk-star-wars-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'] {
@@ -2811,14 +2419,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #cd9d4e;
-	--image: url('./visuels/labyrinthe-en-bois-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/labyrinthe-en-bois-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/labyrinthe-en-bois-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='pixies'][data-jeu='pixies'][data-jeu='pixies'] {
@@ -2846,14 +2446,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #8fd18a;
-	--image: url('./visuels/pixies-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/pixies-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/pixies-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='skull-king'][data-jeu='skull-king'][data-jeu='skull-king'] {
@@ -2881,14 +2473,6 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e5b020;
-	--image: url('./visuels/skull-king-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/skull-king-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/skull-king-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='skyjo'][data-jeu='skyjo'][data-jeu='skyjo'] {
@@ -2916,14 +2500,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #04aca6;
-	--image: url('./visuels/skyjo-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/skyjo-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/skyjo-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='yahtzee'][data-jeu='yahtzee'][data-jeu='yahtzee'] {
@@ -2951,14 +2527,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e17e83;
-	--image: url('./visuels/yahtzee-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/yahtzee-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/yahtzee-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='space-aztecs'][data-jeu='space-aztecs'][data-jeu='space-aztecs'] {
@@ -2986,14 +2554,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e3853b;
-	--image: url('./visuels/space-aztecs-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/space-aztecs-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/space-aztecs-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='pina-coladice'][data-jeu='pina-coladice'][data-jeu='pina-coladice'] {
@@ -3021,14 +2581,6 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d9817e;
-	--image: url('./visuels/pina-coladice-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/pina-coladice-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/pina-coladice-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'] {
@@ -3056,21 +2608,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #bf8e89;
-	--image: url('./visuels/les-hauts-fourneaux-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/les-hauts-fourneaux-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/les-hauts-fourneaux-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='revolver-noir'][data-jeu='revolver-noir'][data-jeu='revolver-noir'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #1c1c1a;
+	--ardoise-2: #333331;
+	--cadre: #f2f2f2;
+	--vif: #f2f2f2;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='revolver-noir'][data-jeu='revolver-noir'][data-jeu='revolver-noir'] {
@@ -3091,21 +2635,13 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #fdfdfd;
-	--image: url('./visuels/revolver-noir-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/revolver-noir-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/revolver-noir-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='ark-nova'][data-jeu='ark-nova'][data-jeu='ark-nova'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #10401f;
+	--ardoise-2: #285335;
+	--cadre: #2cc4c9;
+	--vif: #4ecdd2;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='ark-nova'][data-jeu='ark-nova'][data-jeu='ark-nova'] {
@@ -3126,21 +2662,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #04afb8;
-	--image: url('./visuels/ark-nova-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/ark-nova-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/ark-nova-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='brass-birmingham'][data-jeu='brass-birmingham'][data-jeu='brass-birmingham'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #2b2a2a;
+	--ardoise-2: #403f3f;
+	--cadre: #dfa46c;
+	--vif: #dfa46c;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='brass-birmingham'][data-jeu='brass-birmingham'][data-jeu='brass-birmingham'] {
@@ -3161,21 +2689,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #dfa46c;
-	--image: url('./visuels/brass-birmingham-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/brass-birmingham-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/brass-birmingham-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='dune-imperium'][data-jeu='dune-imperium'][data-jeu='dune-imperium'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #3a2c20;
+	--ardoise-2: #4e4136;
+	--cadre: #da9f4c;
+	--vif: #dea95e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dune-imperium'][data-jeu='dune-imperium'][data-jeu='dune-imperium'] {
@@ -3196,21 +2716,13 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #da9f4c;
-	--image: url('./visuels/dune-imperium-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dune-imperium-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/dune-imperium-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #33291f;
+	--ardoise-2: #473e35;
+	--cadre: #e2ca9c;
+	--vif: #e2ca9c;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'][data-jeu='dune-imperium-uprising'] {
@@ -3231,21 +2743,13 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e2ca9c;
-	--image: url('./visuels/dune-imperium-uprising-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/dune-imperium-uprising-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/dune-imperium-uprising-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='gloomhaven'][data-jeu='gloomhaven'][data-jeu='gloomhaven'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #3b1c12;
+	--ardoise-2: #4f332a;
+	--cadre: #ee7a45;
+	--vif: #f08a5b;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='gloomhaven'][data-jeu='gloomhaven'][data-jeu='gloomhaven'] {
@@ -3266,21 +2770,13 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e67e55;
-	--image: url('./visuels/gloomhaven-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/gloomhaven-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/gloomhaven-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #392e1a;
+	--ardoise-2: #4d4331;
+	--cadre: #e0a63c;
+	--vif: #e1aa44;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'][data-jeu='guerre-de-l-anneau-2'] {
@@ -3301,21 +2797,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c28f7e;
-	--image: url('./visuels/guerre-de-l-anneau-2-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/guerre-de-l-anneau-2-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/guerre-de-l-anneau-2-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #14275a;
+	--ardoise-2: #2c3d6b;
+	--cadre: #ee6a63;
+	--vif: #f2918c;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'] {
@@ -3336,21 +2824,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d58380;
-	--image: url('./visuels/pandemic-legacy-saison-1-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/pandemic-legacy-saison-1-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/pandemic-legacy-saison-1-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='small-world'][data-jeu='small-world'][data-jeu='small-world'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #3d2616;
+	--ardoise-2: #503c2d;
+	--cadre: #e8a33d;
+	--vif: #e8a33d;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='small-world'][data-jeu='small-world'][data-jeu='small-world'] {
@@ -3371,21 +2851,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #bc8f87;
-	--image: url('./visuels/small-world-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/small-world-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/small-world-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #262a40;
+	--ardoise-2: #3c3f53;
+	--cadre: #f08c4d;
+	--vif: #f2985f;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'] {
@@ -3406,21 +2878,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e77c3a;
-	--image: url('./visuels/star-wars-rebellion-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/star-wars-rebellion-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/star-wars-rebellion-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='sub-terra'][data-jeu='sub-terra'][data-jeu='sub-terra'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #15244a;
+	--ardoise-2: #2c3a5c;
+	--cadre: #35bfe2;
+	--vif: #35bfe2;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sub-terra'][data-jeu='sub-terra'][data-jeu='sub-terra'] {
@@ -3441,21 +2905,13 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #1faed4;
-	--image: url('./visuels/sub-terra-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sub-terra-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/sub-terra-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='sub-terra-2'][data-jeu='sub-terra-2'][data-jeu='sub-terra-2'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #4d2519;
+	--ardoise-2: #5f3b30;
+	--cadre: #ff7d45;
+	--vif: #ff9a6e;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sub-terra-2'][data-jeu='sub-terra-2'][data-jeu='sub-terra-2'] {
@@ -3476,21 +2932,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f4733e;
-	--image: url('./visuels/sub-terra-2-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/sub-terra-2-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/sub-terra-2-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='terraforming-mars'][data-jeu='terraforming-mars'][data-jeu='terraforming-mars'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #4d2410;
+	--ardoise-2: #5f3a28;
+	--cadre: #ec8350;
+	--vif: #f09e77;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='terraforming-mars'][data-jeu='terraforming-mars'][data-jeu='terraforming-mars'] {
@@ -3511,21 +2959,13 @@
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #dd855a;
-	--image: url('./visuels/terraforming-mars-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/terraforming-mars-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/terraforming-mars-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }
 [data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'] {
-	--ardoise: #23363d;
-	--ardoise-2: #394a50;
-	--cadre: #d59a5a;
-	--vif: #deb07e;
+	--ardoise: #1f1c2b;
+	--ardoise-2: #353340;
+	--cadre: #ff7d3f;
+	--vif: #ff7d3f;
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'][data-jeu='twilight-imperium-4'] {
@@ -3546,13 +2986,5 @@
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f56c2c;
-	--image: url('./visuels/twilight-imperium-4-fond.webp');
-	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 74%, transparent) 0 0), url('./visuels/twilight-imperium-4-fond.webp') 50% 35% / cover;
-	--masque: none;
-	--motif-page: none;
-	--fond-page: url('./visuels/twilight-imperium-4-fond.webp') 50% 30% / cover;
-	--masque-page: linear-gradient(to top, #000 35%, transparent);
-	--opacite-page: 0.1;
-	--haut-page: 70vh;
 }
 }

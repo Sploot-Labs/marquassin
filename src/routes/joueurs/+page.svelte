@@ -58,7 +58,7 @@
 	}
 </script>
 
-<svelte:head><title>Joueurs, Ardoise</title></svelte:head>
+<svelte:head><title>Joueurs, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Joueurs</h1>
 	{#if joueurs?.length === 0}

@@ -1,7 +1,10 @@
 import { createHash } from 'node:crypto';
+import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { creerApi } from '../../serveur/api.ts';
-import { ouvrirBase } from '../../serveur/base.ts';
+import { copierBase, ouvrirBase } from '../../serveur/base.ts';
 import { saisir, terminer, changerPartage } from '../../src/lib/moteur/partie.ts';
 import type { Joueur, Partage, Partie } from '../../src/lib/moteur/types.ts';
 import { avec, partie } from './aides.ts';
@@ -196,4 +199,17 @@ describe('classements', () => {
 		await appel(2, 'DELETE', `/groupes/${g}/membres/${id(2)}`);
 		expect(base.prepare('SELECT count(*) AS n FROM documents').get()).toEqual({ n: 0 });
 	});
+});
+
+it('la copie de sauvegarde est une base complète, remplacée à chaque fois', async () => {
+	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
+	const destination = join(dossier, 'base.copie');
+	await copierBase(base, destination);
+	base.prepare('INSERT INTO comptes VALUES (?, ?, 1)').run(id(9), 'Zoé');
+	await copierBase(base, destination);
+	expect(readdirSync(dossier)).toEqual(['base.copie']);
+	const copie = ouvrirBase(destination);
+	expect(copie.prepare('SELECT count(*) AS n FROM comptes').get()).toEqual({ n: 4 });
+	copie.close();
+	rmSync(dossier, { recursive: true });
 });
