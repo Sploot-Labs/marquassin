@@ -26,7 +26,9 @@ test('seuls les jeux qui ont une fiche se lisent', () => {
 test('envoie la photo, la fiche et le schéma', async () => {
 	const { create, lire } = monter(reponse(JSON.stringify(lecture)));
 	await lire();
-	const [corps] = create.mock.calls[0]!;
+	const [corps, options] = create.mock.calls[0]!;
+	/* Une demande comptée ne doit être facturée qu'une fois. */
+	expect(options).toMatchObject({ maxRetries: 0 });
 	expect(corps).toMatchObject({
 		model: 'claude-opus-5-6',
 		max_tokens: 16000,

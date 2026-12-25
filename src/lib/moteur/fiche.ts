@@ -27,7 +27,12 @@ export function lireFiche(d: unknown, feuille: Feuille): Lecture<Fiche> {
 	);
 }
 
-const texte = v.pipe(v.string(), v.trim(), v.maxLength(200));
+/** Trop long, un texte est raccourci : refuser toute la réponse perdrait un compte juste, déjà payé. */
+const texte = v.pipe(
+	v.string(),
+	v.trim(),
+	v.transform((s) => (s.length > 200 ? `${s.slice(0, 199)}…` : s))
+);
 export function lireReponse(d: unknown, feuille: Feuille): Lecture<LecturePhoto> {
 	return lire<LecturePhoto>(
 		v.strictObject({

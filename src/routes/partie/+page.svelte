@@ -167,10 +167,10 @@
 	function garderPhoto(valeurs: Record<string, Valeur | null>) {
 		if (!photo || !partie) return;
 		const { qui, manche } = photo;
-		/* Un autre appareil a pu terminer la partie pendant la lecture. */
+		/* Un autre appareil a pu terminer la partie entre-temps. Comme pour une correction, elle se rouvre : la lecture n'est pas perdue. */
 		if (partie.statut === 'terminee') {
-			messages.dire('La partie est terminée. Reprenez-la pour enregistrer cette photo.');
-			return;
+			modifier((x) => rouvrir(x));
+			messages.dire('La partie était terminée. Elle est rouverte avec les points de cette photo.');
 		}
 		modifier((x) => saisirPhoto(x, manche, qui.id, valeurs));
 		annoncer(`Photo de ${qui.nom} enregistrée`);

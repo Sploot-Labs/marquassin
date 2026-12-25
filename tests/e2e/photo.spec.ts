@@ -145,6 +145,42 @@ test('une ligne non lue ou douteuse se signale et ne devient pas un zéro', asyn
 	await expect(total(page)).toHaveText('44');
 });
 
+test('une ligne non lue mais entamée se corrige ou se confirme', async ({ page }) => {
+	const l = livret();
+	l.probleme = 'La rangée du bas est un peu coupée.';
+	l.champs.croix = { lu: false, doute: '', elements: [el('carte 5', 2, false)] };
+	await preparer(page, { repondre: (r) => r.fulfill({ json: l }) });
+	await photographier(page);
+	await expect(boite(page).getByText('La rangée du bas est un peu coupée.')).toBeVisible();
+	await expect(score(page)).toHaveText('incomplet');
+	await expect(rang(page, 'Croix').getByRole('button', { name: "Il n'y en a pas" })).toHaveCount(0);
+	await rang(page, 'Croix').getByLabel('Valeur de carte 5').fill('3');
+	await rang(page, 'Croix').getByLabel('Valeur de carte 5').blur();
+	await expect(score(page)).toHaveText('41 points');
+
+	await boite(page).getByRole('button', { name: 'Reprendre une photo' }).click();
+	await expect(boite(page).getByRole('heading', { name: 'Ana, manche 1' })).toBeFocused();
+	await photographier(page);
+	await rang(page, 'Croix').getByRole('button', { name: 'Compter ces éléments' }).click();
+	await expect(score(page)).toHaveText('42 points');
+	await rang(page, 'Croix').getByRole('button', { name: 'Retirer carte 5' }).click();
+	await expect(score(page)).toHaveText('44 points');
+	await expect(rang(page, 'Croix').getByRole('button', { name: 'Ajouter' })).toBeFocused();
+});
+
+test('une partie terminée ailleurs pendant la vérification ne perd pas la lecture', async ({ page, context }) => {
+	await preparer(page);
+	await photographier(page);
+	await expect(score(page)).toHaveText('40 points');
+	const autre = await context.newPage();
+	await autre.goto(page.url());
+	await autre.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	await expect(page.locator('#titre-partie')).toContainText('résultat');
+	await boite(page).getByRole('button', { name: 'Enregistrer' }).click();
+	await expect(page.getByText('La partie était terminée. Elle est rouverte')).toBeVisible();
+	await expect(total(page)).toHaveText('40');
+});
+
 test("fermer pendant la lecture ignore la réponse, et deux gestes ne font qu'un envoi", async ({ page }) => {
 	let liberer = () => {};
 	const attente = new Promise<void>((ok) => (liberer = ok));

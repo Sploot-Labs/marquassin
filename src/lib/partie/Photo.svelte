@@ -77,6 +77,7 @@
 			const l = await appeler<LecturePhoto>('POST', '/photo', { jeu: partie.feuille.id, version: partie.feuille.version, image: jpeg });
 			if (numero !== envoi) return;
 			if (l.lisible) {
+				probleme = l.probleme;
 				depliees = Object.fromEntries(champs.map((c) => [c.id, aVerifier(l.champs[c.id]!) || erreurLigne(c, l.champs[c.id]!) !== null]));
 				image = jpeg;
 				lecture = l;
@@ -94,10 +95,11 @@
 		titre?.focus();
 	}
 
-	function changer(c: Champ, x: ElementLu, entree: HTMLInputElement | HTMLSelectElement) {
+	function changer(l: LigneLue, x: ElementLu, entree: HTMLInputElement | HTMLSelectElement) {
 		if (/^\d{1,4}$/.test(entree.value.trim())) {
 			x.valeur = Number(entree.value);
 			x.sur = true;
+			l.lu = true;
 		}
 		entree.value = String(x.valeur);
 	}
@@ -107,6 +109,22 @@
 		l.elements.push({ libelle: 'ajout à la main', valeur, sur: true });
 		l.lu = true;
 	}
+	/** Le bouton touché disparaît : le focus passe à « Ajouter », dans la même ligne. */
+	async function retirer(l: LigneLue, i: number, bouton: HTMLElement) {
+		const suivant = bouton.closest('details')?.querySelector<HTMLElement>('[data-ajouter]');
+		l.elements.splice(i, 1);
+		await tick();
+		suivant?.focus();
+	}
+	function confirmer(l: LigneLue, bouton: HTMLElement) {
+		bouton.closest('details')?.querySelector<HTMLElement>('[data-ajouter]')?.focus();
+		l.lu = true;
+	}
+	async function reprendre() {
+		recommencer();
+		await tick();
+		titre?.focus();
+	}
 	const ecrire = (v: Valeur | null) =>
 		v === null ? 'vide' : Array.isArray(v) ? (v.length ? `${v.join(' + ')} = ${ecrireNombre(v.reduce((a, b) => a + b, 0))}` : '0') : ecrireNombre(Number(v));
 </script>
@@ -115,8 +133,10 @@
 	<h3 bind:this={titre} tabindex="-1">{participant.nom}{partie.feuille.manches === 1 ? '' : `, ${nomManche(partie.feuille, manche).toLowerCase()}`}</h3>
 	<div role="status" class="pile serre">
 		{#if etape === 'attente'}<p>Lecture de la photo… Cela peut prendre une minute.</p>
-		{:else if etape === 'proposition'}<p>Vérifiez le détail avant d'enregistrer. Une ligne se corrige en la dépliant.</p>
-		{:else if probleme}<p class="erreur">{probleme}</p>{/if}
+		{:else}
+			{#if etape === 'proposition'}<p>Vérifiez le détail avant d'enregistrer. Une ligne se corrige en la dépliant.</p>{/if}
+			{#if probleme}<p class="erreur">{probleme}</p>{/if}
+		{/if}
 	</div>
 
 	{#if etape === 'attente'}
@@ -142,21 +162,21 @@
 									<li>
 										<span class="libelle"><span>{x.libelle}</span>{#if !x.sur}<span class="avis">à vérifier</span>{/if}</span>
 										{#if c.type === 'cases'}
-											<select aria-label="Valeur de {x.libelle}" value={String(x.valeur)} onchange={(e) => changer(c, x, e.currentTarget)}>
+											<select aria-label="Valeur de {x.libelle}" value={String(x.valeur)} onchange={(e) => changer(l, x, e.currentTarget)}>
 												{#if !c.valeurs.includes(x.valeur)}<option value={String(x.valeur)}>{x.valeur}</option>{/if}
 												{#each c.valeurs as n (n)}<option value={String(n)}>{n}</option>{/each}
 											</select>
 										{:else}
-											<input aria-label="Valeur de {x.libelle}" type="text" inputmode="numeric" autocomplete="off" value={x.valeur} onchange={(e) => changer(c, x, e.currentTarget)} />
+											<input aria-label="Valeur de {x.libelle}" type="text" inputmode="numeric" autocomplete="off" value={x.valeur} onchange={(e) => changer(l, x, e.currentTarget)} />
 										{/if}
-										<button class="btn nu" type="button" aria-label="Retirer {x.libelle}" onclick={() => l.elements.splice(i, 1)}>Retirer</button>
+										<button class="btn nu" type="button" aria-label="Retirer {x.libelle}" onclick={(e) => retirer(l, i, e.currentTarget)}>Retirer</button>
 									</li>
 								{/each}
 							</ul>
 						{:else if l.lu}<p>Rien n'a été compté.</p>{/if}
 						<div class="rang">
-							<button class="btn" type="button" onclick={() => ajouter(c, l)}>Ajouter</button>
-							{#if !l.lu}<button class="btn" type="button" onclick={() => (l.lu = true)}>Il n'y en a pas</button>{/if}
+							<button class="btn" type="button" data-ajouter onclick={() => ajouter(c, l)}>Ajouter</button>
+							{#if !l.lu}<button class="btn" type="button" onclick={(e) => confirmer(l, e.currentTarget)}>{l.elements.length ? 'Compter ces éléments' : "Il n'y en a pas"}</button>{/if}
 						</div>
 					</div>
 				</details>
@@ -173,7 +193,7 @@
 		{#if deja}<p>{participant.nom} a déjà des points pour cette manche. Ils seront remplacés.</p>{/if}
 		<div class="rang">
 			<button class="btn principal" type="button" disabled={bloque} onclick={() => { enregistrer(valeurs); ouvert = false; }}>{deja ? 'Remplacer la saisie' : 'Enregistrer'}</button>
-			<button class="btn" type="button" onclick={recommencer}>Reprendre une photo</button>
+			<button class="btn" type="button" onclick={reprendre}>Reprendre une photo</button>
 		</div>
 	{:else}
 		{#await chargerFiche(partie.feuille.id) then fiche}<p>{fiche?.consigne}</p>{/await}

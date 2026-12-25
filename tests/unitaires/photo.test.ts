@@ -96,6 +96,12 @@ describe('réponse de Claude', () => {
 		const { zone: _, ...sansZone } = bonne;
 		expect(lireReponse(lecture(sansZone), f).ok).toBe(false);
 	});
+	test('raccourcit une phrase trop longue sans perdre la lecture', () => {
+		const r = lireReponse(lecture({ ...bonne, croix: { ...ligne(2), doute: 'a'.repeat(500) } }), f);
+		if (!r.ok) throw new Error(r.message);
+		expect(r.valeur.champs.croix!.doute).toBe('a'.repeat(199) + '…');
+		expect(r.valeur.champs.croix!.elements).toEqual(ligne(2).elements);
+	});
 	test('laisse corriger un doublon', () => {
 		expect(lireReponse(lecture({ ...bonne, cartes: ligne(5, 5) }), f).ok).toBe(true);
 	});
