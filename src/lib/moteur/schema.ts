@@ -318,7 +318,7 @@ export const schemaPartie = v.strictObject({
 
 export type Lecture<T> = { ok: true; valeur: T } | { ok: false; message: string };
 
-function lire<T>(schema: v.GenericSchema<unknown, unknown>, donnee: unknown): Lecture<T> {
+export function lire<T>(schema: v.GenericSchema<unknown, unknown>, donnee: unknown): Lecture<T> {
 	try {
 		const r = v.safeParse(schema, donnee, { abortEarly: true });
 		if (r.success) return { ok: true, valeur: r.output as T };
