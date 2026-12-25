@@ -287,3 +287,39 @@ test('les manches à venir ont leur onglet, avec leur règle', async ({ page }) 
 	await expect(total(page)).toHaveText('8');
 	await sansDebordement(page);
 });
+
+test('un compteur se règle avec − et +, au pavé ou au clavier', async ({ page }) => {
+	await demarrer(page, 'pixies', ['Zoé', 'Max']);
+	const pave = page.locator('.pave');
+	const spirales = page.getByRole('textbox', { name: 'Spirales, de Zoé' });
+	const zone = page.getByRole('textbox', { name: 'Plus grande zone, de Zoé' });
+	await expect(pave).toHaveCount(0);
+	await spirales.click();
+	await pave.getByRole('button', { name: '1', exact: true }).click();
+	await pave.getByRole('button', { name: '2', exact: true }).click();
+	await expect(spirales).toHaveValue('12');
+	await expect(total(page)).toHaveText('12');
+	await page.getByRole('button', { name: 'Ajouter une spirale à Zoé' }).click();
+	await expect(spirales).toHaveValue('13');
+	/* Après + ou −, le premier chiffre remplace la valeur. */
+	await pave.getByRole('button', { name: '7', exact: true }).click();
+	await expect(spirales).toHaveValue('7');
+	await sansDebordement(page);
+
+	/* Au clavier : Entrée passe au compteur suivant, puis au joueur suivant. */
+	await spirales.press('Enter');
+	await page.keyboard.type('3');
+	await expect(total(page)).toHaveText('4');
+	await page.keyboard.press('Enter');
+	await expect(zone).toBeFocused();
+	/* Une zone d'une carte n'existe pas : elle est signalée, et + ou − en sortent. */
+	await page.keyboard.type('1');
+	await expect(page.getByText('Inhabituel : 1 ne fait pas partie des valeurs prévues.')).toBeVisible();
+	await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
+	await expect(zone).toHaveValue('2');
+	await zone.fill('12');
+	await page.getByRole('button', { name: 'Retirer une carte de zone à Zoé' }).click();
+	await expect(zone).toHaveValue('9');
+	await zone.press('Enter');
+	await expect(page.locator('#joueur-actif')).toContainText('Max');
+});

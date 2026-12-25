@@ -48,9 +48,13 @@
 	/** Une aide longue passe sous la ligne, sur toute la largeur. */
 	const longue = (aide?: string) => (aide?.length ?? 0) > 14;
 	const nombres = $derived(champs.filter((c) => c.type === 'nombre'));
+	/** Les cases où l'on tape des chiffres : Entrée va de l'une à l'autre. */
+	const aTaper = $derived(champs.filter((c) => c.type === 'nombre' || c.type === 'compteur'));
 	/** Case dont le pavé est ouvert. S'il n'y a qu'un nombre, il l'est d'office. */
 	let active = $state<string | null>(null);
 	let fusion = $state('');
+	/** Augmente à chaque appui sur + ou − : le chiffre suivant remplace la valeur. */
+	let reprise = $state(0);
 	const ouverte = $derived(active ?? (champs.length <= 2 && nombres.length === 1 ? nombres[0]!.id : null));
 
 	const calculs = $derived(
@@ -89,34 +93,38 @@
 		return typeof v === 'number' ? ecrireNombre(v).replace(/\s/g, '') : '';
 	};
 	function valider1(c: Champ) {
-		const i = nombres.findIndex((x) => x.id === c.id);
-		const suivante = nombres[i + 1];
+		const i = aTaper.findIndex((x) => x.id === c.id);
+		const suivante = aTaper[i + 1];
 		if (suivante) document.getElementById(`${uid}-${suivante.id}`)?.focus();
 		else valider();
 	}
 
-	function valeurs(c: ChampCompteur): number[] | null {
-		return c.valeurs ?? null;
-	}
 	function voisine(c: ChampCompteur, sens: 1 | -1): number | null {
 		const v = lire(c);
-		const liste = valeurs(c);
+		const liste = c.valeurs;
 		const min = liste?.[0] ?? c.min ?? -Infinity;
 		if (typeof v !== 'number') {
 			if (sens === -1) return null;
 			return liste ? (liste.find((x) => x > 0) ?? liste[0]!) : Math.max(1, Number.isFinite(min) ? min : 1);
 		}
-		if (liste) {
-			const i = liste.indexOf(v) + sens;
-			return liste[i] ?? null;
-		}
-		const n = v + sens;
-		return n < min || n > (c.max ?? Infinity) ? null : n;
+		/* Une valeur tapée peut sortir de la liste ou des limites : on revient à la plus proche. */
+		if (liste) return (sens === 1 ? liste.find((x) => x > v) : liste.findLast((x) => x < v)) ?? null;
+		const max = c.max ?? Infinity;
+		if (sens === 1) return v >= max ? null : Math.max(v + 1, min);
+		return v <= min ? null : Math.min(v - 1, max);
 	}
+	function regler(c: Champ, valeur: number | null) {
+		fusion = nouvelId();
+		reprise++;
+		saisir(c, valeur);
+	}
+	const minimum = (c: Champ) => (c.type === 'compteur' ? (c.valeurs?.[0] ?? c.min) : c.type === 'nombre' ? c.min : undefined);
 	const unite = (c: Champ) => c.unite ?? `un point à ${c.libelle}`;
 	const horsLimites = (c: Champ) => {
 		const v = lire(c);
-		if (c.type !== 'nombre' || typeof v !== 'number') return '';
+		if ((c.type !== 'nombre' && c.type !== 'compteur') || typeof v !== 'number') return '';
+		if (c.type === 'compteur' && c.valeurs)
+			return c.valeurs.includes(v) ? '' : `Inhabituel : ${ecrireNombre(v)} ne fait pas partie des valeurs prévues.`;
 		if (c.min !== undefined && v < c.min) return `Inhabituel : le minimum est ${ecrireNombre(c.min)}.`;
 		if (c.max !== undefined && v > c.max) return `Inhabituel : le maximum est ${ecrireNombre(c.max)}.`;
 		return '';
@@ -168,30 +176,29 @@
 				{:else if c.type === 'compteur'}
 					{const moins = $derived(voisine(c, -1))}
 					{const plus = $derived(voisine(c, 1))}
+					{const avis = $derived(horsLimites(c))}
 					<div class="tete">
 						{#if x.icone}<Badge icone={x.icone} teinte={x.teinte} />{/if}
 						<div>
 							<h3 class="nom">{@render nomDe(c, x.court)}</h3>
-							{#if x.aide && !longue(x.aide)}<p class="aide">{x.aide}</p>{/if}
+							{#if x.aide && !longue(x.aide)}<p class="aide" id="{uid}-{c.id}-a">{x.aide}</p>{/if}
 						</div>
 					</div>
-					{#if longue(x.aide)}<p class="aide dessous">{x.aide}</p>{/if}
+					{#if longue(x.aide)}<p class="aide dessous" id="{uid}-{c.id}-a">{x.aide}</p>{/if}
 					<div class="compteur" role="group" aria-label="{c.libelle} {de}">
 						{#if vide}
-							<button class="btn chiffres" type="button" aria-label="0, noter zéro pour {c.libelle} {de}" onclick={() => saisir(c, 0)}>0</button>
+							<button class="btn chiffres" type="button" aria-label="0, noter zéro pour {c.libelle} {de}" onclick={() => regler(c, 0)}>0</button>
 						{:else}
 							<button
 								class="btn"
 								type="button"
 								aria-label="Retirer {unite(c)} à {participant.nom}"
 								aria-disabled={moins === null}
-								onclick={() => moins !== null && saisir(c, moins)}><Icone nom="moins" /></button
+								onclick={() => moins !== null && regler(c, moins)}><Icone nom="moins" /></button
 							>
 						{/if}
 						<div class="milieu">
-							<output class="valeur chiffres">
-								{#if vide}<span class="vide">vide</span>{:else}{ecrireNombre(v as number)}{/if}
-							</output>
+							{@render frappe(c, x.aide, avis, `${c.libelle}, ${de}`)}
 							{#if !vide}{@render vider(c)}{/if}
 						</div>
 						<button
@@ -199,9 +206,10 @@
 							type="button"
 							aria-label="Ajouter {unite(c)} à {participant.nom}"
 							aria-disabled={plus === null}
-							onclick={() => plus !== null && saisir(c, plus)}><Icone nom="plus" /></button
+							onclick={() => plus !== null && regler(c, plus)}><Icone nom="plus" /></button
 						>
 					</div>
+					{#if avis}<p class="aide erreur large" id="{uid}-{c.id}-e">{avis}</p>{/if}
 				{:else if c.type === 'nombre'}
 					{const avis = $derived(horsLimites(c))}
 					<div class="tete">
@@ -214,25 +222,7 @@
 						<div class="efface">{#if !vide && ouverte !== c.id}{@render vider(c)}{/if}</div>
 					</div>
 					{#if !place && longue(x.aide)}<p class="aide dessous" id="{uid}-{c.id}-a">{x.aide}</p>{/if}
-					<input
-						id="{uid}-{c.id}"
-						class={['nombre chiffres', { active: ouverte === c.id }]}
-						type="text"
-						inputmode="none"
-						autocomplete="off"
-						enterkeyhint="next"
-						placeholder="vide"
-						value={texteDe(c)}
-						aria-describedby={[x.aide && `${uid}-${c.id}-a`, avis && `${uid}-${c.id}-e`].filter(Boolean).join(' ') || undefined}
-						onfocus={() => ouvrir(c)}
-						oninput={(e) => frapper(c, e.currentTarget)}
-						onkeydown={(e) => {
-							if (e.key === 'Enter') {
-								e.preventDefault();
-								valider1(c);
-							}
-						}}
-					/>
+					{@render frappe(c, x.aide, avis)}
 				{:else if c.type === 'choix'}
 					<fieldset>
 						<legend class="nom avec">{#if x.icone}<Badge icone={x.icone} teinte={x.teinte} />{/if}{c.libelle}<span class="sr">, {de}</span></legend>
@@ -263,15 +253,15 @@
 					</label>
 				{/if}
 			</div>
-			{#if c.type === 'nombre' && ouverte === c.id}
+			{#if (c.type === 'nombre' || c.type === 'compteur') && ouverte === c.id}
 				<Pave
 					nom="{c.libelle} {de}"
 					valeur={typeof v === 'number' ? v : null}
-					negatif={(c.min ?? -1) < 0}
-					raccourcis={c.raccourcis ?? []}
+					negatif={(minimum(c) ?? -1) < 0}
+					raccourcis={c.type === 'nombre' ? (c.raccourcis ?? []) : []}
 					changer={(n) => saisir(c, n, fusion)}
 					nouvelleFrappe={() => (fusion = nouvelId())}
-					cle="{participant.id}|{manche}|{c.id}"
+					cle="{participant.id}|{manche}|{c.id}|{reprise}"
 				/>
 			{/if}
 		{/each}
@@ -304,8 +294,30 @@
 {#snippet nomDe(c: Champ, court: string)}
 	{#if court !== c.libelle}<span aria-hidden="true">{court}</span><span class="sr">{c.libelle}</span>{:else}{c.libelle}{/if}
 {/snippet}
+{#snippet frappe(c: Champ, aide: string | undefined, avis: string, nom?: string)}
+	<input
+		id="{uid}-{c.id}"
+		aria-label={nom}
+		class={['nombre chiffres', { active: ouverte === c.id }]}
+		type="text"
+		inputmode="none"
+		autocomplete="off"
+		enterkeyhint="next"
+		placeholder="vide"
+		value={texteDe(c)}
+		aria-describedby={[aide && `${uid}-${c.id}-a`, avis && `${uid}-${c.id}-e`].filter(Boolean).join(' ') || undefined}
+		onfocus={() => ouvrir(c)}
+		oninput={(e) => frapper(c, e.currentTarget)}
+		onkeydown={(e) => {
+			if (e.key === 'Enter') {
+				e.preventDefault();
+				valider1(c);
+			}
+		}}
+	/>
+{/snippet}
 {#snippet vider(c: Champ)}
-	<button class="btn nu petit" type="button" aria-label="Vider {c.libelle} {de}" onclick={() => saisir(c, null)}>Vider</button>
+	<button class="btn nu petit" type="button" aria-label="Vider {c.libelle} {de}" onclick={() => regler(c, null)}>Vider</button>
 {/snippet}
 
 <style>
@@ -375,6 +387,10 @@
 	}
 	.dessous {
 		grid-row: 2;
+		grid-column: 1 / -1;
+		max-width: none;
+	}
+	.large {
 		grid-column: 1 / -1;
 		max-width: none;
 	}
@@ -524,7 +540,7 @@
 	}
 	.compteur {
 		display: grid;
-		grid-template-columns: 3.25rem 3rem 3.25rem;
+		grid-template-columns: 3.25rem 3.25rem 3.25rem;
 		column-gap: 0.25rem;
 		align-items: center;
 		text-align: center;
@@ -534,10 +550,14 @@
 		display: grid;
 		align-content: center;
 		justify-items: center;
-		min-height: 4.5rem;
+		min-height: 5.5rem;
 	}
-	.milieu .valeur {
-		line-height: 1.15;
+	.compteur .nombre {
+		width: 3.25rem;
+		min-height: 2.75rem;
+		padding: 0;
+		font-size: 1.5rem;
+		text-align: center;
 	}
 	.compteur > .btn {
 		min-width: 44px;
