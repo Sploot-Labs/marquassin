@@ -323,3 +323,18 @@ test('un compteur se règle avec − et +, au pavé ou au clavier', async ({ pag
 	await zone.press('Enter');
 	await expect(page.locator('#joueur-actif')).toContainText('Max');
 });
+
+test('toucher un compteur en bas de l\'écran amène le pavé au-dessus de la barre', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 700 });
+	await demarrer(page, 'pixies', ['Zoé', 'Max']);
+	const place = (s: string) => page.locator(s).evaluate((e) => { const { top, bottom } = e.getBoundingClientRect(); return { top, bottom }; });
+	await page.evaluate(() => scrollTo({ top: 60, behavior: 'instant' }));
+	/* Un vrai toucher : click() ferait défiler la page avant d'appuyer. */
+	const champ = (await page.getByRole('textbox', { name: 'Spirales, de Zoé' }).boundingBox())!;
+	expect(champ.y + champ.height).toBeLessThan((await place('.barre')).top);
+	await page.mouse.click(champ.x + champ.width / 2, champ.y + champ.height / 2);
+	await expect.poll(async () => (await place('.pave')).bottom - (await place('.barre')).top).toBeLessThanOrEqual(0);
+	expect((await place('.nombre.active')).top).toBeGreaterThanOrEqual((await place('.ardoise')).bottom);
+	await page.locator('.pave').getByRole('button', { name: '7', exact: true }).click();
+	await expect(total(page)).toHaveText('7');
+});
