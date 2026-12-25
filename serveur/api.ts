@@ -298,11 +298,13 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		).map((l) => JSON.parse(l.contenu) as Partie);
 	}
 
-	/** Jeux que ce compte peut lire en photo, avec la version de leur feuille. */
-	const photosDe = (compte: string): Record<string, number> =>
-		config.photo?.comptes.has(compte)
-			? Object.fromEntries([...config.photo.jeux].map(([jeu, x]) => [jeu, x.feuille.version]))
-			: {};
+	/** Jeux que ce compte peut lire en photo, avec la version de leur feuille. `null` : fonction éteinte. */
+	const photosDe = (compte: string): Record<string, number> | null =>
+		!config.photo
+			? null
+			: config.photo.comptes.has(compte)
+				? Object.fromEntries([...config.photo.jeux].map(([jeu, x]) => [jeu, x.feuille.version]))
+				: {};
 
 	async function lirePhoto(compte: string, corps: unknown) {
 		if (!config.photo) throw new Refus(404, 'Adresse inconnue.');

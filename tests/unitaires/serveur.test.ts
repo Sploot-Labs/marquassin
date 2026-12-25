@@ -250,7 +250,7 @@ describe('photo', () => {
 	it('est éteinte sans configuration', async () => {
 		api = creerApi(base, { origine: ORIGINE }, () => maintenant);
 		expect((await envoyer(1)).statut).toBe(404);
-		expect((await appel(1, 'GET', '/moi')).corps.photos).toEqual({});
+		expect((await appel(1, 'GET', '/moi')).corps.photos).toBeNull();
 	});
 	it('tient la limite du jour, même en parallèle', async () => {
 		const r = await Promise.all([envoyer(1), envoyer(1), envoyer(1)]);

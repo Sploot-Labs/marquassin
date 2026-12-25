@@ -6,6 +6,7 @@
 		retablir: 'M16 5l4.5 4.5L16 14M20 9.5H10a5.5 5.5 0 0 0 0 11h3',
 		tableau: 'M4 5h16v14H4zM4 10h16M10 5v14',
 		options: 'M4 7h16M4 12h16M4 17h16',
+		photo: 'M4 8h4l1.5-3h5L16 8h4v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7',
 		plus: 'M12 5v14M5 12h14',
 		moins: 'M5 12h14',
 		fermer: 'M6 6l12 12M18 6L6 18',

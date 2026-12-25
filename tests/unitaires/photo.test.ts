@@ -6,6 +6,7 @@ import { lireFiche, lireReponse, schemaReponse } from '../../src/lib/moteur/fich
 import { annuler, lireSaisie, saisirPhoto } from '../../src/lib/moteur/partie.ts';
 import { aVerifier, erreurLigne, valeurLue, type LigneLue } from '../../src/lib/moteur/photo.ts';
 import { lirePartie } from '../../src/lib/moteur/schema.ts';
+import { avisLimites } from '../../src/lib/moteur/textes.ts';
 import type { Feuille } from '../../src/lib/moteur/types.ts';
 import { avec, jeu, partie } from './aides.ts';
 
@@ -130,4 +131,11 @@ describe('fiches', () => {
 		};
 		expect(lireFiche(pixies(), autre).ok).toBe(false);
 	});
+});
+
+test('une valeur hors limites se remarque, sans bloquer', () => {
+	expect(avisLimites(croix, 3)).toBe('');
+	expect(avisLimites(croix, null)).toBe('');
+	expect(avisLimites(croix, 100)).toBe('Inhabituel : le maximum est 99.');
+	expect(avisLimites(champ('zone'), 1)).toBe('Inhabituel : 1 ne fait pas partie des valeurs prévues.');
 });
