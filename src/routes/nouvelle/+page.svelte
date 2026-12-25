@@ -8,10 +8,12 @@
 	import { creerPartie, nouvelId } from '#lib/moteur/partie.ts';
 	import type { Feuille, Joueur, Partage, Participant } from '#lib/moteur/types.ts';
 	import Enseigne from '#lib/composants/Enseigne.svelte';
+	import { visuelDe } from '#lib/visuels.ts';
 	import Icone from '#lib/composants/Icone.svelte';
 	import Jeton from '#lib/composants/Jeton.svelte';
 
 	let feuille = $state.raw<Feuille | null>(null);
+	const visuel = $derived(feuille && visuelDe(feuille.id));
 	let introuvable = $state(false);
 	let joueurs = $state.raw<Joueur[]>([]);
 	/** Identifiants choisis, dans l'ordre du tour de table. */
@@ -284,6 +286,11 @@
 								>{:else}{feuille.source.titre}{/if}.
 							{feuille.source.remarque ?? ''}
 						</p>
+						{#if visuel?.credit}
+							<p class="discret"><a href={visuel.credit.url} rel="noreferrer">{visuel.credit.texte}</a>.</p>
+						{:else if visuel}
+							<p class="discret">Le logo et l'illustration appartiennent à l'éditeur du jeu.</p>
+						{/if}
 					{/if}
 				</div>
 			</details>
@@ -355,7 +362,12 @@
 		cursor: pointer;
 		font-weight: 650;
 	}
+	/* Le bouton collant ne couvre jamais l'élément qui a le focus. */
+	:global(html:has(.depart)) {
+		scroll-padding-bottom: calc(var(--barre) + 6.5rem);
+	}
 	.depart {
+		max-width: 34rem;
 		position: sticky;
 		bottom: calc(var(--barre) + env(safe-area-inset-bottom));
 		padding-block: 0.75rem;

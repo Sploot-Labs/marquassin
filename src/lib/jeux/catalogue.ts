@@ -870,6 +870,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "revolver-noir",
+		"nom": "Revolver Noir",
+		"symbole": "loupe",
+		"ambiance": "metropole",
+		"motsCles": [
+			"duel",
+			"déduction",
+			"manoir",
+			"détective",
+			"matagot",
+			"button shy",
+			"micro game"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "risk-star-wars",
 		"nom": "Risk Star Wars : trilogie originale",
 		"symbole": "epee",

@@ -39,9 +39,13 @@ Le créateur du site produit exactement ce format, sans `victoires`.
 
 Chaque feuille peut citer une ambiance, décrite dans `src/lib/ambiances.json` : couleurs claires et sombres, motif de fond, paysage au pied de l'écran, police des titres et forme du cadre. Il y en a treize : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer`, `antiquite`, `nuit-etoilee`, `prairie`, `jungle`, `fete`, `rails`, `metropole` et `galaxie`. Elles sont proposées aussi dans le créateur de feuilles.
 
-À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème et ses deux couleurs. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
+À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème, ses deux couleurs et, sous `visuel`, les couleurs relevées sur sa boîte. Avec un visuel, l'écran de lancement montre le vrai logo sur l'illustration du jeu, et les pages prennent ses couleurs. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
 
-Emblèmes, motifs et paysages sont des dessins originaux : aucun logo ni aucune illustration d'éditeur n'est repris. Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les fonds disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
+Les logos et les illustrations de `src/visuels` appartiennent aux éditeurs des jeux. L'origine et les réserves de chaque image sont dans `src/visuels/sources.json`. Ils conviennent à un usage privé : avant une mise en ligne publique, il faut l'accord des éditeurs, ou retirer les clés `visuel` et le dossier d'images. Le site dessine alors ses emblèmes. La photo du labyrinthe est d'Alexander Hermes (Wikimedia Commons, CC BY-SA 3.0), créditée sur l'écran de lancement.
+
+Pour changer un visuel, `python -I outils/visuels.py <dossier>` lit un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`) et écrit les images réduites. Il demande Pillow. Lancez ensuite `npm run jeux`. Les vignettes sont gardées dès la première visite pour le hors ligne, les logos et les illustrations dès qu'ils ont été affichés.
+
+Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les fonds disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
 
 ## Jeux fournis
 
@@ -56,7 +60,7 @@ Le décompte a été vérifié dans les livrets, dont l'adresse figure dans chaq
 
 Avec décompte aussi : 1754 La Conquête, 6 qui prend !, Abyss (Kraken et Leviathan compris), Agricola, Akropolis (Athena comprise), Carcassonne (Ponts, forteresses et bazars compris), Celestia, Challengers!, Collect!, Colorado, Concept, Courtisans, Destins, Dinosaur Island Rawr 'n Write, Dinosaur World, Dog Park, Esquissé ?, Hanabi, Harmonies (Crescendo compris), Imperial Steam, Les Hauts Fourneaux, Love Letter, Piña Coladice, Rummikub, Sabika, Salade 2 points, Small World of Warcraft, Space Aztecs, Suburbia, Symbiose, That's Not a Hat, UNO, Verdant et le labyrinthe en bois.
 
-Sans points, une feuille simple compte les victoires ou les missions réussies : Black Stories, Bomb Busters, Caesar!, Jenga, Kronologic, Lucioles, Mr. Jack, Not Alone, Orages d'acier, Quoridor, Risk Star Wars, Sky Team, Stacking Chairs, Star Wars Villainous et Wonder Book.
+Sans points, une feuille simple compte les victoires ou les missions réussies : Black Stories, Bomb Busters, Caesar!, Jenga, Kronologic, Lucioles, Mr. Jack, Not Alone, Orages d'acier, Quoridor, Revolver Noir, Risk Star Wars, Sky Team, Stacking Chairs, Star Wars Villainous et Wonder Book.
 
 Les réserves sont écrites dans la `remarque` de chaque source. Les plus importantes :
 
@@ -97,7 +101,7 @@ Les dépendances livrées sont Svelte, Valibot (validation des fichiers importé
 
 Relevé du 25 décembre 2026 avec `npm run perf` : Chromium sur un ordinateur, processeur ralenti quatre fois, réseau à 1,6 Mbit/s et 150 ms, serveur local. Ce n'est pas un vrai téléphone.
 
-Le plus grand élément s'affiche en 1,1 s sur l'accueil et en 1,4 s sur les statistiques (budget 2,5 s). L'interaction la plus lente d'une partie de Yahtzee à 8 joueurs prend 80 ms (budget 200 ms). Aucun décalage de page n'a été relevé (budget 0,1). Une page charge environ 60 Ko de JavaScript compressé (budget 100 Ko).
+Le plus grand élément s'affiche en 1,2 s sur l'accueil, en 2,2 s sur le lancement d'un jeu illustré et en 1,5 s sur les statistiques (budget 2,5 s). L'interaction la plus lente d'une partie de Yahtzee à 8 joueurs prend 80 ms (budget 200 ms). Aucun décalage de page n'a été relevé (budget 0,1). Une page charge 65 à 73 Ko de JavaScript compressé (budget 100 Ko).
 
 ## Ce qui n'a pas été vérifié
 

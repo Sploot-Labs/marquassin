@@ -55,7 +55,7 @@ body {
 	position: fixed;
 	inset: 0;
 	z-index: -1;
-	background: var(--tapis-creux);
+	background: var(--motif-page, var(--tapis-creux));
 	mask: var(--motif) 50% 0 / var(--motif-taille);
 	pointer-events: none;
 }
@@ -66,9 +66,10 @@ body {
 	/* Au-dessus de la barre du bas. */
 	inset: auto 0 calc(var(--barre) + env(safe-area-inset-bottom));
 	z-index: -1;
-	height: min(22vh, 11rem);
-	background: var(--tapis-creux);
-	mask: var(--scene) 50% 100% / auto 100% repeat-x;
+	height: var(--haut-page, min(22vh, 11rem));
+	background: var(--fond-page, var(--tapis-creux));
+	opacity: var(--opacite-page, 1);
+	mask: var(--masque-page, var(--scene) 50% 100% / auto 100% repeat-x);
 	pointer-events: none;
 }
 /* L'ardoise : cadre et motif suivent l'ambiance, les lettres restent à la craie. */
@@ -85,8 +86,8 @@ body {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: var(--ardoise-2);
-	mask: var(--motif) 100% 0 / var(--motif-taille);
+	background: var(--fond-ardoise, var(--ardoise-2));
+	mask: var(--masque, var(--motif) 100% 0 / var(--motif-taille));
 	pointer-events: none;
 }
 .ardoise :focus-visible {
@@ -103,6 +104,10 @@ body {
 	color: var(--craie);
 	border-bottom: 0.25rem solid var(--cadre);
 	border-radius: 0.25rem;
+}
+/* Une illustration remplit la vignette. */
+.vignette {
+	overflow: hidden;
 }
 .racine {
 	display: contents;
@@ -308,7 +313,7 @@ details.papier[open] {
 	opacity: 0;
 	cursor: pointer;
 }
-.bascule span {
+.bascule > span {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;

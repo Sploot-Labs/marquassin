@@ -12,9 +12,12 @@ const CACHE = PREFIXE + version;
 const racine = new URL('./', self.location.href);
 const adresse = (chemin: string) => new URL(chemin.replace(/^\//, ''), racine).href;
 
+const VISUEL = /-(logo|fond)\.[\w-]+\.webp$/;
 const fichiers = [...immutable, ...assets, ...prerendered]
 	.map((f) => adresse(f.path))
-	.filter((u) => !/\.(br|gz)$/.test(u));
+	.filter((u) => !/\.(br|gz)$/.test(u))
+	/* Logos et illustrations : trop lourds pour la première visite, gardés dès qu'on les voit. */
+	.filter((u) => !VISUEL.test(u));
 
 self.addEventListener('install', (e) => {
 	e.waitUntil(
@@ -59,7 +62,9 @@ async function repondre(request: Request, url: URL): Promise<Response> {
 		(await caches.match(nu));
 	if (trouve) return trouve;
 	try {
-		return await fetch(request);
+		const reponse = await fetch(request);
+		if (reponse.ok && VISUEL.test(url.pathname)) await cache.put(nu, reponse.clone());
+		return reponse;
 	} catch (erreur) {
 		if (request.mode === 'navigate') {
 			const accueil = await cache.match(racine.href);

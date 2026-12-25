@@ -37,10 +37,6 @@ export const emblemes: Record<string, [string, string]> = {
 		"M24 5c10 0 14 6 12 12s-20 7-24 0S14 5 24 5z",
 		"M24 23v9M13 35c0-4 22-4 22 0v5c0 4-22 4-22 0zM13 35c0 4 22 4 22 0"
 	],
-	"harmonies-crescendo": [
-		"M16 14a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z",
-		"M4 30c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5M4 40c5 0 5-5 10-5s5 5 10 5 5-5 10-5 5 5 10 5"
-	],
 	"carcassonne": [
 		"M24 3v11l11-5z",
 		"M24 4v18M6 41V20h5v5h5v-5h5v5h6v-5h5v5h5v-5h5v21zM20 41v-7a4 4 0 0 1 8 0v7"
@@ -232,5 +228,424 @@ export const emblemes: Record<string, [string, string]> = {
 	"les-hauts-fourneaux": [
 		"M24 24c5 5 6 8 6 11a6 6 0 0 1-12 0c0-3 1-6 6-11z",
 		"M10 43V20l6-4V6h6v10h4V6h6v10l6 4v23zM5 43h38"
+	],
+	"revolver-noir": [
+		"",
+		""
 	]
+};
+/** Jeux dont le vrai logo et la vraie illustration sont dans src/visuels. */
+export interface Visuel {
+	logo: [number, number] | null;
+	clair: boolean;
+	credit?: { texte: string; url: string };
+}
+export const visuels: Record<string, Visuel> = {
+	"7-wonders": {
+		"logo": [
+			640,
+			208
+		],
+		"clair": true
+	},
+	"7-wonders-2": {
+		"logo": [
+			640,
+			195
+		],
+		"clair": true
+	},
+	"7-wonders-duel": {
+		"logo": [
+			640,
+			312
+		],
+		"clair": true
+	},
+	"7-wonders-architects": {
+		"logo": [
+			640,
+			171
+		],
+		"clair": true
+	},
+	"agricola": {
+		"logo": [
+			640,
+			137
+		],
+		"clair": true
+	},
+	"suburbia": {
+		"logo": [
+			640,
+			224
+		],
+		"clair": true
+	},
+	"abyss": {
+		"logo": [
+			640,
+			283
+		],
+		"clair": true
+	},
+	"sabika": {
+		"logo": [
+			359,
+			360
+		],
+		"clair": true
+	},
+	"harmonies": {
+		"logo": [
+			640,
+			152
+		],
+		"clair": true
+	},
+	"carcassonne": {
+		"logo": [
+			640,
+			161
+		],
+		"clair": true
+	},
+	"verdant": {
+		"logo": [
+			640,
+			195
+		],
+		"clair": true
+	},
+	"dog-park": {
+		"logo": [
+			456,
+			360
+		],
+		"clair": false
+	},
+	"akropolis": {
+		"logo": [
+			640,
+			138
+		],
+		"clair": true
+	},
+	"lucioles": {
+		"logo": [
+			640,
+			213
+		],
+		"clair": true
+	},
+	"symbiose": {
+		"logo": [
+			640,
+			199
+		],
+		"clair": true
+	},
+	"salade-2-points": {
+		"logo": [
+			479,
+			296
+		],
+		"clair": true
+	},
+	"6-qui-prend": {
+		"logo": [
+			640,
+			159
+		],
+		"clair": true
+	},
+	"courtisans": {
+		"logo": [
+			615,
+			245
+		],
+		"clair": true
+	},
+	"thats-not-a-hat": {
+		"logo": [
+			640,
+			334
+		],
+		"clair": true
+	},
+	"uno": {
+		"logo": [
+			640,
+			331
+		],
+		"clair": true
+	},
+	"love-letter": {
+		"logo": [
+			359,
+			360
+		],
+		"clair": false
+	},
+	"collect": {
+		"logo": [
+			577,
+			225
+		],
+		"clair": true
+	},
+	"esquisse": {
+		"logo": [
+			640,
+			240
+		],
+		"clair": true
+	},
+	"concept": {
+		"logo": [
+			640,
+			99
+		],
+		"clair": true
+	},
+	"dinosaur-world": {
+		"logo": [
+			394,
+			360
+		],
+		"clair": true
+	},
+	"dinosaur-island-rawr-n-write": {
+		"logo": [
+			640,
+			317
+		],
+		"clair": true
+	},
+	"small-world-of-warcraft": {
+		"logo": [
+			640,
+			258
+		],
+		"clair": true
+	},
+	"colorado": {
+		"logo": [
+			629,
+			360
+		],
+		"clair": true
+	},
+	"imperial-steam": {
+		"logo": [
+			640,
+			316
+		],
+		"clair": true
+	},
+	"rummikub": {
+		"logo": [
+			640,
+			151
+		],
+		"clair": true
+	},
+	"destins": {
+		"logo": [
+			252,
+			76
+		],
+		"clair": true
+	},
+	"challengers": {
+		"logo": [
+			640,
+			160
+		],
+		"clair": true
+	},
+	"hanabi": {
+		"logo": [
+			640,
+			189
+		],
+		"clair": true
+	},
+	"celestia": {
+		"logo": [
+			639,
+			237
+		],
+		"clair": true
+	},
+	"sky-team": {
+		"logo": [
+			640,
+			110
+		],
+		"clair": true
+	},
+	"bomb-busters": {
+		"logo": [
+			640,
+			139
+		],
+		"clair": true
+	},
+	"kronologic": {
+		"logo": [
+			640,
+			192
+		],
+		"clair": true
+	},
+	"wonder-book": {
+		"logo": [
+			640,
+			143
+		],
+		"clair": true
+	},
+	"mr-jack": {
+		"logo": [
+			640,
+			263
+		],
+		"clair": true
+	},
+	"quoridor": {
+		"logo": [
+			640,
+			162
+		],
+		"clair": false
+	},
+	"caesar": {
+		"logo": [
+			640,
+			266
+		],
+		"clair": true
+	},
+	"not-alone": {
+		"logo": [
+			640,
+			216
+		],
+		"clair": true
+	},
+	"star-wars-villainous": {
+		"logo": [
+			640,
+			254
+		],
+		"clair": false
+	},
+	"jenga": {
+		"logo": [
+			546,
+			360
+		],
+		"clair": true
+	},
+	"stacking-chairs": {
+		"logo": [
+			608,
+			360
+		],
+		"clair": true
+	},
+	"black-stories": {
+		"logo": [
+			367,
+			360
+		],
+		"clair": true
+	},
+	"1754-la-conquete": {
+		"logo": [
+			324,
+			111
+		],
+		"clair": true
+	},
+	"orages-d-acier": {
+		"logo": [
+			537,
+			68
+		],
+		"clair": true
+	},
+	"risk-star-wars": {
+		"logo": [
+			308,
+			360
+		],
+		"clair": true
+	},
+	"labyrinthe-en-bois": {
+		"logo": null,
+		"clair": true,
+		"credit": {
+			"texte": "Photo : Alexander Hermes, Wikimedia Commons, CC BY-SA 3.0, recadrée",
+			"url": "https://commons.wikimedia.org/wiki/File:PuzzleOfDexterity.jpg"
+		}
+	},
+	"pixies": {
+		"logo": [
+			640,
+			285
+		],
+		"clair": true
+	},
+	"skull-king": {
+		"logo": [
+			515,
+			360
+		],
+		"clair": true
+	},
+	"skyjo": {
+		"logo": [
+			578,
+			212
+		],
+		"clair": true
+	},
+	"yahtzee": {
+		"logo": [
+			640,
+			216
+		],
+		"clair": true
+	},
+	"space-aztecs": {
+		"logo": [
+			333,
+			360
+		],
+		"clair": true
+	},
+	"pina-coladice": {
+		"logo": [
+			399,
+			240
+		],
+		"clair": true
+	},
+	"les-hauts-fourneaux": {
+		"logo": [
+			640,
+			167
+		],
+		"clair": false
+	},
+	"revolver-noir": {
+		"logo": [
+			640,
+			316
+		],
+		"clair": true
+	}
 };

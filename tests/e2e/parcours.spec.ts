@@ -225,3 +225,22 @@ test('quitter la page juste après une saisie ne perd rien', async ({ page }) =>
 		await expect(total(page)).toHaveText(String(attendu));
 	}
 });
+
+test('le logo du jeu porte son nom, et le nom s\'écrit si le logo manque', async ({ page }) => {
+	const titre = page.getByRole('heading', { level: 1 });
+	await page.goto('nouvelle/?jeu=celestia');
+	await expect(titre.getByRole('img', { name: 'Celestia' })).toBeVisible();
+	await page.route(/-logo\.[^/]*webp$/, (r) => r.abort());
+	await page.goto('nouvelle/?jeu=hanabi');
+	await expect(titre).toHaveText('Hanabi');
+	await expect(titre.getByRole('img')).toHaveCount(0);
+});
+
+test('le nom d\'un joueur choisi se lit sur le fond de sa case', async ({ page }) => {
+	await page.goto('nouvelle/?jeu=feuille-libre');
+	await page.getByLabel('Ajouter un joueur').fill('Zoé');
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('checkbox', { name: 'Zoé' })).toBeChecked();
+	const nom = page.locator('.bascule .nom', { hasText: 'Zoé' });
+	await expect(nom).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+});

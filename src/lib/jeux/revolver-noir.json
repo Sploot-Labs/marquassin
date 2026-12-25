@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "revolver-noir",
+  "version": 1,
+  "nom": "Revolver Noir",
+  "symbole": "loupe",
+  "ambiance": "metropole",
+  "motsCles": ["duel","déduction","manoir","détective","matagot","button shy","micro game"],
+  "joueurs": {"min":2,"max":2},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Première personne à toucher l'adversaire deux fois"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Revolver Noir, page du jeu chez Matagot","url":"https://www.matagot.com/en/family-games/57-71-revolver-noir.html","consulteLe":"2026-12-25","remarque":"Le livret n'est pas en ligne : la condition de victoire vient de la page de l'éditeur, en anglais."},
+  "remarques": [
+    "Le jeu ne compte pas de points : on note ici qui gagne, partie après partie."
+  ]
+}

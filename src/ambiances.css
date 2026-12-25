@@ -1037,288 +1037,1912 @@
 	--ardoise-2: #394875;
 	--cadre: #e0b545;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='7-wonders'][data-jeu='7-wonders'][data-jeu='7-wonders'] {
+	--ardoise: #271213;
+	--ardoise-2: #3d2a2b;
+	--cadre: #ba963f;
+	--tapis: light-dark(#faeed1, #271213);
+	--tapis-creux: light-dark(#e5d8be, #190c0c);
+	--papier: light-dark(#fffefd, #3d2a2b);
+	--encre: light-dark(#190c0c, #fefdf9);
+	--encre-2: light-dark(#5d5047, #c8c2c0);
+	--trait: light-dark(#796e62, #938886);
+	--trait-doux: light-dark(#cdc1aa, #5d4d4d);
+	--bois: light-dark(#866c2d, #ba963f);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#271213, #fefdf9);
+	--sur-choisi: light-dark(#f3f7f0, #271213);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/7-wonders-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/7-wonders-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/7-wonders-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='7-wonders-2'][data-jeu='7-wonders-2'][data-jeu='7-wonders-2'] {
 	--ardoise: #1f1f26;
 	--ardoise-2: #35353c;
 	--cadre: #d9a441;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='7-wonders-2'][data-jeu='7-wonders-2'][data-jeu='7-wonders-2'] {
+	--ardoise: #061924;
+	--ardoise-2: #1f303a;
+	--cadre: #f6e086;
+	--tapis: light-dark(#eed6c8, #061924);
+	--tapis-creux: light-dark(#d7c3b8, #041017);
+	--papier: light-dark(#fefcfb, #1f303a);
+	--encre: light-dark(#041017, #fcf8f5);
+	--encre-2: light-dark(#494a4a, #bfc0c1);
+	--trait: light-dark(#686360, #81898d);
+	--trait-doux: light-dark(#bfaea5, #445158);
+	--bois: light-dark(#6c633b, #f6e086);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#061924, #fcf8f5);
+	--sur-choisi: light-dark(#f3f7f0, #061924);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/7-wonders-2-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/7-wonders-2-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/7-wonders-2-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'] {
 	--ardoise: #2b3f6b;
 	--ardoise-2: #40527a;
 	--cadre: #e3a94a;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'] {
+	--ardoise: #013e3d;
+	--ardoise-2: #1a5150;
+	--cadre: #f2bc55;
+	--tapis: light-dark(#fce184, #012b2b);
+	--tapis-creux: light-dark(#e3d17d, #011c1c);
+	--papier: light-dark(#fffef9, #1a4040);
+	--encre: light-dark(#012727, #fffbf0);
+	--encre-2: light-dark(#43543b, #c0c7bf);
+	--trait: light-dark(#686c47, #839590);
+	--trait-doux: light-dark(#cabc71, #415f5c);
+	--bois: light-dark(#7e622c, #f2bc55);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#013e3d, #fffbf0);
+	--sur-choisi: light-dark(#f3f7f0, #012b2b);
+	--alerte: light-dark(#962314, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/7-wonders-duel-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/7-wonders-duel-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/7-wonders-duel-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'] {
 	--ardoise: #1a417c;
 	--ardoise-2: #315489;
 	--cadre: #f0c04a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'] {
+	--ardoise: #153754;
+	--ardoise-2: #2c4b65;
+	--cadre: #5c9bd2;
+	--tapis: light-dark(#f0eadc, #0f273b);
+	--tapis-creux: light-dark(#dad8ce, #0a1926);
+	--papier: light-dark(#fefefd, #273d4f);
+	--encre: light-dark(#0e2437, #fdfcfb);
+	--encre-2: light-dark(#48545c, #c2c7cb);
+	--trait: light-dark(#686f71, #86929b);
+	--trait-doux: light-dark(#c3c2bb, #4b5c6b);
+	--bois: light-dark(#0062b9, #5797d1);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#153754, #fdfcfb);
+	--sur-choisi: light-dark(#f3f7f0, #0f273b);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/7-wonders-architects-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/7-wonders-architects-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/7-wonders-architects-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='agricola'][data-jeu='agricola'][data-jeu='agricola'] {
 	--ardoise: #4a3216;
 	--ardoise-2: #5c472d;
 	--cadre: #e9c04b;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='agricola'][data-jeu='agricola'][data-jeu='agricola'] {
+	--ardoise: #323026;
+	--ardoise-2: #47453c;
+	--cadre: #ec9424;
+	--tapis: light-dark(#e7dba8, #28261e);
+	--tapis-creux: light-dark(#d5ca9b, #1a1914);
+	--papier: light-dark(#fdfdf9, #3e3c35);
+	--encre: light-dark(#1d1b16, #fbf9f1);
+	--encre-2: light-dark(#4d4939, #c6c4bc);
+	--trait: light-dark(#68624c, #94928a);
+	--trait-doux: light-dark(#bfb58b, #5d5b53);
+	--bois: light-dark(#895615, #ec9424);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#323026, #fbf9f1);
+	--sur-choisi: light-dark(#f3f7f0, #28261e);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/agricola-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/agricola-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/agricola-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='suburbia'][data-jeu='suburbia'][data-jeu='suburbia'] {
 	--ardoise: #2a3a7a;
 	--ardoise-2: #3f4e87;
 	--cadre: #8fcf6a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='suburbia'][data-jeu='suburbia'][data-jeu='suburbia'] {
+	--ardoise: #283740;
+	--ardoise-2: #3e4b53;
+	--cadre: #579ec9;
+	--tapis: light-dark(#e8f1f6, #1d282f);
+	--tapis-creux: light-dark(#d5dee4, #131a1f);
+	--papier: light-dark(#fefeff, #343e44);
+	--encre: light-dark(#1a242a, #fcfdfe);
+	--encre-2: light-dark(#4f585d, #c4c8ca);
+	--trait: light-dark(#6a7276, #8f9599);
+	--trait-doux: light-dark(#bfc8cd, #555d63);
+	--bois: light-dark(#3d7597, #509ac7);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#283740, #fcfdfe);
+	--sur-choisi: light-dark(#f3f7f0, #1d282f);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/suburbia-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/suburbia-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/suburbia-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='abyss'][data-jeu='abyss'][data-jeu='abyss'] {
 	--ardoise: #0a2f38;
 	--ardoise-2: #23444c;
 	--cadre: #4fd0c0;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='abyss'][data-jeu='abyss'][data-jeu='abyss'] {
+	--ardoise: #0b1325;
+	--ardoise-2: #232b3b;
+	--cadre: #347d8b;
+	--tapis: light-dark(#c5dfe6, #0b1325);
+	--tapis-creux: light-dark(#b2cbd3, #070c18);
+	--papier: light-dark(#f7fbfc, #232b3b);
+	--encre: light-dark(#070c18, #ecf4f7);
+	--encre-2: light-dark(#404b56, #b4bcc3);
+	--trait: light-dark(#58656d, #7c848e);
+	--trait-doux: light-dark(#9fb5bd, #434b5a);
+	--bois: light-dark(#186b7b, #629aa5);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#0b1325, #ecf4f7);
+	--sur-choisi: light-dark(#f3f7f0, #0b1325);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/abyss-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/abyss-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/abyss-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='sabika'][data-jeu='sabika'][data-jeu='sabika'] {
 	--ardoise: #1c3f73;
 	--ardoise-2: #335281;
 	--cadre: #e79159;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='sabika'][data-jeu='sabika'][data-jeu='sabika'] {
+	--ardoise: #2f191b;
+	--ardoise-2: #443032;
+	--cadre: #9f7a41;
+	--tapis: light-dark(#e4dedb, #2f191b);
+	--tapis-creux: light-dark(#d2cac8, #1f1012);
+	--papier: light-dark(#fefdfd, #443032);
+	--encre: light-dark(#1f1012, #fcfbfb);
+	--encre-2: light-dark(#564b4b, #c9c3c3);
+	--trait: light-dark(#6d6464, #968a8b);
+	--trait-doux: light-dark(#bdb5b3, #625253);
+	--bois: light-dark(#7e5f31, #ad8d5c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2f191b, #fcfbfb);
+	--sur-choisi: light-dark(#f3f7f0, #2f191b);
+	--alerte: light-dark(#932214, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/sabika-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/sabika-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/sabika-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='harmonies'][data-jeu='harmonies'][data-jeu='harmonies'] {
 	--ardoise: #26365e;
 	--ardoise-2: #3c4a6e;
 	--cadre: #8ccf8a;
 }
-[data-jeu='harmonies-crescendo'][data-jeu='harmonies-crescendo'][data-jeu='harmonies-crescendo'] {
-	--ardoise: #0e4758;
-	--ardoise-2: #265969;
-	--cadre: #f0b35a;
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='harmonies'][data-jeu='harmonies'][data-jeu='harmonies'] {
+	--ardoise: #1e3057;
+	--ardoise-2: #354568;
+	--cadre: #f2cb57;
+	--tapis: light-dark(#f1da77, #172544);
+	--tapis-creux: light-dark(#dcc974, #0f182c);
+	--papier: light-dark(#fefdf8, #2e3b57);
+	--encre: light-dark(#111a30, #fdfaed);
+	--encre-2: light-dark(#4a4a3d, #c4c5c3);
+	--trait: light-dark(#6a6445, #8c929b);
+	--trait-doux: light-dark(#c4b469, #515a6e);
+	--bois: light-dark(#74612a, #f2cb57);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1e3057, #fdfaed);
+	--sur-choisi: light-dark(#f3f7f0, #172544);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/harmonies-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/harmonies-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/harmonies-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='carcassonne'][data-jeu='carcassonne'][data-jeu='carcassonne'] {
 	--ardoise: #23406d;
 	--ardoise-2: #39537c;
 	--cadre: #f2c84b;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='carcassonne'][data-jeu='carcassonne'][data-jeu='carcassonne'] {
+	--ardoise: #223460;
+	--ardoise-2: #384870;
+	--cadre: #cfbd4b;
+	--tapis: light-dark(#f3f4e0, #182545);
+	--tapis-creux: light-dark(#dee1d3, #10182d);
+	--papier: light-dark(#fefefd, #2f3b58);
+	--encre: light-dark(#16223e, #fefefb);
+	--encre-2: light-dark(#515966, #c5c8ce);
+	--trait: light-dark(#6d7275, #8b92a0);
+	--trait-doux: light-dark(#c7cac0, #525b73);
+	--bois: light-dark(#7c712d, #cfbd4b);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#223460, #fefefb);
+	--sur-choisi: light-dark(#f3f7f0, #182545);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/carcassonne-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/carcassonne-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/carcassonne-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='verdant'][data-jeu='verdant'][data-jeu='verdant'] {
 	--ardoise: #1d4736;
 	--ardoise-2: #34594a;
 	--cadre: #a5d861;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='verdant'][data-jeu='verdant'][data-jeu='verdant'] {
+	--ardoise: #0d3d1f;
+	--ardoise-2: #255035;
+	--cadre: #a6cb46;
+	--tapis: light-dark(#eaefb8, #092c16);
+	--tapis-creux: light-dark(#d4dda9, #061d0e);
+	--papier: light-dark(#fefefb, #22412d);
+	--encre: light-dark(#082814, #fcfdf6);
+	--encre-2: light-dark(#445a3e, #bfc9be);
+	--trait: light-dark(#637354, #859788);
+	--trait-doux: light-dark(#bdc797, #46604e);
+	--bois: light-dark(#607629, #a6cb46);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#0d3d1f, #fcfdf6);
+	--sur-choisi: light-dark(#f3f7f0, #092c16);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/verdant-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/verdant-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/verdant-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='dog-park'][data-jeu='dog-park'][data-jeu='dog-park'] {
 	--ardoise: #324722;
 	--ardoise-2: #475938;
 	--cadre: #f0dba6;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='dog-park'][data-jeu='dog-park'][data-jeu='dog-park'] {
+	--ardoise: #303535;
+	--ardoise-2: #454949;
+	--cadre: #ba8e73;
+	--tapis: light-dark(#e2d8d9, #232726);
+	--tapis-creux: light-dark(#d0c8c9, #171919);
+	--papier: light-dark(#fefdfd, #393d3c);
+	--encre: light-dark(#191c1c, #fbfafa);
+	--encre-2: light-dark(#4b4a4b, #c5c5c5);
+	--trait: light-dark(#656262, #919392);
+	--trait-doux: light-dark(#bab2b3, #595c5b);
+	--bois: light-dark(#7b5e4c, #ba8e73);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#303535, #fbfafa);
+	--sur-choisi: light-dark(#f3f7f0, #232726);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/dog-park-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/dog-park-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/dog-park-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='akropolis'][data-jeu='akropolis'][data-jeu='akropolis'] {
 	--ardoise: #68301b;
 	--ardoise-2: #774532;
 	--cadre: #f5d79a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='akropolis'][data-jeu='akropolis'][data-jeu='akropolis'] {
+	--ardoise: #3e2b50;
+	--ardoise-2: #514062;
+	--cadre: #db796e;
+	--tapis: light-dark(#f7dab8, #2e203a);
+	--tapis-creux: light-dark(#e5c9ae, #1e1526);
+	--papier: light-dark(#fffdfb, #43364e);
+	--encre: light-dark(#24192f, #fefbf6);
+	--encre-2: light-dark(#57494d, #cac4c7);
+	--trait: light-dark(#72625d, #98909a);
+	--trait-doux: light-dark(#cdb39d, #625769);
+	--bois: light-dark(#b14033, #da756a);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#3e2b50, #fefbf6);
+	--sur-choisi: light-dark(#f3f7f0, #2e203a);
+	--alerte: light-dark(#902113, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/akropolis-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/akropolis-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/akropolis-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='lucioles'][data-jeu='lucioles'][data-jeu='lucioles'] {
 	--ardoise: #1c2f33;
 	--ardoise-2: #334447;
 	--cadre: #ffd95a;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='lucioles'][data-jeu='lucioles'][data-jeu='lucioles'] {
+	--ardoise: #012224;
+	--ardoise-2: #1a383a;
+	--cadre: #e8c34b;
+	--tapis: light-dark(#e2df72, #012224);
+	--tapis-creux: light-dark(#cccc6a, #011617);
+	--papier: light-dark(#fdfdf6, #1a383a);
+	--encre: light-dark(#011617, #fbfaea);
+	--encre-2: light-dark(#424f30, #bdc4b9);
+	--trait: light-dark(#60673a, #7e8e87);
+	--trait-doux: light-dark(#b5b760, #405856);
+	--bois: light-dark(#746125, #e8c34b);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#012224, #fbfaea);
+	--sur-choisi: light-dark(#f3f7f0, #012224);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/lucioles-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/lucioles-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/lucioles-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='symbiose'][data-jeu='symbiose'][data-jeu='symbiose'] {
 	--ardoise: #70254d;
 	--ardoise-2: #7e3b5f;
 	--cadre: #9fe07a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='symbiose'][data-jeu='symbiose'][data-jeu='symbiose'] {
+	--ardoise: #38282d;
+	--ardoise-2: #4c3e42;
+	--cadre: #f87cab;
+	--tapis: light-dark(#fee0eb, #302227);
+	--tapis-creux: light-dark(#eaced8, #1f1619);
+	--papier: light-dark(#fffdfe, #45383d);
+	--encre: light-dark(#241a1d, #fffbfd);
+	--encre-2: light-dark(#5d4e54, #cbc5c8);
+	--trait: light-dark(#77676c, #9a9194);
+	--trait-doux: light-dark(#d2b8c2, #64585d);
+	--bois: light-dark(#9f4f6d, #f87cab);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#38282d, #fffbfd);
+	--sur-choisi: light-dark(#f3f7f0, #302227);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/symbiose-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/symbiose-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/symbiose-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='salade-2-points'][data-jeu='salade-2-points'][data-jeu='salade-2-points'] {
 	--ardoise: #234915;
 	--ardoise-2: #395b2c;
 	--cadre: #ff8a65;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='salade-2-points'][data-jeu='salade-2-points'][data-jeu='salade-2-points'] {
+	--ardoise: #293321;
+	--ardoise-2: #3e4737;
+	--cadre: #46a166;
+	--tapis: light-dark(#d6e0b8, #21291a);
+	--tapis-creux: light-dark(#c5cfa9, #151b11);
+	--papier: light-dark(#fafbf6, #373e31);
+	--encre: light-dark(#191e13, #f7f9f0);
+	--encre-2: light-dark(#484d3d, #bec2b5);
+	--trait: light-dark(#606652, #919689);
+	--trait-doux: light-dark(#b0b997, #555c4e);
+	--bois: light-dark(#0f7433, #4ba46a);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#293321, #f2f5e8);
+	--sur-choisi: light-dark(#f3f7f0, #21291a);
+	--alerte: light-dark(#902113, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/salade-2-points-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/salade-2-points-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/salade-2-points-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='6-qui-prend'][data-jeu='6-qui-prend'][data-jeu='6-qui-prend'] {
 	--ardoise: #811b28;
 	--ardoise-2: #8e323e;
 	--cadre: #ffc64d;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='6-qui-prend'][data-jeu='6-qui-prend'][data-jeu='6-qui-prend'] {
+	--ardoise: #1a3064;
+	--ardoise-2: #314574;
+	--cadre: #ec6876;
+	--tapis: light-dark(#f8f7f9, #14244c);
+	--tapis-creux: light-dark(#e2e3ea, #0d1731);
+	--papier: light-dark(#ffffff, #2c3a5e);
+	--encre: light-dark(#111f41, #fefefe);
+	--encre-2: light-dark(#515a71, #c4c8d2);
+	--trait: light-dark(#707584, #8991a5);
+	--trait-doux: light-dark(#caccd4, #4f5b79);
+	--bois: light-dark(#e0031a, #ec6876);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1a3064, #fefefe);
+	--sur-choisi: light-dark(#f3f7f0, #14244c);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/6-qui-prend-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/6-qui-prend-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/6-qui-prend-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='courtisans'][data-jeu='courtisans'][data-jeu='courtisans'] {
 	--ardoise: #173b33;
 	--ardoise-2: #2e4f47;
 	--cadre: #e2bd62;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='courtisans'][data-jeu='courtisans'][data-jeu='courtisans'] {
+	--ardoise: #07242a;
+	--ardoise-2: #203a3f;
+	--cadre: #a47816;
+	--tapis: light-dark(#efe9cc, #07242a);
+	--tapis-creux: light-dark(#d8d5bc, #05171b);
+	--papier: light-dark(#fefefc, #203a3f);
+	--encre: light-dark(#05171b, #fdfcf9);
+	--encre-2: light-dark(#4a544e, #c0c6c5);
+	--trait: light-dark(#696e64, #829092);
+	--trait-doux: light-dark(#c0bfa9, #455a5e);
+	--bois: light-dark(#8b650f, #b38e3c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#07242a, #fdfcf9);
+	--sur-choisi: light-dark(#f3f7f0, #07242a);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/courtisans-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/courtisans-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/courtisans-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'] {
 	--ardoise: #7a1c64;
 	--ardoise-2: #873374;
 	--cadre: #ffd24d;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'] {
+	--ardoise: #070a06;
+	--ardoise-2: #20231f;
+	--cadre: #da0880;
+	--tapis: light-dark(#fefefe, #070a06);
+	--tapis-creux: light-dark(#e5e6e5, #050704);
+	--papier: light-dark(#ffffff, #20231f);
+	--encre: light-dark(#050704, #ffffff);
+	--encre-2: light-dark(#50514f, #c1c2c1);
+	--trait: light-dark(#787977, #838583);
+	--trait-doux: light-dark(#cccdcc, #454744);
+	--bois: light-dark(#da0880, #e761ae);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#070a06, #ffffff);
+	--sur-choisi: light-dark(#f3f7f0, #070a06);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/thats-not-a-hat-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/thats-not-a-hat-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/thats-not-a-hat-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='uno'][data-jeu='uno'][data-jeu='uno'] {
 	--ardoise: #7a1420;
 	--ardoise-2: #872c36;
 	--cadre: #ffcf3f;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='uno'][data-jeu='uno'][data-jeu='uno'] {
+	--ardoise: #2a1c19;
+	--ardoise-2: #3f3330;
+	--cadre: #d5565d;
+	--tapis: light-dark(#fefefe, #2a1c19);
+	--tapis-creux: light-dark(#e9e7e7, #1b1210);
+	--papier: light-dark(#ffffff, #3f3330);
+	--encre: light-dark(#1b1210, #ffffff);
+	--encre-2: light-dark(#5f5957, #cac6c6);
+	--trait: light-dark(#7c7877, #958e8c);
+	--trait-doux: light-dark(#d1cfce, #5f5553);
+	--bois: light-dark(#c5141e, #dc7278);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2a1c19, #ffffff);
+	--sur-choisi: light-dark(#f3f7f0, #2a1c19);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/uno-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/uno-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/uno-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='love-letter'][data-jeu='love-letter'][data-jeu='love-letter'] {
 	--ardoise: #6e1430;
 	--ardoise-2: #7d2c45;
 	--cadre: #f28ca0;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='love-letter'][data-jeu='love-letter'][data-jeu='love-letter'] {
+	--ardoise: #5f1829;
+	--ardoise-2: #6f2f3e;
+	--cadre: #b4858f;
+	--tapis: light-dark(#f8e29e, #48121f);
+	--tapis-creux: light-dark(#e9ce92, #2f0c14);
+	--papier: light-dark(#fffefa, #5a2a35);
+	--encre: light-dark(#3e101b, #fefcf3);
+	--encre-2: light-dark(#6a473b, #d1c2be);
+	--trait: light-dark(#7f634c, #a5898b);
+	--trait-doux: light-dark(#d3b884, #764d54);
+	--bois: light-dark(#792537, #b4858f);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#5f1829, #fefcf3);
+	--sur-choisi: light-dark(#f3f7f0, #48121f);
+	--alerte: light-dark(#962314, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/love-letter-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/love-letter-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/love-letter-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='collect'][data-jeu='collect'][data-jeu='collect'] {
 	--ardoise: #0c474a;
 	--ardoise-2: #24595c;
 	--cadre: #ffb84d;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='collect'][data-jeu='collect'][data-jeu='collect'] {
+	--ardoise: #3f303e;
+	--ardoise-2: #524551;
+	--cadre: #d28162;
+	--tapis: light-dark(#f7f0f7, #2e232d);
+	--tapis-creux: light-dark(#e5dde5, #1e171d);
+	--papier: light-dark(#fffeff, #433942);
+	--encre: light-dark(#291f28, #fefdfe);
+	--encre-2: light-dark(#5d555c, #cac7ca);
+	--trait: light-dark(#767076, #989298);
+	--trait-doux: light-dark(#cec6ce, #625a61);
+	--bois: light-dark(#b05937, #d17e5e);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#3f303e, #fefdfe);
+	--sur-choisi: light-dark(#f3f7f0, #2e232d);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/collect-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/collect-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/collect-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='esquisse'][data-jeu='esquisse'][data-jeu='esquisse'] {
 	--ardoise: #79280c;
 	--ardoise-2: #863e24;
 	--cadre: #ffe066;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='esquisse'][data-jeu='esquisse'][data-jeu='esquisse'] {
+	--ardoise: #14143e;
+	--ardoise-2: #2c2c51;
+	--cadre: #d7561f;
+	--tapis: light-dark(#ecdd4b, #14143e);
+	--tapis-creux: light-dark(#d6c94a, #0d0d28);
+	--papier: light-dark(#fefdf3, #2c2c51);
+	--encre: light-dark(#0d0d28, #fcf9e2);
+	--encre-2: light-dark(#4e4a32, #c2c0b9);
+	--trait: light-dark(#696231, #888790);
+	--trait-doux: light-dark(#bfb344, #4e4d67);
+	--bois: light-dark(#a84318, #de7447);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#14143e, #fcf9e2);
+	--sur-choisi: light-dark(#f3f7f0, #14143e);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/esquisse-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/esquisse-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/esquisse-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='concept'][data-jeu='concept'][data-jeu='concept'] {
 	--ardoise: #3a3f52;
 	--ardoise-2: #4e5263;
 	--cadre: #7fd6e8;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='concept'][data-jeu='concept'][data-jeu='concept'] {
+	--ardoise: #2b3446;
+	--ardoise-2: #404859;
+	--cadre: #c0886e;
+	--tapis: light-dark(#e6eaf0, #1f2633);
+	--tapis-creux: light-dark(#d3d8df, #141921);
+	--papier: light-dark(#fefefe, #353c47);
+	--encre: light-dark(#1c222e, #fcfcfd);
+	--encre-2: light-dark(#4e535c, #c5c7cb);
+	--trait: light-dark(#676b72, #90939a);
+	--trait-doux: light-dark(#bec2c9, #565c66);
+	--bois: light-dark(#a55835, #bf856a);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2b3446, #fcfcfd);
+	--sur-choisi: light-dark(#f3f7f0, #1f2633);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/concept-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/concept-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/concept-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='dinosaur-world'][data-jeu='dinosaur-world'][data-jeu='dinosaur-world'] {
 	--ardoise: #5a2a6e;
 	--ardoise-2: #6b3f7d;
 	--cadre: #ff9b54;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='dinosaur-world'][data-jeu='dinosaur-world'][data-jeu='dinosaur-world'] {
+	--ardoise: #412143;
+	--ardoise-2: #543756;
+	--cadre: #d9696f;
+	--tapis: light-dark(#f7d3c1, #381c3a);
+	--tapis-creux: light-dark(#e5c1b4, #241226);
+	--papier: light-dark(#fffdfc, #4c334e);
+	--encre: light-dark(#271328, #fef9f7);
+	--encre-2: light-dark(#59444c, #cdc2c8);
+	--trait: light-dark(#755e60, #9d8d9b);
+	--trait-doux: light-dark(#cdada2, #6a5369);
+	--bois: light-dark(#af383f, #dc747a);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#412143, #fef9f7);
+	--sur-choisi: light-dark(#f3f7f0, #381c3a);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/dinosaur-world-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/dinosaur-world-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/dinosaur-world-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'] {
 	--ardoise: #0c4851;
 	--ardoise-2: #245a62;
 	--cadre: #ffd166;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'] {
+	--ardoise: #253166;
+	--ardoise-2: #3b4675;
+	--cadre: #5c9cc8;
+	--tapis: light-dark(#f7e5d5, #1b234a);
+	--tapis-creux: light-dark(#e2d3ca, #121730);
+	--papier: light-dark(#fffefd, #32395c);
+	--encre: light-dark(#182042, #fefcfa);
+	--encre-2: light-dark(#505061, #c5c6ce);
+	--trait: light-dark(#6d6970, #8f92a4);
+	--trait-doux: light-dark(#cabeb8, #545976);
+	--bois: light-dark(#206fa7, #5899c7);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#253166, #fefcfa);
+	--sur-choisi: light-dark(#f3f7f0, #1b234a);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/dinosaur-island-rawr-n-write-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/dinosaur-island-rawr-n-write-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/dinosaur-island-rawr-n-write-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'] {
 	--ardoise: #1e4364;
 	--ardoise-2: #355674;
 	--cadre: #f0b03c;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'] {
+	--ardoise: #1e2726;
+	--ardoise-2: #353d3c;
+	--cadre: #c59646;
+	--tapis: light-dark(#f1ddb6, #1e2726);
+	--tapis-creux: light-dark(#dccba8, #141919);
+	--papier: light-dark(#fefdfb, #353d3c);
+	--encre: light-dark(#141919, #fdfbf6);
+	--encre-2: light-dark(#4f4d42, #c5c6c2);
+	--trait: light-dark(#6b6555, #909390);
+	--trait-doux: light-dark(#c5b697, #565c5a);
+	--bois: light-dark(#7e602d, #c59646);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1e2726, #fdfbf6);
+	--sur-choisi: light-dark(#f3f7f0, #1e2726);
+	--alerte: light-dark(#932214, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/small-world-of-warcraft-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/small-world-of-warcraft-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/small-world-of-warcraft-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='colorado'][data-jeu='colorado'][data-jeu='colorado'] {
 	--ardoise: #5c2f1c;
 	--ardoise-2: #6c4433;
 	--cadre: #6cc3e0;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='colorado'][data-jeu='colorado'][data-jeu='colorado'] {
+	--ardoise: #36190b;
+	--ardoise-2: #4a3023;
+	--cadre: #63abd4;
+	--tapis: light-dark(#e3e0cd, #36190b);
+	--tapis-creux: light-dark(#d2ccba, #231007);
+	--papier: light-dark(#fefdfd, #4a3023);
+	--encre: light-dark(#231007, #fcfbf9);
+	--encre-2: light-dark(#594b3f, #cbc3be);
+	--trait: light-dark(#6e6559, #998a82);
+	--trait-doux: light-dark(#bdb6a5, #685247);
+	--bois: light-dark(#3d6a83, #63abd4);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#36190b, #fcfbf9);
+	--sur-choisi: light-dark(#f3f7f0, #36190b);
+	--alerte: light-dark(#932214, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/colorado-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/colorado-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/colorado-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='imperial-steam'][data-jeu='imperial-steam'][data-jeu='imperial-steam'] {
 	--ardoise: #4a2a1c;
 	--ardoise-2: #5c3f33;
 	--cadre: #d99a55;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='imperial-steam'][data-jeu='imperial-steam'][data-jeu='imperial-steam'] {
+	--ardoise: #1e2528;
+	--ardoise-2: #353b3e;
+	--cadre: #bf6f44;
+	--tapis: light-dark(#e9d8cb, #1e2528);
+	--tapis-creux: light-dark(#d5c6bb, #14181a);
+	--papier: light-dark(#fdfcfa, #353b3e);
+	--encre: light-dark(#14181a, #faf7f4);
+	--encre-2: light-dark(#4c4a47, #c3c3c1);
+	--trait: light-dark(#68625e, #919393);
+	--trait-doux: light-dark(#beb2a8, #555a5b);
+	--bois: light-dark(#93522f, #c7815b);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1e2528, #faf7f4);
+	--sur-choisi: light-dark(#f3f7f0, #1e2528);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/imperial-steam-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/imperial-steam-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/imperial-steam-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='rummikub'][data-jeu='rummikub'][data-jeu='rummikub'] {
 	--ardoise: #1e3c86;
 	--ardoise-2: #355092;
 	--cadre: #f2cf63;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='rummikub'][data-jeu='rummikub'][data-jeu='rummikub'] {
+	--ardoise: #233264;
+	--ardoise-2: #394774;
+	--cadre: #e37774;
+	--tapis: light-dark(#d8dfe4, #192346);
+	--tapis-creux: light-dark(#c6ced7, #10172e);
+	--papier: light-dark(#fdfdfe, #303959);
+	--encre: light-dark(#141d39, #fafbfc);
+	--encre-2: light-dark(#444b5d, #c2c5cf);
+	--trait: light-dark(#5e6572, #8c91a3);
+	--trait-doux: light-dark(#b1b8c2, #515974);
+	--bois: light-dark(#b93431, #e16f6c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#233264, #fafbfc);
+	--sur-choisi: light-dark(#f3f7f0, #192346);
+	--alerte: light-dark(#932214, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/rummikub-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/rummikub-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/rummikub-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='destins'][data-jeu='destins'][data-jeu='destins'] {
 	--ardoise: #4a2a86;
 	--ardoise-2: #5c3f92;
 	--cadre: #ff9f6b;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='destins'][data-jeu='destins'][data-jeu='destins'] {
+	--ardoise: #182c7b;
+	--ardoise-2: #2f4188;
+	--cadre: #c6817f;
+	--tapis: light-dark(#dbd8ff, #12215b);
+	--tapis-creux: light-dark(#c8c7f2, #0c153b);
+	--papier: light-dark(#fdfdff, #2a376b);
+	--encre: light-dark(#0d1843, #fbfaff);
+	--encre-2: light-dark(#42486c, #c1c4d6);
+	--trait: light-dark(#5f6284, #8990af);
+	--trait-doux: light-dark(#b2b2d9, #4c5784);
+	--bois: light-dark(#a63a37, #c6817f);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#182c7b, #fbfaff);
+	--sur-choisi: light-dark(#f3f7f0, #12215b);
+	--alerte: light-dark(#902113, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/destins-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/destins-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/destins-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='challengers'][data-jeu='challengers'][data-jeu='challengers'] {
 	--ardoise: #244919;
 	--ardoise-2: #3a5b30;
 	--cadre: #ffd23f;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='challengers'][data-jeu='challengers'][data-jeu='challengers'] {
+	--ardoise: #31252c;
+	--ardoise-2: #463b41;
+	--cadre: #cf6d5d;
+	--tapis: light-dark(#eaeb7b, #2e2329);
+	--tapis-creux: light-dark(#d8d773, #1e171b);
+	--papier: light-dark(#fefef8, #43393e);
+	--encre: light-dark(#20181d, #fcfdef);
+	--encre-2: light-dark(#565034, #c9c7be);
+	--trait: light-dark(#6d6b3e, #97928e);
+	--trait-doux: light-dark(#c2c168, #625a5b);
+	--bois: light-dark(#ba412d, #d47c6d);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#31252c, #fcfdef);
+	--sur-choisi: light-dark(#f3f7f0, #2e2329);
+	--alerte: light-dark(#992315, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/challengers-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/challengers-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/challengers-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='hanabi'][data-jeu='hanabi'][data-jeu='hanabi'] {
 	--ardoise: #1e1f4f;
 	--ardoise-2: #353561;
 	--cadre: #ff9a6b;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='hanabi'][data-jeu='hanabi'][data-jeu='hanabi'] {
+	--ardoise: #2d2141;
+	--ardoise-2: #423754;
+	--cadre: #04a7e2;
+	--tapis: light-dark(#caddec, #2c2040);
+	--tapis-creux: light-dark(#bacadb, #1d152a);
+	--papier: light-dark(#fafcfd, #413653);
+	--encre: light-dark(#1d152a, #f4f8fb);
+	--encre-2: light-dark(#49495a, #c2c2cc);
+	--trait: light-dark(#5f6372, #9491a2);
+	--trait-doux: light-dark(#a7b5c5, #5e566f);
+	--bois: light-dark(#036b91, #04a7e2);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2d2141, #f4f8fb);
+	--sur-choisi: light-dark(#f3f7f0, #2c2040);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/hanabi-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/hanabi-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/hanabi-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='celestia'][data-jeu='celestia'][data-jeu='celestia'] {
 	--ardoise: #213e70;
 	--ardoise-2: #37517e;
 	--cadre: #f3b562;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='celestia'][data-jeu='celestia'][data-jeu='celestia'] {
+	--ardoise: #033b52;
+	--ardoise-2: #1c4f63;
+	--cadre: #e0c233;
+	--tapis: light-dark(#d7ddd3, #022a3a);
+	--tapis-creux: light-dark(#c2cdc6, #011b26);
+	--papier: light-dark(#fdfdfd, #1b3f4e);
+	--encre: light-dark(#021e2a, #fafbfa);
+	--encre-2: light-dark(#3b4e54, #bcc7ca);
+	--trait: light-dark(#596768, #81959c);
+	--trait-doux: light-dark(#acb7b1, #405e6a);
+	--bois: light-dark(#706119, #e0c233);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#033b52, #fafbfa);
+	--sur-choisi: light-dark(#f3f7f0, #022a3a);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/celestia-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/celestia-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/celestia-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='sky-team'][data-jeu='sky-team'][data-jeu='sky-team'] {
 	--ardoise: #114463;
 	--ardoise-2: #295773;
 	--cadre: #ff8f7a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='sky-team'][data-jeu='sky-team'][data-jeu='sky-team'] {
+	--ardoise: #222142;
+	--ardoise-2: #383755;
+	--cadre: #ea4b51;
+	--tapis: light-dark(#eae6cd, #222142);
+	--tapis-creux: light-dark(#d6d2bf, #16152b);
+	--papier: light-dark(#fefefd, #383755);
+	--encre: light-dark(#16152b, #fcfcf9);
+	--encre-2: light-dark(#514f56, #c6c5cb);
+	--trait: light-dark(#6c6a68, #8f8f9e);
+	--trait-doux: light-dark(#c0bcad, #595870);
+	--bois: light-dark(#ce1b22, #ed666b);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#222142, #fcfcf9);
+	--sur-choisi: light-dark(#f3f7f0, #222142);
+	--alerte: light-dark(#992315, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/sky-team-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/sky-team-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/sky-team-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='bomb-busters'][data-jeu='bomb-busters'][data-jeu='bomb-busters'] {
 	--ardoise: #2f3440;
 	--ardoise-2: #444853;
 	--cadre: #ff6f61;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='bomb-busters'][data-jeu='bomb-busters'][data-jeu='bomb-busters'] {
+	--ardoise: #201919;
+	--ardoise-2: #363030;
+	--cadre: #de4039;
+	--tapis: light-dark(#f0f1f4, #201919);
+	--tapis-creux: light-dark(#dbdbde, #151010);
+	--papier: light-dark(#fefefe, #363030);
+	--encre: light-dark(#151010, #fdfdfe);
+	--encre-2: light-dark(#575454, #c6c4c5);
+	--trait: light-dark(#716f70, #8f8b8c);
+	--trait-doux: light-dark(#c4c4c6, #575252);
+	--bois: light-dark(#d0352e, #e66c67);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#201919, #fdfdfe);
+	--sur-choisi: light-dark(#f3f7f0, #201919);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/bomb-busters-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/bomb-busters-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/bomb-busters-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='kronologic'][data-jeu='kronologic'][data-jeu='kronologic'] {
 	--ardoise: #4b2f1a;
 	--ardoise-2: #5d4431;
 	--cadre: #e6c068;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='kronologic'][data-jeu='kronologic'][data-jeu='kronologic'] {
+	--ardoise: #870212;
+	--ardoise-2: #931b2a;
+	--cadre: #eba83c;
+	--tapis: light-dark(#ddddbd, #54010b);
+	--tapis-creux: light-dark(#d4c7ac, #370107);
+	--papier: light-dark(#fcfcfa, #651a23);
+	--encre: light-dark(#3f0109, #f8f8f2);
+	--encre-2: light-dark(#673f3b, #cfbab8);
+	--trait: light-dark(#775d53, #a88082);
+	--trait-doux: light-dark(#bdb199, #7d3f45);
+	--bois: light-dark(#7f5b20, #eba83c);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#870212, #f8f8f2);
+	--sur-choisi: light-dark(#f3f7f0, #54010b);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/kronologic-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/kronologic-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/kronologic-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='wonder-book'][data-jeu='wonder-book'][data-jeu='wonder-book'] {
 	--ardoise: #16407f;
 	--ardoise-2: #2d538c;
 	--cadre: #ffd45e;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='wonder-book'][data-jeu='wonder-book'][data-jeu='wonder-book'] {
+	--ardoise: #4a2518;
+	--ardoise-2: #5c3b2f;
+	--cadre: #f0bb08;
+	--tapis: light-dark(#f6efe0, #3d1e14);
+	--tapis-creux: light-dark(#e5dbcc, #28140d);
+	--papier: light-dark(#fffefd, #50352c);
+	--encre: light-dark(#301810, #fefdfb);
+	--encre-2: light-dark(#625248, #cec5c1);
+	--trait: light-dark(#7b6f65, #a0908a);
+	--trait-doux: light-dark(#cec4b6, #6d564e);
+	--bois: light-dark(#8b6c05, #f0bb08);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#4a2518, #fefdfb);
+	--sur-choisi: light-dark(#f3f7f0, #3d1e14);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/wonder-book-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/wonder-book-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/wonder-book-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='mr-jack'][data-jeu='mr-jack'][data-jeu='mr-jack'] {
 	--ardoise: #1f2a4a;
 	--ardoise-2: #353f5c;
 	--cadre: #f4c24d;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='mr-jack'][data-jeu='mr-jack'][data-jeu='mr-jack'] {
+	--ardoise: #1d2734;
+	--ardoise-2: #343d48;
+	--cadre: #c66e49;
+	--tapis: light-dark(#edd7be, #1d2734);
+	--tapis-creux: light-dark(#d8c5b0, #131922);
+	--papier: light-dark(#fdfaf8, #343d48);
+	--encre: light-dark(#131922, #fbf6f0);
+	--encre-2: light-dark(#4c4a49, #c3c1bf);
+	--trait: light-dark(#69625c, #919395);
+	--trait-doux: light-dark(#c1b19f, #545a62);
+	--bois: light-dark(#954f31, #cd805f);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1d2734, #faf4ed);
+	--sur-choisi: light-dark(#f3f7f0, #1d2734);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/mr-jack-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/mr-jack-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/mr-jack-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='quoridor'][data-jeu='quoridor'][data-jeu='quoridor'] {
 	--ardoise: #57381d;
 	--ardoise-2: #684c34;
 	--cadre: #e8b36a;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='quoridor'][data-jeu='quoridor'][data-jeu='quoridor'] {
+	--ardoise: #4f2003;
+	--ardoise-2: #61361c;
+	--cadre: #cc7675;
+	--tapis: light-dark(#f1efed, #421b03);
+	--tapis-creux: light-dark(#e1dad6, #2b1202);
+	--papier: light-dark(#fefefe, #55321c);
+	--encre: light-dark(#331502, #fdfdfd);
+	--encre-2: light-dark(#665145, #cec5bf);
+	--trait: light-dark(#7b6d65, #a08c80);
+	--trait-doux: light-dark(#cbc3be, #715442);
+	--bois: light-dark(#a10100, #ce7b7a);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#4f2003, #fdfdfd);
+	--sur-choisi: light-dark(#f3f7f0, #421b03);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/quoridor-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/quoridor-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/quoridor-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='caesar'][data-jeu='caesar'][data-jeu='caesar'] {
 	--ardoise: #6e1a26;
 	--ardoise-2: #7d313c;
 	--cadre: #d9b75a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='caesar'][data-jeu='caesar'][data-jeu='caesar'] {
+	--ardoise: #640439;
+	--ardoise-2: #741d4d;
+	--cadre: #ed5b43;
+	--tapis: light-dark(#f9eec6, #50032e);
+	--tapis-creux: light-dark(#ead7b8, #34021e);
+	--papier: light-dark(#fffefc, #621c43);
+	--encre: light-dark(#410325, #fefdf8);
+	--encre-2: light-dark(#764853, #d3bfc6);
+	--trait: light-dark(#876865, #a78093);
+	--trait-doux: light-dark(#d4bfa6, #7c4261);
+	--bois: light-dark(#d92508, #ee6852);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#640439, #fefdf8);
+	--sur-choisi: light-dark(#f3f7f0, #50032e);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/caesar-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/caesar-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/caesar-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='not-alone'][data-jeu='not-alone'][data-jeu='not-alone'] {
 	--ardoise: #1d2b3a;
 	--ardoise-2: #34404e;
 	--cadre: #6fd6e8;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='not-alone'][data-jeu='not-alone'][data-jeu='not-alone'] {
+	--ardoise: #111c2d;
+	--ardoise-2: #293342;
+	--cadre: #06a8dd;
+	--tapis: light-dark(#efd5d9, #111c2d);
+	--tapis-creux: light-dark(#d9c3c8, #0b121d);
+	--papier: light-dark(#fefdfd, #293342);
+	--encre: light-dark(#0b121d, #fdfafa);
+	--encre-2: light-dark(#4c4a52, #c2c3c7);
+	--trait: light-dark(#696167, #878b94);
+	--trait-doux: light-dark(#c1aeb3, #4c5460);
+	--bois: light-dark(#046c8d, #06a8dd);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#111c2d, #fdfafa);
+	--sur-choisi: light-dark(#f3f7f0, #111c2d);
+	--alerte: light-dark(#902113, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/not-alone-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/not-alone-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/not-alone-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'] {
 	--ardoise: #241a2e;
 	--ardoise-2: #3a3143;
 	--cadre: #e0605a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'] {
+	--ardoise: #1d2639;
+	--ardoise-2: #343c4d;
+	--cadre: #d26960;
+	--tapis: light-dark(#d6dbe6, #1d2639);
+	--tapis-creux: light-dark(#c4c9d5, #131925);
+	--papier: light-dark(#f9fafc, #343c4d);
+	--encre: light-dark(#131925, #f5f6f9);
+	--encre-2: light-dark(#464b56, #bcc0c8);
+	--trait: light-dark(#60646e, #8c929c);
+	--trait-doux: light-dark(#afb4bf, #525969);
+	--bois: light-dark(#bc2e21, #d77a72);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1d2639, #f1f3f7);
+	--sur-choisi: light-dark(#f3f7f0, #1d2639);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/star-wars-villainous-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/star-wars-villainous-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/star-wars-villainous-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='jenga'][data-jeu='jenga'][data-jeu='jenga'] {
 	--ardoise: #2b2b2e;
 	--ardoise-2: #404043;
 	--cadre: #e3b778;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='jenga'][data-jeu='jenga'][data-jeu='jenga'] {
+	--ardoise: #22192e;
+	--ardoise-2: #383043;
+	--cadre: #f15722;
+	--tapis: light-dark(#fee9bc, #22192e);
+	--tapis-creux: light-dark(#e8d4ae, #16101e);
+	--papier: light-dark(#fffefc, #383043);
+	--encre: light-dark(#16101e, #fffcf7);
+	--encre-2: light-dark(#5c514d, #c8c3c5);
+	--trait: light-dark(#776c5e, #918b93);
+	--trait-doux: light-dark(#d0be9c, #595260);
+	--bois: light-dark(#bc441b, #f26434);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#22192e, #fffcf7);
+	--sur-choisi: light-dark(#f3f7f0, #22192e);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/jenga-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/jenga-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/jenga-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='stacking-chairs'][data-jeu='stacking-chairs'][data-jeu='stacking-chairs'] {
 	--ardoise: #7a2424;
 	--ardoise-2: #873a3a;
 	--cadre: #ffd9a0;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='stacking-chairs'][data-jeu='stacking-chairs'][data-jeu='stacking-chairs'] {
+	--ardoise: #003176;
+	--ardoise-2: #1a4684;
+	--cadre: #eb6d5c;
+	--tapis: light-dark(#eee5dc, #002457);
+	--tapis-creux: light-dark(#d6d3d2, #001739);
+	--papier: light-dark(#fefefd, #1a3a68);
+	--encre: light-dark(#00204d, #fdfcfb);
+	--encre-2: light-dark(#40526c, #bec6d2);
+	--trait: light-dark(#626b7a, #8292ab);
+	--trait-doux: light-dark(#bebebf, #3f5a80);
+	--bois: light-dark(#c53622, #eb6957);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#003176, #fdfcfb);
+	--sur-choisi: light-dark(#f3f7f0, #002457);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/stacking-chairs-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/stacking-chairs-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/stacking-chairs-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='black-stories'][data-jeu='black-stories'][data-jeu='black-stories'] {
 	--ardoise: #17171b;
 	--ardoise-2: #2e2e32;
 	--cadre: #d85263;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='black-stories'][data-jeu='black-stories'][data-jeu='black-stories'] {
+	--ardoise: #1b1617;
+	--ardoise-2: #322d2e;
+	--cadre: #e22a4c;
+	--tapis: light-dark(#fbfafb, #1b1617);
+	--tapis-creux: light-dark(#e5e3e4, #120e0f);
+	--papier: light-dark(#ffffff, #322d2e);
+	--encre: light-dark(#120e0f, #fffeff);
+	--encre-2: light-dark(#585556, #c6c4c5);
+	--trait: light-dark(#777475, #8d8a8b);
+	--trait-doux: light-dark(#cccbcc, #545051);
+	--bois: light-dark(#dd022a, #eb677f);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1b1617, #fffeff);
+	--sur-choisi: light-dark(#f3f7f0, #1b1617);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/black-stories-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/black-stories-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/black-stories-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'] {
 	--ardoise: #483e1f;
 	--ardoise-2: #5a5135;
 	--cadre: #e29786;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'] {
+	--ardoise: #17351e;
+	--ardoise-2: #2e4935;
+	--cadre: #be817a;
+	--tapis: light-dark(#ebe9e3, #132b19);
+	--tapis-creux: light-dark(#d6d7cf, #0c1c10);
+	--papier: light-dark(#fefefe, #2b4030);
+	--encre: light-dark(#0f2214, #fdfcfc);
+	--encre-2: light-dark(#49554a, #c3c8c3);
+	--trait: light-dark(#676e66, #8a968d);
+	--trait-doux: light-dark(#bfc1ba, #4e5f52);
+	--bois: light-dark(#963428, #c0857e);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#17351e, #fdfcfc);
+	--sur-choisi: light-dark(#f3f7f0, #132b19);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/1754-la-conquete-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/1754-la-conquete-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/1754-la-conquete-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='orages-d-acier'][data-jeu='orages-d-acier'][data-jeu='orages-d-acier'] {
 	--ardoise: #3a4030;
 	--ardoise-2: #4e5345;
 	--cadre: #f0a83c;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='orages-d-acier'][data-jeu='orages-d-acier'][data-jeu='orages-d-acier'] {
+	--ardoise: #181e28;
+	--ardoise-2: #2f353e;
+	--cadre: #67abc3;
+	--tapis: light-dark(#e6dab0, #181e28);
+	--tapis-creux: light-dark(#d1c7a2, #10141a);
+	--papier: light-dark(#fdfdfa, #2f353e);
+	--encre: light-dark(#10141a, #fbf9f3);
+	--encre-2: light-dark(#4b4a43, #c2c2c0);
+	--trait: light-dark(#676455, #8a8c8e);
+	--trait-doux: light-dark(#bbb292, #51555b);
+	--bois: light-dark(#3e6775, #67abc3);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#181e28, #fbf9f3);
+	--sur-choisi: light-dark(#f3f7f0, #181e28);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/orages-d-acier-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/orages-d-acier-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/orages-d-acier-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='risk-star-wars'][data-jeu='risk-star-wars'][data-jeu='risk-star-wars'] {
 	--ardoise: #1a2238;
 	--ardoise-2: #31384c;
 	--cadre: #ffcf4a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='risk-star-wars'][data-jeu='risk-star-wars'][data-jeu='risk-star-wars'] {
+	--ardoise: #202f5e;
+	--ardoise-2: #36446e;
+	--cadre: #ff7302;
+	--tapis: light-dark(#d9dbe1, #182447);
+	--tapis-creux: light-dark(#c7cad4, #10172e);
+	--papier: light-dark(#fcfcfd, #2f3a59);
+	--encre: light-dark(#121a33, #f8f8f9);
+	--encre-2: light-dark(#454a5b, #c0c3cd);
+	--trait: light-dark(#5e626e, #8d93a4);
+	--trait-doux: light-dark(#b1b4be, #505974);
+	--bois: light-dark(#a34a01, #ff7302);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#202f5e, #f8f8f9);
+	--sur-choisi: light-dark(#f3f7f0, #182447);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/risk-star-wars-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/risk-star-wars-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/risk-star-wars-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'] {
 	--ardoise: #5f3719;
 	--ardoise-2: #6f4b30;
 	--cadre: #f0d3a0;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'] {
+	--ardoise: #43311d;
+	--ardoise-2: #564634;
+	--cadre: #cd9d4e;
+	--tapis: light-dark(#dfe6ec, #302315);
+	--tapis-creux: light-dark(#cfd4d7, #1f170e);
+	--papier: light-dark(#fdfefe, #45392c);
+	--encre: light-dark(#2c2013, #fbfcfd);
+	--encre-2: light-dark(#56504a, #c8c6c3);
+	--trait: light-dark(#6b6966, #98928b);
+	--trait-doux: light-dark(#bbbec1, #63594f);
+	--bois: light-dark(#836432, #cd9d4e);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#43311d, #fbfcfd);
+	--sur-choisi: light-dark(#f3f7f0, #302315);
+	--alerte: light-dark(#992315, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/labyrinthe-en-bois-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/labyrinthe-en-bois-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/labyrinthe-en-bois-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='pixies'][data-jeu='pixies'][data-jeu='pixies'] {
 	--ardoise: #23401f;
 	--ardoise-2: #395335;
 	--cadre: #e58fb0;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='pixies'][data-jeu='pixies'][data-jeu='pixies'] {
+	--ardoise: #2f381b;
+	--ardoise-2: #444c32;
+	--cadre: #c6828e;
+	--tapis: light-dark(#f2e7e4, #222914);
+	--tapis-creux: light-dark(#dfd6d0, #161b0d);
+	--papier: light-dark(#fefefe, #383e2c);
+	--encre: light-dark(#1f2412, #fdfcfc);
+	--encre-2: light-dark(#535447, #c6c7c2);
+	--trait: light-dark(#6e6b62, #92958a);
+	--trait-doux: light-dark(#c8c0ba, #595e4e);
+	--bois: light-dark(#a05461, #c57f8b);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2f381b, #fdfcfc);
+	--sur-choisi: light-dark(#f3f7f0, #222914);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/pixies-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/pixies-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/pixies-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='skull-king'][data-jeu='skull-king'][data-jeu='skull-king'] {
 	--ardoise: #102a3a;
 	--ardoise-2: #283f4e;
 	--cadre: #d8b04f;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='skull-king'][data-jeu='skull-king'][data-jeu='skull-king'] {
+	--ardoise: #1d0f07;
+	--ardoise-2: #342720;
+	--cadre: #e5b020;
+	--tapis: light-dark(#f0db72, #1d0f07);
+	--tapis-creux: light-dark(#dbc767, #130a05);
+	--papier: light-dark(#fefdf7, #342720);
+	--encre: light-dark(#130a05, #fdfaeb);
+	--encre-2: light-dark(#554926, #c5bfb2);
+	--trait: light-dark(#706334, #8d8579);
+	--trait-doux: light-dark(#c4b15c, #554a40);
+	--bois: light-dark(#7c5f11, #e5b020);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#1d0f07, #fdfaeb);
+	--sur-choisi: light-dark(#f3f7f0, #1d0f07);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/skull-king-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/skull-king-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/skull-king-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='skyjo'][data-jeu='skyjo'][data-jeu='skyjo'] {
 	--ardoise: #1d3a78;
 	--ardoise-2: #344e86;
 	--cadre: #f0a92b;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='skyjo'][data-jeu='skyjo'][data-jeu='skyjo'] {
+	--ardoise: #0e3d36;
+	--ardoise-2: #26504a;
+	--cadre: #04aca6;
+	--tapis: light-dark(#f6f4f2, #0a2a25);
+	--tapis-creux: light-dark(#dfe2df, #071b18);
+	--papier: light-dark(#fffefe, #233f3b);
+	--encre: light-dark(#092823, #fefefd);
+	--encre-2: light-dark(#4a5d59, #c1c9c7);
+	--trait: light-dark(#697472, #849491);
+	--trait-doux: light-dark(#c7cbc9, #475f5b);
+	--bois: light-dark(#037f7b, #04aca6);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#0e3d36, #fefefd);
+	--sur-choisi: light-dark(#f3f7f0, #0a2a25);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/skyjo-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/skyjo-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/skyjo-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='yahtzee'][data-jeu='yahtzee'][data-jeu='yahtzee'] {
 	--ardoise: #5a1526;
 	--ardoise-2: #6b2c3c;
 	--cadre: #e6b95a;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='yahtzee'][data-jeu='yahtzee'][data-jeu='yahtzee'] {
+	--ardoise: #6b1e15;
+	--ardoise-2: #7a352c;
+	--cadre: #df797e;
+	--tapis: light-dark(#eae5dc, #48140e);
+	--tapis-creux: light-dark(#ddd1c8, #2f0d09);
+	--papier: light-dark(#fefefd, #5a2c26);
+	--encre: light-dark(#43130d, #fcfcfb);
+	--encre-2: light-dark(#674842, #cfc2c0);
+	--trait: light-dark(#7c6660, #a48a87);
+	--trait-doux: light-dark(#c9bbb3, #754e49);
+	--bois: light-dark(#c40710, #de7479);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#6b1e15, #fcfcfb);
+	--sur-choisi: light-dark(#f3f7f0, #48140e);
+	--alerte: light-dark(#992315, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/yahtzee-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/yahtzee-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/yahtzee-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='space-aztecs'][data-jeu='space-aztecs'][data-jeu='space-aztecs'] {
 	--ardoise: #2a2350;
 	--ardoise-2: #3f3962;
 	--cadre: #f2a83c;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='space-aztecs'][data-jeu='space-aztecs'][data-jeu='space-aztecs'] {
+	--ardoise: #2c0911;
+	--ardoise-2: #412229;
+	--cadre: #e3853b;
+	--tapis: light-dark(#f9efd8, #2c0911);
+	--tapis-creux: light-dark(#e5d8c4, #1d060b);
+	--papier: light-dark(#fffefd, #412229);
+	--encre: light-dark(#1d060b, #fefdfa);
+	--encre-2: light-dark(#5f4c49, #cac0c0);
+	--trait: light-dark(#7a6c64, #958386);
+	--trait-doux: light-dark(#cdc0af, #61464b);
+	--bois: light-dark(#a3602a, #e3853b);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2c0911, #fefdfa);
+	--sur-choisi: light-dark(#f3f7f0, #2c0911);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/space-aztecs-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/space-aztecs-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/space-aztecs-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }
 [data-jeu='pina-coladice'][data-jeu='pina-coladice'][data-jeu='pina-coladice'] {
 	--ardoise: #0f4a4c;
 	--ardoise-2: #275c5e;
 	--cadre: #ffcf4a;
 }
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='pina-coladice'][data-jeu='pina-coladice'][data-jeu='pina-coladice'] {
+	--ardoise: #541f3e;
+	--ardoise-2: #653551;
+	--cadre: #d57471;
+	--tapis: light-dark(#f4f0e7, #40182f);
+	--tapis-creux: light-dark(#e4dbd6, #2a101f);
+	--papier: light-dark(#fefefe, #532f44);
+	--encre: light-dark(#371428, #fefdfc);
+	--encre-2: light-dark(#674f59, #cfc4c9);
+	--trait: light-dark(#7e6d72, #9f8b96);
+	--trait-doux: light-dark(#cec4c1, #705162);
+	--bois: light-dark(#b25351, #d67775);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#541f3e, #fefdfc);
+	--sur-choisi: light-dark(#f3f7f0, #40182f);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/pina-coladice-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/pina-coladice-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/pina-coladice-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
 [data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'] {
 	--ardoise: #3a2420;
 	--ardoise-2: #4e3a36;
 	--cadre: #ff9a3c;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'] {
+	--ardoise: #2e1c0b;
+	--ardoise-2: #433323;
+	--cadre: #ad6e69;
+	--tapis: light-dark(#f1efe3, #2e1c0b);
+	--tapis-creux: light-dark(#dedacd, #1e1207);
+	--papier: light-dark(#fefefe, #433323);
+	--encre: light-dark(#1e1207, #fdfdfc);
+	--encre-2: light-dark(#5d5449, #c9c5c0);
+	--trait: light-dark(#756f65, #968d84);
+	--trait-doux: light-dark(#c7c3b7, #625447);
+	--bois: light-dark(#7f1d14, #ba8580);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#2e1c0b, #fdfdfc);
+	--sur-choisi: light-dark(#f3f7f0, #2e1c0b);
+	--alerte: light-dark(#9c2415, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/les-hauts-fourneaux-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/les-hauts-fourneaux-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/les-hauts-fourneaux-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
+}
+[data-jeu='revolver-noir'][data-jeu='revolver-noir'][data-jeu='revolver-noir'] {
+	--ardoise: #23363d;
+	--ardoise-2: #394a50;
+	--cadre: #d59a5a;
+}
+@supports (color: light-dark(#000, #fff)) {
+[data-jeu='revolver-noir'][data-jeu='revolver-noir'][data-jeu='revolver-noir'] {
+	--ardoise: #131311;
+	--ardoise-2: #2b2b29;
+	--cadre: #fdfdfd;
+	--tapis: light-dark(#dadada, #131311);
+	--tapis-creux: light-dark(#c6c6c6, #0c0c0b);
+	--papier: light-dark(#fdfdfd, #2b2b29);
+	--encre: light-dark(#0c0c0b, #fafafa);
+	--encre-2: light-dark(#4a4a49, #c0c0c0);
+	--trait: light-dark(#636363, #878786);
+	--trait-doux: light-dark(#b1b1b1, #4d4d4b);
+	--bois: light-dark(#606060, #fdfdfd);
+	--sur-bois: light-dark(#ffffff, #160f08);
+	--choisi: light-dark(#131311, #fafafa);
+	--sur-choisi: light-dark(#f3f7f0, #131311);
+	--alerte: light-dark(#8c2013, #ffb3a3);
+	--focus: light-dark(#0b4fc4, #ffd28a);
+	--image: url('./visuels/revolver-noir-fond.webp');
+	--fond-ardoise: linear-gradient(color-mix(in srgb, var(--ardoise) 84%, transparent) 0 0), url('./visuels/revolver-noir-fond.webp') 50% 35% / cover;
+	--masque: none;
+	--motif-page: none;
+	--fond-page: url('./visuels/revolver-noir-fond.webp') 50% 30% / cover;
+	--masque-page: linear-gradient(to top, #000 35%, transparent);
+	--opacite-page: 0.14;
+	--haut-page: 70vh;
+}
 }

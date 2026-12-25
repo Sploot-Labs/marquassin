@@ -1,0 +1,23 @@
+import { visuels } from './emblemes.ts';
+
+const adresses = import.meta.glob<string>('../visuels/*-{logo,vignette}.webp', { eager: true, query: '?url', import: 'default' });
+
+/** Logo et vignette du jeu, ou rien : le site dessine alors son emblème. */
+export function visuelDe(jeu: string) {
+	const v = Object.hasOwn(visuels, jeu) ? visuels[jeu] : undefined;
+	const vignette = adresses[`../visuels/${jeu}-vignette.webp`];
+	if (!v || !vignette) return null;
+	const src = adresses[`../visuels/${jeu}-logo.webp`];
+	return {
+		vignette,
+		credit: v.credit,
+		logo: src && v.logo ? { src, largeur: v.logo[0], hauteur: v.logo[1], clair: v.clair } : null
+	};
+}
+
+/** Prévient si une image manque, hors ligne par exemple. Pas d'attribut onerror : la politique de sécurité le refuse. */
+export const siAbsente = (faire: () => void) => (img: HTMLImageElement) => {
+	if (img.complete && !img.naturalWidth && img.loading !== 'lazy') faire();
+	img.addEventListener('error', faire);
+	return () => img.removeEventListener('error', faire);
+};

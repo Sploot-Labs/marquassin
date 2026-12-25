@@ -55,6 +55,7 @@
 	$effect(() => {
 		if (!ambiance) return;
 		local('ambiance', ambiance);
+		local('jeu', idJeu ?? '');
 		return poserAmbiance(ambiance, idJeu);
 	});
 
