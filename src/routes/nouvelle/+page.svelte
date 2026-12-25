@@ -3,7 +3,8 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { app, messages } from '#lib/etat/app.svelte.ts';
-	import { apparence, chargerFeuille, lancer, nomPartage, nouveauJoueur } from '#lib/etat/outils.ts';
+	import { apparence, chargerFeuille, lancer, nomPartage, nouveauJoueur, poserAmbiance } from '#lib/etat/outils.ts';
+	import { ambianceDe } from '#lib/jeux/index.ts';
 	import { creerPartie, nouvelId } from '#lib/moteur/partie.ts';
 	import type { Feuille, Joueur, Partage, Participant } from '#lib/moteur/types.ts';
 	import Icone from '#lib/composants/Icone.svelte';
@@ -47,6 +48,8 @@
 			introuvable = !feuille;
 		}
 	});
+
+	$effect(() => (feuille ? poserAmbiance(ambianceDe(feuille)) : undefined));
 
 	const partage = $derived<Partage>(
 		ouPartager === 'appareil'
@@ -169,8 +172,11 @@
 		<div><a class="btn principal" href={resolve('/')}>Voir les jeux</a></div>
 	</div>
 {:else}
-	<div class="pile">
-		<h1>{feuille?.nom ?? 'Nouvelle partie'}</h1>
+	<div class="pile ecran">
+		<div class="titre-jeu">
+			<span class="vignette">{#if feuille}<Icone nom={feuille.symbole} />{/if}</span>
+			<h1>{feuille?.nom ?? 'Nouvelle partie'}</h1>
+		</div>
 
 		{#if app.compte}
 			<div class="champ partage">
@@ -183,7 +189,8 @@
 			</div>
 		{/if}
 
-		<fieldset class="pile serre">
+		<div class="pile">
+		<fieldset>
 			<legend><h2>Qui joue ?</h2></legend>
 			{#if proposes.length}
 				<ul class="joueurs">
@@ -222,6 +229,7 @@
 			<button class="btn" type="submit"><Icone nom="plus" /> Ajouter</button>
 			{#if erreurNom}<p id="erreur-nom" class="erreur" role="alert">{erreurNom}</p>{/if}
 		</form>
+		</div>
 
 		{#if selection.length > 1 && feuille}
 			<section class="pile serre" aria-labelledby="ordre">
@@ -263,7 +271,7 @@
 		{/if}
 
 		{#if feuille?.remarques?.length || feuille?.source}
-			<details class="papier">
+			<details class="papier plie">
 				<summary>À savoir sur ce décompte</summary>
 				<div class="pile serre">
 					{#each feuille.remarques ?? [] as r (r)}<p>{r}</p>{/each}
@@ -289,6 +297,12 @@
 {/if}
 
 <style>
+	.titre-jeu {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: calc(var(--groupe) - var(--large));
+	}
 	.joueurs {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
@@ -348,8 +362,8 @@
 	.depart {
 		position: sticky;
 		bottom: calc(var(--barre) + env(safe-area-inset-bottom));
-		padding-block: 0.5rem;
-		background: var(--tapis);
+		padding-block: 0.75rem;
+		background: linear-gradient(transparent, var(--tapis) 0.75rem);
 	}
 	.depart .btn {
 		width: 100%;

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { catalogue, entree, normaliser, type EntreeCatalogue } from '#lib/jeux/index.ts';
+	import { ambianceDe, catalogue, entree, normaliser, type EntreeCatalogue } from '#lib/jeux/index.ts';
 	import { app, ecouterDocuments, local } from '#lib/etat/app.svelte.ts';
 	import { rejouerPartie } from '#lib/etat/outils.ts';
 	import { nomManche } from '#lib/moteur/partie.ts';
@@ -59,13 +59,13 @@
 
 <svelte:head><title>Jouer, Ardoise</title></svelte:head>
 
-<div class="pile page">
+<div class="pile ecran">
 	<h1>À quoi jouez-vous ?</h1>
 
 	<div class="reprendre">
 		{#if enCours[0]}
 			{const p = $derived(enCours[0])}
-			<a class="ardoise" href={resolve(`/partie?id=${p.id}`)}>
+			<a class="ardoise" data-ambiance={ambianceDe(p.feuille)} href={resolve(`/partie?id=${p.id}`)}>
 				<span class="texte">
 					<strong>Reprendre {p.feuille.nom}</strong>
 					<span class="une-ligne">{noms(p)}</span>
@@ -142,10 +142,6 @@
 		display: block;
 		height: 100%;
 		padding: 0.75rem 1rem;
-		background: var(--ardoise);
-		color: var(--craie);
-		border: 0.5rem solid var(--cadre);
-		border-radius: 0.625rem;
 		text-decoration: none;
 	}
 	.ardoise:hover strong {
@@ -180,16 +176,20 @@
 	}
 	.reprendre:empty,
 	.rejouer:empty {
-		margin-bottom: -1rem;
+		display: none;
 	}
 	:global([data-accueil~='reprise']) .reprendre:empty,
 	:global([data-accueil~='rejouer']) .rejouer:empty {
-		margin-bottom: 0;
+		display: block;
+	}
+	/* Reprendre et rejouer vont ensemble. */
+	.reprendre:not(:empty) + .rejouer {
+		margin-top: calc(var(--groupe) - var(--large));
 	}
 	.filtres {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto);
-		gap: 0.75rem;
+		gap: var(--groupe) 0.75rem;
 	}
 	.tri {
 		grid-column: 1 / -1;

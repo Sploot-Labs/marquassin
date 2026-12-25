@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "jeux": "node outils/catalogue.ts",
+    "jeux": "node outils/ambiances.ts && node outils/catalogue.ts",
     "prebuild": "npm run jeux",
     "build": "vite build",
     "preview": "node serveur/index.ts",

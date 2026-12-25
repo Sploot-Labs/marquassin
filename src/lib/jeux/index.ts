@@ -5,6 +5,7 @@ export interface EntreeCatalogue {
 	id: string;
 	nom: string;
 	symbole: string;
+	ambiance?: string;
 	motsCles: string[];
 	joueurs: { min: number; max: number };
 	mode: ModeJeu;
@@ -21,8 +22,13 @@ export async function chargerJeu(id: string): Promise<Feuille | null> {
 }
 
 export function entree(f: Feuille): EntreeCatalogue {
-	const { id, nom, symbole, joueurs, mode, gagnant, manches } = f;
-	return { id, nom, symbole, joueurs, mode, gagnant, manches, motsCles: f.motsCles ?? [] };
+	const { id, nom, symbole, ambiance, joueurs, mode, gagnant, manches } = f;
+	return { id, nom, symbole, ambiance, joueurs, mode, gagnant, manches, motsCles: f.motsCles ?? [] };
+}
+
+/** Les parties commencées avant les ambiances prennent celle du jeu au catalogue. */
+export function ambianceDe(f: Pick<Feuille, 'id' | 'ambiance'>): string {
+	return f.ambiance ?? catalogue.find((j) => j.id === f.id)?.ambiance ?? 'table';
 }
 
 export function normaliser(texte: string): string {

@@ -1,5 +1,5 @@
 {
-  "format": 1, "id": "yahtzee", "version": 1, "nom": "Yahtzee", "symbole": "de",
+  "format": 1, "id": "yahtzee", "version": 1, "nom": "Yahtzee", "symbole": "de", "ambiance": "salon",
   "motsCles": ["dés", "yams", "yam's", "hasbro", "combinaisons"],
   "joueurs": { "min": 2, "max": 10 }, "mode": "individuel", "manches": 1, "gagnant": "plus-haut",
   "champs": [

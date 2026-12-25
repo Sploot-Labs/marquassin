@@ -134,7 +134,7 @@
 </script>
 
 <svelte:head><title>{detail ? `Groupe ${detail.groupe.nom}` : 'Groupes'}, Ardoise</title></svelte:head>
-<div class="pile large">
+<div class="pile ecran large">
 	<h1>Groupes</h1>
 	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 

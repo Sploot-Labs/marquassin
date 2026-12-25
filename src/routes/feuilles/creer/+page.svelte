@@ -3,8 +3,9 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { app, messages } from '#lib/etat/app.svelte.ts';
-	import { nomPartage } from '#lib/etat/outils.ts';
+	import { nomPartage, poserAmbiance } from '#lib/etat/outils.ts';
 	import { categorieVide, modeleVide, verifierModele, versFeuille, type ErreurModele } from '#lib/moteur/createur.ts';
+	import ambiances from '#lib/ambiances.json';
 	import { calculer, type Manche } from '#lib/moteur/calcul.ts';
 	import { creerPartie, nouvelId, saisir } from '#lib/moteur/partie.ts';
 	import type { FeuillePerso, ModeleCreateur, Partage, Partie } from '#lib/moteur/types.ts';
@@ -31,6 +32,8 @@
 		m = structuredClone(origine.feuille.createur);
 		ou = origine.partage.type === 'groupe' ? origine.partage.id : origine.partage.type;
 	});
+	/* Le choix se voit tout de suite, sur la page entière. */
+	$effect(() => poserAmbiance(m.ambiance ?? 'table'));
 	const err = (champ: string) => erreurs.find((e) => e.champ === champ)?.message;
 
 	/* Essai en direct : la même saisie et le même calcul que dans une partie. */
@@ -120,6 +123,14 @@
 				<input id="nom" bind:value={m.nom} maxlength="60" autocomplete="off" aria-invalid={err('nom') ? 'true' : undefined} aria-describedby={err('nom') ? 'e-nom' : undefined} />
 				{@render erreur('nom')}
 			</div>
+			<fieldset>
+				<legend>Ambiance</legend>
+				<div class="rang">
+					{#each Object.entries(ambiances) as [v, a] (v)}
+						<label class="bascule"><input type="radio" name="ambiance" checked={(m.ambiance ?? 'table') === v} onchange={() => (m.ambiance = v)} /><span><i class="pastille" data-ambiance={v}></i>{a.nom}</span></label>
+					{/each}
+				</div>
+			</fieldset>
 			<div class="deux">
 				<div class="champ">
 					<label for="min">Joueurs, au moins</label>
@@ -277,7 +288,14 @@
 	}
 	legend {
 		font-weight: 650;
-		padding-bottom: 0.25rem;
+	}
+	.pastille {
+		width: 1.25rem;
+		height: 1.25rem;
+		flex: none;
+		background: linear-gradient(135deg, var(--ardoise) 50%, var(--cadre) 50%);
+		border: 1px solid currentColor;
+		border-radius: 0.2rem;
 	}
 	label.coche {
 		font-weight: 400;

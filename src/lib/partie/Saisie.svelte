@@ -270,7 +270,7 @@
 
 <style>
 	section {
-		padding-block: 0.25rem;
+		padding: 0.25rem 0.75rem;
 	}
 	section h2 {
 		padding-top: 0.75rem;
@@ -280,7 +280,7 @@
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 0.25rem 0.75rem;
 		align-items: center;
-		padding-block: 0.4rem;
+		padding-block: 0.625rem;
 	}
 	.ligne + .ligne {
 		border-top: 1px solid var(--trait-doux);
@@ -372,12 +372,10 @@
 	}
 	.compteur {
 		display: grid;
-		grid-template-columns: minmax(44px, 3.25rem) minmax(0, auto) minmax(44px, 3.25rem);
+		grid-template-columns: minmax(44px, 3.25rem) minmax(2.75rem, auto) minmax(44px, 3.25rem);
+		column-gap: 0.25rem;
 		align-items: center;
 		text-align: center;
-	}
-	.compteur .valeur {
-		min-width: min(2.75rem, 100%);
 	}
 	.compteur .btn {
 		min-width: 44px;
@@ -415,9 +413,11 @@
 	}
 	.calculs {
 		margin: 0;
-		padding: 0 1rem;
+		padding: 0.625rem 0.75rem;
+		background: var(--tapis-creux);
+		border-radius: 0.375rem;
 		display: grid;
-		gap: 0.25rem;
+		gap: 0.375rem;
 	}
 	.calculs div {
 		display: flex;
@@ -433,8 +433,7 @@
 			padding-inline: 0.5rem;
 		}
 		.compteur {
-			justify-self: start;
-			max-width: 100%;
+			grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
 		}
 		.paire,
 		.ligne {

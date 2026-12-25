@@ -34,6 +34,13 @@ describe('créateur de feuille', () => {
 		);
 		expect(calculer(p).participants.map((x) => x.total)).toEqual([12 - 6 + 10 + 10, -2]);
 	});
+	it("transmet l'ambiance, et une ambiance inconnue ne casse rien", () => {
+		expect(versFeuille(modele(), 'x', 1).ambiance).toBeUndefined();
+		const f = versFeuille(modele({ ambiance: 'futur' }), 'x', 1);
+		expect(f.ambiance).toBe('futur');
+		expect(lireFeuille(f)).toMatchObject({ ok: true });
+		expect(lireFeuille({ ...f, ambiance: "x'] { }" })).toMatchObject({ ok: false });
+	});
 	it('en une seule manche, tout se compte ensemble', () => {
 		const f = versFeuille(modele({ manches: 1, seuil: 50 }), 'x', 1);
 		expect(f.final).toBeUndefined();

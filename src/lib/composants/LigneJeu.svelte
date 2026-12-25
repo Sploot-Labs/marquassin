@@ -15,7 +15,7 @@
 
 <li>
 	<a href={resolve(`/nouvelle?jeu=${jeu.id}`)}>
-		<span class="dessin"><Icone nom={jeu.symbole} /></span>
+		<span class="vignette" data-ambiance={jeu.ambiance ?? 'table'}><Icone nom={jeu.symbole} /></span>
 		<span><strong>{jeu.nom}</strong><span class="discret">{joueurs}</span></span>
 	</a>
 	<button
@@ -55,16 +55,6 @@
 		display: grid;
 		min-width: 0;
 		line-height: 1.25;
-	}
-	.dessin {
-		display: grid;
-		place-items: center;
-		flex: none;
-		width: 3rem;
-		height: 3rem;
-		background: var(--ardoise);
-		color: var(--craie);
-		border-radius: 0.25rem;
 	}
 	button {
 		flex: none;

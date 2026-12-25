@@ -60,6 +60,23 @@ for (const colorScheme of ['light', 'dark'] as const) {
 	});
 }
 
+for (const colorScheme of ['light', 'dark'] as const)
+	test(`axe, ambiances, ${colorScheme}`, async ({ page }) => {
+		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+		for (const [jeu, ambiance] of [['pixies', 'sous-bois'], ['skyjo', 'mosaique'], ['7-wonders', 'antiquite'], ['skull-king', 'haute-mer']] as const) {
+			await demarrer(page, jeu, ['A', 'B', 'C'].map((x) => `${x} ${jeu}`));
+			await expect(page.locator('html')).toHaveAttribute('data-ambiance', ambiance);
+			await controler(page, jeu);
+			await sansDebordement(page);
+		}
+		/* Rechargée, la partie garde ses couleurs. Ailleurs, la table neutre revient. */
+		await page.reload();
+		await expect(page.locator('html')).toHaveAttribute('data-ambiance', 'haute-mer');
+		await page.getByRole('link', { name: /Quitter la partie/ }).click();
+		await expect(page.locator('html')).not.toHaveAttribute('data-ambiance');
+		await controler(page, 'accueil, partie à reprendre');
+	});
+
 /** Avance avec Tab jusqu'à l'élément voulu, et vérifie que le focus se voit. */
 async function atteindre(page: Page, nom: string | RegExp) {
 	for (let i = 0; i < 80; i++) {

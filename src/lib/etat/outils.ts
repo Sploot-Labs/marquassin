@@ -43,6 +43,16 @@ export async function chargerFeuille(id: string): Promise<Feuille | null> {
 	return (await (await app.depot()).lire('feuille', id))?.feuille ?? null;
 }
 
+let pose = 0;
+/** Habille toute la page, fenêtres comprises. Rend de quoi l'enlever, sauf si un autre écran a pris la suite. */
+export function poserAmbiance(nom: string): () => void {
+	const moi = ++pose;
+	document.documentElement.dataset.ambiance = nom;
+	return () => {
+		if (moi === pose) delete document.documentElement.dataset.ambiance;
+	};
+}
+
 export async function lancer(partie: Partie) {
 	const depot = await app.depot();
 	await depot.enregistrer('partie', partie);

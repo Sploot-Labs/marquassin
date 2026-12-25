@@ -2,8 +2,9 @@
 	import { onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { app, ecouterDocuments, messages } from '#lib/etat/app.svelte.ts';
-	import { copier, rejouerPartie } from '#lib/etat/outils.ts';
+	import { app, ecouterDocuments, local, messages } from '#lib/etat/app.svelte.ts';
+	import { copier, poserAmbiance, rejouerPartie } from '#lib/etat/outils.ts';
+	import { ambianceDe } from '#lib/jeux/index.ts';
 	import { calculer, type Manche } from '#lib/moteur/calcul.ts';
 	import {
 		ajouterManche,
@@ -47,6 +48,13 @@
 	const voisin = $derived(
 		suite && 'participant' in suite ? partie?.participants.find((p) => p.id === suite.participant) : null
 	);
+
+	const ambiance = $derived(partie ? ambianceDe(partie.feuille) : etat === 'absente' ? 'table' : null);
+	$effect(() => {
+		if (!ambiance) return;
+		local('ambiance', ambiance);
+		return poserAmbiance(ambiance);
+	});
 
 	const id = () => new URL(location.href).searchParams.get('id') ?? '';
 
@@ -237,7 +245,7 @@
 	{/if}
 
 	{#if finie}
-		<div class="fin pile">
+		<div class="fin pile ecran">
 			<Resultat partie={p} resultats={r} />
 			<div class="rang actions">
 				<button class="btn principal" type="button" onclick={() => rejouerPartie(p)}>Rejouer avec les mêmes joueurs</button>
@@ -270,7 +278,7 @@
 				{/if}
 			</div>
 
-			<div class="saisie pile serre">
+			<div class="saisie pile">
 				{#if p.participants.length > 1}
 					<ul class="ratelier" aria-label="Choisir un joueur">
 						{#each r.participants.filter((x) => !x.participant.retire) as x (x.participant.id)}
@@ -338,7 +346,7 @@
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
 		gap: 0.25rem;
-		padding: env(safe-area-inset-top) 0.5rem 0;
+		padding: calc(0.25rem + env(safe-area-inset-top)) calc(var(--gouttiere) - 0.75rem) 0.25rem;
 	}
 	.tete .btn {
 		color: var(--encre);
@@ -353,7 +361,7 @@
 		margin: 0.5rem;
 	}
 	.fin {
-		padding: 0.5rem 0.75rem 2rem;
+		padding: 0.5rem var(--gouttiere) 2rem;
 		max-width: 60rem;
 		margin-inline: auto;
 	}
@@ -372,8 +380,8 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
-		gap: 0.5rem;
-		padding: 0 0.5rem calc(var(--barre) + 1.5rem + env(safe-area-inset-bottom));
+		gap: 0.75rem;
+		padding: 0 var(--gouttiere) calc(var(--barre) + 1.5rem + env(safe-area-inset-bottom));
 	}
 	.ardoise {
 		position: sticky;
@@ -381,13 +389,9 @@
 		z-index: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
-		gap: 0 0.75rem;
+		gap: 0.5rem 0.75rem;
 		align-items: center;
-		padding: 0.4rem 0.75rem;
-		background: var(--ardoise);
-		color: var(--craie);
-		border: 0.5rem solid var(--cadre);
-		border-radius: 0.625rem;
+		padding: 0.625rem 0.75rem;
 	}
 	.ardoise h2 {
 		display: flex;
@@ -439,14 +443,10 @@
 		padding-inline: 0.5rem;
 		max-width: 100%;
 	}
-	.ardoise :focus-visible {
-		outline-color: var(--focus-ardoise);
-	}
-
 	.ratelier {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
-		gap: 0.25rem;
+		gap: 0.375rem;
 	}
 	.ratelier button {
 		width: 100%;
@@ -467,6 +467,10 @@
 		background: var(--papier);
 		border-color: var(--encre);
 		box-shadow: inset 0 -0.25rem 0 var(--cadre);
+	}
+	/* Le texte du bouton s'aligne sur celui des plaques. */
+	.saisie .btn.nu {
+		padding-inline: calc(0.75rem - 2px);
 	}
 	.petit-nom {
 		grid-column: 1 / -1;
@@ -543,12 +547,11 @@
 			column-gap: 1.5rem;
 			max-width: 90rem;
 			margin-inline: auto;
-			padding-inline: 1.5rem;
 		}
 		.tete {
 			max-width: 90rem;
 			margin-inline: auto;
-			padding-inline: 1rem;
+			padding-inline: calc(var(--gouttiere) - 0.75rem);
 		}
 		.grille {
 			grid-area: 1 / 2 / span 2;

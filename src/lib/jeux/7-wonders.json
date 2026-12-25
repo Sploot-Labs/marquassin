@@ -1,5 +1,5 @@
 {
-  "format": 1, "id": "7-wonders", "version": 1, "nom": "7 Wonders (première édition)", "symbole": "temple",
+  "format": 1, "id": "7-wonders", "version": 1, "nom": "7 Wonders (première édition)", "symbole": "temple", "ambiance": "antiquite",
   "motsCles": ["cartes", "civilisation", "repos production", "merveille", "seven"],
   "joueurs": { "min": 3, "max": 7 }, "mode": "individuel", "manches": 1, "gagnant": "plus-haut",
   "departage": [{ "libelle": "Trésor", "valeur": "pieces", "sens": "plus-haut" }],

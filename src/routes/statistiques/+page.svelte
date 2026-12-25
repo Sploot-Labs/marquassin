@@ -31,7 +31,7 @@
 </script>
 
 <svelte:head><title>Statistiques, Ardoise</title></svelte:head>
-<div class="pile">
+<div class="pile ecran">
 	<h1>Statistiques</h1>
 	{#if tout.parties}
 		<div class="rang">

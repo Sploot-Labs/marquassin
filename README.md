@@ -33,6 +33,10 @@ Une feuille décrit ses champs (`nombre`, `compteur`, `cases`, `case`, `choix`),
 
 Le créateur du site produit exactement ce format.
 
+## Ambiances
+
+Chaque feuille peut citer une ambiance : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer` ou `antiquite`. Elles sont décrites dans `src/lib/ambiances.json` (couleurs claires et sombres, motif, forme du cadre) et proposées aussi dans le créateur. `npm run jeux` écrit la feuille de style et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours. Les motifs sont des dessins originaux, sans rien reprendre des éditeurs. Ils disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
+
 ## Jeux fournis
 
 Le décompte a été vérifié dans les livrets, dont l'adresse figure dans chaque fichier et sous « À savoir sur ce décompte ».

@@ -102,6 +102,7 @@ const adresse = v.pipe(v.string(), v.maxLength(500), v.regex(/^https:\/\//, 'Adr
 
 const modeleCreateur = v.strictObject({
 	nom: nom(60),
+	ambiance: v.optional(identifiant),
 	min: entier(1, 20),
 	max: entier(1, 20),
 	mode,
@@ -184,6 +185,7 @@ export const schemaFeuille = v.pipe(
 		nom: nom(60),
 		motsCles: v.optional(liste(texte(40), 0, 20)),
 		symbole: identifiant,
+		ambiance: v.optional(identifiant),
 		joueurs: v.strictObject({ min: entier(1, 20), max: entier(1, 20) }),
 		mode,
 		manches: v.nullable(entier(1, 100)),

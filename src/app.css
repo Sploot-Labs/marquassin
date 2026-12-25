@@ -1,3 +1,4 @@
+@import './ambiances.css';
 @font-face {
 	font-family: 'Sansita';
 	src: url('./polices/sansita-700.woff2') format('woff2');
@@ -12,72 +13,22 @@
 }
 
 /* Feutrine, papier, ardoise, craie, bois : les matières de la table. */
-:root {
-	color-scheme: light;
-	--tapis: #d5e0d3;
-	--tapis-creux: #c3d2c2;
-	--papier: #fcfdf9;
-	--encre: #17262b;
-	--encre-2: #3f5156;
-	--trait: #5f7269;
-	--trait-doux: #b4c3b6;
-	--ardoise: #23363d;
-	--ardoise-2: #31484f;
-	--craie: #f3f7f0;
-	--craie-2: #bccdc9;
-	--cadre: #b9793a;
-	--bois: #84480f;
-	--sur-bois: #ffffff;
-	--choisi: #23363d;
-	--sur-choisi: #f3f7f0;
-	--alerte: #9c2415;
-	--focus: #0b4fc4;
-	--focus-ardoise: #ffd28a;
 
+:root {
 	--texte: 'Atkinson', 'Segoe UI', system-ui, sans-serif;
 	--titre: 'Sansita', 'Trebuchet MS', var(--texte);
 	--geste: 3rem;
 	--barre: 4.25rem;
+	/* Une seule échelle d'espaces. Proche : dans un groupe. Large : entre deux parties. */
+	--proche: 0.5rem;
+	--groupe: 1rem;
+	--large: 2rem;
+	--gouttiere: 1rem;
 }
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme='clair']) {
-		color-scheme: dark;
-		--tapis: #12302a;
-		--tapis-creux: #0c241f;
-		--papier: #1c4138;
-		--encre: #eef4eb;
-		--encre-2: #bed0c6;
-		--trait: #86a398;
-		--trait-doux: #38604f;
-		--ardoise: #0d1a1e;
-		--ardoise-2: #22363c;
-		--cadre: #8f5c2b;
-		--bois: #e9b06a;
-		--sur-bois: #221405;
-		--choisi: #eef4eb;
-		--sur-choisi: #12302a;
-		--alerte: #ffb3a3;
-		--focus: #ffd28a;
+@media (min-width: 48rem) {
+	:root {
+		--gouttiere: 1.5rem;
 	}
-}
-:root[data-theme='sombre'] {
-	color-scheme: dark;
-	--tapis: #12302a;
-	--tapis-creux: #0c241f;
-	--papier: #1c4138;
-	--encre: #eef4eb;
-	--encre-2: #bed0c6;
-	--trait: #86a398;
-	--trait-doux: #38604f;
-	--ardoise: #0d1a1e;
-	--ardoise-2: #22363c;
-	--cadre: #8f5c2b;
-	--bois: #e9b06a;
-	--sur-bois: #221405;
-	--choisi: #eef4eb;
-	--sur-choisi: #12302a;
-	--alerte: #ffb3a3;
-	--focus: #ffd28a;
 }
 
 *,
@@ -97,6 +48,49 @@ html {
 body {
 	margin: 0;
 	overflow-wrap: break-word;
+}
+/* Le motif du jeu, à peine plus sombre que le tapis : le texte posé dessus reste lisible. */
+[data-ambiance] body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: var(--tapis-creux);
+	mask: var(--motif) 50% 0 / var(--motif-taille);
+	pointer-events: none;
+}
+/* L'ardoise : cadre et motif suivent l'ambiance, les lettres restent à la craie. */
+.ardoise {
+	position: relative;
+	isolation: isolate;
+	background: var(--ardoise);
+	color: var(--craie);
+	border: 0.5rem solid var(--cadre);
+	border-radius: var(--rayon);
+}
+.ardoise::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--ardoise-2);
+	mask: var(--motif) 100% 0 / var(--motif-taille);
+	pointer-events: none;
+}
+.ardoise :focus-visible {
+	outline-color: var(--focus-ardoise);
+}
+/* Vignette d'un jeu, dans ses propres couleurs. */
+.vignette {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	background: var(--ardoise);
+	color: var(--craie);
+	border-bottom: 0.25rem solid var(--cadre);
+	border-radius: 0.25rem;
 }
 .racine {
 	display: contents;
@@ -163,7 +157,7 @@ fieldset {
 	min-width: 0;
 }
 legend {
-	padding: 0;
+	padding: 0 0 var(--proche);
 }
 
 .sr {
@@ -179,15 +173,25 @@ legend {
 }
 .pile {
 	display: grid;
-	gap: 1rem;
+	gap: var(--groupe);
 	align-content: start;
 	min-width: 0;
 }
 .pile > * {
 	min-width: 0;
 }
+.pile > h2:not(:first-child) {
+	margin-top: var(--proche);
+}
 .serre {
-	gap: 0.5rem;
+	gap: var(--proche);
+}
+/* Entre les grandes parties d'un écran. */
+.ecran {
+	gap: var(--large);
+}
+.ecran > h1 {
+	margin-bottom: calc(var(--groupe) - var(--large));
 }
 .rang {
 	display: flex;
@@ -206,6 +210,13 @@ legend {
 	background: var(--papier);
 	border-radius: 0.375rem;
 	padding: 1rem;
+}
+
+details.papier {
+	padding-block: 0.25rem;
+}
+details.papier[open] {
+	padding-bottom: 1rem;
 }
 
 .btn {
@@ -347,17 +358,23 @@ legend {
 		scroll-behavior: auto !important;
 	}
 }
+@media (prefers-contrast: more), (forced-colors: active), print {
+	body::before,
+	.ardoise::before {
+		display: none;
+	}
+}
 @media (forced-colors: active) {
 	.bascule input:checked + span {
 		outline: 3px solid Highlight;
 	}
 }
 @media print {
-	:root,
-	:root[data-theme] {
-		--tapis: #fff;
-		--papier: #fff;
-		--encre: #000;
-		--encre-2: #333;
+	/* Le papier est blanc, quelle que soit l'ambiance. */
+	:root {
+		--tapis: #fff !important;
+		--papier: #fff !important;
+		--encre: #000 !important;
+		--encre-2: #333 !important;
 	}
 }

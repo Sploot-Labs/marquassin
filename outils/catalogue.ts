@@ -11,6 +11,8 @@ const exemples = JSON.parse(
 	readFileSync(join(import.meta.dirname, '../tests/unitaires/exemples.json'), 'utf8')
 ) as Record<string, unknown[]>;
 
+const ambiances = JSON.parse(readFileSync(join(dossier, '../ambiances.json'), 'utf8')) as object;
+
 const index = readdirSync(dossier)
 	.filter((f) => f.endsWith('.json'))
 	.map((fichier) => {
@@ -20,10 +22,12 @@ const index = readdirSync(dossier)
 		if (`${f.id}.json` !== fichier) throw new Error(`${fichier} : l'identifiant doit suivre le nom`);
 		if (!f.source && !f.id.startsWith('feuille-libre')) throw new Error(`${fichier} : source absente`);
 		if (!exemples[f.id]?.length) throw new Error(`${fichier} : aucun exemple dans exemples.json`);
+		if (f.ambiance && !(f.ambiance in ambiances)) throw new Error(`${fichier} : ambiance inconnue`);
 		return {
 			id: f.id,
 			nom: f.nom,
 			symbole: f.symbole,
+			ambiance: f.ambiance,
 			motsCles: f.motsCles ?? [],
 			joueurs: f.joueurs,
 			mode: f.mode,

@@ -5,6 +5,9 @@
 		var h = document.documentElement;
 		var t = localStorage.getItem('theme');
 		if (t === 'clair' || t === 'sombre') h.dataset.theme = t;
+		/* Une partie rechargée retrouve ses couleurs sans clignoter. */
+		if (/\/partie\/?$/.test(location.pathname))
+			h.dataset.ambiance = localStorage.getItem('ambiance') || 'table';
 		h.dataset.accueil = localStorage.getItem('accueil') || '';
 	} catch (e) {
 		/* Stockage bloqué : le thème du système s'applique. */

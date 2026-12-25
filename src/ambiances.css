@@ -1,0 +1,442 @@
+/* Fichier produit par « npm run jeux » depuis lib/ambiances.json. Ne pas modifier à la main. */
+:root,
+[data-ambiance='table'] {
+	color-scheme: light;
+	--rayon: 0.625rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 6l6-6M0 18L18 0M6 24L24 6M18 24l6-6'/%3E%3C/svg%3E");
+	--motif-taille: 24px;
+	--tapis: #d5e0d3;
+	--tapis-creux: #c3d2c2;
+	--papier: #fcfdf9;
+	--encre: #17262b;
+	--encre-2: #3f5156;
+	--trait: #5f7269;
+	--trait-doux: #b4c3b6;
+	--ardoise: #23363d;
+	--ardoise-2: #31484f;
+	--craie: #f3f7f0;
+	--craie-2: #bccdc9;
+	--cadre: #b9793a;
+	--bois: #84480f;
+	--sur-bois: #ffffff;
+	--choisi: #23363d;
+	--sur-choisi: #f3f7f0;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair']),
+:root:not([data-theme='clair'])[data-ambiance='table'],
+:root:not([data-theme='clair']) [data-ambiance='table'] {
+	color-scheme: dark;
+	--tapis: #12302a;
+	--tapis-creux: #0c241f;
+	--papier: #1c4138;
+	--encre: #eef4eb;
+	--encre-2: #bed0c6;
+	--trait: #86a398;
+	--trait-doux: #38604f;
+	--ardoise: #0d1a1e;
+	--ardoise-2: #22363c;
+	--craie: #f3f7f0;
+	--craie-2: #bccdc9;
+	--cadre: #8f5c2b;
+	--bois: #e9b06a;
+	--sur-bois: #221405;
+	--choisi: #eef4eb;
+	--sur-choisi: #12302a;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'],
+:root[data-theme='sombre'][data-ambiance='table'],
+:root[data-theme='sombre'] [data-ambiance='table'] {
+	color-scheme: dark;
+	--tapis: #12302a;
+	--tapis-creux: #0c241f;
+	--papier: #1c4138;
+	--encre: #eef4eb;
+	--encre-2: #bed0c6;
+	--trait: #86a398;
+	--trait-doux: #38604f;
+	--ardoise: #0d1a1e;
+	--ardoise-2: #22363c;
+	--craie: #f3f7f0;
+	--craie-2: #bccdc9;
+	--cadre: #8f5c2b;
+	--bois: #e9b06a;
+	--sur-bois: #221405;
+	--choisi: #eef4eb;
+	--sur-choisi: #12302a;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='sous-bois'] {
+	color-scheme: light;
+	--rayon: 1.75rem 0.5rem 1.75rem 0.5rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 40C14 22 25 12 42 11c0 17-9 29-28 29zM14 40l17-18M84 58c0 17-10 27-27 28 0-17 9-28 27-28zM57 86l16-17'/%3E%3Ccircle cx='74' cy='26' r='3.500'/%3E%3Ccircle cx='24' cy='70' r='3.500'/%3E%3Ccircle cx='34' cy='79' r='2'/%3E%3C/svg%3E");
+	--motif-taille: 96px;
+	--tapis: #dfe6b8;
+	--tapis-creux: #cdd79f;
+	--papier: #fdfef3;
+	--encre: #1d2a16;
+	--encre-2: #435031;
+	--trait: #687646;
+	--trait-doux: #c2cc9b;
+	--ardoise: #23401f;
+	--ardoise-2: #31532b;
+	--craie: #f6fae6;
+	--craie-2: #c9dcae;
+	--cadre: #8a9a2f;
+	--bois: #99305a;
+	--sur-bois: #ffffff;
+	--choisi: #23401f;
+	--sur-choisi: #f6fae6;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='sous-bois'],
+:root:not([data-theme='clair']) [data-ambiance='sous-bois'] {
+	color-scheme: dark;
+	--tapis: #1b2a14;
+	--tapis-creux: #131f0d;
+	--papier: #2b3f20;
+	--encre: #f3f7e2;
+	--encre-2: #c8d5ab;
+	--trait: #93a670;
+	--trait-doux: #475f33;
+	--ardoise: #0d1709;
+	--ardoise-2: #22341a;
+	--craie: #f6fae6;
+	--craie-2: #c9dcae;
+	--cadre: #74832a;
+	--bois: #f39dbb;
+	--sur-bois: #2b0716;
+	--choisi: #f3f7e2;
+	--sur-choisi: #1b2a14;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='sous-bois'],
+:root[data-theme='sombre'] [data-ambiance='sous-bois'] {
+	color-scheme: dark;
+	--tapis: #1b2a14;
+	--tapis-creux: #131f0d;
+	--papier: #2b3f20;
+	--encre: #f3f7e2;
+	--encre-2: #c8d5ab;
+	--trait: #93a670;
+	--trait-doux: #475f33;
+	--ardoise: #0d1709;
+	--ardoise-2: #22341a;
+	--craie: #f6fae6;
+	--craie-2: #c9dcae;
+	--cadre: #74832a;
+	--bois: #f39dbb;
+	--sur-bois: #2b0716;
+	--choisi: #f3f7e2;
+	--sur-choisi: #1b2a14;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='mosaique'] {
+	color-scheme: light;
+	--rayon: 0.875rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' width='72' height='72' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='5' width='26' height='38' rx='5'/%3E%3Crect x='41' y='5' width='26' height='26' rx='5'/%3E%3Crect x='41' y='41' width='26' height='26' rx='5'/%3E%3Cpath d='M5 72V58a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v14'/%3E%3C/svg%3E");
+	--motif-taille: 72px;
+	--tapis: #d3e4f5;
+	--tapis-creux: #bcd3ea;
+	--papier: #fbfdff;
+	--encre: #14233f;
+	--encre-2: #3b4e70;
+	--trait: #5a7196;
+	--trait-doux: #b3c8e0;
+	--ardoise: #1d3a78;
+	--ardoise-2: #2a4b90;
+	--craie: #f4f8ff;
+	--craie-2: #c4d7f5;
+	--cadre: #f0a92b;
+	--bois: #0b6b62;
+	--sur-bois: #ffffff;
+	--choisi: #1d3a78;
+	--sur-choisi: #f4f8ff;
+	--alerte: #9c2415;
+	--focus: #a3146b;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='mosaique'],
+:root:not([data-theme='clair']) [data-ambiance='mosaique'] {
+	color-scheme: dark;
+	--tapis: #13233f;
+	--tapis-creux: #0c192f;
+	--papier: #203558;
+	--encre: #eff5ff;
+	--encre-2: #bccde8;
+	--trait: #869fc6;
+	--trait-doux: #3b5480;
+	--ardoise: #0a1428;
+	--ardoise-2: #1d3156;
+	--craie: #f4f8ff;
+	--craie-2: #c4d7f5;
+	--cadre: #c98a1d;
+	--bois: #74dccb;
+	--sur-bois: #04231f;
+	--choisi: #eff5ff;
+	--sur-choisi: #13233f;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='mosaique'],
+:root[data-theme='sombre'] [data-ambiance='mosaique'] {
+	color-scheme: dark;
+	--tapis: #13233f;
+	--tapis-creux: #0c192f;
+	--papier: #203558;
+	--encre: #eff5ff;
+	--encre-2: #bccde8;
+	--trait: #869fc6;
+	--trait-doux: #3b5480;
+	--ardoise: #0a1428;
+	--ardoise-2: #1d3156;
+	--craie: #f4f8ff;
+	--craie-2: #c4d7f5;
+	--cadre: #c98a1d;
+	--bois: #74dccb;
+	--sur-bois: #04231f;
+	--choisi: #eff5ff;
+	--sur-choisi: #13233f;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='salon'] {
+	color-scheme: light;
+	--rayon: 0.25rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 4l16 16-16 16L4 20zM60 44l16 16-16 16-16-16z'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='53' cy='60' r='2.500'/%3E%3Ccircle cx='67' cy='60' r='2.500'/%3E%3Ccircle cx='60' cy='13' r='2.500'/%3E%3Ccircle cx='52' cy='21' r='2.500'/%3E%3Ccircle cx='68' cy='21' r='2.500'/%3E%3Ccircle cx='13' cy='60' r='2.500'/%3E%3Ccircle cx='27' cy='60' r='2.500'/%3E%3C/svg%3E");
+	--motif-taille: 80px;
+	--tapis: #ecd3d0;
+	--tapis-creux: #dfbdb9;
+	--papier: #fffbfa;
+	--encre: #33121a;
+	--encre-2: #643b43;
+	--trait: #8c6068;
+	--trait-doux: #dbbcbb;
+	--ardoise: #5a1526;
+	--ardoise-2: #712237;
+	--craie: #fff5ee;
+	--craie-2: #eccbc4;
+	--cadre: #c89a3c;
+	--bois: #17603f;
+	--sur-bois: #ffffff;
+	--choisi: #5a1526;
+	--sur-choisi: #fff5ee;
+	--alerte: #96200f;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='salon'],
+:root:not([data-theme='clair']) [data-ambiance='salon'] {
+	color-scheme: dark;
+	--tapis: #371019;
+	--tapis-creux: #290a12;
+	--papier: #4d1a26;
+	--encre: #fdf1ec;
+	--encre-2: #e2c0bd;
+	--trait: #bb8c91;
+	--trait-doux: #75363f;
+	--ardoise: #1a060b;
+	--ardoise-2: #42141f;
+	--craie: #fff5ee;
+	--craie-2: #eccbc4;
+	--cadre: #a87f2c;
+	--bois: #f0c465;
+	--sur-bois: #2a1a02;
+	--choisi: #fdf1ec;
+	--sur-choisi: #371019;
+	--alerte: #ffc0ae;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='salon'],
+:root[data-theme='sombre'] [data-ambiance='salon'] {
+	color-scheme: dark;
+	--tapis: #371019;
+	--tapis-creux: #290a12;
+	--papier: #4d1a26;
+	--encre: #fdf1ec;
+	--encre-2: #e2c0bd;
+	--trait: #bb8c91;
+	--trait-doux: #75363f;
+	--ardoise: #1a060b;
+	--ardoise-2: #42141f;
+	--craie: #fff5ee;
+	--craie-2: #eccbc4;
+	--cadre: #a87f2c;
+	--bois: #f0c465;
+	--sur-bois: #2a1a02;
+	--choisi: #fdf1ec;
+	--sur-choisi: #371019;
+	--alerte: #ffc0ae;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='haute-mer'] {
+	color-scheme: light;
+	--rayon: 0.375rem 0.375rem 1.5rem 1.5rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 24c10 0 10-10 20-10s10 10 20 10 10-10 20-10 10 10 20 10M0 64c10 0 10-10 20-10s10 10 20 10 10-10 20-10 10 10 20 10M30 40h20M4 44h8M66 38h8'/%3E%3C/svg%3E");
+	--motif-taille: 80px;
+	--tapis: #c5dcdf;
+	--tapis-creux: #adcbd0;
+	--papier: #fffbee;
+	--encre: #0f2530;
+	--encre-2: #34505b;
+	--trait: #54727c;
+	--trait-doux: #cfd3c0;
+	--ardoise: #102a3a;
+	--ardoise-2: #1e3f52;
+	--craie: #fbf5e2;
+	--craie-2: #b9d0d6;
+	--cadre: #a8853f;
+	--bois: #9a2a1c;
+	--sur-bois: #ffffff;
+	--choisi: #102a3a;
+	--sur-choisi: #fbf5e2;
+	--alerte: #8f1f12;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='haute-mer'],
+:root:not([data-theme='clair']) [data-ambiance='haute-mer'] {
+	color-scheme: dark;
+	--tapis: #0b2430;
+	--tapis-creux: #071922;
+	--papier: #153746;
+	--encre: #f5f1e1;
+	--encre-2: #b5ccd2;
+	--trait: #7d9ea8;
+	--trait-doux: #2e5362;
+	--ardoise: #050f16;
+	--ardoise-2: #17303d;
+	--craie: #fbf5e2;
+	--craie-2: #b9d0d6;
+	--cadre: #8c6d31;
+	--bois: #ff9c82;
+	--sur-bois: #2d0903;
+	--choisi: #f5f1e1;
+	--sur-choisi: #0b2430;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='haute-mer'],
+:root[data-theme='sombre'] [data-ambiance='haute-mer'] {
+	color-scheme: dark;
+	--tapis: #0b2430;
+	--tapis-creux: #071922;
+	--papier: #153746;
+	--encre: #f5f1e1;
+	--encre-2: #b5ccd2;
+	--trait: #7d9ea8;
+	--trait-doux: #2e5362;
+	--ardoise: #050f16;
+	--ardoise-2: #17303d;
+	--craie: #fbf5e2;
+	--craie-2: #b9d0d6;
+	--cadre: #8c6d31;
+	--bois: #ff9c82;
+	--sur-bois: #2d0903;
+	--choisi: #f5f1e1;
+	--sur-choisi: #0b2430;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='antiquite'] {
+	color-scheme: light;
+	--rayon: 0.125rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='48' height='48' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M0 40h40V8H12v20h16v-8h-8M40 40h8'/%3E%3C/svg%3E");
+	--motif-taille: 48px;
+	--tapis: #dcd9cf;
+	--tapis-creux: #d0ccbf;
+	--papier: #fefdf9;
+	--encre: #1f2333;
+	--encre-2: #474b5c;
+	--trait: #6d6f78;
+	--trait-doux: #cfcbbd;
+	--ardoise: #233466;
+	--ardoise-2: #30447d;
+	--craie: #fbf7ea;
+	--craie-2: #cdd3ea;
+	--cadre: #c29a33;
+	--bois: #7b3f08;
+	--sur-bois: #ffffff;
+	--choisi: #233466;
+	--sur-choisi: #fbf7ea;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='antiquite'],
+:root:not([data-theme='clair']) [data-ambiance='antiquite'] {
+	color-scheme: dark;
+	--tapis: #202331;
+	--tapis-creux: #161925;
+	--papier: #2f3448;
+	--encre: #f6f2e4;
+	--encre-2: #c8cad8;
+	--trait: #9497a9;
+	--trait-doux: #4c516a;
+	--ardoise: #0f1326;
+	--ardoise-2: #263159;
+	--craie: #fbf7ea;
+	--craie-2: #cdd3ea;
+	--cadre: #a07e28;
+	--bois: #efc660;
+	--sur-bois: #291b02;
+	--choisi: #f6f2e4;
+	--sur-choisi: #202331;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='antiquite'],
+:root[data-theme='sombre'] [data-ambiance='antiquite'] {
+	color-scheme: dark;
+	--tapis: #202331;
+	--tapis-creux: #161925;
+	--papier: #2f3448;
+	--encre: #f6f2e4;
+	--encre-2: #c8cad8;
+	--trait: #9497a9;
+	--trait-doux: #4c516a;
+	--ardoise: #0f1326;
+	--ardoise-2: #263159;
+	--craie: #fbf7ea;
+	--craie-2: #cdd3ea;
+	--cadre: #a07e28;
+	--bois: #efc660;
+	--sur-bois: #291b02;
+	--choisi: #f6f2e4;
+	--sur-choisi: #202331;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}

@@ -6,6 +6,7 @@ export const catalogue: EntreeCatalogue[] = [
 		"id": "7-wonders",
 		"nom": "7 Wonders (première édition)",
 		"symbole": "temple",
+		"ambiance": "antiquite",
 		"motsCles": [
 			"cartes",
 			"civilisation",
@@ -83,6 +84,7 @@ export const catalogue: EntreeCatalogue[] = [
 		"id": "pixies",
 		"nom": "Pixies",
 		"symbole": "feuille",
+		"ambiance": "sous-bois",
 		"motsCles": [
 			"cartes",
 			"nature",
@@ -101,6 +103,7 @@ export const catalogue: EntreeCatalogue[] = [
 		"id": "skull-king",
 		"nom": "Skull King",
 		"symbole": "ancre",
+		"ambiance": "haute-mer",
 		"motsCles": [
 			"cartes",
 			"plis",
@@ -120,6 +123,7 @@ export const catalogue: EntreeCatalogue[] = [
 		"id": "skyjo",
 		"nom": "Skyjo",
 		"symbole": "grille",
+		"ambiance": "mosaique",
 		"motsCles": [
 			"cartes",
 			"magilano",
@@ -137,6 +141,7 @@ export const catalogue: EntreeCatalogue[] = [
 		"id": "yahtzee",
 		"nom": "Yahtzee",
 		"symbole": "de",
+		"ambiance": "salon",
 		"motsCles": [
 			"dés",
 			"yams",

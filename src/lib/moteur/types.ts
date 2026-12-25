@@ -98,6 +98,7 @@ export interface Source {
 
 /** Réglages d'origine d'une feuille faite dans le créateur, pour la rouvrir. */
 export interface ModeleCreateur {
+	ambiance?: string;
 	nom: string;
 	min: number;
 	max: number;
@@ -128,6 +129,8 @@ export interface Feuille {
 	nom: string;
 	motsCles?: string[];
 	symbole: string;
+	/** Habillage, parmi ceux de lib/ambiances.json. Un nom inconnu rend la table neutre. */
+	ambiance?: string;
 	joueurs: { min: number; max: number };
 	mode: ModeJeu;
 	/** `null` : nombre de manches libre. */

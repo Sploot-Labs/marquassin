@@ -1,5 +1,5 @@
 {
-  "format": 1, "id": "skyjo", "version": 1, "nom": "Skyjo", "symbole": "grille",
+  "format": 1, "id": "skyjo", "version": 1, "nom": "Skyjo", "symbole": "grille", "ambiance": "mosaique",
   "motsCles": ["cartes", "magilano", "colonne"],
   "joueurs": { "min": 2, "max": 8 }, "mode": "individuel", "manches": null, "seuilFin": 100, "gagnant": "plus-bas",
   "champs": [

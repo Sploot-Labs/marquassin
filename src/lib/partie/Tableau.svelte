@@ -30,7 +30,7 @@
 <div class="defile" role="region" aria-labelledby="{uid}-l" tabindex="0">
 	<table>
 		<caption id="{uid}-l">
-			Scores de {partie.feuille.nom}. Touchez une case pour la corriger.
+			<span class="legende">Scores de {partie.feuille.nom}. Touchez une case pour la corriger.</span>
 		</caption>
 		<thead>
 			<tr>
@@ -105,10 +105,15 @@
 	}
 	caption {
 		text-align: left;
-		padding: 0.75rem;
 		color: var(--encre-2);
+	}
+	/* Reste lisible en entier quand le tableau dépasse l'écran. */
+	.legende {
+		display: inline-block;
 		position: sticky;
 		left: 0;
+		padding: 0.75rem;
+		max-width: calc(100vw - 2 * var(--gouttiere));
 	}
 	th,
 	td {
@@ -126,6 +131,7 @@
 		line-height: 1.15;
 	}
 	.fixe {
+		padding-left: 0.75rem;
 		position: sticky;
 		left: 0;
 		z-index: 1;
@@ -188,6 +194,14 @@
 	}
 	small {
 		font-weight: 400;
+	}
+	@media (min-width: 64rem) {
+		/* Sur grand écran, les colonnes restent près des noms. */
+		.defile {
+			width: fit-content;
+			min-width: min(28rem, 100%);
+			max-width: 100%;
+		}
 	}
 	.note {
 		padding: 0.5rem 0.75rem;

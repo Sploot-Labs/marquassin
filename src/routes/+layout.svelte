@@ -158,7 +158,7 @@
 		grid-template-columns: minmax(0, 1fr);
 	}
 	header {
-		padding: max(0.75rem, env(safe-area-inset-top)) 1rem 0;
+		padding: max(0.5rem, env(safe-area-inset-top)) var(--gouttiere) 0;
 	}
 	.marque {
 		display: inline-flex;
@@ -172,7 +172,7 @@
 		width: 100%;
 		max-width: 72rem;
 		margin-inline: auto;
-		padding: 0.5rem 1rem 2rem;
+		padding: 0.5rem var(--gouttiere) var(--large);
 		outline: none;
 	}
 	.maj {
@@ -197,10 +197,10 @@
 		font-weight: 750;
 	}
 	footer {
-		padding: 1rem;
+		padding: 1rem var(--gouttiere);
 	}
 	footer ul {
-		max-width: 70rem;
+		max-width: calc(72rem - 2 * var(--gouttiere));
 		margin-inline: auto;
 		column-gap: 1.25rem;
 		row-gap: 0;
@@ -269,6 +269,7 @@
 		}
 		nav a {
 			font-size: 1rem;
+			min-height: 3rem;
 			border-top: 0;
 			border-bottom: 0.25rem solid transparent;
 			grid-auto-flow: column;

@@ -80,6 +80,7 @@ export function versFeuille(m: ModeleCreateur, id: string, version: number): Feu
 		version,
 		nom: m.nom.trim(),
 		symbole: 'crayon',
+		...(m.ambiance ? { ambiance: m.ambiance } : {}),
 		joueurs: { min: m.min, max: m.max },
 		mode: m.mode,
 		manches: m.manches,

@@ -29,6 +29,8 @@
 				(!joueur || p.participants.some((x) => x.joueurs.some((j) => j.id === joueur)))
 		)
 	);
+	import { ambianceDe } from '#lib/jeux/index.ts';
+	import Icone from '#lib/composants/Icone.svelte';
 </script>
 
 <svelte:head><title>Historique, Ardoise</title></svelte:head>
@@ -56,6 +58,7 @@
 			{#each visibles.slice(0, limite) as p (p.id)}
 				<li>
 					<a class="papier" href={resolve(`/partie?id=${p.id}`)}>
+						<span class="vignette" data-ambiance={ambianceDe(p.feuille)}><Icone nom={p.feuille.symbole} /></span>
 						<strong>{p.feuille.nom}</strong>
 						<span>{p.statut === 'terminee' ? phraseResultat(p) : 'En cours, à reprendre.'}</span>
 						<span class="discret">
@@ -88,9 +91,17 @@
 	}
 	a.papier {
 		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: 0.75rem;
 		height: 100%;
 		align-content: start;
 		text-decoration: none;
+	}
+	.vignette {
+		grid-row: 1 / span 3;
+	}
+	a.papier > :not(.vignette) {
+		grid-column: 2;
 	}
 	a:hover strong {
 		text-decoration: underline;
