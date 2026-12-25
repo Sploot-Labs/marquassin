@@ -1,0 +1,84 @@
+[
+	{
+		"nom": "une manche, les trois mains reviennent à la gagnante",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"termine": true
+				}
+			},
+			"B": {
+				"0": {
+					"main": 27
+				}
+			},
+			"C": {
+				"0": {
+					"main": 50
+				}
+			},
+			"D": {
+				"0": {
+					"main": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 85,
+			"B": 0,
+			"C": 0,
+			"D": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "trois manches, 500 points dépassés",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"termine": true
+				},
+				"1": {
+					"main": 120
+				},
+				"2": {
+					"termine": true
+				}
+			},
+			"B": {
+				"0": {
+					"main": 210
+				},
+				"1": {
+					"termine": true
+				},
+				"2": {
+					"main": 190
+				}
+			},
+			"C": {
+				"0": {
+					"main": 60
+				},
+				"1": {
+					"main": 35
+				},
+				"2": {
+					"main": 45
+				}
+			}
+		},
+		"totaux": {
+			"A": 505,
+			"B": 155,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

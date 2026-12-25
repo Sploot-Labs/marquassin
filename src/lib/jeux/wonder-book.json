@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "wonder-book",
+  "version": 1,
+  "nom": "Wonder Book",
+  "symbole": "dino",
+  "ambiance": "nuit-etoilee",
+  "motsCles": ["coopératif","aventure","pop-up","dragon","dv giochi"],
+  "joueurs": {"min":1,"max":4},
+  "mode": "cooperatif",
+  "manches": null,
+  "nomManche": "Chapitre",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"reussite","type":"case","libelle":"Chapitre réussi","points":1,"facultatif":true,"aide":"La carte de fin du chapitre est atteinte"},
+    {"id":"destin","type":"compteur","libelle":"Jetons Destin visibles","unite":"un jeton Destin","min":0,"max":10,"facultatif":true,"aide":"Jetons encore face visible à la fin du chapitre"}
+  ],
+  "score": "reussite",
+  "source": {"titre":"Wonder Book, livret de règles, dV Giochi","url":"https://www.dvgiochi.com/giochi/wonder-book-ita/download/WB_Rulebook_WEB.pdf","consulteLe":"2026-12-25","remarque":"Livret anglais de l'éditeur."},
+  "remarques": [
+    "Le jeu compte 6 chapitres. Un chapitre perdu se recommence : ajoutez alors une ligne.",
+    "Les jetons Destin visibles décident de la fin à lire, ils ne comptent pas dans le total."
+  ]
+}

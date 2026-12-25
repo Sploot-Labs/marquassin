@@ -1,0 +1,98 @@
+[
+	{
+		"nom": "exemple du livret, Rex à 71 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"herbivores": 3,
+					"petits": 5,
+					"grands": 2,
+					"specialistes": 3,
+					"batiments": 10,
+					"sorties": 13,
+					"fun": 10,
+					"adn": 5,
+					"pertes": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 71
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "plus de 20 pertes et fun au-delà de 60",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"herbivores": 10,
+					"fun-bonus": 4,
+					"adn": 7,
+					"pertes": 22
+				}
+			},
+			"B": {
+				"0": {
+					"pertes": 20
+				}
+			}
+		},
+		"totaux": {
+			"A": 3,
+			"B": -20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "partie solo avec objectifs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"herbivores": 4,
+					"petits": 4,
+					"grands": 4,
+					"objectifs": 7,
+					"pertes": 21
+				}
+			}
+		},
+		"totaux": {
+			"A": 25
+		}
+	},
+	{
+		"nom": "égalité départagée aux dinosaures",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"herbivores": 5,
+					"petits": 0,
+					"grands": 0
+				}
+			},
+			"B": {
+				"0": {
+					"herbivores": 0,
+					"petits": 0,
+					"grands": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

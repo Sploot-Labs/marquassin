@@ -1,0 +1,91 @@
+[
+	{
+		"nom": "objectifs et argent converti",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"population": 78,
+					"objectifs": 35,
+					"argent": 24
+				}
+			},
+			"B": {
+				"0": {
+					"population": 95,
+					"objectifs": 0,
+					"argent": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 117,
+			"B": 95
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée au revenu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"population": 80,
+					"objectifs": 10,
+					"argent": 5,
+					"reputation": 6,
+					"revenu": -2
+				}
+			},
+			"B": {
+				"0": {
+					"population": 90,
+					"objectifs": 0,
+					"argent": 9,
+					"reputation": 6,
+					"revenu": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 91,
+			"B": 91
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité départagée à l'argent non converti",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"population": 60,
+					"objectifs": 0,
+					"argent": 13,
+					"reputation": 1,
+					"revenu": 2
+				}
+			},
+			"B": {
+				"0": {
+					"population": 62,
+					"objectifs": 0,
+					"argent": 1,
+					"reputation": 1,
+					"revenu": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 62
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "symbiose",
+  "version": 1,
+  "nom": "Symbiose",
+  "symbole": "goutte",
+  "ambiance": "sous-bois",
+  "motsCles": [
+    "subverti",
+    "cartes",
+    "mare",
+    "grenouille",
+    "nénuphar",
+    "jérémy partinico"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "haut-gauche",
+      "type": "nombre",
+      "libelle": "Haut, colonne de gauche",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du haut",
+      "aide": "Compte les cartes de la mare de gauche, ou ses points fixes"
+    },
+    {
+      "id": "haut-centre-gauche",
+      "type": "nombre",
+      "libelle": "Haut, centre gauche",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du haut",
+      "aide": "Compte les cartes de votre mare, ou ses points fixes"
+    },
+    {
+      "id": "haut-centre-droite",
+      "type": "nombre",
+      "libelle": "Haut, centre droite",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du haut",
+      "aide": "Compte les cartes de votre mare, ou ses points fixes"
+    },
+    {
+      "id": "haut-droite",
+      "type": "nombre",
+      "libelle": "Haut, colonne de droite",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du haut",
+      "aide": "Compte les cartes de la mare de droite, ou ses points fixes"
+    },
+    {
+      "id": "bas-gauche",
+      "type": "nombre",
+      "libelle": "Bas, colonne de gauche",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du bas",
+      "aide": "Compte les cartes de la mare de gauche, ou ses points fixes"
+    },
+    {
+      "id": "bas-centre-gauche",
+      "type": "nombre",
+      "libelle": "Bas, centre gauche",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du bas",
+      "aide": "Compte les cartes de votre mare, ou ses points fixes"
+    },
+    {
+      "id": "bas-centre-droite",
+      "type": "nombre",
+      "libelle": "Bas, centre droite",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du bas",
+      "aide": "Compte les cartes de votre mare, ou ses points fixes"
+    },
+    {
+      "id": "bas-droite",
+      "type": "nombre",
+      "libelle": "Bas, colonne de droite",
+      "min": 0,
+      "max": 40,
+      "section": "Rangée du bas",
+      "aide": "Compte les cartes de la mare de droite, ou ses points fixes"
+    }
+  ],
+  "score": {
+    "somme": [
+      "haut-gauche",
+      "haut-centre-gauche",
+      "haut-centre-droite",
+      "haut-droite",
+      "bas-gauche",
+      "bas-centre-gauche",
+      "bas-centre-droite",
+      "bas-droite"
+    ]
+  },
+  "source": {
+    "titre": "Règle du jeu Symbiose, Subverti",
+    "url": "https://subverti.com/assets/dl/symbiose/symbiose-rules-fr01.pdf",
+    "consulteLe": "2026-12-25"
+  },
+  "remarques": [
+    "En cas d'égalité, la victoire est partagée.",
+    "Mode duel : les 2 cartes du côté de la rivière se comptent avec les 8 cartes de la rivière.",
+    "Mode équipe : les cartes des côtés se comptent avec la mare de votre partenaire, et les totaux des 2 mares s'additionnent."
+  ]
+}

@@ -1,0 +1,32 @@
+[
+	{
+		"nom": "exemple du livret : 3 points et 3 pions voisins, plus le point de départ",
+		"manches": 1,
+		"saisies": {
+			"A": { "0": { "depart": 1, "combinaison": 3, "voisins": 3 } },
+			"B": { "0": { "depart": 2, "combinaison": 0 } }
+		},
+		"totaux": { "A": 7, "B": 2 },
+		"gagnants": ["A"]
+	},
+	{
+		"nom": "égalité au-delà de 20 points, départagée au dernier pion posé",
+		"manches": 3,
+		"saisies": {
+			"A": { "0": { "depart": 1, "combinaison": 6 }, "1": { "combinaison": 6, "voisins": 1 }, "2": { "combinaison": 5, "voisins": 2 } },
+			"B": { "0": { "depart": 2, "combinaison": 8 }, "1": { "combinaison": 0, "happy-hour": 4 }, "2": { "combinaison": 5, "voisins": 2 }, "F": { "dernier": true } }
+		},
+		"totaux": { "A": 21, "B": 21 },
+		"gagnants": ["B"]
+	},
+	{
+		"nom": "un Piña Coladice l'emporte malgré un total plus faible, et un malus Happy Hour",
+		"manches": 2,
+		"saisies": {
+			"A": { "0": { "depart": 1, "combinaison": 2 }, "1": { "combinaison": 1, "voisins": 1 }, "F": { "coladice": true } },
+			"B": { "0": { "depart": 2, "combinaison": 8 }, "1": { "combinaison": 0, "happy-hour": -3 } }
+		},
+		"totaux": { "A": 5, "B": 7 },
+		"gagnants": ["A"]
+	}
+]

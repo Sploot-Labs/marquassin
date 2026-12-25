@@ -1,0 +1,55 @@
+[
+	{
+		"nom": "bonus à 63 exactement",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"un": 3,
+					"deux": 6,
+					"trois": 9,
+					"quatre": 12,
+					"cinq": 15,
+					"six": 18
+				}
+			},
+			"B": {
+				"0": {
+					"un": 2,
+					"deux": 6,
+					"trois": 9,
+					"quatre": 12,
+					"cinq": 15,
+					"six": 18
+				}
+			}
+		},
+		"totaux": {
+			"A": 98,
+			"B": 62
+		}
+	},
+	{
+		"nom": "Yahtzee en plus, seulement après un premier à 50",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"yahtzee": 50,
+					"yahtzees": 2
+				}
+			},
+			"B": {
+				"0": {
+					"yahtzee": 0,
+					"yahtzees": 1,
+					"full": 25
+				}
+			}
+		},
+		"totaux": {
+			"A": 250,
+			"B": 25
+		}
+	}
+]

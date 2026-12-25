@@ -1,0 +1,126 @@
+{
+	"format": 1,
+	"id": "challengers",
+	"version": 1,
+	"nom": "Challengers!",
+	"symbole": "ballon",
+	"ambiance": "fete",
+	"motsCles": [
+		"z-man",
+		"1 more time games",
+		"tournoi",
+		"fans",
+		"supporters",
+		"drapeau",
+		"deck"
+	],
+	"joueurs": {
+		"min": 1,
+		"max": 8
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Trophées gagnés",
+			"valeur": {
+				"siVide": [
+					"trophees",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Trophée de la manche la plus élevée",
+			"valeur": {
+				"siVide": [
+					"manche-trophee",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "fans",
+			"type": "nombre",
+			"libelle": "Fans des jetons Fans",
+			"min": 0,
+			"max": 60,
+			"section": "Après la septième manche"
+		},
+		{
+			"id": "fans-trophees",
+			"type": "nombre",
+			"libelle": "Fans des trophées",
+			"min": 0,
+			"max": 60,
+			"section": "Après la septième manche",
+			"aide": "Total au dos de vos jetons Trophée"
+		},
+		{
+			"id": "trophees",
+			"type": "compteur",
+			"libelle": "Trophées gagnés",
+			"unite": "un trophée",
+			"min": 0,
+			"max": 7,
+			"section": "En cas d'égalité de fans",
+			"facultatif": true
+		},
+		{
+			"id": "manche-trophee",
+			"type": "compteur",
+			"libelle": "Manche du trophée le plus élevé",
+			"unite": "une manche",
+			"min": 0,
+			"max": 7,
+			"section": "En cas d'égalité de fans",
+			"facultatif": true
+		},
+		{
+			"id": "finale",
+			"type": "case",
+			"libelle": "Finale gagnée",
+			"points": 1,
+			"exclusive": true,
+			"facultatif": true,
+			"section": "Finale",
+			"aide": "Entre les deux premiers au classement, sauf à 2 joueurs"
+		}
+	],
+	"calculs": [
+		{
+			"id": "total-fans",
+			"libelle": "Total des fans",
+			"valeur": {
+				"somme": [
+					"fans",
+					"fans-trophees"
+				]
+			}
+		}
+	],
+	"score": "total-fans",
+	"source": {
+		"titre": "Livret de règles Challengers!, édition française, Z-Man Games",
+		"url": "https://www.play-in.com/pdf/rules_games/challengers_regles_fr.pdf",
+		"consulteLe": "2026-12-25",
+		"remarque": "Copie du livret hébergée par une boutique."
+	},
+	"remarques": [
+		"Qui gagne la finale gagne la partie, même avec moins de fans.",
+		"Tant que la finale n'est pas cochée, les deux premiers au classement sont les finalistes.",
+		"À 2 joueurs ou en solo contre le Robot, il n'y a pas de finale : le plus de fans gagne, et 11 fans d'avance après un match suffisent.",
+		"En solo, ajoutez le Robot comme participant."
+	],
+	"victoires": [
+		{
+			"libelle": "Finale gagnée",
+			"valeur": "finale"
+		}
+	]
+}

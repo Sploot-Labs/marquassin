@@ -1,0 +1,102 @@
+[
+	{
+		"nom": "exemple du livret à 5 joueurs",
+		"manches": 1,
+		"saisies": {
+			"MJ": {
+				"0": {
+					"plantes": 27,
+					"verdure": 5,
+					"pots": 7,
+					"pieces": 16,
+					"objets": 5,
+					"decoration": true
+				}
+			},
+			"AM": {
+				"0": {
+					"plantes": 30,
+					"verdure": 2,
+					"pots": 6,
+					"pieces": 14,
+					"objets": 7,
+					"collection": true
+				}
+			},
+			"RM": {
+				"0": {
+					"plantes": 26,
+					"verdure": 3,
+					"pots": 6,
+					"pieces": 15,
+					"objets": 6,
+					"collection": true
+				}
+			},
+			"KR": {
+				"0": {
+					"plantes": 25,
+					"verdure": 6,
+					"pots": 9,
+					"pieces": 21,
+					"objets": 5,
+					"collection": true
+				}
+			},
+			"SS": {
+				"0": {
+					"plantes": 32,
+					"verdure": 1,
+					"pots": 8,
+					"pieces": 13,
+					"objets": 4,
+					"decoration": true
+				}
+			}
+		},
+		"totaux": {
+			"MJ": 67,
+			"AM": 74,
+			"RM": 67,
+			"KR": 73,
+			"SS": 65
+		},
+		"gagnants": [
+			"AM"
+		]
+	},
+	{
+		"nom": "égalité départagée aux pouces verts",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"plantes": 20,
+					"verdure": 7,
+					"pots": 0,
+					"pieces": 10,
+					"objets": 8,
+					"objectifs": 5,
+					"pouces": 1
+				}
+			},
+			"B": {
+				"0": {
+					"plantes": 40,
+					"verdure": 0,
+					"pots": 3,
+					"pieces": 20,
+					"objets": 0,
+					"pouces": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 63,
+			"B": 63
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

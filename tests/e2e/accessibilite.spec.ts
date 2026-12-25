@@ -79,7 +79,7 @@ for (const colorScheme of ['light', 'dark'] as const)
 
 /** Avance avec Tab jusqu'à l'élément voulu, et vérifie que le focus se voit. */
 async function atteindre(page: Page, nom: string | RegExp) {
-	for (let i = 0; i < 80; i++) {
+	for (let i = 0; i < 220; i++) {
 		await page.keyboard.press('Tab');
 		const f = await page.evaluate(() => {
 			const e = document.activeElement as HTMLElement;

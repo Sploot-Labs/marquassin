@@ -150,10 +150,7 @@
 					{const moins = $derived(voisine(c, -1))}
 					{const plus = $derived(voisine(c, 1))}
 					<div class="cote">
-						<div class="titre">
-							<h3 class="nom">{c.libelle}</h3>
-							{#if !vide}{@render vider(c)}{/if}
-						</div>
+						<h3 class="nom">{c.libelle}</h3>
 						{#if c.aide}<p class="aide">{c.aide}</p>{/if}
 					</div>
 					<div class="compteur" role="group" aria-label="{c.libelle} {de}">
@@ -168,9 +165,12 @@
 								onclick={() => moins !== null && saisir(c, moins)}><Icone nom="moins" /></button
 							>
 						{/if}
-						<output class="valeur chiffres">
-							{#if vide}<span class="vide">vide</span>{:else}{ecrireNombre(v as number)}{/if}
-						</output>
+						<div class="milieu">
+							<output class="valeur chiffres">
+								{#if vide}<span class="vide">vide</span>{:else}{ecrireNombre(v as number)}{/if}
+							</output>
+							{#if !vide}{@render vider(c)}{/if}
+						</div>
 						<button
 							class="btn"
 							type="button"
@@ -329,10 +329,12 @@
 	.paire .cases {
 		grid-area: 1 / 2 / span 2;
 	}
+	/* La place de « Vider » est gardée : rien ne bouge sous le doigt quand il apparaît. */
 	.titre {
-		display: flex;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 2.75rem;
 		align-items: center;
-		column-gap: 0.75rem;
+		column-gap: 0.5rem;
 		min-height: 2.75rem;
 	}
 	.ligne > fieldset {
@@ -377,7 +379,17 @@
 		align-items: center;
 		text-align: center;
 	}
-	.compteur .btn {
+	/* Hauteur gardée pour « Vider » : les boutons ne bougent pas quand il apparaît. */
+	.milieu {
+		display: grid;
+		align-content: center;
+		justify-items: center;
+		min-height: 4.5rem;
+	}
+	.milieu .valeur {
+		line-height: 1.15;
+	}
+	.compteur > .btn {
 		min-width: 44px;
 		min-height: 3.25rem;
 		padding: 0;

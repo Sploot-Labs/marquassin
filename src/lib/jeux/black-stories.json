@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "black-stories",
+  "version": 1,
+  "nom": "Black Stories",
+  "symbole": "loupe",
+  "ambiance": "metropole",
+  "motsCles": ["énigmes","ambiance","questions","moses","kikigagne"],
+  "joueurs": {"min":2,"max":20},
+  "mode": "cooperatif",
+  "manches": null,
+  "nomManche": "Énigme",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"reussite","type":"case","libelle":"Énigme résolue","points":1,"facultatif":true,"aide":"Le groupe a trouvé la solution inscrite au dos de la carte"}
+  ],
+  "score": "reussite",
+  "source": {"titre":"black stories, 50 rabenschwarze Rätsel, moses. Verlag","url":"https://www.moses-verlag.de/media/48/68/02/1599659367/212-0_black_stories_Anleitung_web.pdf","consulteLe":"2026-12-25","remarque":"Livret allemand de l'éditeur d'origine, l'édition française n'a pas été trouvée."},
+  "remarques": [
+    "Le livret ne prévoit ni points ni gagnant : la fiche garde seulement le nombre d'énigmes résolues.",
+    "Le livret ne fixe pas le nombre de joueurs."
+  ]
+}

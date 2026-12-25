@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "bomb-busters",
+  "version": 1,
+  "nom": "Bomb Busters",
+  "symbole": "bombe",
+  "ambiance": "metropole",
+  "motsCles": ["coopératif","déduction","démineur","cocktail games","mission"],
+  "joueurs": {"min":2,"max":5},
+  "mode": "cooperatif",
+  "manches": null,
+  "nomManche": "Essai",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"reussite","type":"case","libelle":"Mission réussie","points":1,"facultatif":true,"aide":"La bombe est désamorcée sans explosion"},
+    {"id":"mission","type":"nombre","libelle":"Numéro de la mission","min":1,"max":66,"facultatif":true,"aide":"Pour mémoire, ne compte pas dans le total"}
+  ],
+  "score": "reussite",
+  "source": {"titre":"Règle Bomb Busters, Cocktail Games","url":"https://cocktailgames.com/wp-content/uploads/2023/10/Bombbusters_regles_BD.pdf","consulteLe":"2026-12-25"},
+  "remarques": [
+    "Le total est le nombre de missions réussies. Le numéro de mission est un simple repère, il ne compte pas."
+  ]
+}

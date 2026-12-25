@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "quoridor",
+  "version": 1,
+  "nom": "Quoridor",
+  "symbole": "grille",
+  "ambiance": "salon",
+  "motsCles": ["réflexion","barrières","pion","gigamic","abstrait"],
+  "joueurs": {"min":2,"max":4},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Première personne à atteindre la ligne opposée"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Règle Quoridor, Gigamic, 2016","url":"https://export.gigamic.com/wp-content/uploads/2021/01/INS-RULES-QUORIDOR_10-2016.pdf","consulteLe":"2026-12-25"},
+  "remarques": [
+    "Se joue à 2 ou à 4."
+  ]
+}

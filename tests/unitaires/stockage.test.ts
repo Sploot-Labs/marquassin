@@ -2,6 +2,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { avec, partie } from './aides.ts';
 import { ouvrirDepot } from '../../src/lib/stockage/indexeddb.ts';
+import { mettreDeCote, reprendreSecours } from '../../src/lib/etat/secours.ts';
 import { exporter, importer } from '../../src/lib/stockage/echange.ts';
 import type { Depot } from '../../src/lib/stockage/depot.ts';
 import { saisir, changerPartage } from '../../src/lib/moteur/partie.ts';
@@ -92,5 +93,37 @@ describe('export et import', () => {
 		s.joueurs = [{ ...joueur('z'), partage: { type: 'groupe', id: 'vole' } }];
 		await importer(depot, JSON.stringify(s));
 		expect((await depot.lire('joueur', 'z'))?.partage).toEqual({ type: 'appareil' });
+	});
+});
+
+describe('copie de secours', () => {
+	const rangement = () => {
+		const m = new Map<string, string>();
+		return {
+			getItem: (c: string) => m.get(c) ?? null,
+			setItem: (c: string, v: string) => void m.set(c, v),
+			removeItem: (c: string) => void m.delete(c),
+			key: (i: number) => [...m.keys()][i] ?? null,
+			get length() {
+				return m.size;
+			}
+		};
+	};
+	it('rend la saisie dont l\'écriture a été interrompue, sans écraser les autres', async () => {
+		const r = rangement();
+		const p = partie('feuille-libre', 'A', 'B');
+		await depot.enregistrer('partie', saisir(p, 0, 'A', 'points', 3));
+		mettreDeCote(saisir(p, 0, 'B', 'points', 4), r);
+		await reprendreSecours(depot, r);
+		expect(Object.keys((await depot.lire('partie', p.id))!.saisies).sort()).toEqual(['0|A|points', '0|B|points']);
+		expect(r.length).toBe(0);
+	});
+	it('ne retire pas une copie plus récente', () => {
+		const r = rangement();
+		const p = partie('feuille-libre', 'A');
+		const retirer = mettreDeCote(p, r);
+		mettreDeCote(saisir(p, 0, 'A', 'points', 3), r);
+		retirer();
+		expect(r.length).toBe(1);
 	});
 });

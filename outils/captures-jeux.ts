@@ -9,7 +9,7 @@ const s = spawn('node', ['serveur/index.ts'], { env: { ...process.env, PORT: Str
 const limite = setTimeout(() => (s.kill(), process.exit(1)), 55_000);
 await new Promise((r) => setTimeout(r, 1000));
 const nav = await chromium.launch();
-const jeux = ['pixies', 'skyjo', 'yahtzee', 'skull-king', '7-wonders', 'feuille-libre'];
+const jeux = process.argv.length > 3 ? process.argv.slice(3) : ['pixies', 'skyjo', 'yahtzee', 'skull-king', '7-wonders', 'feuille-libre'];
 const vues = [['m', 360, 740, 'light'], ['s', 360, 740, 'dark'], ['d', 1280, 800, 'light']] as const;
 const issues = await Promise.allSettled(vues.map(async ([p, width, height, colorScheme]) => {
 	const c = await nav.newContext({ viewport: { width, height }, colorScheme, baseURL: `http://localhost:${port}/`, locale: 'fr-FR' });
@@ -20,7 +20,7 @@ const issues = await Promise.allSettled(vues.map(async ([p, width, height, color
 	const voir = async (nom: string) => { await page.waitForTimeout(250); await page.screenshot({ path: `${dossier}/${p}-${nom}.png` }); };
 	for (const j of jeux) {
 		await page.goto(`nouvelle/?jeu=${j}`);
-		if (j === 'pixies') await voir('choix');
+		await voir(`${j}-choix`);
 		await demarrer(page, j, [`Zoé ${j}`, `Max ${j}`, `Lou ${j}`]);
 		const premier = page.locator('.saisie .bascule input, .saisie .compteur .btn:last-child, .pave .btn').nth(j === 'yahtzee' ? 2 : 0);
 		await premier.click();

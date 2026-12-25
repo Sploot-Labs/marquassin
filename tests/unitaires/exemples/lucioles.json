@@ -1,0 +1,60 @@
+[
+	{
+		"nom": "un chapitre manqué puis repris",
+		"manches": 3,
+		"saisies": {
+			"Duo": {
+				"0": {
+					"reussite": true
+				},
+				"1": {
+					"reussite": false
+				},
+				"2": {
+					"reussite": true
+				}
+			}
+		},
+		"totaux": {
+			"Duo": 2
+		}
+	},
+	{
+		"nom": "aventure terminée en huit chapitres",
+		"manches": 8,
+		"saisies": {
+			"Duo": {
+				"0": {
+					"reussite": true
+				},
+				"1": {
+					"reussite": true
+				},
+				"2": {
+					"reussite": true
+				},
+				"3": {
+					"reussite": true
+				},
+				"4": {
+					"reussite": true
+				},
+				"5": {
+					"reussite": true
+				},
+				"6": {
+					"reussite": true
+				},
+				"7": {
+					"reussite": true
+				}
+			}
+		},
+		"totaux": {
+			"Duo": 8
+		},
+		"gagnants": [
+			"Duo"
+		]
+	}
+]

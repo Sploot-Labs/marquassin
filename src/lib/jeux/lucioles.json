@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "lucioles",
+  "version": 1,
+  "nom": "Lucioles",
+  "symbole": "luciole",
+  "ambiance": "nuit-etoilee",
+  "motsCles": [
+    "catch up games",
+    "coopératif",
+    "aventure",
+    "johannes goupy",
+    "joachim thôme",
+    "maud chalmel"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 2
+  },
+  "mode": "cooperatif",
+  "manches": null,
+  "nomManche": "Chapitre",
+  "seuilFin": 8,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "reussite",
+      "type": "case",
+      "libelle": "Chapitre réussi",
+      "points": 1,
+      "aide": "Objectif du chapitre atteint avant que la Pénombre ne vous submerge"
+    }
+  ],
+  "score": "reussite",
+  "source": {
+    "titre": "Livret d'aventure Lucioles, Catch Up Games, règle sans révélation",
+    "url": "https://www.dropbox.com/scl/fi/fy6xr7atydae9yf7hf5cy/lucioles_regles_fr_web.pdf?rlkey=xnskh7j17u94dlv00lz9p2txz&dl=0",
+    "consulteLe": "2026-12-25",
+    "remarque": "Fichier lié depuis la page du jeu sur catchupgames.com. Il s'arrête avant les chapitres : ce qui suit un échec n'a pas pu être vérifié."
+  },
+  "remarques": [
+    "L'aventure compte 8 chapitres, un par partie : le total suit votre avancée.",
+    "Le jeu ne donne pas de points, seul l'objectif du chapitre compte."
+  ]
+}

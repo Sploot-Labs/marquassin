@@ -1,0 +1,72 @@
+[
+	{
+		"nom": "décompte complet avec dinars impairs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"poemes": 21,
+					"commerce": 9,
+					"sceaux": 3,
+					"marchandises": 2,
+					"marbres": 1,
+					"ceramiques": 2,
+					"dinars": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"poemes": 9,
+					"commerce": 0,
+					"sceaux": 0,
+					"marchandises": 0,
+					"marbres": 0,
+					"ceramiques": 0,
+					"dinars": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 103,
+			"B": 79
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux constructions",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"poemes": 14,
+					"commerce": 6,
+					"sceaux": 1,
+					"dinars": 2,
+					"constructions": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"poemes": 6,
+					"commerce": 6,
+					"sceaux": 0,
+					"dinars": 0,
+					"constructions": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 72,
+			"B": 72
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

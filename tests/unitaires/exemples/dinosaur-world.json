@@ -1,0 +1,105 @@
+[
+	{
+		"nom": "jetons Mort de l'exemple du livret (5 et 2), scores inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"pieces": 12,
+					"morts": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 58,
+					"pieces": 4,
+					"morts": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 58
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "10 puis 11 jetons Mort restants",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"pieces": 0,
+					"morts": 10
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"pieces": 0,
+					"morts": 11
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 30,
+					"pieces": 0,
+					"morts": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 22,
+			"C": 30
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "égalité départagée à l'ADN puis à l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"pieces": 0,
+					"morts": 1,
+					"adn": 3,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"pieces": 0,
+					"morts": 1,
+					"adn": 3,
+					"ordre": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 50,
+					"pieces": 0,
+					"morts": 1,
+					"adn": 1,
+					"ordre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50,
+			"C": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

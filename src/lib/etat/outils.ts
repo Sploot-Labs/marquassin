@@ -45,11 +45,16 @@ export async function chargerFeuille(id: string): Promise<Feuille | null> {
 
 let pose = 0;
 /** Habille toute la page, fenêtres comprises. Rend de quoi l'enlever, sauf si un autre écran a pris la suite. */
-export function poserAmbiance(nom: string): () => void {
+export function poserAmbiance(nom: string, jeu?: string): () => void {
 	const moi = ++pose;
-	document.documentElement.dataset.ambiance = nom;
+	const page = document.documentElement.dataset;
+	page.ambiance = nom;
+	if (jeu) page.jeu = jeu;
+	else delete page.jeu;
 	return () => {
-		if (moi === pose) delete document.documentElement.dataset.ambiance;
+		if (moi !== pose) return;
+		delete page.ambiance;
+		delete page.jeu;
 	};
 }
 

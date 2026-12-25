@@ -1,0 +1,112 @@
+[
+	{
+		"nom": "victoire aux points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 17,
+					"vertes": 4,
+					"jaunes": 3,
+					"violettes": 6,
+					"merveilles": 9,
+					"progres": 7,
+					"pieces": 11,
+					"militaire": 0
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 12,
+					"vertes": 8,
+					"jaunes": 0,
+					"violettes": 0,
+					"merveilles": 12,
+					"progres": 4,
+					"pieces": 2,
+					"militaire": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 46
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "suprématie militaire malgré un retard aux points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 30,
+					"pieces": 9
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 3,
+					"militaire-immediate": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 3
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "suprématie scientifique, seule case cochée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"scientifique-immediate": true
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": null,
+			"B": null
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux cartes bleues",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 10,
+					"vertes": 5,
+					"pieces": 3
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 12,
+					"militaire": 2,
+					"pieces": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

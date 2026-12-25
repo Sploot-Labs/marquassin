@@ -1,0 +1,59 @@
+[
+	{
+		"nom": "trésors et longues-vues",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tresors": 48,
+					"longues-vues": 2
+				}
+			},
+			"B": {
+				"0": {
+					"tresors": 51
+				}
+			},
+			"C": {
+				"0": {
+					"tresors": 0,
+					"longues-vues": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 52,
+			"B": 51,
+			"C": 2
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tresors": 50,
+					"longues-vues": 1
+				}
+			},
+			"B": {
+				"0": {
+					"tresors": 52,
+					"longues-vues": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 52,
+			"B": 52
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,18 @@
+{
+  "format": 1, "id": "pina-coladice", "version": 1, "nom": "Piña Coladice", "symbole": "de", "ambiance": "fete",
+  "motsCles": ["pina", "dés", "cocktail", "iello", "yams", "toucan", "happy hour"],
+  "joueurs": { "min": 2, "max": 4 }, "mode": "individuel", "manches": null, "nomManche": "Tour", "seuilFin": 20, "gagnant": "plus-haut",
+  "victoires": [{ "libelle": "Piña Coladice", "valeur": "coladice" }],
+  "departage": [{ "libelle": "Dernier pion posé", "valeur": { "siVide": ["dernier", 0] }, "sens": "plus-haut" }],
+  "champs": [
+    { "id": "combinaison", "type": "nombre", "libelle": "Points du sous-verre", "min": 0, "max": 15, "aide": "Valeur de l'emplacement choisi, 0 si aucun pion n'est posé" },
+    { "id": "voisins", "type": "compteur", "libelle": "Pions voisins", "unite": "un pion voisin", "min": 0, "max": 6, "facultatif": true, "aide": "1 point par autre pion à vous autour, diagonales comprises" },
+    { "id": "depart", "type": "compteur", "libelle": "Points de départ", "unite": "un point de départ", "min": 0, "max": 4, "facultatif": true, "aide": "Au premier tour seulement : 1 pour qui commence, puis 2, 3 et 4" },
+    { "id": "happy-hour", "type": "nombre", "libelle": "Happy Hour", "section": "Variante", "min": -3, "max": 7, "facultatif": true, "aide": "Points gagnés ou perdus avec le dé de la variante" },
+    { "id": "coladice", "type": "case", "libelle": "Piña Coladice réussi", "points": 1, "exclusive": true, "portee": "partie", "facultatif": true, "aide": "4 sous-verres alignés : victoire immédiate" },
+    { "id": "dernier", "type": "case", "libelle": "A posé le dernier pion", "points": 1, "exclusive": true, "portee": "partie", "facultatif": true, "aide": "Utile seulement en cas d'égalité en tête, sans effet sur le total" }
+  ],
+  "score": { "somme": ["combinaison", "voisins", "depart", "happy-hour"] },
+  "source": { "titre": "Livret de règles Piña Coladice, IELLO", "url": "https://iello.fr/wp-content/uploads/2024/07/Pina-Coladice_Rulebook_FR_Light.pdf", "consulteLe": "2026-12-25" },
+  "remarques": ["La partie s'arrête aussi quand quelqu'un pose son sixième pion : finissez le tour, puis terminez la partie.", "Égalité en tête : la dernière personne à avoir posé un pion l'emporte."]
+}

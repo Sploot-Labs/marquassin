@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "agricola",
+  "version": 1,
+  "nom": "Agricola (édition révisée)",
+  "symbole": "epi",
+  "ambiance": "prairie",
+  "motsCles": ["ferme", "ouvriers", "uwe rosenberg", "funforge", "lookout", "2016"],
+  "joueurs": {"min": 1, "max": 4},
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [{"libelle": "Ressources de construction", "valeur": "ressources", "sens": "plus-haut"}],
+  "champs": [
+    {"id": "champs", "type": "compteur", "libelle": "Champs", "unite": "un champ", "min": 0, "max": 15, "aide": "Tuiles Champ, semées ou non", "section": "Cultures et animaux"},
+    {"id": "paturages", "type": "compteur", "libelle": "Pâturages", "unite": "un pâturage", "min": 0, "max": 10, "aide": "Un enclos compte pour un, quelle que soit sa taille", "section": "Cultures et animaux"},
+    {"id": "cereales", "type": "compteur", "libelle": "Céréales", "unite": "une céréale", "min": 0, "max": 40, "aide": "Réserve et champs", "section": "Cultures et animaux"},
+    {"id": "legumes", "type": "compteur", "libelle": "Légumes", "unite": "un légume", "min": 0, "max": 30, "aide": "Réserve et champs", "section": "Cultures et animaux"},
+    {"id": "moutons", "type": "compteur", "libelle": "Moutons", "unite": "un mouton", "min": 0, "max": 40, "section": "Cultures et animaux"},
+    {"id": "sangliers", "type": "compteur", "libelle": "Sangliers", "unite": "un sanglier", "min": 0, "max": 40, "section": "Cultures et animaux"},
+    {"id": "boeufs", "type": "compteur", "libelle": "Bœufs", "unite": "un bœuf", "min": 0, "max": 40, "section": "Cultures et animaux"},
+    {"id": "cases-vides", "type": "compteur", "libelle": "Cases vides", "unite": "une case vide", "min": 0, "max": 13, "aide": "1 point perdu par case inutilisée de la ferme", "section": "Ferme"},
+    {"id": "etables", "type": "compteur", "libelle": "Étables clôturées", "unite": "une étable clôturée", "min": 0, "max": 4, "aide": "Seulement celles dans un pâturage", "section": "Ferme"},
+    {"id": "maison", "type": "nombre", "libelle": "Points de la maison", "min": 0, "max": 30, "aide": "Par pièce : bois 0, argile 1, pierre 2", "section": "Ferme"},
+    {"id": "personnes", "type": "compteur", "libelle": "Membres de la famille", "unite": "un membre de la famille", "min": 2, "max": 5, "aide": "3 points chacun", "section": "Ferme"},
+    {"id": "cartes", "type": "nombre", "libelle": "Points des cartes", "min": -10, "max": 80, "aide": "Points imprimés et points bonus, sans la mendicité", "section": "Cartes et pénalités"},
+    {"id": "mendicite", "type": "compteur", "libelle": "Mendicité", "unite": "une mendicité", "min": 0, "max": 30, "aide": "3 points perdus chacune", "section": "Cartes et pénalités", "facultatif": true},
+    {"id": "ressources", "type": "compteur", "libelle": "Ressources de construction", "unite": "une ressource", "min": 0, "max": 99, "aide": "Reste en réserve, sert seulement à départager une égalité", "section": "Cartes et pénalités", "facultatif": true}
+  ],
+  "calculs": [
+    {"id": "culture", "libelle": "Champs et récoltes", "valeur": {"somme": [{"table": {"valeur": "champs", "points": [-1, -1, 1, 2, 3, 4]}}, {"table": {"valeur": "cereales", "points": [-1, 1, 1, 1, 2, 2, 3, 3, 4]}}, {"table": {"valeur": "legumes", "points": [-1, 1, 2, 3, 4]}}]}},
+    {"id": "elevage", "libelle": "Pâturages et animaux", "valeur": {"somme": [{"table": {"valeur": "paturages", "points": [-1, 1, 2, 3, 4]}}, {"table": {"valeur": "moutons", "points": [-1, 1, 1, 1, 2, 2, 3, 3, 4]}}, {"table": {"valeur": "sangliers", "points": [-1, 1, 1, 2, 2, 3, 3, 4]}}, {"table": {"valeur": "boeufs", "points": [-1, 1, 2, 2, 3, 3, 4]}}]}}
+  ],
+  "score": {"somme": ["culture", "elevage", {"oppose": "cases-vides"}, {"min": ["etables", 4]}, "maison", {"produit": [3, "personnes"]}, "cartes", {"produit": [-3, "mendicite"]}]},
+  "source": {"titre": "Livret Agricola, édition révisée, Funforge et Lookout", "url": "https://cdn.1j1ju.com/medias/74/7f/a7-agricola-2016-regle.pdf", "consulteLe": "2026-12-25", "remarque": "Livret français, copie hébergée par 1jour-1jeu. Il renvoie à une annexe pour le barème : celui-ci a été lu dans l'annexe polonaise de la même édition (Lacerta, 2016), hébergée par mediaexpert.pl."},
+  "remarques": ["Saisir 0 quand une culture ou un animal manque : c'est ce qui retire 1 point.", "Égalité : le plus de ressources de construction en réserve l'emporte, puis la victoire est partagée."]
+}

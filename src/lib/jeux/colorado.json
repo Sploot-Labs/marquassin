@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "id": "colorado",
+  "version": 1,
+  "nom": "Colorado",
+  "symbole": "hexagone",
+  "ambiance": "rails",
+  "motsCles": [
+    "sylex",
+    "western",
+    "call and write",
+    "pépites",
+    "médailles",
+    "far west"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Nombre de médailles",
+      "valeur": "medailles",
+      "sens": "plus-haut"
+    },
+    {
+      "libelle": "Pépites",
+      "valeur": "pepites",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "drapeaux-rouge",
+      "type": "nombre",
+      "libelle": "Drapeaux rouges",
+      "min": 0,
+      "max": 40,
+      "section": "Régions découvertes",
+      "aide": "Points au-dessus de la dernière case cochée"
+    },
+    {
+      "id": "drapeaux-bleu",
+      "type": "nombre",
+      "libelle": "Drapeaux bleus",
+      "min": 0,
+      "max": 40,
+      "section": "Régions découvertes"
+    },
+    {
+      "id": "drapeaux-vert",
+      "type": "nombre",
+      "libelle": "Drapeaux verts",
+      "min": 0,
+      "max": 40,
+      "section": "Régions découvertes"
+    },
+    {
+      "id": "drapeaux-jaune",
+      "type": "nombre",
+      "libelle": "Drapeaux jaunes",
+      "min": 0,
+      "max": 40,
+      "section": "Régions découvertes"
+    },
+    {
+      "id": "points-medailles",
+      "type": "nombre",
+      "libelle": "Somme des médailles",
+      "min": 0,
+      "max": 150,
+      "section": "Médailles",
+      "aide": "Total de votre piste de médailles"
+    },
+    {
+      "id": "medailles",
+      "type": "compteur",
+      "libelle": "Nombre de médailles",
+      "unite": "une médaille",
+      "min": 0,
+      "max": 12,
+      "section": "En cas d'égalité",
+      "facultatif": true
+    },
+    {
+      "id": "pepites",
+      "type": "compteur",
+      "libelle": "Pépites d'or",
+      "unite": "une pépite",
+      "min": 0,
+      "max": 20,
+      "section": "En cas d'égalité",
+      "facultatif": true
+    }
+  ],
+  "score": {
+    "somme": [
+      "drapeaux-rouge",
+      "drapeaux-bleu",
+      "drapeaux-vert",
+      "drapeaux-jaune",
+      "points-medailles"
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Colorado, Sylex, 2022",
+    "url": "https://cdn.1j1ju.com/medias/ad/ea/ae-colorado-rulebook.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Livret anglais, copie hébergée par 1jour-1jeu. Les termes français de la boîte peuvent différer."
+  },
+  "remarques": [
+    "La partie s'arrête à la fin du tour où quelqu'un marque sa septième médaille.",
+    "Égalité : le plus de médailles, puis le plus de pépites. Au-delà, le livret invite à rejouer."
+  ]
+}

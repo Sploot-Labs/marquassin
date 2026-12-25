@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "sabika",
+  "version": 1,
+  "nom": "Sabika",
+  "symbole": "tour",
+  "ambiance": "mosaique",
+  "motsCles": ["alhambra", "grenade", "ludonova", "rondelle", "ouvriers"],
+  "joueurs": {"min": 1, "max": 4},
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [{"libelle": "Constructions", "valeur": "constructions", "sens": "plus-haut"}],
+  "champs": [
+    {"id": "piste", "type": "nombre", "libelle": "Points de prestige sur la piste", "min": -20, "max": 250, "aide": "Après le dernier tribut et les derniers souhaits du Sultan"},
+    {"id": "poemes", "type": "nombre", "libelle": "Poèmes majeurs", "min": 0, "max": 120, "aide": "Total de vos poèmes majeurs"},
+    {"id": "commerce", "type": "nombre", "libelle": "Carte Commerce", "min": 0, "max": 60, "aide": "Points de la carte Commerce de la partie"},
+    {"id": "sceaux", "type": "compteur", "libelle": "Sceaux", "unite": "un sceau", "min": 0, "max": 30, "aide": "1 point chacun", "section": "Restes"},
+    {"id": "marchandises", "type": "compteur", "libelle": "Marchandises", "unite": "une marchandise", "min": 0, "max": 30, "aide": "1 point chacune, pas les matières premières", "section": "Restes"},
+    {"id": "marbres", "type": "compteur", "libelle": "Marbres", "unite": "un marbre", "min": 0, "max": 30, "aide": "1 point chacun", "section": "Restes"},
+    {"id": "ceramiques", "type": "compteur", "libelle": "Céramiques émaillées", "unite": "une céramique émaillée", "min": 0, "max": 30, "aide": "1 point chacune", "section": "Restes"},
+    {"id": "dinars", "type": "nombre", "libelle": "Dinars", "min": 0, "max": 100, "aide": "Nombre de dinars : 1 point pour 2", "section": "Restes"},
+    {"id": "constructions", "type": "compteur", "libelle": "Constructions", "unite": "une construction", "min": 0, "max": 40, "aide": "Majeures et mineures, sert seulement à départager une égalité", "section": "Départage", "facultatif": true}
+  ],
+  "calculs": [
+    {"id": "points-dinars", "libelle": "Points des dinars", "valeur": {"quotient": ["dinars", 2]}}
+  ],
+  "score": {"somme": ["piste", "poemes", "commerce", "sceaux", "marchandises", "marbres", "ceramiques", "points-dinars"]},
+  "source": {"titre": "Livret Sabika, Ludonova, 2022", "url": "https://www.szellemlovas.hu/szabalyok/Sabika_rulesEN.pdf", "consulteLe": "2026-12-25", "remarque": "Livret anglais de l'éditeur, copie hébergée par une boutique hongroise. Les termes français sont traduits ici et peuvent différer de votre boîte."},
+  "remarques": ["Faire d'abord sur le plateau les revenus, les souhaits du Sultan et le dernier tribut, puis relever la piste.", "Égalité : le plus de constructions l'emporte, puis la victoire est partagée."]
+}

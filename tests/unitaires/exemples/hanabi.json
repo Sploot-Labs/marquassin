@@ -1,0 +1,57 @@
+[
+	{
+		"nom": "exemple du livret, 14 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"blanc": 4,
+					"bleu": 2,
+					"jaune": 3,
+					"rouge": 1,
+					"vert": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 14
+		}
+	},
+	{
+		"nom": "cinq feux complets",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"blanc": 5,
+					"bleu": 5,
+					"jaune": 5,
+					"rouge": 5,
+					"vert": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 25
+		}
+	},
+	{
+		"nom": "troisième jeton rouge, partie perdue",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"blanc": 4,
+					"bleu": 2,
+					"jaune": 3,
+					"rouge": 0,
+					"vert": 1,
+					"explosion": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 0
+		}
+	}
+]

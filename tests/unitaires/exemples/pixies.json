@@ -1,0 +1,88 @@
+[
+	{
+		"nom": "exemple de la mission",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": [
+						1,
+						5,
+						7,
+						8
+					],
+					"spirales": 12,
+					"croix": 1,
+					"zone": 4
+				}
+			},
+			"B": {}
+		},
+		"totaux": {
+			"A": 40,
+			"B": null
+		}
+	},
+	{
+		"nom": "exemple du livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": [
+						1,
+						5,
+						7,
+						8
+					],
+					"spirales": 15,
+					"croix": 4,
+					"zone": 4
+				}
+			},
+			"B": {}
+		},
+		"totaux": {
+			"A": 40,
+			"B": null
+		}
+	},
+	{
+		"nom": "multiplicateur 2, 3 puis 4",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": [],
+					"spirales": 0,
+					"croix": 0,
+					"zone": 3
+				},
+				"1": {
+					"cartes": [],
+					"spirales": 0,
+					"croix": 0,
+					"zone": 3
+				},
+				"2": {
+					"cartes": [],
+					"spirales": 0,
+					"croix": 0,
+					"zone": 3
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": [],
+					"spirales": 0,
+					"croix": 5,
+					"zone": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": -5
+		}
+	}
+]

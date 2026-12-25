@@ -1,0 +1,88 @@
+[
+	{
+		"nom": "exemples du décompte final du livret, un par joueur",
+		"manches": 1,
+		"saisies": {
+			"Vert": {
+				"0": {
+					"piste": 0,
+					"routes": 0,
+					"villes": 8,
+					"abbayes": 0,
+					"pres": 0
+				}
+			},
+			"Jaune": {
+				"0": {
+					"piste": 0,
+					"routes": 0,
+					"villes": 0,
+					"abbayes": 4,
+					"pres": 0
+				}
+			},
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"routes": 0,
+					"villes": 3,
+					"abbayes": 0,
+					"pres": 0
+				}
+			},
+			"Rouge": {
+				"0": {
+					"piste": 0,
+					"routes": 3,
+					"villes": 0,
+					"abbayes": 0,
+					"pres": 3
+				}
+			}
+		},
+		"totaux": {
+			"Vert": 8,
+			"Jaune": 4,
+			"Bleu": 3,
+			"Rouge": 12
+		},
+		"gagnants": [
+			"Rouge"
+		]
+	},
+	{
+		"nom": "bazar perdu, forteresse et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"bazars": -3,
+					"routes": 2,
+					"villes": 5,
+					"abbayes": 6,
+					"pres": 4,
+					"forteresses": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"bazars": 3,
+					"routes": 0,
+					"villes": 0,
+					"abbayes": 0,
+					"pres": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 88,
+			"B": 88
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

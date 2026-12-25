@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "id": "love-letter",
+  "version": 1,
+  "nom": "Love Letter",
+  "symbole": "enveloppe",
+  "ambiance": "salon",
+  "motsCles": [
+    "cartes",
+    "princesse",
+    "lettre",
+    "faveur",
+    "z-man",
+    "asmodee"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 6
+  },
+  "mode": "individuel",
+  "manches": null,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "gagnee",
+      "type": "case",
+      "libelle": "Manche gagnée",
+      "points": 1,
+      "aide": "Dernière personne en jeu ou plus haute carte, toutes les personnes à égalité gagnent un pion"
+    },
+    {
+      "id": "espionne",
+      "type": "case",
+      "libelle": "Bonus de l'Espionne",
+      "points": 1,
+      "exclusive": true,
+      "facultatif": true,
+      "aide": "Seule personne encore en jeu à avoir joué ou défaussé une Espionne"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "objectif",
+      "libelle": "Pions Faveur pour gagner",
+      "valeur": {
+        "table": {
+          "valeur": {
+            "nombreJoueurs": true
+          },
+          "points": [
+            0,
+            0,
+            6,
+            5,
+            4,
+            3,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "gagnee",
+      "espionne"
+    ]
+  },
+  "final": {
+    "min": [
+      0,
+      {
+        "difference": [
+          {
+            "table": {
+              "valeur": {
+                "nombreJoueurs": true
+              },
+              "points": [
+                0,
+                0,
+                6,
+                5,
+                4,
+                3,
+                3
+              ]
+            }
+          },
+          {
+            "total": true
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Love Letter, édition 2019, Z-Man Games",
+    "url": "https://cdn.1j1ju.com/medias/c0/d4/2b-love-letter-2019-rulebook.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret anglais hébergée par 1jour-1jeu."
+  },
+  "remarques": [
+    "La partie s'arrête dès que quelqu'un a assez de pions Faveur : 6 à 2, 5 à 3, 4 à 4, 3 à 5 ou 6.",
+    "Le total est plafonné à cet objectif : si plusieurs personnes l'atteignent ensemble, elles gagnent toutes."
+  ]
+}

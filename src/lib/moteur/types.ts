@@ -139,6 +139,8 @@ export interface Feuille {
 	/** Total qui met fin à la partie quand quelqu'un l'atteint. */
 	seuilFin?: number;
 	gagnant: Sens;
+	/** Victoires qui passent devant le total : finale gagnée, suprématie. Désigne qui a une valeur positive. */
+	victoires?: { libelle: string; valeur: Expr }[];
 	departage?: { libelle: string; valeur: Expr; sens: Sens }[];
 	champs: Champ[];
 	calculs?: Calcul[];

@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "caesar",
+  "version": 1,
+  "nom": "Caesar!",
+  "symbole": "couronne",
+  "ambiance": "antiquite",
+  "motsCles": ["duel","rome","pompée","psc games","provinces","césar"],
+  "joueurs": {"min":1,"max":2},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Première personne à poser son dernier marqueur de contrôle"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Caesar!, livret de règles, PSC Games","url":"https://cdn.shopify.com/s/files/1/2319/3985/files/Caesar_Rules.pdf","consulteLe":"2026-12-25","remarque":"Livret anglais."},
+  "remarques": [
+    "En solo, cochez la victoire si vous battez Auto-Crassus."
+  ]
+}

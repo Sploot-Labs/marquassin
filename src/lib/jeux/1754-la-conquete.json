@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "1754-la-conquete",
+  "version": 1,
+  "nom": "1754 : La Conquête",
+  "symbole": "epee",
+  "ambiance": "sous-bois",
+  "motsCles": ["conquête","nouvelle-france","amérique","asyncron","academy games","birth of america"],
+  "joueurs": {"min":2,"max":4},
+  "mode": "equipes",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"controle","type":"nombre","libelle":"Marqueurs contrôle","min":0,"max":30,"aide":"Marqueurs du camp sur la carte, Louisbourg peut en porter deux"}
+  ],
+  "score": "controle",
+  "source": {"titre":"Règle 1754, La Conquête, Asyncron","url":"https://cdn.1j1ju.com/medias/9b/ff/c3-1754-la-conquete-regle.pdf","consulteLe":"2026-12-25","remarque":"Copie du livret hébergée par le site 1jour-1jeu."},
+  "remarques": [
+    "Deux équipes : le camp britannique et le camp français.",
+    "La partie s'arrête à partir du tour 3, quand les deux cartes Trêve d'un même camp ont été jouées.",
+    "Une égalité est un match nul."
+  ]
+}

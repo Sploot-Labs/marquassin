@@ -1,6 +1,7 @@
 import type { Depot, TypeDocument } from '../stockage/depot.ts';
 import { ouvrirDepot } from '../stockage/indexeddb.ts';
 import type { Partage } from '../moteur/types.ts';
+import { reprendreSecours } from './secours.ts';
 
 export type Theme = 'auto' | 'clair' | 'sombre';
 export interface Compte {
@@ -41,6 +42,7 @@ class App {
 	depot(): Promise<Depot> {
 		this.#depot ??= ouvrirDepot().then(
 			async (d) => {
+				await reprendreSecours(d);
 				this.ecranAllume = (await d.reglage<boolean>('ecranAllume')) ?? false;
 				this.favoris = (await d.reglage<string[]>('favoris')) ?? [];
 				this.compte = (await d.reglage<Compte>('compte')) ?? null;

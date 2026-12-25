@@ -1,0 +1,175 @@
+{
+	"format": 1,
+	"id": "7-wonders-duel",
+	"version": 1,
+	"nom": "7 Wonders Duel",
+	"symbole": "temple",
+	"ambiance": "antiquite",
+	"motsCles": [
+		"cartes",
+		"civilisation",
+		"repos production",
+		"merveille",
+		"deux joueurs",
+		"seven"
+	],
+	"joueurs": {
+		"min": 2,
+		"max": 2
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cartes bleues",
+			"valeur": "bleues",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "militaire-immediate",
+			"type": "case",
+			"libelle": "Suprématie militaire",
+			"points": 1,
+			"exclusive": true,
+			"facultatif": true,
+			"section": "Victoire immédiate",
+			"aide": "Pion Conflit arrivé dans la capitale adverse"
+		},
+		{
+			"id": "scientifique-immediate",
+			"type": "case",
+			"libelle": "Suprématie scientifique",
+			"points": 1,
+			"exclusive": true,
+			"facultatif": true,
+			"section": "Victoire immédiate",
+			"aide": "Six symboles scientifiques différents"
+		},
+		{
+			"id": "bleues",
+			"type": "nombre",
+			"libelle": "Cartes bleues",
+			"min": 0,
+			"max": 60,
+			"section": "Décompte de fin d'Âge III"
+		},
+		{
+			"id": "vertes",
+			"type": "nombre",
+			"libelle": "Cartes vertes",
+			"min": 0,
+			"max": 30,
+			"section": "Décompte de fin d'Âge III"
+		},
+		{
+			"id": "jaunes",
+			"type": "nombre",
+			"libelle": "Cartes jaunes",
+			"min": 0,
+			"max": 30,
+			"section": "Décompte de fin d'Âge III"
+		},
+		{
+			"id": "violettes",
+			"type": "nombre",
+			"libelle": "Guildes",
+			"min": 0,
+			"max": 40,
+			"aide": "Cartes violettes",
+			"section": "Décompte de fin d'Âge III"
+		},
+		{
+			"id": "merveilles",
+			"type": "nombre",
+			"libelle": "Merveilles",
+			"min": 0,
+			"max": 40,
+			"section": "Décompte de fin d'Âge III"
+		},
+		{
+			"id": "progres",
+			"type": "nombre",
+			"libelle": "Jetons Progrès",
+			"min": 0,
+			"max": 40,
+			"section": "Décompte de fin d'Âge III"
+		},
+		{
+			"id": "pieces",
+			"type": "nombre",
+			"libelle": "Pièces du trésor",
+			"min": 0,
+			"max": 100,
+			"aide": "Nombre de pièces : 1 point pour 3",
+			"section": "Décompte de fin d'Âge III"
+		},
+		{
+			"id": "militaire",
+			"type": "choix",
+			"libelle": "Points militaires",
+			"section": "Décompte de fin d'Âge III",
+			"aide": "Selon la zone du pion Conflit, 0 pour qui est menacé",
+			"options": [
+				{
+					"valeur": 0
+				},
+				{
+					"valeur": 2
+				},
+				{
+					"valeur": 5
+				},
+				{
+					"valeur": 10
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "tresor",
+			"libelle": "Points du trésor",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					3
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"bleues",
+			"vertes",
+			"jaunes",
+			"violettes",
+			"merveilles",
+			"progres",
+			"tresor",
+			"militaire"
+		]
+	},
+	"source": {
+		"titre": "Règle 7 Wonders Duel, Repos Production",
+		"url": "https://cdn.1j1ju.com/medias/bd/ad/a7-7-wonders-duel-regles.pdf",
+		"consulteLe": "2026-12-25",
+		"remarque": "Livret français de l'éditeur, copie hébergée par 1jour-1jeu. Extensions non prises en compte."
+	},
+	"remarques": [
+		"En cas de victoire immédiate, cochez la case : elle suffit, les points ne comptent plus.",
+		"Égalité aux points : le plus de points en cartes bleues l'emporte, puis la victoire est partagée."
+	],
+	"victoires": [
+		{
+			"libelle": "Suprématie militaire",
+			"valeur": "militaire-immediate"
+		},
+		{
+			"libelle": "Suprématie scientifique",
+			"valeur": "scientifique-immediate"
+		}
+	]
+}

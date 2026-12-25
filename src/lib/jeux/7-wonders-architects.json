@@ -1,0 +1,28 @@
+{
+  "format": 1,
+  "id": "7-wonders-architects",
+  "version": 1,
+  "nom": "7 Wonders Architects",
+  "symbole": "temple",
+  "ambiance": "antiquite",
+  "motsCles": ["cartes", "merveille", "repos production", "chat", "famille", "seven"],
+  "joueurs": {"min": 2, "max": 7},
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [{"libelle": "Étapes construites", "valeur": "etapes", "sens": "plus-haut"}],
+  "champs": [
+    {"id": "merveille", "type": "nombre", "libelle": "Étapes de la Merveille", "min": 0, "max": 60, "aide": "Points des étapes construites"},
+    {"id": "chat", "type": "case", "libelle": "Pion Chat", "points": 2, "exclusive": true},
+    {"id": "bleues", "type": "nombre", "libelle": "Cartes bleues", "min": 0, "max": 60},
+    {"id": "jetons-militaires", "type": "compteur", "libelle": "Jetons Victoire Militaire", "unite": "un jeton Victoire Militaire", "min": 0, "max": 28, "aide": "3 points par jeton"},
+    {"id": "progres", "type": "nombre", "libelle": "Jetons Progrès", "min": 0, "max": 80, "aide": "Seulement ceux qui donnent des points en fin de partie"},
+    {"id": "etapes", "type": "compteur", "libelle": "Nombre d'étapes construites", "unite": "une étape construite", "min": 0, "max": 5, "aide": "Sert seulement à départager une égalité", "facultatif": true}
+  ],
+  "calculs": [
+    {"id": "militaire", "libelle": "Points militaires", "valeur": {"produit": [3, "jetons-militaires"]}}
+  ],
+  "score": {"somme": ["merveille", "chat", "bleues", "militaire", "progres"]},
+  "source": {"titre": "Règle 7 Wonders Architects, Repos Production, 2021", "url": "https://cdn.1j1ju.com/medias/7c/3d/4d-7-wonders-architects-regle.pdf", "consulteLe": "2026-12-25", "remarque": "Livret français de l'éditeur, copie hébergée par 1jour-1jeu. Les valeurs du Chat et des jetons militaires viennent de son exemple illustré."},
+  "remarques": ["Égalité : le plus d'étapes construites l'emporte, puis la victoire est partagée."]
+}

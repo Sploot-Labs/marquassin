@@ -1,0 +1,58 @@
+[
+	{
+		"nom": "ancienne édition, avec actions et assurance vie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 245000,
+					"titres": 64000
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 300000
+				}
+			}
+		},
+		"totaux": {
+			"A": 309000,
+			"B": 300000
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "édition à jetons Destins",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 410000,
+					"jetons": 250000
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 520000,
+					"jetons": 150000
+				}
+			},
+			"C": {
+				"0": {
+					"argent": 0,
+					"jetons": 100000
+				}
+			}
+		},
+		"totaux": {
+			"A": 660000,
+			"B": 670000,
+			"C": 100000
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

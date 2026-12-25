@@ -1,0 +1,40 @@
+[
+	{
+		"nom": "premier chapitre réussi, deuxième perdu puis réussi",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"reussite": true,
+					"destin": 6
+				},
+				"1": {
+					"reussite": false,
+					"destin": 0
+				},
+				"2": {
+					"reussite": true,
+					"destin": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 2
+		}
+	},
+	{
+		"nom": "les jetons Destin ne rapportent rien",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reussite": true,
+					"destin": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 1
+		}
+	}
+]

@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "id": "dinosaur-island-rawr-n-write",
+  "version": 1,
+  "nom": "Dinosaur Island: Rawr 'n Write",
+  "symbole": "crayon",
+  "ambiance": "jungle",
+  "motsCles": [
+    "dinosaures",
+    "parc",
+    "roll and write",
+    "pandasaurus",
+    "catch up games",
+    "adn"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Dinosaures créés",
+      "valeur": {
+        "somme": [
+          "herbivores",
+          "petits",
+          "grands"
+        ]
+      },
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "herbivores",
+      "type": "compteur",
+      "libelle": "Herbivores",
+      "unite": "un herbivore",
+      "min": 0,
+      "max": 12,
+      "section": "Dinosaures",
+      "aide": "2 points chacun"
+    },
+    {
+      "id": "petits",
+      "type": "compteur",
+      "libelle": "Petits carnivores",
+      "unite": "un petit carnivore",
+      "min": 0,
+      "max": 12,
+      "section": "Dinosaures",
+      "aide": "3 points chacun, sans les hybrides"
+    },
+    {
+      "id": "grands",
+      "type": "compteur",
+      "libelle": "Grands carnivores",
+      "unite": "un grand carnivore",
+      "min": 0,
+      "max": 12,
+      "section": "Dinosaures",
+      "aide": "5 points chacun"
+    },
+    {
+      "id": "specialistes",
+      "type": "compteur",
+      "libelle": "Spécialistes recrutés",
+      "unite": "un spécialiste",
+      "min": 0,
+      "max": 6,
+      "section": "Parc",
+      "aide": "3 points chacun"
+    },
+    {
+      "id": "batiments",
+      "type": "nombre",
+      "libelle": "Points des cartes Bâtiment",
+      "min": 0,
+      "max": 150,
+      "section": "Parc"
+    },
+    {
+      "id": "sorties",
+      "type": "nombre",
+      "libelle": "Points des sorties",
+      "min": 0,
+      "max": 60,
+      "section": "Parc",
+      "aide": "Sorties entourées et encore reliées au QG"
+    },
+    {
+      "id": "fun",
+      "type": "nombre",
+      "libelle": "Points de la piste de fun",
+      "min": 0,
+      "max": 40,
+      "section": "Pistes",
+      "aide": "Étoile au bout de la dernière ligne entamée"
+    },
+    {
+      "id": "fun-bonus",
+      "type": "compteur",
+      "libelle": "Fun au-delà de 60",
+      "unite": "un point de fun",
+      "min": 0,
+      "max": 100,
+      "section": "Pistes",
+      "facultatif": true,
+      "aide": "1 point chacun"
+    },
+    {
+      "id": "adn",
+      "type": "compteur",
+      "libelle": "ADN en réserve",
+      "unite": "un ADN",
+      "min": 0,
+      "max": 90,
+      "section": "Pistes",
+      "aide": "1 point par paire, tous types confondus"
+    },
+    {
+      "id": "pertes",
+      "type": "compteur",
+      "libelle": "Pertes",
+      "unite": "une perte",
+      "min": 0,
+      "max": 80,
+      "section": "Pistes",
+      "aide": "Le total, avec celles de la case 21+"
+    },
+    {
+      "id": "objectifs",
+      "type": "nombre",
+      "libelle": "Points des objectifs",
+      "min": 0,
+      "max": 60,
+      "section": "Mode solo",
+      "facultatif": true,
+      "aide": "Cartes Objectif accomplies"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "points-dinos",
+      "libelle": "Points des dinosaures",
+      "valeur": {
+        "somme": [
+          {
+            "produit": [
+              2,
+              "herbivores"
+            ]
+          },
+          {
+            "produit": [
+              3,
+              "petits"
+            ]
+          },
+          {
+            "produit": [
+              5,
+              "grands"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "points-specialistes",
+      "libelle": "Points des spécialistes",
+      "valeur": {
+        "produit": [
+          3,
+          "specialistes"
+        ]
+      }
+    },
+    {
+      "id": "points-adn",
+      "libelle": "Points de l'ADN",
+      "valeur": {
+        "quotient": [
+          "adn",
+          2
+        ]
+      }
+    },
+    {
+      "id": "points-pertes",
+      "libelle": "Points perdus",
+      "valeur": {
+        "somme": [
+          {
+            "min": [
+              "pertes",
+              20
+            ]
+          },
+          {
+            "produit": [
+              2,
+              {
+                "max": [
+                  0,
+                  {
+                    "difference": [
+                      "pertes",
+                      20
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "points-dinos",
+      "points-specialistes",
+      "batiments",
+      "sorties",
+      "fun",
+      "fun-bonus",
+      "points-adn",
+      "objectifs",
+      {
+        "oppose": "points-pertes"
+      }
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Dinosaur Island: Rawr 'n Write, édition française",
+    "url": "https://cdn.1j1ju.com/medias/11/da/4d-dinosaur-island-rawr-n-write-regle.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret hébergée par 1jour-1jeu."
+  },
+  "remarques": [
+    "Les pertes coûtent 1 point jusqu'à la vingtième, puis 2 points chacune.",
+    "Égalité : le plus de dinosaures créés, puis la victoire est partagée. La fiche compte ceux encore présents dans le parc."
+  ]
+}

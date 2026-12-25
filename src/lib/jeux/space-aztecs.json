@@ -1,0 +1,20 @@
+{
+  "format": 1, "id": "space-aztecs", "version": 1, "nom": "Space Aztecs", "symbole": "temple", "ambiance": "galaxie",
+  "motsCles": ["cartes", "aztèques", "soucoupes", "aliens", "lumberjacks", "cinquième soleil"],
+  "joueurs": { "min": 2, "max": 6 }, "mode": "individuel", "manches": 1, "gagnant": "plus-haut",
+  "champs": [
+    { "id": "codex", "type": "nombre", "libelle": "Cartes Codex", "min": 0, "max": 60, "aide": "Total des bonus de vos cartes Codex" },
+    { "id": "epis", "type": "compteur", "libelle": "Épis de maïs", "unite": "un épi", "section": "Villageois et animaux", "min": 0, "max": 10, "facultatif": true, "aide": "Un par carte rose, 0 si vous n'en avez pas, vide si la famille est écartée" },
+    { "id": "villageois", "type": "nombre", "libelle": "Points des cartes roses", "section": "Villageois et animaux", "min": 0, "max": 50, "facultatif": true, "aide": "Sans retirer la pénalité, calculée d'après les épis" },
+    { "id": "guerriers", "type": "nombre", "libelle": "Guerriers", "section": "Autres familles", "min": 0, "max": 80, "facultatif": true, "aide": "Pour chaque type, les points selon le nombre de guerriers réunis" },
+    { "id": "haute", "type": "nombre", "libelle": "Gens de la Haute", "section": "Autres familles", "min": 0, "max": 60, "facultatif": true, "aide": "Prêtre : 10 avec son alien sacrifié, qui ne compte plus, sinon 0" },
+    { "id": "espions", "type": "nombre", "libelle": "Espions", "section": "Autres familles", "min": 0, "max": 60, "facultatif": true, "aide": "Avec le bonus des archivistes cachés dans un temple" },
+    { "id": "enlevees", "type": "compteur", "libelle": "Cartes sous vos soucoupes", "unite": "une carte enlevée", "min": 0, "max": 40, "aide": "1 point par carte prise aux adversaires" }
+  ],
+  "calculs": [
+    { "id": "penalite", "libelle": "Moins d'épis que les autres", "valeur": { "si": { "compare": ["epis", "<=", { "autres": { "operation": "min", "valeur": "epis" } }] }, "alors": -5, "sinon": 0 } }
+  ],
+  "score": { "somme": ["codex", "villageois", "penalite", "guerriers", "haute", "espions", "enlevees"] },
+  "source": { "titre": "Livret de règles Space Aztecs, Lumberjacks Studio", "url": "https://cdn.1j1ju.com/medias/d0/fb/d7-space-aztecs-regle.pdf", "consulteLe": "2026-12-25", "remarque": "Copie du livret français hébergée par 1jour-1jeu." },
+  "remarques": ["Qui a le moins d'épis perd 5 points ; en cas d'égalité, toutes les personnes concernées les perdent.", "De 2 à 4, une des quatre familles est écartée : laissez ses cases vides.", "Le livret ne dit rien des égalités : la victoire est partagée ici."]
+}

@@ -1,0 +1,150 @@
+{
+  "format": 1,
+  "id": "carcassonne",
+  "version": 1,
+  "nom": "Carcassonne",
+  "symbole": "tour",
+  "ambiance": "prairie",
+  "motsCles": [
+    "tuiles",
+    "meeple",
+    "z-man",
+    "hans im glück",
+    "klaus-jürgen wrede",
+    "ponts",
+    "forteresses",
+    "bazars"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 6
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "piste",
+      "type": "nombre",
+      "libelle": "Piste de score",
+      "min": 0,
+      "max": 300,
+      "section": "Pendant la partie",
+      "raccourcis": [
+        1,
+        2,
+        3,
+        4,
+        8,
+        9
+      ],
+      "aide": "Ajoutez chaque zone terminée au fil du jeu, ou recopiez la piste à la fin"
+    },
+    {
+      "id": "bazars",
+      "type": "compteur",
+      "libelle": "Solde des bazars",
+      "unite": "un point de bazar",
+      "min": -60,
+      "max": 60,
+      "facultatif": true,
+      "section": "Ponts, forteresses et bazars",
+      "aide": "Points reçus moins points payés ; laissez vide si la piste en tient déjà compte"
+    },
+    {
+      "id": "routes",
+      "type": "compteur",
+      "libelle": "Routes incomplètes",
+      "unite": "une tuile de route",
+      "min": 0,
+      "max": 40,
+      "section": "Décompte final",
+      "aide": "1 point par tuile"
+    },
+    {
+      "id": "villes",
+      "type": "compteur",
+      "libelle": "Villes incomplètes",
+      "unite": "une tuile ou un blason",
+      "min": 0,
+      "max": 60,
+      "section": "Décompte final",
+      "aide": "1 point par tuile et 1 par blason"
+    },
+    {
+      "id": "abbayes",
+      "type": "compteur",
+      "libelle": "Abbayes incomplètes",
+      "unite": "une tuile autour",
+      "min": 0,
+      "max": 60,
+      "section": "Décompte final",
+      "aide": "Tuile de l'abbaye comprise ; un abbé sur un jardin se compte pareil"
+    },
+    {
+      "id": "pres",
+      "type": "compteur",
+      "libelle": "Villes complètes reliées aux prés",
+      "unite": "une ville reliée",
+      "min": 0,
+      "max": 60,
+      "section": "Décompte final",
+      "aide": "3 points par ville, pour chaque pré où vous êtes majoritaire"
+    },
+    {
+      "id": "forteresses",
+      "type": "compteur",
+      "libelle": "Forteresses reliées aux prés",
+      "unite": "une forteresse reliée",
+      "min": 0,
+      "max": 24,
+      "facultatif": true,
+      "section": "Ponts, forteresses et bazars",
+      "aide": "4 points au lieu de 3 ; ne la comptez pas aussi comme ville"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "points-pres",
+      "libelle": "Points des prés",
+      "valeur": {
+        "somme": [
+          {
+            "produit": [
+              3,
+              "pres"
+            ]
+          },
+          {
+            "produit": [
+              4,
+              "forteresses"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "piste",
+      "bazars",
+      "routes",
+      "villes",
+      "abbayes",
+      "points-pres"
+    ]
+  },
+  "source": {
+    "titre": "Règle de Carcassonne, Filosofia et Z-Man, version française de 2014",
+    "url": "https://cdn.1j1ju.com/medias/51/7b/39-carcassonne-regle.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie hébergée par 1jour-1jeu, comparée au livret anglais Z-Man de 2016. Extension 8 vérifiée dans la règle française Filosofia de 2010, abbés et paysans dans le feuillet Z-Man en anglais."
+  },
+  "remarques": [
+    "Pendant la partie : route 1 point par tuile, ville 2 points par tuile et par blason, abbaye 9 points.",
+    "Une forteresse encore occupée en fin de partie ne rapporte rien à son propriétaire.",
+    "À 6, il faut les pions d'une autre extension.",
+    "Le livret ne dit rien des égalités : la victoire est partagée ici."
+  ]
+}

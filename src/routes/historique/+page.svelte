@@ -30,6 +30,7 @@
 		)
 	);
 	import { ambianceDe } from '#lib/jeux/index.ts';
+	import Embleme from '#lib/composants/Embleme.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
 </script>
 
@@ -58,7 +59,7 @@
 			{#each visibles.slice(0, limite) as p (p.id)}
 				<li>
 					<a class="papier" href={resolve(`/partie?id=${p.id}`)}>
-						<span class="vignette" data-ambiance={ambianceDe(p.feuille)}><Icone nom={p.feuille.symbole} /></span>
+						<span class="vignette" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id}><Embleme jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
 						<strong>{p.feuille.nom}</strong>
 						<span>{p.statut === 'terminee' ? phraseResultat(p) : 'En cours, à reprendre.'}</span>
 						<span class="discret">

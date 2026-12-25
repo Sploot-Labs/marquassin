@@ -1,0 +1,60 @@
+[
+	{
+		"nom": "exemple du livret : 16 + 10 + 9 + 10 + 15",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"points": 60
+				}
+			},
+			"B": {
+				"0": {
+					"points": 48
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 48
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "deux manches, un score négatif et une égalité départagée par le tour",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"points": -4
+				},
+				"1": {
+					"points": 44
+				},
+				"F": {
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"points": 20
+				},
+				"1": {
+					"points": 20
+				},
+				"F": {
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

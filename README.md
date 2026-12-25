@@ -27,15 +27,21 @@ Sous Windows, `npm run e2e` demande le `sh` fourni avec Git. Sans lui, `npx play
 
 ## Ajouter un jeu
 
-Un jeu est un fichier JSON dans `src/lib/jeux`, jamais du code. Partez d'un jeu proche, puis ajoutez dans `tests/unitaires/exemples.json` au moins une partie dont le résultat est connu, si possible l'exemple du livret. La commande `npm run jeux` régénère le catalogue. Elle refuse un fichier invalide, sans source ou sans exemple.
+Un jeu est un fichier JSON dans `src/lib/jeux`, jamais du code. Partez d'un jeu proche, puis ajoutez dans `tests/unitaires/exemples`, sous le même nom de fichier, au moins une partie dont le résultat est connu, si possible l'exemple du livret. La commande `npm run jeux` régénère le catalogue. Elle refuse un fichier invalide, sans source ou sans exemple.
 
 Une feuille décrit ses champs (`nombre`, `compteur`, `cases`, `case`, `choix`), des calculs intermédiaires, puis le score. Les formules sont des arbres d'opérations prises dans une liste fermée : somme, produit, minimum, maximum, division entière, condition, table de points, comparaison avec les autres joueurs. Rien n'est évalué comme du code. Une case vide n'est pas un zéro. Changer une feuille impose d'augmenter `version` : une partie commencée garde celle de son début.
 
-Le créateur du site produit exactement ce format.
+Quand une victoire ne dépend pas des points (finale gagnée, suprématie militaire), `victoires` la désigne : elle passe devant le total et clôt la partie. `node outils/verifier-jeu.ts <id>` contrôle un jeu seul.
+
+Le créateur du site produit exactement ce format, sans `victoires`.
 
 ## Ambiances
 
-Chaque feuille peut citer une ambiance : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer` ou `antiquite`. Elles sont décrites dans `src/lib/ambiances.json` (couleurs claires et sombres, motif, forme du cadre) et proposées aussi dans le créateur. `npm run jeux` écrit la feuille de style et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours. Les motifs sont des dessins originaux, sans rien reprendre des éditeurs. Ils disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
+Chaque feuille peut citer une ambiance, décrite dans `src/lib/ambiances.json` : couleurs claires et sombres, motif de fond, paysage au pied de l'écran, police des titres et forme du cadre. Il y en a treize : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer`, `antiquite`, `nuit-etoilee`, `prairie`, `jungle`, `fete`, `rails`, `metropole` et `galaxie`. Elles sont proposées aussi dans le créateur de feuilles.
+
+À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème et ses deux couleurs. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
+
+Emblèmes, motifs et paysages sont des dessins originaux : aucun logo ni aucune illustration d'éditeur n'est repris. Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les fonds disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
 
 ## Jeux fournis
 
@@ -45,8 +51,21 @@ Le décompte a été vérifié dans les livrets, dont l'adresse figure dans chaq
 - Skyjo (Magilano). Le livret lu est une copie hébergée par une boutique. Le nombre de joueurs vient d'une fiche de ludothèque.
 - Yahtzee (Hasbro). Les versions anglaise et française divergent sur le bonus (plus de 63, ou 63 et plus) : 63 et plus est retenu. Le maximum de 10 joueurs est un choix du site.
 - Skull King (Grandpa Beck's Games), décompte classique.
-- 7 Wonders, première édition. L'édition de 2020 n'a pas été vérifiée et n'est pas proposée.
+- 7 Wonders, première édition et édition de 2020, 7 Wonders Duel, 7 Wonders Architects.
 - Trois feuilles libres : le plus haut gagne, le plus bas gagne, par équipes.
+
+Avec décompte aussi : 1754 La Conquête, 6 qui prend !, Abyss (Kraken et Leviathan compris), Agricola, Akropolis (Athena comprise), Carcassonne (Ponts, forteresses et bazars compris), Celestia, Challengers!, Collect!, Colorado, Concept, Courtisans, Destins, Dinosaur Island Rawr 'n Write, Dinosaur World, Dog Park, Esquissé ?, Hanabi, Harmonies (Crescendo compris), Imperial Steam, Les Hauts Fourneaux, Love Letter, Piña Coladice, Rummikub, Sabika, Salade 2 points, Small World of Warcraft, Space Aztecs, Suburbia, Symbiose, That's Not a Hat, UNO, Verdant et le labyrinthe en bois.
+
+Sans points, une feuille simple compte les victoires ou les missions réussies : Black Stories, Bomb Busters, Caesar!, Jenga, Kronologic, Lucioles, Mr. Jack, Not Alone, Orages d'acier, Quoridor, Risk Star Wars, Sky Team, Stacking Chairs, Star Wars Villainous et Wonder Book.
+
+Les réserves sont écrites dans la `remarque` de chaque source. Les plus importantes :
+
+- Destins : la notice française ancienne est introuvable, la feuille suit les règles américaines de 1977 et 1991.
+- Agricola : le barème vient de l'annexe polonaise de la même édition, l'annexe française étant introuvable.
+- That's Not a Hat (livret de l'édition Pop Culture), Stacking Chairs et le labyrinthe en bois suivent la règle d'un jeu voisin.
+- Rummikub : notice Lemada, pas la notice Parker. Le joker y vaut 25 en français et 30 en anglais.
+- Sabika, Colorado, Collect!, Verdant, Dog Park et Suburbia ont été lus en anglais : les termes de la boîte française peuvent différer.
+- Lucioles : le livret public ne dit pas ce que devient un chapitre raté.
 
 Les livrets de Skyjo, Yahtzee et Skull King ne disent rien des égalités : la victoire y est partagée.
 

@@ -1,0 +1,70 @@
+[
+	{
+		"nom": "annonce de 3 tenue",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"2": {
+					"annonce": 3,
+					"plis": 3
+				}
+			},
+			"B": {
+				"2": {
+					"annonce": 2,
+					"plis": 4,
+					"bonus": 30
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": -20
+		}
+	},
+	{
+		"nom": "zéro tenu en manche 7, et bonus",
+		"manches": 7,
+		"saisies": {
+			"A": {
+				"6": {
+					"annonce": 0,
+					"plis": 0,
+					"bonus": 10
+				}
+			},
+			"B": {
+				"6": {
+					"annonce": 1,
+					"plis": 1,
+					"bonus": 50
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 70
+		}
+	},
+	{
+		"nom": "zéro manqué en manche 9",
+		"manches": 9,
+		"saisies": {
+			"A": {
+				"8": {
+					"annonce": 0,
+					"plis": 2
+				}
+			},
+			"B": {
+				"8": {
+					"annonce": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -90,
+			"B": null
+		}
+	}
+]

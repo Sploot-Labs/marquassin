@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "star-wars-villainous",
+  "version": 1,
+  "nom": "Star Wars Villainous",
+  "symbole": "couronne",
+  "ambiance": "galaxie",
+  "motsCles": ["cartes","méchants","ravensburger","dark vador","côté obscur"],
+  "joueurs": {"min":2,"max":4},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Première personne à remplir l'objectif de son personnage"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Star Wars Villainous, livret de règles, Ravensburger","url":"https://cdn.shopify.com/s/files/1/0306/5842/9059/files/27361_anl_2361098_1.pdf","consulteLe":"2026-12-25","remarque":"Livret anglais."},
+  "remarques": [
+    "La partie s'arrête dès qu'un objectif est rempli."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "hanabi",
+  "version": 1,
+  "nom": "Hanabi",
+  "symbole": "etoile",
+  "ambiance": "nuit-etoilee",
+  "motsCles": ["cartes","coopératif","feux d'artifice","cocktail games","bauza"],
+  "joueurs": {"min":2,"max":5},
+  "mode": "cooperatif",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"blanc","type":"choix","libelle":"Feu blanc","aide":"Plus haute carte posée dans cette couleur, 0 si aucune","options":[{"valeur":0},{"valeur":1},{"valeur":2},{"valeur":3},{"valeur":4},{"valeur":5}]},
+    {"id":"rouge","type":"choix","libelle":"Feu rouge","options":[{"valeur":0},{"valeur":1},{"valeur":2},{"valeur":3},{"valeur":4},{"valeur":5}]},
+    {"id":"bleu","type":"choix","libelle":"Feu bleu","options":[{"valeur":0},{"valeur":1},{"valeur":2},{"valeur":3},{"valeur":4},{"valeur":5}]},
+    {"id":"jaune","type":"choix","libelle":"Feu jaune","options":[{"valeur":0},{"valeur":1},{"valeur":2},{"valeur":3},{"valeur":4},{"valeur":5}]},
+    {"id":"vert","type":"choix","libelle":"Feu vert","options":[{"valeur":0},{"valeur":1},{"valeur":2},{"valeur":3},{"valeur":4},{"valeur":5}]},
+    {"id":"explosion","type":"case","libelle":"Troisième jeton rouge","points":1,"facultatif":true,"aide":"La partie est alors perdue"}
+  ],
+  "score": {"si":{"compare":[{"siVide":["explosion",0]},"=",1]},"alors":0,"sinon":{"somme":["blanc","rouge","bleu","jaune","vert"]}},
+  "source": {"titre":"Règle Hanabi, Cocktail Games, 2019","url":"https://www.cocktailgames.com/wp-content/uploads/2016/03/Hanabi_regles_0519_BD.pdf","consulteLe":"2026-12-25"},
+  "remarques": [
+    "Appréciation du livret : jusqu'à 5 risible, de 6 à 10 médiocre, de 11 à 15 honorable, de 16 à 20 excellente, de 21 à 24 extraordinaire, 25 légendaire.",
+    "Au troisième jeton rouge, le livret dit seulement que la partie est perdue : elle est notée 0 ici."
+  ]
+}

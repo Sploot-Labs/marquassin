@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "orages-d-acier",
+  "version": 1,
+  "nom": "Conflict of Heroes : Orages d'acier",
+  "symbole": "hexagone",
+  "ambiance": "prairie",
+  "motsCles": ["wargame","koursk","chars","asyncron","academy games","storms of steel"],
+  "joueurs": {"min":2,"max":4},
+  "mode": "equipes",
+  "manches": null,
+  "nomManche": "Mission",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Camp qui a l'avantage en points de victoire à la fin de la mission"},
+    {"id":"avantage","type":"nombre","libelle":"Avantage final","min":1,"max":50,"facultatif":true,"aide":"Position sur la piste pour le camp gagnant, ne compte pas dans le total"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Conflict of Heroes, Storms of Steel, Kursk 1943, troisième édition, Academy Games","url":"https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Conflict%20of%20Heroes%20-%20Storms%20of%20Steel%20-%20Kursk%201943%20(Third%20Edition).pdf","consulteLe":"2026-12-25","remarque":"Livret anglais de la même édition, copie hébergée par une université. Le livret français d'Asyncron n'a pas été trouvé."},
+  "remarques": [
+    "Une seule piste sert aux deux camps : un seul a l'avantage, il n'y a jamais d'égalité dans une mission.",
+    "L'avantage final est noté pour mémoire, le total compte les missions gagnées."
+  ]
+}

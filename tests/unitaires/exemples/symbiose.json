@@ -1,0 +1,74 @@
+[
+	{
+		"nom": "exemple du livret, 42 points",
+		"manches": 1,
+		"saisies": {
+			"Kermit": {
+				"0": {
+					"haut-gauche": 8,
+					"haut-centre-gauche": 4,
+					"haut-centre-droite": 8,
+					"haut-droite": 8,
+					"bas-gauche": 0,
+					"bas-centre-gauche": 9,
+					"bas-centre-droite": 0,
+					"bas-droite": 5
+				}
+			}
+		},
+		"totaux": {
+			"Kermit": 42
+		}
+	},
+	{
+		"nom": "victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"haut-gauche": 6,
+					"haut-centre-gauche": 5,
+					"haut-centre-droite": 0,
+					"haut-droite": 8,
+					"bas-gauche": 10,
+					"bas-centre-gauche": 3,
+					"bas-centre-droite": 4,
+					"bas-droite": 0
+				}
+			},
+			"B": {
+				"0": {
+					"haut-gauche": 5,
+					"haut-centre-gauche": 5,
+					"haut-centre-droite": 5,
+					"haut-droite": 5,
+					"bas-gauche": 4,
+					"bas-centre-gauche": 4,
+					"bas-centre-droite": 4,
+					"bas-droite": 4
+				}
+			},
+			"C": {
+				"0": {
+					"haut-gauche": 0,
+					"haut-centre-gauche": 0,
+					"haut-centre-droite": 6,
+					"haut-droite": 12,
+					"bas-gauche": 2,
+					"bas-centre-gauche": 5,
+					"bas-centre-droite": 8,
+					"bas-droite": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 36,
+			"C": 35
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

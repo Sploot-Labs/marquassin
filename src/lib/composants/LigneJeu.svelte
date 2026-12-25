@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import type { EntreeCatalogue } from '#lib/jeux/index.ts';
 	import { app } from '#lib/etat/app.svelte.ts';
-	import Icone from './Icone.svelte';
+	import Embleme from './Embleme.svelte';
 
 	let { jeu }: { jeu: EntreeCatalogue } = $props();
 	const favori = $derived(app.favoris.includes(jeu.id));
@@ -15,7 +15,7 @@
 
 <li>
 	<a href={resolve(`/nouvelle?jeu=${jeu.id}`)}>
-		<span class="vignette" data-ambiance={jeu.ambiance ?? 'table'}><Icone nom={jeu.symbole} /></span>
+		<span class="vignette" data-ambiance={jeu.ambiance ?? 'table'} data-jeu={jeu.id}><Embleme jeu={jeu.id} symbole={jeu.symbole} /></span>
 		<span><strong>{jeu.nom}</strong><span class="discret">{joueurs}</span></span>
 	</a>
 	<button

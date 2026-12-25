@@ -212,3 +212,16 @@ test('imprimer une feuille vierge et une partie', async ({ page }) => {
 	await page.getByRole('link', { name: 'Imprimer' }).click();
 	await expect(page.locator('.feuille .total')).toContainText('7');
 });
+
+test('quitter la page juste après une saisie ne perd rien', async ({ page }) => {
+	await demarrer(page, 'pixies', ['Zoé', 'Max']);
+	const adresse = page.url();
+	let attendu = 0;
+	for (const n of [9, 8, 7, 6, 5]) {
+		await page.getByRole('checkbox', { name: String(n), exact: true }).click();
+		attendu += n;
+		await page.goto('');
+		await page.goto(adresse);
+		await expect(total(page)).toHaveText(String(attendu));
+	}
+});

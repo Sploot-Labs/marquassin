@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "id": "rummikub",
+  "version": 1,
+  "nom": "Rummikub Chiffres",
+  "symbole": "grille",
+  "ambiance": "table",
+  "motsCles": [
+    "parker",
+    "tuiles",
+    "joker",
+    "suites",
+    "groupes",
+    "rummy"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": null,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "reste",
+      "type": "nombre",
+      "libelle": "Points restants",
+      "min": 0,
+      "max": 400,
+      "aide": "Total des tuiles du chevalet, 0 pour qui a tout posé, joker 25 ou 30 selon votre notice"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "ecart",
+      "libelle": "Écart avec le plus petit reste",
+      "valeur": {
+        "difference": [
+          "reste",
+          {
+            "min": [
+              "reste",
+              {
+                "siVide": [
+                  {
+                    "autres": {
+                      "operation": "min",
+                      "valeur": "reste"
+                    }
+                  },
+                  "reste"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "score": {
+    "si": {
+      "compare": [
+        "reste",
+        "<",
+        {
+          "autres": {
+            "operation": "min",
+            "valeur": "reste"
+          }
+        }
+      ]
+    },
+    "alors": {
+      "autres": {
+        "operation": "somme",
+        "valeur": "ecart"
+      }
+    },
+    "sinon": {
+      "difference": [
+        0,
+        "ecart"
+      ]
+    }
+  },
+  "source": {
+    "titre": "Notice Rummikub multilingue, version 18, Lemada",
+    "url": "https://rummikub.com/wp-content/uploads/2019/12/2600-Dutch_German_French_Spanish.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "La notice de l'édition Parker n'a pas été trouvée. Le cas de la pioche vide vient de la notice anglaise de Pressman (2009)."
+  },
+  "remarques": [
+    "La personne qui a tout posé marque la somme des points des autres, qui les perdent.",
+    "Un joker gardé vaut 25 points dans la notice française et 30 dans la notice anglaise : suivez celle de votre boîte.",
+    "Si la pioche est vide et que personne ne termine, le plus petit reste gagne et seuls les écarts comptent.",
+    "Si deux personnes partagent le plus petit reste, la notice est muette : personne ne marque ici le bonus.",
+    "La notice ne dit rien des égalités au total : la victoire est partagée ici."
+  ]
+}

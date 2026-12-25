@@ -176,6 +176,8 @@ export interface ResultatParticipant {
 	finale: ResultatCase | null;
 	total: number | null;
 	departages: (number | null)[];
+	/** Libellé de la victoire obtenue sans compter les points. */
+	victoire: string | null;
 	rang: number;
 	exAequo: boolean;
 	gagnant: boolean;
@@ -245,6 +247,7 @@ export function calculer(partie: DonneesCalcul): Resultats {
 			manches,
 			finale: caseFinale,
 			total: sommeConnue([totalManches, caseFinale?.score ?? null]),
+			victoire: feuille.victoires?.find((x) => (evaluer(x.valeur, ctxFinal) ?? 0) > 0)?.libelle ?? null,
 			departages: (feuille.departage ?? []).map((d) => evaluer(d.valeur, ctxFinal)),
 			rang: 0,
 			exAequo: false,
@@ -254,7 +257,9 @@ export function calculer(partie: DonneesCalcul): Resultats {
 
 	const { classement, departage } = classer(resultats, feuille);
 	const enJeu = resultats.filter((r) => !r.participant.retire);
-	const casesVides = enJeu.reduce(
+	const designe = enJeu.some((r) => r.victoire);
+	/* Une victoire désignée arrête le compte : ce qui manque n'est plus attendu. */
+	const casesVides = designe ? 0 : enJeu.reduce(
 		(n, r) =>
 			n +
 			r.manches.reduce((a, m) => a + m.manquants.length, 0) +
@@ -274,7 +279,7 @@ export function calculer(partie: DonneesCalcul): Resultats {
 		classement,
 		casesVides,
 		departage,
-		finAtteinte: derniereComplete && finaleComplete && (manchesFinies || seuilAtteint)
+		finAtteinte: designe || (derniereComplete && finaleComplete && (manchesFinies || seuilAtteint))
 	};
 }
 
@@ -288,6 +293,7 @@ function comparer(a: number | null, b: number | null, sens: 'plus-haut' | 'plus-
 function classer(resultats: ResultatParticipant[], feuille: Feuille) {
 	const criteres = feuille.departage ?? [];
 	const ordre = (a: ResultatParticipant, b: ResultatParticipant) => {
+		if (!a.victoire !== !b.victoire) return a.victoire ? -1 : 1;
 		const t = comparer(a.total, b.total, feuille.gagnant);
 		if (t !== 0) return t;
 		for (const [i, c] of criteres.entries()) {
@@ -303,11 +309,11 @@ function classer(resultats: ResultatParticipant[], feuille: Feuille) {
 	});
 	for (const r of classement) {
 		r.exAequo = r.total !== null && classement.some((x) => x !== r && x.rang === r.rang);
-		r.gagnant = r.rang === 1 && r.total !== null;
+		r.gagnant = r.rang === 1 && (r.total !== null || r.victoire !== null);
 	}
 	const [premier, second] = classement;
 	let departage: string | null = null;
-	if (premier && second && premier.total !== null && premier.total === second.total) {
+	if (premier && second && !premier.victoire && premier.total !== null && premier.total === second.total) {
 		const i = criteres.findIndex((_, k) => premier.departages[k] !== second.departages[k]);
 		departage = criteres[i]?.libelle ?? null;
 	}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "thats-not-a-hat",
+  "version": 1,
+  "nom": "That's Not a Hat",
+  "symbole": "cartes",
+  "ambiance": "fete",
+  "motsCles": [
+    "cadeaux",
+    "bluff",
+    "mémoire",
+    "ravensburger",
+    "chapeau"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 8
+  },
+  "mode": "individuel",
+  "manches": null,
+  "seuilFin": 3,
+  "gagnant": "plus-bas",
+  "champs": [
+    {
+      "id": "penalites",
+      "type": "compteur",
+      "libelle": "Pénalités",
+      "unite": "une pénalité",
+      "min": 0,
+      "max": 3,
+      "aide": "Cartes de votre défausse, 1 point chacune"
+    }
+  ],
+  "score": "penalites",
+  "source": {
+    "titre": "Livret That's Not a Hat, édition Pop Culture, Ravensburger",
+    "url": "https://product-files.ravensburger.cloud/manuals/663871.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Livret anglais de l'édition Pop Culture. Celui de l'édition de base n'a pas été trouvé chez l'éditeur, seulement une transcription dont le but et les pénalités sont identiques."
+  },
+  "remarques": [
+    "La manche s'arrête dès que quelqu'un a 3 pénalités.",
+    "Le livret permet aussi de jouer autant de manches qu'il y a de personnes, en cumulant les pénalités.",
+    "À 2, on commence avec deux cartes chacun.",
+    "Le livret ne dit rien des égalités : la victoire est partagée ici."
+  ]
+}

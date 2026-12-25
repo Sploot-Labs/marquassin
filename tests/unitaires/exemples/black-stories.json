@@ -1,0 +1,33 @@
+[
+	{
+		"nom": "trois énigmes, deux résolues",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"reussite": true
+				},
+				"2": {
+					"reussite": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 2
+		}
+	},
+	{
+		"nom": "une seule réussite",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reussite": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 1
+		}
+	}
+]

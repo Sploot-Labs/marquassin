@@ -1,0 +1,57 @@
+[
+	{
+		"nom": "exemple du livret : le domaine de Noëmie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lumiere": 11,
+					"disgrace": 3,
+					"missions": 1
+				}
+			},
+			"B": {
+				"0": {
+					"lumiere": 2,
+					"disgrace": 6,
+					"missions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": -4
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "deux missions et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lumiere": 5,
+					"disgrace": 2,
+					"missions": 2
+				}
+			},
+			"B": {
+				"0": {
+					"lumiere": 9,
+					"disgrace": 0,
+					"missions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": 9
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

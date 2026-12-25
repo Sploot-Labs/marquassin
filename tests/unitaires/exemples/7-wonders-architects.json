@@ -1,0 +1,51 @@
+[
+	{
+		"nom": "exemple du livret : 35 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"merveille": 10,
+					"chat": true,
+					"bleues": 7,
+					"jetons-militaires": 4,
+					"progres": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 35
+		}
+	},
+	{
+		"nom": "égalité départagée aux étapes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"merveille": 14,
+					"bleues": 6,
+					"jetons-militaires": 0,
+					"progres": 0,
+					"etapes": 5
+				}
+			},
+			"B": {
+				"0": {
+					"merveille": 8,
+					"bleues": 0,
+					"jetons-militaires": 4,
+					"progres": 0,
+					"etapes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

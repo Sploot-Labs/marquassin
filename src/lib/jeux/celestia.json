@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "celestia",
+  "version": 1,
+  "nom": "Celestia",
+  "symbole": "avion",
+  "ambiance": "nuit-etoilee",
+  "motsCles": ["cartes","dés","aéronef","trésor","blam","voyage"],
+  "joueurs": {"min":2,"max":6},
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"tresors","type":"nombre","libelle":"Cartes Trésor","min":0,"max":150,"aide":"Total des points inscrits, sans les longues-vues"},
+    {"id":"longues-vues","type":"compteur","libelle":"Longues-vues non utilisées","unite":"une longue-vue","min":0,"max":4,"facultatif":true,"aide":"2 points chacune"}
+  ],
+  "calculs": [
+    {"id":"points-longues-vues","libelle":"Points des longues-vues","valeur":{"produit":["longues-vues",2]}}
+  ],
+  "score": {"somme":["tresors","points-longues-vues"]},
+  "source": {"titre":"Règle Celestia, Blam !","url":"https://cdn.1j1ju.com/medias/5b/2f/b6-celestia-regle.pdf","consulteLe":"2026-12-25","remarque":"Copie du livret hébergée par le site 1jour-1jeu."},
+  "remarques": [
+    "La partie s'arrête avant un nouveau voyage quand quelqu'un a au moins 50 points.",
+    "Le livret ne dit rien des égalités : la victoire est partagée ici.",
+    "Les extensions ne sont pas prises en compte."
+  ]
+}

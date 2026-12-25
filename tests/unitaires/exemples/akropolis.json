@@ -1,0 +1,93 @@
+[
+	{
+		"nom": "exemple du livret : habitations de valeur 9 avec 3 étoiles",
+		"manches": 1,
+		"saisies": {
+			"Maxime": {
+				"0": {
+					"habitations": 9,
+					"habitations-etoiles": 3,
+					"marches": 0,
+					"marches-etoiles": 0,
+					"casernes": 0,
+					"casernes-etoiles": 0,
+					"temples": 0,
+					"temples-etoiles": 0,
+					"jardins": 0,
+					"jardins-etoiles": 0,
+					"pierres": 0
+				}
+			}
+		},
+		"totaux": {
+			"Maxime": 27
+		}
+	},
+	{
+		"nom": "quartiers sans place et égalité départagée aux pierres",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"habitations": 8,
+					"habitations-etoiles": 2,
+					"marches": 5,
+					"marches-etoiles": 4,
+					"casernes": 7,
+					"casernes-etoiles": 0,
+					"temples": 6,
+					"temples-etoiles": 3,
+					"jardins": 4,
+					"jardins-etoiles": 1,
+					"pierres": 2
+				}
+			},
+			"B": {
+				"0": {
+					"habitations": 10,
+					"habitations-etoiles": 1,
+					"marches": 0,
+					"marches-etoiles": 2,
+					"casernes": 9,
+					"casernes-etoiles": 4,
+					"temples": 0,
+					"temples-etoiles": 0,
+					"jardins": 3,
+					"jardins-etoiles": 3,
+					"pierres": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "extension Athena, statue terminée : 6 pierres valent 30",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pierres": 6,
+					"athena": true
+				}
+			},
+			"B": {
+				"0": {
+					"pierres": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

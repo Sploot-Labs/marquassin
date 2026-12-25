@@ -1,0 +1,52 @@
+[
+	{
+		"nom": "trois parties, deux victoires contre une",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"victoire": true
+				},
+				"1": {
+					"victoire": true
+				}
+			},
+			"B": {
+				"2": {
+					"victoire": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 2,
+			"B": 1
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "l'avantage ne compte pas dans le total",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"victoire": true,
+					"avantage": 1
+				},
+				"1": {
+					"victoire": true,
+					"avantage": 2
+				}
+			},
+			"B": {}
+		},
+		"totaux": {
+			"A": 2,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

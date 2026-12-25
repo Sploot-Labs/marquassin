@@ -192,6 +192,7 @@ export const schemaFeuille = v.pipe(
 		nomManche: v.optional(texte(30)),
 		seuilFin: v.optional(nombre),
 		gagnant: sens,
+		victoires: v.optional(liste(v.strictObject({ libelle: nom(60), valeur: expr }), 0, 5)),
 		departage: v.optional(liste(v.strictObject({ libelle: nom(60), valeur: expr, sens }), 0, 5)),
 		champs: liste(champ, 1, 40),
 		calculs: v.optional(

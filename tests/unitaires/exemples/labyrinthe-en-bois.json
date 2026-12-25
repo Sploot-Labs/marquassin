@@ -1,0 +1,57 @@
+[
+	{
+		"nom": "exemple de la notice : 18 atteint, chute près du 36",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"numero": 18
+				}
+			},
+			"B": {
+				"0": {
+					"numero": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 0
+		}
+	},
+	{
+		"nom": "cumul au-delà de 100 points",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"numero": 18
+				},
+				"1": {
+					"numero": 42
+				},
+				"2": {
+					"numero": 45
+				}
+			},
+			"B": {
+				"0": {
+					"numero": 30
+				},
+				"1": {
+					"numero": 25
+				},
+				"2": {
+					"numero": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 105,
+			"B": 64
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

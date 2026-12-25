@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "id": "kronologic",
+  "version": 1,
+  "nom": "Kronologic : Paris 1920",
+  "symbole": "loupe",
+  "ambiance": "metropole",
+  "motsCles": ["enquête","déduction","opéra","origames","super meeple"],
+  "joueurs": {"min":1,"max":4},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Enquête",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"facultatif":true,"aide":"À cocher pour chaque personne dont la déduction est juste"},
+    {"id":"loupe","type":"choix","libelle":"Loupe obtenue en solo","facultatif":true,"options":[{"valeur":1,"libelle":"Bronze"},{"valeur":2,"libelle":"Argent"},{"valeur":3,"libelle":"Or"}],"aide":"Pour mémoire, ne compte pas dans le total"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Règles Kronologic Paris 1920, Origames et Super Meeple","url":"https://www.origames.fr/wp-content/uploads/2023/12/KRO1920_Regles.pdf","consulteLe":"2026-12-25"},
+  "remarques": [
+    "Plusieurs personnes peuvent gagner la même enquête. Si tout le monde se trompe, ne cochez rien.",
+    "La loupe du mode solo est un simple repère : elle dépend du nombre de questions et du tableau du livret."
+  ]
+}

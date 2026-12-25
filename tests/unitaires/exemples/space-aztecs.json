@@ -1,0 +1,32 @@
+[
+	{
+		"nom": "exemple du livret (32 points), l'autre perd 5 points faute d'épis",
+		"manches": 1,
+		"saisies": {
+			"A": { "0": { "codex": 5, "epis": 2, "villageois": 5, "guerriers": 10, "haute": 10, "enlevees": 2 } },
+			"B": { "0": { "codex": 0, "epis": 0, "villageois": 0, "guerriers": 18, "haute": 4, "enlevees": 1 } }
+		},
+		"totaux": { "A": 32, "B": 18 },
+		"gagnants": ["A"]
+	},
+	{
+		"nom": "même nombre d'épis : tout le monde perd 5 points",
+		"manches": 1,
+		"saisies": {
+			"A": { "0": { "codex": 4, "epis": 1, "villageois": 2, "guerriers": 3, "enlevees": 0 } },
+			"B": { "0": { "codex": 0, "epis": 1, "villageois": 3, "espions": 7, "enlevees": 3 } }
+		},
+		"totaux": { "A": 4, "B": 8 },
+		"gagnants": ["B"]
+	},
+	{
+		"nom": "famille des villageois écartée : aucune pénalité",
+		"manches": 1,
+		"saisies": {
+			"A": { "0": { "codex": 0, "guerriers": 9, "haute": 10, "espions": 6, "enlevees": 1 } },
+			"B": { "0": { "codex": 5, "guerriers": 2, "haute": 0, "espions": 1, "enlevees": 4 } }
+		},
+		"totaux": { "A": 26, "B": 12 },
+		"gagnants": ["A"]
+	}
+]

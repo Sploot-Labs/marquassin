@@ -1,0 +1,79 @@
+[
+	{
+		"nom": "fin à la troisième pénalité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"penalites": 3
+				}
+			},
+			"B": {
+				"0": {
+					"penalites": 1
+				}
+			},
+			"C": {
+				"0": {
+					"penalites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 1,
+			"C": 0
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "trois manches cumulées et égalité partagée",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"penalites": 3
+				},
+				"1": {
+					"penalites": 0
+				},
+				"2": {
+					"penalites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"penalites": 1
+				},
+				"1": {
+					"penalites": 3
+				},
+				"2": {
+					"penalites": 0
+				}
+			},
+			"C": {
+				"0": {
+					"penalites": 2
+				},
+				"1": {
+					"penalites": 2
+				},
+				"2": {
+					"penalites": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 4,
+			"C": 7
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

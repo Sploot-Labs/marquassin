@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "courtisans",
+  "version": 1,
+  "nom": "Courtisans",
+  "symbole": "couronne",
+  "ambiance": "salon",
+  "motsCles": [
+    "cartes",
+    "reine",
+    "banquet",
+    "familles",
+    "catch up games"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 5
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "lumiere",
+      "type": "compteur",
+      "libelle": "Dans la lumière",
+      "unite": "une carte dans la lumière",
+      "min": 0,
+      "max": 60,
+      "aide": "Cartes de votre domaine, 1 point chacune, un noble compte pour deux"
+    },
+    {
+      "id": "disgrace",
+      "type": "compteur",
+      "libelle": "En disgrâce",
+      "unite": "une carte en disgrâce",
+      "min": 0,
+      "max": 60,
+      "aide": "Cartes de votre domaine, 1 point perdu chacune, un noble compte pour deux"
+    },
+    {
+      "id": "missions",
+      "type": "compteur",
+      "libelle": "Missions réussies",
+      "unite": "une mission",
+      "min": 0,
+      "max": 2,
+      "aide": "3 points par mission"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "points-missions",
+      "libelle": "Points de mission",
+      "valeur": {
+        "produit": [
+          3,
+          "missions"
+        ]
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "lumiere",
+      {
+        "oppose": "disgrace"
+      },
+      "points-missions"
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Courtisans, Catch Up Games",
+    "url": "https://catchupgames.com/courtisans/",
+    "consulteLe": "2026-12-25",
+    "remarque": "Livret français téléchargé depuis la page du jeu chez l'éditeur."
+  },
+  "remarques": [
+    "Les familles neutres, à égalité au-dessus et au-dessous de la table de la reine, ne comptent pas.",
+    "En cas d'égalité, la victoire est partagée."
+  ]
+}

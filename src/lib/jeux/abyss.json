@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "abyss",
+  "version": 1,
+  "nom": "Abyss",
+  "symbole": "poisson",
+  "ambiance": "haute-mer",
+  "motsCles": ["bombyx", "seigneurs", "alliés", "kraken", "leviathan", "cathala"],
+  "joueurs": {"min": 2, "max": 5},
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [{"libelle": "Perles", "valeur": "perles", "sens": "plus-haut"}, {"libelle": "Seigneur le plus fort", "valeur": "seigneur-fort", "sens": "plus-haut"}],
+  "champs": [
+    {"id": "lieux", "type": "nombre", "libelle": "Lieux", "min": 0, "max": 120, "aide": "Points des Lieux contrôlés"},
+    {"id": "seigneurs", "type": "nombre", "libelle": "Seigneurs", "min": 0, "max": 120, "aide": "Même ceux glissés sous un Lieu"},
+    {"id": "allies", "type": "nombre", "libelle": "Alliés fédérés", "min": 0, "max": 30, "aide": "Le plus fort de chaque Peuple seulement"},
+    {"id": "monstres", "type": "nombre", "libelle": "Pions Monstres", "min": 0, "max": 80, "aide": "Total des pions"},
+    {"id": "butins", "type": "nombre", "libelle": "Butins", "min": 0, "max": 120, "aide": "Cartes gardées sur les Sanctuaires", "section": "Extension Kraken", "facultatif": true},
+    {"id": "nebulis", "type": "compteur", "libelle": "Nebulis", "unite": "une Nebulis", "min": 0, "max": 30, "aide": "1 point perdu par perle noire", "section": "Extension Kraken", "facultatif": true},
+    {"id": "kraken", "type": "case", "libelle": "Figurine Kraken", "points": -5, "exclusive": true, "facultatif": true, "section": "Extension Kraken", "aide": "5 points perdus pour qui a le plus de Nebulis"},
+    {"id": "blessures", "type": "compteur", "libelle": "Blessures", "unite": "une blessure", "min": 0, "max": 40, "aide": "1 point perdu par pion", "section": "Extension Leviathan", "facultatif": true},
+    {"id": "fleau", "type": "case", "libelle": "Fléau d'Abyss", "points": 5, "exclusive": true, "facultatif": true, "section": "Extension Leviathan", "aide": "5 points pour qui détient la statue"},
+    {"id": "perles", "type": "nombre", "libelle": "Perles", "min": 0, "max": 60, "aide": "Sert seulement à départager une égalité", "section": "Départage", "facultatif": true},
+    {"id": "seigneur-fort", "type": "nombre", "libelle": "Seigneur le plus fort", "min": 0, "max": 20, "aide": "Sert seulement à départager une égalité", "section": "Départage", "facultatif": true}
+  ],
+  "score": {"somme": ["lieux", "seigneurs", "allies", "monstres", "butins", {"oppose": "nebulis"}, "kraken", {"oppose": "blessures"}, "fleau"]},
+  "source": {"titre": "Livret Abyss, Bombyx, 2014", "url": "https://cdn.1j1ju.com/medias/92/fc/8f-abyss-regle.pdf", "consulteLe": "2026-12-25", "remarque": "Copie hébergée par 1jour-1jeu. Extensions lues dans les livrets français Kraken (cdn.1j1ju.com) et Leviathan (ilo307.fidelio.ca)."},
+  "remarques": ["Le cinquième joueur demande l'extension Leviathan.", "Égalité : le plus de Perles l'emporte, puis le Seigneur de plus haute valeur. Ensuite, la victoire est partagée ici."]
+}

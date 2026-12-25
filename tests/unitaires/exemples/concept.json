@@ -1,0 +1,81 @@
+[
+	{
+		"nom": "douze mots devinés à quatre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"devines": 5,
+					"transmis": 4
+				}
+			},
+			"B": {
+				"0": {
+					"devines": 3,
+					"transmis": 7
+				}
+			},
+			"C": {
+				"0": {
+					"devines": 4,
+					"transmis": 5
+				}
+			},
+			"D": {
+				"0": {
+					"devines": 0,
+					"transmis": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 14,
+			"B": 13,
+			"C": 13,
+			"D": 8
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"devines": 3,
+					"transmis": 2
+				}
+			},
+			"B": {
+				"0": {
+					"devines": 2,
+					"transmis": 4
+				}
+			},
+			"C": {
+				"0": {
+					"devines": 1,
+					"transmis": 3
+				}
+			},
+			"D": {
+				"0": {
+					"devines": 0,
+					"transmis": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 8,
+			"C": 5,
+			"D": 3
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

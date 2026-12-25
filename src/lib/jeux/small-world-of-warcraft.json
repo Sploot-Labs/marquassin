@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "small-world-of-warcraft",
+  "version": 1,
+  "nom": "Small World of Warcraft",
+  "symbole": "epee",
+  "ambiance": "nuit-etoilee",
+  "motsCles": [
+    "smallworld",
+    "days of wonder",
+    "azeroth",
+    "peuples",
+    "déclin",
+    "wow"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 5
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Pions de Peuple",
+      "valeur": "pions",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "jetons",
+      "type": "nombre",
+      "libelle": "Jetons de victoire",
+      "min": 0,
+      "max": 250,
+      "aide": "Valeur totale de vos jetons"
+    },
+    {
+      "id": "pions",
+      "type": "compteur",
+      "libelle": "Pions de Peuple en jeu",
+      "unite": "un pion",
+      "min": 0,
+      "max": 40,
+      "facultatif": true,
+      "section": "En cas d'égalité",
+      "aide": "Sur les plateaux, ceux en déclin compris"
+    }
+  ],
+  "score": "jetons",
+  "source": {
+    "titre": "Livret de règles Small World of Warcraft, Days of Wonder",
+    "url": "https://cdn.1j1ju.com/medias/ac/f6/17-small-world-of-warcraft-regle.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret français hébergée par 1jour-1jeu. La variante par équipes n'est pas prise en compte."
+  },
+  "remarques": [
+    "Égalité : le plus de pions de Peuple sur les plateaux, actifs et en déclin."
+  ]
+}

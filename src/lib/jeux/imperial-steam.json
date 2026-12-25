@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "imperial-steam",
+  "version": 1,
+  "nom": "Imperial Steam",
+  "symbole": "train",
+  "ambiance": "rails",
+  "motsCles": [
+    "super meeple",
+    "trieste",
+    "vienne",
+    "chemin de fer",
+    "florins",
+    "capstone"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "argent",
+      "type": "nombre",
+      "libelle": "Florins en main",
+      "min": 0,
+      "max": 3000,
+      "aide": "Après les derniers revenus, doublés avec le jeton Semmering"
+    },
+    {
+      "id": "marchandises",
+      "type": "compteur",
+      "libelle": "Marchandises restantes",
+      "unite": "une marchandise",
+      "min": 0,
+      "max": 40,
+      "aide": "Trains et entrepôts, 10 florins chacune"
+    },
+    {
+      "id": "cles",
+      "type": "nombre",
+      "libelle": "Valeur des clés",
+      "min": 0,
+      "max": 1000,
+      "aide": "Lue sur la piste d'influence"
+    },
+    {
+      "id": "metropoles",
+      "type": "compteur",
+      "libelle": "Métropoles égalées ou dépassées",
+      "unite": "une métropole",
+      "min": 0,
+      "max": 4,
+      "aide": "En influence : 10, 30, 60 ou 100 florins"
+    },
+    {
+      "id": "contrats",
+      "type": "nombre",
+      "libelle": "Contrats remplis",
+      "min": 0,
+      "max": 3000,
+      "section": "Si Trieste est reliée à Vienne",
+      "facultatif": true,
+      "aide": "Valeur totale, rien si personne n'a relié Trieste"
+    },
+    {
+      "id": "contrats-manques",
+      "type": "nombre",
+      "libelle": "Contrats non remplis",
+      "min": 0,
+      "max": 3000,
+      "section": "Si Trieste est reliée à Vienne",
+      "facultatif": true,
+      "aide": "Valeur totale à payer, à saisir sans signe moins"
+    },
+    {
+      "id": "liaisons-payees",
+      "type": "compteur",
+      "libelle": "Liaisons payées",
+      "unite": "une liaison payée",
+      "min": 0,
+      "max": 12,
+      "section": "Si Trieste est reliée à Vienne",
+      "facultatif": true,
+      "aide": "20 florins chacune, pour rejoindre Trieste"
+    },
+    {
+      "id": "liaisons-recues",
+      "type": "compteur",
+      "libelle": "Liaisons reçues",
+      "unite": "une liaison reçue",
+      "min": 0,
+      "max": 36,
+      "section": "Si Trieste est reliée à Vienne",
+      "facultatif": true,
+      "aide": "20 florins par liaison que les autres vous paient"
+    },
+    {
+      "id": "investisseurs",
+      "type": "compteur",
+      "libelle": "Investisseurs",
+      "unite": "un investisseur",
+      "min": 0,
+      "max": 12,
+      "section": "Dividendes",
+      "aide": "Dans la zone Dividendes, 10 % chacun"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "avant-dividendes",
+      "libelle": "Avant dividendes",
+      "valeur": {
+        "somme": [
+          "argent",
+          {
+            "produit": [
+              10,
+              "marchandises"
+            ]
+          },
+          "cles",
+          {
+            "table": {
+              "valeur": "metropoles",
+              "points": [
+                0,
+                10,
+                30,
+                60,
+                100
+              ]
+            }
+          },
+          "contrats",
+          {
+            "oppose": "contrats-manques"
+          },
+          {
+            "produit": [
+              -20,
+              "liaisons-payees"
+            ]
+          },
+          {
+            "produit": [
+              20,
+              "liaisons-recues"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "score": {
+    "si": {
+      "compare": [
+        "avant-dividendes",
+        ">",
+        0
+      ]
+    },
+    "alors": {
+      "quotient": [
+        {
+          "produit": [
+            "avant-dividendes",
+            {
+              "difference": [
+                10,
+                {
+                  "siVide": [
+                    "investisseurs",
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        10
+      ]
+    },
+    "sinon": "avant-dividendes"
+  },
+  "source": {
+    "titre": "Livret de règles Imperial Steam, édition française, Super Meeple",
+    "url": "https://play-in.com/pdf/rules_games/imperial_steam_fr.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret hébergée par une boutique."
+  },
+  "remarques": [
+    "Si personne n'a relié Trieste à Vienne, les contrats ne rapportent et ne coûtent rien.",
+    "Au-delà de 10 investisseurs, le résultat devient négatif.",
+    "Le livret ne parle pas d'arrondi : le montant final est arrondi au florin inférieur.",
+    "Le livret ne dit rien des égalités : la victoire est partagée ici."
+  ]
+}

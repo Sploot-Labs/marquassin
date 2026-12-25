@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "jenga",
+  "version": 1,
+  "nom": "Jenga",
+  "symbole": "tour",
+  "ambiance": "table",
+  "motsCles": ["adresse","bois","blocs","hasbro","empiler"],
+  "joueurs": {"min":1,"max":20},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Dernière personne à avoir posé un bloc sans faire tomber la tour"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Règle Jenga, Hasbro, 2012","url":"https://lib.sze.hu/images/Tarsasjatekok/Jenga%20Classic.pdf","consulteLe":"2026-12-25","remarque":"Copie de la notice hébergée par une bibliothèque universitaire."},
+  "remarques": [
+    "Le livret ne fixe pas de nombre maximal de joueurs."
+  ]
+}

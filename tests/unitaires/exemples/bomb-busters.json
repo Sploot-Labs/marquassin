@@ -1,0 +1,40 @@
+[
+	{
+		"nom": "mission 8 ratée puis réussie, mission 9 réussie",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"mission": 8,
+					"reussite": false
+				},
+				"1": {
+					"mission": 8,
+					"reussite": true
+				},
+				"2": {
+					"mission": 9,
+					"reussite": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 2
+		}
+	},
+	{
+		"nom": "le numéro de mission ne rapporte rien",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"mission": 66,
+					"reussite": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 1
+		}
+	}
+]

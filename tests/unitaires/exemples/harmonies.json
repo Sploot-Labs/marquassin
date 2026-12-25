@@ -1,0 +1,90 @@
+[
+	{
+		"nom": "exemple du livret, 116 points",
+		"manches": 1,
+		"saisies": {
+			"Pauline": {
+				"0": {
+					"arbres": 4,
+					"montagnes": 10,
+					"champs": 10,
+					"batiments": 10,
+					"riviere": 7,
+					"animaux": 63
+				}
+			}
+		},
+		"totaux": {
+			"Pauline": 116
+		}
+	},
+	{
+		"nom": "exemples du livret : rivière de 6 et 4 îles",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"arbres": 0,
+					"montagnes": 0,
+					"champs": 0,
+					"batiments": 0,
+					"riviere": 6,
+					"animaux": 0
+				}
+			},
+			"B": {
+				"0": {
+					"arbres": 0,
+					"montagnes": 0,
+					"champs": 0,
+					"batiments": 0,
+					"iles": 4,
+					"animaux": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 20
+		}
+	},
+	{
+		"nom": "Crescendo : sanctuaire à 12 points et murmures à 7 points du livret, égalité aux cubes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"arbres": 4,
+					"montagnes": 0,
+					"champs": 6,
+					"batiments": 8,
+					"riviere": 2,
+					"animaux": 10,
+					"cubes": 3,
+					"sanctuaires": 4,
+					"murmures-seuls": 1,
+					"murmures-duo": 1
+				}
+			},
+			"B": {
+				"0": {
+					"arbres": 7,
+					"montagnes": 7,
+					"champs": 5,
+					"batiments": 5,
+					"riviere": 1,
+					"animaux": 21,
+					"esprit": 4,
+					"cubes": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 49
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

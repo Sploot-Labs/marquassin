@@ -1,0 +1,32 @@
+[
+	{
+		"nom": "négatifs et égalité",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"points": -5
+				},
+				"1": {
+					"points": 15
+				}
+			},
+			"B": {
+				"0": {
+					"points": 10
+				},
+				"1": {
+					"points": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 10
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

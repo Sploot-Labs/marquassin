@@ -1,0 +1,56 @@
+[
+	{
+		"nom": "décompte simple",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 87
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 93
+				}
+			},
+			"C": {
+				"0": {
+					"jetons": 71
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 93,
+			"C": 71
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité départagée aux pions de Peuple",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 90,
+					"pions": 11
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 90,
+					"pions": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 90
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

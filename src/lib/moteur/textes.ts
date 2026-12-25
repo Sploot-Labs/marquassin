@@ -22,6 +22,9 @@ export function enumerer(noms: string[]): string {
 /** Phrase de résultat, commune à l'écran, au résumé et à l'impression. */
 export function phraseResultat(partie: Partie, r: Resultats = calculer(partie)): string {
 	const gagnants = r.classement.filter((x) => x.gagnant);
+	const victoire = gagnants[0]?.victoire;
+	if (victoire && gagnants.length === 1)
+		return `Victoire de ${gagnants[0]!.participant.nom} : ${victoire.toLowerCase()}.`;
 	const total = gagnants[0]?.total;
 	if (gagnants.length === 0 || total === null || total === undefined)
 		return 'Aucun score saisi.';

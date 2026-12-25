@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "risk-star-wars",
+  "version": 1,
+  "nom": "Risk Star Wars : trilogie originale",
+  "symbole": "epee",
+  "ambiance": "galaxie",
+  "motsCles": ["conquête","empire","rebelles","hutts","hasbro","parker"],
+  "joueurs": {"min":2,"max":5},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"facultatif":true,"aide":"À cocher pour chaque personne de la faction gagnante"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Risk Star Wars Original Trilogy Edition, livret de règles, Hasbro","url":"https://www.hasbro.com/common/instruct/Risk_SW_Original_Trilogy_Edition.pdf","consulteLe":"2026-12-25","remarque":"Livret anglais."},
+  "remarques": [
+    "Les Rebelles gagnent en éliminant l'Empereur, l'Empire en éliminant tous les Rebelles, les Hutts en contrôlant 10 des 13 planètes à ressources.",
+    "Selon le nombre de joueurs, une faction peut être jouée en équipe."
+  ]
+}

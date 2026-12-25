@@ -1,0 +1,88 @@
+[
+	{
+		"nom": "exemple du livret : 91 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 32,
+					"seigneurs": 39,
+					"allies": 14,
+					"monstres": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 91
+		}
+	},
+	{
+		"nom": "deux extensions, égalité départagée aux Perles",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 20,
+					"seigneurs": 30,
+					"allies": 10,
+					"monstres": 5,
+					"butins": 12,
+					"nebulis": 4,
+					"kraken": true,
+					"blessures": 3,
+					"fleau": true,
+					"perles": 5
+				}
+			},
+			"B": {
+				"0": {
+					"lieux": 20,
+					"seigneurs": 40,
+					"allies": 10,
+					"monstres": 0,
+					"perles": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée au Seigneur le plus fort",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 10,
+					"seigneurs": 30,
+					"allies": 8,
+					"monstres": 2,
+					"perles": 3,
+					"seigneur-fort": 8
+				}
+			},
+			"B": {
+				"0": {
+					"lieux": 12,
+					"seigneurs": 28,
+					"allies": 8,
+					"monstres": 2,
+					"perles": 3,
+					"seigneur-fort": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

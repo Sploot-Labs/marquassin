@@ -1,0 +1,160 @@
+{
+  "format": 1,
+  "id": "verdant",
+  "version": 1,
+  "nom": "Verdant",
+  "symbole": "plante",
+  "ambiance": "jungle",
+  "motsCles": [
+    "plantes",
+    "appartement",
+    "flatout games",
+    "lucky duck",
+    "aeg",
+    "cartes"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 5
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Pouces verts",
+      "valeur": "pouces",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "plantes",
+      "type": "nombre",
+      "libelle": "Plantes terminées",
+      "min": 0,
+      "max": 100,
+      "aide": "Points inscrits sur chaque plante mise en pot"
+    },
+    {
+      "id": "verdure",
+      "type": "compteur",
+      "libelle": "Verdure restante",
+      "unite": "un point de verdure",
+      "min": 0,
+      "max": 60,
+      "aide": "Sur les plantes inachevées ; un grand jeton compte pour 3. 1 point pour 2"
+    },
+    {
+      "id": "pots",
+      "type": "nombre",
+      "libelle": "Pots bonus",
+      "min": 0,
+      "max": 45,
+      "aide": "Béton 3, bois 2, céramique 1, terre cuite 0"
+    },
+    {
+      "id": "pieces",
+      "type": "nombre",
+      "libelle": "Pièces",
+      "min": 0,
+      "max": 60,
+      "aide": "1 point par plante adjacente du type demandé, 2 si l'objet posé est assorti à la pièce"
+    },
+    {
+      "id": "objets",
+      "type": "compteur",
+      "libelle": "Meubles et animaux différents",
+      "unite": "un objet différent",
+      "min": 0,
+      "max": 8,
+      "aide": "Les doublons ne comptent pas"
+    },
+    {
+      "id": "collection",
+      "type": "case",
+      "libelle": "Les 5 types de plantes",
+      "points": 3
+    },
+    {
+      "id": "decoration",
+      "type": "case",
+      "libelle": "Les 5 types de pièces",
+      "points": 3
+    },
+    {
+      "id": "objectifs",
+      "type": "nombre",
+      "libelle": "Cartes objectif",
+      "min": 0,
+      "max": 60,
+      "facultatif": true,
+      "aide": "Partie avancée seulement"
+    },
+    {
+      "id": "pouces",
+      "type": "compteur",
+      "libelle": "Pouces verts restants",
+      "unite": "un pouce vert",
+      "min": 0,
+      "max": 36,
+      "facultatif": true,
+      "aide": "Utile en cas d'égalité seulement"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "points-verdure",
+      "libelle": "Points de verdure",
+      "valeur": {
+        "quotient": [
+          "verdure",
+          2
+        ]
+      }
+    },
+    {
+      "id": "points-objets",
+      "libelle": "Points des objets",
+      "valeur": {
+        "table": {
+          "valeur": "objets",
+          "points": [
+            0,
+            1,
+            3,
+            6,
+            9,
+            12,
+            16,
+            20,
+            25
+          ]
+        }
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "plantes",
+      "points-verdure",
+      "pots",
+      "pieces",
+      "points-objets",
+      "collection",
+      "decoration",
+      "objectifs"
+    ]
+  },
+  "source": {
+    "titre": "Verdant Rulebook, Flatout Games et AEG",
+    "url": "https://www.alderac.com/wp-content/uploads/2022/06/Verdant_EN_1P_Rules_Rulebook_FINAL.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Livret anglais de l'éditeur : la version française de Lucky Duck Games n'a pas été trouvée en ligne, ses termes peuvent différer."
+  },
+  "remarques": [
+    "Meubles et animaux : 1, 3, 6, 9, 12, 16, 20 puis 25 points pour 1 à 8 objets différents.",
+    "Égalité : le plus de pouces verts, puis la victoire est partagée.",
+    "La variante familiale se compte autrement et n'est pas prévue ici."
+  ]
+}

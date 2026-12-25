@@ -1,0 +1,22 @@
+{
+  "format": 1,
+  "id": "mr-jack",
+  "version": 1,
+  "nom": "Mr. Jack",
+  "symbole": "loupe",
+  "ambiance": "metropole",
+  "motsCles": ["duel","enquête","londres","hurrican","whitechapel"],
+  "joueurs": {"min":2,"max":2},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"L'enquêteur gagne s'il arrête Jack, sinon Jack gagne"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Règle Mr. Jack, Hurrican","url":"https://new.letempledujeu.fr/IMG/pdf/mr_jack-2.pdf","consulteLe":"2026-12-25","remarque":"Copie du livret hébergée par une boutique."},
+  "remarques": [
+    "Une accusation fausse, une fuite du quartier ou la fin du huitième tour donnent la victoire à Jack."
+  ]
+}

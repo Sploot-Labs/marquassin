@@ -1,10 +1,67 @@
 /* Fichier produit par « npm run jeux » depuis lib/ambiances.json. Ne pas modifier à la main. */
+@font-face {
+	font-family: 'fredoka';
+	src: url('./polices/fredoka.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'abril-fatface';
+	src: url('./polices/abril-fatface.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'pirata-one';
+	src: url('./polices/pirata-one.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'cinzel';
+	src: url('./polices/cinzel.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'almendra';
+	src: url('./polices/almendra.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'caprasimo';
+	src: url('./polices/caprasimo.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'bowlby-one';
+	src: url('./polices/bowlby-one.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'luckiest-guy';
+	src: url('./polices/luckiest-guy.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'rye';
+	src: url('./polices/rye.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'limelight';
+	src: url('./polices/limelight.woff2') format('woff2');
+	font-display: swap;
+}
+@font-face {
+	font-family: 'oxanium';
+	src: url('./polices/oxanium.woff2') format('woff2');
+	font-display: swap;
+}
 :root,
 [data-ambiance='table'] {
 	color-scheme: light;
 	--rayon: 0.625rem;
 	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 6l6-6M0 18L18 0M6 24L24 6M18 24l6-6'/%3E%3C/svg%3E");
 	--motif-taille: 24px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V96h60l12-14 12 14h96l12-26 12 26h108l12-14 12 14h156v24z'/%3E%3C/svg%3E");
+	--lettres: var(--titre);
 	--tapis: #d5e0d3;
 	--tapis-creux: #c3d2c2;
 	--papier: #fcfdf9;
@@ -80,6 +137,8 @@
 	--rayon: 1.75rem 0.5rem 1.75rem 0.5rem;
 	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 40C14 22 25 12 42 11c0 17-9 29-28 29zM14 40l17-18M84 58c0 17-10 27-27 28 0-17 9-28 27-28zM57 86l16-17'/%3E%3Ccircle cx='74' cy='26' r='3.500'/%3E%3Ccircle cx='24' cy='70' r='3.500'/%3E%3Ccircle cx='34' cy='79' r='2'/%3E%3C/svg%3E");
 	--motif-taille: 96px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V98c40-14 70 4 110-4s60-12 110 0 80 2 120-4 90-4 140 8v22zM52 98V60c-22 0-26-26-6-32 2-24 38-24 40 0 20 6 16 32-6 32v38zM300 94V50l-22 8 14-20-12 4 24-36 24 36-12-4 14 20-22-8v44zM400 96V66c-16 0-18-20-4-24 2-18 28-18 30 0 14 4 12 24-4 24v30z'/%3E%3C/svg%3E");
+	--lettres: var(--titre);
 	--tapis: #dfe6b8;
 	--tapis-creux: #cdd79f;
 	--papier: #fdfef3;
@@ -153,6 +212,8 @@
 	--rayon: 0.875rem;
 	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' width='72' height='72' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='5' y='5' width='26' height='38' rx='5'/%3E%3Crect x='41' y='5' width='26' height='26' rx='5'/%3E%3Crect x='41' y='41' width='26' height='26' rx='5'/%3E%3Cpath d='M5 72V58a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v14'/%3E%3C/svg%3E");
 	--motif-taille: 72px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V80h40V60h40v40h40V40h40v40h40v20h40V70h40V50h40v50h40V60h40v20h40V90h40v30z'/%3E%3C/svg%3E");
+	--lettres: 'fredoka', var(--titre);
 	--tapis: #d3e4f5;
 	--tapis-creux: #bcd3ea;
 	--papier: #fbfdff;
@@ -226,6 +287,8 @@
 	--rayon: 0.25rem;
 	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 4l16 16-16 16L4 20zM60 44l16 16-16 16-16-16z'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3Ccircle cx='53' cy='60' r='2.500'/%3E%3Ccircle cx='67' cy='60' r='2.500'/%3E%3Ccircle cx='60' cy='13' r='2.500'/%3E%3Ccircle cx='52' cy='21' r='2.500'/%3E%3Ccircle cx='68' cy='21' r='2.500'/%3E%3Ccircle cx='13' cy='60' r='2.500'/%3E%3Ccircle cx='27' cy='60' r='2.500'/%3E%3C/svg%3E");
 	--motif-taille: 80px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V100h480v20zM60 100V44l28-18 28 18v56zM140 100l10-60 46 8-9 52zM300 100V60h40v40zM310 60V30h20v30zM380 100c0-20 10-24 10-40h20c0 16 10 20 10 40z'/%3E%3C/svg%3E");
+	--lettres: 'abril-fatface', var(--titre);
 	--tapis: #ecd3d0;
 	--tapis-creux: #dfbdb9;
 	--papier: #fffbfa;
@@ -299,6 +362,8 @@
 	--rayon: 0.375rem 0.375rem 1.5rem 1.5rem;
 	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M0 24c10 0 10-10 20-10s10 10 20 10 10-10 20-10 10 10 20 10M0 64c10 0 10-10 20-10s10 10 20 10 10-10 20-10 10 10 20 10M30 40h20M4 44h8M66 38h8'/%3E%3C/svg%3E");
 	--motif-taille: 80px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V96c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12 30-12 60-12 30 12 60 12 30-12 60-12 30 12 60 12v24zM196 78h96l-14 20h-68zM240 74V14h4v60zM248 20c26 8 32 30 30 48h-30zM236 28c-20 8-26 24-26 40h26z'/%3E%3C/svg%3E");
+	--lettres: 'pirata-one', var(--titre);
 	--tapis: #c5dcdf;
 	--tapis-creux: #adcbd0;
 	--papier: #fffbee;
@@ -372,6 +437,8 @@
 	--rayon: 0.125rem;
 	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='48' height='48' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M0 40h40V8H12v20h16v-8h-8M40 40h8'/%3E%3C/svg%3E");
 	--motif-taille: 48px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V106h480v14zM40 106l60-70 60 70zM240 106v-6h6V58h-8v-6l52-22 52 22v6h-8v42h6v6h-22V58h-12v42h-12V58h-12v42h-12V58h-12v48zM390 106V70h10V56h10V44h14v12h10v14h10v36z'/%3E%3C/svg%3E");
+	--lettres: 'cinzel', var(--titre);
 	--tapis: #dcd9cf;
 	--tapis-creux: #d0ccbf;
 	--papier: #fefdf9;
@@ -439,4 +506,819 @@
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='nuit-etoilee'] {
+	color-scheme: light;
+	--rayon: 1.25rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 88 88' width='88' height='88' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M20 10v12M14 16h12M66 52v16M58 60h16M44 30h.01M12 60h.01M78 20h.01M36 76h.01'/%3E%3Cpath d='M52 8a9 9 0 1 0 8 13A8 8 0 0 1 52 8z'/%3E%3C/svg%3E");
+	--motif-taille: 88px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V104c60-34 100-10 150-20s80-34 130-8 100-14 200 12v32zM90 34l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1zM330 20a22 22 0 1 0 18 34 20 20 0 0 1-18-34zM210 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3C/svg%3E");
+	--lettres: 'almendra', var(--titre);
+	--tapis: #dcdcf2;
+	--tapis-creux: #c9c9e8;
+	--papier: #fdfcff;
+	--encre: #1c1a3a;
+	--encre-2: #46436b;
+	--trait: #6a6793;
+	--trait-doux: #c2c0e0;
+	--ardoise: #25235a;
+	--ardoise-2: #35327a;
+	--craie: #f8f6ff;
+	--craie-2: #cfcbf0;
+	--cadre: #d8a53c;
+	--bois: #6a2f8f;
+	--sur-bois: #ffffff;
+	--choisi: #25235a;
+	--sur-choisi: #f8f6ff;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='nuit-etoilee'],
+:root:not([data-theme='clair']) [data-ambiance='nuit-etoilee'] {
+	color-scheme: dark;
+	--tapis: #191838;
+	--tapis-creux: #11102a;
+	--papier: #2a2853;
+	--encre: #f3f1ff;
+	--encre-2: #c6c3e6;
+	--trait: #918dbd;
+	--trait-doux: #4a4780;
+	--ardoise: #0c0b20;
+	--ardoise-2: #25234f;
+	--craie: #f8f6ff;
+	--craie-2: #cfcbf0;
+	--cadre: #b88a2c;
+	--bois: #f0c56a;
+	--sur-bois: #2a1c02;
+	--choisi: #f3f1ff;
+	--sur-choisi: #191838;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='nuit-etoilee'],
+:root[data-theme='sombre'] [data-ambiance='nuit-etoilee'] {
+	color-scheme: dark;
+	--tapis: #191838;
+	--tapis-creux: #11102a;
+	--papier: #2a2853;
+	--encre: #f3f1ff;
+	--encre-2: #c6c3e6;
+	--trait: #918dbd;
+	--trait-doux: #4a4780;
+	--ardoise: #0c0b20;
+	--ardoise-2: #25234f;
+	--craie: #f8f6ff;
+	--craie-2: #cfcbf0;
+	--cadre: #b88a2c;
+	--bois: #f0c56a;
+	--sur-bois: #2a1c02;
+	--choisi: #f3f1ff;
+	--sur-choisi: #191838;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='prairie'] {
+	color-scheme: light;
+	--rayon: 0.75rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' width='72' height='72' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 34c0-8-3-12-6-15M12 34c0-10 2-14 5-18M12 34v-20M50 66c0-8-3-12-6-15M50 66c0-10 2-14 5-18M50 66V46'/%3E%3Ccircle cx='52' cy='16' r='4'/%3E%3Cpath d='M52 6v3M52 23v3M42 16h3M59 16h3'/%3E%3C/svg%3E");
+	--motif-taille: 72px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V92c60-24 120-20 180-4s120 16 180-2 90-10 120 4v30zM250 92V62l22-16 22 16v32zM296 94V50c0-12 16-12 16 0v44zM70 80c-4-10 0-20 0-30 4 10 6 20 2 30zM82 80c0-10 6-18 10-26 0 12-2 20-8 26zM400 84c0-12-10-12-10-22s20-14 28-4 0 14-10 14v12z'/%3E%3C/svg%3E");
+	--lettres: 'caprasimo', var(--titre);
+	--tapis: #e3e8c4;
+	--tapis-creux: #d2daa9;
+	--papier: #fefdf2;
+	--encre: #28290f;
+	--encre-2: #50512f;
+	--trait: #727248;
+	--trait-doux: #c9cd9f;
+	--ardoise: #3f5222;
+	--ardoise-2: #4c6429;
+	--craie: #fbfae6;
+	--craie-2: #d9e0b4;
+	--cadre: #d19a2e;
+	--bois: #8a4312;
+	--sur-bois: #ffffff;
+	--choisi: #3f5222;
+	--sur-choisi: #fbfae6;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='prairie'],
+:root:not([data-theme='clair']) [data-ambiance='prairie'] {
+	color-scheme: dark;
+	--tapis: #23280f;
+	--tapis-creux: #191d09;
+	--papier: #363d1b;
+	--encre: #f7f6e0;
+	--encre-2: #d0d2a8;
+	--trait: #a0a272;
+	--trait-doux: #555c30;
+	--ardoise: #11150a;
+	--ardoise-2: #2c3417;
+	--craie: #fbfae6;
+	--craie-2: #d9e0b4;
+	--cadre: #a97b22;
+	--bois: #f2b768;
+	--sur-bois: #2a1602;
+	--choisi: #f7f6e0;
+	--sur-choisi: #23280f;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='prairie'],
+:root[data-theme='sombre'] [data-ambiance='prairie'] {
+	color-scheme: dark;
+	--tapis: #23280f;
+	--tapis-creux: #191d09;
+	--papier: #363d1b;
+	--encre: #f7f6e0;
+	--encre-2: #d0d2a8;
+	--trait: #a0a272;
+	--trait-doux: #555c30;
+	--ardoise: #11150a;
+	--ardoise-2: #2c3417;
+	--craie: #fbfae6;
+	--craie-2: #d9e0b4;
+	--cadre: #a97b22;
+	--bois: #f2b768;
+	--sur-bois: #2a1602;
+	--choisi: #f7f6e0;
+	--sur-choisi: #23280f;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='jungle'] {
+	color-scheme: light;
+	--rayon: 0.25rem 1.5rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M8 48C20 20 34 12 54 8M20 30l-10-6M20 30l14 4M32 18l-6-10M32 18l14 6M90 92C82 72 72 62 56 58M80 72l10-4M80 72l-14 6M68 62l4-10'/%3E%3C/svg%3E");
+	--motif-taille: 96px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V100c80-16 160 6 240-4s160-10 240 2v22zM60 100c4-30 2-44-8-58-14-2-24 4-32 14 2-16 14-24 28-22-6-10-16-12-26-10 14-10 30-4 34 10 6-14 20-18 34-12-12 0-20 4-26 14 14 0 22 8 24 22-6-10-14-16-24-16 6 16 8 32 4 58zM250 98c10-26 34-34 56-30 14-4 10-34 26-46 10-8 26-2 22 8-2 4-12 4-16 8-6 12 0 34-14 48v14h-10V88h-28v12h-10V88c-8 0-14 4-26 10zM430 100c0-24-4-34-20-44 14 0 20 6 24 16 2-14 10-22 24-24-12 10-16 26-16 52z'/%3E%3C/svg%3E");
+	--lettres: 'bowlby-one', var(--titre);
+	--tapis: #cfe6da;
+	--tapis-creux: #b8d6c6;
+	--papier: #fbfffb;
+	--encre: #0f2a22;
+	--encre-2: #34524a;
+	--trait: #55756a;
+	--trait-doux: #aecbbd;
+	--ardoise: #12483c;
+	--ardoise-2: #1c5e4f;
+	--craie: #f0fbf4;
+	--craie-2: #b7ddcd;
+	--cadre: #ef8a3c;
+	--bois: #8f3a12;
+	--sur-bois: #ffffff;
+	--choisi: #12483c;
+	--sur-choisi: #f0fbf4;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='jungle'],
+:root:not([data-theme='clair']) [data-ambiance='jungle'] {
+	color-scheme: dark;
+	--tapis: #0d2b24;
+	--tapis-creux: #081f1a;
+	--papier: #17403a;
+	--encre: #ecfaf2;
+	--encre-2: #b3d4c6;
+	--trait: #7ea497;
+	--trait-doux: #2f5f53;
+	--ardoise: #04140f;
+	--ardoise-2: #133a31;
+	--craie: #f0fbf4;
+	--craie-2: #b7ddcd;
+	--cadre: #c26a26;
+	--bois: #ffb27a;
+	--sur-bois: #2d1300;
+	--choisi: #ecfaf2;
+	--sur-choisi: #0d2b24;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='jungle'],
+:root[data-theme='sombre'] [data-ambiance='jungle'] {
+	color-scheme: dark;
+	--tapis: #0d2b24;
+	--tapis-creux: #081f1a;
+	--papier: #17403a;
+	--encre: #ecfaf2;
+	--encre-2: #b3d4c6;
+	--trait: #7ea497;
+	--trait-doux: #2f5f53;
+	--ardoise: #04140f;
+	--ardoise-2: #133a31;
+	--craie: #f0fbf4;
+	--craie-2: #b7ddcd;
+	--cadre: #c26a26;
+	--bois: #ffb27a;
+	--sur-bois: #2d1300;
+	--choisi: #ecfaf2;
+	--sur-choisi: #0d2b24;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='fete'] {
+	color-scheme: light;
+	--rayon: 1.25rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80' width='80' height='80' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M10 14l8 8M60 10c6 0 6 8 12 8M20 56c0-6 8-6 8-12M58 52l10-4M44 34h.01M8 40h.01M46 70h.01'/%3E%3Ccircle cx='66' cy='68' r='4'/%3E%3Cpath d='M36 10l5 8h-10z'/%3E%3C/svg%3E");
+	--motif-taille: 80px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V104h480v16zM0 0c60 30 120 30 180 0h4c60 30 120 30 180 0h4c40 22 80 26 112 16v3c-34 10-76 6-114-14-62 28-122 28-182 0C122 34 62 34 0 4zM30 14l24 6-16 18zM80 22h24L92 44zM130 18l22-8-4 24zM214 12l24 8-16 16zM264 22h24l-12 22zM312 20l22-8-4 24zM400 16l24 4-14 18zM120 104V72h40v32zM135 72V56h10v16zM140 40c8 8 6 14 0 14s-8-6 0-14zM330 104l8-40h24l8 40z'/%3E%3C/svg%3E");
+	--lettres: 'luckiest-guy', var(--titre);
+	--tapis: #fbe0cf;
+	--tapis-creux: #f3ccb5;
+	--papier: #fffcf8;
+	--encre: #35161f;
+	--encre-2: #663e48;
+	--trait: #8d5f68;
+	--trait-doux: #e2bfae;
+	--ardoise: #6b1f55;
+	--ardoise-2: #85306c;
+	--craie: #fff5f0;
+	--craie-2: #f3cbdf;
+	--cadre: #f2b02e;
+	--bois: #9c2458;
+	--sur-bois: #ffffff;
+	--choisi: #6b1f55;
+	--sur-choisi: #fff5f0;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='fete'],
+:root:not([data-theme='clair']) [data-ambiance='fete'] {
+	color-scheme: dark;
+	--tapis: #33142b;
+	--tapis-creux: #270d20;
+	--papier: #49203e;
+	--encre: #fff0f3;
+	--encre-2: #e5bfd0;
+	--trait: #b98aa0;
+	--trait-doux: #703a5d;
+	--ardoise: #180611;
+	--ardoise-2: #42183a;
+	--craie: #fff5f0;
+	--craie-2: #f3cbdf;
+	--cadre: #c98d1f;
+	--bois: #ffc25c;
+	--sur-bois: #2d1a00;
+	--choisi: #fff0f3;
+	--sur-choisi: #33142b;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='fete'],
+:root[data-theme='sombre'] [data-ambiance='fete'] {
+	color-scheme: dark;
+	--tapis: #33142b;
+	--tapis-creux: #270d20;
+	--papier: #49203e;
+	--encre: #fff0f3;
+	--encre-2: #e5bfd0;
+	--trait: #b98aa0;
+	--trait-doux: #703a5d;
+	--ardoise: #180611;
+	--ardoise-2: #42183a;
+	--craie: #fff5f0;
+	--craie-2: #f3cbdf;
+	--cadre: #c98d1f;
+	--bois: #ffc25c;
+	--sur-bois: #2d1a00;
+	--choisi: #fff0f3;
+	--sur-choisi: #33142b;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='rails'] {
+	color-scheme: light;
+	--rayon: 0.125rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M0 14h64M0 26h64M8 8v24M24 8v24M40 8v24M56 8v24'/%3E%3Ccircle cx='32' cy='50' r='5'/%3E%3Cpath d='M32 42v3M32 55v3M24 50h3M37 50h3'/%3E%3C/svg%3E");
+	--motif-taille: 64px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120v-8h480v8zM0 112V84h30l8-34h60l10 34h34v28zM200 106V60h34v16h50V56h-6v-8h22v8h-4v20h8c10 0 14 8 14 18v12zM330 106V78h50v28zM390 106V78h50v28zM210 112a9 9 0 1 1 18 0zM240 112a9 9 0 1 1 18 0zM276 112a9 9 0 1 1 18 0zM340 112a7 7 0 1 1 14 0zM420 112a7 7 0 1 1 14 0zM290 40a8 8 0 1 1 16 0 10 10 0 1 1 20-6 12 12 0 1 1 24-6 60 30 0 0 1-60 12z'/%3E%3C/svg%3E");
+	--lettres: 'rye', var(--titre);
+	--tapis: #ead7bd;
+	--tapis-creux: #dcc4a4;
+	--papier: #fffaf0;
+	--encre: #2e1a0e;
+	--encre-2: #5b4230;
+	--trait: #7f6249;
+	--trait-doux: #d3bc9c;
+	--ardoise: #4a2a1a;
+	--ardoise-2: #603a26;
+	--craie: #fdf3e2;
+	--craie-2: #e6cba8;
+	--cadre: #c98a3a;
+	--bois: #8a2f1a;
+	--sur-bois: #ffffff;
+	--choisi: #4a2a1a;
+	--sur-choisi: #fdf3e2;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='rails'],
+:root:not([data-theme='clair']) [data-ambiance='rails'] {
+	color-scheme: dark;
+	--tapis: #2c1a10;
+	--tapis-creux: #20120a;
+	--papier: #422a1c;
+	--encre: #fbf0df;
+	--encre-2: #dcc3a5;
+	--trait: #ab8d70;
+	--trait-doux: #65462f;
+	--ardoise: #140a05;
+	--ardoise-2: #382115;
+	--craie: #fdf3e2;
+	--craie-2: #e6cba8;
+	--cadre: #a06a28;
+	--bois: #f0b070;
+	--sur-bois: #2a1200;
+	--choisi: #fbf0df;
+	--sur-choisi: #2c1a10;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='rails'],
+:root[data-theme='sombre'] [data-ambiance='rails'] {
+	color-scheme: dark;
+	--tapis: #2c1a10;
+	--tapis-creux: #20120a;
+	--papier: #422a1c;
+	--encre: #fbf0df;
+	--encre-2: #dcc3a5;
+	--trait: #ab8d70;
+	--trait-doux: #65462f;
+	--ardoise: #140a05;
+	--ardoise-2: #382115;
+	--craie: #fdf3e2;
+	--craie-2: #e6cba8;
+	--cadre: #a06a28;
+	--bois: #f0b070;
+	--sur-bois: #2a1200;
+	--choisi: #fbf0df;
+	--sur-choisi: #2c1a10;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='metropole'] {
+	color-scheme: light;
+	--rayon: 0.25rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M32 0v64M0 32h64M32 0L0 32M64 32L32 64M32 16l16 16-16 16-16-16z'/%3E%3C/svg%3E");
+	--motif-taille: 64px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V70h30V50h24v20h16V30h10V14h6v16h10v90h14V60h36v60h12V40l20-14 20 14v80h14V74h40v46h10V24h34v96h12V56h28v64h10V36h12V20h14v16h12v84h16V66h30v54h18V80h22v40z'/%3E%3C/svg%3E");
+	--lettres: 'limelight', var(--titre);
+	--tapis: #d9dde4;
+	--tapis-creux: #c8ced8;
+	--papier: #fcfdff;
+	--encre: #171c28;
+	--encre-2: #414959;
+	--trait: #646d7e;
+	--trait-doux: #bcc4d0;
+	--ardoise: #1f2c44;
+	--ardoise-2: #2e3e5c;
+	--craie: #f5f7fb;
+	--craie-2: #c6cfde;
+	--cadre: #d0a040;
+	--bois: #7a3012;
+	--sur-bois: #ffffff;
+	--choisi: #1f2c44;
+	--sur-choisi: #f5f7fb;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='metropole'],
+:root:not([data-theme='clair']) [data-ambiance='metropole'] {
+	color-scheme: dark;
+	--tapis: #1a2130;
+	--tapis-creux: #121824;
+	--papier: #293348;
+	--encre: #f1f4fa;
+	--encre-2: #c0c9d9;
+	--trait: #8b97ad;
+	--trait-doux: #465369;
+	--ardoise: #0a0e17;
+	--ardoise-2: #222c40;
+	--craie: #f5f7fb;
+	--craie-2: #c6cfde;
+	--cadre: #a8802f;
+	--bois: #f3bd6b;
+	--sur-bois: #291a02;
+	--choisi: #f1f4fa;
+	--sur-choisi: #1a2130;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='metropole'],
+:root[data-theme='sombre'] [data-ambiance='metropole'] {
+	color-scheme: dark;
+	--tapis: #1a2130;
+	--tapis-creux: #121824;
+	--papier: #293348;
+	--encre: #f1f4fa;
+	--encre-2: #c0c9d9;
+	--trait: #8b97ad;
+	--trait-doux: #465369;
+	--ardoise: #0a0e17;
+	--ardoise-2: #222c40;
+	--craie: #f5f7fb;
+	--craie-2: #c6cfde;
+	--cadre: #a8802f;
+	--bois: #f3bd6b;
+	--sur-bois: #291a02;
+	--choisi: #f1f4fa;
+	--sur-choisi: #1a2130;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-ambiance='galaxie'] {
+	color-scheme: light;
+	--rayon: 0.125rem 1rem;
+	--motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96' width='96' height='96' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='28' cy='30' r='9'/%3E%3Cpath d='M12 38c10 2 28-6 34-16M70 14h.01M84 44h.01M60 40h.01M14 74h.01M44 62h.01M88 88h.01M72 70l6 6M78 70l-6 6'/%3E%3C/svg%3E");
+	--motif-taille: 96px;
+	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V108c80-10 160-10 240-2s160 6 240-4v18zM110 60a28 28 0 1 1 56 0 28 28 0 0 1-56 0zM92 78c30 4 80-18 94-40 6 14-50 54-94 40zM320 106l12-40v-20c0-16 8-28 16-34 8 6 16 18 16 34v20l12 40-18-10h-20zM240 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM430 44l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM40 30l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3C/svg%3E");
+	--lettres: 'oxanium', var(--titre);
+	--tapis: #d3dbe8;
+	--tapis-creux: #bfcadb;
+	--papier: #fbfcff;
+	--encre: #121a2b;
+	--encre-2: #3a4660;
+	--trait: #5b6883;
+	--trait-doux: #b3c0d3;
+	--ardoise: #16203c;
+	--ardoise-2: #243153;
+	--craie: #f2f6ff;
+	--craie-2: #bccbe8;
+	--cadre: #3fa7bd;
+	--bois: #8a1f3c;
+	--sur-bois: #ffffff;
+	--choisi: #16203c;
+	--sur-choisi: #f2f6ff;
+	--alerte: #9c2415;
+	--focus: #0b4fc4;
+	--focus-ardoise: #ffd28a;
+}
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme='clair'])[data-ambiance='galaxie'],
+:root:not([data-theme='clair']) [data-ambiance='galaxie'] {
+	color-scheme: dark;
+	--tapis: #10172a;
+	--tapis-creux: #0a0f1e;
+	--papier: #1d2844;
+	--encre: #eef4ff;
+	--encre-2: #b7c5e0;
+	--trait: #8493b3;
+	--trait-doux: #3a4a6e;
+	--ardoise: #050811;
+	--ardoise-2: #18223d;
+	--craie: #f2f6ff;
+	--craie-2: #bccbe8;
+	--cadre: #2f8397;
+	--bois: #7fe0f0;
+	--sur-bois: #04232b;
+	--choisi: #eef4ff;
+	--sur-choisi: #10172a;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+}
+:root[data-theme='sombre'][data-ambiance='galaxie'],
+:root[data-theme='sombre'] [data-ambiance='galaxie'] {
+	color-scheme: dark;
+	--tapis: #10172a;
+	--tapis-creux: #0a0f1e;
+	--papier: #1d2844;
+	--encre: #eef4ff;
+	--encre-2: #b7c5e0;
+	--trait: #8493b3;
+	--trait-doux: #3a4a6e;
+	--ardoise: #050811;
+	--ardoise-2: #18223d;
+	--craie: #f2f6ff;
+	--craie-2: #bccbe8;
+	--cadre: #2f8397;
+	--bois: #7fe0f0;
+	--sur-bois: #04232b;
+	--choisi: #eef4ff;
+	--sur-choisi: #10172a;
+	--alerte: #ffb3a3;
+	--focus: #ffd28a;
+	--focus-ardoise: #ffd28a;
+}
+[data-jeu='7-wonders'][data-jeu='7-wonders'][data-jeu='7-wonders'] {
+	--ardoise: #233466;
+	--ardoise-2: #394875;
+	--cadre: #e0b545;
+}
+[data-jeu='7-wonders-2'][data-jeu='7-wonders-2'][data-jeu='7-wonders-2'] {
+	--ardoise: #1f1f26;
+	--ardoise-2: #35353c;
+	--cadre: #d9a441;
+}
+[data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'][data-jeu='7-wonders-duel'] {
+	--ardoise: #2b3f6b;
+	--ardoise-2: #40527a;
+	--cadre: #e3a94a;
+}
+[data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'][data-jeu='7-wonders-architects'] {
+	--ardoise: #1a417c;
+	--ardoise-2: #315489;
+	--cadre: #f0c04a;
+}
+[data-jeu='agricola'][data-jeu='agricola'][data-jeu='agricola'] {
+	--ardoise: #4a3216;
+	--ardoise-2: #5c472d;
+	--cadre: #e9c04b;
+}
+[data-jeu='suburbia'][data-jeu='suburbia'][data-jeu='suburbia'] {
+	--ardoise: #2a3a7a;
+	--ardoise-2: #3f4e87;
+	--cadre: #8fcf6a;
+}
+[data-jeu='abyss'][data-jeu='abyss'][data-jeu='abyss'] {
+	--ardoise: #0a2f38;
+	--ardoise-2: #23444c;
+	--cadre: #4fd0c0;
+}
+[data-jeu='sabika'][data-jeu='sabika'][data-jeu='sabika'] {
+	--ardoise: #1c3f73;
+	--ardoise-2: #335281;
+	--cadre: #e79159;
+}
+[data-jeu='harmonies'][data-jeu='harmonies'][data-jeu='harmonies'] {
+	--ardoise: #26365e;
+	--ardoise-2: #3c4a6e;
+	--cadre: #8ccf8a;
+}
+[data-jeu='harmonies-crescendo'][data-jeu='harmonies-crescendo'][data-jeu='harmonies-crescendo'] {
+	--ardoise: #0e4758;
+	--ardoise-2: #265969;
+	--cadre: #f0b35a;
+}
+[data-jeu='carcassonne'][data-jeu='carcassonne'][data-jeu='carcassonne'] {
+	--ardoise: #23406d;
+	--ardoise-2: #39537c;
+	--cadre: #f2c84b;
+}
+[data-jeu='verdant'][data-jeu='verdant'][data-jeu='verdant'] {
+	--ardoise: #1d4736;
+	--ardoise-2: #34594a;
+	--cadre: #a5d861;
+}
+[data-jeu='dog-park'][data-jeu='dog-park'][data-jeu='dog-park'] {
+	--ardoise: #324722;
+	--ardoise-2: #475938;
+	--cadre: #f0dba6;
+}
+[data-jeu='akropolis'][data-jeu='akropolis'][data-jeu='akropolis'] {
+	--ardoise: #68301b;
+	--ardoise-2: #774532;
+	--cadre: #f5d79a;
+}
+[data-jeu='lucioles'][data-jeu='lucioles'][data-jeu='lucioles'] {
+	--ardoise: #1c2f33;
+	--ardoise-2: #334447;
+	--cadre: #ffd95a;
+}
+[data-jeu='symbiose'][data-jeu='symbiose'][data-jeu='symbiose'] {
+	--ardoise: #70254d;
+	--ardoise-2: #7e3b5f;
+	--cadre: #9fe07a;
+}
+[data-jeu='salade-2-points'][data-jeu='salade-2-points'][data-jeu='salade-2-points'] {
+	--ardoise: #234915;
+	--ardoise-2: #395b2c;
+	--cadre: #ff8a65;
+}
+[data-jeu='6-qui-prend'][data-jeu='6-qui-prend'][data-jeu='6-qui-prend'] {
+	--ardoise: #811b28;
+	--ardoise-2: #8e323e;
+	--cadre: #ffc64d;
+}
+[data-jeu='courtisans'][data-jeu='courtisans'][data-jeu='courtisans'] {
+	--ardoise: #173b33;
+	--ardoise-2: #2e4f47;
+	--cadre: #e2bd62;
+}
+[data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'][data-jeu='thats-not-a-hat'] {
+	--ardoise: #7a1c64;
+	--ardoise-2: #873374;
+	--cadre: #ffd24d;
+}
+[data-jeu='uno'][data-jeu='uno'][data-jeu='uno'] {
+	--ardoise: #7a1420;
+	--ardoise-2: #872c36;
+	--cadre: #ffcf3f;
+}
+[data-jeu='love-letter'][data-jeu='love-letter'][data-jeu='love-letter'] {
+	--ardoise: #6e1430;
+	--ardoise-2: #7d2c45;
+	--cadre: #f28ca0;
+}
+[data-jeu='collect'][data-jeu='collect'][data-jeu='collect'] {
+	--ardoise: #0c474a;
+	--ardoise-2: #24595c;
+	--cadre: #ffb84d;
+}
+[data-jeu='esquisse'][data-jeu='esquisse'][data-jeu='esquisse'] {
+	--ardoise: #79280c;
+	--ardoise-2: #863e24;
+	--cadre: #ffe066;
+}
+[data-jeu='concept'][data-jeu='concept'][data-jeu='concept'] {
+	--ardoise: #3a3f52;
+	--ardoise-2: #4e5263;
+	--cadre: #7fd6e8;
+}
+[data-jeu='dinosaur-world'][data-jeu='dinosaur-world'][data-jeu='dinosaur-world'] {
+	--ardoise: #5a2a6e;
+	--ardoise-2: #6b3f7d;
+	--cadre: #ff9b54;
+}
+[data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'][data-jeu='dinosaur-island-rawr-n-write'] {
+	--ardoise: #0c4851;
+	--ardoise-2: #245a62;
+	--cadre: #ffd166;
+}
+[data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'] {
+	--ardoise: #1e4364;
+	--ardoise-2: #355674;
+	--cadre: #f0b03c;
+}
+[data-jeu='colorado'][data-jeu='colorado'][data-jeu='colorado'] {
+	--ardoise: #5c2f1c;
+	--ardoise-2: #6c4433;
+	--cadre: #6cc3e0;
+}
+[data-jeu='imperial-steam'][data-jeu='imperial-steam'][data-jeu='imperial-steam'] {
+	--ardoise: #4a2a1c;
+	--ardoise-2: #5c3f33;
+	--cadre: #d99a55;
+}
+[data-jeu='rummikub'][data-jeu='rummikub'][data-jeu='rummikub'] {
+	--ardoise: #1e3c86;
+	--ardoise-2: #355092;
+	--cadre: #f2cf63;
+}
+[data-jeu='destins'][data-jeu='destins'][data-jeu='destins'] {
+	--ardoise: #4a2a86;
+	--ardoise-2: #5c3f92;
+	--cadre: #ff9f6b;
+}
+[data-jeu='challengers'][data-jeu='challengers'][data-jeu='challengers'] {
+	--ardoise: #244919;
+	--ardoise-2: #3a5b30;
+	--cadre: #ffd23f;
+}
+[data-jeu='hanabi'][data-jeu='hanabi'][data-jeu='hanabi'] {
+	--ardoise: #1e1f4f;
+	--ardoise-2: #353561;
+	--cadre: #ff9a6b;
+}
+[data-jeu='celestia'][data-jeu='celestia'][data-jeu='celestia'] {
+	--ardoise: #213e70;
+	--ardoise-2: #37517e;
+	--cadre: #f3b562;
+}
+[data-jeu='sky-team'][data-jeu='sky-team'][data-jeu='sky-team'] {
+	--ardoise: #114463;
+	--ardoise-2: #295773;
+	--cadre: #ff8f7a;
+}
+[data-jeu='bomb-busters'][data-jeu='bomb-busters'][data-jeu='bomb-busters'] {
+	--ardoise: #2f3440;
+	--ardoise-2: #444853;
+	--cadre: #ff6f61;
+}
+[data-jeu='kronologic'][data-jeu='kronologic'][data-jeu='kronologic'] {
+	--ardoise: #4b2f1a;
+	--ardoise-2: #5d4431;
+	--cadre: #e6c068;
+}
+[data-jeu='wonder-book'][data-jeu='wonder-book'][data-jeu='wonder-book'] {
+	--ardoise: #16407f;
+	--ardoise-2: #2d538c;
+	--cadre: #ffd45e;
+}
+[data-jeu='mr-jack'][data-jeu='mr-jack'][data-jeu='mr-jack'] {
+	--ardoise: #1f2a4a;
+	--ardoise-2: #353f5c;
+	--cadre: #f4c24d;
+}
+[data-jeu='quoridor'][data-jeu='quoridor'][data-jeu='quoridor'] {
+	--ardoise: #57381d;
+	--ardoise-2: #684c34;
+	--cadre: #e8b36a;
+}
+[data-jeu='caesar'][data-jeu='caesar'][data-jeu='caesar'] {
+	--ardoise: #6e1a26;
+	--ardoise-2: #7d313c;
+	--cadre: #d9b75a;
+}
+[data-jeu='not-alone'][data-jeu='not-alone'][data-jeu='not-alone'] {
+	--ardoise: #1d2b3a;
+	--ardoise-2: #34404e;
+	--cadre: #6fd6e8;
+}
+[data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'][data-jeu='star-wars-villainous'] {
+	--ardoise: #241a2e;
+	--ardoise-2: #3a3143;
+	--cadre: #e0605a;
+}
+[data-jeu='jenga'][data-jeu='jenga'][data-jeu='jenga'] {
+	--ardoise: #2b2b2e;
+	--ardoise-2: #404043;
+	--cadre: #e3b778;
+}
+[data-jeu='stacking-chairs'][data-jeu='stacking-chairs'][data-jeu='stacking-chairs'] {
+	--ardoise: #7a2424;
+	--ardoise-2: #873a3a;
+	--cadre: #ffd9a0;
+}
+[data-jeu='black-stories'][data-jeu='black-stories'][data-jeu='black-stories'] {
+	--ardoise: #17171b;
+	--ardoise-2: #2e2e32;
+	--cadre: #d85263;
+}
+[data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'][data-jeu='1754-la-conquete'] {
+	--ardoise: #483e1f;
+	--ardoise-2: #5a5135;
+	--cadre: #e29786;
+}
+[data-jeu='orages-d-acier'][data-jeu='orages-d-acier'][data-jeu='orages-d-acier'] {
+	--ardoise: #3a4030;
+	--ardoise-2: #4e5345;
+	--cadre: #f0a83c;
+}
+[data-jeu='risk-star-wars'][data-jeu='risk-star-wars'][data-jeu='risk-star-wars'] {
+	--ardoise: #1a2238;
+	--ardoise-2: #31384c;
+	--cadre: #ffcf4a;
+}
+[data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'][data-jeu='labyrinthe-en-bois'] {
+	--ardoise: #5f3719;
+	--ardoise-2: #6f4b30;
+	--cadre: #f0d3a0;
+}
+[data-jeu='pixies'][data-jeu='pixies'][data-jeu='pixies'] {
+	--ardoise: #23401f;
+	--ardoise-2: #395335;
+	--cadre: #e58fb0;
+}
+[data-jeu='skull-king'][data-jeu='skull-king'][data-jeu='skull-king'] {
+	--ardoise: #102a3a;
+	--ardoise-2: #283f4e;
+	--cadre: #d8b04f;
+}
+[data-jeu='skyjo'][data-jeu='skyjo'][data-jeu='skyjo'] {
+	--ardoise: #1d3a78;
+	--ardoise-2: #344e86;
+	--cadre: #f0a92b;
+}
+[data-jeu='yahtzee'][data-jeu='yahtzee'][data-jeu='yahtzee'] {
+	--ardoise: #5a1526;
+	--ardoise-2: #6b2c3c;
+	--cadre: #e6b95a;
+}
+[data-jeu='space-aztecs'][data-jeu='space-aztecs'][data-jeu='space-aztecs'] {
+	--ardoise: #2a2350;
+	--ardoise-2: #3f3962;
+	--cadre: #f2a83c;
+}
+[data-jeu='pina-coladice'][data-jeu='pina-coladice'][data-jeu='pina-coladice'] {
+	--ardoise: #0f4a4c;
+	--ardoise-2: #275c5e;
+	--cadre: #ffcf4a;
+}
+[data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'][data-jeu='les-hauts-fourneaux'] {
+	--ardoise: #3a2420;
+	--ardoise-2: #4e3a36;
+	--cadre: #ff9a3c;
 }

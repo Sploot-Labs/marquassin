@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "collect",
+  "version": 1,
+  "nom": "Collect!",
+  "symbole": "couronne",
+  "ambiance": "jungle",
+  "motsCles": [
+    "cartes",
+    "animaux",
+    "caméléon",
+    "alliance",
+    "cmon"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 5
+  },
+  "mode": "individuel",
+  "manches": null,
+  "seuilFin": 2,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "couronne",
+      "type": "choix",
+      "libelle": "Couronne prise",
+      "facultatif": true,
+      "options": [
+        {
+          "valeur": 1,
+          "libelle": "Demi-couronne"
+        },
+        {
+          "valeur": 2,
+          "libelle": "Couronne entière"
+        }
+      ],
+      "aide": "Pour la personne qui gagne la manche, la couronne entière quand il ne reste plus de demi-couronne"
+    }
+  ],
+  "score": {
+    "siVide": [
+      "couronne",
+      {
+        "produit": [
+          0,
+          {
+            "autres": {
+              "operation": "max",
+              "valeur": "couronne"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Collect!, version 1.2, CMON",
+    "url": "https://www.cmon.com/wp-content/uploads/2026/04/Collect-Rulebook_WebVersion1-2.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Livret anglais, les termes français sont traduits ici."
+  },
+  "remarques": [
+    "Deux demi-couronnes ou la couronne entière donnent la victoire.",
+    "Si les deux pioches sont vides, la manche est nulle et personne ne prend de couronne.",
+    "En mode 2 contre 2, la victoire d'une personne est celle de son équipe."
+  ]
+}

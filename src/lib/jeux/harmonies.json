@@ -1,0 +1,259 @@
+{
+  "format": 1,
+  "id": "harmonies",
+  "version": 1,
+  "nom": "Harmonies",
+  "symbole": "hexagone",
+  "ambiance": "prairie",
+  "motsCles": [
+    "libellud",
+    "paysages",
+    "animaux",
+    "jetons",
+    "crescendo",
+    "johan benvenuto"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Cubes animal posés",
+      "valeur": "cubes",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "arbres",
+      "type": "nombre",
+      "libelle": "Arbres",
+      "min": 0,
+      "max": 100,
+      "section": "Paysages",
+      "aide": "1, 3 ou 7 points selon la hauteur (face D : 2, 4 ou 9, et 0 sur une case aride)"
+    },
+    {
+      "id": "montagnes",
+      "type": "nombre",
+      "libelle": "Montagnes",
+      "min": 0,
+      "max": 100,
+      "section": "Paysages",
+      "aide": "1, 3 ou 7 points selon la hauteur, 0 si la montagne est isolée"
+    },
+    {
+      "id": "champs",
+      "type": "nombre",
+      "libelle": "Champs",
+      "min": 0,
+      "max": 60,
+      "section": "Paysages",
+      "aide": "5 points par groupe d'au moins 2 jetons jaunes (face D : 6, dont un jeton hors case aride)"
+    },
+    {
+      "id": "batiments",
+      "type": "nombre",
+      "libelle": "Bâtiments",
+      "min": 0,
+      "max": 80,
+      "section": "Paysages",
+      "aide": "5 points avec 3 couleurs différentes autour (face C : 8 points avec 4 couleurs)"
+    },
+    {
+      "id": "riviere",
+      "type": "compteur",
+      "libelle": "Longueur de la rivière",
+      "unite": "un jeton de rivière",
+      "min": 0,
+      "max": 23,
+      "facultatif": true,
+      "section": "Paysages",
+      "aide": "La plus longue, comptée au plus court ; pas sur la face B"
+    },
+    {
+      "id": "iles",
+      "type": "compteur",
+      "libelle": "Îles",
+      "unite": "une île",
+      "min": 0,
+      "max": 15,
+      "facultatif": true,
+      "section": "Paysages",
+      "aide": "Face B seulement, à la place de la rivière"
+    },
+    {
+      "id": "animaux",
+      "type": "nombre",
+      "libelle": "Cartes animal",
+      "min": 0,
+      "max": 200,
+      "section": "Animaux",
+      "aide": "Sur chaque carte, la plus haute valeur dégagée ; 0 si aucun cube posé"
+    },
+    {
+      "id": "esprit",
+      "type": "nombre",
+      "libelle": "Esprit de la nature",
+      "min": 0,
+      "max": 60,
+      "facultatif": true,
+      "section": "Animaux",
+      "aide": "Seulement si son cube est posé"
+    },
+    {
+      "id": "cubes",
+      "type": "compteur",
+      "libelle": "Cubes animal posés",
+      "unite": "un cube animal",
+      "min": 0,
+      "max": 66,
+      "facultatif": true,
+      "section": "Animaux",
+      "aide": "Utile en cas d'égalité seulement"
+    },
+    {
+      "id": "sanctuaires",
+      "type": "compteur",
+      "libelle": "Jetons autour des sanctuaires",
+      "unite": "un jeton de sanctuaire",
+      "min": 0,
+      "max": 60,
+      "facultatif": true,
+      "section": "Extension Crescendo",
+      "aide": "Jetons du dessus adjacents, à l'une des 2 couleurs d'un sanctuaire complété : 3 points chacun"
+    },
+    {
+      "id": "murmures-seuls",
+      "type": "compteur",
+      "libelle": "Murmures seuls",
+      "unite": "un murmure seul",
+      "min": 0,
+      "max": 20,
+      "facultatif": true,
+      "section": "Extension Crescendo",
+      "aide": "2 points par cube seul sur sa case"
+    },
+    {
+      "id": "murmures-duo",
+      "type": "compteur",
+      "libelle": "Murmures avec un animal",
+      "unite": "un murmure avec un animal",
+      "min": 0,
+      "max": 20,
+      "facultatif": true,
+      "section": "Extension Crescendo",
+      "aide": "5 points par cube qui partage sa case avec un animal ou un esprit"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "points-riviere",
+      "libelle": "Points de la rivière",
+      "valeur": {
+        "si": {
+          "compare": [
+            "riviere",
+            "<=",
+            6
+          ]
+        },
+        "alors": {
+          "table": {
+            "valeur": "riviere",
+            "points": [
+              0,
+              0,
+              2,
+              5,
+              8,
+              11,
+              15
+            ]
+          }
+        },
+        "sinon": {
+          "somme": [
+            15,
+            {
+              "produit": [
+                4,
+                {
+                  "difference": [
+                    "riviere",
+                    6
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "points-iles",
+      "libelle": "Points des îles",
+      "valeur": {
+        "produit": [
+          5,
+          "iles"
+        ]
+      }
+    },
+    {
+      "id": "points-crescendo",
+      "libelle": "Points de Crescendo",
+      "valeur": {
+        "somme": [
+          {
+            "produit": [
+              3,
+              "sanctuaires"
+            ]
+          },
+          {
+            "produit": [
+              2,
+              "murmures-seuls"
+            ]
+          },
+          {
+            "produit": [
+              5,
+              "murmures-duo"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "arbres",
+      "montagnes",
+      "champs",
+      "batiments",
+      "points-riviere",
+      "points-iles",
+      "animaux",
+      "esprit",
+      "points-crescendo"
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Harmonies, Libellud",
+    "url": "https://cdn.svc.asmodee.net/production-libelludv2/uploads/2026/08/LIBELLUD_HARMONIES_RULES_FR_compressed.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Extension Crescendo vérifiée dans son propre livret français, publié par Libellud en 2026 sur le même site."
+  },
+  "remarques": [
+    "Rivière : 2, 5, 8, 11 puis 15 points pour 2 à 6 jetons, et 4 points par jeton au-delà.",
+    "Crescendo est une extension : ses modules et les faces C et D du plateau se combinent avec le jeu de base.",
+    "Égalité : le plus de cubes animal posés, puis la victoire est partagée.",
+    "Le mode solo se conclut par un nombre de soleils, qui n'est pas calculé ici."
+  ]
+}

@@ -7,6 +7,7 @@
 	import { ambianceDe } from '#lib/jeux/index.ts';
 	import { creerPartie, nouvelId } from '#lib/moteur/partie.ts';
 	import type { Feuille, Joueur, Partage, Participant } from '#lib/moteur/types.ts';
+	import Enseigne from '#lib/composants/Enseigne.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
 	import Jeton from '#lib/composants/Jeton.svelte';
 
@@ -18,7 +19,14 @@
 	let nom = $state('');
 	let erreurNom = $state('');
 	let erreur = $state('');
-	let ouPartager = $state('appareil');
+	/** Choix fait à l'écran. Sans lui, le partage habituel, même s'il est lu après coup. */
+	let partageChoisi = $state<string | null>(null);
+	const partageHabituel = $derived.by(() => {
+		const p = app.partage;
+		if (p.type === 'groupe' && app.groupe(p.id)) return p.id;
+		return p.type !== 'appareil' && app.compte ? 'compte' : 'appareil';
+	});
+	const ouPartager = $derived(partageChoisi ?? partageHabituel);
 	let equipes = $state<Record<string, number>>({});
 	let nombreEquipes = $state(2);
 	let zoneErreur = $state<HTMLElement>();
@@ -37,10 +45,7 @@
 			joueurs = [...lus, ...joueurs.filter((j) => !lus.some((x) => x.id === j.id))].sort((a, b) =>
 				a.nom.localeCompare(b.nom, 'fr')
 			);
-			const p = app.partage;
-			ouPartager = p.type === 'groupe' ? p.id : p.type;
-			if (p.type === 'groupe' && !app.groupe(p.id)) ouPartager = app.compte ? 'compte' : 'appareil';
-			if (p.type === 'compte' && !app.compte) ouPartager = 'appareil';
+
 			const demandes = page.url.searchParams.get('joueurs')?.split(',') ?? [];
 			choisis = [...demandes.filter((x) => joueurs.some((j) => j.id === x) && !choisis.includes(x)), ...choisis];
 		} catch (e) {
@@ -49,7 +54,7 @@
 		}
 	});
 
-	$effect(() => (feuille ? poserAmbiance(ambianceDe(feuille)) : undefined));
+	$effect(() => (feuille ? poserAmbiance(ambianceDe(feuille), feuille.id) : undefined));
 
 	const partage = $derived<Partage>(
 		ouPartager === 'appareil'
@@ -173,15 +178,12 @@
 	</div>
 {:else}
 	<div class="pile ecran">
-		<div class="titre-jeu">
-			<span class="vignette">{#if feuille}<Icone nom={feuille.symbole} />{/if}</span>
-			<h1>{feuille?.nom ?? 'Nouvelle partie'}</h1>
-		</div>
+		<Enseigne {feuille} />
 
 		{#if app.compte}
 			<div class="champ partage">
 				<label for="partage">Enregistrer la partie dans</label>
-				<select id="partage" bind:value={ouPartager}>
+				<select id="partage" bind:value={() => ouPartager, (v) => (partageChoisi = v)}>
 					<option value="appareil">{nomPartage({ type: 'appareil' })}</option>
 					<option value="compte">{nomPartage({ type: 'compte', id: '' })}</option>
 					{#each app.groupes as g (g.id)}<option value={g.id}>Groupe {g.nom}</option>{/each}
@@ -297,12 +299,6 @@
 {/if}
 
 <style>
-	.titre-jeu {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin-bottom: calc(var(--groupe) - var(--large));
-	}
 	.joueurs {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));

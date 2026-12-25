@@ -1,0 +1,70 @@
+[
+	{
+		"nom": "exemple du livret, 50 à 49",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"drapeaux-rouge": 4,
+					"drapeaux-bleu": 3,
+					"drapeaux-vert": 1,
+					"drapeaux-jaune": 3,
+					"points-medailles": 39
+				}
+			},
+			"B": {
+				"0": {
+					"drapeaux-rouge": 0,
+					"drapeaux-bleu": 10,
+					"drapeaux-vert": 4,
+					"drapeaux-jaune": 1,
+					"points-medailles": 34
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux médailles puis aux pépites",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"drapeaux-bleu": 5,
+					"points-medailles": 30,
+					"medailles": 7,
+					"pepites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"drapeaux-vert": 10,
+					"points-medailles": 25,
+					"medailles": 7,
+					"pepites": 3
+				}
+			},
+			"C": {
+				"0": {
+					"points-medailles": 35,
+					"medailles": 6,
+					"pepites": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35,
+			"C": 35
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

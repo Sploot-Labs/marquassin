@@ -65,7 +65,7 @@
 	<div class="reprendre">
 		{#if enCours[0]}
 			{const p = $derived(enCours[0])}
-			<a class="ardoise" data-ambiance={ambianceDe(p.feuille)} href={resolve(`/partie?id=${p.id}`)}>
+			<a class="ardoise" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id} href={resolve(`/partie?id=${p.id}`)}>
 				<span class="texte">
 					<strong>Reprendre {p.feuille.nom}</strong>
 					<span class="une-ligne">{noms(p)}</span>

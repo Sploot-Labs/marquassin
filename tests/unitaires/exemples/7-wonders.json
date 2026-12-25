@@ -1,0 +1,55 @@
+[
+	{
+		"nom": "science, trésor et conflits négatifs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"merveille": 10,
+					"pieces": 8,
+					"conflits": -6,
+					"bleues": 12,
+					"jaunes": 3,
+					"violettes": 5,
+					"compas": 3,
+					"roues": 2,
+					"tablettes": 1
+				}
+			},
+			"B": {
+				"0": {
+					"conflits": -3
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": -3
+		}
+	},
+	{
+		"nom": "égalité départagée au trésor",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 10,
+					"pieces": 4
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 10,
+					"pieces": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 11
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

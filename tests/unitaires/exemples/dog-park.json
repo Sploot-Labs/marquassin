@@ -1,0 +1,76 @@
+[
+	{
+		"nom": "calcul à la main, ressources arrondies vers le bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 24,
+					"chiens": 9,
+					"experts": 13,
+					"objectif": 7,
+					"ressources": 9
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 31,
+					"chiens": 0,
+					"experts": 10,
+					"objectif": 0,
+					"ressources": 10
+				}
+			},
+			"C": {
+				"0": {
+					"reputation": 18,
+					"chiens": 4,
+					"experts": 2,
+					"objectif": 3,
+					"ressources": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 54,
+			"B": 43,
+			"C": 27
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée au plus haut prix d'expert",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 20,
+					"chiens": 6,
+					"experts": 7,
+					"objectif": 3,
+					"ressources": 5,
+					"meilleur-prix": 7
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 19,
+					"chiens": 2,
+					"experts": 8,
+					"objectif": 7,
+					"ressources": 7,
+					"meilleur-prix": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 37
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,108 @@
+[
+	{
+		"nom": "exemple de la notice, deux manches",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"reste": 0
+				},
+				"1": {
+					"reste": 6
+				}
+			},
+			"B": {
+				"0": {
+					"reste": 5
+				},
+				"1": {
+					"reste": 11
+				}
+			},
+			"C": {
+				"0": {
+					"reste": 16
+				},
+				"1": {
+					"reste": 0
+				}
+			},
+			"D": {
+				"0": {
+					"reste": 3
+				},
+				"1": {
+					"reste": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": -16,
+			"C": 6,
+			"D": -8
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "pioche vide, le plus petit reste gagne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reste": 4
+				}
+			},
+			"B": {
+				"0": {
+					"reste": 10
+				}
+			},
+			"C": {
+				"0": {
+					"reste": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": -6,
+			"C": -3
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "pioche vide, plus petit reste partagé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reste": 5
+				}
+			},
+			"B": {
+				"0": {
+					"reste": 5
+				}
+			},
+			"C": {
+				"0": {
+					"reste": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 0,
+			"C": -7
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

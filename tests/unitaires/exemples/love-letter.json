@@ -1,0 +1,87 @@
+[
+	{
+		"nom": "à trois, cinq pions avec une Espionne",
+		"manches": 6,
+		"saisies": {
+			"A": {
+				"0": {
+					"gagnee": true
+				},
+				"1": {
+					"gagnee": true
+				},
+				"2": {
+					"espionne": true
+				},
+				"4": {
+					"gagnee": true
+				},
+				"5": {
+					"gagnee": true
+				}
+			},
+			"B": {
+				"2": {
+					"gagnee": true
+				}
+			},
+			"C": {
+				"3": {
+					"gagnee": true,
+					"espionne": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 1,
+			"C": 2
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "à cinq, deux personnes atteignent trois pions ensemble, dont une avec un quatrième",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"gagnee": true
+				},
+				"1": {
+					"espionne": true
+				},
+				"2": {
+					"gagnee": true,
+					"espionne": true
+				}
+			},
+			"B": {
+				"0": {
+					"gagnee": true
+				},
+				"1": {
+					"gagnee": true
+				},
+				"2": {
+					"gagnee": true
+				}
+			},
+			"C": {},
+			"D": {},
+			"E": {}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 3,
+			"C": 0,
+			"D": 0,
+			"E": 0
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

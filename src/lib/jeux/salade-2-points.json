@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "salade-2-points",
+  "version": 1,
+  "nom": "Salade 2 points",
+  "symbole": "plante",
+  "ambiance": "prairie",
+  "motsCles": [
+    "cartes",
+    "légumes",
+    "gigamic",
+    "point salad",
+    "aeg"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 6
+  },
+  "mode": "individuel",
+  "manches": null,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "A joué en dernier",
+      "valeur": "ordre",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "points",
+      "type": "nombre",
+      "libelle": "Points de la salade",
+      "min": -50,
+      "max": 200,
+      "raccourcis": [
+        5,
+        8,
+        10
+      ],
+      "aide": "Additionnez vos cartes Point l'une après l'autre, chacune compte tous vos légumes"
+    },
+    {
+      "id": "ordre",
+      "type": "compteur",
+      "libelle": "Place dans le tour",
+      "unite": "une place",
+      "min": 1,
+      "max": 6,
+      "portee": "partie",
+      "facultatif": true,
+      "aide": "À remplir seulement en cas d'égalité, 1 pour la personne qui a commencé"
+    }
+  ],
+  "score": "points",
+  "source": {
+    "titre": "Livret de règles Salade 2 points, Gigamic et AEG",
+    "url": "https://cdn.1j1ju.com/medias/70/13/31-salade-2-points-regle.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret français de 2019 hébergée par 1jour-1jeu. L'ordre du tour pour départager est précisé d'après le livret anglais."
+  },
+  "remarques": [
+    "Une partie se joue en une manche. Le livret conseille trois manches à 2 et deux manches à 3, en cumulant les points.",
+    "À égalité pour le plus ou le moins d'un légume, la carte Point rapporte quand même ses points."
+  ]
+}

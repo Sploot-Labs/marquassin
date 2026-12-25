@@ -1,0 +1,49 @@
+[
+	{
+		"nom": "victoire au nombre de marqueurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"controle": 7
+				}
+			},
+			"B": {
+				"0": {
+					"controle": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 7,
+			"B": 5
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité, match nul",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"controle": 6
+				}
+			},
+			"B": {
+				"0": {
+					"controle": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

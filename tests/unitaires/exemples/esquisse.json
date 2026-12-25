@@ -1,0 +1,92 @@
+[
+	{
+		"nom": "une manche à quatre, deux mots retrouvés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"mot": true,
+					"dessins": 1
+				}
+			},
+			"B": {
+				"0": {
+					"mot": true
+				}
+			},
+			"C": {
+				"0": {
+					"definitions": 2,
+					"dessins": 1
+				}
+			},
+			"D": {
+				"0": {
+					"dessins": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 2,
+			"B": 1,
+			"C": 3,
+			"D": 2
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "trois manches et victoire partagée",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"mot": true
+				},
+				"1": {
+					"definitions": 1,
+					"dessins": 2
+				},
+				"2": {
+					"dessins": 1
+				}
+			},
+			"B": {
+				"0": {
+					"dessins": 4
+				},
+				"1": {
+					"mot": true
+				}
+			},
+			"C": {
+				"0": {
+					"definitions": 2
+				},
+				"1": {
+					"mot": true,
+					"dessins": 1
+				}
+			},
+			"D": {
+				"0": {
+					"definitions": 1
+				},
+				"2": {
+					"mot": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 5,
+			"C": 4,
+			"D": 2
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

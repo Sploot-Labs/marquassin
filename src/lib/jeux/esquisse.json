@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "esquisse",
+  "version": 1,
+  "nom": "Esquissé ?",
+  "symbole": "crayon",
+  "ambiance": "fete",
+  "motsCles": [
+    "dessin",
+    "devinette",
+    "goliath",
+    "telestrations",
+    "carnet"
+  ],
+  "joueurs": {
+    "min": 4,
+    "max": 6
+  },
+  "mode": "individuel",
+  "manches": 3,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "mot",
+      "type": "case",
+      "libelle": "Mot de départ retrouvé",
+      "points": 1,
+      "aide": "La définition finale de votre carnet correspond à votre mot secret"
+    },
+    {
+      "id": "definitions",
+      "type": "compteur",
+      "libelle": "Définitions préférées",
+      "unite": "une définition préférée",
+      "min": 0,
+      "max": 6,
+      "facultatif": true,
+      "aide": "Points reçus des carnets dont le mot n'a pas été retrouvé"
+    },
+    {
+      "id": "dessins",
+      "type": "compteur",
+      "libelle": "Dessins préférés",
+      "unite": "un dessin préféré",
+      "min": 0,
+      "max": 5,
+      "facultatif": true,
+      "aide": "Points reçus des autres, on ne vote pas pour son dessin"
+    }
+  ],
+  "score": {
+    "somme": [
+      "mot",
+      "definitions",
+      "dessins"
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles Esquissé ?, Goliath",
+    "url": "https://cdn.1j1ju.com/medias/e6/62/9e-esquisse-regle.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Copie du livret français de 2018, édition 4 à 6 joueurs, hébergée par 1jour-1jeu. L'édition à 8 joueurs compte de la même façon."
+  },
+  "remarques": [
+    "Chaque carnet rapporte un point pour le mot retrouvé ou pour la définition préférée, puis un point pour le dessin préféré.",
+    "Le livret ne dit rien des égalités : la victoire est partagée ici."
+  ]
+}

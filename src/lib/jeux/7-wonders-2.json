@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "7-wonders-2",
+  "version": 1,
+  "nom": "7 Wonders (édition 2020)",
+  "symbole": "temple",
+  "ambiance": "antiquite",
+  "motsCles": ["cartes", "civilisation", "repos production", "merveille", "seven", "nouvelle édition"],
+  "joueurs": {"min": 3, "max": 7},
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [{"libelle": "Trésor", "valeur": "pieces", "sens": "plus-haut"}],
+  "champs": [
+    {"id": "merveille", "type": "nombre", "libelle": "Merveille", "min": 0, "max": 60, "aide": "Étapes construites"},
+    {"id": "pieces", "type": "nombre", "libelle": "Pièces du trésor", "min": 0, "max": 200, "aide": "Nombre de pièces : 1 point pour 3"},
+    {"id": "conflits", "type": "nombre", "libelle": "Conflits militaires", "min": -6, "max": 18, "aide": "Victoires moins défaites, peut être négatif"},
+    {"id": "bleues", "type": "nombre", "libelle": "Cartes bleues", "min": 0, "max": 100},
+    {"id": "jaunes", "type": "nombre", "libelle": "Cartes jaunes", "min": 0, "max": 100},
+    {"id": "compas", "type": "compteur", "libelle": "Compas", "unite": "un compas", "min": 0, "max": 10, "section": "Cartes vertes"},
+    {"id": "roues", "type": "compteur", "libelle": "Roues", "unite": "une roue", "min": 0, "max": 10, "section": "Cartes vertes"},
+    {"id": "tablettes", "type": "compteur", "libelle": "Tablettes", "unite": "une tablette", "min": 0, "max": 10, "aide": "Un symbole au choix se compte là où il rapporte le plus", "section": "Cartes vertes"},
+    {"id": "violettes", "type": "nombre", "libelle": "Cartes violettes", "min": 0, "max": 100, "section": "Guildes"}
+  ],
+  "calculs": [
+    {"id": "tresor", "libelle": "Points du trésor", "valeur": {"quotient": ["pieces", 3]}},
+    {"id": "science", "libelle": "Points de science", "valeur": {"somme": [{"produit": ["compas", "compas"]}, {"produit": ["roues", "roues"]}, {"produit": ["tablettes", "tablettes"]}, {"produit": [7, {"min": ["compas", "roues", "tablettes"]}]}]}}
+  ],
+  "score": {"somme": ["merveille", "tresor", "conflits", "bleues", "jaunes", "science", "violettes"]},
+  "source": {"titre": "Livret 7 Wonders, édition 2020, Repos Production", "url": "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders/en/sev-en02-rules-1716388903zBEZx.pdf", "consulteLe": "2026-12-25", "remarque": "Livret anglais de l'éditeur. Le livret français de cette édition n'a pas été trouvé."},
+  "remarques": ["Le décompte est le même que dans la première édition.", "Égalité : le plus gros trésor l'emporte, puis la victoire est partagée."]
+}

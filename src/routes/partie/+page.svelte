@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { app, ecouterDocuments, local, messages } from '#lib/etat/app.svelte.ts';
 	import { copier, poserAmbiance, rejouerPartie } from '#lib/etat/outils.ts';
+	import { mettreDeCote } from '#lib/etat/secours.ts';
 	import { ambianceDe } from '#lib/jeux/index.ts';
 	import { calculer, type Manche } from '#lib/moteur/calcul.ts';
 	import {
@@ -49,11 +50,12 @@
 		suite && 'participant' in suite ? partie?.participants.find((p) => p.id === suite.participant) : null
 	);
 
+	const idJeu = $derived(partie?.feuille.id);
 	const ambiance = $derived(partie ? ambianceDe(partie.feuille) : etat === 'absente' ? 'table' : null);
 	$effect(() => {
 		if (!ambiance) return;
 		local('ambiance', ambiance);
-		return poserAmbiance(ambiance);
+		return poserAmbiance(ambiance, idJeu);
 	});
 
 	const id = () => new URL(location.href).searchParams.get('id') ?? '';
@@ -69,9 +71,11 @@
 	/* Les écritures se suivent, dans l'ordre, sans bloquer l'écran. */
 	let file: Promise<unknown> = Promise.resolve();
 	function garder(p: Partie) {
+		const retirer = mettreDeCote(p);
 		file = file
 			.then(async () => {
 				await (await app.depot()).enregistrer('partie', p);
+				retirer();
 				echec = false;
 			})
 			.catch((e) => {
@@ -351,7 +355,13 @@
 	.tete .btn {
 		color: var(--encre);
 	}
+	/* Les lettres évidées du western se brouillent en petit. */
+	:global([data-ambiance='rails']) h1 {
+		font-family: var(--titre);
+	}
 	h1 {
+		font-family: var(--lettres);
+		font-synthesis: none;
 		font-size: 1.25rem;
 		overflow: hidden;
 		text-overflow: ellipsis;

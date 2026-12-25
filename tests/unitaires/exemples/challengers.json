@@ -1,0 +1,100 @@
+[
+	{
+		"nom": "la finale va au deuxième, malgré moins de fans",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fans": 10,
+					"fans-trophees": 12,
+					"trophees": 4,
+					"finale": true
+				}
+			},
+			"B": {
+				"0": {
+					"fans": 8,
+					"fans-trophees": 16,
+					"trophees": 5
+				}
+			},
+			"C": {
+				"0": {
+					"fans": 14,
+					"fans-trophees": 8,
+					"trophees": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 24,
+			"C": 22
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "à deux, sans finale, le plus de fans gagne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fans": 9,
+					"fans-trophees": 16
+				}
+			},
+			"B": {
+				"0": {
+					"fans": 12,
+					"fans-trophees": 18
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité de fans et de trophées avant la finale",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fans": 10,
+					"fans-trophees": 10,
+					"trophees": 3,
+					"manche-trophee": 6
+				}
+			},
+			"B": {
+				"0": {
+					"fans": 8,
+					"fans-trophees": 12,
+					"trophees": 3,
+					"manche-trophee": 7
+				}
+			},
+			"C": {
+				"0": {
+					"fans": 20,
+					"fans-trophees": 0,
+					"trophees": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20,
+			"C": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

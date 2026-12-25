@@ -1,0 +1,72 @@
+[
+	{
+		"nom": "Trieste reliée, contrats et trois investisseurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 200,
+					"marchandises": 4,
+					"cles": 230,
+					"metropoles": 3,
+					"contrats": 300,
+					"contrats-manques": 100,
+					"liaisons-payees": 2,
+					"investisseurs": 3
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 150,
+					"marchandises": 0,
+					"cles": 0,
+					"metropoles": 1,
+					"liaisons-recues": 2,
+					"investisseurs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 483,
+			"B": 200
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "dix investisseurs, douze investisseurs et solde négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 500,
+					"metropoles": 4,
+					"investisseurs": 10
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 500,
+					"metropoles": 0,
+					"investisseurs": 12
+				}
+			},
+			"C": {
+				"0": {
+					"argent": 100,
+					"contrats-manques": 150,
+					"investisseurs": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": -100,
+			"C": -50
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

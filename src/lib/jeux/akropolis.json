@@ -1,0 +1,243 @@
+{
+	"format": 1,
+	"id": "akropolis",
+	"version": 1,
+	"nom": "Akropolis",
+	"symbole": "temple",
+	"ambiance": "antiquite",
+	"motsCles": [
+		"gigamic",
+		"jules messaud",
+		"tuiles",
+		"cité",
+		"grèce",
+		"architecte"
+	],
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pierres",
+			"valeur": "pierres",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "habitations",
+			"type": "nombre",
+			"libelle": "Habitations, valeur",
+			"min": 0,
+			"max": 99,
+			"section": "Habitations",
+			"aide": "Plus grand groupe seulement : chaque quartier vaut son niveau"
+		},
+		{
+			"id": "habitations-etoiles",
+			"type": "compteur",
+			"libelle": "Habitations, étoiles",
+			"unite": "une étoile",
+			"min": 0,
+			"max": 20,
+			"section": "Habitations",
+			"aide": "Total des étoiles visibles sur les places de ce type"
+		},
+		{
+			"id": "marches",
+			"type": "nombre",
+			"libelle": "Marchés, valeur",
+			"min": 0,
+			"max": 99,
+			"section": "Marchés",
+			"aide": "Ceux sans autre marché adjacent : chaque quartier vaut son niveau"
+		},
+		{
+			"id": "marches-etoiles",
+			"type": "compteur",
+			"libelle": "Marchés, étoiles",
+			"unite": "une étoile",
+			"min": 0,
+			"max": 20,
+			"section": "Marchés",
+			"aide": "Total des étoiles visibles sur les places de ce type"
+		},
+		{
+			"id": "casernes",
+			"type": "nombre",
+			"libelle": "Casernes, valeur",
+			"min": 0,
+			"max": 99,
+			"section": "Casernes",
+			"aide": "Celles en bordure de la cité : chaque quartier vaut son niveau"
+		},
+		{
+			"id": "casernes-etoiles",
+			"type": "compteur",
+			"libelle": "Casernes, étoiles",
+			"unite": "une étoile",
+			"min": 0,
+			"max": 20,
+			"section": "Casernes",
+			"aide": "Total des étoiles visibles sur les places de ce type"
+		},
+		{
+			"id": "temples",
+			"type": "nombre",
+			"libelle": "Temples, valeur",
+			"min": 0,
+			"max": 99,
+			"section": "Temples",
+			"aide": "Ceux entièrement entourés : chaque quartier vaut son niveau"
+		},
+		{
+			"id": "temples-etoiles",
+			"type": "compteur",
+			"libelle": "Temples, étoiles",
+			"unite": "une étoile",
+			"min": 0,
+			"max": 20,
+			"section": "Temples",
+			"aide": "Total des étoiles visibles sur les places de ce type"
+		},
+		{
+			"id": "jardins",
+			"type": "nombre",
+			"libelle": "Jardins, valeur",
+			"min": 0,
+			"max": 99,
+			"section": "Jardins",
+			"aide": "Tous, sans condition : chaque quartier vaut son niveau"
+		},
+		{
+			"id": "jardins-etoiles",
+			"type": "compteur",
+			"libelle": "Jardins, étoiles",
+			"unite": "une étoile",
+			"min": 0,
+			"max": 20,
+			"section": "Jardins",
+			"aide": "Total des étoiles visibles sur les places de ce type"
+		},
+		{
+			"id": "pierres",
+			"type": "compteur",
+			"libelle": "Pierres",
+			"unite": "une pierre",
+			"min": 0,
+			"max": 40,
+			"section": "Réserve",
+			"aide": "1 point par pierre, 5 avec la statue d'Athéna"
+		},
+		{
+			"id": "athena",
+			"type": "case",
+			"libelle": "Statue d'Athéna terminée",
+			"points": 1,
+			"section": "Extension Athena",
+			"facultatif": true,
+			"aide": "Chaque pierre vaut alors 5 points au lieu de 1"
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-habitations",
+			"libelle": "Habitations",
+			"valeur": {
+				"produit": [
+					"habitations",
+					"habitations-etoiles"
+				]
+			}
+		},
+		{
+			"id": "points-marches",
+			"libelle": "Marchés",
+			"valeur": {
+				"produit": [
+					"marches",
+					"marches-etoiles"
+				]
+			}
+		},
+		{
+			"id": "points-casernes",
+			"libelle": "Casernes",
+			"valeur": {
+				"produit": [
+					"casernes",
+					"casernes-etoiles"
+				]
+			}
+		},
+		{
+			"id": "points-temples",
+			"libelle": "Temples",
+			"valeur": {
+				"produit": [
+					"temples",
+					"temples-etoiles"
+				]
+			}
+		},
+		{
+			"id": "points-jardins",
+			"libelle": "Jardins",
+			"valeur": {
+				"produit": [
+					"jardins",
+					"jardins-etoiles"
+				]
+			}
+		},
+		{
+			"id": "points-pierres",
+			"libelle": "Points des pierres",
+			"valeur": {
+				"produit": [
+					"pierres",
+					{
+						"somme": [
+							1,
+							{
+								"produit": [
+									4,
+									{
+										"siVide": [
+											"athena",
+											0
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-habitations",
+			"points-marches",
+			"points-casernes",
+			"points-temples",
+			"points-jardins",
+			"points-pierres"
+		]
+	},
+	"source": {
+		"titre": "Règle du jeu Akropolis, Gigamic",
+		"url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=297",
+		"consulteLe": "2026-12-25"
+	},
+	"remarques": [
+		"Avec les variantes, doublez la valeur des quartiers concernés avant de la saisir.",
+		"Égalité : le plus de pierres ; au-delà, le livret ne dit rien et la victoire est partagée ici.",
+		"L'extension Athena suit la règle Gigamic de 2024 : seule la valeur des pierres change au décompte."
+	]
+}

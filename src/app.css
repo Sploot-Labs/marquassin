@@ -59,6 +59,18 @@ body {
 	mask: var(--motif) 50% 0 / var(--motif-taille);
 	pointer-events: none;
 }
+/* Au pied de l'écran, le paysage du jeu, dans la même teinte que le motif. */
+[data-ambiance] body::after {
+	content: '';
+	position: fixed;
+	/* Au-dessus de la barre du bas. */
+	inset: auto 0 calc(var(--barre) + env(safe-area-inset-bottom));
+	z-index: -1;
+	height: min(22vh, 11rem);
+	background: var(--tapis-creux);
+	mask: var(--scene) 50% 100% / auto 100% repeat-x;
+	pointer-events: none;
+}
 /* L'ardoise : cadre et motif suivent l'ambiance, les lettres restent à la craie. */
 .ardoise {
 	position: relative;
@@ -360,6 +372,7 @@ details.papier[open] {
 }
 @media (prefers-contrast: more), (forced-colors: active), print {
 	body::before,
+	body::after,
 	.ardoise::before {
 		display: none;
 	}

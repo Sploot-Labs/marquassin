@@ -1,45 +1,36 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import exemples from './exemples.json' with { type: 'json' };
-import { avec, jeu, partie, participants } from './aides.ts';
+import { avec, exemples, jeu, jouerExemple, partie, participants } from './aides.ts';
 import { calculer } from '../../src/lib/moteur/calcul.ts';
 import { lireFeuille } from '../../src/lib/moteur/schema.ts';
+import { phraseResultat } from '../../src/lib/moteur/textes.ts';
 import { creerPartie, suivant } from '../../src/lib/moteur/partie.ts';
 import type { Expr, Feuille, Valeur } from '../../src/lib/moteur/types.ts';
 
-interface Exemple {
-	nom: string;
-	manches: number;
-	saisies: Record<string, Record<string, Record<string, Valeur>>>;
-	totaux: Record<string, number | null>;
-	gagnants?: string[];
-}
-
 describe('exemples de chaque jeu', () => {
-	for (const [id, cas] of Object.entries(exemples as unknown as Record<string, Exemple[]>))
+	for (const [id, cas] of Object.entries(exemples()))
 		for (const ex of cas)
 			it(`${id} : ${ex.nom}`, () => {
-				let p = { ...partie(id, ...Object.keys(ex.saisies)), manches: ex.manches };
-				for (const [qui, manches] of Object.entries(ex.saisies))
-					for (const [m, champs] of Object.entries(manches))
-						for (const [c, v] of Object.entries(champs)) p = avec(p, [Number(m), qui, c, v]);
-				const r = calculer(p);
-				expect(Object.fromEntries(r.participants.map((x) => [x.participant.id, x.total]))).toEqual(
-					ex.totaux
-				);
-				if (ex.gagnants)
-					expect(r.participants.filter((x) => x.gagnant).map((x) => x.participant.id)).toEqual(
-						ex.gagnants
-					);
+				const r = jouerExemple(id, ex);
+				expect(r.totaux).toEqual(ex.totaux);
+				if (ex.gagnants) expect(r.gagnants).toEqual(ex.gagnants);
 			});
+	it('une victoire désignée passe devant les points et clôt la partie', () => {
+		const p = avec(partie('7-wonders-duel', 'Zoé', 'Max'), [0, 'Zoé', 'bleues', 30], [0, 'Max', 'militaire-immediate', true]);
+		const r = calculer(p);
+		expect(r.finAtteinte).toBe(true);
+		expect(r.casesVides).toBe(0);
+		expect(r.classement[0]?.participant.nom).toBe('Max');
+		expect(phraseResultat(p, r)).toBe('Victoire de Max : suprématie militaire.');
+	});
 	it('tous les fichiers de jeu sont valides et ont un exemple', () => {
 		const ids = readdirSync(join(import.meta.dirname, '../../src/lib/jeux'))
 			.filter((f) => f.endsWith('.json'))
 			.map((f) => f.slice(0, -5));
 		for (const id of ids) {
 			expect(lireFeuille(jeu(id)), id).toMatchObject({ ok: true });
-			expect(Object.keys(exemples)).toContain(id);
+			expect(exemples()[id]?.length, id).toBeGreaterThan(0);
 		}
 	});
 });

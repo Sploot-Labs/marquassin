@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "id": "not-alone",
+  "version": 1,
+  "nom": "Not Alone",
+  "symbole": "patte",
+  "ambiance": "galaxie",
+  "motsCles": ["cartes","un contre tous","créature","traqués","sanctuary","artemia","geek attitude games"],
+  "joueurs": {"min":2,"max":7},
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"facultatif":true,"aide":"À cocher pour la Créature seule, ou pour chaque Traqué"}
+  ],
+  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
+  "source": {"titre":"Règles Not Alone, Geek Attitude Games, 2016","url":"https://www.play-in.com/pdf/rules_games/not_alone_regles_fr.pdf","consulteLe":"2026-12-25","remarque":"Copie du livret hébergée par une boutique, comme celle de l'extension Sanctuary."},
+  "remarques": [
+    "La Créature gagne si le pion Assimilation arrive en premier, les Traqués si c'est le pion Secours.",
+    "Avec Sanctuary, les Traqués gagnent aussi quand le pion Défense atteint la dernière case."
+  ]
+}

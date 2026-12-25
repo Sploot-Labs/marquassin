@@ -1,0 +1,29 @@
+[
+	{
+		"nom": "seul l'argent compte",
+		"manches": 1,
+		"saisies": { "A": { "0": { "argent": 74 } }, "B": { "0": { "argent": 81, "cartes": 5 } } },
+		"totaux": { "A": 74, "B": 81 },
+		"gagnants": ["B"]
+	},
+	{
+		"nom": "égalité départagée au nombre de cartes",
+		"manches": 1,
+		"saisies": {
+			"A": { "0": { "argent": 60, "cartes": 9, "ressources": 0 } },
+			"B": { "0": { "argent": 60, "cartes": 8, "ressources": 7 } }
+		},
+		"totaux": { "A": 60, "B": 60 },
+		"gagnants": ["A"]
+	},
+	{
+		"nom": "argent et cartes à égalité, départage aux ressources",
+		"manches": 1,
+		"saisies": {
+			"A": { "0": { "argent": 60, "cartes": 8, "ressources": 2 } },
+			"B": { "0": { "argent": 60, "cartes": 8, "ressources": 3 } }
+		},
+		"totaux": { "A": 60, "B": 60 },
+		"gagnants": ["B"]
+	}
+]

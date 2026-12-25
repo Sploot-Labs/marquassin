@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "id": "suburbia",
+  "version": 1,
+  "nom": "Suburbia (2e édition)",
+  "symbole": "immeuble",
+  "ambiance": "metropole",
+  "motsCles": ["ville", "tuiles", "lucky duck", "bezier", "quartier"],
+  "joueurs": {"min": 1, "max": 4},
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [{"libelle": "Réputation", "valeur": "reputation", "sens": "plus-haut"}, {"libelle": "Revenu", "valeur": "revenu", "sens": "plus-haut"}, {"libelle": "Argent non converti", "valeur": {"difference": ["argent", {"produit": [5, "conversion"]}]}, "sens": "plus-haut"}],
+  "champs": [
+    {"id": "population", "type": "nombre", "libelle": "Population", "min": 0, "max": 300, "aide": "Position sur le plateau Population, avant les objectifs"},
+    {"id": "objectifs", "type": "nombre", "libelle": "Objectifs", "min": 0, "max": 120, "aide": "Bonus des objectifs publics et du vôtre, sans égalité", "raccourcis": [10, 15, 20]},
+    {"id": "argent", "type": "nombre", "libelle": "Argent restant", "min": 0, "max": 300, "aide": "1 habitant pour 5 $, le reste sert à départager"},
+    {"id": "reputation", "type": "nombre", "libelle": "Réputation", "min": -5, "max": 15, "aide": "Sert seulement à départager une égalité", "section": "Départage", "facultatif": true},
+    {"id": "revenu", "type": "nombre", "libelle": "Revenu", "min": -5, "max": 15, "aide": "Sert seulement à départager une égalité", "section": "Départage", "facultatif": true}
+  ],
+  "calculs": [
+    {"id": "conversion", "libelle": "Argent converti", "valeur": {"quotient": ["argent", 5]}}
+  ],
+  "score": {"somme": ["population", "objectifs", "conversion"]},
+  "source": {"titre": "Livret Suburbia, deuxième édition, Bezier Games", "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/SUB2_online_Rules_Reference_2.3.1.pdf", "consulteLe": "2026-12-25", "remarque": "Livret anglais de l'éditeur d'origine. Le livret français de Lucky Duck Games n'a pas été trouvé, les termes peuvent différer un peu."},
+  "remarques": ["Les objectifs se comptent avant la conversion de l'argent, et une égalité sur un objectif ne rapporte rien.", "Les lignes rouges sont ignorées pendant le décompte final.", "Si l'égalité persiste après les trois critères, le livret propose de rejouer : la victoire est partagée ici."]
+}

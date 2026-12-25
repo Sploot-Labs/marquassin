@@ -1,0 +1,114 @@
+[
+	{
+		"nom": "ferme moyenne et ferme en échec",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"champs": 5,
+					"paturages": 3,
+					"cereales": 5,
+					"legumes": 2,
+					"moutons": 7,
+					"sangliers": 2,
+					"boeufs": 1,
+					"cases-vides": 2,
+					"etables": 3,
+					"maison": 4,
+					"personnes": 4,
+					"cartes": 6,
+					"mendicite": 1
+				}
+			},
+			"B": {
+				"0": {
+					"champs": 1,
+					"paturages": 0,
+					"cereales": 0,
+					"legumes": 0,
+					"moutons": 0,
+					"sangliers": 0,
+					"boeufs": 0,
+					"cases-vides": 8,
+					"etables": 0,
+					"maison": 0,
+					"personnes": 2,
+					"cartes": 0,
+					"mendicite": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": -21
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "plafonds, seuils et égalité départagée aux ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"champs": 8,
+					"paturages": 6,
+					"cereales": 8,
+					"legumes": 5,
+					"moutons": 8,
+					"sangliers": 7,
+					"boeufs": 6,
+					"cases-vides": 0,
+					"etables": 4,
+					"maison": 10,
+					"personnes": 5,
+					"cartes": 0,
+					"ressources": 3
+				}
+			},
+			"B": {
+				"0": {
+					"champs": 4,
+					"paturages": 1,
+					"cereales": 6,
+					"legumes": 1,
+					"moutons": 6,
+					"sangliers": 5,
+					"boeufs": 4,
+					"cases-vides": 0,
+					"etables": 1,
+					"maison": 10,
+					"personnes": 5,
+					"cartes": 14,
+					"ressources": 5
+				}
+			},
+			"C": {
+				"0": {
+					"champs": 3,
+					"paturages": 2,
+					"cereales": 1,
+					"legumes": 3,
+					"moutons": 4,
+					"sangliers": 3,
+					"boeufs": 2,
+					"cases-vides": 1,
+					"etables": 0,
+					"maison": 0,
+					"personnes": 3,
+					"cartes": 0,
+					"ressources": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 57,
+			"C": 22
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

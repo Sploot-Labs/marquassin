@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "id": "dog-park",
+  "version": 1,
+  "nom": "Dog Park",
+  "symbole": "patte",
+  "ambiance": "prairie",
+  "motsCles": [
+    "chiens",
+    "promenade",
+    "birdwood games",
+    "lucky duck",
+    "réputation"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Plus haut prix d'expert",
+      "valeur": "meilleur-prix",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "reputation",
+      "type": "nombre",
+      "libelle": "Réputation sur la piste",
+      "min": 0,
+      "max": 120,
+      "aide": "À la fin de la manche 4"
+    },
+    {
+      "id": "chiens",
+      "type": "nombre",
+      "libelle": "Chiens à décompte final",
+      "min": 0,
+      "max": 80,
+      "aide": "Points de leurs capacités, ressources attribuées comprises"
+    },
+    {
+      "id": "experts",
+      "type": "nombre",
+      "libelle": "Prix d'expert",
+      "min": 0,
+      "max": 32,
+      "aide": "Somme des prix remportés ; ex aequo, chacun marque tous les points"
+    },
+    {
+      "id": "objectif",
+      "type": "choix",
+      "libelle": "Carte objectif",
+      "options": [
+        {
+          "valeur": 0,
+          "libelle": "Manqué"
+        },
+        {
+          "valeur": 3,
+          "libelle": "Standard"
+        },
+        {
+          "valeur": 7,
+          "libelle": "Expérimenté"
+        }
+      ],
+      "aide": "3 ou 7 points si elle est accomplie"
+    },
+    {
+      "id": "ressources",
+      "type": "compteur",
+      "libelle": "Ressources restantes",
+      "unite": "une ressource",
+      "min": 0,
+      "max": 100,
+      "aide": "Sans celles posées sur les chiens ; 1 point pour 5"
+    },
+    {
+      "id": "meilleur-prix",
+      "type": "compteur",
+      "libelle": "Plus haut prix d'expert",
+      "unite": "un prix",
+      "valeurs": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "facultatif": true,
+      "aide": "Utile en cas d'égalité seulement"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "points-ressources",
+      "libelle": "Points des ressources",
+      "valeur": {
+        "quotient": [
+          "ressources",
+          5
+        ]
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "reputation",
+      "chiens",
+      "experts",
+      "objectif",
+      "points-ressources"
+    ]
+  },
+  "source": {
+    "titre": "Dog Park Rule Book, Birdwood Games",
+    "url": "https://cdn.shopify.com/s/files/1/0555/7590/4290/files/Dog_Park_Rule_Book_-_Full_3_expansion.pdf",
+    "consulteLe": "2026-12-25",
+    "remarque": "Livret anglais de l'éditeur : la version française de Lucky Duck Games n'a pas été trouvée en ligne, ses termes peuvent différer."
+  },
+  "remarques": [
+    "À 2 joueurs, un prix d'expert remporté seul par le promeneur automatique ne rapporte rien à personne.",
+    "Égalité : le prix d'expert de plus grande valeur l'emporte, puis la victoire est partagée.",
+    "En solo, la partie est perdue si l'objectif solo est manqué ; laissez alors la carte objectif sur « Manqué », elle ne vaut pas de points."
+  ]
+}
