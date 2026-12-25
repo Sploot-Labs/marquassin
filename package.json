@@ -36,6 +36,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@simplewebauthn/browser": "^14.2.0",
     "@simplewebauthn/server": "^14.2.1",
     "valibot": "^1.6.0"
