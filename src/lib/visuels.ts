@@ -16,6 +16,10 @@ export function visuelDe(jeu: string) {
 	};
 }
 
+const fonds = import.meta.glob<string>('../visuels/*-fond.webp', { eager: true, query: '?url', import: 'default' });
+/** Illustration de la boîte, pour le bandeau des feuilles imprimées. */
+export const fondDe = (jeu: string): string | undefined => fonds[`../visuels/${jeu}-fond.webp`];
+
 /** Prévient si une image manque, hors ligne par exemple. Pas d'attribut onerror : la politique de sécurité le refuse. */
 export const siAbsente = (faire: () => void) => (img: HTMLImageElement) => {
 	if (img.complete && !img.naturalWidth && img.loading !== 'lazy') faire();

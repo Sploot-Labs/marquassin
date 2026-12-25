@@ -193,6 +193,7 @@ test('exporter puis importer sur un autre appareil, et CSV', async ({ page, brow
 
 test('imprimer une feuille vierge et une partie', async ({ page }) => {
 	await page.goto('imprimer/?jeu=skyjo');
+	await page.getByLabel('Papier').selectOption('A4');
 	await page.getByLabel('Joueurs').selectOption('8');
 	await expect(page.locator('.feuille thead th')).toHaveCount(9);
 	await expect(page.getByLabel('Orientation')).toHaveValue('landscape');
@@ -249,4 +250,21 @@ test('une couverture absente laisse place à la vignette', async ({ page }) => {
 	await page.route(/-couverture\.[^/]*webp$/, (r) => r.abort());
 	await page.goto('');
 	await expect(page.locator('.jeux img').first()).toHaveAttribute('src', /-vignette\./);
+});
+
+test('imprimer une feuille à la taille de la boîte', async ({ page }) => {
+	await page.goto('imprimer/?jeu=small-world');
+	const fiches = page.locator('.fiche');
+	await expect(fiches).toHaveCount(4);
+	await expect(page.getByRole('status').filter({ hasText: 'par page A4' })).toBeVisible();
+	await sansDebordement(page);
+	/* Une boîte plus petite donne une feuille plus petite. */
+	await page.getByLabel('Longueur, en mm').fill('120');
+	await page.getByLabel('Largeur, en mm').fill('90');
+	await page.emulateMedia({ media: 'print' });
+	const taille = await fiches.first().evaluate((f) => [f.clientWidth, f.clientHeight].map((v) => v / 3.7796).sort((a, b) => b - a));
+	expect(taille[0]).toBeLessThan(120);
+	expect(taille[1]).toBeLessThan(90);
+	const pdf = await page.pdf({ preferCSSPageSize: true });
+	expect(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
 });

@@ -2,6 +2,9 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { app } from '#lib/etat/app.svelte.ts';
+	import boites from '#lib/boites.json';
+	import FeuilleBoite from '#lib/composants/FeuilleBoite.svelte';
+	import { consigne, contenuDe, planifier } from '#lib/impression.ts';
 	import { chargerFeuille, ecrireDate } from '#lib/etat/outils.ts';
 	import { catalogue } from '#lib/jeux/index.ts';
 	import { aUneFinale, calculer, champsDe, type Manche } from '#lib/moteur/calcul.ts';
@@ -15,11 +18,26 @@
 	let jeu = $state('pixies');
 	let joueurs = $state(4);
 	let manches = $state(10);
-	let papier = $state<'A4' | 'A5'>('A4');
+	let choix = $state<'boite' | 'A4' | 'A5'>('boite');
+	/** Une partie jouée s'imprime en page entière ; une feuille vierge se range dans la boîte. */
+	const enBoite = $derived(!partie && choix === 'boite');
+	const papier = $derived(choix === 'A5' ? 'A5' : 'A4');
+	let longueur = $state<number | null>(null);
+	let largeur = $state<number | null>(null);
+	let sobre = $state(false);
+	let cadre = $state(0);
 	/** Sans choix explicite, l'orientation suit le nombre de colonnes. */
 	let sensChoisi = $state<'portrait' | 'landscape' | null>(null);
 	const sens = $derived(sensChoisi ?? ((partie ? partie.participants.length : joueurs) > 5 ? 'landscape' : 'portrait'));
 	let erreur = $state('');
+
+	const boiteDe = (id: string) =>
+		Object.hasOwn(boites, id) ? (boites as Record<string, { mm: number[] | null; sur: boolean }>)[id] : undefined;
+	const boite = $derived(feuille && boiteDe(feuille.id));
+	/** Sans dimensions, la page A4 se range telle quelle. */
+	const mesure = $derived(longueur !== null && largeur !== null && longueur >= 40 && largeur >= 40);
+	const contenu = $derived(feuille && contenuDe(feuille, joueurs));
+	const plan = $derived(enBoite && contenu ? planifier(contenu, mesure ? [longueur!, largeur!] : [400, 400]) : null);
 
 	async function choisir(id: string) {
 		erreur = '';
@@ -29,7 +47,9 @@
 			return;
 		}
 		feuille = f;
-		joueurs = Math.min(Math.max(joueurs, f.mode === 'cooperatif' ? 1 : f.joueurs.min), f.joueurs.max);
+		joueurs = f.mode === 'equipes' ? 2 : f.mode === 'cooperatif' ? 5 : Math.min(8, f.joueurs.max);
+		const b = boiteDe(f.id);
+		[longueur, largeur] = b?.mm ? [b.mm[0]!, b.mm[1]!] : [null, null];
 	}
 	onMount(async () => {
 		const q = page.url.searchParams;
@@ -51,7 +71,11 @@
 	/* Le format de page ne se règle qu'avec @page, jamais par un style de bloc. */
 	$effect(() => {
 		const regle = new CSSStyleSheet();
-		regle.replaceSync(`@page { size: ${papier} ${sens}; margin: ${papier === 'A4' ? 12 : 8}mm; }`);
+		regle.replaceSync(
+			enBoite
+				? `@page { size: A4 ${plan && plan.page[0] > plan.page[1] ? 'landscape' : 'portrait'}; margin: 0; }`
+				: `@page { size: ${papier} ${sens}; margin: ${papier === 'A4' ? 12 : 8}mm; }`
+		);
 		document.adoptedStyleSheets = [...document.adoptedStyleSheets, regle];
 		return () => {
 			document.adoptedStyleSheets = document.adoptedStyleSheets.filter((x) => x !== regle);
@@ -86,13 +110,13 @@
 					{#each [...catalogue, ...perso] as j (j.id)}<option value={j.id}>{j.nom}</option>{/each}
 				</select>
 			</div>
-			<div class="champ">
-				<label for="joueurs">{feuille?.mode === 'equipes' ? 'Équipes' : 'Joueurs'}</label>
+			{#if !(enBoite && feuille?.mode === 'cooperatif' && feuille.manches !== 1)}<div class="champ">
+				<label for="joueurs">{feuille?.mode === 'equipes' ? 'Équipes' : feuille?.mode === 'cooperatif' ? 'Parties' : 'Joueurs'}</label>
 				<select id="joueurs" bind:value={joueurs}>
-					{#each { length: feuille?.joueurs.max ?? 8 }, i}<option value={i + 1}>{i + 1}</option>{/each}
+					{#each { length: feuille?.mode === 'cooperatif' ? 8 : (feuille?.joueurs.max ?? 8) }, i}<option value={i + 1}>{i + 1}</option>{/each}
 				</select>
-			</div>
-			{#if feuille?.manches === null}
+			</div>{/if}
+			{#if feuille?.manches === null && !enBoite}
 				<div class="champ">
 					<label for="manches">Manches</label>
 					<select id="manches" bind:value={manches}>{#each [5, 10, 15, 20] as n (n)}<option value={n}>{n}</option>{/each}</select>
@@ -101,16 +125,37 @@
 		{/if}
 		<div class="champ">
 			<label for="papier">Papier</label>
-			<select id="papier" bind:value={papier}><option>A4</option><option>A5</option></select>
+			<select id="papier" bind:value={() => (partie ? papier : choix), (v) => (choix = v)}>
+				{#if !partie}<option value="boite">Boîte du jeu</option>{/if}
+				<option>A4</option><option>A5</option>
+			</select>
 		</div>
-		<div class="champ">
+		{#if enBoite}
+			<div class="champ">
+				<label for="longueur">Longueur, en mm</label>
+				<input id="longueur" type="number" inputmode="numeric" min="40" max="700" bind:value={longueur} />
+			</div>
+			<div class="champ">
+				<label for="largeur">Largeur, en mm</label>
+				<input id="largeur" type="number" inputmode="numeric" min="40" max="700" bind:value={largeur} />
+			</div>
+		{:else}<div class="champ">
 			<label for="sens">Orientation</label>
 			<select id="sens" bind:value={() => sens, (v) => (sensChoisi = v)}><option value="portrait">Portrait</option><option value="landscape">Paysage</option></select>
-		</div>
+		</div>{/if}
 	</div>
+	{#if enBoite}
+		<label class="coche"><input type="checkbox" bind:checked={sobre} /> Économiser l'encre, sans illustration</label>
+		<div role="status">
+			{#if plan}<p>{consigne(plan)}</p>
+			{:else if feuille}<p>Cette boîte est trop petite pour autant de colonnes. Choisissez moins de joueurs, ou le papier A4.</p>{/if}
+			{#if feuille && !mesure}<p>Mesurez l'extérieur de votre boîte et indiquez sa longueur et sa largeur : la feuille prendra sa taille.</p>
+			{:else if boite && !boite.sur}<p>Les dimensions de cette boîte sont à vérifier : mesurez la vôtre avant de couper.</p>{/if}
+		</div>
+	{/if}
 	<div class="rang">
-		<button class="btn principal" type="button" disabled={!feuille} onclick={() => print()}>Imprimer</button>
-		<p class="discret">Pour un fichier PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p>
+		<button class="btn principal" type="button" disabled={!feuille || (enBoite && !plan)} onclick={() => print()}>Imprimer</button>
+		<p class="discret">Pour un fichier PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.{enBoite ? " Gardez l'échelle à 100 %." : ''}</p>
 	</div>
 	<h2>Aperçu</h2>
 </div>
@@ -118,8 +163,15 @@
 {#if feuille}
 	{const f = $derived(feuille)}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div class="apercu" role="region" aria-label="Aperçu de la feuille" tabindex="0">
-		<article class="feuille" data-papier={papier} data-sens={sens}>
+	<div class="apercu" role="region" aria-label="Aperçu de la feuille" tabindex="0" bind:clientWidth={cadre}>
+		{#if enBoite}
+			{#if plan && contenu}
+				<!-- Réduit à la largeur de l'écran ; le papier garde la vraie taille. -->
+				<div class="echelle" style:zoom={cadre ? Math.min(1, (cadre - 24) / (plan.page[0] * 3.7796)) : 1}>
+					<FeuilleBoite feuille={f} {contenu} {plan} {sobre} />
+				</div>
+			{/if}
+		{:else}<article class="feuille" data-papier={papier} data-sens={sens}>
 			<div class="entete">
 				<p class="titre">{f.nom}</p>
 				<p>{partie ? ecrireDate(partie.termineeLe ?? partie.creeLe) : 'Date :'}</p>
@@ -179,7 +231,7 @@
 					{#each f.remarques ?? [] as x (x)}<p>{x}</p>{/each}
 				</div>
 			{/if}
-		</article>
+		</article>{/if}
 	</div>
 {/if}
 
@@ -299,7 +351,16 @@
 	.pied p {
 		max-width: none;
 	}
+	.coche {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 2.75rem;
+	}
 	@media print {
+		.echelle {
+			zoom: 1 !important;
+		}
 		.reglages {
 			display: none;
 		}

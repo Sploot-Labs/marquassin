@@ -47,6 +47,12 @@ Pour changer un visuel, `python -I outils/visuels.py <dossier>` lit un sous-doss
 
 Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les fonds disparaissent à l'impression et quand l'appareil demande un contraste renforcé.
 
+## Feuilles imprimées
+
+L'écran « Imprimer » propose une feuille vierge à la taille de la boîte du jeu. Les dimensions extérieures sont dans `src/lib/boites.json`, avec leur source ; `sur: false` signale celles à mesurer soi-même, et l'écran permet de les corriger. `src/lib/impression.ts` retire l'épaisseur des parois, puis cherche la feuille la plus simple à préparer : à plat plutôt que pliée, une page A4 entière plutôt qu'une découpe, plusieurs exemplaires par page quand il faut couper.
+
+Après `npm run build`, `node outils/pdf.ts feuilles-pdf` écrit un PDF par jeu et signale tout texte qui sort de sa feuille. Imprimez à 100 %, sans « ajuster à la page ».
+
 ## Jeux fournis
 
 Le décompte a été vérifié dans les livrets, dont l'adresse figure dans chaque fichier et sous « À savoir sur ce décompte ».
@@ -121,6 +127,6 @@ Aucun audit d'accessibilité n'a eu lieu, et la page Accessibilité du site le d
 - [ ] Installation sur l'écran d'accueil, puis usage en mode avion.
 - [ ] Écran maintenu allumé pendant une partie.
 - [ ] Clé d'accès réelle : création, connexion depuis un second appareil, code de secours.
-- [ ] Impression A4 et A5 sur papier, une feuille vierge et une partie finie.
+- [ ] Impression sur papier : A4, A5, une partie finie, et une feuille à la taille d'une boîte, coupée puis rangée dedans.
 - [ ] Contraste élevé de Windows.
 - [ ] Une vraie soirée à 4 joueurs ou plus, avec le téléphone qui circule.
