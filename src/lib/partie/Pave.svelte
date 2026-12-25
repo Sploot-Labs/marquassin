@@ -75,7 +75,7 @@
 	{#if raccourcis.length}
 		<div class="raccourcis">
 			{#each raccourcis as r (r)}
-				<button class="btn chiffres" type="button" aria-label="Ajouter {r} à {nom}" onclick={() => ajouter(r)}
+				<button class="btn chiffres" type="button" aria-label="+{r} à {nom}" onclick={() => ajouter(r)}
 					>+{ecrireNombre(r)}</button
 				>
 			{/each}

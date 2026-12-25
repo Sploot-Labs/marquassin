@@ -16,7 +16,9 @@
 	let joueurs = $state(4);
 	let manches = $state(10);
 	let papier = $state<'A4' | 'A5'>('A4');
-	let sens = $state<'portrait' | 'landscape'>('portrait');
+	/** Sans choix explicite, l'orientation suit le nombre de colonnes. */
+	let sensChoisi = $state<'portrait' | 'landscape' | null>(null);
+	const sens = $derived(sensChoisi ?? ((partie ? partie.participants.length : joueurs) > 5 ? 'landscape' : 'portrait'));
 	let erreur = $state('');
 
 	async function choisir(id: string) {
@@ -28,7 +30,6 @@
 		}
 		feuille = f;
 		joueurs = Math.min(Math.max(joueurs, f.mode === 'cooperatif' ? 1 : f.joueurs.min), f.joueurs.max);
-		sens = joueurs > 5 ? 'landscape' : 'portrait';
 	}
 	onMount(async () => {
 		const q = page.url.searchParams;
@@ -39,7 +40,6 @@
 			partie = await depot.lire('partie', p);
 			if (partie) {
 				feuille = partie.feuille;
-				sens = partie.participants.length > 5 ? 'landscape' : 'portrait';
 				return;
 			}
 			erreur = 'Cette partie est introuvable. Voici une feuille vierge à la place.';
@@ -105,7 +105,7 @@
 		</div>
 		<div class="champ">
 			<label for="sens">Orientation</label>
-			<select id="sens" bind:value={sens}><option value="portrait">Portrait</option><option value="landscape">Paysage</option></select>
+			<select id="sens" bind:value={() => sens, (v) => (sensChoisi = v)}><option value="portrait">Portrait</option><option value="landscape">Paysage</option></select>
 		</div>
 	</div>
 	<div class="rang">

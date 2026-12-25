@@ -158,7 +158,7 @@
 					</div>
 					<div class="compteur" role="group" aria-label="{c.libelle} {de}">
 						{#if vide}
-							<button class="btn chiffres" type="button" aria-label="Noter zéro pour {c.libelle} {de}" onclick={() => saisir(c, 0)}>0</button>
+							<button class="btn chiffres" type="button" aria-label="0, noter zéro pour {c.libelle} {de}" onclick={() => saisir(c, 0)}>0</button>
 						{:else}
 							<button
 								class="btn"
@@ -372,11 +372,15 @@
 	}
 	.compteur {
 		display: grid;
-		grid-template-columns: 3.25rem minmax(2.75rem, auto) 3.25rem;
+		grid-template-columns: minmax(44px, 3.25rem) minmax(0, auto) minmax(44px, 3.25rem);
 		align-items: center;
 		text-align: center;
 	}
+	.compteur .valeur {
+		min-width: min(2.75rem, 100%);
+	}
 	.compteur .btn {
+		min-width: 44px;
 		min-height: 3.25rem;
 		padding: 0;
 		font-size: 1.15rem;
@@ -425,6 +429,13 @@
 		font-weight: 700;
 	}
 	@media (max-width: 20rem) {
+		section {
+			padding-inline: 0.5rem;
+		}
+		.compteur {
+			justify-self: start;
+			max-width: 100%;
+		}
 		.paire,
 		.ligne {
 			grid-template-columns: minmax(0, 1fr);

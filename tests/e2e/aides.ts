@@ -14,8 +14,15 @@ export async function demarrer(page: Page, jeu: string, noms: string[]) {
 export const total = (page: Page) => page.locator('[data-total]');
 export const suivant = (page: Page) => page.locator('.barre .suivant');
 
-/** Laisse le temps à la dernière écriture, puis vérifie qu'elle est faite. */
 export async function sansDebordement(page: Page) {
-	const d = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-	expect(d, 'défilement horizontal de la page').toBeLessThanOrEqual(0);
+	const d = await page.evaluate(() => {
+		const largeur = document.documentElement.clientWidth;
+		if (document.documentElement.scrollWidth <= largeur) return [];
+		/* Nomme les coupables, sauf ce qui défile dans sa propre zone. */
+		return [...document.querySelectorAll<HTMLElement>('body *')]
+			.filter((e) => e.getBoundingClientRect().right > largeur + 0.5 && !e.closest('.defile, .apercu'))
+			.map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)} > ${largeur}`)
+			.slice(0, 6);
+	});
+	expect(d, `défilement horizontal en ${page.viewportSize()?.width} px`).toEqual([]);
 }

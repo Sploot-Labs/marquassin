@@ -32,28 +32,26 @@ const issues = await Promise.allSettled(
 		const page = await c.newPage();
 		page.on('console', (m) => m.type() === 'error' && console.log(p, m.text()));
 		page.on('pageerror', (e) => console.log(p, e));
-		await page.goto('');
-		await voir(page, `${p}1-accueil`);
 		await demarrer(page, 'pixies', ['Zoé', 'Maximilien-Alexandre', 'Lou']);
-		for (const n of [1, 5, 7, 8]) await page.getByRole('checkbox', { name: String(n), exact: true }).check({ force: true });
-		for (let i = 0; i < 12; i++) await page.getByRole('button', { name: 'Ajouter une spirale à Zoé' }).click();
-		await page.getByRole('button', { name: 'Ajouter une croix à Zoé' }).click();
-		for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
-		await voir(page, `${p}2-saisie`);
-		if (p !== 'd') {
-			await page.getByRole('button', { name: 'Tableau' }).click();
-			await voir(page, `${p}3-tableau`);
-			await page.getByRole('button', { name: 'Saisie' }).click();
-		}
+		await page.getByRole('checkbox', { name: '9', exact: true }).click();
+		await page.getByRole('button', { name: 'Options' }).click();
+		await voir(page, `${p}1-options`);
+		await page.keyboard.press('Escape');
 		await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
-		await voir(page, `${p}4-resultat`);
-		await page.goto('');
-		await voir(page, `${p}5-accueil`);
-		await demarrer(page, 'skyjo', ['Ana', 'Bob', 'Cléo', 'Dan', 'Eve', 'Flo', 'Gus']);
-		await page.locator('.pave').getByRole('button', { name: '7' }).click();
-		await voir(page, `${p}6-skyjo`);
-		await demarrer(page, 'yahtzee', ['Ida', 'Jo']);
-		await voir(page, `${p}7-yahtzee`);
+		for (const [n, chemin] of ['', 'historique/', 'statistiques/', 'joueurs/', 'reglages/', 'feuilles/creer/', 'imprimer/?jeu=7-wonders', 'compte/', 'accessibilite/'].entries()) {
+			await page.goto(chemin);
+			await page.waitForTimeout(150);
+			await page.screenshot({ path: `${dossier}/${p}${n + 2}-${chemin.replace(/\W.*/, '') || 'accueil'}.png`, fullPage: true });
+		}
+		if (p === 'd') {
+			await page.goto('imprimer/?jeu=pixies');
+			await page.locator('.feuille tbody').first().waitFor();
+			await page.pdf({ path: `${dossier}/pixies.pdf`, preferCSSPageSize: true });
+			await page.goto('imprimer/?jeu=yahtzee');
+			await page.locator('.feuille tbody').first().waitFor();
+			await page.getByLabel('Papier').selectOption('A5');
+			await page.pdf({ path: `${dossier}/yahtzee-a5.pdf`, preferCSSPageSize: true });
+		}
 	})
 );
 for (const i of issues) if (i.status === 'rejected') console.log(String(i.reason).slice(0, 900));

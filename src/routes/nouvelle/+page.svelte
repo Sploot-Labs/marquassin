@@ -22,19 +22,26 @@
 	let nombreEquipes = $state(2);
 	let zoneErreur = $state<HTMLElement>();
 
+	/** Le bouton peut être touché avant la fin du chargement : il l'attend. */
+	let chargement: Promise<Feuille | null> | undefined;
 	onMount(async () => {
 		const id = page.url.searchParams.get('jeu') ?? 'feuille-libre';
 		try {
-			feuille = await chargerFeuille(id);
+			chargement = chargerFeuille(id);
+			feuille = await chargement;
 			introuvable = !feuille;
 			const depot = await app.depot();
-			joueurs = (await depot.lister('joueur')).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+			const lus = await depot.lister('joueur');
+			/* Un joueur a pu être ajouté pendant la lecture : il reste choisi. */
+			joueurs = [...lus, ...joueurs.filter((j) => !lus.some((x) => x.id === j.id))].sort((a, b) =>
+				a.nom.localeCompare(b.nom, 'fr')
+			);
 			const p = app.partage;
 			ouPartager = p.type === 'groupe' ? p.id : p.type;
 			if (p.type === 'groupe' && !app.groupe(p.id)) ouPartager = app.compte ? 'compte' : 'appareil';
 			if (p.type === 'compte' && !app.compte) ouPartager = 'appareil';
 			const demandes = page.url.searchParams.get('joueurs')?.split(',') ?? [];
-			choisis = demandes.filter((x) => joueurs.some((j) => j.id === x));
+			choisis = [...demandes.filter((x) => joueurs.some((j) => j.id === x) && !choisis.includes(x)), ...choisis];
 		} catch (e) {
 			console.error(e);
 			introuvable = !feuille;
@@ -126,6 +133,7 @@
 	}
 
 	async function commencer() {
+		feuille ??= (await chargement?.catch(() => null)) ?? null;
 		if (!feuille) return;
 		const { min, max } = feuille.joueurs;
 		const n = selection.length;

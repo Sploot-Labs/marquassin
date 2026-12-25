@@ -24,6 +24,7 @@ class Synchro {
 	#actif = false;
 	#minuteur: ReturnType<typeof setTimeout> | undefined;
 	#encours: Promise<void> | null = null;
+	#apres: Promise<void> | null = null;
 
 	demarrer() {
 		if (this.#actif) return;
@@ -44,9 +45,14 @@ class Synchro {
 		clearTimeout(this.#minuteur);
 		this.#minuteur = setTimeout(() => void this.lancer(), ms);
 	}
-	/** Une seule synchronisation à la fois. */
+	/** Une seule synchronisation à la fois. Demandée en cours de route, elle repart ensuite : la file a pu grandir. */
 	lancer(): Promise<void> {
-		this.#encours ??= this.#synchroniser().finally(() => (this.#encours = null));
+		if (this.#encours)
+			return (this.#apres ??= this.#encours.then(() => {
+				this.#apres = null;
+				return this.lancer();
+			}));
+		this.#encours = this.#synchroniser().finally(() => (this.#encours = null));
 		return this.#encours;
 	}
 

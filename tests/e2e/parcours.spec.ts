@@ -1,0 +1,214 @@
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
+import { demarrer, sansDebordement, suivant, total } from './aides.ts';
+
+test('jouer une partie complète de Pixies, corriger, annuler, puis rejouer', async ({ page }) => {
+	await page.goto('');
+	await page.getByLabel('Chercher un jeu').fill('pixi');
+	await page.getByRole('link', { name: /Pixies/ }).click();
+	for (const nom of ['Zoé', 'Max']) {
+		await page.getByLabel('Ajouter un joueur').fill(nom);
+		await page.keyboard.press('Enter');
+		await expect(page.getByRole('checkbox', { name: nom })).toBeChecked();
+	}
+	await page.getByRole('button', { name: 'Commencer à 2' }).click();
+
+	for (const n of ['1', '5', '7', '8']) await page.getByRole('checkbox', { name: n, exact: true }).click();
+	for (let i = 0; i < 12; i++) await page.getByRole('button', { name: 'Ajouter une spirale à Zoé' }).click();
+	await page.getByRole('button', { name: 'Ajouter une croix à Zoé' }).click();
+	for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
+	await expect(total(page)).toHaveText('40');
+	await expect(page.locator('[data-annonce]')).toHaveText('Plus grande zone : 4. Total de Zoé : 40.');
+
+	await page.getByRole('button', { name: 'Annuler' }).click();
+	await expect(total(page)).toHaveText('38');
+	await page.getByRole('button', { name: 'Rétablir' }).click();
+	await expect(total(page)).toHaveText('40');
+
+	/* Max : 0 carte, une croix, donc un total négatif. */
+	await suivant(page).click();
+	await expect(page.locator('#joueur-actif')).toContainText('Max');
+	await expect(total(page)).toHaveText('vide');
+	await page.getByRole('button', { name: 'Ajouter une croix à Max' }).click();
+	await expect(total(page)).toHaveText('−1');
+
+	await suivant(page).click();
+	await expect(page.getByLabel('Manche', { exact: true })).toHaveValue('1');
+	await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
+	await expect(total(page)).toHaveText('46');
+	await sansDebordement(page);
+
+	/* Correction d'une ancienne case depuis le tableau. */
+	const versTableau = page.getByRole('button', { name: 'Tableau', exact: true });
+	if (await versTableau.isVisible()) await versTableau.click();
+	await page.getByRole('button', { name: /^Manche 1 de Max/ }).click();
+	await expect(page.locator('#joueur-actif')).toContainText('Max');
+	await page.getByRole('button', { name: 'Retirer une croix à Max' }).click();
+	await expect(total(page)).toHaveText('0');
+
+	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	await expect(page.getByText('Victoire de Zoé avec 46 points.')).toBeVisible();
+	await page.getByRole('button', { name: 'Rejouer avec les mêmes joueurs' }).click();
+	await expect(total(page)).toHaveText('vide');
+	await expect(page.locator('.ratelier li')).toHaveCount(2);
+});
+
+test('pavé numérique : négatif, remplacement, égalité et doublement au Skyjo', async ({ page }) => {
+	await demarrer(page, 'skyjo', ['Ana', 'Bob']);
+	const pave = page.locator('.pave');
+	await pave.getByRole('button', { name: '1', exact: true }).click();
+	await pave.getByRole('button', { name: '2', exact: true }).click();
+	await expect(total(page)).toHaveText('12');
+	await pave.getByRole('button', { name: 'Nombre négatif' }).click();
+	await expect(total(page)).toHaveText('−12');
+	await pave.getByRole('button', { name: 'Nombre négatif' }).click();
+	await page.getByRole('checkbox', { name: /A terminé la manche/ }).check();
+	await suivant(page).click();
+	await page.getByLabel('Points de la manche, de Bob').pressSequentially('12');
+	await expect(page.locator('.ratelier li').first()).toContainText('24');
+	/* Entrée passe au tour suivant. */
+	await page.keyboard.press('Enter');
+	await expect(page.getByLabel('Manche', { exact: true })).toHaveValue('1');
+	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	await expect(page.getByText('Victoire de Bob avec 12 points.')).toBeVisible();
+});
+
+test('ajouter et retirer un joueur en cours de partie', async ({ page }) => {
+	await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
+	await page.getByRole('button', { name: 'Options' }).click();
+	const d = page.getByRole('dialog');
+	await d.getByLabel('Ajouter un joueur').fill('Cléo');
+	await d.getByRole('button', { name: 'Ajouter', exact: true }).click();
+	await d.getByRole('button', { name: 'Retirer Ana de la partie' }).click();
+	await d.getByLabel('Note').fill('Chez Bob');
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('button', { name: 'Options' })).toBeFocused();
+	await expect(page.locator('.ratelier li')).toHaveCount(2);
+	await expect(page.locator('.ratelier')).toContainText('Cléo');
+	for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Annuler', exact: true }).click();
+	await expect(page.locator('.ratelier')).toContainText('Ana');
+});
+
+test('reprendre après fermeture, puis sans réseau', async ({ page, context }) => {
+	await demarrer(page, 'pixies', ['Zoé', 'Max', 'Lou']);
+	await page.evaluate(async () => void (await navigator.serviceWorker.ready));
+	await suivant(page).click();
+	await page.getByRole('checkbox', { name: '9', exact: true }).click();
+	await expect(total(page)).toHaveText('9');
+	await page.close();
+
+	await context.setOffline(true);
+	const neuve = await context.newPage();
+	await neuve.goto('');
+	await neuve.getByRole('link', { name: /Reprendre Pixies/ }).click();
+	await expect(neuve.locator('#joueur-actif')).toContainText('Max');
+	await expect(total(neuve)).toHaveText('9');
+	await neuve.getByRole('checkbox', { name: '8', exact: true }).click();
+	await neuve.reload();
+	await expect(total(neuve)).toHaveText('17');
+	/* Un jeu jamais ouvert et les autres pages marchent aussi hors ligne. */
+	await demarrer(neuve, 'yahtzee', ['Ida', 'Jo']);
+	await neuve.goto('statistiques/');
+	await expect(neuve.getByRole('heading', { name: 'Statistiques' })).toBeVisible();
+});
+
+test('historique, statistiques et suppression', async ({ page }) => {
+	await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
+	await page.locator('.pave').getByRole('button', { name: '9', exact: true }).click();
+	await suivant(page).click();
+	await page.locator('.pave').getByRole('button', { name: '9', exact: true }).click();
+	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	await page.goto('statistiques/');
+	await expect(page.getByRole('row', { name: /Ana/ })).toContainText('50');
+	await expect(page.getByText('Par Ana et Bob')).toBeVisible();
+	await page.goto('historique/');
+	await page.getByLabel('Jeu').selectOption({ label: 'Feuille libre' });
+	await page.getByRole('link', { name: /Victoire partagée entre Ana et Bob/ }).click();
+	await page.getByRole('button', { name: 'Options' }).click();
+	await page.getByRole('button', { name: 'Supprimer la partie' }).click();
+	await page.getByRole('button', { name: 'Supprimer définitivement' }).click();
+	await expect(page.getByText("Aucune partie pour l'instant")).toBeVisible();
+});
+
+test('créer une feuille, y jouer et la modifier sans toucher aux parties', async ({ page }) => {
+	await page.goto('feuilles/creer/');
+	await page.getByRole('button', { name: 'Enregistrer la feuille' }).click();
+	await expect(page.getByLabel('Nom du jeu')).toBeFocused();
+	await page.getByLabel('Nom du jeu').fill('Mon jeu <b>');
+	await page.getByLabel('Catégorie 1', { exact: true }).fill('Plis');
+	await page.getByLabel('Multiplié par, Plis').fill('3');
+	await page.getByLabel('Saisie de Plis').selectOption('compteur');
+	await page.getByRole('button', { name: 'Ajouter une catégorie' }).click();
+	await page.getByLabel('Catégorie 2', { exact: true }).fill('Capot');
+	await page.getByLabel('Saisie de Capot').selectOption('bonus');
+	await page.getByLabel('Points du bonus, Capot').fill('100');
+	await page.getByRole('button', { name: 'Ajouter un point à Plis à Exemple' }).click();
+	await expect(page.locator('[data-essai]')).toHaveText('3');
+	await sansDebordement(page);
+	await page.getByRole('button', { name: 'Enregistrer la feuille' }).click();
+	await page.getByRole('link', { name: 'Jouer à Mon jeu <b>' }).click();
+	for (const n of ['Ana', 'Bob']) {
+		await page.getByLabel('Ajouter un joueur').fill(n);
+		await page.keyboard.press('Enter');
+		await expect(page.getByRole('checkbox', { name: n })).toBeChecked();
+	}
+	await page.getByRole('button', { name: 'Commencer à 2' }).click();
+	await page.getByRole('checkbox', { name: /Capot/ }).check();
+	await expect(total(page)).toHaveText('100');
+	const partie = page.url();
+	await page.goto('feuilles/');
+	await page.getByRole('link', { name: 'Modifier Mon jeu <b>' }).click();
+	await page.getByLabel('Points du bonus, Capot').fill('50');
+	await page.getByRole('button', { name: 'Enregistrer la feuille' }).click();
+	await expect(page.getByText('Les parties commencées gardent')).toBeVisible();
+	await page.goto(partie);
+	await expect(total(page)).toHaveText('100');
+});
+
+test('exporter puis importer sur un autre appareil, et CSV', async ({ page, browser }) => {
+	await demarrer(page, 'pixies', ['Zoé', 'Max']);
+	await page.getByRole('checkbox', { name: '9', exact: true }).click();
+	await page.getByRole('button', { name: 'Options' }).click();
+	const attenteCsv = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Exporter en CSV' }).click();
+	const csv = await readFile(await (await attenteCsv).path(), 'utf8');
+	expect(csv).toContain('Manche 1;Score;9;');
+	await page.goto('reglages/');
+	const attente = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Exporter mes données' }).click();
+	const fichier = await (await attente).path();
+
+	const autre = await browser.newContext({ baseURL: test.info().project.use.baseURL });
+	const p2 = await autre.newPage();
+	await p2.goto('reglages/');
+	await p2.getByLabel('Importer un export').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
+	await expect(p2.getByText("Ce fichier ne vient pas d'Ardoise")).toBeVisible();
+	await p2.getByLabel('Importer un export').setInputFiles(fichier);
+	await expect(p2.getByText('3 éléments en plus')).toBeVisible();
+	await p2.goto('');
+	await p2.getByRole('link', { name: /Reprendre Pixies/ }).click();
+	await expect(total(p2)).toHaveText('9');
+	await autre.close();
+});
+
+test('imprimer une feuille vierge et une partie', async ({ page }) => {
+	await page.goto('imprimer/?jeu=skyjo');
+	await page.getByLabel('Joueurs').selectOption('8');
+	await expect(page.locator('.feuille thead th')).toHaveCount(9);
+	await expect(page.getByLabel('Orientation')).toHaveValue('landscape');
+	await page.getByLabel('Orientation').selectOption('portrait');
+	await page.getByLabel('Papier').selectOption('A5');
+	await sansDebordement(page);
+	await page.emulateMedia({ media: 'print' });
+	await expect(page.getByRole('button', { name: 'Imprimer' })).toBeHidden();
+	await expect(page.locator('nav')).toBeHidden();
+	const pdf = await page.pdf({ preferCSSPageSize: true });
+	/* A5 portrait : 420 × 595 points. */
+	expect(pdf.toString('latin1')).toMatch(/MediaBox \[0 0 4(19|20)[\d.]* 59[45]/);
+	await page.emulateMedia({ media: 'screen' });
+	await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
+	await page.locator('.pave').getByRole('button', { name: '7', exact: true }).click();
+	await page.getByRole('button', { name: 'Options' }).click();
+	await page.getByRole('link', { name: 'Imprimer' }).click();
+	await expect(page.locator('.feuille .total')).toContainText('7');
+});

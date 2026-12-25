@@ -178,7 +178,7 @@
 						</div>
 						<div class="deux">
 							<div class="champ">
-								<label for="{c.id}-type">Saisie<span class="sr"> de {nom}</span></label>
+								<label for="{c.id}-type">Saisie <span class="sr">de {nom}</span></label>
 								<select id="{c.id}-type" bind:value={c.type}>
 									<option value="nombre">Pavé numérique</option>
 									<option value="compteur">Boutons + et −</option>
