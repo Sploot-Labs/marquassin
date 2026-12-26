@@ -32,10 +32,9 @@ const univers = JSON.parse(readFileSync(join(src, 'lib/univers.json'), 'utf8')) 
 	{
 		ardoise: string;
 		accent: string;
-		/** L'emblème : une forme d'accent, puis une forme claire, ou un contour pour les anciens dessins. */
+		/** L'emblème : une forme d'accent, puis une forme claire devant. */
 		plein: string;
-		forme?: string;
-		trait?: string;
+		forme: string;
 		/** Couleurs relevées sur la boîte. */
 		boite?: { sombre: string; accent: string; fond: string };
 	}
@@ -196,11 +195,10 @@ if (!preparer.includes(`var(--ardoise) ${100 - IMAGE_ARDOISE * 100}%`) || !prepa
 }
 writeFileSync(join(src, 'ambiances.css'), css);
 /* Un fichier d'images plutôt que du code : la page l'affiche sans l'attendre. La première forme hérite de fill. */
-const CONTOUR = 'fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"';
 writeFileSync(
 	join(src, 'lib/emblemes.svg'),
 	`<svg xmlns="http://www.w3.org/2000/svg"><!-- Produit par « npm run jeux » depuis lib/univers.json. -->\n${Object.entries(univers)
-		.map(([id, { plein, forme, trait }]) => `<symbol id="${id}" viewBox="0 0 48 48">${plein && `<path d="${plein}"/>`}${forme ? `<path fill="currentColor" d="${forme}"/>` : trait ? `<path ${CONTOUR} d="${trait}"/>` : ''}</symbol>`)
+		.map(([id, { plein, forme }]) => `<symbol id="${id}" viewBox="0 0 48 48"><path d="${plein}"/><path fill="currentColor" d="${forme}"/></symbol>`)
 		.join('\n')}\n</svg>\n`
 );
 if (existsSync(packDossier)) {

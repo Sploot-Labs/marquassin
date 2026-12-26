@@ -250,15 +250,20 @@ test('quitter la page juste après une saisie ne perd rien', async ({ page }) =>
 	}
 });
 
-test('le logo du jeu porte son nom, et le nom s\'écrit si le logo manque', async ({ page }) => {
-	test.skip(!pack, "Le pack d'images n'est pas installé.");
-	const titre = page.getByRole('heading', { level: 1 });
-	await page.goto('nouvelle/?jeu=celestia');
-	await expect(titre.getByRole('img', { name: 'Celestia' })).toBeVisible();
-	await page.route(/-logo\.[^/]*webp$/, (r) => r.abort());
-	await page.goto('nouvelle/?jeu=hanabi');
-	await expect(titre).toHaveText('Hanabi');
-	await expect(titre.getByRole('img')).toHaveCount(0);
+test.describe('sans page hors ligne', () => {
+	/* Installée à temps, elle fournirait le logo que le test bloque. */
+	test.use({ serviceWorkers: 'block' });
+
+	test('le logo du jeu porte son nom, et le nom s\'écrit si le logo manque', async ({ page }) => {
+		test.skip(!pack, "Le pack d'images n'est pas installé.");
+		const titre = page.getByRole('heading', { level: 1 });
+		await page.goto('nouvelle/?jeu=celestia');
+		await expect(titre.getByRole('img', { name: 'Celestia' })).toBeVisible();
+		await page.route(/-logo\.[^/]*webp$/, (r) => r.abort());
+		await page.goto('nouvelle/?jeu=hanabi');
+		await expect(titre).toHaveText('Hanabi');
+		await expect(titre.getByRole('img')).toHaveCount(0);
+	});
 });
 
 test('le nom d\'un joueur choisi se lit sur le fond de sa case', async ({ page }) => {
