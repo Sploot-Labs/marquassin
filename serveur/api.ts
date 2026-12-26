@@ -12,9 +12,11 @@ import { fusionner } from '../src/lib/moteur/fusion.ts';
 import { lireDocument, objet } from '../src/lib/moteur/lecture.ts';
 import { ligue, statistiques } from '../src/lib/moteur/stats.ts';
 import type { Documents, Partage, Partie, TypeDocument } from '../src/lib/moteur/types.ts';
+import { creerAcces, type ConfigCourriel } from './acces.ts';
 import { transaction } from './base.ts';
 import type { Depot } from './demandes.ts';
 import { EchecLecture, type JeuPhoto, type Lecteur } from './photo.ts';
+import { Refus } from './refus.ts';
 
 export interface Config {
 	/** Adresse publique du site, par exemple https://scores.exemple.fr */
@@ -33,6 +35,8 @@ export interface Config {
 		limite: number;
 		deposer: Depot;
 	};
+	/** Entrée par e-mail. Absente, restent la clé d'accès et le code de secours. */
+	courriel?: ConfigCourriel;
 }
 export interface Requete {
 	methode: string;
@@ -49,14 +53,6 @@ export interface Reponse {
 	corps: unknown;
 	/** Nouvelle session, ou `null` pour l'effacer. */
 	session?: string | null;
-}
-
-class Refus extends Error {
-	statut: number;
-	constructor(statut: number, message: string) {
-		super(message);
-		this.statut = statut;
-	}
 }
 
 const JOUR = 86_400_000;
@@ -385,9 +381,14 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 
 	/* Routes */
 
+	const acces = creerAcces(
+		{ un, faire, freiner, texte, maintenant, ouvrirSession, moi, transaction: (f) => transaction(base, f) },
+		config.courriel
+	);
 	type Traitement = (r: Requete, compte: string, p: string[]) => unknown;
 	const publiques: Record<string, (r: Requete) => unknown> = {
-		'GET /etat': () => ({ ok: true }),
+		...acces.publiques,
+		'GET /etat': () => ({ ok: true, moyens: { email: Boolean(config.courriel) } }),
 		'GET /demandes': () => ({ ouvert: Boolean(config.demandes) }),
 		'POST /demandes': demanderJeu,
 
@@ -485,6 +486,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	}
 
 	const privees: [string, RegExp, Traitement][] = [
+		...acces.privees,
 		['GET', /^\/moi$/, (_, c) => ({ ...moi(c), photos: photosDe(c) })],
 		['POST', /^\/photo$/, (r, c) => lirePhoto(c, r.corps)],
 		[
@@ -520,6 +522,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			/^\/compte\/export$/,
 			(_, c) => ({
 				...moi(c),
+				acces: acces.lire(c),
 				documents: tous<Ligne>("SELECT * FROM documents WHERE portee = ? OR auteur = ?", `compte:${c}`, c).map(
 					(l) => ({ type: l.type, portee: l.portee, contenu: JSON.parse(l.contenu) as unknown })
 				)

@@ -2,7 +2,7 @@ import { renameSync, rmSync } from 'node:fs';
 import { backup, DatabaseSync } from 'node:sqlite';
 
 /** Une étape par version. Ne jamais modifier une étape publiée. */
-const ETAPES = [
+export const ETAPES = [
 	`
 	CREATE TABLE comptes (id TEXT PRIMARY KEY, nom TEXT NOT NULL, cree_le INTEGER NOT NULL) STRICT;
 	CREATE TABLE cles (
@@ -63,6 +63,19 @@ const ETAPES = [
 	CREATE TABLE demandes (
 		cle TEXT PRIMARY KEY, le INTEGER NOT NULL, lien TEXT NOT NULL
 	) STRICT;
+	`,
+	/* Entrer avec son e-mail. `preuves` : une adresse prouvée, en attente d'un nom ou d'un compte. */
+	`
+	CREATE TABLE adresses (
+		compte TEXT PRIMARY KEY REFERENCES comptes ON DELETE CASCADE,
+		email TEXT NOT NULL UNIQUE, verifiee_le INTEGER NOT NULL
+	) STRICT;
+	CREATE TABLE codes (
+		id TEXT PRIMARY KEY, empreinte TEXT NOT NULL, email TEXT NOT NULL, usage TEXT NOT NULL,
+		compte TEXT REFERENCES comptes ON DELETE CASCADE, essais INTEGER NOT NULL, expire_le INTEGER NOT NULL
+	) STRICT;
+	CREATE TABLE preuves (id TEXT PRIMARY KEY, email TEXT NOT NULL, expire_le INTEGER NOT NULL) STRICT;
+	CREATE TABLE compteurs (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, fin INTEGER NOT NULL) STRICT;
 	`
 ];
 

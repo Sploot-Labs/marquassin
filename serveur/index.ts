@@ -4,6 +4,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { creerApi, DUREE_SESSION, type Config } from './api.ts';
+import { creerBoiteLocale, creerBrevo } from './courriel.ts';
 import { copierBase, ouvrirBase } from './base.ts';
 import { creerDepot } from './demandes.ts';
 import { chargerJeux, creerLecteur } from './photo.ts';
@@ -26,7 +27,7 @@ const CORPS_MAX = 20_000_000;
 
 if (chemin !== ':memory:') mkdirSync(dirname(chemin), { recursive: true });
 const base = ouvrirBase(chemin);
-const api = creerApi(base, { origine, photo: configurerPhoto(), demandes: configurerDemandes() });
+const api = creerApi(base, { origine, photo: configurerPhoto(), demandes: configurerDemandes(), courriel: configurerCourriel() });
 
 /** Sans clé, la lecture des photos est éteinte et rien ne part vers Anthropic. */
 function configurerPhoto(): Config['photo'] {
@@ -47,6 +48,21 @@ function configurerDemandes(): Config['demandes'] {
 	const depot = env.DEMANDES_DEPOT || 'Sploot-Labs/marquassin';
 	if (!/^[\w.-]+\/[\w.-]+$/.test(depot)) throw new Error('DEMANDES_DEPOT doit ressembler à compte/depot.');
 	return { limite, deposer: creerDepot(jeton, depot) };
+}
+
+/** Sans Brevo ni boîte locale, on entre avec une clé d'accès ou un code de secours. */
+function configurerCourriel(): Config['courriel'] {
+	const cle = env.BREVO_CLE?.trim();
+	const de = env.MAIL_DE?.trim();
+	const locale = env.MAIL_LOCAL?.trim();
+	/* La boîte locale montre les codes à qui l'ouvre : jamais derrière une adresse publique. */
+	if (locale && securise) throw new Error('MAIL_LOCAL sert au développement, sur une adresse http.');
+	if (locale && cle) throw new Error('Choisissez BREVO_CLE ou MAIL_LOCAL, pas les deux.');
+	if (!locale && Boolean(cle) !== Boolean(de)) throw new Error('BREVO_CLE et MAIL_DE vont ensemble.');
+	if (!locale && !cle) return undefined;
+	const limite = Number(env.MAIL_LIMITE || 250);
+	if (!Number.isInteger(limite) || limite < 1) throw new Error('MAIL_LIMITE doit être un nombre entier, 1 au moins.');
+	return { limite, envoyer: locale ? creerBoiteLocale(locale, de || 'Marquassin <essai@exemple.fr>') : creerBrevo(cle!, de!) };
 }
 
 const TYPES: Record<string, string> = {
