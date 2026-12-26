@@ -103,7 +103,7 @@
 {#if d}
 	<svg
 		viewBox="0 0 24 24" width="{taille}em" height="{taille}em" aria-hidden="true" focusable="false"
-		fill={plein ? 'currentColor' : 'none'} fill-rule="evenodd" stroke={plein ? 'none' : 'currentColor'}
+		fill={plein ? 'currentColor' : 'none'} stroke={plein ? 'none' : 'currentColor'}
 		stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={plein ? d.slice(1) : d} /></svg
 	>
 {:else}<Icone {nom} {taille} />{/if}
