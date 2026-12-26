@@ -3149,23 +3149,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='dobble'][data-jeu='dobble'][data-jeu='dobble'] {
-	--ardoise: #231138;
-	--ardoise-2: #39294c;
-	--cadre: #9469b3;
-	--tapis: light-dark(#fbe04a, #2a1544);
-	--tapis-creux: light-dark(#e5cb48, #48365e);
-	--papier: light-dark(#fffdf6, #3b2853);
-	--encre: light-dark(#170b24, #fffbe9);
-	--encre-2: light-dark(#5b4b2f, #cac2c0);
-	--trait: light-dark(#7b6a32, #958897);
-	--trait-doux: light-dark(#cdb542, #5f4f6d);
-	--bois: light-dark(#6b2f96, #a986c2);
+	--ardoise: #241139;
+	--ardoise-2: #3a294d;
+	--cadre: #9665b5;
+	--tapis: light-dark(#ffe74a, #2b1544);
+	--tapis-creux: light-dark(#e9d248, #49365e);
+	--papier: light-dark(#fffef6, #3c2853);
+	--encre: light-dark(#170b25, #fffce9);
+	--encre-2: light-dark(#5d4d30, #cac2c0);
+	--trait: light-dark(#806f34, #958997);
+	--trait-doux: light-dark(#d1bb43, #604f6d);
+	--bois: light-dark(#8f5bb0, #aa82c3);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#231138, #fffbe9);
-	--sur-choisi: light-dark(#f3f7f0, #2a1544);
+	--choisi: light-dark(#241139, #fffce9);
+	--sur-choisi: light-dark(#f3f7f0, #2b1544);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #ae8dc5;
+	--vif: #b18dc8;
 }
 }
 [data-jeu='exploding-kittens'][data-jeu='exploding-kittens'][data-jeu='exploding-kittens'] {
@@ -3581,23 +3581,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='texas-holdem'][data-jeu='texas-holdem'][data-jeu='texas-holdem'] {
-	--ardoise: #16191c;
-	--ardoise-2: #2d3033;
-	--cadre: #bb5e62;
-	--tapis: light-dark(#e4e6e8, #1e2125);
-	--tapis-creux: light-dark(#cfd2d4, #3e4044);
-	--papier: light-dark(#fefefe, #303336);
-	--encre: light-dark(#0e1012, #fcfcfc);
-	--encre-2: light-dark(#4e5052, #c5c5c6);
-	--trait: light-dark(#6f7173, #8d8f91);
-	--trait-doux: light-dark(#b9bbbd, #56585b);
-	--bois: light-dark(#a3262b, #c87d80);
+	--ardoise: #0f1a16;
+	--ardoise-2: #27312d;
+	--cadre: #cf4b52;
+	--tapis: light-dark(#e3efe6, #0f1a16);
+	--tapis-creux: light-dark(#cedad1, #313a37);
+	--papier: light-dark(#fefefe, #222c29);
+	--encre: light-dark(#0a110e, #fcfdfc);
+	--encre-2: light-dark(#4b544f, #c1c4c3);
+	--trait: light-dark(#6d7670, #868c89);
+	--trait-doux: light-dark(#b8c3bb, #4a5350);
+	--bois: light-dark(#c8323a, #da7479);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#16191c, #fcfcfc);
-	--sur-choisi: light-dark(#f3f7f0, #1e2125);
+	--choisi: light-dark(#0f1a16, #fcfdfc);
+	--sur-choisi: light-dark(#f3f7f0, #0f1a16);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #cd888b;
+	--vif: #dc7d82;
 }
 }
 [data-jeu='the-mind'][data-jeu='the-mind'][data-jeu='the-mind'] {
