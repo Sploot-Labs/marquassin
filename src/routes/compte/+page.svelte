@@ -1,11 +1,13 @@
 <script lang="ts">
 	import Marcassin from '#lib/composants/Marcassin.svelte';
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { appeler, direErreur } from '#lib/etat/api.ts';
-	import { app, messages } from '#lib/etat/app.svelte.ts';
+	import { app, local, messages } from '#lib/etat/app.svelte.ts';
 	import { garderEtape, lireEtape } from '#lib/etat/entree.ts';
 	import { copier, telecharger } from '#lib/etat/outils.ts';
+	import { enumerer } from '#lib/moteur/textes.ts';
 	import { synchro } from '#lib/etat/synchro.svelte.ts';
 	import Dialogue from '#lib/composants/Dialogue.svelte';
 	import Acces from '#lib/compte/Acces.svelte';
@@ -75,6 +77,8 @@
 			version++;
 		}
 		await compter();
+		/* Une invitation attendait ce compte. Le code de secours, s'il y en a un, se note d'abord. */
+		if (local('invitation') && !d.secours) await goto(resolve('/relier'));
 	}
 	const inscrire = (e: SubmitEvent) => {
 		e.preventDefault();
@@ -154,7 +158,7 @@
 			<p class="code">{secours}</p>
 			<div class="rang">
 				<button class="btn" type="button" onclick={() => navigator.clipboard.writeText(secours).then(() => messages.dire('Code copié.'), () => messages.dire('Copie refusée. Recopiez le code à la main.'))}>Copier</button>
-				<button class="btn principal" type="button" onclick={() => (secours = '')}>C'est noté</button>
+				<button class="btn principal" type="button" onclick={() => { secours = ''; if (local('invitation')) void goto(resolve('/relier')); }}>C'est noté</button>
 			</div>
 		</section>
 	{/if}
@@ -181,6 +185,12 @@
 				<button class="btn" type="button" onclick={() => synchro.lancer()}>Synchroniser maintenant</button>
 				<a class="btn" href={resolve('/groupes')}>Mes groupes</a>
 			</div>
+		</section>
+		<section class="papier pile serre" aria-labelledby="proches">
+			<h2 id="proches">Proches</h2>
+			{#if app.liens}<p>Votre identifiant : <strong class="identifiant">{app.liens.identifiant}</strong></p>{/if}
+			<p>{app.liens?.proches.length ? `Relié à ${enumerer(app.liens.proches.map((p) => p.nom))}.` : 'Reliez un joueur au compte de la vraie personne : chacun retrouve les parties jouées ensemble.'}</p>
+			<div><a class="btn" href={resolve('/joueurs')}>Mes joueurs</a></div>
 		</section>
 		<section class="papier pile serre" aria-labelledby="acces">
 			<h2 id="acces">Accès et données</h2>
@@ -245,7 +255,7 @@
 	<button class="btn" type="button" disabled={occupe} onclick={() => partir(false)}>Retirer de cet appareil</button>
 </Dialogue>
 <Dialogue titre="Supprimer le compte" bind:ouvert={effacer}>
-	<p>Le compte, ses parties et ses clés seront effacés du serveur pour toujours. Les parties partagées dans un groupe y restent, sans lien avec vous. Une copie de tout reste sur cet appareil.</p>
+	<p>Le compte, ses parties et ses clés seront effacés du serveur pour toujours. Les parties partagées dans un groupe y restent, et celles que voient vos proches passent à l'un d'eux. Une copie de tout reste sur cet appareil.</p>
 	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 	<button class="btn" type="button" onclick={() => (effacer = false)}>Garder mon compte</button>
 	<button class="btn danger" type="button" disabled={occupe} onclick={supprimer}>Supprimer définitivement</button>

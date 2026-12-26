@@ -2,11 +2,12 @@ import { changerPartage } from '../moteur/partie.ts';
 import { TYPES, type Documents, type Envoi, type TypeDocument } from '../stockage/depot.ts';
 import type { Partage, Partie } from '../moteur/types.ts';
 import { appeler, direErreur, ErreurApi } from './api.ts';
-import { app, ecouterDocuments, messages, type Compte, type Groupe } from './app.svelte.ts';
+import { app, ecouterDocuments, messages, type Compte, type Groupe, type Liens } from './app.svelte.ts';
 
 interface ReponseSynchro {
 	compte: Compte;
 	groupes: Groupe[];
+	liens?: Liens;
 	documents: { type: TypeDocument; contenu: Documents[TypeDocument] }[];
 	retraits: { type: TypeDocument; id: string; portee: string }[];
 	curseurs: Record<string, number>;
@@ -89,7 +90,6 @@ class Synchro {
 		for (const envoi of file) {
 			if (envois.length >= LOT || octets > OCTETS) break;
 			const contenu = await depot.aEnvoyer(envoi);
-			if (contenu?.partage.type === 'compte' && contenu.partage.id !== compte.id) continue;
 			envois.push({ ...envoi, modifieLe: contenu?.modifieLe ?? envoi.modifieLe });
 			if (!contenu) continue;
 			if (contenu.partage.type === 'appareil') retraits.push({ type: envoi.type, id: envoi.id });
@@ -118,10 +118,12 @@ class Synchro {
 		for (const d of r.documents) await depot.recevoir(d.type, d.contenu);
 		for (const x of r.retraits) {
 			const local = await depot.aEnvoyer({ cle: '', type: x.type, id: x.id, modifieLe: 0 });
-			if (local && portee(local.partage) === x.portee) await depot.oublier(x.type, x.id);
+			const recue = x.portee === `recues:${compte.id}` && local?.partage.type === 'compte' && local.partage.id !== compte.id;
+			if (local && (recue || portee(local.partage) === x.portee)) await depot.oublier(x.type, x.id);
 		}
 		await depot.regler(cleCurseurs, r.curseurs);
 		if (JSON.stringify(app.groupes) !== JSON.stringify(r.groupes)) await app.regler('groupes', r.groupes);
+		if (r.liens && JSON.stringify(app.liens) !== JSON.stringify(r.liens)) await app.regler('liens', r.liens);
 		if (r.compte.nom !== compte.nom) await app.regler('compte', r.compte);
 		/* La file n'a pas été lue jusqu'au bout : il reste des envois. */
 		return r.encore || envois.length >= LOT || octets > OCTETS;
@@ -178,6 +180,7 @@ class Synchro {
 		if (app.compte) await depot.regler(`curseurs:${app.compte.id}`, {});
 		await app.regler('compte', null);
 		await app.regler('groupes', []);
+		await app.regler('liens', null);
 		await app.regler('partage', { type: 'appareil' });
 		this.etat = 'repos';
 		this.message = '';

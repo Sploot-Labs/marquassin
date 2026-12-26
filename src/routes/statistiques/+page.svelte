@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { app, ecouterDocuments } from '#lib/etat/app.svelte.ts';
+	import { listerParties } from '#lib/etat/liens.ts';
 	import { ecrireDate } from '#lib/etat/outils.ts';
 	import { statistiques } from '#lib/moteur/stats.ts';
 	import { ecrireNombre, enumerer } from '#lib/moteur/textes.ts';
@@ -14,7 +15,7 @@
 	let jeu = $state('');
 	let joueur = $state('');
 	const charger = async () => {
-		parties = await (await app.depot()).lister('partie');
+		parties = await listerParties();
 	};
 	onMount(() => {
 		charger().catch(console.error);
