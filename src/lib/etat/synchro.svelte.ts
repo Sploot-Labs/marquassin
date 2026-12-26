@@ -156,6 +156,8 @@ class Synchro {
 	}
 
 	async connecte(d: { compte: Compte; groupes: Groupe[] }) {
+		/* Un autre compte que celui de cet appareil : ses données restent ici, en copies locales. */
+		if (app.compte && app.compte.id !== d.compte.id) await this.oublierCompte(true);
 		await app.regler('compte', d.compte);
 		await app.regler('groupes', d.groupes);
 		await app.regler('partage', { type: 'compte', id: d.compte.id });

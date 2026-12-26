@@ -131,6 +131,12 @@ Le dossier `deploiement` contient un exemple complet avec Caddy, qui obtient le 
 
 `ORIGINE` est l'adresse publique exacte. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
 
+L'entrée par e-mail est facultative. Elle envoie un code à 6 chiffres par [Brevo](https://www.brevo.com/fr/). `BREVO_CLE` est la clé d'API et `MAIL_DE` l'expéditeur, par exemple `Marquassin <contact@exemple.fr>` : les deux, ou aucune. `MAIL_LIMITE` borne les codes par jour pour tout le site, 250 par défaut. Dans Brevo, authentifiez votre domaine (DKIM et DMARC, sans retirer le SPF en place) et coupez le suivi des ouvertures et des clics. Sans ces variables, on entre avec une clé d'accès ou un code de secours. Si vous coupez l'envoi plus tard, les comptes qui n'ont qu'une adresse ne s'ouvrent plus.
+
+Gardez une copie de la base avant chaque mise à jour : une ancienne version du serveur refuse une base plus récente.
+
+En développement, `MAIL_LOCAL=http://localhost:8026` envoie les codes à une boîte [Mailpit](https://mailpit.axllent.org) locale, par son API. Le serveur refuse ce réglage sur une adresse https.
+
 Trois variables facultatives ouvrent la lecture des photos. `ANTHROPIC_API_KEY` est votre clé : sans elle, la fonction est éteinte. `PHOTO_COMPTES` liste les comptes autorisés, séparés par des virgules ; une fois la clé en place, chacun trouve son identifiant sur la page Compte. `PHOTO_LIMITE` borne les photos par jour et par compte, 50 par défaut. L'inscription est ouverte à tous, mais un compte absent de la liste ne dépense rien. Fixez tout de même un plafond de dépense dans la console Anthropic.
 
 `DEMANDES_JETON` ouvre la page « Demander un jeu » : c'est un jeton GitHub qui n'a que le droit d'écrire des issues dans `DEMANDES_DEPOT`, par défaut `Sploot-Labs/marquassin`. Sans lui, la page renvoie vers GitHub. `DEMANDES_LIMITE` borne les demandes par jour pour tout le site, 10 par défaut. La suite est décrite dans [docs/demandes-de-jeux.md](./docs/demandes-de-jeux.md).
