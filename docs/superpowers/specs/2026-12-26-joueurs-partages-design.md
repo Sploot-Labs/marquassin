@@ -16,7 +16,7 @@ Suivre ses parties d'un compte à l'autre, sans se soucier de qui a tenu la feui
 ## Hors périmètre
 
 - Reconnaître une même partie saisie deux fois par deux personnes.
-- Un annuaire, une recherche de personnes, des demandes d'ami, un fil d'actualité, des notifications.
+- Un annuaire, une recherche de personnes par nom, un fil d'actualité, des notifications.
 - Retirer les groupes. Ils restent tels quels, leur avenir se décidera après usage. (Choix du concepteur.)
 
 ## Ce qui serait un échec
@@ -67,8 +67,17 @@ et vous verrez vos statistiques l'un de l'autre.
 Partager aussi ces joueurs avec elle :
 [x] Maman      [ ] Paul
 
-[ Envoyer le lien ]
+Son identifiant : [ Léa#2075 ]  [ Demander ]
+ou              [ Envoyer un lien ]
 ```
+
+Deux chemins mènent au même écran d'acceptation.
+
+L'identifiant (idée du demandeur) sert quand on est autour de la table. Chaque compte en a un, son nom suivi de quatre chiffres tirés au sort, affiché en haut des pages Compte et Joueurs avec un bouton pour le copier. On l'écrit, et la demande apparaît en haut de la page Joueurs de l'autre, qui accepte ou ignore. Majuscules, accents et espaces ne comptent pas. Changer de nom garde les chiffres s'ils sont libres.
+
+Choix du concepteur : l'identifiant ne sert pas à se connecter, l'e-mail suffit. Il ne donne accès à rien sans acceptation. La réponse est la même qu'il existe ou non : « Si cet identifiant existe, la demande est partie. » Les demandes sont limitées à 20 par jour et par compte, une seule en attente par personne, et ignorer une demande bloque les suivantes du même compte pendant 30 jours.
+
+Le lien sert à distance, ou quand l'autre n'a pas encore de compte.
 
 Le lien vaut 7 jours et sert une fois. Son code voyage après le `#`, comme les invitations de groupe. La première fois, l'application demande qui l'on est dans sa propre liste, avec le joueur du même nom que le compte déjà choisi, ou « Aucun, m'ajouter ».
 
@@ -112,7 +121,7 @@ Si un auteur supprime son compte, ses parties vues par d'autres passent à l'un 
 
 ## Données et serveur
 
-Une étape de base ajoute : les personnes (avec leur compte éventuel, unique), les fiches (compte, joueur, personne, chacune unique par compte), les liens entre comptes, les invitations et propositions en attente, et pour chaque compte la liste des parties d'autrui qu'il voit.
+Une étape de base ajoute : l'identifiant de chaque compte, donné aussi aux comptes existants, les personnes (avec leur compte éventuel, unique), les fiches (compte, joueur, personne, chacune unique par compte), les liens entre comptes, les invitations et propositions en attente, et pour chaque compte la liste des parties d'autrui qu'il voit.
 
 - À chaque partie reçue, le serveur retrouve les personnes à partir des identifiants de joueurs de l'auteur, puis met à jour qui la voit. Accepter un lien refait ce calcul pour les parties passées.
 - Un joueur ajouté dans la partie par un correcteur se lit dans la liste de l'auteur ou dans la sienne.
@@ -127,7 +136,7 @@ L'écran d'acceptation dit ce qui sera visible avant d'accepter. La page Confide
 
 ## Vérification
 
-- Serveur : l'exemple lundi et mardi, avec Maman sans compte, feuille par feuille et chiffre par chiffre ; deux cercles d'amis étanches ; parties d'avant le lien ; fusion de deux Maman ; Maman qui prend un compte ; correction à deux hors ligne ; suppression refusée à un correcteur ; séparation ; suppression du compte de l'auteur ; lien périmé, réutilisé ou ouvert par son auteur ; statistiques refusées à un inconnu et sans nom de tiers.
+- Serveur : l'exemple lundi et mardi, avec Maman sans compte, feuille par feuille et chiffre par chiffre ; deux cercles d'amis étanches ; parties d'avant le lien ; fusion de deux Maman ; Maman qui prend un compte ; correction à deux hors ligne ; suppression refusée à un correcteur ; séparation ; suppression du compte de l'auteur ; lien périmé, réutilisé ou ouvert par son auteur ; identifiant inconnu, mal accentué, répété ou bloqué ; statistiques refusées à un inconnu et sans nom de tiers.
 - Migration d'une base de la version en ligne.
 - Parcours à 360 et 1280 px avec axe : deux appareils, du lien envoyé à la partie retrouvée.
 - Budget de 100 Ko de JavaScript par page, et comptes, groupes et parties actuels inchangés.
