@@ -76,7 +76,7 @@
 <div class={['cadre', { partie: enPartie }]}>
 	{#if !enPartie}
 		<header>
-			<a class="marque" href={resolve('/')}><img src={asset('icone.svg')} alt="" width="32" height="32" />Marquassin</a>
+			<a class="marque" href={resolve('/')}><img src={asset('favicon.svg')} alt="" width="32" height="32" />Marquassin</a>
 			<nav aria-label="Principale">
 				<ul>
 					{#each liens as l (l.route)}

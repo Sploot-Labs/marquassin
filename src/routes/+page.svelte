@@ -11,6 +11,7 @@
 	import Embleme from '#lib/composants/Embleme.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
 	import LigneJeu from '#lib/composants/LigneJeu.svelte';
+	import Marcassin from '#lib/composants/Marcassin.svelte';
 
 	let parties = $state.raw<Partie[]>([]);
 	let perso = $state.raw<EntreeCatalogue[]>([]);
@@ -133,6 +134,7 @@
 				{:else if tri === 'recents' && !recents.length}
 					<p>Aucune partie jouée. Choisissez un jeu dans « Tous » pour commencer.</p>
 				{:else}
+					<Marcassin pose="cherche" />
 					<p>Aucun jeu ne correspond. Changez la recherche, demandez ce jeu, ou comptez avec la feuille libre.</p>
 					<div class="rang">
 						<a class="btn principal" href={resolve(`/demander?jeu=${encodeURIComponent(recherche.trim().slice(0, 80))}`)}>Demander ce jeu</a>

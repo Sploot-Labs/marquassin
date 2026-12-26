@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Marcassin from '#lib/composants/Marcassin.svelte';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { appeler, direErreur } from '#lib/etat/api.ts';
@@ -129,6 +130,10 @@
 <div class="pile large">
 	<h1>{app.compte ? app.compte.nom : 'Compte'}</h1>
 
+	{#if app.horsLigne}
+		<div class="reseau"><Marcassin pose="endormie" /><p>Pas de réseau. Vos parties continuent de s'enregistrer sur cet appareil.</p></div>
+	{/if}
+
 	{#if secours}
 		<section class="papier pile serre" aria-labelledby="code" role="alert">
 			<h2 id="code">Notez votre code de secours</h2>
@@ -224,6 +229,11 @@
 </Dialogue>
 
 <style>
+	.reseau {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
 	.identifiant {
 		overflow-wrap: anywhere;
 		font-variant-numeric: tabular-nums;
