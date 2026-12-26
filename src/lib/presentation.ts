@@ -1,7 +1,7 @@
 /** Habillage de la feuille de chaque jeu : des données, jamais de code propre à un jeu. */
 import type { Manche } from './moteur/calcul.ts';
 import type { Champ } from './moteur/types.ts';
-import donnees from './presentations.json';
+import donnees from './presentations.json' with { type: 'json' };
 
 export const TEINTES = ['rouge', 'bleu', 'vert', 'jaune', 'violet', 'orange', 'gris', 'brun', 'rose', 'turquoise', 'noir', 'blanc'];
 

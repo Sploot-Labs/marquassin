@@ -18,7 +18,7 @@
 <svelte:head><title>Mes feuilles, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Mes feuilles</h1>
-	<p>Un jeu manque ? Décrivez son décompte en quelques réglages. La feuille s'ajoute à votre bibliothèque.</p>
+	<p>Un jeu manque ? Décrivez son décompte en quelques réglages. La feuille s'ajoute à votre bibliothèque. Vous pouvez aussi <a href={resolve('/demander')}>nous le demander</a>.</p>
 	<div><a class="btn principal" href={resolve('/feuilles/creer')}>Créer une feuille</a></div>
 	{#if feuilles?.length}
 		<ul class="pile serre">

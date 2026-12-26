@@ -57,6 +57,12 @@ const ETAPES = [
 		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
 		jour TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (compte, jour)
 	) STRICT;
+	`,
+	/* Jeux demandés : une demande par nom, et la limite du jour tient après un redémarrage. */
+	`
+	CREATE TABLE demandes (
+		cle TEXT PRIMARY KEY, le INTEGER NOT NULL, lien TEXT NOT NULL
+	) STRICT;
 	`
 ];
 

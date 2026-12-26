@@ -16,8 +16,9 @@ export const participants = (...noms: string[]): Participant[] =>
 		joueurs: [{ id: `j-${nom}`, nom }]
 	}));
 
-export function partie(id: string, ...noms: string[]): Partie {
-	return creerPartie(jeu(id), participants(...noms), { type: 'appareil' }, 1000);
+/** `quoi` : un jeu fourni, ou une feuille qui n'est pas encore rangée. */
+export function partie(quoi: string | Feuille, ...noms: string[]): Partie {
+	return creerPartie(typeof quoi === 'string' ? jeu(quoi) : quoi, participants(...noms), { type: 'appareil' }, 1000);
 }
 
 export function avec(p: Partie, ...s: [Manche, string, string, number | number[] | boolean | null][]) {
@@ -37,8 +38,8 @@ export const exemples = (): Record<string, Exemple[]> =>
 	Object.fromEntries(
 		readdirSync(dossier).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(join(dossier, f), 'utf8'))])
 	);
-export function jouerExemple(id: string, ex: Exemple) {
-	let p = { ...partie(id, ...Object.keys(ex.saisies)), manches: ex.manches };
+export function jouerExemple(quoi: string | Feuille, ex: Exemple) {
+	let p = { ...partie(quoi, ...Object.keys(ex.saisies)), manches: ex.manches };
 	for (const [qui, manches] of Object.entries(ex.saisies))
 		for (const [m, champs] of Object.entries(manches))
 			for (const [c, v] of Object.entries(champs)) {

@@ -133,8 +133,9 @@
 				{:else if tri === 'recents' && !recents.length}
 					<p>Aucune partie jouée. Choisissez un jeu dans « Tous » pour commencer.</p>
 				{:else}
-					<p>Aucun jeu ne correspond. Changez la recherche, ou comptez avec la feuille libre.</p>
+					<p>Aucun jeu ne correspond. Changez la recherche, demandez ce jeu, ou comptez avec la feuille libre.</p>
 					<div class="rang">
+						<a class="btn principal" href={resolve(`/demander?jeu=${encodeURIComponent(recherche.trim().slice(0, 80))}`)}>Demander ce jeu</a>
 						<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}>Ouvrir la feuille libre</a>
 						<a class="btn" href={resolve('/feuilles')}>Créer une feuille</a>
 					</div>

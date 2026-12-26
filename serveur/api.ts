@@ -13,6 +13,7 @@ import { lireDocument, objet } from '../src/lib/moteur/lecture.ts';
 import { ligue, statistiques } from '../src/lib/moteur/stats.ts';
 import type { Documents, Partage, Partie, TypeDocument } from '../src/lib/moteur/types.ts';
 import { transaction } from './base.ts';
+import type { Depot } from './demandes.ts';
 import { EchecLecture, type JeuPhoto, type Lecteur } from './photo.ts';
 
 export interface Config {
@@ -25,6 +26,12 @@ export interface Config {
 		limite: number;
 		jeux: Map<string, JeuPhoto>;
 		lire: Lecteur;
+	};
+	/** Demandes de nouveaux jeux. Absentes, la page renvoie vers GitHub. */
+	demandes?: {
+		/** Demandes par jour, pour tout le site. */
+		limite: number;
+		deposer: Depot;
 	};
 }
 export interface Requete {
@@ -87,12 +94,12 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 
 	/* Freins par adresse : ils protègent la connexion et les codes d'invitation. */
 	const essais = new Map<string, { n: number; jusqua: number }>();
-	function freiner(cle: string, max: number) {
+	function freiner(cle: string, max: number, duree = 60_000, message = 'Trop de tentatives. Attendez une minute, puis réessayez.') {
 		const t = maintenant();
 		if (essais.size > 10_000) for (const [k, e] of essais) if (e.jusqua < t) essais.delete(k);
 		const e = essais.get(cle);
-		if (!e || e.jusqua < t) essais.set(cle, { n: 1, jusqua: t + 60_000 });
-		else if (++e.n > max) throw new Refus(429, 'Trop de tentatives. Attendez une minute, puis réessayez.');
+		if (!e || e.jusqua < t) essais.set(cle, { n: 1, jusqua: t + duree });
+		else if (++e.n > max) throw new Refus(429, message);
 	}
 
 	const texte = (d: unknown, cle: string, max: number, message: string): string => {
@@ -343,11 +350,46 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		}
 	}
 
+	/** Une demande de jeu, sans compte. L'adresse réseau ne sert qu'au frein, en mémoire. */
+	async function demanderJeu(r: Requete) {
+		if (!config.demandes) throw new Refus(404, 'Ce site ne prend pas de demande de jeu.');
+		const { limite, deposer } = config.demandes;
+		const jeu = texte(r.corps, 'jeu', 80, 'Écrivez le nom du jeu, en 80 caractères au plus.').replace(/\s+/g, ' ');
+		const decompte = texte(r.corps, 'decompte', 3000, 'Expliquez comment les points se comptent, en 3 000 caractères au plus.');
+		const brut = objet(r.corps) ? r.corps.lien : '';
+		const lien = typeof brut === 'string' ? brut.trim() : '';
+		if (lien && (lien.length > 500 || !/^https:\/\/[^\s]+$/.test(lien) || !URL.canParse(lien)))
+			throw new Refus(400, 'Le lien du livret doit commencer par https://');
+		const cle = jeu.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+		if (!cle) throw new Refus(400, 'Écrivez le nom du jeu.');
+
+		const t = maintenant();
+		freiner(`demande:${r.ip}`, 5, JOUR, 'Vous avez déjà fait cinq demandes. Réessayez demain.');
+		const deja = un<{ le: number; lien: string }>('SELECT le, lien FROM demandes WHERE cle = ?', cle);
+		if (deja?.lien && deja.le > t - 90 * JOUR) return { lien: deja.lien, deja: true };
+		if (deja && deja.le > t - 60_000) throw new Refus(409, 'Ce jeu est en cours de demande. Réessayez dans une minute.');
+		const { n } = un<{ n: number }>('SELECT count(*) AS n FROM demandes WHERE le > ?', t - JOUR)!;
+		if (n >= limite) throw new Refus(429, "Beaucoup de jeux ont été demandés aujourd'hui. Réessayez demain.");
+		/* Notée avant l'envoi : deux demandes simultanées n'ouvrent pas deux issues. */
+		faire('INSERT OR REPLACE INTO demandes VALUES (?, ?, ?)', cle, t, '');
+		try {
+			const adresse = await deposer({ jeu, lien, decompte });
+			faire('UPDATE demandes SET lien = ? WHERE cle = ?', adresse, cle);
+			return { lien: adresse, deja: false };
+		} catch (e) {
+			faire('DELETE FROM demandes WHERE cle = ?', cle);
+			console.error(`Demande de jeu impossible : ${(e as Error).message}`);
+			throw new Refus(503, "La demande n'est pas partie. Votre texte est toujours là, réessayez dans un moment.");
+		}
+	}
+
 	/* Routes */
 
 	type Traitement = (r: Requete, compte: string, p: string[]) => unknown;
 	const publiques: Record<string, (r: Requete) => unknown> = {
 		'GET /etat': () => ({ ok: true }),
+		'GET /demandes': () => ({ ouvert: Boolean(config.demandes) }),
+		'POST /demandes': demanderJeu,
 
 		'POST /inscription': async (r) => {
 			freiner(`auth:${r.ip}`, 30);

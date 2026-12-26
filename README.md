@@ -133,6 +133,8 @@ Le dossier `deploiement` contient un exemple complet avec Caddy, qui obtient le 
 
 Trois variables facultatives ouvrent la lecture des photos. `ANTHROPIC_API_KEY` est votre clé : sans elle, la fonction est éteinte. `PHOTO_COMPTES` liste les comptes autorisés, séparés par des virgules ; une fois la clé en place, chacun trouve son identifiant sur la page Compte. `PHOTO_LIMITE` borne les photos par jour et par compte, 50 par défaut. L'inscription est ouverte à tous, mais un compte absent de la liste ne dépense rien. Fixez tout de même un plafond de dépense dans la console Anthropic.
 
+`DEMANDES_JETON` ouvre la page « Demander un jeu » : c'est un jeton GitHub qui n'a que le droit d'écrire des issues dans `DEMANDES_DEPOT`, par défaut `Sploot-Labs/marquassin`. Sans lui, la page renvoie vers GitHub. `DEMANDES_LIMITE` borne les demandes par jour pour tout le site, 10 par défaut. La suite est décrite dans [docs/demandes-de-jeux.md](./docs/demandes-de-jeux.md).
+
 Toutes les heures, le serveur écrit à côté de la base une copie saine, `marquassin.db.copie`. C'est elle qu'il faut sauvegarder et restaurer, pas `marquassin.db`, qui peut être en cours d'écriture.
 
 Pousser une étiquette `vX.Y.Z` publie l'image `ghcr.io/sploot-labs/marquassin:X.Y.Z`.

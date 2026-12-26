@@ -5,6 +5,7 @@ import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { creerApi, DUREE_SESSION, type Config } from './api.ts';
 import { copierBase, ouvrirBase } from './base.ts';
+import { creerDepot } from './demandes.ts';
 import { chargerJeux, creerLecteur } from './photo.ts';
 
 const env = process.env;
@@ -25,7 +26,7 @@ const CORPS_MAX = 20_000_000;
 
 if (chemin !== ':memory:') mkdirSync(dirname(chemin), { recursive: true });
 const base = ouvrirBase(chemin);
-const api = creerApi(base, { origine, photo: configurerPhoto() });
+const api = creerApi(base, { origine, photo: configurerPhoto(), demandes: configurerDemandes() });
 
 /** Sans clé, la lecture des photos est éteinte et rien ne part vers Anthropic. */
 function configurerPhoto(): Config['photo'] {
@@ -35,6 +36,17 @@ function configurerPhoto(): Config['photo'] {
 	if (!Number.isInteger(limite) || limite < 1) throw new Error('PHOTO_LIMITE doit être un nombre entier, 1 au moins.');
 	const comptes = new Set((env.PHOTO_COMPTES ?? '').split(',').map((c) => c.trim()).filter(Boolean));
 	return { comptes, limite, jeux: chargerJeux(), lire: creerLecteur(new Anthropic({ apiKey })) };
+}
+
+/** Sans jeton, la page des demandes renvoie vers GitHub. */
+function configurerDemandes(): Config['demandes'] {
+	const jeton = env.DEMANDES_JETON?.trim();
+	if (!jeton) return undefined;
+	const limite = Number(env.DEMANDES_LIMITE || 10);
+	if (!Number.isInteger(limite) || limite < 1) throw new Error('DEMANDES_LIMITE doit être un nombre entier, 1 au moins.');
+	const depot = env.DEMANDES_DEPOT || 'Sploot-Labs/marquassin';
+	if (!/^[\w.-]+\/[\w.-]+$/.test(depot)) throw new Error('DEMANDES_DEPOT doit ressembler à compte/depot.');
+	return { limite, deposer: creerDepot(jeton, depot) };
 }
 
 const TYPES: Record<string, string> = {

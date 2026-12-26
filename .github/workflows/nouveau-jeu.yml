@@ -1,0 +1,175 @@
+name: Nouveau jeu
+
+# Une issue étiquetée « jeu » devient une feuille. Le texte de l'issue vient d'un inconnu :
+#   ecrire     Claude cherche et rédige. Il ne rend que du texte, sans outil sur cette machine.
+#   controler  Sans IA et sans secret : valide, range les fichiers, lance les contrôles, rend un patch.
+#   publier    Seule étape qui a le droit d'écrire. Elle n'exécute rien de ce qui a été rédigé.
+# La fusion automatique attend la variable JEUX_AUTO=oui. Voir docs/demandes-de-jeux.md.
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: nouveau-jeu-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+env:
+  NUMERO: ${{ github.event.issue.number }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  ecrire:
+    name: écrire la feuille
+    if: github.event.label.name == 'jeu' && github.event.issue.state == 'open' && vars.JEUX_ACTIF == 'oui'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+    steps:
+      - name: Limite du jour
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMITE: ${{ vars.JEUX_LIMITE || '10' }}
+        run: |
+          n=$(gh run list --workflow nouveau-jeu.yml --created ">=$(date -u +%F)" --limit 200 --json conclusion --jq '[.[] | select(.conclusion != "skipped")] | length')
+          echo "$n aujourd'hui, $LIMITE au plus"
+          [ "$n" -le "$LIMITE" ]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci --ignore-scripts
+      - name: Lire la demande
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GH_REPO/issues/$NUMERO" --jq '{titre: .title, texte: .body}' > issue.json
+          gh api "repos/$GH_REPO/issues/$NUMERO/comments" --jq '[.[] | select(.user.type != "Bot") | .body]' > reponses.json
+          jq -s '.[0] + {reponses: .[1]}' issue.json reponses.json > demande.json
+      - name: Rédiger
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.JEUX_ANTHROPIC_API_KEY }}
+        run: node outils/demande/ecrire.ts demande.json resultat.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: resultat, path: resultat.json, retention-days: 7 }
+
+  controler:
+    name: contrôler
+    needs: ecrire
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      statut: ${{ steps.ranger.outputs.statut }}
+      id: ${{ steps.ranger.outputs.id }}
+      nom: ${{ steps.ranger.outputs.nom }}
+      auto: ${{ steps.ranger.outputs.auto }}
+      raison: ${{ steps.ranger.outputs.raison }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: resultat, path: recu }
+      - id: ranger
+        run: node outils/demande/controler.ts recu/resultat.json
+      - name: Contrôles du dépôt
+        if: steps.ranger.outputs.statut == 'pret'
+        env:
+          ID: ${{ steps.ranger.outputs.id }}
+        run: |
+          npm run jeux
+          node outils/verifier-jeu.ts "$ID"
+          npm run check
+          npm test
+          npm run build
+      - name: Préparer le patch
+        if: steps.ranger.outputs.statut == 'pret'
+        run: |
+          git add src tests
+          git diff --cached --binary > jeu.patch
+      - if: steps.ranger.outputs.statut == 'pret'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: patch, path: jeu.patch, retention-days: 7 }
+      - if: steps.ranger.outputs.statut != 'pret'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: message, path: message.md, retention-days: 7 }
+
+  repondre:
+    name: répondre
+    needs: controler
+    if: needs.controler.outputs.statut == 'question' || needs.controler.outputs.statut == 'echec'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: message }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment "$NUMERO" --body-file message.md
+
+  publier:
+    name: publier
+    needs: controler
+    if: needs.controler.outputs.statut == 'pret'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Le jeton vit dans cet environnement, hors de portée des autres étapes.
+    environment: publication
+    permissions:
+      contents: read
+    env:
+      GH_TOKEN: ${{ secrets.PUBLICATION_JETON }}
+      ID: ${{ needs.controler.outputs.id }}
+      NOM: ${{ needs.controler.outputs.nom }}
+      AUTO: ${{ needs.controler.outputs.auto }}
+      RAISON: ${{ needs.controler.outputs.raison }}
+      JEUX_AUTO: ${{ vars.JEUX_AUTO }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: patch, path: recu }
+      - name: Seulement les fichiers d'un jeu
+        run: |
+          [[ "$ID" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
+          git apply --index recu/jeu.patch
+          printf '%s\n' "A src/lib/jeux/$ID.json" "A tests/unitaires/exemples/$ID.json" \
+            'M src/ambiances.css' 'M src/lib/boites.json' 'M src/lib/emblemes.ts' 'M src/lib/jeux/catalogue.ts' \
+            'M src/lib/presentations.json' 'M src/lib/univers.json' | sort > permis
+          git diff --cached --name-status --no-renames | tr '\t' ' ' | sort > touches
+          diff permis touches
+          [ -z "$(git diff --cached --summary | grep -E 'mode (change|120000|100755)')" ]
+      - name: Ouvrir la PR
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "jeu/$ID"
+          git commit -s -m "feat(jeux): feuille pour $NOM"
+          gh auth setup-git
+          git push --force origin "jeu/$ID"
+          {
+            echo "Feuille préparée par Claude à partir de la demande #$NUMERO, puis contrôlée sans IA."
+            echo
+            echo "Publication sans relecture possible : $AUTO ($RAISON)."
+            echo
+            echo "Closes #$NUMERO"
+          } > corps.md
+          gh pr view "jeu/$ID" --json state --jq .state 2>/dev/null | grep -qx OPEN \
+            || gh pr create --head "jeu/$ID" --title "feat(jeux): feuille pour $NOM" --body-file corps.md
+      - name: Fusionner si la règle est remplie
+        if: needs.controler.outputs.auto == 'oui' && vars.JEUX_AUTO == 'oui'
+        run: |
+          sleep 60
+          gh pr checks "jeu/$ID" --watch --fail-fast
+          gh pr merge "jeu/$ID" --squash --delete-branch
