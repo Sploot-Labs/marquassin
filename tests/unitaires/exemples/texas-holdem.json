@@ -1,0 +1,67 @@
+[
+  {
+    "nom": "exemple construit, trois personnes, une reprise de jetons",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "recus": 1000,
+          "rendus": 2350
+        }
+      },
+      "B": {
+        "0": {
+          "recus": 2000,
+          "rendus": 650
+        }
+      },
+      "C": {
+        "0": {
+          "recus": 1000,
+          "rendus": 1000
+        }
+      }
+    },
+    "totaux": {
+      "A": 1350,
+      "B": -1350,
+      "C": 0
+    },
+    "gagnants": [
+      "A"
+    ]
+  },
+  {
+    "nom": "exemple construit, une personne à zéro jeton et deux à égalité",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "recus": 500,
+          "rendus": 750
+        }
+      },
+      "B": {
+        "0": {
+          "recus": 500,
+          "rendus": 750
+        }
+      },
+      "C": {
+        "0": {
+          "recus": 500,
+          "rendus": 0
+        }
+      }
+    },
+    "totaux": {
+      "A": 250,
+      "B": 250,
+      "C": -500
+    },
+    "gagnants": [
+      "A",
+      "B"
+    ]
+  }
+]

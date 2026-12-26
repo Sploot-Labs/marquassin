@@ -1,0 +1,61 @@
+[
+  {
+    "nom": "série inventée de trois parties, deux pour C",
+    "manches": 3,
+    "saisies": {
+      "A": {
+        "0": {
+          "victoire": true
+        }
+      },
+      "B": {},
+      "C": {
+        "1": {
+          "victoire": true
+        },
+        "2": {
+          "victoire": true
+        }
+      }
+    },
+    "totaux": {
+      "A": 1,
+      "B": 0,
+      "C": 2
+    },
+    "gagnants": [
+      "C"
+    ]
+  },
+  {
+    "nom": "cas de bord inventé : une partie chacun, égalité sur la série",
+    "manches": 3,
+    "saisies": {
+      "A": {
+        "0": {
+          "victoire": true
+        }
+      },
+      "B": {
+        "1": {
+          "victoire": true
+        }
+      },
+      "C": {
+        "2": {
+          "victoire": true
+        }
+      }
+    },
+    "totaux": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    "gagnants": [
+      "A",
+      "B",
+      "C"
+    ]
+  }
+]

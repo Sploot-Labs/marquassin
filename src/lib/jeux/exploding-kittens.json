@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "exploding-kittens",
+  "version": 1,
+  "nom": "Exploding Kittens",
+  "symbole": "bombe",
+  "ambiance": "fete",
+  "motsCles": [
+    "cartes",
+    "chatons",
+    "chats",
+    "élimination",
+    "explosion",
+    "désamorçage",
+    "asmodee"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 5
+  },
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "victoire",
+      "type": "case",
+      "libelle": "Dernière personne en vie",
+      "points": 1,
+      "facultatif": true,
+      "exclusive": true,
+      "aide": "La seule à ne pas avoir explosé"
+    }
+  ],
+  "score": "victoire",
+  "source": {
+    "titre": "Règles du jeu Exploding Kittens, édition originale, 2017",
+    "url": "https://www.le-chat-chouette-des-jeux.fr/_downloads/42ee11e5a4c080683e2b17c2bad24c6b",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret français numérisé, hébergé par un bar à jeux. La règle anglaise actuelle de l'éditeur, lue aussi, donne la même fin de partie."
+  },
+  "remarques": [
+    "Le livret ne compte pas de points : le total est le nombre de parties gagnées.",
+    "Une partie n'a qu'une seule personne gagnante. Le livret ne dit rien d'une série de parties, une égalité y est donc partagée."
+  ]
+}

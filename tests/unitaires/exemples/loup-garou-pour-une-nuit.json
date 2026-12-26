@@ -1,0 +1,85 @@
+[
+  {
+    "nom": "mini-tournoi selon le livret, parties inventées : A atteint cinq jetons",
+    "manches": 6,
+    "saisies": {
+      "A": {
+        "0": {
+          "victoire": true
+        },
+        "1": {
+          "victoire": true
+        },
+        "2": {
+          "victoire": true
+        },
+        "4": {
+          "victoire": true
+        },
+        "5": {
+          "victoire": true
+        }
+      },
+      "B": {
+        "0": {
+          "victoire": true
+        },
+        "2": {
+          "victoire": true
+        },
+        "3": {
+          "victoire": true
+        }
+      },
+      "C": {
+        "1": {
+          "victoire": true
+        },
+        "3": {
+          "victoire": true
+        }
+      }
+    },
+    "totaux": {
+      "A": 5,
+      "B": 3,
+      "C": 2
+    },
+    "gagnants": [
+      "A"
+    ]
+  },
+  {
+    "nom": "cas du livret : le Tanneur et un Loup-garou meurent, le Tanneur et le village gagnent",
+    "manches": 1,
+    "saisies": {
+      "Tanneur": {
+        "0": {
+          "victoire": true
+        }
+      },
+      "Loup": {},
+      "Voyante": {
+        "0": {
+          "victoire": true
+        }
+      },
+      "Villageois": {
+        "0": {
+          "victoire": true
+        }
+      }
+    },
+    "totaux": {
+      "Tanneur": 1,
+      "Loup": 0,
+      "Voyante": 1,
+      "Villageois": 1
+    },
+    "gagnants": [
+      "Tanneur",
+      "Voyante",
+      "Villageois"
+    ]
+  }
+]

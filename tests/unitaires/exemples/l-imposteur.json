@@ -1,0 +1,61 @@
+[
+	{
+		"nom": "inventé, trois manches, une par issue possible",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"cache": true
+				}
+			},
+			"B": {
+				"1": {
+					"devine": true
+				}
+			},
+			"C": {
+				"2": {
+					"battu": true
+				}
+			},
+			"D": {}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 3,
+			"C": 0,
+			"D": 1
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé, égalité que le livret tranche par un vote",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"cache": true
+				}
+			},
+			"B": {
+				"1": {
+					"cache": true
+				}
+			},
+			"C": {},
+			"D": {}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 3,
+			"C": 0,
+			"D": 0
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "flow",
+  "version": 1,
+  "nom": "Flow",
+  "symbole": "goutte",
+  "ambiance": "haute-mer",
+  "motsCles": [
+    "coopératif",
+    "brain games",
+    "chat",
+    "bateau",
+    "tuiles",
+    "temps réel",
+    "film"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 6
+  },
+  "mode": "cooperatif",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "reussite",
+      "type": "case",
+      "libelle": "Animaux à bord",
+      "points": 1,
+      "facultatif": true,
+      "aide": "Les quatre animaux sont reliés au bateau avant la fin des tuiles"
+    },
+    {
+      "id": "scenarios",
+      "type": "choix",
+      "libelle": "Cartes Scénario",
+      "facultatif": true,
+      "aide": "Pour mémoire, ne change pas le total",
+      "options": [
+        {
+          "valeur": 0,
+          "libelle": "Sans"
+        },
+        {
+          "valeur": 1,
+          "libelle": "1, très facile"
+        },
+        {
+          "valeur": 2,
+          "libelle": "2, facile"
+        },
+        {
+          "valeur": 3,
+          "libelle": "3, moyen"
+        },
+        {
+          "valeur": 4,
+          "libelle": "4, difficile"
+        },
+        {
+          "valeur": 5,
+          "libelle": "5, très difficile"
+        },
+        {
+          "valeur": 6,
+          "libelle": "6, inimaginable"
+        }
+      ]
+    }
+  ],
+  "score": "reussite",
+  "source": {
+    "titre": "Livret de règles Flow, Brain Games",
+    "url": "https://media.play-in.com/pdf/rules_games/flow_fr.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret multilingue de l'éditeur, partie française, hébergé par la boutique Play-in."
+  },
+  "remarques": [
+    "Le jeu ne donne pas de points : le total est le nombre de parties gagnées.",
+    "La partie est perdue s'il ne reste ni tuile à piocher ni carte Action à jouer au début d'un tour."
+  ]
+}

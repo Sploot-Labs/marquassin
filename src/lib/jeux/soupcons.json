@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "soupcons",
+  "version": 1,
+  "nom": "Soupçons",
+  "symbole": "lune",
+  "ambiance": "jungle",
+  "motsCles": [
+    "cartes",
+    "bluff",
+    "rôles cachés",
+    "serpent",
+    "snake charmers",
+    "falsche schlangen",
+    "spielwiese"
+  ],
+  "joueurs": {
+    "min": 3,
+    "max": 6
+  },
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "victoire",
+      "type": "case",
+      "libelle": "Victoire",
+      "points": 1,
+      "facultatif": true,
+      "aide": "À cocher pour chaque membre du camp gagnant, selon sa main à la fin"
+    }
+  ],
+  "score": "victoire",
+  "source": {
+    "titre": "Règles de Snake Charmers, Edition Spielwiese",
+    "url": "https://rulespal.com/snake-charmers/rulebook",
+    "consulteLe": "2026-12-26",
+    "remarque": "Règle en anglais retranscrite par RulesPal. Le livret français n'a pas été lu, mais Ludum et Des Jeux Une Fois décrivent la même fin de partie."
+  },
+  "remarques": [
+    "Le jour se lève quand toutes les cartes du centre sont côté jour : les personnes sans Serpent en main gagnent.",
+    "S'il ne reste qu'une carte au centre, côté nuit, les personnes qui ont au moins un Serpent en main gagnent.",
+    "Le jeu ne compte pas de points : le total est le nombre de victoires."
+  ]
+}

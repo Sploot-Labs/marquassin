@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "hitster",
+  "version": 1,
+  "nom": "Hitster",
+  "symbole": "rond",
+  "ambiance": "fete",
+  "motsCles": [
+    "musique",
+    "jumbo",
+    "chansons",
+    "frise",
+    "blind test",
+    "spotify"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 10
+  },
+  "mode": "individuel",
+  "manches": null,
+  "seuilFin": 10,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "cartes",
+      "type": "compteur",
+      "libelle": "Cartes sur la frise",
+      "unite": "une carte",
+      "min": 0,
+      "max": 40,
+      "aide": "Carte de départ comprise"
+    },
+    {
+      "id": "jetons",
+      "type": "compteur",
+      "libelle": "Jetons Hitster",
+      "unite": "un jeton",
+      "min": 0,
+      "max": 5,
+      "facultatif": true,
+      "aide": "Jetons en main, pour mémoire, cinq au plus"
+    }
+  ],
+  "score": "cartes",
+  "source": {
+    "titre": "Comment jouer à Hitster Original, site officiel",
+    "url": "https://hitstergame.com/fr-fr/comment-jouer/",
+    "consulteLe": "2026-12-26",
+    "remarque": "Page française officielle, pas le livret de la boîte. Elle ne dit pas si la carte de départ compte parmi les dix. Nombre de joueurs selon les fiches de vente."
+  },
+  "remarques": [
+    "La partie s'arrête dès que quelqu'un a dix cartes bien placées. Une seule manche suffit : ajoutez les cartes au fur et à mesure.",
+    "Si votre table ne compte pas la carte de départ, ne l'ajoutez pas ici.",
+    "Trois jetons s'échangent contre une carte. Les jetons ne donnent pas de points.",
+    "La page officielle ne dit rien des égalités : la victoire est partagée ici.",
+    "Le mode coopératif, une frise commune et cinq jetons, n'est pas compté."
+  ]
+}

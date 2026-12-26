@@ -23,6 +23,13 @@ test('chaque jeu a sa phrase, et chaque ligne son pictogramme et sa couleur', ()
 	}
 });
 
+test('chaque feuille libre a son emblème et sa couverture', () => {
+	for (const { id } of jeux.filter((f) => f.id.startsWith('feuille-libre'))) {
+		expect(emblemes[id]?.join(''), id).toBeTruthy();
+		expect(lire(`static/couvertures/${id}.svg`), id).toMatch(/^<svg /);
+	}
+});
+
 test('le texte posé sur une couleur de ligne reste lisible', () => {
 	const css = lire('src/app.css');
 	for (const t of TEINTES) {

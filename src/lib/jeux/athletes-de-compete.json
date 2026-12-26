@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "athletes-de-compete",
+  "version": 1,
+  "nom": "Athlètes de Compète",
+  "symbole": "etoile",
+  "ambiance": "fete",
+  "motsCles": [
+    "magical athlete",
+    "iello",
+    "course",
+    "dés",
+    "richard garfield",
+    "cmyk"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 6
+  },
+  "mode": "individuel",
+  "manches": 4,
+  "nomManche": "Course",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "recompense",
+      "type": "nombre",
+      "libelle": "Trophée ou médaille",
+      "min": 0,
+      "max": 50,
+      "aide": "Valeur inscrite sur le jeton d'or ou d'argent, 0 sans jeton. Avec deux athlètes, additionnez."
+    },
+    {
+      "id": "bronze",
+      "type": "nombre",
+      "libelle": "Jetons bronze",
+      "min": -50,
+      "max": 100,
+      "raccourcis": [
+        1,
+        3
+      ],
+      "facultatif": true,
+      "aide": "Points gagnés pendant la course, en négatif si vous en avez perdu"
+    }
+  ],
+  "score": {
+    "somme": [
+      "recompense",
+      "bronze"
+    ]
+  },
+  "source": {
+    "titre": "Règles des Athlètes de Compète, regles-du-jeu.net",
+    "url": "https://www.regles-du-jeu.net/regles-des-athletes-de-compete/",
+    "consulteLe": "2026-12-26",
+    "remarque": "Résumé français d'un site tiers, recoupé avec la règle anglaise (rulespal.com). Le livret iello est introuvable en ligne. La valeur des jetons d'or et d'argent n'y figure pas : elle se lit sur le jeton."
+  },
+  "remarques": [
+    "Quatre courses. Les trophées et les médailles valent de plus en plus.",
+    "Si personne ne finit deuxième, la médaille de la course est défaussée.",
+    "Pas de départage : en cas d'égalité, la victoire est partagée."
+  ]
+}

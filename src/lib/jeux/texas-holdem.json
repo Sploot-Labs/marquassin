@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "texas-holdem",
+  "version": 1,
+  "nom": "Texas Hold'em",
+  "symbole": "trefle",
+  "ambiance": "salon",
+  "motsCles": [
+    "poker",
+    "jetons",
+    "cartes",
+    "holdem",
+    "tapis",
+    "mallette"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 10
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "recus",
+      "type": "nombre",
+      "libelle": "Jetons reçus",
+      "min": 0,
+      "max": 100000000,
+      "aide": "Jetons de départ, plus ceux repris en cours de soirée"
+    },
+    {
+      "id": "rendus",
+      "type": "nombre",
+      "libelle": "Jetons rendus",
+      "min": 0,
+      "max": 100000000,
+      "aide": "Jetons en main à la fin, 0 si vous avez tout perdu"
+    }
+  ],
+  "score": {
+    "difference": [
+      "rendus",
+      "recus"
+    ]
+  },
+  "source": {
+    "titre": "Règles du Texas Hold'em, Bicycle",
+    "url": "https://bicyclecards.com/how-to-play/texas-holdem-poker",
+    "consulteLe": "2026-12-26",
+    "remarque": "Page anglaise d'un fabricant de cartes, recoupée avec regles-du-jeu.net, d'où vient la limite de 10 personnes. Ces règles décrivent une main, pas le bilan d'une soirée : le solde de jetons est un choix du site."
+  },
+  "remarques": [
+    "Le total est le solde de jetons de la soirée : jetons rendus moins jetons reçus.",
+    "Les jetons servent de points, sans valeur en argent.",
+    "La somme de tous les soldes doit faire zéro. Sinon, recomptez les jetons.",
+    "À égalité de solde, la victoire est partagée. C'est un choix du site."
+  ]
+}

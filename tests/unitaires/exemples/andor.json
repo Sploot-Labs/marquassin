@@ -1,0 +1,36 @@
+[
+	{
+		"nom": "parcours inventé, cinq légendes dont trois réussies",
+		"manches": 5,
+		"saisies": {
+			"A": {
+				"0": {
+					"reussite": true
+				},
+				"1": {
+					"reussite": true
+				},
+				"4": {
+					"reussite": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 3
+		}
+	},
+	{
+		"nom": "une seule légende, perdue",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reussite": false
+				}
+			}
+		},
+		"totaux": {
+			"A": 0
+		}
+	}
+]

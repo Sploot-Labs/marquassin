@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "otys",
+  "version": 1,
+  "nom": "Otys",
+  "symbole": "goutte",
+  "ambiance": "haute-mer",
+  "motsCles": [
+    "pearl games",
+    "libellud",
+    "claude lucchini",
+    "plongeurs",
+    "contrats",
+    "colonie",
+    "notoriété"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Ressources restantes",
+      "valeur": "ressources",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "notoriete",
+      "type": "nombre",
+      "libelle": "Points de notoriété",
+      "min": 0,
+      "max": 60,
+      "aide": "Votre place sur la piste de la colonie, à la fin de la dernière manche"
+    },
+    {
+      "id": "ressources",
+      "type": "compteur",
+      "libelle": "Ressources restantes",
+      "unite": "une ressource",
+      "min": 0,
+      "max": 40,
+      "section": "En cas d'égalité",
+      "aide": "Celles qui restent dans votre zone de recherche",
+      "facultatif": true
+    }
+  ],
+  "score": "notoriete",
+  "source": {
+    "titre": "Otys, transcription anglaise du livret, RulesPal",
+    "url": "https://rulespal.com/otys/rulebook",
+    "consulteLe": "2026-12-26",
+    "remarque": "Même départage chez ultraboardgames.com. Le livret français (pearlgames.be) est trop lourd pour avoir été ouvert : seul un extrait, donné par un moteur de recherche, confirme la fin à 18 points et le terme « notoriété ». Le nom français de la zone de recherche peut différer."
+  },
+  "remarques": [
+    "Dès que quelqu'un atteint 18 points, on termine la manche en cours, puis le plus haut total gagne.",
+    "Les points se marquent sur la piste pendant la partie. Crédits, batteries et ressources restantes n'en donnent pas à la fin.",
+    "Égalité : le plus de ressources restantes, puis la victoire est partagée."
+  ]
+}

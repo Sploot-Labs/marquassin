@@ -1656,5 +1656,433 @@
 				"teinte": "jaune"
 			}
 		}
+	},
+	"andor": {
+		"titre": "Le château tient-il encore debout ?",
+		"champs": {
+			"reussite": {
+				"icone": "bouclier",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"athletes-de-compete": {
+		"titre": "À vos marques, qui monte sur le podium ?",
+		"champs": {
+			"recompense": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"bronze": {
+				"icone": "etoile",
+				"teinte": "brun"
+			}
+		}
+	},
+	"attention-chat-mechant": {
+		"titre": "Quelle bêtise, ce matin ?",
+		"champs": {
+			"victoire": {
+				"icone": "patte",
+				"teinte": "brun"
+			}
+		}
+	},
+	"aventuriers-du-rail-europe": {
+		"titre": "En voiture, on compte les wagons !",
+		"colonnes": 2,
+		"champs": {
+			"routes-1": {
+				"icone": "rails",
+				"teinte": "gris"
+			},
+			"routes-2": {
+				"icone": "rails",
+				"teinte": "vert"
+			},
+			"routes-3": {
+				"icone": "rails",
+				"teinte": "bleu"
+			},
+			"routes-4": {
+				"icone": "rails",
+				"teinte": "violet"
+			},
+			"routes-6": {
+				"icone": "rails",
+				"teinte": "orange"
+			},
+			"routes-8": {
+				"icone": "rails",
+				"teinte": "rouge"
+			},
+			"billets-reussis": {
+				"icone": "ticket",
+				"teinte": "vert"
+			},
+			"billets-rates": {
+				"icone": "ticket",
+				"teinte": "rouge"
+			},
+			"gares": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"chemin": {
+				"icone": "train",
+				"teinte": "orange"
+			},
+			"nombre-billets": {
+				"icone": "ticket",
+				"teinte": "gris"
+			}
+		}
+	},
+	"bang": {
+		"titre": "Qui a fait la loi ?",
+		"champs": {
+			"victoire": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"dobble": {
+		"titre": "Qui a l'oeil le plus vif ?",
+		"champs": {
+			"victoire": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"exploding-kittens": {
+		"titre": "Qui n'a pas explosé ?",
+		"champs": {
+			"victoire": {
+				"icone": "bombe",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"flow": {
+		"titre": "Tout le monde est à bord ?",
+		"champs": {
+			"reussite": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"scenarios": {
+				"icone": "vague",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"hitster": {
+		"titre": "Avant ou après ce tube ?",
+		"champs": {
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "rose"
+			},
+			"jetons": {
+				"icone": "pion",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"l-imposteur": {
+		"titre": "Qui n'avait pas le mot ?",
+		"champs": {
+			"cache": {
+				"icone": "masque",
+				"teinte": "noir"
+			},
+			"devine": {
+				"icone": "bulle",
+				"teinte": "orange"
+			},
+			"battu": {
+				"icone": "pouce",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"la-main-du-roi": {
+		"titre": "Qui a l'oreille du roi ?",
+		"colonnes": 2,
+		"champs": {
+			"stark": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			},
+			"greyjoy": {
+				"icone": "tentacule",
+				"teinte": "noir"
+			},
+			"lannister": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"targaryen": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"baratheon": {
+				"icone": "epee",
+				"teinte": "jaune"
+			},
+			"tyrell": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"tully": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"la-petite-mort": {
+		"titre": "Le diplôme est dans la poche ?",
+		"champs": {
+			"objectifs": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"ames": {
+				"icone": "plume",
+				"teinte": "violet"
+			},
+			"personnages": {
+				"icone": "crane",
+				"teinte": "gris"
+			}
+		}
+	},
+	"loup-garou-pour-une-nuit": {
+		"titre": "Bien dormi, cette nuit ?",
+		"champs": {
+			"victoire": {
+				"icone": "lune",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"loups-garous-de-thiercelieux": {
+		"titre": "Le village s'est-il réveillé ?",
+		"champs": {
+			"victoire": {
+				"icone": "maison",
+				"teinte": "brun"
+			}
+		}
+	},
+	"mito": {
+		"titre": "Rien sous la table ?",
+		"champs": {
+			"nombres": {
+				"icone": "carte",
+				"teinte": "gris"
+			},
+			"actions": {
+				"icone": "eclair",
+				"teinte": "orange"
+			},
+			"mitos": {
+				"icone": "masque",
+				"teinte": "violet"
+			}
+		}
+	},
+	"monopoly-pokemon": {
+		"titre": "Qui les a tous attrapés ?",
+		"champs": {
+			"derniere": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"billets": {
+				"icone": "ticket",
+				"teinte": "vert"
+			},
+			"proprietes": {
+				"icone": "patte",
+				"teinte": "bleu"
+			},
+			"hypotheques": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"maisons": {
+				"icone": "maison",
+				"teinte": "turquoise"
+			},
+			"hotels": {
+				"icone": "immeuble",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"monopoly": {
+		"titre": "Rue de la Paix, qui a fait fortune ?",
+		"champs": {
+			"derniere": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"billets": {
+				"icone": "ticket",
+				"teinte": "vert"
+			},
+			"proprietes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"hypotheques": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"maisons": {
+				"icone": "maison",
+				"teinte": "turquoise"
+			},
+			"hotels": {
+				"icone": "immeuble",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"mouton-mouton": {
+		"titre": "Vous pensez comme le troupeau ?",
+		"champs": {
+			"points": {
+				"icone": "mouton",
+				"teinte": "vert"
+			},
+			"sacrifice": {
+				"icone": "x",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"otys": {
+		"titre": "Qui remonte avec le plus beau trésor ?",
+		"champs": {
+			"notoriete": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"potion-ou-poison": {
+		"titre": "Qui a bien supporté le mélange ?",
+		"champs": {
+			"victoire": {
+				"icone": "trophee",
+				"teinte": "vert"
+			}
+		}
+	},
+	"soupcons": {
+		"titre": "Qui cache un serpent ?",
+		"champs": {
+			"victoire": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"texas-holdem": {
+		"titre": "Qui repart avec la plus belle pile ?",
+		"champs": {
+			"recus": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"rendus": {
+				"icone": "piece",
+				"teinte": "vert"
+			}
+		}
+	},
+	"the-mind": {
+		"titre": "Vous ne faites plus qu'un ?",
+		"champs": {
+			"niveaux": {
+				"icone": "carte",
+				"teinte": "orange"
+			},
+			"victoire": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"aveugle": {
+				"icone": "masque",
+				"teinte": "violet"
+			}
+		}
+	},
+	"unlock": {
+		"titre": "Sortis à temps ?",
+		"champs": {
+			"reussite": {
+				"icone": "cle",
+				"teinte": "jaune"
+			},
+			"etoiles": {
+				"icone": "etoile",
+				"teinte": "orange"
+			}
+		}
+	},
+	"wyrmspan": {
+		"titre": "Quelle caverne ronronne le plus fort ?",
+		"colonnes": 2,
+		"champs": {
+			"dragons": {
+				"icone": "montagne",
+				"teinte": "rouge"
+			},
+			"capacites": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"guilde": {
+				"icone": "bouclier",
+				"teinte": "violet"
+			},
+			"objectifs": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"oeufs": {
+				"icone": "goutte",
+				"teinte": "turquoise"
+			},
+			"stockees": {
+				"icone": "viande",
+				"teinte": "brun"
+			},
+			"glissees": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"restes": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"dragons-visibles": {
+				"icone": "dino",
+				"teinte": "vert"
+			}
+		}
 	}
 }
