@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { expect, test } from '@playwright/test';
+import { type Browser, expect, type Page, test } from '@playwright/test';
 import { demarrer, sansDebordement, suivant, total } from './aides.ts';
 
 /* Les images des éditeurs ne sont pas dans le dépôt public. */
@@ -363,4 +363,54 @@ test('toucher un nombre en bas de l\'écran amène le pavé au-dessus de la barr
 	expect((await place('.nombre.active')).top).toBeGreaterThanOrEqual((await place('.ardoise')).bottom);
 	await page.locator('.pave').getByRole('button', { name: '7', exact: true }).click();
 	await expect(page.locator('.nombre.active')).toHaveValue('7');
+});
+
+test.describe("installer sur l'écran d'accueil", () => {
+	const carte = (page: Page) => page.locator('.installer');
+	const ouvrir = async (browser: Browser, baseURL: string | undefined, userAgent: string) => {
+		const page = await (await browser.newContext({ baseURL, userAgent, viewport: { width: 360, height: 740 } })).newPage();
+		await page.goto('');
+		return page;
+	};
+	const NAVIGATEURS: [string, string, RegExp | null][] = [
+		['Safari iPhone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1', /Sur l'écran d'accueil/],
+		['Firefox Android', 'Mozilla/5.0 (Android 15; Mobile; rv:145.0) Gecko/145.0 Firefox/145.0', /menu de Firefox/],
+		['Firefox Windows', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0', /barre des tâches/],
+		['Safari Mac', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15', /Ajouter au Dock/],
+		['Firefox Linux', 'Mozilla/5.0 (X11; Linux x86_64; rv:145.0) Gecko/20100101 Firefox/145.0', null]
+	];
+	for (const [nom, agent, texte] of NAVIGATEURS)
+		test(`les gestes de ${nom}`, async ({ browser, baseURL }) => {
+			const page = await ouvrir(browser, baseURL, agent);
+			if (!texte) return void (await expect(carte(page)).toBeHidden());
+			await carte(page).getByRole('button', { name: 'Installer', exact: true }).click();
+			await expect(page.getByRole('dialog')).toContainText(texte);
+			await sansDebordement(page);
+			await page.context().close();
+		});
+
+	test('Chrome ouvre sa fenêtre, et masquer dure', async ({ page }) => {
+		await page.goto('');
+		await expect(carte(page)).toBeVisible();
+		await page.evaluate(() => {
+			const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+				prompt: async () => ((document.title = 'invitation ouverte'), { outcome: 'dismissed' })
+			});
+			dispatchEvent(e);
+		});
+		await carte(page).getByRole('button', { name: 'Installer', exact: true }).click();
+		await expect(page).toHaveTitle('invitation ouverte');
+		await expect(page.getByRole('dialog')).toHaveCount(0);
+
+		await page.getByRole('button', { name: "Masquer la proposition d'installation" }).click();
+		await expect(carte(page)).toBeHidden();
+		await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+		await page.reload();
+		await expect(page.getByRole('heading', { name: 'Bibliothèque' })).toBeVisible();
+		await expect(carte(page)).toBeHidden();
+		await page.goto('reglages/');
+		await expect(carte(page)).toBeVisible();
+		await page.evaluate(() => dispatchEvent(new Event('appinstalled')));
+		await expect(carte(page)).toBeHidden();
+	});
 });

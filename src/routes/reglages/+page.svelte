@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { app, messages, type Theme } from '#lib/etat/app.svelte.ts';
+	import Installer from '#lib/composants/Installer.svelte';
 	import { telecharger } from '#lib/etat/outils.ts';
 	import type { Bilan } from '#lib/stockage/echange.ts';
 
@@ -64,6 +65,8 @@
 			<span>Garder l'écran allumé pendant une partie{#if !veille}. Ce navigateur ne le permet pas : allongez la mise en veille dans les réglages du téléphone.{/if}</span>
 		</label>
 	</section>
+
+	<Installer fixe />
 
 	<section class="papier pile" aria-labelledby="donnees">
 		<h2 id="donnees">Vos données</h2>

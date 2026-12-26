@@ -10,6 +10,7 @@
 	import Couverture from '#lib/composants/Couverture.svelte';
 	import Embleme from '#lib/composants/Embleme.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
+	import Installer from '#lib/composants/Installer.svelte';
 	import LigneJeu from '#lib/composants/LigneJeu.svelte';
 	import Marcassin from '#lib/composants/Marcassin.svelte';
 
@@ -97,6 +98,8 @@
 	</div>
 
 	</div>
+
+	<Installer />
 
 	<form class="filtres" role="search" onsubmit={(e) => e.preventDefault()}>
 		<div class="champ dedans">

@@ -17,6 +17,34 @@
 	}
 })();
 
+/* Installer sur l'écran d'accueil : la proposition n'apparaît que si ce navigateur sait le faire,
+   et sa place est connue avant le premier affichage. */
+(function () {
+	var h = document.documentElement;
+	var u = navigator.userAgent;
+	var firefox = /Firefox\//.test(u);
+	var mode = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'ios'
+		: /Android/.test(u) ? (firefox ? 'firefox-android' : 'chrome-android')
+		: firefox ? (/Windows/.test(u) ? 'firefox-windows' : '')
+		: /Chrome\//.test(u) ? 'chrome'
+		: /Macintosh.*Safari\//.test(u) ? 'safari-mac' : '';
+	if (!mode || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
+	h.dataset.installer = mode;
+	try {
+		if (localStorage.getItem('installer') === 'non') h.dataset.installerMasque = '';
+	} catch (e) {
+		/* Stockage bloqué : la proposition reste. */
+	}
+	/* Chrome et Edge peuvent l'envoyer avant que l'application soit prête. */
+	addEventListener('beforeinstallprompt', function (e) {
+		e.preventDefault();
+		self.invitation = e;
+	});
+	addEventListener('appinstalled', function () {
+		delete h.dataset.installer;
+	});
+})();
+
 /* Avec un pack d'images : les fonds de chaque jeu avant le premier affichage, et les images
    du haut de l'écran sans attendre l'application. */
 (function () {
