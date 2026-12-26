@@ -85,12 +85,16 @@ export function nouveauJoueur(nom: string, existants: Joueur[], id: string, part
 const jour = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium' });
 export const ecrireDate = (t: number) => jour.format(t);
 
-export async function copier(texte: string) {
+export async function copier(
+	texte: string,
+	fait = 'Résumé copié.',
+	refus = "La copie a été refusée par le navigateur. Utilisez l'export CSV ou l'impression."
+) {
 	try {
 		await navigator.clipboard.writeText(texte);
-		messages.dire('Résumé copié.');
+		messages.dire(fait);
 	} catch {
-		messages.dire("La copie a été refusée par le navigateur. Utilisez l'export CSV ou l'impression.");
+		messages.dire(refus);
 	}
 }
 

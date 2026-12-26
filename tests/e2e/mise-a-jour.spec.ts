@@ -2,11 +2,15 @@ import { spawn } from 'node:child_process';
 import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect as attendu, test } from '@playwright/test';
 import { demarrer, total } from './aides.ts';
+
+/* Deux installations hors ligne : au-delà de 5 s quand toute la suite tourne. */
+const expect = attendu.configure({ timeout: 20_000 });
 
 /* Un serveur à part, dont on remplace le site pendant une partie. */
 test("une mise à jour n'interrompt pas la partie", async ({ browser }, info) => {
+	test.setTimeout(90_000);
 	const dossier = await mkdtemp(join(tmpdir(), 'marquassin-'));
 	await cp('build', dossier, { recursive: true });
 	const port = Number(process.env.PORT_E2E ?? 4174) + 100 + info.parallelIndex;

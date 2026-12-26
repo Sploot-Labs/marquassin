@@ -13,10 +13,26 @@ import { lireDocument, objet } from '../src/lib/moteur/lecture.ts';
 import { ligue, statistiques } from '../src/lib/moteur/stats.ts';
 import type { Documents, Partage, Partie, TypeDocument } from '../src/lib/moteur/types.ts';
 import { transaction } from './base.ts';
+import type { Depot } from './demandes.ts';
+import { EchecLecture, type JeuPhoto, type Lecteur } from './photo.ts';
 
 export interface Config {
 	/** Adresse publique du site, par exemple https://scores.exemple.fr */
 	origine: string;
+	/** Lecture des photos. Absente, la fonction est éteinte. */
+	photo?: {
+		comptes: ReadonlySet<string>;
+		/** Photos par jour et par compte. */
+		limite: number;
+		jeux: Map<string, JeuPhoto>;
+		lire: Lecteur;
+	};
+	/** Demandes de nouveaux jeux. Absentes, la page renvoie vers GitHub. */
+	demandes?: {
+		/** Demandes par jour, pour tout le site. */
+		limite: number;
+		deposer: Depot;
+	};
 }
 export interface Requete {
 	methode: string;
@@ -49,6 +65,8 @@ const DUREE_INVITATION = 7 * JOUR;
 const LOT = 200;
 const DOCUMENTS_MAX = 20_000;
 const TAILLE_DOCUMENT = 1_000_000;
+/** Caractères en base64, soit environ 3,7 Mo. Le site envoie bien moins. */
+const TAILLE_PHOTO = 5_000_000;
 const TYPES = new Set(['partie', 'joueur', 'feuille']);
 
 const empreinte = (s: string) => createHash('sha256').update(s).digest('hex');
@@ -76,12 +94,12 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 
 	/* Freins par adresse : ils protègent la connexion et les codes d'invitation. */
 	const essais = new Map<string, { n: number; jusqua: number }>();
-	function freiner(cle: string, max: number) {
+	function freiner(cle: string, max: number, duree = 60_000, message = 'Trop de tentatives. Attendez une minute, puis réessayez.') {
 		const t = maintenant();
 		if (essais.size > 10_000) for (const [k, e] of essais) if (e.jusqua < t) essais.delete(k);
 		const e = essais.get(cle);
-		if (!e || e.jusqua < t) essais.set(cle, { n: 1, jusqua: t + 60_000 });
-		else if (++e.n > max) throw new Refus(429, 'Trop de tentatives. Attendez une minute, puis réessayez.');
+		if (!e || e.jusqua < t) essais.set(cle, { n: 1, jusqua: t + duree });
+		else if (++e.n > max) throw new Refus(429, message);
 	}
 
 	const texte = (d: unknown, cle: string, max: number, message: string): string => {
@@ -287,11 +305,91 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		).map((l) => JSON.parse(l.contenu) as Partie);
 	}
 
+	/** Jeux que ce compte peut lire en photo, avec la version de leur feuille. `null` : fonction éteinte. */
+	const photosDe = (compte: string): Record<string, number> | null =>
+		!config.photo
+			? null
+			: config.photo.comptes.has(compte)
+				? Object.fromEntries([...config.photo.jeux].map(([jeu, x]) => [jeu, x.feuille.version]))
+				: {};
+
+	async function lirePhoto(compte: string, corps: unknown) {
+		if (!config.photo) throw new Refus(404, 'Adresse inconnue.');
+		const { comptes, limite, jeux, lire } = config.photo;
+		if (!comptes.has(compte))
+			throw new Refus(403, 'Ce compte ne peut pas lire de photo. Demandez à la personne qui gère ce site.');
+		if (!objet(corps)) throw new Refus(400, 'Demande incomplète.');
+		const jeu = jeux.get(String(corps.jeu));
+		if (!jeu) throw new Refus(404, 'Ce jeu ne se compte pas en photo.');
+		if (corps.version !== jeu.feuille.version)
+			throw new Refus(409, 'Cette partie suit une autre version de la feuille. Saisissez les points à la main.');
+		const { image } = corps;
+		if (typeof image === 'string' && image.length > TAILLE_PHOTO) throw new Refus(413, 'Cette photo est trop lourde.');
+		/* /9j/ : début de tout JPEG en base64. */
+		if (typeof image !== 'string' || !/^\/9j\/[A-Za-z0-9+/]*={0,2}$/.test(image)) throw new Refus(400, 'Demande incomplète.');
+
+		/* Comptée avant l'appel, en une instruction : deux envois simultanés ne dépassent pas la limite. */
+		const jour = new Date(maintenant()).toISOString().slice(0, 10);
+		faire('DELETE FROM photos WHERE compte = ? AND jour < ?', compte, jour);
+		const prise = faire(
+			'INSERT INTO photos VALUES (?, ?, 1) ON CONFLICT (compte, jour) DO UPDATE SET n = n + 1 WHERE n < ?',
+			compte,
+			jour,
+			limite
+		);
+		if (!prise.changes)
+			throw new Refus(429, 'La limite de photos du jour est atteinte. Réessayez demain, ou saisissez les points à la main.');
+		try {
+			return await lire(jeu, image);
+		} catch (e) {
+			if (!(e instanceof EchecLecture)) throw e;
+			console.error(`Lecture de photo, ${e.motif} : ${e.message}`);
+			throw e.motif === 'service'
+				? new Refus(503, 'La lecture des photos ne répond pas. Réessayez, ou saisissez les points à la main.')
+				: new Refus(502, "La photo n'a pas pu être lue. Reprenez-la, ou saisissez les points à la main.");
+		}
+	}
+
+	/** Une demande de jeu, sans compte. L'adresse réseau ne sert qu'au frein, en mémoire. */
+	async function demanderJeu(r: Requete) {
+		if (!config.demandes) throw new Refus(404, 'Ce site ne prend pas de demande de jeu.');
+		const { limite, deposer } = config.demandes;
+		const jeu = texte(r.corps, 'jeu', 80, 'Écrivez le nom du jeu, en 80 caractères au plus.').replace(/\s+/g, ' ');
+		const decompte = texte(r.corps, 'decompte', 3000, 'Expliquez comment les points se comptent, en 3 000 caractères au plus.');
+		const brut = objet(r.corps) ? r.corps.lien : '';
+		const lien = typeof brut === 'string' ? brut.trim() : '';
+		if (lien && (lien.length > 500 || !/^https:\/\/[^\s]+$/.test(lien) || !URL.canParse(lien)))
+			throw new Refus(400, 'Le lien du livret doit commencer par https://');
+		const cle = jeu.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+		if (!cle) throw new Refus(400, 'Écrivez le nom du jeu.');
+
+		const t = maintenant();
+		freiner(`demande:${r.ip}`, 5, JOUR, 'Vous avez déjà fait cinq demandes. Réessayez demain.');
+		const deja = un<{ le: number; lien: string }>('SELECT le, lien FROM demandes WHERE cle = ?', cle);
+		if (deja?.lien && deja.le > t - 90 * JOUR) return { lien: deja.lien, deja: true };
+		if (deja && deja.le > t - 60_000) throw new Refus(409, 'Ce jeu est en cours de demande. Réessayez dans une minute.');
+		const { n } = un<{ n: number }>('SELECT count(*) AS n FROM demandes WHERE le > ?', t - JOUR)!;
+		if (n >= limite) throw new Refus(429, "Beaucoup de jeux ont été demandés aujourd'hui. Réessayez demain.");
+		/* Notée avant l'envoi : deux demandes simultanées n'ouvrent pas deux issues. */
+		faire('INSERT OR REPLACE INTO demandes VALUES (?, ?, ?)', cle, t, '');
+		try {
+			const adresse = await deposer({ jeu, lien, decompte });
+			faire('UPDATE demandes SET lien = ? WHERE cle = ?', adresse, cle);
+			return { lien: adresse, deja: false };
+		} catch (e) {
+			faire('DELETE FROM demandes WHERE cle = ?', cle);
+			console.error(`Demande de jeu impossible : ${(e as Error).message}`);
+			throw new Refus(503, "La demande n'est pas partie. Votre texte est toujours là, réessayez dans un moment.");
+		}
+	}
+
 	/* Routes */
 
 	type Traitement = (r: Requete, compte: string, p: string[]) => unknown;
 	const publiques: Record<string, (r: Requete) => unknown> = {
 		'GET /etat': () => ({ ok: true }),
+		'GET /demandes': () => ({ ouvert: Boolean(config.demandes) }),
+		'POST /demandes': demanderJeu,
 
 		'POST /inscription': async (r) => {
 			freiner(`auth:${r.ip}`, 30);
@@ -387,7 +485,8 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	}
 
 	const privees: [string, RegExp, Traitement][] = [
-		['GET', /^\/moi$/, (_, c) => moi(c)],
+		['GET', /^\/moi$/, (_, c) => ({ ...moi(c), photos: photosDe(c) })],
+		['POST', /^\/photo$/, (r, c) => lirePhoto(c, r.corps)],
 		[
 			'POST',
 			/^\/deconnexion$/,

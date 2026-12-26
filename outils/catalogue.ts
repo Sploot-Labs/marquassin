@@ -4,6 +4,7 @@
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { lireFiche } from '../src/lib/moteur/fiche.ts';
 import { lireFeuille } from '../src/lib/moteur/schema.ts';
 
 const dossier = join(import.meta.dirname, '../src/lib/jeux');
@@ -34,6 +35,16 @@ const index = readdirSync(dossier)
 		};
 	})
 	.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+
+/* Les fiches photo suivent les feuilles, ligne pour ligne. */
+const photos = join(dossier, '../photos');
+for (const fichier of readdirSync(photos)) {
+	if (!existsSync(join(dossier, fichier))) throw new Error(`photos/${fichier} : aucun jeu de ce nom`);
+	const feuille = lireFeuille(JSON.parse(readFileSync(join(dossier, fichier), 'utf8')));
+	if (!feuille.ok) throw new Error(`${fichier} : ${feuille.message}`);
+	const fiche = lireFiche(JSON.parse(readFileSync(join(photos, fichier), 'utf8')), feuille.valeur);
+	if (!fiche.ok) throw new Error(`photos/${fichier} : ${fiche.message}`);
+}
 
 const texte =
 	'// Fichier produit par « npm run jeux ». Ne pas modifier à la main.\n' +

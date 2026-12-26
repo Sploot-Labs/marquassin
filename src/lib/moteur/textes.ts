@@ -15,6 +15,16 @@ export function ecrireValeur(champ: Champ, v: Valeur | null): string {
 	return typeof v === 'number' ? ecrireNombre(v) : '';
 }
 
+/** Remarque sur une valeur inattendue, sans empêcher de l'enregistrer. Vide si tout va bien. */
+export function avisLimites(c: Champ, v: Valeur | null): string {
+	if ((c.type !== 'nombre' && c.type !== 'compteur') || typeof v !== 'number') return '';
+	if (c.type === 'compteur' && c.valeurs)
+		return c.valeurs.includes(v) ? '' : `Inhabituel : ${ecrireNombre(v)} ne fait pas partie des valeurs prévues.`;
+	if (c.min !== undefined && v < c.min) return `Inhabituel : le minimum est ${ecrireNombre(c.min)}.`;
+	if (c.max !== undefined && v > c.max) return `Inhabituel : le maximum est ${ecrireNombre(c.max)}.`;
+	return '';
+}
+
 export function enumerer(noms: string[]): string {
 	return noms.length < 2 ? (noms[0] ?? '') : `${noms.slice(0, -1).join(', ')} et ${noms.at(-1)}`;
 }

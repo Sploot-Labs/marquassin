@@ -3,12 +3,13 @@
 	import type { Resultats } from '#lib/moteur/calcul.ts';
 	import { ecrireNombre, phraseResultat } from '#lib/moteur/textes.ts';
 	import Jeton from '#lib/composants/Jeton.svelte';
+	import Marcassin from '#lib/composants/Marcassin.svelte';
 
 	let { partie, resultats }: { partie: Partie; resultats: Resultats } = $props();
 </script>
 
 <div class="ardoise">
-	<p class="phrase">{phraseResultat(partie, resultats)}</p>
+	<div class="haut"><p class="phrase">{phraseResultat(partie, resultats)}</p>{#if resultats.classement.some((r) => r.gagnant)}<Marcassin pose="fete" ardoise />{/if}</div>
 	<ol>
 		{#each resultats.classement as r (r.participant.id)}
 			<li class={{ gagnant: r.gagnant }} data-couleur={r.participant.couleur}>
@@ -42,7 +43,14 @@
 			mask: linear-gradient(transparent, #000 3rem);
 		}
 	}
+	.haut {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
 	.phrase {
+		min-width: 0;
 		font-family: var(--titre);
 		font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
 		line-height: 1.1;

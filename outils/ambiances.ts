@@ -1,5 +1,5 @@
 /**
- * Écrit src/ambiances.css et src/lib/emblemes.ts à partir de src/lib/ambiances.json et univers.json.
+ * Écrit src/ambiances.css et src/lib/emblemes.svg à partir de src/lib/ambiances.json et univers.json.
  * Avec un pack d'images dans visuels, écrit aussi visuels/visuels.js.
  * Un contraste insuffisant arrête la construction : WCAG 1.4.3 et 1.4.11.
  */
@@ -32,8 +32,9 @@ const univers = JSON.parse(readFileSync(join(src, 'lib/univers.json'), 'utf8')) 
 	{
 		ardoise: string;
 		accent: string;
+		/** L'emblème : une forme d'accent, puis une forme claire devant. */
 		plein: string;
-		trait: string;
+		forme: string;
 		/** Couleurs relevées sur la boîte. */
 		boite?: { sombre: string; accent: string; fond: string };
 	}
@@ -193,11 +194,12 @@ if (!preparer.includes(`var(--ardoise) ${100 - IMAGE_ARDOISE * 100}%`) || !prepa
 	process.exit(1);
 }
 writeFileSync(join(src, 'ambiances.css'), css);
+/* Un fichier d'images plutôt que du code : la page l'affiche sans l'attendre. La première forme hérite de fill. */
 writeFileSync(
-	join(src, 'lib/emblemes.ts'),
-	'// Fichier produit par « npm run jeux » depuis lib/univers.json. Ne pas modifier à la main.\n' +
-		'/** Emblème de chaque jeu : forme pleine, puis tracé. */\n' +
-		`export const emblemes: Record<string, [string, string]> = ${JSON.stringify(Object.fromEntries(Object.entries(univers).filter(([, u]) => u.plein || u.trait).map(([id, u]) => [id, [u.plein, u.trait]])), null, '\t')};\n`
+	join(src, 'lib/emblemes.svg'),
+	`<svg xmlns="http://www.w3.org/2000/svg"><!-- Produit par « npm run jeux » depuis lib/univers.json. -->\n${Object.entries(univers)
+		.map(([id, { plein, forme }]) => `<symbol id="${id}" viewBox="0 0 48 48"><path d="${plein}"/><path fill="currentColor" d="${forme}"/></symbol>`)
+		.join('\n')}\n</svg>\n`
 );
 if (existsSync(packDossier)) {
 	const liste = JSON.parse(readFileSync(join(packDossier, 'visuels.json'), 'utf8')) as object;

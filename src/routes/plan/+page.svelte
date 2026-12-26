@@ -7,6 +7,7 @@
 		['/joueurs', 'Joueurs', 'noms, couleurs et symboles'],
 		['/feuilles', 'Mes feuilles', 'vos propres décomptes'],
 		['/feuilles/creer', 'Créer une feuille', 'sans code'],
+		['/demander', 'Demander un jeu', 'quand il manque à la bibliothèque'],
 		['/imprimer', 'Imprimer', 'feuilles vierges à la taille de la boîte, en A4 ou en A5'],
 		['/reglages', 'Réglages', 'thème, export et import'],
 		['/compte', 'Compte', 'synchronisation facultative'],

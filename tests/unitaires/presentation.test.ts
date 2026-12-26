@@ -1,19 +1,19 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { contraste } from '../../outils/contraste.ts';
-import { emblemes } from '../../src/lib/emblemes.ts';
 import { TEINTES, presentationDe } from '../../src/lib/presentation.ts';
 import type { Feuille } from '../../src/lib/moteur/types.ts';
 
 const lire = (f: string) => readFileSync(f, 'utf8');
 const jeux: Feuille[] = readdirSync('src/lib/jeux').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(lire(`src/lib/jeux/${f}`)));
 const dessins = lire('src/lib/composants/Picto.svelte') + lire('src/lib/composants/Icone.svelte');
+const emblemes = lire('src/lib/emblemes.svg');
 
 test('chaque jeu a sa phrase, et chaque ligne son pictogramme et sa couleur', () => {
 	for (const f of jeux.filter((f) => !f.id.startsWith('feuille-libre'))) {
 		const p = presentationDe(f.id);
 		expect(p.titre, f.id).toBeTruthy();
-		expect(emblemes[f.id]?.join(''), `emblème de ${f.id}`).toBeTruthy();
+		expect(emblemes, `emblème de ${f.id}`).toMatch(new RegExp(`id="${f.id}" viewBox="0 0 48 48"><path`));
 		expect(Object.keys(p.champs ?? {}).sort(), f.id).toEqual(f.champs.map((c) => c.id).sort());
 		if (p.regles) expect(p.regles, f.id).toHaveLength(f.manches!);
 		for (const [id, c] of Object.entries(p.champs!)) {
@@ -25,7 +25,7 @@ test('chaque jeu a sa phrase, et chaque ligne son pictogramme et sa couleur', ()
 
 test('chaque feuille libre a son emblème et sa couverture', () => {
 	for (const { id } of jeux.filter((f) => f.id.startsWith('feuille-libre'))) {
-		expect(emblemes[id]?.join(''), id).toBeTruthy();
+		expect(emblemes, id).toMatch(new RegExp(`id="${id}" viewBox="0 0 48 48"><path`));
 		expect(lire(`static/couvertures/${id}.svg`), id).toMatch(/^<svg /);
 	}
 });

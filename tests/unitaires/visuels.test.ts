@@ -21,6 +21,6 @@ test.runIf(pack)('chaque jeu du pack a ses images, leur origine et ses couleurs'
 });
 
 test('les fichiers publics ne citent aucune image du pack', () => {
-	for (const f of ['src/ambiances.css', 'src/lib/emblemes.ts', 'src/lib/univers.json', 'static/visuels/visuels.js'])
+	for (const f of ['src/ambiances.css', 'src/lib/emblemes.svg', 'src/lib/univers.json', 'static/visuels/visuels.js'])
 		expect(readFileSync(f, 'utf8'), f).not.toMatch(/\.webp|visuels\//);
 });

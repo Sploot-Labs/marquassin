@@ -2,8 +2,10 @@
 	import { onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { appeler } from '#lib/etat/api.ts';
 	import { app, ecouterDocuments, local, messages } from '#lib/etat/app.svelte.ts';
 	import { copier, poserAmbiance, rejouerPartie } from '#lib/etat/outils.ts';
+	import { aUneFiche } from '#lib/etat/photo.ts';
 	import { mettreDeCote } from '#lib/etat/secours.ts';
 	import { ambianceDe } from '#lib/jeux/index.ts';
 	import { calculer, type Manche } from '#lib/moteur/calcul.ts';
@@ -15,13 +17,14 @@
 		retablir,
 		rouvrir,
 		saisir,
+		saisirPhoto,
 		etapes,
 		suivant,
 		terminer
 	} from '#lib/moteur/partie.ts';
 	import { fusionnerPartie } from '#lib/moteur/fusion.ts';
 	import { ecrireNombre, resume } from '#lib/moteur/textes.ts';
-	import type { Champ, Partie, Position, Valeur } from '#lib/moteur/types.ts';
+	import type { Champ, Participant, Partie, Position, Valeur } from '#lib/moteur/types.ts';
 	import { presentationDe } from '#lib/presentation.ts';
 	import Icone from '#lib/composants/Icone.svelte';
 	import Jeton from '#lib/composants/Jeton.svelte';
@@ -65,6 +68,10 @@
 		local('ambiance', ambiance);
 		local('jeu', idJeu ?? '');
 		return poserAmbiance(ambiance, idJeu);
+	});
+	/* L'accueil garde la place de cette partie dès le premier retour. */
+	$effect(() => {
+		if (partie) local('accueil', finie ? 'rejouer' : local('accueil')?.includes('rejouer') ? 'reprise rejouer' : 'reprise');
 	});
 
 	const id = () => new URL(location.href).searchParams.get('id') ?? '';
@@ -133,6 +140,44 @@
 		}
 		if (partie && typeof partie.position.manche === 'number' && partie.position.manche >= partie.manches)
 			aller({ manche: partie.manches - 1 });
+	}
+	/** Jeux que ce compte peut lire en photo, avec la version de leur feuille. */
+	let photos = $state.raw<Record<string, number>>({});
+	const idCompte = $derived(app.compte?.id);
+	$effect(() => {
+		photos = {};
+		if (!idCompte || !idJeu || !aUneFiche(idJeu)) return;
+		let fini = false;
+		/* Sans réseau ou sans réponse, le bouton n'apparaît pas : la saisie à la main suffit. */
+		appeler<{ photos?: Record<string, number> | null }>('GET', '/moi').then(
+			(d) => !fini && (photos = d.photos ?? {}),
+			() => {}
+		);
+		return () => (fini = true);
+	});
+	const photoPossible = $derived(!!partie && pos?.manche !== 'F' && photos[partie.feuille.id] === partie.feuille.version);
+	let photo = $state.raw<{ Boite: typeof import('#lib/partie/Photo.svelte').default; qui: Participant; manche: number } | null>(null);
+	let photoOuverte = $state(false);
+	async function photographier() {
+		if (!actif || typeof pos?.manche !== 'number') return;
+		const cible = { qui: actif, manche: pos.manche };
+		try {
+			photo = { Boite: (await import('#lib/partie/Photo.svelte')).default, ...cible };
+			photoOuverte = true;
+		} catch {
+			messages.dire('Pas de réseau. Réessayez une fois connecté, ou saisissez les points à la main.');
+		}
+	}
+	function garderPhoto(valeurs: Record<string, Valeur | null>) {
+		if (!photo || !partie) return;
+		const { qui, manche } = photo;
+		/* Un autre appareil a pu terminer la partie entre-temps. Comme pour une correction, elle se rouvre : la lecture n'est pas perdue. */
+		if (partie.statut === 'terminee') {
+			modifier((x) => rouvrir(x));
+			messages.dire('La partie était terminée. Elle est rouverte avec les points de cette photo.');
+		}
+		modifier((x) => saisirPhoto(x, manche, qui.id, valeurs));
+		annoncer(`Photo de ${qui.nom} enregistrée`);
 	}
 	async function viser(selecteur: string) {
 		await tick();
@@ -231,7 +276,7 @@
 	);
 
 	function clavier(e: KeyboardEvent) {
-		if (options || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+		if (options || photoOuverte || !(e.ctrlKey || e.metaKey) || e.altKey) return;
 		const t = e.key.toLowerCase();
 		if (t === 'z' || t === 'y') {
 			e.preventDefault();
@@ -326,6 +371,9 @@
 						{/each}
 					</ul>
 				{/if}
+				{#if photoPossible}
+					<div><button class="btn photo" type="button" onclick={photographier}><Icone nom="photo" />Compter avec une photo</button></div>
+				{/if}
 				<Saisie partie={p} participant={actif} resultat={caseActive} saisir={noter} valider={avancer} />
 				{#if r.finAtteinte}
 					<div class="papier rang entre">
@@ -366,6 +414,9 @@
 	<Dialogue titre="Options de la partie" bind:ouvert={options}>
 		<Options partie={p} {modifier} fermer={() => (options = false)} />
 	</Dialogue>
+	{#if photo}
+		<photo.Boite partie={p} participant={photo.qui} manche={photo.manche} bind:ouvert={photoOuverte} enregistrer={garderPhoto} />
+	{/if}
 {/if}
 
 <p class="sr" aria-live="polite" data-annonce>{annonce}</p>
@@ -380,6 +431,9 @@
 		align-items: center;
 		gap: 0.25rem;
 		padding: calc(0.25rem + env(safe-area-inset-top)) calc(var(--gouttiere) - 0.75rem) 0.25rem;
+	}
+	.photo {
+		width: 100%;
 	}
 	.tete .btn {
 		color: inherit;

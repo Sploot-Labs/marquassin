@@ -62,78 +62,78 @@
 	--scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 120' width='480' height='120' stroke-linecap='round'%3E%3Cpath d='M0 120V96h60l12-14 12 14h96l12-26 12 26h108l12-14 12 14h156v24z'/%3E%3C/svg%3E");
 	--lettres: var(--titre);
 	--chiffres: var(--texte);
-	--tapis: #edf0f3;
-	--tapis-creux: #dce2e8;
+	--tapis: #f7f1e6;
+	--tapis-creux: #ebe1d0;
 	--papier: #ffffff;
-	--encre: #15202b;
-	--encre-2: #465564;
-	--trait: #6b7a89;
-	--trait-doux: #d3dae1;
-	--ardoise: #1f2c38;
-	--ardoise-2: #2f3e4c;
-	--craie: #f3f7f0;
-	--craie-2: #bccdc9;
-	--cadre: #ffcf4a;
-	--bois: #1f2c38;
-	--sur-bois: #ffdf7a;
-	--choisi: #1f2c38;
-	--sur-choisi: #f3f7f0;
+	--encre: #2b1810;
+	--encre-2: #614a3d;
+	--trait: #8a7363;
+	--trait-doux: #e0d4c2;
+	--ardoise: #4a2817;
+	--ardoise-2: #5a3724;
+	--craie: #fdf6ea;
+	--craie-2: #e3d0ba;
+	--cadre: #f2b33d;
+	--bois: #4a2817;
+	--sur-bois: #ffdf9e;
+	--choisi: #4a2817;
+	--sur-choisi: #fdf6ea;
 	--alerte: #9c2415;
 	--focus: #0b4fc4;
 	--focus-ardoise: #ffd28a;
-	--vif: #ffcf4a;
+	--vif: #f2b33d;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme='clair']),
 :root:not([data-theme='clair'])[data-ambiance='table'],
 :root:not([data-theme='clair']) [data-ambiance='table'] {
 	color-scheme: dark;
-	--tapis: #12191f;
-	--tapis-creux: #2b3742;
-	--papier: #1c252d;
-	--encre: #f1f5f7;
-	--encre-2: #b9c5cf;
-	--trait: #8b9aa7;
-	--trait-doux: #35424e;
-	--ardoise: #0b1116;
-	--ardoise-2: #1f2a34;
-	--craie: #f3f7f0;
-	--craie-2: #bccdc9;
-	--cadre: #e0b53c;
-	--bois: #ffd25a;
-	--sur-bois: #1b1503;
-	--choisi: #f1f5f7;
-	--sur-choisi: #12191f;
+	--tapis: #1c120c;
+	--tapis-creux: #3a2a1f;
+	--papier: #2a1c13;
+	--encre: #f7efe3;
+	--encre-2: #cbb8a6;
+	--trait: #a08a78;
+	--trait-doux: #4a382b;
+	--ardoise: #120a06;
+	--ardoise-2: #2e1f16;
+	--craie: #fdf6ea;
+	--craie-2: #d9c6b0;
+	--cadre: #f2b33d;
+	--bois: #f2b33d;
+	--sur-bois: #1c120c;
+	--choisi: #f7efe3;
+	--sur-choisi: #1c120c;
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
-	--vif: #e0b53c;
+	--vif: #f2b33d;
 }
 }
 :root[data-theme='sombre'],
 :root[data-theme='sombre'][data-ambiance='table'],
 :root[data-theme='sombre'] [data-ambiance='table'] {
 	color-scheme: dark;
-	--tapis: #12191f;
-	--tapis-creux: #2b3742;
-	--papier: #1c252d;
-	--encre: #f1f5f7;
-	--encre-2: #b9c5cf;
-	--trait: #8b9aa7;
-	--trait-doux: #35424e;
-	--ardoise: #0b1116;
-	--ardoise-2: #1f2a34;
-	--craie: #f3f7f0;
-	--craie-2: #bccdc9;
-	--cadre: #e0b53c;
-	--bois: #ffd25a;
-	--sur-bois: #1b1503;
-	--choisi: #f1f5f7;
-	--sur-choisi: #12191f;
+	--tapis: #1c120c;
+	--tapis-creux: #3a2a1f;
+	--papier: #2a1c13;
+	--encre: #f7efe3;
+	--encre-2: #cbb8a6;
+	--trait: #a08a78;
+	--trait-doux: #4a382b;
+	--ardoise: #120a06;
+	--ardoise-2: #2e1f16;
+	--craie: #fdf6ea;
+	--craie-2: #d9c6b0;
+	--cadre: #f2b33d;
+	--bois: #f2b33d;
+	--sur-bois: #1c120c;
+	--choisi: #f7efe3;
+	--sur-choisi: #1c120c;
 	--alerte: #ffb3a3;
 	--focus: #ffd28a;
 	--focus-ardoise: #ffd28a;
-	--vif: #e0b53c;
+	--vif: #f2b33d;
 }
 [data-ambiance='sous-bois'] {
 	color-scheme: light;
@@ -155,7 +155,7 @@
 	--craie-2: #c9dcae;
 	--cadre: #8a9a2f;
 	--bois: #99305a;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #23401f;
 	--sur-choisi: #f6fae6;
 	--alerte: #9c2415;
@@ -233,7 +233,7 @@
 	--craie-2: #c4d7f5;
 	--cadre: #f0a92b;
 	--bois: #0b6b62;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #1d3a78;
 	--sur-choisi: #f4f8ff;
 	--alerte: #9c2415;
@@ -311,7 +311,7 @@
 	--craie-2: #eccbc4;
 	--cadre: #c89a3c;
 	--bois: #17603f;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #5a1526;
 	--sur-choisi: #fff5ee;
 	--alerte: #96200f;
@@ -389,7 +389,7 @@
 	--craie-2: #b9d0d6;
 	--cadre: #a8853f;
 	--bois: #9a2a1c;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #102a3a;
 	--sur-choisi: #fbf5e2;
 	--alerte: #8f1f12;
@@ -467,7 +467,7 @@
 	--craie-2: #cdd3ea;
 	--cadre: #c29a33;
 	--bois: #7b3f08;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #233466;
 	--sur-choisi: #fbf7ea;
 	--alerte: #9c2415;
@@ -545,7 +545,7 @@
 	--craie-2: #cfcbf0;
 	--cadre: #d8a53c;
 	--bois: #6a2f8f;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #25235a;
 	--sur-choisi: #f8f6ff;
 	--alerte: #9c2415;
@@ -623,7 +623,7 @@
 	--craie-2: #d9e0b4;
 	--cadre: #d19a2e;
 	--bois: #8a4312;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #3f5222;
 	--sur-choisi: #fbfae6;
 	--alerte: #9c2415;
@@ -701,7 +701,7 @@
 	--craie-2: #b7ddcd;
 	--cadre: #ef8a3c;
 	--bois: #8f3a12;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #12483c;
 	--sur-choisi: #f0fbf4;
 	--alerte: #9c2415;
@@ -779,7 +779,7 @@
 	--craie-2: #f3cbdf;
 	--cadre: #f2b02e;
 	--bois: #9c2458;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #6b1f55;
 	--sur-choisi: #fff5f0;
 	--alerte: #9c2415;
@@ -857,7 +857,7 @@
 	--craie-2: #e6cba8;
 	--cadre: #c98a3a;
 	--bois: #8a2f1a;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #4a2a1a;
 	--sur-choisi: #fdf3e2;
 	--alerte: #9c2415;
@@ -935,7 +935,7 @@
 	--craie-2: #c6cfde;
 	--cadre: #d0a040;
 	--bois: #7a3012;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #1f2c44;
 	--sur-choisi: #f5f7fb;
 	--alerte: #9c2415;
@@ -1013,7 +1013,7 @@
 	--craie-2: #bccbe8;
 	--cadre: #3fa7bd;
 	--bois: #8a1f3c;
-	--sur-bois: #ffdf7a;
+	--sur-bois: #ffdf9e;
 	--choisi: #16203c;
 	--sur-choisi: #f2f6ff;
 	--alerte: #9c2415;
@@ -1092,7 +1092,7 @@
 	--bois: light-dark(#8a6f2f, #ba963f);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#271213, #fefdf9);
-	--sur-choisi: light-dark(#f3f7f0, #271213);
+	--sur-choisi: light-dark(#fdf6ea, #271213);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ba963f;
@@ -1119,7 +1119,7 @@
 	--bois: light-dark(#71673e, #f6e086);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#061924, #fcf8f5);
-	--sur-choisi: light-dark(#f3f7f0, #061924);
+	--sur-choisi: light-dark(#fdf6ea, #061924);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f6e086;
@@ -1146,7 +1146,7 @@
 	--bois: light-dark(#886930, #f2bc55);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#001f1f, #fffbf0);
-	--sur-choisi: light-dark(#f3f7f0, #002525);
+	--sur-choisi: light-dark(#fdf6ea, #002525);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f2bc55;
@@ -1173,7 +1173,7 @@
 	--bois: light-dark(#0062b9, #5797d1);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0a1a28, #fdfcfb);
-	--sur-choisi: light-dark(#f3f7f0, #0d2233);
+	--sur-choisi: light-dark(#fdf6ea, #0d2233);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #609dd4;
@@ -1187,20 +1187,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='agricola'][data-jeu='agricola'][data-jeu='agricola'] {
-	--ardoise: #1a1914;
-	--ardoise-2: #31302c;
+	--ardoise: #191813;
+	--ardoise-2: #302f2b;
 	--cadre: #ec9424;
 	--tapis: light-dark(#e7dba8, #212019);
-	--tapis-creux: light-dark(#d3c899, #403f39);
+	--tapis-creux: light-dark(#d2c899, #403f39);
 	--papier: light-dark(#fdfdf9, #33322b);
-	--encre: light-dark(#11100d, #fbf9f1);
-	--encre-2: light-dark(#514d3c, #c5c3bb);
-	--trait: light-dark(#706a52, #8e8d85);
+	--encre: light-dark(#10100c, #fbf9f1);
+	--encre-2: light-dark(#514d3b, #c5c3bb);
+	--trait: light-dark(#706a51, #8e8d85);
 	--trait-doux: light-dark(#bcb289, #58564f);
 	--bois: light-dark(#925c16, #ec9424);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#1a1914, #fbf9f1);
-	--sur-choisi: light-dark(#f3f7f0, #212019);
+	--choisi: light-dark(#191813, #fbf9f1);
+	--sur-choisi: light-dark(#fdf6ea, #212019);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ec9424;
@@ -1214,23 +1214,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='suburbia'][data-jeu='suburbia'][data-jeu='suburbia'] {
-	--ardoise: #131a1e;
-	--ardoise-2: #2b3135;
+	--ardoise: #11181c;
+	--ardoise-2: #292f33;
 	--cadre: #509ac7;
 	--tapis: light-dark(#e8f1f6, #182127);
-	--tapis-creux: light-dark(#d3dce0, #384045);
+	--tapis-creux: light-dark(#d3dbe0, #384045);
 	--papier: light-dark(#fefeff, #2a3338);
-	--encre: light-dark(#0c1114, #fcfdfe);
-	--encre-2: light-dark(#4e5458, #c3c6c8);
-	--trait: light-dark(#70777a, #8a8f93);
-	--trait-doux: light-dark(#bcc4c9, #51585d);
+	--encre: light-dark(#0b1012, #fcfdfe);
+	--encre-2: light-dark(#4d5456, #c3c6c8);
+	--trait: light-dark(#707779, #8a8f93);
+	--trait-doux: light-dark(#bcc4c8, #51585d);
 	--bois: light-dark(#407b9f, #509ac7);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#131a1e, #fcfdfe);
-	--sur-choisi: light-dark(#f3f7f0, #182127);
+	--choisi: light-dark(#11181c, #fcfdfe);
+	--sur-choisi: light-dark(#fdf6ea, #182127);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #5ea2cb;
+	--vif: #579ec9;
 }
 }
 [data-jeu='abyss'][data-jeu='abyss'][data-jeu='abyss'] {
@@ -1254,7 +1254,7 @@
 	--bois: light-dark(#186b7b, #629aa5);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0b1325, #ecf4f7);
-	--sur-choisi: light-dark(#f3f7f0, #0b1325);
+	--sur-choisi: light-dark(#fdf6ea, #0b1325);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #659ca7;
@@ -1268,20 +1268,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sabika'][data-jeu='sabika'][data-jeu='sabika'] {
-	--ardoise: #271517;
-	--ardoise-2: #3d2c2e;
+	--ardoise: #261416;
+	--ardoise-2: #3c2c2d;
 	--cadre: #9d773d;
 	--tapis: light-dark(#e4dedb, #2f191b);
 	--tapis-creux: light-dark(#d1cac7, #4c393b);
 	--papier: light-dark(#fefdfd, #402b2d);
-	--encre: light-dark(#190e0f, #fcfbfb);
+	--encre: light-dark(#190d0e, #fcfbfb);
 	--encre-2: light-dark(#564c4c, #c9c3c3);
 	--trait: light-dark(#726a69, #968a8b);
 	--trait-doux: light-dark(#bbb4b2, #625253);
 	--bois: light-dark(#876634, #ad8d5c);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#271517, #fcfbfb);
-	--sur-choisi: light-dark(#f3f7f0, #2f191b);
+	--choisi: light-dark(#261416, #fcfbfb);
+	--sur-choisi: light-dark(#fdf6ea, #2f191b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #b39568;
@@ -1308,7 +1308,7 @@
 	--bois: light-dark(#79652b, #f2cb57);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#10192d, #fdfaed);
-	--sur-choisi: light-dark(#f3f7f0, #142039);
+	--sur-choisi: light-dark(#fdf6ea, #142039);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f2cb57;
@@ -1322,20 +1322,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='carcassonne'][data-jeu='carcassonne'][data-jeu='carcassonne'] {
-	--ardoise: #11192f;
-	--ardoise-2: #293044;
+	--ardoise: #10182d;
+	--ardoise-2: #282f42;
 	--cadre: #cfbd4b;
 	--tapis: light-dark(#f3f4e0, #141f39);
 	--tapis-creux: light-dark(#dcdece, #353e55);
 	--papier: light-dark(#fefefd, #273149);
-	--encre: light-dark(#0b101f, #fefefb);
-	--encre-2: light-dark(#515459, #c4c6cb);
-	--trait: light-dark(#777a78, #898f9a);
-	--trait-doux: light-dark(#c5c6b9, #4f576a);
+	--encre: light-dark(#0a101d, #fefefb);
+	--encre-2: light-dark(#505458, #c4c6cb);
+	--trait: light-dark(#777a77, #898f9a);
+	--trait-doux: light-dark(#c4c6b9, #4f576a);
 	--bois: light-dark(#80752e, #cfbd4b);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#11192f, #fefefb);
-	--sur-choisi: light-dark(#f3f7f0, #141f39);
+	--choisi: light-dark(#10182d, #fefefb);
+	--sur-choisi: light-dark(#fdf6ea, #141f39);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #cfbd4b;
@@ -1362,7 +1362,7 @@
 	--bois: light-dark(#647a2a, #a6cb46);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#061f0f, #fcfdf6);
-	--sur-choisi: light-dark(#f3f7f0, #082513);
+	--sur-choisi: light-dark(#fdf6ea, #082513);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #a6cb46;
@@ -1389,7 +1389,7 @@
 	--bois: light-dark(#826351, #ba8e73);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#161818, #fbfafa);
-	--sur-choisi: light-dark(#f3f7f0, #1e2121);
+	--sur-choisi: light-dark(#fdf6ea, #1e2121);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ba8e73;
@@ -1416,7 +1416,7 @@
 	--bois: light-dark(#b94335, #da756a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1e1527, #fefbf6);
-	--sur-choisi: light-dark(#f3f7f0, #261a30);
+	--sur-choisi: light-dark(#fdf6ea, #261a30);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #dc8075;
@@ -1430,20 +1430,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='lucioles'][data-jeu='lucioles'][data-jeu='lucioles'] {
-	--ardoise: #011f21;
-	--ardoise-2: #1a3537;
+	--ardoise: #011d1f;
+	--ardoise-2: #1a3435;
 	--cadre: #e8c34b;
 	--tapis: light-dark(#e2df72, #012224);
 	--tapis-creux: light-dark(#cccc6a, #254143);
 	--papier: light-dark(#fdfdf6, #153436);
-	--encre: light-dark(#011415, #fbfaea);
-	--encre-2: light-dark(#455131, #bdc4b9);
-	--trait: light-dark(#676e3d, #7e8e87);
+	--encre: light-dark(#011314, #fbfaea);
+	--encre-2: light-dark(#455030, #bdc4b9);
+	--trait: light-dark(#676d3c, #7e8e87);
 	--trait-doux: light-dark(#b5b65f, #405856);
 	--bois: light-dark(#796527, #e8c34b);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#011f21, #fbfaea);
-	--sur-choisi: light-dark(#f3f7f0, #012224);
+	--choisi: light-dark(#011d1f, #fbfaea);
+	--sur-choisi: light-dark(#fdf6ea, #012224);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e8c34b;
@@ -1470,7 +1470,7 @@
 	--bois: light-dark(#a95474, #f87cab);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#20171a, #fffbfd);
-	--sur-choisi: light-dark(#f3f7f0, #281d20);
+	--sur-choisi: light-dark(#fdf6ea, #281d20);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f87cab;
@@ -1497,7 +1497,7 @@
 	--bois: light-dark(#107a35, #4ba46a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#151b11, #f2f5e8);
-	--sur-choisi: light-dark(#f3f7f0, #1b2216);
+	--sur-choisi: light-dark(#fdf6ea, #1b2216);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #56aa74;
@@ -1511,23 +1511,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='6-qui-prend'][data-jeu='6-qui-prend'][data-jeu='6-qui-prend'] {
-	--ardoise: #0e1934;
-	--ardoise-2: #263048;
-	--cadre: #e63043;
+	--ardoise: #0d1832;
+	--ardoise-2: #252f47;
+	--cadre: #e52b3f;
 	--tapis: light-dark(#f8f7f9, #111f40);
 	--tapis-creux: light-dark(#e1e1e5, #323e5b);
 	--papier: light-dark(#ffffff, #24314f);
-	--encre: light-dark(#091022, #fefefe);
-	--encre-2: light-dark(#515563, #c3c6cf);
-	--trait: light-dark(#797c85, #888f9f);
+	--encre: light-dark(#081021, #fefefe);
+	--encre-2: light-dark(#505562, #c3c6cf);
+	--trait: light-dark(#787c85, #888f9f);
 	--trait-doux: light-dark(#c8c9ce, #4c5770);
 	--bois: light-dark(#e0031a, #ec6876);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#0e1934, #fefefe);
-	--sur-choisi: light-dark(#f3f7f0, #111f40);
+	--choisi: light-dark(#0d1832, #fefefe);
+	--sur-choisi: light-dark(#fdf6ea, #111f40);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #ef7683;
+	--vif: #ee7380;
 }
 }
 [data-jeu='courtisans'][data-jeu='courtisans'][data-jeu='courtisans'] {
@@ -1538,20 +1538,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='courtisans'][data-jeu='courtisans'][data-jeu='courtisans'] {
-	--ardoise: #061d22;
-	--ardoise-2: #1f3438;
+	--ardoise: #051c21;
+	--ardoise-2: #1e3337;
 	--cadre: #a27511;
 	--tapis: light-dark(#efe9cc, #07242a);
 	--tapis-creux: light-dark(#d8d5bb, #2a4348);
 	--papier: light-dark(#fefefc, #1b363b);
-	--encre: light-dark(#041316, #fdfcf9);
-	--encre-2: light-dark(#4b534d, #c0c6c5);
-	--trait: light-dark(#707468, #829092);
-	--trait-doux: light-dark(#c0bea8, #455a5e);
+	--encre: light-dark(#031215, #fdfcf9);
+	--encre-2: light-dark(#4a524c, #c0c6c5);
+	--trait: light-dark(#6f7468, #829092);
+	--trait-doux: light-dark(#c0bea7, #455a5e);
 	--bois: light-dark(#956c10, #b38e3c);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#061d22, #fdfcf9);
-	--sur-choisi: light-dark(#f3f7f0, #07242a);
+	--choisi: light-dark(#051c21, #fdfcf9);
+	--sur-choisi: light-dark(#fdf6ea, #07242a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #b8964a;
@@ -1578,7 +1578,7 @@
 	--bois: light-dark(#da0880, #e761ae);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#070a06, #ffffff);
-	--sur-choisi: light-dark(#f3f7f0, #070a06);
+	--sur-choisi: light-dark(#fdf6ea, #070a06);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e552a6;
@@ -1605,7 +1605,7 @@
 	--bois: light-dark(#c5141e, #dc7278);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#221715, #ffffff);
-	--sur-choisi: light-dark(#f3f7f0, #2a1c19);
+	--sur-choisi: light-dark(#fdf6ea, #2a1c19);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #df7e84;
@@ -1619,20 +1619,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='love-letter'][data-jeu='love-letter'][data-jeu='love-letter'] {
-	--ardoise: #370e18;
-	--ardoise-2: #4b262f;
+	--ardoise: #350d17;
+	--ardoise-2: #49252e;
 	--cadre: #a46b77;
 	--tapis: light-dark(#f8e29e, #3d0f1a);
 	--tapis-creux: light-dark(#e5cd91, #58313a);
 	--papier: light-dark(#fffefa, #4d222c);
-	--encre: light-dark(#240910, #fefcf3);
-	--encre-2: light-dark(#644a3b, #cec1bd);
-	--trait: light-dark(#806a4e, #9e8687);
-	--trait-doux: light-dark(#ceb782, #6d4a50);
+	--encre: light-dark(#22080f, #fefcf3);
+	--encre-2: light-dark(#62493a, #cec1bd);
+	--trait: light-dark(#826c50, #9e8687);
+	--trait-doux: light-dark(#cdb681, #6d4a50);
 	--bois: light-dark(#792537, #b4858f);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#370e18, #fefcf3);
-	--sur-choisi: light-dark(#f3f7f0, #3d0f1a);
+	--choisi: light-dark(#350d17, #fefcf3);
+	--sur-choisi: light-dark(#fdf6ea, #3d0f1a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ba8f98;
@@ -1659,7 +1659,7 @@
 	--bois: light-dark(#b45b39, #d07b5a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1e171d, #fefdfe);
-	--sur-choisi: light-dark(#f3f7f0, #271e26);
+	--sur-choisi: light-dark(#fdf6ea, #271e26);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d48769;
@@ -1686,7 +1686,7 @@
 	--bois: light-dark(#b04719, #de7447);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#14143e, #fcf9e2);
-	--sur-choisi: light-dark(#f3f7f0, #14143e);
+	--sur-choisi: light-dark(#fdf6ea, #14143e);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e17f55;
@@ -1713,7 +1713,7 @@
 	--bois: light-dark(#a85a36, #bf856a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#141820, #fcfcfd);
-	--sur-choisi: light-dark(#f3f7f0, #1a1f2a);
+	--sur-choisi: light-dark(#fdf6ea, #1a1f2a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c28b72;
@@ -1740,7 +1740,7 @@
 	--bois: light-dark(#bb3c44, #dc747a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#261327, #fef9f7);
-	--sur-choisi: light-dark(#f3f7f0, #2f1830);
+	--sur-choisi: light-dark(#fdf6ea, #2f1830);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #df7d82;
@@ -1767,7 +1767,7 @@
 	--bois: light-dark(#2277b1, #5899c7);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#121832, #fefcfa);
-	--sur-choisi: light-dark(#f3f7f0, #161e3e);
+	--sur-choisi: light-dark(#fdf6ea, #161e3e);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #66a2cb;
@@ -1781,20 +1781,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'][data-jeu='small-world-of-warcraft'] {
-	--ardoise: #151b1b;
-	--ardoise-2: #2c3232;
+	--ardoise: #141a19;
+	--ardoise-2: #2c3130;
 	--cadre: #c59646;
 	--tapis: light-dark(#f1ddb6, #1a2221);
-	--tapis-creux: light-dark(#dbcaa7, #3a4140);
+	--tapis-creux: light-dark(#dbcaa6, #3a4140);
 	--papier: light-dark(#fefdfb, #2c3433);
-	--encre: light-dark(#0e1212, #fdfbf6);
-	--encre-2: light-dark(#524f43, #c4c5c1);
-	--trait: light-dark(#736c5a, #8c8f8c);
-	--trait-doux: light-dark(#c4b495, #535856);
+	--encre: light-dark(#0d1110, #fdfbf6);
+	--encre-2: light-dark(#514e42, #c4c5c1);
+	--trait: light-dark(#726b59, #8c8f8c);
+	--trait-doux: light-dark(#c3b495, #535856);
 	--bois: light-dark(#866630, #c59646);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#151b1b, #fdfbf6);
-	--sur-choisi: light-dark(#f3f7f0, #1a2221);
+	--choisi: light-dark(#141a19, #fdfbf6);
+	--sur-choisi: light-dark(#fdf6ea, #1a2221);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c59646;
@@ -1821,7 +1821,7 @@
 	--bois: light-dark(#41718c, #63abd4);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#2b1409, #fcfbf9);
-	--sur-choisi: light-dark(#f3f7f0, #35190b);
+	--sur-choisi: light-dark(#fdf6ea, #35190b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #63abd4;
@@ -1848,7 +1848,7 @@
 	--bois: light-dark(#9e5832, #c7815b);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#14191b, #faf7f4);
-	--sur-choisi: light-dark(#f3f7f0, #1b2124);
+	--sur-choisi: light-dark(#fdf6ea, #1b2124);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #cb8a67;
@@ -1875,7 +1875,7 @@
 	--bois: light-dark(#c63834, #e16f6c);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#11182f, #fafbfc);
-	--sur-choisi: light-dark(#f3f7f0, #161f3e);
+	--sur-choisi: light-dark(#fdf6ea, #161f3e);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e47976;
@@ -1889,20 +1889,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='destins'][data-jeu='destins'][data-jeu='destins'] {
-	--ardoise: #0d1842;
-	--ardoise-2: #252f55;
+	--ardoise: #0c1740;
+	--ardoise-2: #242e53;
 	--cadre: #b8615f;
 	--tapis: light-dark(#dbd8ff, #0f1c4f);
 	--tapis-creux: light-dark(#c6c5ec, #313c68);
 	--papier: light-dark(#fdfdff, #222e5d);
-	--encre: light-dark(#08102b, #fbfaff);
-	--encre-2: light-dark(#474c6b, #c0c3d3);
+	--encre: light-dark(#080f2a, #fbfaff);
+	--encre-2: light-dark(#474b6a, #c0c3d3);
 	--trait: light-dark(#676886, #858ba7);
-	--trait-doux: light-dark(#b1b0d5, #4a547b);
+	--trait-doux: light-dark(#b1b0d4, #4a547b);
 	--bois: light-dark(#a63a37, #c6817f);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#0d1842, #fbfaff);
-	--sur-choisi: light-dark(#f3f7f0, #0f1c4f);
+	--choisi: light-dark(#0c1740, #fbfaff);
+	--sur-choisi: light-dark(#fdf6ea, #0f1c4f);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ca8a89;
@@ -1929,7 +1929,7 @@
 	--bois: light-dark(#c2442f, #d37869);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1e171b, #fcfdef);
-	--sur-choisi: light-dark(#f3f7f0, #271e23);
+	--sur-choisi: light-dark(#fdf6ea, #271e23);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d68375;
@@ -1956,7 +1956,7 @@
 	--bois: light-dark(#03729a, #04a7e2);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1d152a, #f4f8fb);
-	--sur-choisi: light-dark(#f3f7f0, #251b35);
+	--sur-choisi: light-dark(#fdf6ea, #251b35);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #04a7e2;
@@ -1983,7 +1983,7 @@
 	--bois: light-dark(#79691c, #e0c233);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#011d28, #fafbfa);
-	--sur-choisi: light-dark(#f3f7f0, #022431);
+	--sur-choisi: light-dark(#fdf6ea, #022431);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e0c233;
@@ -2010,7 +2010,7 @@
 	--bois: light-dark(#dc1d24, #ed666b);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#18172e, #fcfcf9);
-	--sur-choisi: light-dark(#f3f7f0, #1e1d3a);
+	--sur-choisi: light-dark(#fdf6ea, #1e1d3a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ef7478;
@@ -2024,23 +2024,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='bomb-busters'][data-jeu='bomb-busters'][data-jeu='bomb-busters'] {
-	--ardoise: #1f1818;
-	--ardoise-2: #352f2f;
+	--ardoise: #1d1717;
+	--ardoise-2: #342e2e;
 	--cadre: #de3c35;
 	--tapis: light-dark(#f0f1f4, #201919);
 	--tapis-creux: light-dark(#dbdbde, #3f3939);
 	--papier: light-dark(#fefefe, #322b2b);
-	--encre: light-dark(#141010, #fdfdfe);
-	--encre-2: light-dark(#565454, #c6c4c5);
-	--trait: light-dark(#787778, #8f8b8c);
+	--encre: light-dark(#130f0f, #fdfdfe);
+	--encre-2: light-dark(#555354, #c6c4c5);
+	--trait: light-dark(#7a787a, #8f8b8c);
 	--trait-doux: light-dark(#c4c4c6, #575252);
 	--bois: light-dark(#d93730, #e66c67);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#1f1818, #fdfdfe);
-	--sur-choisi: light-dark(#f3f7f0, #201919);
+	--choisi: light-dark(#1d1717, #fdfdfe);
+	--sur-choisi: light-dark(#fdf6ea, #201919);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #e97a76;
+	--vif: #e87772;
 }
 }
 [data-jeu='kronologic'][data-jeu='kronologic'][data-jeu='kronologic'] {
@@ -2051,20 +2051,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='kronologic'][data-jeu='kronologic'][data-jeu='kronologic'] {
-	--ardoise: #54010b;
-	--ardoise-2: #651a23;
+	--ardoise: #51010b;
+	--ardoise-2: #621a23;
 	--cadre: #eba83c;
 	--tapis: light-dark(#ddddbd, #49010a);
 	--tapis-creux: light-dark(#cfc7ab, #62252c);
 	--papier: light-dark(#fcfcfa, #58151e);
-	--encre: light-dark(#370107, #f8f8f2);
-	--encre-2: light-dark(#69433e, #ccbab8);
-	--trait: light-dark(#7c6458, #a17d7e);
-	--trait-doux: light-dark(#bcb199, #753f44);
+	--encre: light-dark(#350107, #f8f8f2);
+	--encre-2: light-dark(#67433e, #ccbab8);
+	--trait: light-dark(#7b6458, #a17d7e);
+	--trait-doux: light-dark(#bbb199, #753f44);
 	--bois: light-dark(#886123, #eba83c);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#54010b, #f8f8f2);
-	--sur-choisi: light-dark(#f3f7f0, #49010a);
+	--choisi: light-dark(#51010b, #f8f8f2);
+	--sur-choisi: light-dark(#fdf6ea, #49010a);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #eba83c;
@@ -2078,20 +2078,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='wonder-book'][data-jeu='wonder-book'][data-jeu='wonder-book'] {
-	--ardoise: #29150d;
+	--ardoise: #28140d;
 	--ardoise-2: #3e2c25;
 	--cadre: #f0bb08;
 	--tapis: light-dark(#f6efe0, #321910);
-	--tapis-creux: light-dark(#e2d9cb, #4f3931);
+	--tapis-creux: light-dark(#e1d9cb, #4f3931);
 	--papier: light-dark(#fffefd, #422b23);
-	--encre: light-dark(#1b0e08, #fefdfb);
-	--encre-2: light-dark(#5d5249, #cbc4c0);
-	--trait: light-dark(#7e756b, #988b86);
+	--encre: light-dark(#1a0d08, #fefdfb);
+	--encre-2: light-dark(#5c5149, #cbc4c0);
+	--trait: light-dark(#7d746b, #988b86);
 	--trait-doux: light-dark(#cac2b5, #65524b);
 	--bois: light-dark(#907005, #f0bb08);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#29150d, #fefdfb);
-	--sur-choisi: light-dark(#f3f7f0, #321910);
+	--choisi: light-dark(#28140d, #fefdfb);
+	--sur-choisi: light-dark(#fdf6ea, #321910);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f0bb08;
@@ -2105,23 +2105,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='mr-jack'][data-jeu='mr-jack'][data-jeu='mr-jack'] {
-	--ardoise: #131a22;
-	--ardoise-2: #2b3138;
+	--ardoise: #131921;
+	--ardoise-2: #2b3037;
 	--cadre: #c46841;
 	--tapis: light-dark(#edd7be, #18212c);
 	--tapis-creux: light-dark(#d7c4ae, #38404a);
 	--papier: light-dark(#fdfaf8, #2a333d);
-	--encre: light-dark(#0c1116, #faf4ed);
+	--encre: light-dark(#0c1015, #faf4ed);
 	--encre-2: light-dark(#504c48, #c2bfbd);
 	--trait: light-dark(#71685f, #8b8d8f);
 	--trait-doux: light-dark(#c0af9c, #51565c);
 	--bois: light-dark(#a15535, #cc7d5c);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#131a22, #faf4ed);
-	--sur-choisi: light-dark(#f3f7f0, #18212c);
+	--choisi: light-dark(#131921, #faf4ed);
+	--sur-choisi: light-dark(#fdf6ea, #18212c);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #d1896b;
+	--vif: #d08667;
 }
 }
 [data-jeu='quoridor'][data-jeu='quoridor'][data-jeu='quoridor'] {
@@ -2145,7 +2145,7 @@
 	--bois: light-dark(#a10100, #ce7b7a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#2f1302, #fdfdfd);
-	--sur-choisi: light-dark(#f3f7f0, #391702);
+	--sur-choisi: light-dark(#fdf6ea, #391702);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d38686;
@@ -2159,20 +2159,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='caesar'][data-jeu='caesar'][data-jeu='caesar'] {
-	--ardoise: #480329;
-	--ardoise-2: #5a1c3e;
+	--ardoise: #460328;
+	--ardoise-2: #591c3e;
 	--cadre: #e9381c;
 	--tapis: light-dark(#f9eec6, #440327);
 	--tapis-creux: light-dark(#e7d7b6, #5e2645);
 	--papier: light-dark(#fffefc, #531738);
-	--encre: light-dark(#2f021b, #fefdf8);
-	--encre-2: light-dark(#6c494e, #d0bfc4);
-	--trait: light-dark(#886e68, #a18090);
-	--trait-doux: light-dark(#d1bfa4, #73425b);
+	--encre: light-dark(#2e021a, #fefdf8);
+	--encre-2: light-dark(#6b494e, #d0bfc4);
+	--trait: light-dark(#886e67, #a18090);
+	--trait-doux: light-dark(#d0bfa4, #73425b);
 	--bois: light-dark(#e22608, #ee6852);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#480329, #fefdf8);
-	--sur-choisi: light-dark(#f3f7f0, #440327);
+	--choisi: light-dark(#460328, #fefdf8);
+	--sur-choisi: light-dark(#fdf6ea, #440327);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f07c69;
@@ -2199,7 +2199,7 @@
 	--bois: light-dark(#047296, #06a8dd);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0f1929, #fdfafa);
-	--sur-choisi: light-dark(#f3f7f0, #111c2d);
+	--sur-choisi: light-dark(#fdf6ea, #111c2d);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #06a8dd;
@@ -2226,7 +2226,7 @@
 	--bois: light-dark(#c02f22, #d5766d);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#131926, #f1f3f7);
-	--sur-choisi: light-dark(#f3f7f0, #182030);
+	--sur-choisi: light-dark(#fdf6ea, #182030);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #da847d;
@@ -2240,23 +2240,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='jenga'][data-jeu='jenga'][data-jeu='jenga'] {
-	--ardoise: #1d1628;
-	--ardoise-2: #342d3e;
+	--ardoise: #1d1527;
+	--ardoise-2: #342c3d;
 	--cadre: #f15722;
 	--tapis: light-dark(#fee9bc, #22192e);
 	--tapis-creux: light-dark(#e8d4ad, #41394b);
 	--papier: light-dark(#fffefc, #342b3f);
-	--encre: light-dark(#130e1a, #fffcf7);
-	--encre-2: light-dark(#5a504b, #c8c3c5);
+	--encre: light-dark(#130e19, #fffcf7);
+	--encre-2: light-dark(#5a504a, #c8c3c5);
 	--trait: light-dark(#7e7262, #918b93);
-	--trait-doux: light-dark(#cfbd9c, #595260);
+	--trait-doux: light-dark(#cfbd9b, #595260);
 	--bois: light-dark(#ca491d, #f26434);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#1d1628, #fffcf7);
-	--sur-choisi: light-dark(#f3f7f0, #22192e);
+	--choisi: light-dark(#1d1527, #fffcf7);
+	--sur-choisi: light-dark(#fdf6ea, #22192e);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #f4754a;
+	--vif: #f37245;
 }
 }
 [data-jeu='stacking-chairs'][data-jeu='stacking-chairs'][data-jeu='stacking-chairs'] {
@@ -2280,7 +2280,7 @@
 	--bois: light-dark(#ce3924, #eb6957);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#001b42, #fdfcfb);
-	--sur-choisi: light-dark(#f3f7f0, #001e49);
+	--sur-choisi: light-dark(#fdf6ea, #001e49);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ed7969;
@@ -2307,7 +2307,7 @@
 	--bois: light-dark(#dd022a, #eb677f);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1b1617, #fffeff);
-	--sur-choisi: light-dark(#f3f7f0, #1b1617);
+	--sur-choisi: light-dark(#fdf6ea, #1b1617);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ec7289;
@@ -2334,7 +2334,7 @@
 	--bois: light-dark(#963428, #c0857e);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0c1d10, #fdfcfc);
-	--sur-choisi: light-dark(#f3f7f0, #102515);
+	--sur-choisi: light-dark(#fdf6ea, #102515);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c48d86;
@@ -2361,7 +2361,7 @@
 	--bois: light-dark(#426d7d, #67abc3);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#141922, #fbf9f3);
-	--sur-choisi: light-dark(#f3f7f0, #181e28);
+	--sur-choisi: light-dark(#fdf6ea, #181e28);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #67abc3;
@@ -2388,7 +2388,7 @@
 	--bois: light-dark(#ad4e01, #ff7302);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#111831, #f8f8f9);
-	--sur-choisi: light-dark(#f3f7f0, #151f3e);
+	--sur-choisi: light-dark(#fdf6ea, #151f3e);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ff7302;
@@ -2415,7 +2415,7 @@
 	--bois: light-dark(#8b6b35, #cd9d4e);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1f170e, #fbfcfd);
-	--sur-choisi: light-dark(#f3f7f0, #281d11);
+	--sur-choisi: light-dark(#fdf6ea, #281d11);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #cd9d4e;
@@ -2442,7 +2442,7 @@
 	--bois: light-dark(#567d53, #8fd18a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#101c16, #fcfdfc);
-	--sur-choisi: light-dark(#f3f7f0, #14231b);
+	--sur-choisi: light-dark(#fdf6ea, #14231b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #8fd18a;
@@ -2469,7 +2469,7 @@
 	--bois: light-dark(#806312, #e5b020);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1d0f07, #fdfaeb);
-	--sur-choisi: light-dark(#f3f7f0, #1d0f07);
+	--sur-choisi: light-dark(#fdf6ea, #1d0f07);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e5b020;
@@ -2496,7 +2496,7 @@
 	--bois: light-dark(#03837e, #04aca6);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#061c19, #fefefd);
-	--sur-choisi: light-dark(#f3f7f0, #092521);
+	--sur-choisi: light-dark(#fdf6ea, #092521);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #04aca6;
@@ -2523,7 +2523,7 @@
 	--bois: light-dark(#c40710, #de7479);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#350f0b, #fcfcfb);
-	--sur-choisi: light-dark(#f3f7f0, #3c110c);
+	--sur-choisi: light-dark(#fdf6ea, #3c110c);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e17e83;
@@ -2550,7 +2550,7 @@
 	--bois: light-dark(#a8622c, #e3853b);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#2c0911, #fefdfa);
-	--sur-choisi: light-dark(#f3f7f0, #2c0911);
+	--sur-choisi: light-dark(#fdf6ea, #2c0911);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e3853b;
@@ -2577,7 +2577,7 @@
 	--bois: light-dark(#b65553, #d67775);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#2d1121, #fefdfc);
-	--sur-choisi: light-dark(#f3f7f0, #371429);
+	--sur-choisi: light-dark(#fdf6ea, #371429);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d9817e;
@@ -2604,7 +2604,7 @@
 	--bois: light-dark(#7f1d14, #ba8580);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#261709, #fdfdfc);
-	--sur-choisi: light-dark(#f3f7f0, #2e1c0b);
+	--sur-choisi: light-dark(#fdf6ea, #2e1c0b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #bf8e89;
@@ -2631,7 +2631,7 @@
 	--bois: light-dark(#6a6a6a, #fdfdfd);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#131311, #fafafa);
-	--sur-choisi: light-dark(#f3f7f0, #131311);
+	--sur-choisi: light-dark(#fdf6ea, #131311);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #fdfdfd;
@@ -2658,7 +2658,7 @@
 	--bois: light-dark(#038288, #04afb8);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#041f09, #fdfefc);
-	--sur-choisi: light-dark(#f3f7f0, #05240b);
+	--sur-choisi: light-dark(#fdf6ea, #05240b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #04afb8;
@@ -2685,7 +2685,7 @@
 	--bois: light-dark(#8f6945, #dfa46c);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#181919, #fcfcfc);
-	--sur-choisi: light-dark(#f3f7f0, #1f2020);
+	--sur-choisi: light-dark(#fdf6ea, #1f2020);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #dfa46c;
@@ -2712,7 +2712,7 @@
 	--bois: light-dark(#87632f, #da9f4c);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1b181a, #fbfaf7);
-	--sur-choisi: light-dark(#f3f7f0, #231f21);
+	--sur-choisi: light-dark(#fdf6ea, #231f21);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #da9f4c;
@@ -2739,7 +2739,7 @@
 	--bois: light-dark(#71654e, #e2ca9c);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1d1815, #fbf9f5);
-	--sur-choisi: light-dark(#f3f7f0, #251f1b);
+	--sur-choisi: light-dark(#fdf6ea, #251f1b);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e2ca9c;
@@ -2766,7 +2766,7 @@
 	--bois: light-dark(#af4921, #e47144);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#2a140e, #fbf9f7);
-	--sur-choisi: light-dark(#f3f7f0, #351911);
+	--sur-choisi: light-dark(#fdf6ea, #351911);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e67e55;
@@ -2793,7 +2793,7 @@
 	--bois: light-dark(#9f4f35, #bc8472);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1e180e, #fdfdfb);
-	--sur-choisi: light-dark(#f3f7f0, #271f12);
+	--sur-choisi: light-dark(#fdf6ea, #271f12);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c28f7e;
@@ -2807,9 +2807,9 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'][data-jeu='pandemic-legacy-saison-1'] {
-	--ardoise: #0c1938;
-	--ardoise-2: #24304c;
-	--cadre: #c65853;
+	--ardoise: #0c1837;
+	--ardoise-2: #242f4b;
+	--cadre: #c5544f;
 	--tapis: light-dark(#ebe8ec, #0e1d41);
 	--tapis-creux: light-dark(#d5d3da, #303d5c);
 	--papier: light-dark(#fefefe, #212f50);
@@ -2819,11 +2819,11 @@
 	--trait-doux: light-dark(#bebdc4, #4a5570);
 	--bois: light-dark(#bd3d37, #d27b77);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#0c1938, #fdfcfd);
-	--sur-choisi: light-dark(#f3f7f0, #0e1d41);
+	--choisi: light-dark(#0c1837, #fdfcfd);
+	--sur-choisi: light-dark(#fdf6ea, #0e1d41);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #d58380;
+	--vif: #d58480;
 }
 }
 [data-jeu='small-world'][data-jeu='small-world'][data-jeu='small-world'] {
@@ -2834,23 +2834,23 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='small-world'][data-jeu='small-world'][data-jeu='small-world'] {
-	--ardoise: #25170e;
-	--ardoise-2: #3b2e26;
-	--cadre: #a76c61;
+	--ardoise: #24160e;
+	--ardoise-2: #3a2d26;
+	--cadre: #a5695c;
 	--tapis: light-dark(#f6e286, #2d1c11);
 	--tapis-creux: light-dark(#e1ce7a, #4a3c32);
 	--papier: light-dark(#fffef9, #3e2e24);
-	--encre: light-dark(#180f09, #fefcf0);
-	--encre-2: light-dark(#5b4e2e, #cac4b8);
-	--trait: light-dark(#7a6d41, #968c81);
-	--trait-doux: light-dark(#cab86d, #615449);
+	--encre: light-dark(#170e09, #fefcf0);
+	--encre-2: light-dark(#5a4e2e, #cac4b8);
+	--trait: light-dark(#7a6c41, #968c81);
+	--trait-doux: light-dark(#c9b86d, #615449);
 	--bois: light-dark(#883929, #b8887f);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#25170e, #fefcf0);
-	--sur-choisi: light-dark(#f3f7f0, #2d1c11);
+	--choisi: light-dark(#24160e, #fefcf0);
+	--sur-choisi: light-dark(#fdf6ea, #2d1c11);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
-	--vif: #bc8f87;
+	--vif: #bc9086;
 }
 }
 [data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'] {
@@ -2861,20 +2861,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'][data-jeu='star-wars-rebellion'] {
-	--ardoise: #171922;
-	--ardoise-2: #2e3038;
+	--ardoise: #161821;
+	--ardoise-2: #2d2f37;
 	--cadre: #e77c3a;
 	--tapis: light-dark(#ecedf0, #1e202b);
 	--tapis-creux: light-dark(#d7d8db, #3e3f49);
 	--papier: light-dark(#fefefe, #30323c);
-	--encre: light-dark(#0f1016, #fdfdfd);
+	--encre: light-dark(#0e1015, #fdfdfd);
 	--encre-2: light-dark(#515257, #c5c6c9);
-	--trait: light-dark(#747579, #8e8f94);
+	--trait: light-dark(#737579, #8e8f94);
 	--trait-doux: light-dark(#c0c1c4, #565760);
 	--bois: light-dark(#b05e2c, #e77c3a);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#171922, #fdfdfd);
-	--sur-choisi: light-dark(#f3f7f0, #1e202b);
+	--choisi: light-dark(#161821, #fdfdfd);
+	--sur-choisi: light-dark(#fdf6ea, #1e202b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e77c3a;
@@ -2901,7 +2901,7 @@
 	--bois: light-dark(#14738c, #1faed4);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0f1931, #f5f7f8);
-	--sur-choisi: light-dark(#f3f7f0, #121d39);
+	--sur-choisi: light-dark(#fdf6ea, #121d39);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #1faed4;
@@ -2915,20 +2915,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='sub-terra-2'][data-jeu='sub-terra-2'][data-jeu='sub-terra-2'] {
-	--ardoise: #281511;
-	--ardoise-2: #3e2c29;
+	--ardoise: #261511;
+	--ardoise-2: #3c2c29;
 	--cadre: #f15414;
 	--tapis: light-dark(#f9eaa1, #301a15);
 	--tapis-creux: light-dark(#e4d593, #4d3a36);
 	--papier: light-dark(#fffefa, #412c28);
-	--encre: light-dark(#1a0e0b, #fefcf4);
-	--encre-2: light-dark(#5d5038, #cbc4bc);
-	--trait: light-dark(#7f724f, #978b85);
+	--encre: light-dark(#190e0b, #fefcf4);
+	--encre-2: light-dark(#5c5038, #cbc4bc);
+	--trait: light-dark(#7e724f, #978b85);
 	--trait-doux: light-dark(#ccbe83, #64534d);
 	--bois: light-dark(#ca4711, #f2652c);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#281511, #fefcf4);
-	--sur-choisi: light-dark(#f3f7f0, #301a15);
+	--choisi: light-dark(#261511, #fefcf4);
+	--sur-choisi: light-dark(#fdf6ea, #301a15);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f4733e;
@@ -2942,20 +2942,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='terraforming-mars'][data-jeu='terraforming-mars'][data-jeu='terraforming-mars'] {
-	--ardoise: #2b1508;
-	--ardoise-2: #402c21;
+	--ardoise: #2a1408;
+	--ardoise-2: #3f2c21;
 	--cadre: #d3622c;
 	--tapis: light-dark(#f4e9c0, #341909);
 	--tapis-creux: light-dark(#e0d4ae, #50392b);
 	--papier: light-dark(#fefefc, #442b1d);
-	--encre: light-dark(#1c0e05, #fefcf7);
-	--encre-2: light-dark(#5d503d, #ccc3bc);
-	--trait: light-dark(#7d725b, #998b80);
+	--encre: light-dark(#1b0d05, #fefcf7);
+	--encre-2: light-dark(#5c4f3d, #ccc3bc);
+	--trait: light-dark(#7d715b, #998b80);
 	--trait-doux: light-dark(#c9bd9b, #675245);
 	--bois: light-dark(#ba5627, #d9784a);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#2b1508, #fefcf7);
-	--sur-choisi: light-dark(#f3f7f0, #341909);
+	--choisi: light-dark(#2a1408, #fefcf7);
+	--sur-choisi: light-dark(#fdf6ea, #341909);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #dd855a;
@@ -2982,7 +2982,7 @@
 	--bois: light-dark(#b04716, #f4631f);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#161415, #fbfbf7);
-	--sur-choisi: light-dark(#f3f7f0, #161415);
+	--sur-choisi: light-dark(#fdf6ea, #161415);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f56c2c;
@@ -3027,7 +3027,7 @@
 	--bois: light-dark(#ac4e14, #e4722c);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#2a0a05, #fefaf5);
-	--sur-choisi: light-dark(#f3f7f0, #2a0a05);
+	--sur-choisi: light-dark(#fdf6ea, #2a0a05);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e57531;
@@ -3054,7 +3054,7 @@
 	--bois: light-dark(#c83e1d, #f16746);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#3a0d05, #fffbe9);
-	--sur-choisi: light-dark(#f3f7f0, #3a0d05);
+	--sur-choisi: light-dark(#fdf6ea, #3a0d05);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f27558;
@@ -3081,7 +3081,7 @@
 	--bois: light-dark(#c91c55, #dc6e92);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1d180d, #fffcef);
-	--sur-choisi: light-dark(#f3f7f0, #262011);
+	--sur-choisi: light-dark(#fdf6ea, #262011);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #df799b;
@@ -3095,20 +3095,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='aventuriers-du-rail-europe'][data-jeu='aventuriers-du-rail-europe'][data-jeu='aventuriers-du-rail-europe'] {
-	--ardoise: #111b23;
-	--ardoise-2: #293239;
+	--ardoise: #101b22;
+	--ardoise-2: #283238;
 	--cadre: #c8575b;
 	--tapis: light-dark(#dcecf4, #15222b);
 	--tapis-creux: light-dark(#c8d7df, #364149);
 	--papier: light-dark(#fdfefe, #28343c);
-	--encre: light-dark(#0b1217, #fbfdfe);
-	--encre-2: light-dark(#4a5359, #c2c6c9);
-	--trait: light-dark(#6b757b, #889095);
+	--encre: light-dark(#0a1216, #fbfdfe);
+	--encre-2: light-dark(#495359, #c2c6c9);
+	--trait: light-dark(#6a757a, #889095);
 	--trait-doux: light-dark(#b2c0c8, #4f5960);
 	--bois: light-dark(#b3161b, #d3787b);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#111b23, #fbfdfe);
-	--sur-choisi: light-dark(#f3f7f0, #15222b);
+	--choisi: light-dark(#101b22, #fbfdfe);
+	--sur-choisi: light-dark(#fdf6ea, #15222b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d68386;
@@ -3135,7 +3135,7 @@
 	--bois: light-dark(#df1923, #ed686e);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1a0f0a, #fefcf8);
-	--sur-choisi: light-dark(#f3f7f0, #1a0f0a);
+	--sur-choisi: light-dark(#fdf6ea, #1a0f0a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ed686e;
@@ -3162,7 +3162,7 @@
 	--bois: light-dark(#8f5bb0, #aa82c3);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#241139, #fffce9);
-	--sur-choisi: light-dark(#f3f7f0, #2b1544);
+	--sur-choisi: light-dark(#fdf6ea, #2b1544);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #b18dc8;
@@ -3189,7 +3189,7 @@
 	--bois: light-dark(#ac6116, #f58a1f);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#3a0d10, #fffcf9);
-	--sur-choisi: light-dark(#f3f7f0, #3a0d10);
+	--sur-choisi: light-dark(#fdf6ea, #3a0d10);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f58a1f;
@@ -3216,7 +3216,7 @@
 	--bois: light-dark(#936e00, #f5b800);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0a1c22, #fafdff);
-	--sur-choisi: light-dark(#f3f7f0, #0d232b);
+	--sur-choisi: light-dark(#fdf6ea, #0d232b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f5b800;
@@ -3243,7 +3243,7 @@
 	--bois: light-dark(#db1b86, #ff43ac);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#000d17, #fcfefe);
-	--sur-choisi: light-dark(#f3f7f0, #000d17);
+	--sur-choisi: light-dark(#fdf6ea, #000d17);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ff31a4;
@@ -3270,7 +3270,7 @@
 	--bois: light-dark(#9a6312, #f09a1c);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0c0a08, #fffcf6);
-	--sur-choisi: light-dark(#f3f7f0, #0c0a08);
+	--sur-choisi: light-dark(#fdf6ea, #0c0a08);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f09a1c;
@@ -3297,7 +3297,7 @@
 	--bois: light-dark(#896e36, #b08d45);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1c1812, #fdfcfa);
-	--sur-choisi: light-dark(#f3f7f0, #1c1812);
+	--sur-choisi: light-dark(#fdf6ea, #1c1812);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #b59450;
@@ -3311,20 +3311,20 @@
 }
 @supports (color: light-dark(#000, #fff)) {
 [data-jeu='la-petite-mort'][data-jeu='la-petite-mort'][data-jeu='la-petite-mort'] {
-	--ardoise: #1a1918;
-	--ardoise-2: #31302f;
+	--ardoise: #191817;
+	--ardoise-2: #302f2e;
 	--cadre: #e9dcc3;
 	--tapis: light-dark(#f4f1ea, #1c1b1a);
 	--tapis-creux: light-dark(#dedbd5, #3c3b3a);
 	--papier: light-dark(#fefefe, #2e2d2c);
-	--encre: light-dark(#111010, #fefdfc);
-	--encre-2: light-dark(#555451, #c6c5c4);
-	--trait: light-dark(#797773, #8d8c8b);
-	--trait-doux: light-dark(#c7c4be, #555453);
+	--encre: light-dark(#10100f, #fefdfc);
+	--encre-2: light-dark(#545451, #c6c5c4);
+	--trait: light-dark(#787773, #8d8c8b);
+	--trait-doux: light-dark(#c6c4be, #555453);
 	--bois: light-dark(#797265, #e9dcc3);
 	--sur-bois: light-dark(#ffffff, #160f08);
-	--choisi: light-dark(#1a1918, #fefdfc);
-	--sur-choisi: light-dark(#f3f7f0, #1c1b1a);
+	--choisi: light-dark(#191817, #fefdfc);
+	--sur-choisi: light-dark(#fdf6ea, #1c1b1a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e9dcc3;
@@ -3351,7 +3351,7 @@
 	--bois: light-dark(#857213, #d6b81f);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#120f18, #fefdf8);
-	--sur-choisi: light-dark(#f3f7f0, #120f18);
+	--sur-choisi: light-dark(#fdf6ea, #120f18);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #d6b81f;
@@ -3378,7 +3378,7 @@
 	--bois: light-dark(#ca4228, #dd725d);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1d1718, #fffcf8);
-	--sur-choisi: light-dark(#f3f7f0, #1d1718);
+	--sur-choisi: light-dark(#fdf6ea, #1d1718);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e0806d;
@@ -3405,7 +3405,7 @@
 	--bois: light-dark(#746c13, #e0cf24);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#2c0f31, #f9f6fb);
-	--sur-choisi: light-dark(#f3f7f0, #34123a);
+	--sur-choisi: light-dark(#fdf6ea, #34123a);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e0cf24;
@@ -3432,7 +3432,7 @@
 	--bois: light-dark(#de141a, #ed696d);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1a1030, #fbfcfe);
-	--sur-choisi: light-dark(#f3f7f0, #1a1030);
+	--sur-choisi: light-dark(#fdf6ea, #1a1030);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #ee6d72;
@@ -3459,7 +3459,7 @@
 	--bois: light-dark(#d2202b, #e27077);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0a1d12, #fbfdfb);
-	--sur-choisi: light-dark(#f3f7f0, #0c2516);
+	--sur-choisi: light-dark(#fdf6ea, #0c2516);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e47c82;
@@ -3486,7 +3486,7 @@
 	--bois: light-dark(#906e26, #f9bd41);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#1e1700, #ffffff);
-	--sur-choisi: light-dark(#f3f7f0, #1e1700);
+	--sur-choisi: light-dark(#fdf6ea, #1e1700);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f9bd41;
@@ -3513,7 +3513,7 @@
 	--bois: light-dark(#866523, #e0a83a);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#031d25, #f7fcfa);
-	--sur-choisi: light-dark(#f3f7f0, #04222b);
+	--sur-choisi: light-dark(#fdf6ea, #04222b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e0a83a;
@@ -3540,7 +3540,7 @@
 	--bois: light-dark(#656c27, #c3cf4b);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#23132f, #fcfafd);
-	--sur-choisi: light-dark(#f3f7f0, #2a1738);
+	--sur-choisi: light-dark(#fdf6ea, #2a1738);
 	--alerte: light-dark(#992315, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #c3cf4b;
@@ -3567,7 +3567,7 @@
 	--bois: light-dark(#777205, #f7ee0b);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#14181a, #fcfdf8);
-	--sur-choisi: light-dark(#f3f7f0, #14181a);
+	--sur-choisi: light-dark(#fdf6ea, #14181a);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f7ee0b;
@@ -3594,7 +3594,7 @@
 	--bois: light-dark(#c8323a, #da7479);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0f1a16, #fcfdfc);
-	--sur-choisi: light-dark(#f3f7f0, #0f1a16);
+	--sur-choisi: light-dark(#fdf6ea, #0f1a16);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #dc7d82;
@@ -3621,7 +3621,7 @@
 	--bois: light-dark(#a16320, #e08a2c);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#0b1220, #fbfcfe);
-	--sur-choisi: light-dark(#f3f7f0, #0b1220);
+	--sur-choisi: light-dark(#fdf6ea, #0b1220);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e08a2c;
@@ -3648,7 +3648,7 @@
 	--bois: light-dark(#8c6810, #f2b31b);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#081b31, #f7fcfe);
-	--sur-choisi: light-dark(#f3f7f0, #0a213b);
+	--sur-choisi: light-dark(#fdf6ea, #0a213b);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #f2b31b;
@@ -3675,7 +3675,7 @@
 	--bois: light-dark(#cf3d38, #e16e69);
 	--sur-bois: light-dark(#ffffff, #160f08);
 	--choisi: light-dark(#091c20, #fbfdfd);
-	--sur-choisi: light-dark(#f3f7f0, #0b2429);
+	--sur-choisi: light-dark(#fdf6ea, #0b2429);
 	--alerte: light-dark(#9c2415, #ffb3a3);
 	--focus: light-dark(#0b4fc4, #ffd28a);
 	--vif: #e47c78;

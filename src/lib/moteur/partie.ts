@@ -176,6 +176,30 @@ export function saisir(
 	);
 }
 
+/** Remplit une manche d'après une photo, en une seule action. `null` vide la case. */
+export function saisirPhoto(
+	partie: Partie,
+	manche: Manche,
+	participantId: string,
+	valeurs: Record<string, Valeur | null>,
+	maintenant = Date.now()
+): Partie {
+	const participant = partie.participants.find((p) => p.id === participantId);
+	if (!participant) return partie;
+	const changements = champsDe(partie.feuille, manche)
+		.filter((c) => Object.hasOwn(valeurs, c.id))
+		.map((c) => {
+			const k = cle(manche, participantId, c.id);
+			return { c: `s:${k}`, avant: partie.saisies[k]?.v ?? null, apres: valeurs[c.id]! };
+		});
+	const ou = partie.feuille.manches === 1 ? '' : `, ${nomManche(partie.feuille, manche).toLowerCase()}`;
+	const suite = appliquer(partie, `Photo de ${participant.nom}${ou}`, changements, undefined, maintenant);
+	if (suite === partie) return partie;
+	const saisies = { ...suite.saisies };
+	for (const [k, s] of Object.entries(saisies)) if (s !== partie.saisies[k]) saisies[k] = { ...s, o: 'photo' };
+	return { ...suite, saisies };
+}
+
 export function peutAjouterManche(partie: Partie): boolean {
 	return partie.manches < Math.min(partie.feuille.manches ?? MANCHES_MAX, MANCHES_MAX);
 }

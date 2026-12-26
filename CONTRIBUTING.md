@@ -18,6 +18,10 @@ C'est la contribution la plus utile, et elle ne demande pas d'écrire du code. U
 
 Le format est décrit dans le [README](./README.md). Explique le décompte avec tes mots : pas de texte recopié du livret, pas de logo ni d'illustration de l'éditeur.
 
+## Ajouter une fiche photo
+
+Un jeu déjà fourni peut se compter avec une photo si on décrit son matériel dans `src/lib/photos`. Pars de `pixies.json`, puis mesure ta fiche avec `outils/essai-photo.ts` sur au moins dix photos de vraies parties. L'essai demande ta propre clé Anthropic et coûte un peu d'argent. Donne le résultat dans la PR, sans y joindre les photos : le dépôt n'accepte aucune image d'éditeur.
+
 ## Le flow
 
 ```sh

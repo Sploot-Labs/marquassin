@@ -1,9 +1,10 @@
 <script lang="ts">
+	import Marcassin from '#lib/composants/Marcassin.svelte';
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { appeler, direErreur } from '#lib/etat/api.ts';
 	import { app, messages, type Compte, type Groupe } from '#lib/etat/app.svelte.ts';
-	import { telecharger } from '#lib/etat/outils.ts';
+	import { copier, telecharger } from '#lib/etat/outils.ts';
 	import { synchro } from '#lib/etat/synchro.svelte.ts';
 	import Dialogue from '#lib/composants/Dialogue.svelte';
 
@@ -21,6 +22,17 @@
 	let locaux = $state(0);
 	let quitter = $state(false);
 	let effacer = $state(false);
+
+	/** Le serveur sait lire les photos : son gérant a besoin de l'identifiant pour autoriser ce compte. */
+	let photos = $state(false);
+	const idCompte = $derived(app.compte?.id);
+	$effect(() => {
+		photos = false;
+		if (!idCompte) return;
+		let fini = false;
+		appeler<{ photos?: object | null }>('GET', '/moi').then((d) => !fini && (photos = !!d.photos), () => {});
+		return () => (fini = true);
+	});
 
 	const compter = async () => (locaux = (await synchro.locaux()).length);
 	onMount(async () => {
@@ -118,6 +130,10 @@
 <div class="pile large">
 	<h1>{app.compte ? app.compte.nom : 'Compte'}</h1>
 
+	{#if app.horsLigne}
+		<div class="reseau"><Marcassin pose="endormie" /><p>Pas de réseau. Vos parties continuent de s'enregistrer sur cet appareil.</p></div>
+	{/if}
+
 	{#if secours}
 		<section class="papier pile serre" aria-labelledby="code" role="alert">
 			<h2 id="code">Notez votre code de secours</h2>
@@ -162,6 +178,10 @@
 				<button class="btn" type="button" onclick={() => (quitter = true)}>Se déconnecter</button>
 				<button class="btn danger" type="button" onclick={() => (effacer = true)}>Supprimer le compte</button>
 			</div>
+			{#if photos}
+				<p>Identifiant du compte, à donner à la personne qui gère ce site pour lire des photos : <span class="identifiant">{app.compte.id}</span></p>
+				<div><button class="btn" type="button" onclick={() => copier(app.compte!.id, 'Identifiant copié.', "La copie a été refusée par le navigateur. Recopiez l'identifiant à la main.")}>Copier l'identifiant</button></div>
+			{/if}
 		</section>
 	{:else}
 		<p>Le compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille. Pas de mot de passe : votre empreinte, votre visage ou le code de votre appareil suffit.</p>
@@ -209,6 +229,15 @@
 </Dialogue>
 
 <style>
+	.reseau {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+	.identifiant {
+		overflow-wrap: anywhere;
+		font-variant-numeric: tabular-nums;
+	}
 	.large {
 		max-width: 56rem;
 	}

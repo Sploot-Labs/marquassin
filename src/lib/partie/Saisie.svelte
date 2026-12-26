@@ -2,7 +2,7 @@
 	import type { Champ, ChampCompteur, Participant, Partie, Valeur } from '#lib/moteur/types.ts';
 	import { champsDe, type ResultatCase } from '#lib/moteur/calcul.ts';
 	import { lireSaisie, nomManche, nouvelId } from '#lib/moteur/partie.ts';
-	import { ecrireNombre } from '#lib/moteur/textes.ts';
+	import { avisLimites, ecrireNombre } from '#lib/moteur/textes.ts';
 	import { champPresente, presentationDe } from '#lib/presentation.ts';
 	import Badge from '#lib/composants/Badge.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
@@ -132,15 +132,7 @@
 		saisir(c, valeur);
 	}
 	const unite = (c: Champ) => c.unite ?? `un point à ${c.libelle}`;
-	const horsLimites = (c: Champ) => {
-		const v = lire(c);
-		if ((c.type !== 'nombre' && c.type !== 'compteur') || typeof v !== 'number') return '';
-		if (c.type === 'compteur' && c.valeurs)
-			return c.valeurs.includes(v) ? '' : `Inhabituel : ${ecrireNombre(v)} ne fait pas partie des valeurs prévues.`;
-		if (c.min !== undefined && v < c.min) return `Inhabituel : le minimum est ${ecrireNombre(c.min)}.`;
-		if (c.max !== undefined && v > c.max) return `Inhabituel : le maximum est ${ecrireNombre(c.max)}.`;
-		return '';
-	};
+	const horsLimites = (c: Champ) => avisLimites(c, lire(c));
 	function basculerCase(c: Champ, n: number) {
 		const v = lire(c);
 		const l = Array.isArray(v) ? v : [];

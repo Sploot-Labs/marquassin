@@ -10,7 +10,9 @@
 	import Couverture from '#lib/composants/Couverture.svelte';
 	import Embleme from '#lib/composants/Embleme.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
+	import Installer from '#lib/composants/Installer.svelte';
 	import LigneJeu from '#lib/composants/LigneJeu.svelte';
+	import Marcassin from '#lib/composants/Marcassin.svelte';
 
 	let parties = $state.raw<Partie[]>([]);
 	let perso = $state.raw<EntreeCatalogue[]>([]);
@@ -90,12 +92,14 @@
 			<button class="btn" type="button" onclick={() => rejouerPartie(p)}>
 				<span class="vignette" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id}><Embleme jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
 				<span class="texte"><strong class="une-ligne">Rejouer à {p.feuille.nom}</strong> <span class="une-ligne discret">avec {noms(p)}</span></span>
-				<Icone nom="retablir" />
+				<Icone nom="rejouer" />
 			</button>
 		{/if}
 	</div>
 
 	</div>
+
+	<Installer />
 
 	<form class="filtres" role="search" onsubmit={(e) => e.preventDefault()}>
 		<div class="champ dedans">
@@ -133,8 +137,10 @@
 				{:else if tri === 'recents' && !recents.length}
 					<p>Aucune partie jouée. Choisissez un jeu dans « Tous » pour commencer.</p>
 				{:else}
-					<p>Aucun jeu ne correspond. Changez la recherche, ou comptez avec la feuille libre.</p>
+					<Marcassin pose="cherche" />
+					<p>Aucun jeu ne correspond. Changez la recherche, demandez ce jeu, ou comptez avec la feuille libre.</p>
 					<div class="rang">
+						<a class="btn principal" href={resolve(`/demander?jeu=${encodeURIComponent(recherche.trim().slice(0, 80))}`)}>Demander ce jeu</a>
 						<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}>Ouvrir la feuille libre</a>
 						<a class="btn" href={resolve('/feuilles')}>Créer une feuille</a>
 					</div>

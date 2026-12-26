@@ -66,6 +66,20 @@ Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les 
 
 `src/lib/presentations.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/composants/Picto.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
 
+## Lecture d'une photo
+
+Pour les jeux qui ont une fiche dans `src/lib/photos`, Claude peut lire la photo d'une aire de jeu et proposer les valeurs d'une manche, avec le détail de ce qu'il a compté. Rien n'est enregistré sans validation. Pixies est le premier jeu concerné. La fonction demande le serveur, un compte autorisé et une clé Anthropic, voir « Mettre en ligne ».
+
+Une fiche porte le nom de la feuille et ne contient pas de code : `consigne` dit au joueur quoi photographier, `contexte` décrit le matériel, les règles et les pièges, et `champs` dit, pour chaque ligne, ce qu'est un élément et sa valeur. L'application additionne les éléments, puis le moteur calcule le score. Seules les lignes `nombre`, `compteur` et `cases` se lisent. `npm run jeux` refuse une fiche qui ne suit pas sa feuille. Modifier une fiche ne change pas la `version` de la feuille.
+
+Pour mesurer une fiche, rangez des photos JPEG de 2576 pixels au plus dans un dossier, par exemple `essais-photo`, que Git ignore, avec un fichier `attendu.json` :
+
+```json
+{ "01.jpg": { "cartes": [1, 5, 7, 8], "spirales": 15, "croix": 4, "zone": 4 } }
+```
+
+Puis lancez `node --env-file=.env outils/essai-photo.ts pixies essais-photo`, avec `ANTHROPIC_API_KEY` dans `.env`. Chaque photo est envoyée à Anthropic et facturée.
+
 ## Feuilles imprimées
 
 L'écran « Imprimer » propose une feuille vierge à la taille de la boîte du jeu. Les dimensions extérieures sont dans `src/lib/boites.json`, avec leur source ; `sur: false` signale celles à mesurer soi-même, et l'écran permet de les corriger. `src/lib/impression.ts` retire l'épaisseur des parois, puis cherche la feuille la plus simple à préparer : à plat plutôt que pliée, une page A4 entière plutôt qu'une découpe, plusieurs exemplaires par page quand il faut couper.
@@ -117,6 +131,10 @@ Le dossier `deploiement` contient un exemple complet avec Caddy, qui obtient le 
 
 `ORIGINE` est l'adresse publique exacte. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
 
+Trois variables facultatives ouvrent la lecture des photos. `ANTHROPIC_API_KEY` est votre clé : sans elle, la fonction est éteinte. `PHOTO_COMPTES` liste les comptes autorisés, séparés par des virgules ; une fois la clé en place, chacun trouve son identifiant sur la page Compte. `PHOTO_LIMITE` borne les photos par jour et par compte, 50 par défaut. L'inscription est ouverte à tous, mais un compte absent de la liste ne dépense rien. Fixez tout de même un plafond de dépense dans la console Anthropic.
+
+`DEMANDES_JETON` ouvre la page « Demander un jeu » : c'est un jeton GitHub qui n'a que le droit d'écrire des issues dans `DEMANDES_DEPOT`, par défaut `Sploot-Labs/marquassin`. Sans lui, la page renvoie vers GitHub. `DEMANDES_LIMITE` borne les demandes par jour pour tout le site, 10 par défaut. La suite est décrite dans [docs/demandes-de-jeux.md](./docs/demandes-de-jeux.md).
+
 Toutes les heures, le serveur écrit à côté de la base une copie saine, `marquassin.db.copie`. C'est elle qu'il faut sauvegarder et restaurer, pas `marquassin.db`, qui peut être en cours d'écriture.
 
 Pousser une étiquette `vX.Y.Z` publie l'image `ghcr.io/sploot-labs/marquassin:X.Y.Z`.
@@ -131,7 +149,7 @@ Le dossier `build` peut aussi être déposé seul sur un hébergement statique. 
 
 Quelques choix à connaître. Chaque case porte sa date : quand deux appareils ont marqué hors ligne, les cases se réunissent, et la dernière saisie l'emporte si c'est la même. L'autre valeur reste dans le journal de la partie. Une nouvelle version du site attend que l'on quitte la partie. Un fichier importé est limité à 20 Mo, validé champ par champ et affiché comme du texte.
 
-Les dépendances livrées sont Svelte, Valibot (validation des fichiers importés et des envois au serveur) et SimpleWebAuthn (clés d'accès, chargé seulement sur la page Compte). Les polices Sansita et Atkinson Hyperlegible Next sont servies par le site, leurs licences sont dans `src/polices`.
+Les dépendances livrées sont Svelte, Valibot (validation des fichiers importés et des envois au serveur), SimpleWebAuthn (clés d'accès, chargé seulement sur la page Compte) et le SDK d'Anthropic (lecture des photos, sur le serveur seulement). Les polices Sansita et Atkinson Hyperlegible Next sont servies par le site, leurs licences sont dans `src/polices`.
 
 ## Mesures
 
@@ -141,7 +159,7 @@ Le plus grand élément s'affiche en 2,1 s sur l'accueil, en 2,3 s sur le lancem
 
 ## Ce qui n'a pas été vérifié
 
-Aucun audit d'accessibilité n'a eu lieu, et la page Accessibilité du site le dit. Les tests automatiques n'ont utilisé que Chromium, donc ni Safari ni Firefox. Les clés d'accès ont été essayées avec une clé simulée. Le serveur n'a pas subi d'audit de sécurité ni d'essai de charge. L'impression a été contrôlée en PDF, pas sur papier. La lecture d'une photo de table n'existe pas encore : seul le format des saisies la prévoit.
+Aucun audit d'accessibilité n'a eu lieu, et la page Accessibilité du site le dit. Les tests automatiques n'ont utilisé que Chromium, donc ni Safari ni Firefox. Les clés d'accès ont été essayées avec une clé simulée. Le serveur n'a pas subi d'audit de sécurité ni d'essai de charge. L'impression a été contrôlée en PDF, pas sur papier. La lecture d'une photo n'a pas encore été mesurée sur de vraies parties : ses tests utilisent des réponses simulées.
 
 ## Tests manuels à faire
 
@@ -153,6 +171,7 @@ Aucun audit d'accessibilité n'a eu lieu, et la page Accessibilité du site le d
 - [ ] Écran maintenu allumé pendant une partie.
 - [ ] Clé d'accès réelle : création, connexion depuis un second appareil, code de secours.
 - [ ] Impression sur papier : A4, A5, une partie finie, et une feuille à la taille d'une boîte, coupée puis rangée dedans.
+- [ ] Lecture d'une photo sur iPhone et Android : prise de vue, photo de la galerie, sens de l'image.
 - [ ] Contraste élevé de Windows.
 - [ ] Une vraie soirée à 4 joueurs ou plus, avec le téléphone qui circule.
 
