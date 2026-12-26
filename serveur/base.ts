@@ -80,6 +80,7 @@ export const ETAPES = [
 	/*
 	 * Joueurs reliés entre comptes. Une fiche dit quelle personne désigne un joueur d'une liste.
 	 * `presences` : qui figure dans chaque partie d'un compte. `vues` : les parties d'autrui que voit un compte.
+	 * `souvenirs` : après une séparation, qui était qui sur les feuilles déjà reçues.
 	 */
 	`
 	CREATE TABLE identifiants (
@@ -120,6 +121,10 @@ export const ETAPES = [
 	) STRICT;
 	CREATE INDEX vues_partie ON vues (partie);
 	CREATE INDEX vues_seq ON vues (compte, seq);
+	CREATE TABLE souvenirs (
+		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, joueur TEXT NOT NULL, mien TEXT NOT NULL,
+		PRIMARY KEY (compte, joueur)
+	) STRICT;
 	`
 ];
 

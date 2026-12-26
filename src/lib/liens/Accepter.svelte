@@ -101,7 +101,7 @@
 {#if invitation}
 	{const i = $derived(invitation)}
 	{#if i.cible !== null}
-		<p>{i.de} vous invite à relier vos comptes. Chacun retrouvera les parties où il a joué, et verra les statistiques de l'autre.</p>
+		<p>{i.de} vous invite à relier vos comptes. Chacun retrouvera les parties où il a joué, et verra les statistiques de l'autre, même pour les parties jouées sans lui. Les autres joueurs n'y sont jamais nommés.</p>
 		{#if i.aussi.length}<p>Vous serez aussi relié à {enumerer(i.aussi)}, qui {i.aussi.length > 1 ? 'suivent' : 'suit'} déjà vos parties.</p>{/if}
 	{:else}
 		<p>{i.de} partage un joueur avec vous. Vous compterez ses parties ensemble.</p>

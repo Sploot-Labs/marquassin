@@ -55,9 +55,15 @@ export function creerLiens(o: Outils) {
 
 	function identifiant(c: string): string {
 		const nom = nomDe(c);
-		const deja = un<{ chiffres: string }>('SELECT chiffres FROM identifiants WHERE compte = ?', c);
-		if (deja) return `${nom}#${deja.chiffres}`;
 		const cle = simplifier(nom);
+		const deja = un<{ cle: string; chiffres: string }>('SELECT cle, chiffres FROM identifiants WHERE compte = ?', c);
+		if (deja?.cle === cle) return `${nom}#${deja.chiffres}`;
+		/* Le compte a changé de nom : il garde ses chiffres s'ils sont libres. */
+		if (deja && !un('SELECT 1 FROM identifiants WHERE cle = ? AND chiffres = ?', cle, deja.chiffres)) {
+			faire('UPDATE identifiants SET cle = ? WHERE compte = ?', cle, c);
+			return `${nom}#${deja.chiffres}`;
+		}
+		faire('DELETE FROM identifiants WHERE compte = ?', c);
 		/* Quatre chiffres, puis davantage si ce nom est très porté. */
 		for (let essai = 0; ; essai++) {
 			const taille = 4 + Math.floor(essai / 20);
@@ -227,13 +233,31 @@ export function creerLiens(o: Outils) {
 		noterRetrait(c, partie);
 		return true;
 	}
+	/** Une correction refusée devient une copie sur l'appareil : la feuille du serveur ne doit pas la doubler. */
+	function lacher(c: string, partie: string) {
+		if (!voit(c, partie)) return;
+		faire('DELETE FROM vues WHERE compte = ? AND partie = ?', c, partie);
+		noterRetrait(c, partie);
+	}
 
 	/* Arrêter */
+
+	const retenir = (c: string, x: string, mien: string) => faire('INSERT OR REPLACE INTO souvenirs VALUES (?, ?, ?)', c, x, mien);
 
 	function arreter(c: string, joueur: string) {
 		const p = personneDe(joueur);
 		if (!p || !un('SELECT 1 FROM fiches WHERE joueur = ? AND compte = ?', joueur, c) || p.compte === c) return;
+		const touches = new Set([c, ...tous<{ compte: string }>('SELECT compte FROM fiches WHERE personne = ?', p.id).map((x) => x.compte)]);
+		if (p.compte) touches.add(p.compte);
+		const avant = [...touches].map((x) => [x, alias(x)] as const);
 		if (p.compte) {
+			/* Les joueurs sans compte partagés avec cette personne ne passent plus non plus. */
+			faire(
+				`DELETE FROM fiches WHERE compte = ?1 AND personne IN (
+					SELECT f.personne FROM fiches f JOIN personnes q ON q.id = f.personne WHERE f.compte = ?2 AND q.compte IS NULL)`,
+				c,
+				p.compte
+			);
 			const [a, b] = [c, p.compte].sort() as [string, string];
 			faire('DELETE FROM proches WHERE a = ? AND b = ?', a, b);
 			const moi = personneDuCompte(c);
@@ -242,9 +266,20 @@ export function creerLiens(o: Outils) {
 		}
 		faire('DELETE FROM fiches WHERE compte = ? AND personne = ?', c, p.id);
 		nettoyerPersonnes();
+		for (const [x, l] of avant) {
+			const apres = alias(x);
+			for (const [autre, mien] of Object.entries(l)) if (!apres[autre]) retenir(x, autre, mien);
+		}
 	}
 	/** Les parties d'un compte supprimé restent chez ceux qui les voyaient. */
 	function leguer(c: string) {
+		const noms = new Map(
+			tous<{ compte: string }>(
+				"SELECT DISTINCT v.compte FROM vues v JOIN documents d ON d.type = 'partie' AND d.id = v.partie WHERE d.portee = ?",
+				`compte:${c}`
+			).map((v) => [v.compte, alias(v.compte)])
+		);
+		for (const [v, l] of noms) for (const [x, mien] of Object.entries(l)) retenir(v, x, mien);
 		for (const { partie } of tous<{ partie: string }>(
 			"SELECT DISTINCT v.partie FROM vues v JOIN documents d ON d.type = 'partie' AND d.id = v.partie WHERE d.portee = ? AND d.supprime = 0 AND v.masquee = 0",
 			`compte:${c}`
@@ -254,8 +289,14 @@ export function creerLiens(o: Outils) {
 			const t = Math.max(maintenant(), doc.modifieLe + 1);
 			doc.partage = { type: 'compte', id: h };
 			doc.modifieLe = doc.dates.partage = t;
-			const mien = alias(h);
-			for (const p of doc.participants) for (const j of p.joueurs) j.id = mien[j.id] ?? j.id;
+			const mien = noms.get(h)!;
+			const autres = tous<{ compte: string }>('SELECT compte FROM vues WHERE partie = ? AND compte <> ?', partie, h);
+			for (const j of doc.participants.flatMap((p) => p.joueurs)) {
+				const nouveau = mien[j.id];
+				if (!nouveau) continue;
+				for (const { compte: v } of autres) if (noms.get(v)?.[j.id]) retenir(v, nouveau, noms.get(v)![j.id]!);
+				j.id = nouveau;
+			}
 			faire('DELETE FROM vues WHERE compte = ? AND partie = ?', h, partie);
 			faire(
 				"UPDATE documents SET portee = ?, auteur = ?, contenu = ?, seq = ? WHERE type = 'partie' AND id = ?",
@@ -272,8 +313,13 @@ export function creerLiens(o: Outils) {
 
 	/** Les joueurs des autres listes, vus dans mes parties, vers les miens. */
 	const alias = (c: string): Record<string, string> =>
-		Object.fromEntries(
-			tous<{ x: string; mien: string }>(
+		Object.fromEntries([
+			...tous<{ x: string; mien: string }>(
+				`SELECT s.joueur AS x, s.mien FROM souvenirs s
+				 JOIN documents d ON d.type = 'joueur' AND d.id = s.mien AND d.supprime = 0 WHERE s.compte = ?`,
+				c
+			),
+			...tous<{ x: string; mien: string }>(
 				`SELECT f.joueur AS x, min(m.joueur) AS mien FROM fiches f
 				 JOIN fiches m ON m.personne = f.personne AND m.compte = ?1 AND m.joueur <> f.joueur
 				 JOIN documents d ON d.type = 'joueur' AND d.id = m.joueur AND d.supprime = 0
@@ -282,8 +328,8 @@ export function creerLiens(o: Outils) {
 					AND (p.auteur = ?1 OR EXISTS (SELECT 1 FROM vues v WHERE v.compte = ?1 AND v.partie = p.partie)))
 				 GROUP BY f.joueur`,
 				c
-			).map((l) => [l.x, l.mien])
-		);
+			)
+		].map((l) => [l.x, l.mien]));
 	function etat(c: string) {
 		const fiches = tous<{ joueur: string; personne: string; compte: string | null }>(
 			'SELECT f.joueur, f.personne, p.compte FROM fiches f JOIN personnes p ON p.id = f.personne WHERE f.compte = ?',
@@ -318,22 +364,41 @@ export function creerLiens(o: Outils) {
 		};
 	}
 
-	/** Le bilan de chacun de mes joueurs reliés ou partagés. */
+	/** Le bilan de chacun de mes joueurs reliés ou partagés, ou qui l'ont été. */
 	function bilans(c: string): Record<string, Bilan> {
+		const fiches = new Map(
+			tous<{ joueur: string; personne: string; compte: string | null }>(
+				'SELECT f.joueur, f.personne, p.compte FROM fiches f JOIN personnes p ON p.id = f.personne WHERE f.compte = ?',
+				c
+			).map((f) => [f.joueur, f])
+		);
+		const noms = alias(c);
+		const lues = (sql: string, ...p: string[]) => tous<{ id: string; contenu: string }>(sql, ...p).map((x) => [x.id, x.contenu] as const);
 		const l: Record<string, Bilan> = {};
-		for (const f of tous<{ joueur: string; personne: string; compte: string | null }>(
-			'SELECT f.joueur, f.personne, p.compte FROM fiches f JOIN personnes p ON p.id = f.personne WHERE f.compte = ?',
-			c
-		)) {
-			if (f.compte && f.compte !== c && !proche(f.compte, c)) continue;
-			const ids = new Set(tous<{ joueur: string }>('SELECT joueur FROM fiches WHERE personne = ?', f.personne).map((x) => x.joueur));
-			const parties = tous<{ contenu: string }>(
-				`SELECT DISTINCT d.contenu FROM fiches f JOIN presences p ON p.joueur = f.joueur
-				 JOIN documents d ON d.type = 'partie' AND d.id = p.partie AND d.supprime = 0
-				 WHERE f.personne = ? AND (f.compte = p.auteur OR ${relies('f.compte', 'p.auteur')})`,
-				f.personne
-			).map((x) => JSON.parse(x.contenu) as Partie);
-			l[f.joueur] = bilanDe(parties, ids);
+		for (const mien of new Set([...fiches.keys(), ...Object.values(noms)])) {
+			const f = fiches.get(mien);
+			const ids = new Set([mien, ...Object.keys(noms).filter((x) => noms[x] === mien)]);
+			/* D'abord les feuilles que ce compte peut ouvrir ou a retirées de son historique. */
+			const parties = new Map(
+				lues(
+					`SELECT DISTINCT d.id, d.contenu FROM presences p JOIN documents d ON d.type = 'partie' AND d.id = p.partie AND d.supprime = 0
+					 WHERE p.joueur IN (SELECT value FROM json_each(?1))
+					 AND (p.auteur = ?2 OR EXISTS (SELECT 1 FROM vues v WHERE v.compte = ?2 AND v.partie = p.partie))`,
+					JSON.stringify([...ids]),
+					c
+				)
+			);
+			if (f && (!f.compte || f.compte === c || proche(f.compte, c))) {
+				for (const x of tous<{ joueur: string }>('SELECT joueur FROM fiches WHERE personne = ?', f.personne)) ids.add(x.joueur);
+				for (const [id, contenu] of lues(
+					`SELECT DISTINCT d.id, d.contenu FROM fiches f JOIN presences p ON p.joueur = f.joueur
+					 JOIN documents d ON d.type = 'partie' AND d.id = p.partie AND d.supprime = 0
+					 WHERE f.personne = ? AND (f.compte = p.auteur OR ${relies('f.compte', 'p.auteur')})`,
+					f.personne
+				))
+					parties.set(id, contenu);
+			}
+			l[mien] = bilanDe([...parties.values()].map((x) => JSON.parse(x) as Partie), ids);
 		}
 		return l;
 	}
@@ -355,7 +420,8 @@ export function creerLiens(o: Outils) {
 		const p = parCode
 			? un<Proposition>('SELECT * FROM propositions WHERE empreinte = ? AND expire_le > ?', empreinte(o.nettoyer(texteDe(corps, 'code'))), maintenant())
 			: un<Proposition>('SELECT * FROM propositions WHERE id = ? AND vers = ? AND ignoree = 0 AND expire_le > ?', texteDe(corps, 'id'), c, maintenant());
-		if (!p) throw new Refus(404, 'Cette invitation a déjà servi ou a expiré. Demandez-en une nouvelle.');
+		const present = (id: string) => un("SELECT 1 FROM documents WHERE type = 'joueur' AND id = ? AND portee = ? AND supprime = 0", id, `compte:${p?.de}`);
+		if (!p || (p.cible && !present(p.cible))) throw new Refus(404, 'Cette invitation a déjà servi ou a expiré. Demandez-en une nouvelle.');
 		if (p.de === c) throw new Refus(400, "C'est votre propre invitation. Envoyez le lien à la personne à relier.");
 		return p;
 	}
@@ -509,5 +575,5 @@ export function creerLiens(o: Outils) {
 		],
 		['DELETE', /^\/liens\/joueurs\/([\w-]{1,64})$/, (_, c, [j]) => o.transaction(() => (arreter(c, j!), etat(c)))]
 	];
-	return { privees, etat, recues, partieChangee, peutCorriger, masquer, arreter, leguer };
+	return { privees, etat, recues, partieChangee, peutCorriger, masquer, lacher, arreter, leguer };
 }

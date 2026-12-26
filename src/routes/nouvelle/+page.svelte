@@ -36,7 +36,10 @@
 
 	/** Le bouton peut être touché avant la fin du chargement : il l'attend. */
 	let chargement: Promise<Feuille | null> | undefined;
+	/** Avant cela, le navigateur enverrait lui-même le formulaire : la page se rechargerait sans le nom écrit. */
+	let pret = $state(false);
 	onMount(async () => {
+		pret = true;
 		const id = page.url.searchParams.get('jeu') ?? 'feuille-libre';
 		try {
 			chargement = chargerFeuille(id);
@@ -249,7 +252,7 @@
 					aria-describedby={erreurNom ? 'erreur-nom' : undefined}
 				/>
 			</div>
-			<button class="btn" type="submit"><Icone nom="plus" /> Ajouter</button>
+			<button class="btn" type="submit" disabled={!pret}><Icone nom="plus" /> Ajouter</button>
 			{#if erreurNom}<p id="erreur-nom" class="erreur" role="alert">{erreurNom}</p>{/if}
 		</form>
 		</div>

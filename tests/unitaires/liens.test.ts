@@ -182,6 +182,18 @@ describe('relier et partager', () => {
 		expect((await demander('Léa')).statut).toBe(400);
 		expect((await demander((await synchro(JULIEN)).liens.identifiant)).corps.message).toMatch(/propre identifiant/);
 	});
+	it("l'identifiant suit le nom du compte, et une invitation sans son joueur se dit périmée", async () => {
+		await joueurs(JULIEN, 'j-Julien', 'j-Lea');
+		await synchro(LEA);
+		base.prepare('UPDATE comptes SET nom = ? WHERE id = ?').run('Lily', id(LEA));
+		const { identifiant } = (await synchro(LEA)).liens;
+		expect(identifiant).toMatch(/^Lily#/);
+		await appel(JULIEN, 'POST', '/liens/demander', { moi: 'j-Julien', joueur: 'j-Lea', identifiant });
+		expect((await synchro(LEA)).liens.demandes).toHaveLength(1);
+		const code = await inviter(JULIEN, 'j-Julien', 'j-Lea');
+		await synchro(JULIEN, [{ type: 'joueur', contenu: { id: 'j-Lea', partage: compte(JULIEN), creeLe: 1, modifieLe: t, supprimeLe: t } }]);
+		expect((await appel(LEA, 'POST', '/liens/lire', { code })).statut).toBe(404);
+	});
 	it('deux Maman déjà partagées chacune de son côté se réunissent', async () => {
 		await joueurs(JULIEN, 'j-Julien', 'j-Lea', 'j-Maman', 'j-Paul');
 		await joueurs(PAUL, 'p-Paul', 'p-Julien', 'p-Yvette');
@@ -221,10 +233,40 @@ describe('arrêter', () => {
 		expect(e.proches).toEqual([]);
 		await jouer(LEA, { 'l-Lea': 5, 'l-Julien': 9 });
 		expect(await vues(JULIEN)).toEqual([avant.id]);
-		expect(await bilan(JULIEN, 'j-Lea')).toBeUndefined();
-		expect(await bilan(LEA, 'l-Julien')).toBeUndefined();
+		/* La seule partie gardée compte encore, pas la nouvelle. */
+		expect((await bilan(JULIEN, 'j-Lea')).parties).toBe(1);
 		const corrige = saisir(avant, 0, 'l-Lea', 'points', 50);
 		expect((await synchro(JULIEN, [{ type: 'partie', contenu: corrige }])).refuses[0].motif).toBe('acces');
+	});
+	it('après une séparation, les feuilles gardées comptent toujours pour soi, et Maman ne passe plus', async () => {
+		await famille();
+		const p = await jouer(LEA, { 'l-Lea': 5, 'l-Julien': 9, 'l-Maman': 1 });
+		await jouer(LEA, { 'l-Lea': 5, 'l-Maman': 9 });
+		await appel(JULIEN, 'DELETE', '/liens/joueurs/j-Lea');
+		await jouer(LEA, { 'l-Lea': 5, 'l-Julien': 9, 'l-Maman': 1 });
+		const r = await synchro(JULIEN);
+		expect(r.liens.alias).toEqual({ 'l-Lea': 'j-Lea', 'l-Julien': 'j-Julien', 'l-Maman': 'j-Maman' });
+		expect(r.liens.fiches['j-Maman']).toBeUndefined();
+		const b = (await appel(JULIEN, 'GET', '/bilans')).corps;
+		expect(b['j-Julien']).toMatchObject({ parties: 1, victoires: 1 });
+		expect(b['j-Maman']).toMatchObject({ parties: 1, victoires: 0 });
+		expect(b['j-Lea']).toMatchObject({ parties: 1, victoires: 0 });
+		/* Une correction refusée reste sur l'appareil : la feuille du serveur s'efface, pour ne pas compter deux fois. */
+		await synchro(JULIEN, [{ type: 'partie', contenu: saisir(p, 0, 'l-Lea', 'points', 50) }]);
+		expect(await vues(JULIEN)).toEqual([]);
+		expect((await appel(JULIEN, 'GET', '/bilans')).corps['j-Julien'].parties).toBe(0);
+	});
+	it("un compte supprimé : un troisième joueur se reconnaît encore sur la feuille", async () => {
+		await famille();
+		await joueurs(LEA, 'l-Paul');
+		await joueurs(PAUL, 'p-Paul', 'p-Lea');
+		await appel(PAUL, 'POST', '/liens/accepter', { code: await inviter(LEA, 'l-Lea', 'l-Paul'), de: 'p-Lea', moi: 'p-Paul' });
+		const p = await jouer(LEA, { 'l-Lea': 5, 'l-Julien': 9, 'l-Paul': 1 });
+		await appel(LEA, 'DELETE', '/compte');
+		for (const [n, moi] of [[JULIEN, 'j-Julien'], [PAUL, 'p-Paul']] as const) {
+			expect(await vues(n)).toEqual([p.id]);
+			expect((await bilan(n, moi)).parties).toBe(1);
+		}
 	});
 	it('quitter le partage de Maman ne la retire pas aux autres', async () => {
 		await famille();

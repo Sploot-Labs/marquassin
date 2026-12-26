@@ -34,7 +34,7 @@ export async function listerParties(): Promise<Partie[]> {
 /** Les derniers bilans reçus, puis ceux du serveur s'il répond. */
 export async function lireBilans(montrer: (b: Record<string, Bilan>) => void) {
 	const depot = await app.depot();
-	if (!app.compte || !Object.keys(app.liens?.fiches ?? {}).length) return montrer({});
+	if (!app.compte || !Object.keys({ ...app.liens?.fiches, ...app.liens?.alias }).length) return montrer({});
 	const cle = `bilans:${app.compte.id}`;
 	montrer((await depot.reglage<Record<string, Bilan>>(cle)) ?? {});
 	const b = await appeler<Record<string, Bilan>>('GET', '/bilans').catch(() => null);

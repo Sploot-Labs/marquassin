@@ -24,7 +24,7 @@
 
 ## Tâches
 
-- [ ] 1. Serveur. Base (`identifiants`, `personnes`, `fiches`, `proches`, `propositions`, `presences`, `vues`), `liens.ts`, branchement dans `api.ts`, `bilanDe` dans `stats.ts`. Tests : `tests/unitaires/liens.test.ts`.
-- [ ] 2. Client, données. `app.liens`, `synchro` (parties reçues, retraits, envois), `etat/liens.ts` (traduire une partie vers sa liste, bilans), `rejouerPartie`. Tests unitaires de la traduction.
-- [ ] 3. Écrans. `lib/liens/Relier.svelte`, `lib/liens/Accepter.svelte`, route `/relier`, page Joueurs, historique, statistiques, page Compte, options de partie. Parcours `tests/e2e/liens.spec.ts`.
-- [ ] 4. Textes : Confidentialité, README. Suite complète, budgets, captures.
+- [x] 1. Serveur. Base (`identifiants`, `personnes`, `fiches`, `proches`, `propositions`, `presences`, `vues`), `liens.ts`, branchement dans `api.ts`, `bilanDe` dans `stats.ts`. Tests : `tests/unitaires/liens.test.ts`.
+- [x] 2. Client, données. `app.liens`, `synchro` (parties reçues, retraits, envois), `etat/liens.ts` (traduire une partie vers sa liste, bilans), `rejouerPartie`. Tests unitaires de la traduction.
+- [x] 3. Écrans. `lib/liens/Relier.svelte`, `lib/liens/Accepter.svelte`, route `/relier`, page Joueurs, historique, statistiques, page Compte, options de partie. Parcours `tests/e2e/liens.spec.ts`.
+- [x] 4. Textes : Confidentialité, README. Suite complète, budgets, captures.

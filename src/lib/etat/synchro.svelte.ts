@@ -110,7 +110,7 @@ class Synchro {
 			else if (x.motif === 'acces') await this.#garderIci(x.type, x.id);
 			messages.dire(
 				x.motif === 'acces'
-					? "Un élément n'est plus accessible dans son groupe. Il est gardé sur cet appareil."
+					? "Un élément n'est plus partagé avec vous. Il est gardé sur cet appareil."
 					: `Un élément n'a pas été synchronisé : ${x.raison}`
 			);
 		}

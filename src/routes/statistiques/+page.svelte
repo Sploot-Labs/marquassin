@@ -44,6 +44,7 @@
 <svelte:head><title>Statistiques, Marquassin</title></svelte:head>
 <div class="pile ecran">
 	<h1>Statistiques</h1>
+	{#if app.liens?.proches.length}<p>Ces chiffres viennent des parties que vous pouvez ouvrir. Pour toutes celles d'un proche, touchez sa carte dans Joueurs.</p>{/if}
 	{#if tout.parties}
 		<div class="rang">
 			<div class="champ dedans">

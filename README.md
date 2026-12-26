@@ -11,7 +11,7 @@
 
 </div>
 
-Feuilles de score open source pour jeux de société. On choisit un jeu, on choisit les joueurs, on compte. Le site fonctionne sans compte et sans réseau après la première visite. Un compte facultatif synchronise les appareils et ouvre les classements en famille.
+Feuilles de score open source pour jeux de société. On choisit un jeu, on choisit les joueurs, on compte. Le site fonctionne sans compte et sans réseau après la première visite. Un compte facultatif synchronise les appareils, relie vos joueurs aux comptes de vos proches pour que chacun retrouve ses parties, et ouvre les classements en famille.
 
 ## Démarrer
 

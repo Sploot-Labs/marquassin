@@ -160,7 +160,7 @@
 			{#if edition.joueur}
 				{#if confirmer}
 					<div class="pile serre" role="alert">
-						<p>Supprimer {edition.joueur.nom} de la liste ? Ses parties passées gardent son nom.</p>
+						<p>Supprimer {edition.joueur.nom} de la liste ? Ses parties passées gardent son nom.{app.liens?.fiches[edition.joueur.id] ? ' Son partage s\'arrête aussi.' : ''}</p>
 						<div class="rang">
 							<button class="btn" type="button" onclick={() => (confirmer = false)}>Garder</button>
 							<button class="btn danger" type="button" onclick={supprimer}>Supprimer définitivement</button>

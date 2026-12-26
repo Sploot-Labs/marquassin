@@ -103,7 +103,7 @@
 			{:else if demande}
 				<p role="status">Si cet identifiant existe, la demande est partie. {joueur.nom} la trouvera en haut de sa page Joueurs.</p>
 			{:else}
-				<p>{joueur.nom} retrouvera chez soi les parties où vous avez joué ensemble, et vous verrez vos statistiques l'un de l'autre.</p>
+				<p>{joueur.nom} retrouvera sur son compte les parties que vous avez jouées ensemble, et chacun verra les statistiques de l'autre.</p>
 				{#if !liens?.moi}
 					<div class="champ">
 						<label for="{id}-moi">Et vous, qui êtes-vous dans cette liste ?</label>
@@ -145,7 +145,7 @@
 		{#if fiche}
 			{#if arret}
 				<div class="pile serre" role="alert">
-					<p>Les nouvelles parties et les statistiques ne passeront plus. Chacun garde les feuilles déjà reçues.</p>
+					<p>Les nouvelles parties et les statistiques ne passeront plus{fiche.compte ? ', même celles des joueurs que vous partagez ensemble' : ''}. Chacun garde les feuilles déjà reçues.</p>
 					<div class="rang">
 						<button class="btn" type="button" onclick={() => (arret = false)}>Continuer le partage</button>
 						<button class="btn danger" type="button" disabled={occupe} onclick={arreter}>Arrêter</button>

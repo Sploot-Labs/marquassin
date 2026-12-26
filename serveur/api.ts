@@ -193,7 +193,10 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		/* La partie d'un proche où l'on a joué : on la corrige, ou on la retire de son seul historique. */
 		const recue = Boolean(present && !accessible(present.portee, compte));
 		if (recue && type === 'partie' && typeof brut.supprimeLe === 'number' && liens.masquer(compte, id)) return null;
-		if (recue && !(type === 'partie' && liens.peutCorriger(compte, id))) return refus('acces', 'Accès refusé.');
+		if (recue && !(type === 'partie' && liens.peutCorriger(compte, id))) {
+			if (type === 'partie') liens.lacher(compte, id);
+			return refus('acces', 'Accès refusé.');
+		}
 		if (JSON.stringify(brut).length > TAILLE_DOCUMENT) return refus('limite', 'Document trop volumineux.');
 
 		let doc: Documents[TypeDocument];
