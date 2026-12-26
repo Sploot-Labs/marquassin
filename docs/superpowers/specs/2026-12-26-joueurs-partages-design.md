@@ -55,7 +55,7 @@ Choix du concepteur :
 
 ## Parcours
 
-### Relier sa sœur
+### Relier un proche
 
 Dans Joueurs, la fiche de Léa montre « Relier à son compte ». Sans compte, le bouton mène à la page Compte. Sinon :
 
