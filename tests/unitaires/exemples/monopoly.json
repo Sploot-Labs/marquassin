@@ -1,0 +1,89 @@
+[
+  {
+    "nom": "exemple calculé à la main, victoire à la fortune",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "billets": 640,
+          "proprietes": 800,
+          "hypotheques": 300,
+          "maisons": 300,
+          "hotels": 800
+        }
+      },
+      "B": {
+        "0": {
+          "billets": 1210,
+          "proprietes": 1000,
+          "maisons": 200
+        }
+      },
+      "C": {
+        "0": {
+          "billets": 95,
+          "hypotheques": 220
+        }
+      }
+    },
+    "totaux": {
+      "A": 2690,
+      "B": 2410,
+      "C": 205
+    },
+    "gagnants": [
+      "A"
+    ]
+  },
+  {
+    "nom": "exemple construit, égalité partagée",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "billets": 500,
+          "proprietes": 400
+        }
+      },
+      "B": {
+        "0": {
+          "billets": 800,
+          "hypotheques": 200
+        }
+      }
+    },
+    "totaux": {
+      "A": 900,
+      "B": 900
+    },
+    "gagnants": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "nom": "exemple construit, victoire par faillite sans compter la fortune",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {}
+      },
+      "B": {
+        "0": {
+          "derniere": true
+        }
+      },
+      "C": {
+        "0": {}
+      }
+    },
+    "totaux": {
+      "A": null,
+      "B": null,
+      "C": null
+    },
+    "gagnants": [
+      "B"
+    ]
+  }
+]

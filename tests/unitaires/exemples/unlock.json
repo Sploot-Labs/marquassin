@@ -1,0 +1,38 @@
+[
+  {
+    "nom": "boîte inventée de trois aventures, deux réussies, étoiles relevées",
+    "manches": 3,
+    "saisies": {
+      "A": {
+        "0": {
+          "reussite": true,
+          "etoiles": 3
+        },
+        "1": {
+          "etoiles": 0
+        },
+        "2": {
+          "reussite": true,
+          "etoiles": 5
+        }
+      }
+    },
+    "totaux": {
+      "A": 2
+    }
+  },
+  {
+    "nom": "cas de bord inventé : réussite sans étoile notée",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "reussite": true
+        }
+      }
+    },
+    "totaux": {
+      "A": 1
+    }
+  }
+]

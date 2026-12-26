@@ -1,0 +1,49 @@
+[
+  {
+    "nom": "début de partie du livret à trois, niveaux 1 et 2 réussis, arrêt supposé ensuite",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "niveaux": 2
+        }
+      }
+    },
+    "totaux": {
+      "A": 2
+    }
+  },
+  {
+    "nom": "partie inventée : victoire à quatre au niveau 8, puis trois niveaux à l'aveugle",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "niveaux": 8,
+          "victoire": true,
+          "aveugle": 3
+        }
+      }
+    },
+    "totaux": {
+      "A": 11
+    },
+    "gagnants": [
+      "A"
+    ]
+  },
+  {
+    "nom": "cas de bord inventé : échec dès le premier niveau",
+    "manches": 1,
+    "saisies": {
+      "A": {
+        "0": {
+          "niveaux": 0
+        }
+      }
+    },
+    "totaux": {
+      "A": 0
+    }
+  }
+]

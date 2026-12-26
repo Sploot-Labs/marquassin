@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "wyrmspan",
+  "version": 1,
+  "nom": "Wyrmspan",
+  "symbole": "dino",
+  "ambiance": "sous-bois",
+  "motsCles": [
+    "dragons",
+    "matagot",
+    "stonemaier",
+    "connie vogelmann",
+    "grottes",
+    "wingspan",
+    "oeufs"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 5
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Dragons visibles",
+      "valeur": "dragons-visibles",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "dragons",
+      "type": "nombre",
+      "libelle": "Points des dragons",
+      "min": 0,
+      "max": 250,
+      "section": "Dragons",
+      "aide": "Points imprimés sur les dragons visibles de votre plateau"
+    },
+    {
+      "id": "capacites",
+      "type": "nombre",
+      "libelle": "Capacités de fin de partie",
+      "min": 0,
+      "max": 150,
+      "section": "Dragons",
+      "aide": "Dragons visibles seulement",
+      "facultatif": true
+    },
+    {
+      "id": "guilde",
+      "type": "nombre",
+      "libelle": "Guilde draconique",
+      "min": 0,
+      "max": 100,
+      "section": "Guilde et objectifs",
+      "aide": "Vos marqueurs posés sur les avantages de fin de partie",
+      "facultatif": true
+    },
+    {
+      "id": "objectifs",
+      "type": "nombre",
+      "libelle": "Objectifs des manches",
+      "min": 0,
+      "max": 100,
+      "section": "Guilde et objectifs",
+      "aide": "Total des quatre manches. À égalité, chaque personne prend les points de la même place",
+      "facultatif": true
+    },
+    {
+      "id": "oeufs",
+      "type": "nombre",
+      "libelle": "Oeufs",
+      "min": 0,
+      "max": 100,
+      "section": "Sur le plateau",
+      "aide": "Nombre d'oeufs, 1 point chacun",
+      "facultatif": true
+    },
+    {
+      "id": "stockees",
+      "type": "nombre",
+      "libelle": "Ressources stockées",
+      "min": 0,
+      "max": 100,
+      "section": "Sur le plateau",
+      "aide": "Nombre de ressources posées sur vos dragons, 1 point chacune",
+      "facultatif": true
+    },
+    {
+      "id": "glissees",
+      "type": "nombre",
+      "libelle": "Cartes glissées",
+      "min": 0,
+      "max": 100,
+      "section": "Sur le plateau",
+      "aide": "Nombre de cartes sous vos dragons, 1 point chacune",
+      "facultatif": true
+    },
+    {
+      "id": "pieces",
+      "type": "nombre",
+      "libelle": "Pièces restantes",
+      "min": 0,
+      "max": 50,
+      "section": "Restes",
+      "aide": "Nombre de pièces, 1 point chacune",
+      "facultatif": true
+    },
+    {
+      "id": "restes",
+      "type": "nombre",
+      "libelle": "Autres éléments restants",
+      "min": 0,
+      "max": 100,
+      "section": "Restes",
+      "aide": "Ressources, cartes Dragon et cartes Caverne encore en main ou en réserve : 1 point pour 4",
+      "facultatif": true
+    },
+    {
+      "id": "dragons-visibles",
+      "type": "compteur",
+      "libelle": "Dragons visibles",
+      "unite": "un dragon",
+      "min": 0,
+      "max": 40,
+      "section": "En cas d'égalité",
+      "aide": "Sans compter les cartes glissées",
+      "facultatif": true
+    }
+  ],
+  "calculs": [
+    {
+      "id": "points-restes",
+      "libelle": "Points des autres éléments",
+      "valeur": {
+        "quotient": [
+          "restes",
+          4
+        ]
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "dragons",
+      "capacites",
+      "guilde",
+      "objectifs",
+      "oeufs",
+      "stockees",
+      "glissees",
+      "pieces",
+      "points-restes"
+    ]
+  },
+  "source": {
+    "titre": "Règles françaises de Wyrmspan sur Dized, chapitre « Fin de partie et score »",
+    "url": "https://rules.dized.com/fr/game/cYAioTZqRWi-jFCZSJmAdw/YAO5si3FTSK5wVrQ5AKSVw/fin-de-partie-et-score",
+    "consulteLe": "2026-12-26",
+    "remarque": "Cette page montre les valeurs en images : 1 point par oeuf, ressource, carte glissée, pièce ou lot de 4 éléments vient de la transcription anglaise du livret (rulespal.com). Le livret imprimé de Matagot n'a pas pu être lu."
+  },
+  "remarques": [
+    "Égalité : le plus de dragons visibles sur le plateau, puis la victoire est partagée.",
+    "Si une carte donne une autre valeur à un oeuf, une ressource ou une carte glissée, ajoutez la différence aux capacités de fin de partie.",
+    "Seul, la feuille garde votre score. Celui de l'Automa n'est pas calculé."
+  ]
+}

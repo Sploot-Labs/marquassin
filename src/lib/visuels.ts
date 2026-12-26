@@ -34,6 +34,14 @@ export function visuelDe(jeu: string) {
 /** Illustration de la boîte, pour le bandeau des feuilles imprimées. */
 export const fondDe = (jeu: string): string | undefined => (connu(jeu) ? `${dossier()}${jeu}-fond.webp` : undefined);
 
+/** Les feuilles libres n'ont pas de boîte : leur couverture est dessinée pour elles et fait partie de l'application. */
+const libres: Record<string, string> = {
+	'feuille-libre': asset('couvertures/feuille-libre.svg'),
+	'feuille-libre-bas': asset('couvertures/feuille-libre-bas.svg'),
+	'feuille-libre-equipes': asset('couvertures/feuille-libre-equipes.svg')
+};
+export const couvertureLibre = (jeu: string): string | undefined => (Object.hasOwn(libres, jeu) ? libres[jeu] : undefined);
+
 /** Prévient si une image manque, hors ligne par exemple. Pas d'attribut onerror : la politique de sécurité le refuse. */
 export const siAbsente = (faire: () => void) => (img: HTMLImageElement) => {
 	img.addEventListener('error', faire);

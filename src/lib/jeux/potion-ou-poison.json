@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "potion-ou-poison",
+  "version": 1,
+  "nom": "Potion ou Poison",
+  "symbole": "goutte",
+  "ambiance": "sous-bois",
+  "motsCles": [
+    "cartes",
+    "ambiance",
+    "gobelins",
+    "sorcière",
+    "élimination",
+    "mal trago",
+    "gigamic"
+  ],
+  "joueurs": {
+    "min": 4,
+    "max": 10
+  },
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "victoire",
+      "type": "case",
+      "libelle": "Dernier Gobelin en vie",
+      "points": 1,
+      "exclusive": true,
+      "facultatif": true,
+      "aide": "Si tout le monde finit fantôme, ne cochez personne"
+    }
+  ],
+  "score": "victoire",
+  "source": {
+    "titre": "Règle Potion ou Poison, Gigamic, 2026",
+    "url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=718",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret français de l'éditeur."
+  },
+  "remarques": [
+    "La partie s'arrête quand il ne reste qu'un Gobelin en vie, sauf si un fantôme ressuscite au même moment.",
+    "Tous les Gobelins peuvent finir fantômes : personne ne gagne, ne cochez rien.",
+    "Le livret ne compte pas de points : le total est le nombre de victoires."
+  ]
+}

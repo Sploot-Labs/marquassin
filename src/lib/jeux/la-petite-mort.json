@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "la-petite-mort",
+  "version": 1,
+  "nom": "La Petite Mort",
+  "symbole": "croix",
+  "ambiance": "nuit-etoilee",
+  "motsCles": [
+    "cartes",
+    "humour noir",
+    "faucheuse",
+    "diplôme",
+    "davy mourier",
+    "lumberjacks"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "individuel",
+  "manches": 1,
+  "gagnant": "plus-haut",
+  "departage": [
+    {
+      "libelle": "Points d'âme",
+      "valeur": "ames",
+      "sens": "plus-haut"
+    },
+    {
+      "libelle": "Personnages au cimetière",
+      "valeur": "personnages",
+      "sens": "plus-haut"
+    }
+  ],
+  "champs": [
+    {
+      "id": "objectifs",
+      "type": "compteur",
+      "libelle": "Pions sur le Diplôme",
+      "unite": "un pion",
+      "min": 0,
+      "max": 5,
+      "aide": "Un pion par objectif réalisé, 4 suffisent pour finir"
+    },
+    {
+      "id": "ames",
+      "type": "nombre",
+      "libelle": "Points d'âme",
+      "min": 0,
+      "max": 400,
+      "facultatif": true,
+      "section": "En cas d'égalité",
+      "aide": "Total des cartes de votre cimetière"
+    },
+    {
+      "id": "personnages",
+      "type": "compteur",
+      "libelle": "Personnages au cimetière",
+      "unite": "un personnage",
+      "min": 0,
+      "max": 40,
+      "facultatif": true,
+      "section": "En cas d'égalité",
+      "aide": "Seulement si les points d'âme sont égaux"
+    }
+  ],
+  "score": {
+    "min": [
+      "objectifs",
+      4
+    ]
+  },
+  "source": {
+    "titre": "Livret de règles La Petite Mort, Lumberjacks Studio, 2018",
+    "url": "https://cdn.1j1ju.com/medias/0d/73/61-la-petite-mort-regle.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Copie du livret français hébergée par 1jour-1jeu, d'où vient aussi le nombre de joueurs. La réédition La Petite Mort(e), à étoiles, est un autre jeu."
+  },
+  "remarques": [
+    "La partie s'arrête à la fin du tour où quelqu'un pose son quatrième pion, ou quand une pioche ne suffit plus.",
+    "Plusieurs quatrièmes pions au même tour : le plus de points d'âme gagne, puis le plus de personnages au cimetière.",
+    "Si l'égalité persiste, la plus jeune personne à égalité gagne : à vous de le voir, la feuille partage la victoire.",
+    "Si une pioche s'épuise avant le quatrième pion, le livret ne dit pas qui gagne : la feuille retient le plus de pions, avec les mêmes départages."
+  ]
+}

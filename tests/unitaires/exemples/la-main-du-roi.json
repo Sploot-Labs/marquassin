@@ -1,0 +1,90 @@
+[
+	{
+		"nom": "partie inventée, quatre bannières à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"stark": true,
+					"greyjoy": true,
+					"tully": true
+				}
+			},
+			"B": {
+				"0": {
+					"lannister": true,
+					"targaryen": true,
+					"baratheon": true,
+					"tyrell": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 4
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité à trois bannières, tranchée par les sept personnages Greyjoy, situation citée par le livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"greyjoy": true,
+					"tyrell": true,
+					"tully": true
+				}
+			},
+			"B": {
+				"0": {
+					"lannister": true,
+					"targaryen": true,
+					"baratheon": true
+				}
+			},
+			"C": {
+				"0": {
+					"stark": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 3,
+			"C": 1
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "une personne sans aucune bannière",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"stark": true,
+					"greyjoy": true,
+					"lannister": true,
+					"targaryen": true,
+					"baratheon": true,
+					"tyrell": true,
+					"tully": true
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 7,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

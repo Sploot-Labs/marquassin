@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "loups-garous-de-thiercelieux",
+  "version": 1,
+  "nom": "Les Loups-Garous de Thiercelieux, best of",
+  "symbole": "equipe",
+  "ambiance": "sous-bois",
+  "motsCles": [
+    "rôles cachés",
+    "bluff",
+    "village",
+    "meneur",
+    "loup-garou",
+    "best of",
+    "lui-même",
+    "zygomatic",
+    "asmodee"
+  ],
+  "joueurs": {
+    "min": 8,
+    "max": 20
+  },
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "victoire",
+      "type": "case",
+      "libelle": "Victoire",
+      "points": 1,
+      "facultatif": true,
+      "aide": "À cocher pour chaque membre du camp gagnant, le meneur ne joue pas"
+    }
+  ],
+  "score": "victoire",
+  "source": {
+    "titre": "Les Loups-Garous de Thiercelieux, le best of, règle, éditions lui-même, juillet 2017",
+    "url": "https://media.play-in.com/pdf/rules_games/best_of__les_loups-garous_de_thiercelieux_regles_fr.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret français de l'éditeur, copie hébergée par une boutique. Le nombre de joueurs vient de la boîte."
+  },
+  "remarques": [
+    "La boîte va jusqu'à 28, mais une feuille s'arrête à 20. Au-delà, notez le reste de la table dans la note de la partie.",
+    "Les villageois gagnent sans Loup-Garou restant, les Loups-Garous sans autre habitant. Un couple villageois et Loup-Garou gagne s'il survit à tout le monde.",
+    "Gagnent en solitaire : le Loup-Garou Blanc s'il reste seul en vie, le Joueur de Flûte si toutes les autres personnes en jeu sont charmées, l'Ange s'il est éliminé au premier tour.",
+    "S'il ne reste personne en vie, aucun camp ne gagne : ne cochez rien.",
+    "Le livret ne compte pas de points et ne dit pas si les membres éliminés du camp gagnant partagent la victoire. La table en décide."
+  ]
+}

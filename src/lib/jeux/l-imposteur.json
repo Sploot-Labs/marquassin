@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "l-imposteur",
+  "version": 1,
+  "nom": "L'Imposteur",
+  "symbole": "loupe",
+  "ambiance": "metropole",
+  "motsCles": [
+    "cartes",
+    "bluff",
+    "mot secret",
+    "indices",
+    "vote",
+    "imposteur",
+    "oh happy games",
+    "gigamic"
+  ],
+  "joueurs": {
+    "min": 4,
+    "max": 6
+  },
+  "mode": "individuel",
+  "manches": null,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "cache",
+      "type": "case",
+      "libelle": "Imposteur, a évité le vote",
+      "points": 3,
+      "exclusive": true,
+      "facultatif": true,
+      "aide": "3 points"
+    },
+    {
+      "id": "devine",
+      "type": "case",
+      "libelle": "Imposteur, a deviné le mot",
+      "points": 2,
+      "exclusive": true,
+      "facultatif": true,
+      "aide": "2 points, après avoir été démasqué"
+    },
+    {
+      "id": "battu",
+      "type": "case",
+      "libelle": "Imposteur, a perdu",
+      "points": 1,
+      "exclusive": true,
+      "facultatif": true,
+      "aide": "Démasqué sans trouver le mot : les autres marquent 1 point, compté pour vous"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "innocents",
+      "libelle": "Imposteur battu",
+      "valeur": {
+        "autres": {
+          "operation": "max",
+          "valeur": "battu"
+        }
+      }
+    }
+  ],
+  "score": {
+    "somme": [
+      "cache",
+      "devine",
+      "innocents"
+    ]
+  },
+  "source": {
+    "titre": "Règles du jeu L'Imposteur, Oh Happy Games",
+    "url": "https://m.media-amazon.com/images/I/81-Ql0m+-FL.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret français, copie hébergée par Amazon. Gigamic le propose aussi sur sa fiche du jeu."
+  },
+  "remarques": [
+    "Compter les points est facultatif. Le livret conseille 6, 12 ou 18 manches, à choisir avant de jouer.",
+    "Cochez une seule case par manche, sur la ligne de l'Imposteur.",
+    "En cas d'égalité, votez pour la meilleure imposture de la partie : la feuille laisse la victoire partagée.",
+    "À plus de 6, le livret fait jouer en duos : inscrivez chaque duo comme une seule personne."
+  ]
+}

@@ -1,0 +1,86 @@
+[
+	{
+		"nom": "inventé, trois manches à trois",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"nombres": 0
+				},
+				"1": {
+					"nombres": 3,
+					"actions": 1
+				},
+				"2": {
+					"nombres": 2,
+					"mitos": 1
+				}
+			},
+			"B": {
+				"0": {
+					"nombres": 4,
+					"actions": 2
+				},
+				"1": {
+					"nombres": 0
+				},
+				"2": {
+					"nombres": 1
+				}
+			},
+			"C": {
+				"0": {
+					"nombres": 2,
+					"actions": 1,
+					"mitos": 2
+				},
+				"1": {
+					"nombres": 5
+				},
+				"2": {
+					"nombres": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 15,
+			"C": 32
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé, égalité au plus bas, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nombres": 5
+				}
+			},
+			"B": {
+				"0": {
+					"nombres": 0,
+					"actions": 1
+				}
+			},
+			"C": {
+				"0": {
+					"nombres": 0,
+					"mitos": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 5,
+			"C": 10
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]
