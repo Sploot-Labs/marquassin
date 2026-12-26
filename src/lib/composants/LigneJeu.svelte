@@ -84,7 +84,7 @@
 		stroke-linejoin: round;
 	}
 	svg.favori {
-		fill: #ffcf4a;
-		stroke: #ffcf4a;
+		fill: #f2b33d;
+		stroke: #f2b33d;
 	}
 </style>

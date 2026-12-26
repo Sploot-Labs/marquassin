@@ -90,7 +90,7 @@
 			<button class="btn" type="button" onclick={() => rejouerPartie(p)}>
 				<span class="vignette" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id}><Embleme jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
 				<span class="texte"><strong class="une-ligne">Rejouer à {p.feuille.nom}</strong> <span class="une-ligne discret">avec {noms(p)}</span></span>
-				<Icone nom="retablir" />
+				<Icone nom="rejouer" />
 			</button>
 		{/if}
 	</div>
