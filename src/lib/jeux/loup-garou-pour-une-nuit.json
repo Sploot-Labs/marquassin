@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "loup-garou-pour-une-nuit",
+  "version": 1,
+  "nom": "Loup-Garou pour une nuit",
+  "symbole": "lune",
+  "ambiance": "nuit-etoilee",
+  "motsCles": [
+    "rôles cachés",
+    "bluff",
+    "loups-garous",
+    "village",
+    "one night",
+    "ravensburger",
+    "bézier games",
+    "alspach",
+    "okui"
+  ],
+  "joueurs": {
+    "min": 3,
+    "max": 10
+  },
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Nuit",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "victoire",
+      "type": "case",
+      "libelle": "Victoire",
+      "points": 1,
+      "facultatif": true,
+      "aide": "À cocher pour chaque membre de l'équipe gagnante, selon la carte devant soi à la fin"
+    }
+  ],
+  "score": "victoire",
+  "source": {
+    "titre": "Loup Garou pour Une Nuit, règles, Bézier Games, 2014",
+    "url": "https://media.play-in.com/pdf/rules_games/loup-garou_pour_une_nuit_regles_fr.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret français de l'éditeur d'origine, copie hébergée par une boutique. Le livret Ravensburger n'a pas été lu."
+  },
+  "remarques": [
+    "Le village gagne si au moins un Loup-garou meurt, ou si personne n'est Loup-garou et que personne ne meurt. Les Loups-garous et le Sbire gagnent si un Loup-garou est en jeu et qu'aucun ne meurt.",
+    "Le Tanneur gagne seulement s'il meurt, et les Loups-garous ne gagnent alors pas. Si un Loup-garou meurt aussi, le village gagne avec lui.",
+    "Sans Loup-garou en jeu, le Sbire gagne si quelqu'un d'autre meurt.",
+    "Mini-tournoi du livret : un jeton par victoire, jusqu'à un nombre choisi, cinq par exemple. Le plus de jetons gagne ; en cas d'égalité, on continue."
+  ]
+}

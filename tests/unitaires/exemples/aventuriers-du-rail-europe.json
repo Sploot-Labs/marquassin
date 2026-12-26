@@ -1,0 +1,117 @@
+[
+	{
+		"nom": "partie inventée, calculée à la main avec la table du livret, chemin le plus long à égalité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"routes-1": 2,
+					"routes-2": 6,
+					"routes-3": 4,
+					"routes-4": 2,
+					"routes-6": 1,
+					"billets-reussis": 38,
+					"billets-rates": 8,
+					"gares": 2,
+					"chemin": true
+				}
+			},
+			"B": {
+				"0": {
+					"routes-2": 5,
+					"routes-3": 5,
+					"routes-4": 3,
+					"routes-8": 1,
+					"billets-reussis": 30,
+					"gares": 0,
+					"chemin": true
+				}
+			},
+			"C": {
+				"0": {
+					"routes-1": 1,
+					"billets-rates": 21,
+					"gares": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 107,
+			"B": 112,
+			"C": -8
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité inventée, billets puis gares",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"routes-4": 2,
+					"billets-reussis": 20,
+					"gares": 3,
+					"nombre-billets": 3
+				}
+			},
+			"B": {
+				"0": {
+					"routes-1": 3,
+					"routes-3": 1,
+					"routes-6": 1,
+					"billets-reussis": 16,
+					"gares": 2,
+					"nombre-billets": 3
+				}
+			},
+			"C": {
+				"0": {
+					"routes-1": 1,
+					"routes-6": 1,
+					"billets-reussis": 20,
+					"gares": 0,
+					"chemin": true,
+					"nombre-billets": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 46,
+			"C": 46
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité inventée, tranchée par le chemin le plus long",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"billets-reussis": 20,
+					"gares": 1,
+					"nombre-billets": 2
+				}
+			},
+			"B": {
+				"0": {
+					"billets-reussis": 10,
+					"gares": 1,
+					"chemin": true,
+					"nombre-billets": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

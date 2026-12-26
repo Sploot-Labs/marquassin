@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "bang",
+  "version": 1,
+  "nom": "BANG!",
+  "symbole": "etoile",
+  "ambiance": "prairie",
+  "motsCles": [
+    "cartes",
+    "far west",
+    "western",
+    "shérif",
+    "hors-la-loi",
+    "renégat",
+    "rôles cachés",
+    "dv giochi"
+  ],
+  "joueurs": {
+    "min": 4,
+    "max": 7
+  },
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Partie",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "victoire",
+      "type": "case",
+      "libelle": "Victoire",
+      "points": 1,
+      "facultatif": true,
+      "aide": "À cocher pour chaque membre du camp gagnant, même hors jeu"
+    }
+  ],
+  "score": "victoire",
+  "source": {
+    "titre": "Règles BANG!, quatrième édition, daVinci Editrice, 2009",
+    "url": "https://media.play-in.com/pdf/rules_games/bang_regles_fr.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret français de l'éditeur, copie hébergée par une boutique."
+  },
+  "remarques": [
+    "Le Shérif et ses Adjoints gagnent quand les Hors-la-loi et le Renégat sont tous éliminés.",
+    "Si le Shérif est éliminé, le Renégat gagne s'il est le seul encore en vie, sinon ce sont les Hors-la-loi, même éliminés.",
+    "Le livret ne dit pas clairement si un Adjoint éliminé partage la victoire du Shérif : à vous de décider avant de jouer.",
+    "Le livret ne compte pas de points : le total est le nombre de victoires."
+  ]
+}

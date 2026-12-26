@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "unlock",
+  "version": 1,
+  "nom": "Unlock!",
+  "symbole": "loupe",
+  "ambiance": "metropole",
+  "motsCles": [
+    "coopératif",
+    "escape game",
+    "énigmes",
+    "space cowboys",
+    "star wars",
+    "aventures",
+    "application"
+  ],
+  "joueurs": {
+    "min": 1,
+    "max": 6
+  },
+  "mode": "cooperatif",
+  "manches": null,
+  "nomManche": "Aventure",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "reussite",
+      "type": "case",
+      "libelle": "Aventure réussie",
+      "points": 1,
+      "facultatif": true,
+      "aide": "Dernière énigme résolue et compte à rebours arrêté"
+    },
+    {
+      "id": "etoiles",
+      "type": "choix",
+      "libelle": "Étoiles de l'application",
+      "facultatif": true,
+      "aide": "Pour mémoire, de 0 à 5, ne compte pas dans le total",
+      "options": [
+        {
+          "valeur": 0
+        },
+        {
+          "valeur": 1
+        },
+        {
+          "valeur": 2
+        },
+        {
+          "valeur": 3
+        },
+        {
+          "valeur": 4
+        },
+        {
+          "valeur": 5
+        }
+      ]
+    }
+  ],
+  "score": "reussite",
+  "source": {
+    "titre": "Règles Unlock! Epic Adventures, Space Cowboys, 2019",
+    "url": "https://media.play-in.com/pdf/rules_games/epic_adventures_-_unlock_7_regles_fr.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret français, copie hébergée par une boutique. Lu aussi : la règle 2025 d'Extraordinary Adventures, sur le site de l'éditeur, qui ne parle plus d'étoiles. Livret de la boîte Star Wars non lu."
+  },
+  "remarques": [
+    "Une seule feuille pour toutes les boîtes : une manche par aventure, le total est le nombre d'aventures réussies.",
+    "L'application calcule les étoiles selon le temps mis et les indices demandés. Le livret ne donne pas le barème, recopiez son résultat.",
+    "Le nom de l'aventure peut aller dans la note de la partie. Certaines aventures demandent au moins deux personnes."
+  ]
+}

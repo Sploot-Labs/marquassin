@@ -1,0 +1,61 @@
+[
+	{
+		"nom": "inventé, deux Diplômes au même tour, départagés aux points d'âme",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 5,
+					"ames": 21
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 4,
+					"ames": 26
+				}
+			},
+			"C": {
+				"0": {
+					"objectifs": 3,
+					"ames": 40
+				}
+			}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 4,
+			"C": 3
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé, égalité aux points d'âme, départagée aux personnages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 4,
+					"ames": 22,
+					"personnages": 6
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 4,
+					"ames": 22,
+					"personnages": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 4
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

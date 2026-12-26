@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "id": "mouton-mouton",
+  "version": 1,
+  "nom": "Mouton Mouton",
+  "symbole": "equipe",
+  "ambiance": "prairie",
+  "motsCles": [
+    "cartes",
+    "ambiance",
+    "équipes",
+    "association d'idées",
+    "berger",
+    "atm gaming"
+  ],
+  "joueurs": {
+    "min": 4,
+    "max": 9
+  },
+  "mode": "equipes",
+  "manches": null,
+  "nomManche": "Tour",
+  "seuilFin": 7,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "points",
+      "type": "nombre",
+      "libelle": "Points encaissés",
+      "min": 0,
+      "max": 60,
+      "raccourcis": [
+        1,
+        2,
+        3
+      ],
+      "facultatif": true,
+      "aide": "Cartes Mouton 1, 2 ou 3 points, carte Éclair 1 point. Rien si l'équipe a échoué"
+    },
+    {
+      "id": "sacrifice",
+      "type": "nombre",
+      "libelle": "Points sacrifiés",
+      "min": 0,
+      "max": 60,
+      "raccourcis": [
+        1,
+        2,
+        3
+      ],
+      "facultatif": true,
+      "aide": "Valeur des cartes déjà encaissées, rendues pour un joker"
+    }
+  ],
+  "score": {
+    "somme": [
+      "points",
+      {
+        "oppose": "sacrifice"
+      }
+    ]
+  },
+  "source": {
+    "titre": "Règles Mouton Mouton",
+    "url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/ADJ-Regle-MoutonMouton.pdf?v=1757943084",
+    "consulteLe": "2026-12-26",
+    "remarque": "Copie du livret français hébergée par une boutique."
+  },
+  "remarques": [
+    "Équipes de 2 ou 3. La première équipe à 7 points gagne aussitôt.",
+    "Une équipe qui échoue perd toutes les cartes gagnées pendant ce tour, pas celles des tours précédents.",
+    "À trois, la règle est inversée et la première personne à 5 pénalités perd : cette variante n'est pas gérée ici, prenez la feuille libre où le plus bas gagne."
+  ]
+}

@@ -1,0 +1,75 @@
+[
+	{
+		"nom": "partie inventée, calculée à la main, 7 éléments restants pour 1 point",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dragons": 34,
+					"capacites": 6,
+					"guilde": 5,
+					"objectifs": 13,
+					"oeufs": 9,
+					"stockees": 4,
+					"glissees": 3,
+					"pieces": 2,
+					"restes": 7
+				}
+			},
+			"B": {
+				"0": {
+					"dragons": 41,
+					"guilde": 3,
+					"objectifs": 9,
+					"oeufs": 12,
+					"glissees": 1,
+					"restes": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 77,
+			"B": 68
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité inventée, départagée aux dragons visibles, encore partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dragons": 40,
+					"oeufs": 10,
+					"dragons-visibles": 9
+				}
+			},
+			"B": {
+				"0": {
+					"dragons": 45,
+					"stockees": 5,
+					"dragons-visibles": 11
+				}
+			},
+			"C": {
+				"0": {
+					"dragons": 48,
+					"pieces": 1,
+					"restes": 4,
+					"dragons-visibles": 11
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50,
+			"C": 50
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	}
+]

@@ -191,6 +191,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "andor",
+		"nom": "Andor",
+		"symbole": "tour",
+		"ambiance": "prairie",
+		"motsCles": [
+			"les légendes d'andor",
+			"iello",
+			"kosmos",
+			"michael menzel",
+			"coopératif",
+			"héros",
+			"château"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "ark-nova",
 		"nom": "Ark Nova",
 		"symbole": "patte",
@@ -211,6 +233,71 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
+	},
+	{
+		"id": "athletes-de-compete",
+		"nom": "Athlètes de Compète",
+		"symbole": "etoile",
+		"ambiance": "fete",
+		"motsCles": [
+			"magical athlete",
+			"iello",
+			"course",
+			"dés",
+			"richard garfield",
+			"cmyk"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 4
+	},
+	{
+		"id": "attention-chat-mechant",
+		"nom": "Attention chat méchant !",
+		"symbole": "patte",
+		"ambiance": "salon",
+		"motsCles": [
+			"chat",
+			"bêtises",
+			"mission",
+			"first éditions",
+			"blayo",
+			"leslie plée"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
+		"id": "bang",
+		"nom": "BANG!",
+		"symbole": "etoile",
+		"ambiance": "prairie",
+		"motsCles": [
+			"cartes",
+			"far west",
+			"western",
+			"shérif",
+			"hors-la-loi",
+			"renégat",
+			"rôles cachés",
+			"dv giochi"
+		],
+		"joueurs": {
+			"min": 4,
+			"max": 7
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
 	},
 	{
 		"id": "black-stories",
@@ -529,6 +616,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "dobble",
+		"nom": "Dobble",
+		"symbole": "rond",
+		"ambiance": "fete",
+		"motsCles": [
+			"cartes",
+			"rapidité",
+			"observation",
+			"symboles",
+			"spot it",
+			"zygomatic",
+			"asmodee"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 8
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "dog-park",
 		"nom": "Dog Park",
 		"symbole": "patte",
@@ -615,6 +724,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 3
 	},
 	{
+		"id": "exploding-kittens",
+		"nom": "Exploding Kittens",
+		"symbole": "bombe",
+		"ambiance": "fete",
+		"motsCles": [
+			"cartes",
+			"chatons",
+			"chats",
+			"élimination",
+			"explosion",
+			"désamorçage",
+			"asmodee"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "feuille-libre",
 		"nom": "Feuille libre",
 		"symbole": "crayon",
@@ -670,6 +801,28 @@ export const catalogue: EntreeCatalogue[] = [
 		},
 		"mode": "individuel",
 		"gagnant": "plus-bas",
+		"manches": null
+	},
+	{
+		"id": "flow",
+		"nom": "Flow",
+		"symbole": "goutte",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"coopératif",
+			"brain games",
+			"chat",
+			"bateau",
+			"tuiles",
+			"temps réel",
+			"film"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
 		"manches": null
 	},
 	{
@@ -735,6 +888,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "hitster",
+		"nom": "Hitster",
+		"symbole": "rond",
+		"ambiance": "fete",
+		"motsCles": [
+			"musique",
+			"jumbo",
+			"chansons",
+			"frise",
+			"blind test",
+			"spotify"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 10
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "imperial-steam",
 		"nom": "Imperial Steam",
 		"symbole": "train",
@@ -796,6 +970,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "l-imposteur",
+		"nom": "L'Imposteur",
+		"symbole": "loupe",
+		"ambiance": "metropole",
+		"motsCles": [
+			"cartes",
+			"bluff",
+			"mot secret",
+			"indices",
+			"vote",
+			"imposteur",
+			"oh happy games",
+			"gigamic"
+		],
+		"joueurs": {
+			"min": 4,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "guerre-de-l-anneau-2",
 		"nom": "La Guerre de l'Anneau : deuxième édition",
 		"symbole": "tour",
@@ -814,6 +1011,27 @@ export const catalogue: EntreeCatalogue[] = [
 			"max": 4
 		},
 		"mode": "equipes",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "la-petite-mort",
+		"nom": "La Petite Mort",
+		"symbole": "croix",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"cartes",
+			"humour noir",
+			"faucheuse",
+			"diplôme",
+			"davy mourier",
+			"lumberjacks"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
 	},
@@ -838,6 +1056,50 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "la-main-du-roi",
+		"nom": "Le Trône de Fer : La Main du Roi",
+		"symbole": "couronne",
+		"ambiance": "salon",
+		"motsCles": [
+			"hand of the king",
+			"game of thrones",
+			"bruno cathala",
+			"fantasy flight",
+			"edge",
+			"varys",
+			"bannières"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "aventuriers-du-rail-europe",
+		"nom": "Les Aventuriers du Rail Europe",
+		"symbole": "train",
+		"ambiance": "rails",
+		"motsCles": [
+			"ticket to ride",
+			"days of wonder",
+			"alan moon",
+			"trains",
+			"wagons",
+			"gares",
+			"destinations"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "les-hauts-fourneaux",
 		"nom": "Les Hauts Fourneaux",
 		"symbole": "piece",
@@ -857,6 +1119,54 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
+	},
+	{
+		"id": "loups-garous-de-thiercelieux",
+		"nom": "Les Loups-Garous de Thiercelieux, best of",
+		"symbole": "equipe",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"rôles cachés",
+			"bluff",
+			"village",
+			"meneur",
+			"loup-garou",
+			"best of",
+			"lui-même",
+			"zygomatic",
+			"asmodee"
+		],
+		"joueurs": {
+			"min": 8,
+			"max": 20
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
+		"id": "loup-garou-pour-une-nuit",
+		"nom": "Loup-Garou pour une nuit",
+		"symbole": "lune",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"rôles cachés",
+			"bluff",
+			"loups-garous",
+			"village",
+			"one night",
+			"ravensburger",
+			"bézier games",
+			"alspach",
+			"okui"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 10
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
 	},
 	{
 		"id": "love-letter",
@@ -901,6 +1211,91 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "mito",
+		"nom": "Mito",
+		"symbole": "cartes",
+		"ambiance": "fete",
+		"motsCles": [
+			"cartes",
+			"triche",
+			"bluff",
+			"mite",
+			"punaise",
+			"mogel motte",
+			"gigamic"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-bas",
+		"manches": null
+	},
+	{
+		"id": "monopoly",
+		"nom": "Monopoly",
+		"symbole": "immeuble",
+		"ambiance": "metropole",
+		"motsCles": [
+			"hasbro",
+			"parker",
+			"classique",
+			"argent",
+			"faillite",
+			"hôtel"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 8
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "monopoly-pokemon",
+		"nom": "Monopoly Pokémon",
+		"symbole": "patte",
+		"ambiance": "prairie",
+		"motsCles": [
+			"kanto",
+			"winning moves",
+			"hasbro",
+			"boutique",
+			"centre pokémon",
+			"dresseur"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "mouton-mouton",
+		"nom": "Mouton Mouton",
+		"symbole": "equipe",
+		"ambiance": "prairie",
+		"motsCles": [
+			"cartes",
+			"ambiance",
+			"équipes",
+			"association d'idées",
+			"berger",
+			"atm gaming"
+		],
+		"joueurs": {
+			"min": 4,
+			"max": 9
+		},
+		"mode": "equipes",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "mr-jack",
 		"nom": "Mr. Jack",
 		"symbole": "loupe",
@@ -941,6 +1336,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "otys",
+		"nom": "Otys",
+		"symbole": "goutte",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"pearl games",
+			"libellud",
+			"claude lucchini",
+			"plongeurs",
+			"contrats",
+			"colonie",
+			"notoriété"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "pandemic-legacy-saison-1",
@@ -1004,6 +1421,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 3
+	},
+	{
+		"id": "potion-ou-poison",
+		"nom": "Potion ou Poison",
+		"symbole": "goutte",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"cartes",
+			"ambiance",
+			"gobelins",
+			"sorcière",
+			"élimination",
+			"mal trago",
+			"gigamic"
+		],
+		"joueurs": {
+			"min": 4,
+			"max": 10
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
 	},
 	{
 		"id": "quoridor",
@@ -1232,6 +1671,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "soupcons",
+		"nom": "Soupçons",
+		"symbole": "lune",
+		"ambiance": "jungle",
+		"motsCles": [
+			"cartes",
+			"bluff",
+			"rôles cachés",
+			"serpent",
+			"snake charmers",
+			"falsche schlangen",
+			"spielwiese"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "space-aztecs",
 		"nom": "Space Aztecs",
 		"symbole": "temple",
@@ -1425,6 +1886,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "texas-holdem",
+		"nom": "Texas Hold'em",
+		"symbole": "trefle",
+		"ambiance": "salon",
+		"motsCles": [
+			"poker",
+			"jetons",
+			"cartes",
+			"holdem",
+			"tapis",
+			"mallette"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 10
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "thats-not-a-hat",
 		"nom": "That's Not a Hat",
 		"symbole": "cartes",
@@ -1443,6 +1925,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "the-mind",
+		"nom": "The Mind",
+		"symbole": "cartes",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"cartes",
+			"coopératif",
+			"silence",
+			"niveaux",
+			"shuriken",
+			"oya",
+			"warsch"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "twilight-imperium-4",
@@ -1465,6 +1969,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
+	},
+	{
+		"id": "unlock",
+		"nom": "Unlock!",
+		"symbole": "loupe",
+		"ambiance": "metropole",
+		"motsCles": [
+			"coopératif",
+			"escape game",
+			"énigmes",
+			"space cowboys",
+			"star wars",
+			"aventures",
+			"application"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": null
 	},
 	{
 		"id": "uno",
@@ -1526,6 +2052,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "wyrmspan",
+		"nom": "Wyrmspan",
+		"symbole": "dino",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"dragons",
+			"matagot",
+			"stonemaier",
+			"connie vogelmann",
+			"grottes",
+			"wingspan",
+			"oeufs"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "yahtzee",

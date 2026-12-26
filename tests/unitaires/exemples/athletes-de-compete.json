@@ -1,0 +1,104 @@
+[
+  {
+    "nom": "exemple construit, valeurs de jetons inventées, bronze gagné puis perdu",
+    "manches": 4,
+    "saisies": {
+      "A": {
+        "0": {
+          "recompense": 3
+        },
+        "1": {
+          "recompense": 0,
+          "bronze": 2
+        },
+        "2": {
+          "recompense": 2
+        },
+        "3": {
+          "recompense": 0,
+          "bronze": -1
+        }
+      },
+      "B": {
+        "0": {
+          "recompense": 1
+        },
+        "1": {
+          "recompense": 4
+        },
+        "2": {
+          "recompense": 0
+        },
+        "3": {
+          "recompense": 3,
+          "bronze": 1
+        }
+      },
+      "C": {
+        "0": {
+          "recompense": 0
+        },
+        "1": {
+          "recompense": 2
+        },
+        "2": {
+          "recompense": 5
+        },
+        "3": {
+          "recompense": 0
+        }
+      }
+    },
+    "totaux": {
+      "A": 6,
+      "B": 9,
+      "C": 7
+    },
+    "gagnants": [
+      "B"
+    ]
+  },
+  {
+    "nom": "exemple construit, à deux, trophée et médaille pour la même personne, puis égalité",
+    "manches": 4,
+    "saisies": {
+      "A": {
+        "0": {
+          "recompense": 4
+        },
+        "1": {
+          "recompense": 0
+        },
+        "2": {
+          "recompense": 0
+        },
+        "3": {
+          "recompense": 3
+        }
+      },
+      "B": {
+        "0": {
+          "recompense": 0,
+          "bronze": 1
+        },
+        "1": {
+          "recompense": 2
+        },
+        "2": {
+          "recompense": 4
+        },
+        "3": {
+          "recompense": 0
+        }
+      }
+    },
+    "totaux": {
+      "A": 7,
+      "B": 7
+    },
+    "gagnants": [
+      "A",
+      "B"
+    ]
+  }
+]

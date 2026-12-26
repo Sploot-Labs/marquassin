@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "dobble",
+  "version": 1,
+  "nom": "Dobble",
+  "symbole": "rond",
+  "ambiance": "fete",
+  "motsCles": [
+    "cartes",
+    "rapidité",
+    "observation",
+    "symboles",
+    "spot it",
+    "zygomatic",
+    "asmodee"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 8
+  },
+  "mode": "individuel",
+  "manches": null,
+  "nomManche": "Mini-jeu",
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "victoire",
+      "type": "case",
+      "libelle": "Mini-jeu remporté",
+      "points": 1,
+      "facultatif": true,
+      "exclusive": true,
+      "aide": "Le plus de cartes à la tour infernale ou à « Attrapez-les tous », le moins au cadeau empoisonné ou à la patate chaude, plus de cartes en premier au puits"
+    }
+  ],
+  "score": "victoire",
+  "source": {
+    "titre": "Règles du jeu Dobble, Asmodee",
+    "url": "https://fds.math.u-pariscite.fr/_media/regle_dobble.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Règle française de l'édition Asmodee à 55 cartes, remise en page par un site de joueurs et hébergée par l'université Paris Cité. Le livret Zygomatic récent n'a pas pu être lu. Le nombre de joueurs vient de la boîte."
+  },
+  "remarques": [
+    "La partie revient à qui a remporté le plus de mini-jeux.",
+    "Égalité à la fin d'un mini-jeu : un duel, ou une manche de patate chaude à plus de deux. La règle ne dit rien d'une égalité sur la partie entière, la victoire est alors partagée ici.",
+    "Pour le puits et la patate chaude, la règle désigne surtout qui perd. Cochez la première personne sans carte au puits, et le moins de cartes à la patate chaude.",
+    "Le barème de points pour tournois, facultatif dans la règle, n'est pas repris."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "andor",
+  "version": 1,
+  "nom": "Andor",
+  "symbole": "tour",
+  "ambiance": "prairie",
+  "motsCles": [
+    "les légendes d'andor",
+    "iello",
+    "kosmos",
+    "michael menzel",
+    "coopératif",
+    "héros",
+    "château"
+  ],
+  "joueurs": {
+    "min": 2,
+    "max": 4
+  },
+  "mode": "cooperatif",
+  "manches": null,
+  "gagnant": "plus-haut",
+  "nomManche": "Légende",
+  "champs": [
+    {
+      "id": "reussite",
+      "type": "case",
+      "libelle": "Légende réussie",
+      "points": 1,
+      "facultatif": true,
+      "aide": "Objectif atteint avant que le narrateur arrive sur la lettre N, château défendu"
+    }
+  ],
+  "score": "reussite",
+  "source": {
+    "titre": "Legends of Andor, Reference Manual, Thames & Kosmos",
+    "url": "https://thamesandkosmos.com/manuals/full/691745_andor_manual.pdf",
+    "consulteLe": "2026-12-26",
+    "remarque": "Livret anglais de l'éditeur. Le livret français de Iello n'a pas été trouvé en accès libre : les termes de la boîte peuvent différer. Le nombre de joueurs vient d'une fiche de vente."
+  },
+  "remarques": [
+    "Le total est le nombre de légendes réussies. La boîte de base en compte cinq, d'après le livret anglais.",
+    "Une légende est perdue si une créature entre au château sans bouclier libre, ou si le narrateur atteint le N avant l'objectif.",
+    "Si vous rejouez une légende perdue, ajoutez une ligne : chaque essai compte à part."
+  ]
+}
