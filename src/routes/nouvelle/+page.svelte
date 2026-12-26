@@ -32,6 +32,7 @@
 	let equipes = $state<Record<string, number>>({});
 	let nombreEquipes = $state(2);
 	let zoneErreur = $state<HTMLElement>();
+	let champNom = $state<HTMLInputElement>();
 
 	/** Le bouton peut être touché avant la fin du chargement : il l'attend. */
 	let chargement: Promise<Feuille | null> | undefined;
@@ -86,32 +87,39 @@
 		choisis = liste;
 	}
 
-	async function ajouter(e: SubmitEvent) {
-		e.preventDefault();
+	/** Un second toucher pendant l'enregistrement ajouterait le joueur deux fois. */
+	let ajoutEnCours = false;
+	/** Ajoute le nom écrit dans le champ. Faux si rien n'a été ajouté. */
+	async function ajouter(): Promise<boolean> {
+		if (ajoutEnCours) return false;
 		const propre = nom.trim();
 		if (!propre) {
 			erreurNom = 'Écrivez un nom, par exemple « Zoé ».';
-			return;
+			return false;
 		}
 		if (proposes.some((j) => j.nom.toLowerCase() === propre.toLowerCase())) {
 			erreurNom = `« ${propre} » existe déjà. Choisissez un autre nom, ou touchez ce joueur dans la liste.`;
-			return;
+			return false;
 		}
 		const p: Partage =
 			partage.type === 'appareil' && app.compte ? { type: 'compte', id: app.compte.id } : partage;
 		const j = nouveauJoueur(propre, selection.length ? selection : proposes, nouvelId(), p);
+		ajoutEnCours = true;
 		try {
 			await (await app.depot()).enregistrer('joueur', j);
 		} catch (x) {
 			console.error(x);
 			erreurNom = "Le joueur n'a pas pu être enregistré. Libérez de la place, puis réessayez.";
-			return;
+			return false;
+		} finally {
+			ajoutEnCours = false;
 		}
 		joueurs = [...joueurs, j].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 		choisis = [...choisis, j.id];
 		nom = '';
 		erreurNom = '';
 		erreur = '';
+		return true;
 	}
 
 	function composer(f: Feuille): Participant[] {
@@ -145,6 +153,12 @@
 	async function commencer() {
 		feuille ??= (await chargement?.catch(() => null)) ?? null;
 		if (!feuille) return;
+		/* Un nom écrit sans toucher « Ajouter » compte aussi. */
+		if (nom.trim() && !(await ajouter())) {
+			erreur = '';
+			champNom?.focus();
+			return;
+		}
 		const { min, max } = feuille.joueurs;
 		const n = selection.length;
 		erreur =
@@ -220,11 +234,12 @@
 			{/if}
 		</fieldset>
 
-		<form class="ajout" onsubmit={ajouter}>
+		<form class="ajout" onsubmit={(e) => (e.preventDefault(), void ajouter())}>
 			<div class="champ">
 				<label for="nom">Ajouter un joueur</label>
 				<input
 					id="nom"
+					bind:this={champNom}
 					bind:value={nom}
 					maxlength="40"
 					autocomplete="off"

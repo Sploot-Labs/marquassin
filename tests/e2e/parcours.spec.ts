@@ -57,6 +57,25 @@ test('jouer une partie complète de Pixies, corriger, annuler, puis rejouer', as
 	await expect(page.locator('.ratelier li')).toHaveCount(2);
 });
 
+test('un prénom écrit sans toucher « Ajouter » entre dans la partie', async ({ page }) => {
+	await page.goto('nouvelle/?jeu=pixies');
+	const champ = page.getByLabel('Ajouter un joueur');
+	await champ.fill('Zoé');
+	await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+	await expect(page.getByRole('checkbox', { name: 'Zoé' })).toBeChecked();
+
+	/* Un nom déjà pris arrête le départ et le dit. */
+	await champ.fill('zoé');
+	await page.getByRole('button', { name: /^Commencer/ }).click();
+	await expect(page.getByText('« zoé » existe déjà.')).toBeVisible();
+	await expect(champ).toBeFocused();
+
+	await champ.fill('Max');
+	await page.getByRole('button', { name: /^Commencer/ }).click();
+	await expect(page).toHaveURL(/partie\/\?id=/);
+	await expect(page.locator('.ratelier li')).toHaveCount(2);
+});
+
 test('pavé numérique : négatif, remplacement, égalité et doublement au Skyjo', async ({ page }) => {
 	await demarrer(page, 'skyjo', ['Ana', 'Bob']);
 	const pave = page.locator('.pave');
