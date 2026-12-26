@@ -145,7 +145,7 @@ jobs:
           [[ "$ID" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
           git apply --index recu/jeu.patch
           printf '%s\n' "A src/lib/jeux/$ID.json" "A tests/unitaires/exemples/$ID.json" \
-            'M src/ambiances.css' 'M src/lib/boites.json' 'M src/lib/emblemes.ts' 'M src/lib/jeux/catalogue.ts' \
+            'M src/ambiances.css' 'M src/lib/boites.json' 'M src/lib/emblemes.svg' 'M src/lib/jeux/catalogue.ts' \
             'M src/lib/presentations.json' 'M src/lib/univers.json' | sort > permis
           git diff --cached --name-status --no-renames | tr '\t' ' ' | sort > touches
           diff permis touches

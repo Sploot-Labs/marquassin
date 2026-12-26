@@ -69,6 +69,10 @@
 		local('jeu', idJeu ?? '');
 		return poserAmbiance(ambiance, idJeu);
 	});
+	/* L'accueil garde la place de cette partie dès le premier retour. */
+	$effect(() => {
+		if (partie) local('accueil', finie ? 'rejouer' : local('accueil')?.includes('rejouer') ? 'reprise rejouer' : 'reprise');
+	});
 
 	const id = () => new URL(location.href).searchParams.get('id') ?? '';
 

@@ -9,12 +9,12 @@ const lire = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
 function bonne() {
 	const feuille = { ...lire('src/lib/jeux/skyjo.json'), id: 'jeu-d-essai', nom: "Jeu d'essai" };
 	feuille.source = { titre: 'Livret', url: 'https://www.gigamic.com/livret.pdf', consulteLe: '2026-12-26' };
-	const { ardoise, accent, plein, trait } = lire('src/lib/univers.json').skyjo;
+	const { ardoise, accent, plein, forme } = lire('src/lib/univers.json').skyjo;
 	return {
 		feuille,
 		exemples: lire('tests/unitaires/exemples/skyjo.json'),
 		presentation: lire('src/lib/presentations.json').skyjo,
-		univers: { ardoise, accent, plein, trait },
+		univers: { ardoise, accent, plein, forme },
 		boite: lire('src/lib/boites.json').skyjo,
 		citation: 'Exemple : Ana marque 20 points car elle double ses 10 points, Bob marque 24 points et Cléo 10 points.'
 	};

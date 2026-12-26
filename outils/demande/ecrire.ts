@@ -37,7 +37,7 @@ Règles d'écriture :
 - source : titre du livret, url exacte en https que tu as lue, consulteLe au format AAAA-MM-JJ, et dans remarque ce que tu n'as pas pu vérifier.
 - version vaut 1 et format vaut 1. id est le nom du jeu en minuscules, sans accent, avec des tirets.
 - presentation : un titre de quelques mots en forme de question, et pour chaque champ une icône et une teinte.
-- univers : ardoise (fond sombre), accent (vif, bien visible dessus), et un emblème original sur une grille de 48 en deux tracés SVG, « plein » (forme remplie) et « trait » (contour de 2,5). Pars du thème ou du matériel, jamais du logo, d'un personnage ni de la boîte.
+- univers : ardoise (fond sombre), accent (vif, bien visible dessus), et un emblème original sur une grille de 48 en deux tracés SVG remplis, « plein » (couleur d'accent, derrière) et « forme » (blanche, devant). Peu de formes, épaisses et arrondies, lisibles à 32 pixels, dans un carré de 5 à 43. Un vide tourne en sens inverse du plein qu'il perce. Pars du thème ou du matériel, jamais du logo, d'un personnage ni de la boîte.
 - boite : les dimensions de la boîte de cette édition en millimètres, de la plus longue à la plus courte, avec la page qui les donne et une note. Si aucune page ne les donne, mm vaut null, sur vaut false et source est la page consultée.
 - citation : le passage du livret d'où vient le premier exemple, mot pour mot dans sa langue, avec tous les totaux. Chaîne vide si le livret n'en donne pas. Elle sert au contrôle et n'est pas publiée.
 
@@ -75,7 +75,7 @@ const outils: Anthropic.Beta.BetaToolUnion[] = [
 				feuille: chaine('La feuille, en JSON.'),
 				exemples: chaine('La liste des exemples, en JSON. Chacun a nom, manches, saisies, totaux et gagnants.'),
 				presentation: chaine('titre et champs, en JSON.'),
-				univers: chaine('ardoise, accent, plein et trait, en JSON.'),
+				univers: chaine('ardoise, accent, plein et forme, en JSON.'),
 				boite: chaine('mm, sur, source et note, en JSON.'),
 				citation: chaine("Passage du livret d'où vient le premier exemple, ou une chaîne vide.")
 			}

@@ -42,7 +42,7 @@ const schema = v.strictObject({
 		titre: court(80),
 		champs: v.record(cle, v.strictObject({ icone: cle, teinte: v.picklist(TEINTES), court: v.optional(court(30)), tableau: v.optional(court(20)) }))
 	}),
-	univers: v.strictObject({ ardoise: couleur, accent: couleur, plein: trace, trait: trace }),
+	univers: v.strictObject({ ardoise: couleur, accent: couleur, plein: trace, forme: trace }),
 	/** Dimensions en millimètres, de la plus longue à la plus courte ; null si aucune n'est publiée. */
 	boite: v.strictObject({
 		mm: v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(10), v.maxValue(1000))), v.length(3))),
@@ -88,8 +88,8 @@ export function verifier(d: unknown): Verdict {
 	exiger(connues.has(f.symbole), `symbole ${f.symbole} inconnu`);
 	const { mm, sur } = r.output.boite;
 	exiger(mm ? mm[0]! >= mm[1]! : !sur, 'boite : longueur puis largeur, et « sur » à false sans dimensions');
-	const { ardoise, accent, plein, trait } = r.output.univers;
-	exiger(plein || trait, 'univers : emblème absent');
+	const { ardoise, accent, plein, forme } = r.output.univers;
+	exiger(plein && forme, 'univers : emblème absent');
 	exiger(contraste('#ffffff', ardoise) >= 7, 'univers : ardoise trop claire');
 	exiger(contraste(accent, ardoise) >= 3.5, 'univers : accent trop proche de l\'ardoise');
 
