@@ -1,0 +1,188 @@
+[
+	{
+		"nom": "livret p. 9, partiels réunis par nous : panorama de Jaune (6 + 2), une structure de Fritz Lang en quartier blanc (6)",
+		"manches": 2,
+		"saisies": {
+			"Jaune": {
+				"0": {
+					"panorama": 8
+				}
+			},
+			"Fritz Lang": {
+				"F": {
+					"structures-blanc": 1,
+					"disques-blanc": 3
+				}
+			}
+		},
+		"totaux": {
+			"Jaune": 8,
+			"Fritz Lang": 6
+		},
+		"gagnants": [
+			"Jaune"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, petite clé, commandes et surplus",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"iles": 2,
+					"panorama": 9
+				},
+				"1": {
+					"iles": 2,
+					"panorama": 12
+				},
+				"F": {
+					"merveille": 8,
+					"objectif": 10,
+					"mecenes": 2,
+					"points-mecenes": 7,
+					"surplus": 0,
+					"ordre-fin": 1,
+					"commissions": 1,
+					"structures-jaune": 4,
+					"disques-jaune": 3,
+					"structures-vert": 3,
+					"disques-vert": 1,
+					"structures-blanc": 4,
+					"disques-blanc": 2,
+					"structures-brun": 2,
+					"disques-brun": 0
+				}
+			},
+			"B": {
+				"0": {
+					"iles": 1,
+					"panorama": 6
+				},
+				"1": {
+					"iles": 2,
+					"panorama": 10
+				},
+				"F": {
+					"merveille": 12,
+					"objectif": 0,
+					"mecenes": 3,
+					"points-mecenes": 9,
+					"surplus": 1,
+					"ordre-fin": 2,
+					"commissions": 0,
+					"structures-jaune": 1,
+					"disques-jaune": 0,
+					"structures-vert": 2,
+					"disques-vert": 1,
+					"structures-blanc": 2,
+					"disques-blanc": 0,
+					"structures-brun": 8,
+					"disques-brun": 4
+				}
+			},
+			"C": {
+				"0": {
+					"iles": 2,
+					"panorama": 4
+				},
+				"1": {
+					"iles": 1,
+					"panorama": 8
+				},
+				"F": {
+					"merveille": 6,
+					"objectif": 10,
+					"mecenes": 4,
+					"points-mecenes": 14,
+					"surplus": 0,
+					"ordre-fin": 3,
+					"commissions": 0,
+					"structures-jaune": 3,
+					"disques-jaune": 2,
+					"structures-vert": 5,
+					"disques-vert": 3,
+					"structures-blanc": 3,
+					"disques-blanc": 1,
+					"structures-brun": 2,
+					"disques-brun": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 133,
+			"B": 110,
+			"C": 112
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : deux personnes, pas de petite clé, égalité départagée par la fin de construction",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"iles": 2,
+					"panorama": 6
+				},
+				"1": {
+					"iles": 1,
+					"panorama": 10
+				},
+				"F": {
+					"merveille": 10,
+					"objectif": 10,
+					"mecenes": 1,
+					"points-mecenes": 4,
+					"surplus": 0,
+					"ordre-fin": 2,
+					"commissions": 2,
+					"structures-jaune": 4,
+					"disques-jaune": 1,
+					"structures-vert": 3,
+					"disques-vert": 2,
+					"structures-blanc": 4,
+					"disques-blanc": 3,
+					"structures-brun": 3,
+					"disques-brun": 0
+				}
+			},
+			"B": {
+				"0": {
+					"iles": 1,
+					"panorama": 8
+				},
+				"1": {
+					"iles": 2,
+					"panorama": 6
+				},
+				"F": {
+					"merveille": 14,
+					"objectif": 0,
+					"mecenes": 2,
+					"points-mecenes": 8,
+					"surplus": 0,
+					"ordre-fin": 1,
+					"commissions": 0,
+					"structures-jaune": 5,
+					"disques-jaune": 3,
+					"structures-vert": 3,
+					"disques-vert": 1,
+					"structures-blanc": 3,
+					"disques-blanc": 1,
+					"structures-brun": 3,
+					"disques-brun": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 115,
+			"B": 115
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

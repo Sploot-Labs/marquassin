@@ -300,6 +300,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "almadi",
+		"nom": "Almadi",
+		"symbole": "soleil",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"shéhérazade",
+			"mille et une nuits",
+			"oasis",
+			"caravanes",
+			"palais",
+			"tuiles",
+			"mathieu bossu",
+			"françois gandon",
+			"funnyfox",
+			"hachette"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "altiplano",
 		"nom": "Altiplano",
 		"symbole": "montagne",
@@ -1178,6 +1203,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "bruxelles-1893",
+		"nom": "Bruxelles 1893 : Belle Époque",
+		"symbole": "compas",
+		"ambiance": "salon",
+		"motsCles": [
+			"bruxelles 1893",
+			"belle époque",
+			"art nouveau",
+			"architecte",
+			"victor horta",
+			"paul hankar",
+			"étienne espreman",
+			"ammo dastarac",
+			"geek attitude games",
+			"pearl games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "bunny-kingdom",
 		"nom": "Bunny Kingdom",
 		"symbole": "couronne",
@@ -2038,6 +2088,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "beer-and-bread",
+		"nom": "D'Orge et de Blé",
+		"symbole": "epi",
+		"ambiance": "prairie",
+		"motsCles": [
+			"beer & bread",
+			"beer and bread",
+			"bière",
+			"pain",
+			"brasserie",
+			"boulangerie",
+			"village",
+			"scott almes",
+			"michael menzel",
+			"gigamic",
+			"deep print games",
+			"duel"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "daitoshi",
 		"nom": "Daitoshi",
 		"symbole": "usine",
@@ -2494,6 +2571,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"espace",
 			"4x",
 			"vaisseaux"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "ecosystem",
+		"nom": "Écosystème : Forêt",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"ecosystem",
+			"écosystème",
+			"forêt",
+			"biodiversité",
+			"animaux",
+			"draft",
+			"cartes",
+			"matt simpson",
+			"genius games",
+			"origames"
 		],
 		"joueurs": {
 			"min": 2,
@@ -5984,6 +6086,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "moon-river",
+		"nom": "Moon River",
+		"symbole": "boeuf",
+		"ambiance": "prairie",
+		"motsCles": [
+			"kingdomino",
+			"dominos",
+			"ranch",
+			"vaches",
+			"cowboy",
+			"far west",
+			"blue orange",
+			"bruno cathala",
+			"yohan servais"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "mouton-mouton",
 		"nom": "Mouton Mouton",
 		"symbole": "equipe",
@@ -6043,6 +6169,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "naishi",
+		"nom": "Naishi",
+		"symbole": "temple",
+		"ambiance": "salon",
+		"motsCles": [
+			"duel",
+			"japon",
+			"cour impériale",
+			"shogun",
+			"territoire",
+			"ninja",
+			"ronin",
+			"torii",
+			"merle éditions",
+			"mathieu bieri",
+			"alex fortineau",
+			"marine losekoot"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -7016,6 +7169,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "pyramido",
+		"nom": "Pyramido",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"pyramide",
+			"dominos",
+			"bijoux",
+			"pharaon",
+			"mido",
+			"mino",
+			"égypte",
+			"étages",
+			"synapses games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 4
+	},
+	{
 		"id": "quadropolis",
 		"nom": "Quadropolis",
 		"symbole": "immeuble",
@@ -7565,6 +7742,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "sea-of-clouds",
+		"nom": "Sea of Clouds",
+		"symbole": "tonneau",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"pirates",
+			"pirate",
+			"rhum",
+			"reliques",
+			"doublons",
+			"butin",
+			"abordage",
+			"perroquet",
+			"nuages",
+			"cartes",
+			"théo rivière",
+			"iello"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "septima",
 		"nom": "Septima",
 		"symbole": "lune",
@@ -7853,6 +8057,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "skyrise",
+		"nom": "Skyrise",
+		"symbole": "immeuble",
+		"ambiance": "metropole",
+		"motsCles": [
+			"metropolys",
+			"enchères",
+			"cité",
+			"ciel",
+			"îles",
+			"merveille",
+			"mécène",
+			"pauchon",
+			"wyse",
+			"roxley",
+			"lucky duck"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 2
+	},
+	{
 		"id": "small-world",
 		"nom": "Small World",
 		"symbole": "couronne",
@@ -8047,6 +8277,36 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "starship-captains",
+		"nom": "Starship Captains",
+		"symbole": "soucoupe",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"espace",
+			"vaisseau",
+			"capitaine",
+			"équipage",
+			"equipage",
+			"science-fiction",
+			"missions",
+			"pirates",
+			"androïdes",
+			"androides",
+			"czech games edition",
+			"cge",
+			"iello",
+			"peter b. hoffgaard",
+			"hoffgaard"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "stonespine-architects",

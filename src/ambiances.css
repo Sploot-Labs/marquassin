@@ -5541,3 +5541,63 @@
 	--cadre: #f1d964;
 	--vif: #f1d964;
 }
+[data-jeu='almadi'][data-jeu='almadi'][data-jeu='almadi'] {
+	--ardoise: #13235a;
+	--ardoise-2: #2b396b;
+	--cadre: #f0a63c;
+	--vif: #f0a63c;
+}
+[data-jeu='beer-and-bread'][data-jeu='beer-and-bread'][data-jeu='beer-and-bread'] {
+	--ardoise: #43230f;
+	--ardoise-2: #563927;
+	--cadre: #efb23a;
+	--vif: #efb23a;
+}
+[data-jeu='bruxelles-1893'][data-jeu='bruxelles-1893'][data-jeu='bruxelles-1893'] {
+	--ardoise: #3b130b;
+	--ardoise-2: #4f2b23;
+	--cadre: #f0b323;
+	--vif: #f0b323;
+}
+[data-jeu='ecosystem'][data-jeu='ecosystem'][data-jeu='ecosystem'] {
+	--ardoise: #12382f;
+	--ardoise-2: #2a4c44;
+	--cadre: #f2c14e;
+	--vif: #f2c14e;
+}
+[data-jeu='moon-river'][data-jeu='moon-river'][data-jeu='moon-river'] {
+	--ardoise: #3b1d0c;
+	--ardoise-2: #4f3424;
+	--cadre: #f2c230;
+	--vif: #f2c230;
+}
+[data-jeu='naishi'][data-jeu='naishi'][data-jeu='naishi'] {
+	--ardoise: #3a1512;
+	--ardoise-2: #4e2c2a;
+	--cadre: #e2ac45;
+	--vif: #e2ac45;
+}
+[data-jeu='pyramido'][data-jeu='pyramido'][data-jeu='pyramido'] {
+	--ardoise: #12344f;
+	--ardoise-2: #2a4861;
+	--cadre: #f6b62c;
+	--vif: #f6b62c;
+}
+[data-jeu='sea-of-clouds'][data-jeu='sea-of-clouds'][data-jeu='sea-of-clouds'] {
+	--ardoise: #2c2352;
+	--ardoise-2: #413963;
+	--cadre: #f6a04d;
+	--vif: #f6a04d;
+}
+[data-jeu='skyrise'][data-jeu='skyrise'][data-jeu='skyrise'] {
+	--ardoise: #1c343d;
+	--ardoise-2: #334850;
+	--cadre: #f0a04b;
+	--vif: #f1a452;
+}
+[data-jeu='starship-captains'][data-jeu='starship-captains'][data-jeu='starship-captains'] {
+	--ardoise: #0b2947;
+	--ardoise-2: #233e59;
+	--cadre: #f29a2e;
+	--vif: #f29a2e;
+}

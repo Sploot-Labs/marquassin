@@ -1,0 +1,113 @@
+[
+	{
+		"nom": "livret : Capt. Harald, page 18, avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 24,
+					"factions": 11,
+					"omega": 4,
+					"equipage": 6,
+					"butin": 3,
+					"degats": 3
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 20,
+					"factions": 12,
+					"omega": 3,
+					"equipage": 5,
+					"butin": 4,
+					"degats": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 43.5,
+			"B": 40
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : un demi-point fait la différence",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 22,
+					"factions": 14,
+					"omega": 0,
+					"equipage": 5,
+					"butin": 5,
+					"degats": 1
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 25,
+					"factions": 9,
+					"omega": 4,
+					"equipage": 4,
+					"butin": 2,
+					"degats": 1
+				}
+			},
+			"C": {
+				"0": {
+					"missions": 18,
+					"factions": 16,
+					"omega": 2,
+					"equipage": 7,
+					"butin": 0,
+					"degats": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 42.5,
+			"B": 42,
+			"C": 43
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 20,
+					"factions": 10,
+					"omega": 5,
+					"equipage": 4,
+					"butin": 1,
+					"degats": 2
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 23,
+					"factions": 8,
+					"omega": 3,
+					"equipage": 6,
+					"butin": 3,
+					"degats": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 37.5,
+			"B": 37.5
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]
