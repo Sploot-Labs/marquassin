@@ -9487,5 +9487,483 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"evacuation": {
+		"titre": "Qui bâtit le plus beau Nouveau Monde ?",
+		"champs": {
+			"production": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"objectif1": {
+				"icone": "carte",
+				"teinte": "jaune"
+			},
+			"objectif2": {
+				"icone": "carte",
+				"teinte": "jaune"
+			},
+			"objectif3": {
+				"icone": "carte",
+				"teinte": "jaune"
+			},
+			"sites": {
+				"icone": "immeuble",
+				"teinte": "gris"
+			},
+			"population": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"jetons": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"stades": {
+				"icone": "ballon",
+				"teinte": "vert"
+			},
+			"visages": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"publics": {
+				"icone": "medaille",
+				"teinte": "turquoise"
+			},
+			"lignes": {
+				"icone": "hexagone",
+				"teinte": "violet"
+			}
+		}
+	},
+	"cooper-island": {
+		"titre": "Qui a le mieux exploré l'île ?",
+		"champs": {
+			"livres": {
+				"icone": "livre",
+				"teinte": "brun"
+			},
+			"pas-une-voile": {
+				"icone": "vague",
+				"teinte": "turquoise"
+			},
+			"pas-deux-voiles": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			},
+			"ordres": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"restes": {
+				"icone": "cube",
+				"teinte": "jaune"
+			},
+			"ancres": {
+				"icone": "ancre",
+				"teinte": "gris"
+			},
+			"inexplores": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			}
+		}
+	},
+	"rats-of-wistar": {
+		"titre": "Qui guidera la colonie ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"capacites": {
+				"icone": "cube",
+				"teinte": "rouge"
+			},
+			"lits": {
+				"icone": "lune",
+				"teinte": "bleu"
+			},
+			"pieces": {
+				"icone": "pelle",
+				"teinte": "brun"
+			},
+			"souris": {
+				"icone": "patte",
+				"teinte": "rose"
+			},
+			"inventions": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"effets": {
+				"icone": "drapeaufin",
+				"teinte": "orange"
+			},
+			"electricite": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			},
+			"restes": {
+				"icone": "tonneau",
+				"teinte": "gris"
+			},
+			"jokers": {
+				"icone": "hexagone",
+				"teinte": "turquoise"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "vert"
+			}
+		}
+	},
+	"crystal-palace": {
+		"titre": "Quelle nation brille à l'Exposition ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"buzz": {
+				"icone": "bulle",
+				"teinte": "rouge"
+			},
+			"marche-1": {
+				"icone": "pion",
+				"teinte": "vert"
+			},
+			"marche-2": {
+				"icone": "pion",
+				"teinte": "turquoise"
+			},
+			"marche-3": {
+				"icone": "pion",
+				"teinte": "gris"
+			},
+			"objectif": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"prets-rembourses": {
+				"icone": "coche",
+				"teinte": "brun"
+			},
+			"prets-en-cours": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"cases-vides": {
+				"icone": "grille",
+				"teinte": "brun"
+			}
+		}
+	},
+	"kutna-hora": {
+		"titre": "Qui fait fortune dans la cité ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"ville": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"mine": {
+				"icone": "etoile",
+				"teinte": "brun"
+			},
+			"revenus": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"reputation": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"permis": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"parcelles": {
+				"icone": "arbre",
+				"teinte": "rose"
+			},
+			"pelicans": {
+				"icone": "bouclier",
+				"teinte": "violet"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "gris"
+			}
+		}
+	},
+	"skymines": {
+		"titre": "Qui a le mieux investi sur la Lune ?",
+		"champs": {
+			"crypcoins": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"valeur-astrogo": {
+				"icone": "usine",
+				"teinte": "rose"
+			},
+			"parts-astrogo": {
+				"icone": "parchemin",
+				"teinte": "rose"
+			},
+			"valeur-tawac": {
+				"icone": "usine",
+				"teinte": "turquoise"
+			},
+			"parts-tawac": {
+				"icone": "parchemin",
+				"teinte": "turquoise"
+			},
+			"valeur-skymine": {
+				"icone": "usine",
+				"teinte": "jaune"
+			},
+			"parts-skymine": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"valeur-minerva": {
+				"icone": "usine",
+				"teinte": "violet"
+			},
+			"parts-minerva": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"helium": {
+				"icone": "tonneau",
+				"teinte": "rouge"
+			},
+			"recherche": {
+				"icone": "longuevue",
+				"teinte": "bleu"
+			},
+			"jetons-speciaux": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"galactic-cruise": {
+		"titre": "Qui prend la tête de la compagnie ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"possessions": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"reputation": {
+				"icone": "etoile",
+				"teinte": "vert"
+			},
+			"cubes": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"ailes": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"segments": {
+				"icone": "immeuble",
+				"teinte": "bleu"
+			},
+			"cockpits": {
+				"icone": "longuevue",
+				"teinte": "violet"
+			},
+			"non-lances": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"developpements": {
+				"icone": "roue",
+				"teinte": "brun"
+			},
+			"cubes-total": {
+				"icone": "cube",
+				"teinte": "turquoise"
+			},
+			"ordre": {
+				"icone": "historique",
+				"teinte": "rose"
+			}
+		}
+	},
+	"ierusalem-anno-domini": {
+		"titre": "Qui s'assiéra près du maître ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"paraboles": {
+				"icone": "livreouvert",
+				"teinte": "bleu"
+			},
+			"jesus": {
+				"icone": "soleil",
+				"teinte": "orange"
+			},
+			"apotres": {
+				"icone": "joueurs",
+				"teinte": "violet"
+			},
+			"judas": {
+				"icone": "piece",
+				"teinte": "rouge"
+			},
+			"offrandes": {
+				"icone": "vase",
+				"teinte": "brun"
+			},
+			"illumination": {
+				"icone": "feu",
+				"teinte": "jaune"
+			},
+			"faveurs": {
+				"icone": "main",
+				"teinte": "vert"
+			}
+		}
+	},
+	"navegador": {
+		"titre": "Quelle dynastie ouvre les mers ?",
+		"champs": {
+			"navires": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"colonies": {
+				"icone": "ile",
+				"teinte": "vert"
+			},
+			"privileges-colonies": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"fabriques": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"privileges-fabriques": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"explorateurs": {
+				"icone": "longuevue",
+				"teinte": "turquoise"
+			},
+			"privileges-explorateurs": {
+				"icone": "parchemin",
+				"teinte": "turquoise"
+			},
+			"chantiers": {
+				"icone": "ancre",
+				"teinte": "brun"
+			},
+			"privileges-chantiers": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"eglises": {
+				"icone": "temple",
+				"teinte": "gris"
+			},
+			"privileges-eglises": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"navegador": {
+				"icone": "carte",
+				"teinte": "violet"
+			}
+		}
+	},
+	"daitoshi": {
+		"titre": "Qui bâtira la ville de demain ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"foret": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"universite": {
+				"icone": "livre",
+				"teinte": "vert"
+			},
+			"montagne": {
+				"icone": "montagne",
+				"teinte": "orange"
+			},
+			"progres": {
+				"icone": "roue",
+				"teinte": "orange"
+			},
+			"sous-sol": {
+				"icone": "pepite",
+				"teinte": "rose"
+			},
+			"reputation": {
+				"icone": "medaille",
+				"teinte": "rose"
+			},
+			"riviere": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"absents": {
+				"icone": "hexagone",
+				"teinte": "bleu"
+			},
+			"riviere-rouge": {
+				"icone": "goutte",
+				"teinte": "rouge"
+			},
+			"conflits": {
+				"icone": "feu",
+				"teinte": "rouge"
+			},
+			"restes": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"inventions": {
+				"icone": "usine",
+				"teinte": "violet"
+			},
+			"avancees": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
 	}
 }

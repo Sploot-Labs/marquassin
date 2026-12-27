@@ -1411,6 +1411,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "cooper-island",
+		"nom": "Cooper Island",
+		"symbole": "ile",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"ode",
+			"odendahl",
+			"frosted games",
+			"capstone",
+			"cooper",
+			"île",
+			"péninsule",
+			"navires",
+			"ouvriers",
+			"tuiles",
+			"exploration"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "cosy-casa",
 		"nom": "Cosy Casa",
 		"symbole": "livre",
@@ -1447,6 +1473,58 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "crystal-palace",
+		"nom": "Crystal Palace",
+		"symbole": "ticket",
+		"ambiance": "metropole",
+		"motsCles": [
+			"lauber",
+			"feuerland",
+			"super meeple",
+			"capstone",
+			"exposition universelle",
+			"londres",
+			"1851",
+			"dés",
+			"inventions",
+			"prototypes",
+			"buzz"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "daitoshi",
+		"nom": "Daitoshi",
+		"symbole": "usine",
+		"ambiance": "metropole",
+		"motsCles": [
+			"daitoshi",
+			"devir",
+			"garcia",
+			"vapeur",
+			"usine",
+			"inventions",
+			"yokai",
+			"pèlerins",
+			"mégamachine",
+			"ville",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1885,6 +1963,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 3
 	},
 	{
+		"id": "evacuation",
+		"nom": "Évacuation",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"suchy",
+			"delicious games",
+			"intrafin",
+			"evacuation",
+			"mode points",
+			"espace",
+			"planète",
+			"nouveau monde",
+			"vaisseaux",
+			"stades"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "everdell",
 		"nom": "Everdell",
 		"symbole": "arbre",
@@ -2212,6 +2315,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "galactic-cruise",
+		"nom": "Galactic Cruise",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"croisière",
+			"espace",
+			"fusée",
+			"vaisseau",
+			"tourisme spatial",
+			"super meeple",
+			"kinson key",
+			"king",
+			"northcott",
+			"thompson",
+			"o'toole",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "glen-more-2",
 		"nom": "Glen More II : Chronicles",
 		"symbole": "montagne",
@@ -2509,6 +2639,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "ierusalem-anno-domini",
+		"nom": "Ierusalem: Anno Domini",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"ierusalem",
+			"jérusalem",
+			"anno domini",
+			"devir",
+			"garcía jiménez",
+			"cène",
+			"apôtres",
+			"disciples",
+			"paraboles",
+			"cartes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "imhotep",
 		"nom": "Imhotep, les bâtisseurs d'Égypte",
 		"symbole": "cube",
@@ -2755,6 +2910,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "kutna-hora",
+		"nom": "Kutná Hora : La cité de l'argent",
+		"symbole": "pepite",
+		"ambiance": "metropole",
+		"motsCles": [
+			"kutna hora",
+			"the city of silver",
+			"bystron",
+			"caslava",
+			"jarosch",
+			"czech games edition",
+			"cge",
+			"iello",
+			"mine",
+			"argent",
+			"ville",
+			"guildes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "age-de-pierre",
@@ -3165,6 +3347,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "rats-of-wistar",
+		"nom": "Les Rats de Wistar",
+		"symbole": "patte",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"rats of wistar",
+			"cranio creations",
+			"intrafin games",
+			"capstone games",
+			"simone luciani",
+			"danilo sabia",
+			"rats",
+			"souris",
+			"ferme",
+			"inventions"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "ruines-perdues-de-narak",
@@ -3715,6 +3922,31 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "navegador",
+		"nom": "Navegador",
+		"symbole": "longuevue",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"navigateur",
+			"gerdts",
+			"pd-verlag",
+			"ystari",
+			"rio grande",
+			"portugal",
+			"lisbonne",
+			"grandes découvertes",
+			"caravelle",
+			"rondelle"
+		],
+		"joueurs": {
+			"min": 2,
 			"max": 5
 		},
 		"mode": "individuel",
@@ -4961,6 +5193,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "skymines",
+		"nom": "Skymines",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"super meeple",
+			"deep print games",
+			"pfister",
+			"kobilke",
+			"mombasa",
+			"lune",
+			"compagnies",
+			"parts",
+			"crypcoins",
+			"hélium-3"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "small-world",

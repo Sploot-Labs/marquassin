@@ -1,0 +1,320 @@
+{
+	"format": 1,
+	"id": "navegador",
+	"version": 1,
+	"nom": "Navegador",
+	"motsCles": [
+		"navigateur",
+		"gerdts",
+		"pd-verlag",
+		"ystari",
+		"rio grande",
+		"portugal",
+		"lisbonne",
+		"grandes découvertes",
+		"caravelle",
+		"rondelle"
+	],
+	"symbole": "longuevue",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Carte Navegador, puis la première personne à droite",
+			"valeur": {
+				"siVide": [
+					"navegador",
+					9
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "navires",
+			"libelle": "Navires sur le plateau",
+			"unite": "un navire",
+			"aide": "1 point par navire en mer, Portugal compris. Pas ceux de votre réserve",
+			"section": "Réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "ouvriers",
+			"libelle": "Ouvriers à Lisbonne",
+			"unite": "un ouvrier",
+			"aide": "1 point par ouvrier",
+			"section": "Réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "argent",
+			"libelle": "Cruzados",
+			"aide": "Tout votre argent. 1 point par tranche complète de 200",
+			"section": "Réserves",
+			"type": "nombre",
+			"min": 0,
+			"max": 20000
+		},
+		{
+			"id": "colonies",
+			"libelle": "Colonies",
+			"unite": "une colonie",
+			"aide": "Vos tuiles colonie",
+			"section": "Colonies",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "privileges-colonies",
+			"libelle": "Privilèges, colonies",
+			"unite": "un privilège de colonie",
+			"aide": "Jetons dans cette colonne, privilège du roi compris si vous l'y posez. Chaque colonie vaut 1 point, plus 1 par jeton",
+			"section": "Colonies",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "fabriques",
+			"libelle": "Fabriques",
+			"unite": "une fabrique",
+			"aide": "Avec celle du départ",
+			"section": "Fabriques",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "privileges-fabriques",
+			"libelle": "Privilèges, fabriques",
+			"unite": "un privilège de fabrique",
+			"aide": "Jetons dans cette colonne, privilège du roi compris si vous l'y posez. Chaque fabrique vaut 2 points, plus 1 par jeton",
+			"section": "Fabriques",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "explorateurs",
+			"libelle": "Explorateurs",
+			"unite": "un explorateur",
+			"aide": "Les disques bleus posés sur votre plateau",
+			"section": "Explorateurs",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "privileges-explorateurs",
+			"libelle": "Privilèges, explorateurs",
+			"unite": "un privilège d'explorateur",
+			"aide": "Jetons dans cette colonne, privilège du roi compris si vous l'y posez. Chaque explorateur vaut 4 points, plus 1 par jeton",
+			"section": "Explorateurs",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "chantiers",
+			"libelle": "Chantiers navals",
+			"unite": "un chantier naval",
+			"aide": "Avec celui du départ",
+			"section": "Chantiers navals",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "privileges-chantiers",
+			"libelle": "Privilèges, chantiers navals",
+			"unite": "un privilège de chantier naval",
+			"aide": "Jetons dans cette colonne, privilège du roi compris si vous l'y posez. Chaque chantier vaut 3 points, plus 2 par jeton",
+			"section": "Chantiers navals",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "eglises",
+			"libelle": "Églises",
+			"unite": "une église",
+			"aide": "Avec celle du départ",
+			"section": "Églises",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "privileges-eglises",
+			"libelle": "Privilèges, églises",
+			"unite": "un privilège d'église",
+			"aide": "Jetons dans cette colonne, privilège du roi compris si vous l'y posez. Chaque église vaut 3 points, plus 2 par jeton",
+			"section": "Églises",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "navegador",
+			"libelle": "Carte Navegador",
+			"aide": "Votre place en partant de la personne qui tient la carte et en allant vers sa droite. Ne change pas le total",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Je l'ai"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1re place à droite"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e place à droite"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e place à droite"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e place à droite"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"argent",
+					200
+				]
+			}
+		},
+		{
+			"id": "points-colonies",
+			"libelle": "Points, colonies",
+			"valeur": {
+				"produit": [
+					"colonies",
+					{
+						"somme": [
+							1,
+							"privileges-colonies"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-fabriques",
+			"libelle": "Points, fabriques",
+			"valeur": {
+				"produit": [
+					"fabriques",
+					{
+						"somme": [
+							2,
+							"privileges-fabriques"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-explorateurs",
+			"libelle": "Points, explorateurs",
+			"valeur": {
+				"produit": [
+					"explorateurs",
+					{
+						"somme": [
+							4,
+							"privileges-explorateurs"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-chantiers",
+			"libelle": "Points, chantiers navals",
+			"valeur": {
+				"produit": [
+					"chantiers",
+					{
+						"somme": [
+							3,
+							{
+								"produit": [
+									2,
+									"privileges-chantiers"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-eglises",
+			"libelle": "Points, églises",
+			"valeur": {
+				"produit": [
+					"eglises",
+					{
+						"somme": [
+							3,
+							{
+								"produit": [
+									2,
+									"privileges-eglises"
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"navires",
+			"ouvriers",
+			"points-argent",
+			"points-colonies",
+			"points-fabriques",
+			"points-explorateurs",
+			"points-chantiers",
+			"points-eglises"
+		]
+	},
+	"source": {
+		"titre": "Règle Navegador, PD-Verlag, livret anglais",
+		"url": "https://cdn.1j1ju.com/medias/3b/a1/8f-navegador-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 8 du livret, départage page 7. Livret français introuvable, termes traduits par nos soins. Les valeurs de départ des colonnes sont lues sur l'image du plateau individuel et confirmées par les exemples."
+	},
+	"remarques": [
+		"Avant de compter, chaque personne pose son privilège du roi sur une place libre de son plateau, sans toucher la prime en argent. Il compte comme un privilège de la colonne choisie.",
+		"Égalité : la carte Navegador l'emporte, sinon la première personne qui la recevrait, en passant vers la droite.",
+		"Variante du livret : le privilège du roi s'acquiert pendant la partie. Ne le comptez que si vous l'avez pris."
+	]
+}

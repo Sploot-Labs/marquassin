@@ -1,0 +1,191 @@
+{
+	"format": 1,
+	"id": "kutna-hora",
+	"version": 1,
+	"nom": "Kutná Hora : La cité de l'argent",
+	"motsCles": [
+		"kutna hora",
+		"the city of silver",
+		"bystron",
+		"caslava",
+		"jarosch",
+		"czech games edition",
+		"cge",
+		"iello",
+		"mine",
+		"argent",
+		"ville",
+		"guildes"
+	],
+	"symbole": "pepite",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces restantes",
+			"valeur": "pieces",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste des scores",
+			"aide": "Relevés avant le décompte final, une fois comptés les aristocrates de la dernière manche",
+			"type": "nombre",
+			"min": -50,
+			"max": 500
+		},
+		{
+			"id": "ville",
+			"libelle": "Vos bâtiments à Kutná Hora",
+			"aide": "Pour chaque bâtiment à vous : 1 point par icône correspondante sur les bâtiments voisins ou le bord du plateau, jamais en diagonale",
+			"section": "Ville et mine",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "mine",
+			"libelle": "Étages de la mine",
+			"aide": "À chaque étage, le plateau donne les points selon le total d'étoiles et votre place. Sans étoile, 0. À égalité, chacun gagne les points de la place",
+			"section": "Ville et mine",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "revenus",
+			"libelle": "Montant de vos revenus",
+			"aide": "Calculez vos revenus une dernière fois. 1 point par tranche entière de 10",
+			"section": "Revenus et réputation",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "reputation",
+			"libelle": "Position sur la piste de réputation",
+			"unite": "un cran de réputation",
+			"aide": "La case où se trouve votre marqueur, de -5 à 9, pas les points imprimés au-dessus",
+			"section": "Revenus et réputation",
+			"type": "compteur",
+			"min": -5,
+			"max": 9
+		},
+		{
+			"id": "permis",
+			"libelle": "Bâtiments non construits",
+			"unite": "un bâtiment non construit",
+			"aide": "Tuiles Bâtiment encore dans les encoches de votre plateau, 1 point chacune",
+			"section": "Divers",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "parcelles",
+			"libelle": "Parcelles sans bâtiment",
+			"unite": "une parcelle",
+			"aide": "Parcelles revendiquées où vous n'avez pas construit, 1 point chacune",
+			"section": "Divers",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "pelicans",
+			"libelle": "Jetons Pélican non utilisés",
+			"unite": "un jeton Pélican",
+			"aide": "Face violette seulement, 1 point chacun",
+			"section": "Divers",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Ne rapportent rien : elles départagent les égalités",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-revenus",
+			"libelle": "Points des revenus",
+			"valeur": {
+				"quotient": [
+					"revenus",
+					10
+				]
+			}
+		},
+		{
+			"id": "points-reputation",
+			"libelle": "Points de réputation",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"difference": [
+							"reputation",
+							{
+								"oppose": 5
+							}
+						]
+					},
+					"points": [
+						-4,
+						-2,
+						-1,
+						0,
+						0,
+						0,
+						0,
+						0,
+						1,
+						2,
+						4,
+						6,
+						8,
+						10,
+						13
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"ville",
+			"mine",
+			"points-revenus",
+			"points-reputation",
+			"permis",
+			"parcelles",
+			"pelicans"
+		]
+	},
+	"source": {
+		"titre": "Règle Kutná Hora : La cité de l'argent, Czech Games Edition et Iello, livret français",
+		"url": "https://iello.fr/wp-content/uploads/2024/03/KH-rulebook-FR-03.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Aristocrates page 16, décompte final page 17. Le barème de la réputation est lu sur l'image de la page 15. Les points de la mine se lisent sur le plateau."
+	},
+	"remarques": [
+		"Les points des aristocrates, comptés à la fin des trois dernières manches, sont déjà sur la piste des scores.",
+		"Les bâtiments publics ne rapportent rien par eux-mêmes au décompte final, mais leurs icônes comptent pour les bâtiments voisins.",
+		"Égalité : la personne qui a le plus de pièces l'emporte, sinon la victoire est partagée."
+	]
+}

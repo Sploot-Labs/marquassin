@@ -1,0 +1,164 @@
+[
+	{
+		"nom": "livret page 25 : décompte final de Jaune, 69 points (piste non donnée, mise à 0 ; adversaire inventé)",
+		"manches": 1,
+		"saisies": {
+			"Jaune": {
+				"0": {
+					"piste": 0,
+					"foret": 10,
+					"universite": 2,
+					"montagne": 6,
+					"progres": 4,
+					"sous-sol": 1,
+					"reputation": 5,
+					"riviere": 9,
+					"absents": 2,
+					"riviere-rouge": 5,
+					"conflits": 1,
+					"restes": 15,
+					"inventions": 5,
+					"avancees": 22
+				}
+			},
+			"Adversaire": {
+				"0": {
+					"piste": 0,
+					"foret": 8,
+					"universite": 1,
+					"montagne": 3,
+					"progres": 2,
+					"sous-sol": 2,
+					"reputation": 3,
+					"riviere": 4,
+					"absents": 1,
+					"riviere-rouge": 7,
+					"conflits": 2,
+					"restes": 9,
+					"inventions": 4,
+					"avancees": 14
+				}
+			}
+		},
+		"totaux": {
+			"Jaune": 69,
+			"Adversaire": 14
+		},
+		"gagnants": [
+			"Jaune"
+		]
+	},
+	{
+		"nom": "inventé : Pèlerins restés au temple, égalité départagée aux tuiles en conflit",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 150,
+					"foret": 0,
+					"universite": 3,
+					"montagne": 0,
+					"progres": 2,
+					"sous-sol": 0,
+					"reputation": 2,
+					"riviere": 0,
+					"absents": 1,
+					"riviere-rouge": 10,
+					"conflits": 2,
+					"restes": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 120,
+					"foret": 6,
+					"universite": 1,
+					"montagne": 2,
+					"progres": 2,
+					"sous-sol": 1,
+					"reputation": 3,
+					"riviere": 1,
+					"absents": 0,
+					"riviere-rouge": 9,
+					"conflits": 0,
+					"restes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 133,
+			"B": 133
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux inventions, puis aux avancées des Pèlerins",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 94,
+					"foret": 4,
+					"universite": 2,
+					"montagne": 3,
+					"progres": 1,
+					"sous-sol": 2,
+					"reputation": 7,
+					"riviere": 2,
+					"absents": 2,
+					"riviere-rouge": 8,
+					"conflits": 1,
+					"restes": 4,
+					"inventions": 6,
+					"avancees": 10
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 107,
+					"foret": 2,
+					"universite": 3,
+					"montagne": 1,
+					"progres": 4,
+					"sous-sol": 1,
+					"reputation": 5,
+					"riviere": 1,
+					"absents": 2,
+					"riviere-rouge": 9,
+					"conflits": 1,
+					"restes": 5,
+					"inventions": 7,
+					"avancees": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 109,
+					"foret": 2,
+					"universite": 3,
+					"montagne": 1,
+					"progres": 4,
+					"sous-sol": 1,
+					"reputation": 3,
+					"riviere": 1,
+					"absents": 2,
+					"riviere-rouge": 9,
+					"conflits": 1,
+					"restes": 4,
+					"inventions": 7,
+					"avancees": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 117,
+			"B": 117,
+			"C": 117
+		},
+		"gagnants": [
+			"C"
+		]
+	}
+]

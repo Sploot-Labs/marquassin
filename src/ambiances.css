@@ -4701,3 +4701,63 @@
 	--cadre: #f0a63a;
 	--vif: #f0a63a;
 }
+[data-jeu='evacuation'][data-jeu='evacuation'][data-jeu='evacuation'] {
+	--ardoise: #0d2f38;
+	--ardoise-2: #25444c;
+	--cadre: #fbb040;
+	--vif: #fbb040;
+}
+[data-jeu='cooper-island'][data-jeu='cooper-island'][data-jeu='cooper-island'] {
+	--ardoise: #123c46;
+	--ardoise-2: #2a5059;
+	--cadre: #f0b545;
+	--vif: #f0b545;
+}
+[data-jeu='rats-of-wistar'][data-jeu='rats-of-wistar'][data-jeu='rats-of-wistar'] {
+	--ardoise: #1c3533;
+	--ardoise-2: #334947;
+	--cadre: #f0b64a;
+	--vif: #f0b64a;
+}
+[data-jeu='crystal-palace'][data-jeu='crystal-palace'][data-jeu='crystal-palace'] {
+	--ardoise: #0b3840;
+	--ardoise-2: #234c53;
+	--cadre: #e6b85c;
+	--vif: #e6b85c;
+}
+[data-jeu='kutna-hora'][data-jeu='kutna-hora'][data-jeu='kutna-hora'] {
+	--ardoise: #1b1c26;
+	--ardoise-2: #32333c;
+	--cadre: #e5594f;
+	--vif: #eb7e76;
+}
+[data-jeu='skymines'][data-jeu='skymines'][data-jeu='skymines'] {
+	--ardoise: #10223f;
+	--ardoise-2: #283852;
+	--cadre: #3fc6d6;
+	--vif: #3fc6d6;
+}
+[data-jeu='galactic-cruise'][data-jeu='galactic-cruise'][data-jeu='galactic-cruise'] {
+	--ardoise: #16263f;
+	--ardoise-2: #2d3c52;
+	--cadre: #f2a03d;
+	--vif: #f2a03d;
+}
+[data-jeu='ierusalem-anno-domini'][data-jeu='ierusalem-anno-domini'][data-jeu='ierusalem-anno-domini'] {
+	--ardoise: #12363a;
+	--ardoise-2: #2a4a4e;
+	--cadre: #e5b04a;
+	--vif: #e5b04a;
+}
+[data-jeu='navegador'][data-jeu='navegador'][data-jeu='navegador'] {
+	--ardoise: #4a1d08;
+	--ardoise-2: #5c3421;
+	--cadre: #f0c25a;
+	--vif: #f0c25a;
+}
+[data-jeu='daitoshi'][data-jeu='daitoshi'][data-jeu='daitoshi'] {
+	--ardoise: #3e1e34;
+	--ardoise-2: #513548;
+	--cadre: #f2a07f;
+	--vif: #f2a07f;
+}

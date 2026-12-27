@@ -1,0 +1,280 @@
+{
+	"format": 1,
+	"id": "daitoshi",
+	"version": 1,
+	"nom": "Daitoshi",
+	"motsCles": [
+		"daitoshi",
+		"devir",
+		"garcia",
+		"vapeur",
+		"usine",
+		"inventions",
+		"yokai",
+		"pèlerins",
+		"mégamachine",
+		"ville",
+		"ouvriers"
+	],
+	"symbole": "usine",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Tuiles Opération en conflit",
+			"valeur": "conflits",
+			"sens": "plus-bas"
+		},
+		{
+			"libelle": "Inventions dans l'usine",
+			"valeur": "inventions",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Avancées des Pèlerins",
+			"valeur": "avancees",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Points marqués pendant la partie. Ajoutez 100 ou 200 si votre usine l'indique",
+			"type": "nombre",
+			"min": 0,
+			"max": 600
+		},
+		{
+			"id": "foret",
+			"libelle": "Valeur de votre case Forêt",
+			"aide": "Nombre sur la case de votre Pèlerin, 0 s'il est resté au temple",
+			"section": "Forêt",
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "universite",
+			"libelle": "Inventions de l'Université",
+			"unite": "une invention",
+			"aide": "Celles installées dans votre usine",
+			"section": "Forêt",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "montagne",
+			"libelle": "Valeur de votre case Montagne",
+			"aide": "Nombre sur la case de votre Pèlerin, 0 s'il est resté au temple",
+			"section": "Montagne",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "progres",
+			"libelle": "Progrès menés au bout",
+			"unite": "un progrès",
+			"aide": "Marqueurs arrivés sur la dernière case à droite de leur piste",
+			"section": "Montagne",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "sous-sol",
+			"libelle": "Valeur de votre case Sous-sol",
+			"aide": "Nombre sur la case de votre Pèlerin, 0 s'il est resté au temple",
+			"section": "Sous-sol",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "reputation",
+			"libelle": "Niveau de réputation",
+			"aide": "Points inscrits sous votre marqueur de réputation",
+			"section": "Sous-sol",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 2,
+					"libelle": "2 points"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 points"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5 points"
+				},
+				{
+					"valeur": 7,
+					"libelle": "7 points"
+				}
+			]
+		},
+		{
+			"id": "riviere",
+			"libelle": "Valeur noire de votre case Rivière",
+			"aide": "Nombre en noir sur la case de votre Pèlerin, 0 s'il est resté au temple",
+			"section": "Rivière",
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "absents",
+			"libelle": "Types d'hexagones absents",
+			"unite": "un type",
+			"aide": "Parmi forêt, montagne, sous-sol et rivière, ceux dont vous n'avez aucun hexagone",
+			"section": "Rivière",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "riviere-rouge",
+			"libelle": "Valeur rouge de votre case Rivière",
+			"aide": "Nombre en rouge sur la même case, 10 si votre Pèlerin est resté au temple",
+			"section": "Rivière",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "conflits",
+			"libelle": "Tuiles Opération en conflit",
+			"unite": "une tuile",
+			"aide": "Chacune vous fait perdre la valeur rouge. En cas d'égalité, le plus petit nombre l'emporte",
+			"section": "Rivière",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "restes",
+			"libelle": "Ouvriers et ressources restants",
+			"aide": "Tout réuni, richesses comprises, sans la vapeur : 1 point pour 2",
+			"section": "Restes",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "inventions",
+			"libelle": "Inventions dans votre usine",
+			"unite": "une invention",
+			"aide": "À remplir si l'égalité persiste après les tuiles en conflit",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "avancees",
+			"libelle": "Avancées de vos Pèlerins",
+			"aide": "Total des cases parcourues sur les 4 pistes",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-foret",
+			"libelle": "Points de la forêt",
+			"valeur": {
+				"produit": [
+					"foret",
+					"universite"
+				]
+			}
+		},
+		{
+			"id": "points-montagne",
+			"libelle": "Points de la montagne",
+			"valeur": {
+				"produit": [
+					"montagne",
+					"progres"
+				]
+			}
+		},
+		{
+			"id": "points-sous-sol",
+			"libelle": "Points du sous-sol",
+			"valeur": {
+				"produit": [
+					"sous-sol",
+					"reputation"
+				]
+			}
+		},
+		{
+			"id": "points-riviere",
+			"libelle": "Points de la rivière",
+			"valeur": {
+				"produit": [
+					"riviere",
+					"absents"
+				]
+			}
+		},
+		{
+			"id": "perte-riviere",
+			"libelle": "Perte due aux conflits",
+			"valeur": {
+				"oppose": {
+					"produit": [
+						"riviere-rouge",
+						"conflits"
+					]
+				}
+			}
+		},
+		{
+			"id": "points-restes",
+			"libelle": "Points des restes",
+			"valeur": {
+				"quotient": [
+					"restes",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-foret",
+			"points-montagne",
+			"points-sous-sol",
+			"points-riviere",
+			"perte-riviere",
+			"points-restes"
+		]
+	},
+	"source": {
+		"titre": "Règle Daitoshi, Devir, livret espagnol",
+		"url": "https://deviramericas.com/wp-content/uploads/deviriada/reglamentos/daitoshi.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 24 et 25. Le livret français n'a pas été trouvé : les noms du matériel sont traduits de l'espagnol et peuvent différer. Le mode solo contre le maire n'est pas couvert."
+	},
+	"remarques": [
+		"Avant le décompte, qui possède encore sa tuile de subvention peut la dépenser pour avancer ses marqueurs de progrès de 3 cases au plus, récompenses comprises.",
+		"Si l'égalité résiste aux trois départages, la victoire est partagée."
+	]
+}

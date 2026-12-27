@@ -1,0 +1,209 @@
+{
+	"format": 1,
+	"id": "skymines",
+	"version": 1,
+	"nom": "Skymines",
+	"motsCles": [
+		"super meeple",
+		"deep print games",
+		"pfister",
+		"kobilke",
+		"mombasa",
+		"lune",
+		"compagnies",
+		"parts",
+		"crypcoins",
+		"hélium-3"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "crypcoins",
+			"libelle": "Crypcoins en réserve",
+			"aide": "Valeur totale de vos pièces, 1 point par crypcoin",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "valeur-astrogo",
+			"libelle": "Valeur d'une part, Astrogo",
+			"aide": "La même pour tout le monde : icônes de pièce visibles dans la station. Une case à deux pièces compte pour 2",
+			"section": "Astrogo",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-astrogo",
+			"libelle": "Vos parts, Astrogo",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Astrogo",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "valeur-tawac",
+			"libelle": "Valeur d'une part, Tawac",
+			"aide": "La même pour tout le monde : icônes de pièce visibles dans la station. Une case à deux pièces compte pour 2",
+			"section": "Tawac",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-tawac",
+			"libelle": "Vos parts, Tawac",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Tawac",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "valeur-skymine",
+			"libelle": "Valeur d'une part, Skymine",
+			"aide": "La même pour tout le monde : icônes de pièce visibles dans la station. Une case à deux pièces compte pour 2",
+			"section": "Skymine",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-skymine",
+			"libelle": "Vos parts, Skymine",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Skymine",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "valeur-minerva",
+			"libelle": "Valeur d'une part, Minerva",
+			"aide": "La même pour tout le monde : icônes de pièce visibles dans la station. Une case à deux pièces compte pour 2",
+			"section": "Minerva",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-minerva",
+			"libelle": "Vos parts, Minerva",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Minerva",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "helium",
+			"libelle": "Piste de stockage",
+			"aide": "Dernière valeur dépassée par votre pion Hélium-3, 0 s'il n'en a dépassé aucune",
+			"section": "Plateau individuel",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "recherche",
+			"libelle": "Piste de recherche",
+			"aide": "Dernière valeur dépassée par votre pion Transmission, 0 s'il n'en a dépassé aucune",
+			"section": "Plateau individuel",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "jetons-speciaux",
+			"libelle": "Jetons spéciaux",
+			"aide": "Somme des bonus « + » des jetons spéciaux face visible que votre pion Transmission a atteints ou dépassés",
+			"section": "Plateau individuel",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-astrogo",
+			"libelle": "Points, Astrogo",
+			"valeur": {
+				"produit": [
+					"valeur-astrogo",
+					"parts-astrogo"
+				]
+			}
+		},
+		{
+			"id": "points-tawac",
+			"libelle": "Points, Tawac",
+			"valeur": {
+				"produit": [
+					"valeur-tawac",
+					"parts-tawac"
+				]
+			}
+		},
+		{
+			"id": "points-skymine",
+			"libelle": "Points, Skymine",
+			"valeur": {
+				"produit": [
+					"valeur-skymine",
+					"parts-skymine"
+				]
+			}
+		},
+		{
+			"id": "points-minerva",
+			"libelle": "Points, Minerva",
+			"valeur": {
+				"produit": [
+					"valeur-minerva",
+					"parts-minerva"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"crypcoins",
+			"points-astrogo",
+			"points-tawac",
+			"points-skymine",
+			"points-minerva",
+			"helium",
+			"recherche",
+			{
+				"siVide": [
+					"jetons-speciaux",
+					0
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Règle Skymines, édition française Super Meeple",
+		"url": "https://cdn.1j1ju.com/medias/3f/3b/16-skymines-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte final pages 19 et 20, valeur des parts page 9. Le livret ne chiffre aucune partie complète, seulement des catégories isolées. Les maximums sont choisis larges."
+	},
+	"remarques": [
+		"Valeur d'une part : comptez les icônes de pièce visibles dans la station de la compagnie. Tout le monde inscrit la même valeur.",
+		"Avant de compter vos parts, reprenez en main toutes les cartes de vos emplacements de défausse.",
+		"En cas d'égalité au total, la victoire est partagée.",
+		"En solo, ajoutez Luna comme deuxième participant : elle marque dans les mêmes catégories que vous.",
+		"Avec une carte Menace encore en jeu à la fin, appliquez sa conséquence avant de remplir la feuille. Les points de succès de la campagne ne sont pas comptés ici."
+	]
+}
