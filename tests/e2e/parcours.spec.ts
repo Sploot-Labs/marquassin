@@ -51,6 +51,8 @@ test('jouer une partie complète de Pixies, corriger, annuler, puis rejouer', as
 	await expect(total(page)).toHaveText('0');
 
 	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	/* Max n'a rien à la deuxième manche : on le dit avant de conclure. */
+	await page.getByRole('button', { name: 'Voir le résultat quand même' }).click();
 	await expect(page.getByText('Victoire de Zoé avec 46 points.')).toBeVisible();
 	await page.getByRole('button', { name: 'Rejouer avec les mêmes joueurs' }).click();
 	await expect(total(page)).toHaveText('vide');
@@ -371,7 +373,8 @@ test.describe("installer sur l'écran d'accueil", () => {
 	const carte = (page: Page) => page.locator('.installer');
 	const ouvrir = async (browser: Browser, baseURL: string | undefined, userAgent: string) => {
 		const page = await (await browser.newContext({ baseURL, userAgent, viewport: { width: 360, height: 740 } })).newPage();
-		await page.goto('');
+		/* Dans les réglages, la proposition est là dès le départ. */
+		await page.goto('reglages/');
 		return page;
 	};
 	const NAVIGATEURS: [string, string, RegExp | null][] = [
@@ -392,6 +395,11 @@ test.describe("installer sur l'écran d'accueil", () => {
 		});
 
 	test('Chrome ouvre sa fenêtre, et masquer dure', async ({ page }) => {
+		await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
+		await page.locator('.pave').getByRole('button', { name: '9', exact: true }).click();
+		await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+		await page.getByRole('button', { name: 'Voir le résultat quand même' }).click();
+		await expect(page.locator('#titre-partie')).toContainText('résultat');
 		await page.goto('');
 		await expect(carte(page)).toBeVisible();
 		await page.evaluate(() => {

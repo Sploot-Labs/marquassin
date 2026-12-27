@@ -2,9 +2,9 @@
 # Lance un fichier de tests par processus, chacun avec son serveur, puis résume.
 cd "$(dirname "$0")/.." || exit 1
 port=4180; etat=0; pids=""; mkdir -p test-results
-for f in parcours accessibilite comptes mise-a-jour photo demande entree liens avatars; do
+for f in parcours accessibilite comptes mise-a-jour photo demande entree liens avatars tirage confort; do
 	port=$((port + 1))
-	PORT_E2E=$port npx playwright test "$f" --workers=3 "$@" >"test-results/$f.log" 2>&1 &
+	PORT_E2E=$port npx playwright test "$f" --workers=2 "$@" >"test-results/$f.log" 2>&1 &
 	pids="$pids $!"
 done
 for p in $pids; do wait "$p" || etat=1; done

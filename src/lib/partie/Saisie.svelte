@@ -55,7 +55,10 @@
 	let fusion = $state('');
 	/** La case vient d'être touchée : son contenu est sélectionné, taper le remplace. */
 	let entree = false;
-	const ouverte = $derived(active ?? (champs.length <= 2 && nombres.length === 1 ? nombres[0]!.id : null));
+	const doffice = $derived(champs.length <= 2 && nombres.length === 1);
+	const ouverte = $derived(active ?? (doffice ? nombres[0]!.id : null));
+	/** Le pavé toujours ouvert passe sous l'autre case, sinon il la pousse hors de l'écran. */
+	const paveDessous = $derived(doffice && champs.every((c) => c.type === 'nombre' || c.type === 'case'));
 
 	const calculs = $derived(
 		(partie.feuille.calculs ?? []).filter(
@@ -74,7 +77,7 @@
 	/** Près du bas de l'écran, le pavé s'ouvrirait derrière la barre : la page défile juste assez. */
 	function montrerPave(c: Champ) {
 		requestAnimationFrame(() => {
-			document.getElementById(`${uid}-${c.id}`)?.closest('.ligne')?.nextElementSibling?.scrollIntoView({
+			document.getElementById(`${uid}-${c.id}`)?.closest('.lignes')?.querySelector('.pave')?.scrollIntoView({
 				block: 'nearest',
 				behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
 			});
@@ -143,13 +146,13 @@
 {#each sections as s, i (s.nom + i)}
 	<section class="papier" aria-labelledby={s.nom ? `${uid}-s${i}` : undefined} aria-label={s.nom ? undefined : `Points ${de}`}>
 		{#if s.nom}<h2 id="{uid}-s{i}">{s.nom}</h2>{/if}
-		<div class="lignes" style:--n={colonnes}>
+		<div class={['lignes', { doffice: paveDessous }]} style:--n={colonnes}>
 		{#each s.champs as c, rang (c.id)}
 			{const v = $derived(lire(c))}
 			{const vide = $derived(v === null)}
 			{const x = $derived(champPresente(presentation, c, manche))}
 			{const place = $derived(tuile(s.champs, rang))}
-			<div class={['ligne', { tuile: place, seule: place === 'seule', serree: place && colonnes > 2, ouverte: place && ouverte === c.id }]} data-teinte={x.teinte}>
+			<div class={['ligne', { 'cote-nom': c.type === 'compteur' || (c.type === 'nombre' && !place), tuile: place, seule: place === 'seule', serree: place && colonnes > 2, ouverte: place && ouverte === c.id }]} data-teinte={x.teinte}>
 				{#if c.type === 'cases'}
 					<fieldset>
 						<legend class="nom">{c.libelle}<span class="sr">, {de}</span></legend>
@@ -257,18 +260,11 @@
 					</label>
 				{/if}
 			</div>
-			{#if c.type === 'nombre' && ouverte === c.id}
-				<Pave
-					nom="{c.libelle} {de}"
-					valeur={typeof v === 'number' ? v : null}
-					negatif={(c.min ?? -1) < 0}
-					raccourcis={c.raccourcis ?? []}
-					changer={(n) => saisir(c, n, fusion)}
-					nouvelleFrappe={() => (fusion = nouvelId())}
-					cle="{participant.id}|{manche}|{c.id}"
-				/>
-			{/if}
+			{#if c.type === 'nombre' && ouverte === c.id && !paveDessous}{@render pave(c)}{/if}
 		{/each}
+		{#if paveDessous}
+			{#each s.champs.filter((c) => c.type === 'nombre') as c (c.id)}{@render pave(c)}{/each}
+		{/if}
 		</div>
 	</section>
 {/each}
@@ -295,6 +291,20 @@
 	</div>
 {/if}
 
+{#snippet pave(c: Champ)}
+	{const v = $derived(lire(c))}
+	{#if c.type === 'nombre'}
+		<Pave
+			nom="{c.libelle} {de}"
+			valeur={typeof v === 'number' ? v : null}
+			negatif={(c.min ?? -1) < 0}
+			raccourcis={c.raccourcis ?? []}
+			changer={(n) => saisir(c, n, fusion)}
+			nouvelleFrappe={() => (fusion = nouvelId())}
+			cle="{participant.id}|{manche}|{c.id}"
+		/>
+	{/if}
+{/snippet}
 {#snippet nomDe(c: Champ, court: string)}
 	{#if court !== c.libelle}<span aria-hidden="true">{court}</span><span class="sr">{c.libelle}</span>{:else}{c.libelle}{/if}
 {/snippet}
@@ -358,6 +368,23 @@
 		gap: 0.25rem 0.75rem;
 		align-items: center;
 		min-width: 0;
+	}
+	/* La saisie passe sous son nom quand un mot ne tiendrait pas à côté. */
+	.ligne.cote-nom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+	}
+	.cote-nom .tete {
+		flex: 1 1 min-content;
+	}
+	.cote-nom .nom {
+		overflow-wrap: break-word;
+		hyphens: manual;
+	}
+	.cote-nom > .aide {
+		order: 1;
+		flex: 1 0 100%;
 	}
 	.lignes > :global(.pave) {
 		grid-column: 1 / -1;
@@ -683,6 +710,53 @@
 		font-size: 1.25rem;
 		color: var(--encre-2);
 	}
+	/* Points, case et pavé ensemble à l'écran d'un petit téléphone. */
+	@media (max-height: 48rem) and (max-width: 63.99rem) {
+		.doffice {
+			row-gap: 0.5rem;
+			--touche: 2.9rem;
+		}
+		.doffice .coche {
+			padding-block: 0.25rem;
+		}
+		.doffice .coche .aide {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+	}
+	/* Téléphone couché : les cases à gauche, le pavé à droite. */
+	@media (max-height: 26rem) and (min-width: 30rem) {
+		section {
+			padding: 0.5rem 0.75rem;
+		}
+		.doffice {
+			grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr);
+			align-items: start;
+			column-gap: 1rem;
+		}
+		.doffice .ligne {
+			grid-column: 1;
+		}
+		.doffice > :global(.pave) {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+		}
+		.doffice .aide.dessous,
+		.doffice :global(.badge) {
+			display: none;
+		}
+	}
+	@media (max-width: 24rem) {
+		.ligne {
+			column-gap: 0.5rem;
+		}
+		.tete {
+			gap: 0.5rem;
+		}
+	}
 	@media (max-width: 21rem) {
 		section {
 			padding-inline: 0.75rem;
@@ -691,6 +765,7 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 		.compteur {
+			flex: 1 0 100%;
 			grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
 		}
 		.nombre {

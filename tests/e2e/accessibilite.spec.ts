@@ -11,7 +11,7 @@ async function controler(page: Page, ou: string) {
 		ou
 	).toEqual([]);
 }
-const PAGES = ['', 'nouvelle/?jeu=pixies', 'historique/', 'statistiques/', 'joueurs/', 'reglages/', 'feuilles/', 'feuilles/creer/', 'imprimer/?jeu=yahtzee', 'compte/', 'groupes/', 'plan/', 'demander/', 'confidentialite/', 'accessibilite/', 'partie/?id=absente'];
+const PAGES = ['', 'nouvelle/?jeu=pixies', 'historique/', 'statistiques/', 'joueurs/', 'plus/', 'reglages/', 'feuilles/', 'feuilles/creer/', 'imprimer/?jeu=yahtzee', 'compte/', 'groupes/', 'plan/', 'demander/', 'tirage/', 'confidentialite/', 'accessibilite/', 'partie/?id=absente'];
 
 for (const colorScheme of ['light', 'dark'] as const) {
 	/* Trois lots, pour que chacun reste court. */

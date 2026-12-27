@@ -36,7 +36,7 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: 1rem;
 		align-items: center;
-		height: 17rem;
+		height: 11rem;
 		margin: calc(-3.75rem - max(0.5rem, env(safe-area-inset-top))) calc(-1 * var(--gouttiere)) 0;
 		padding: 4rem 1.25rem 1.25rem;
 		overflow: hidden;
@@ -44,6 +44,7 @@
 	}
 	@media (min-width: 48rem) {
 		.enseigne {
+			--haut-logo: 9rem;
 			height: 20rem;
 			margin: 0;
 			padding: 1.25rem;
@@ -90,7 +91,7 @@
 	}
 	/* Même surface pour un logo large ou carré. */
 	img {
-		width: min(100%, 26rem, 9rem * var(--r));
+		width: min(100%, 26rem, var(--haut-logo, 5.75rem) * var(--r));
 		height: auto;
 		filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6));
 	}

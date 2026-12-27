@@ -66,6 +66,12 @@ Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les 
 
 `src/lib/presentations.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/composants/Picto.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
 
+## Tirer au sort
+
+Deux tirages, sans compte et sans réseau. Depuis l'accueil, `/tirage` désigne un premier joueur ou forme des groupes avec les doigts posés sur l'écran, ou d'après le nombre de joueurs s'il n'est pas tactile. Dans « Qui joue ? », le bouton « Qui commence ? » lance une course de sangliers aux couleurs des joueurs, et le gagnant passe en tête du tour.
+
+Le résultat est tiré avant l'animation, dans `src/lib/moteur/tirage.ts`. Les dessins sont dans `src/lib/tirage`. Quand l'appareil demande moins d'animations, le résultat de la course s'affiche directement.
+
 ## Lecture d'une photo
 
 Pour les jeux qui ont une fiche dans `src/lib/photos`, Claude peut lire la photo d'une aire de jeu et proposer les valeurs d'une manche, avec le détail de ce qu'il a compté. Rien n'est enregistré sans validation. Pixies est le premier jeu concerné. La fonction demande le serveur, un compte autorisé et une clé Anthropic, voir « Mettre en ligne ».

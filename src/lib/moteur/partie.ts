@@ -292,6 +292,18 @@ export function rejouer(partie: Partie, feuille = partie.feuille, maintenant = D
 	return creerPartie(feuille, actifs, partie.partage, maintenant);
 }
 
+/**
+ * Les joueurs de la partie la plus récente, si le jeu les accepte et s'ils
+ * existent tous encore. Sinon, ceux de la partie d'avant.
+ */
+export function derniereTablee(parties: Partie[], connus: string[], places: { min: number; max: number }): string[] {
+	for (const p of parties.toSorted((a, b) => b.creeLe - a.creeLe)) {
+		const ids = p.participants.filter((x) => !x.retire).flatMap((x) => x.joueurs.map((j) => j.id));
+		if (new Set(ids).size === ids.length && ids.length >= places.min && ids.length <= places.max && ids.every((x) => connus.includes(x))) return ids;
+	}
+	return [];
+}
+
 /** Étapes de saisie, dans l'ordre de la table. */
 export function etapes(partie: Partie): Manche[] {
 	const manches: Manche[] = Array.from({ length: partie.manches }, (_, i) => i);

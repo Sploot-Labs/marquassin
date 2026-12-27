@@ -32,6 +32,7 @@
 	const enCours = $derived(partie.statut !== 'terminee');
 	const joueurs = $derived(resultats.participants);
 	const casDe = (r: ResultatParticipant, m: Manche) => (m === 'F' ? r.finale : r.manches[m]);
+	const incomplet = (x: ReturnType<typeof casDe>) => !!x && x.score !== null && x.manquants.length > 0;
 	const ici = (r: ResultatParticipant, m: Manche) => enCours && m === actuelle.manche && r.participant.id === actuelle.participant;
 
 	function court(c: Champ, v: ReturnType<typeof lireSaisie>): string {
@@ -61,7 +62,7 @@
 		<th scope="row" class="fixe">{titre}</th>
 		{#each joueurs as r (r.participant.id)}
 			{const x = $derived(casDe(r, m))}
-			{const partiel = $derived(x && x.score !== null && x.manquants.length > 0)}
+			{const partiel = $derived(incomplet(x))}
 			<td class={{ ici: !detail && ici(r, m) }}>
 				<button
 					type="button"
@@ -76,7 +77,7 @@
 
 <!-- Une zone qui défile doit pouvoir recevoir le focus au clavier. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="defile" role="region" aria-labelledby="{uid}-l" tabindex="0">
+<div class={['defile', { simple: !detail }]} role="region" aria-labelledby="{uid}-l" tabindex="0">
 	<table>
 		<caption id="{uid}-l">
 			<span class="legende">Scores de {f.nom}. Touchez une case pour la corriger.</span>
@@ -129,7 +130,7 @@
 		</tfoot>
 	</table>
 </div>
-{#if !unique && champsDe(f, 0).length > 1}
+{#if !unique && joueurs.some((r) => manches.some((m) => incomplet(casDe(r, m))))}
 	<p class="discret note">Les points de suspension signalent une manche incomplète.</p>
 {/if}
 
@@ -286,6 +287,31 @@
 	}
 	small {
 		font-weight: 400;
+	}
+	/* Quatre joueurs sans défiler sur un petit téléphone. */
+	@media (max-width: 29.99rem) {
+		.fixe {
+			width: 7rem;
+			min-width: 7rem;
+			padding-left: 0.5rem;
+		}
+		.simple .fixe {
+			width: 6rem;
+			min-width: 6rem;
+		}
+		.qui {
+			gap: 0.375rem;
+		}
+		.joueur {
+			min-width: 3.25rem;
+		}
+		th,
+		td {
+			padding-inline: 0.125rem;
+		}
+		.partie td {
+			font-size: 1.35rem;
+		}
 	}
 	@media (min-width: 64rem) {
 		.defile {

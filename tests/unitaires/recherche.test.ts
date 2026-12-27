@@ -1,0 +1,19 @@
+import { expect, it } from 'vitest';
+import { catalogue } from '../../src/lib/jeux/catalogue.ts';
+import { chercher } from '../../src/lib/jeux/recherche.ts';
+
+const noms = (q: string) => chercher(catalogue, q).map((j) => j.nom);
+
+it.each([
+	['uno', 'UNO'],
+	['yams', 'Yahtzee'],
+	['pixis', 'Pixies'],
+	['sky joe', 'Skyjo'],
+	['carcasonne', 'Carcassonne'],
+	['aventurier', 'Les Aventuriers du Rail Europe'],
+	['loup garou', 'Loup-Garou pour une nuit']
+])('« %s » donne d’abord %s', (q, nom) => expect(noms(q)[0]).toBe(nom));
+
+it('sans recherche, garde tout dans l’ordre', () => expect(chercher(catalogue, '  ')).toEqual(catalogue));
+it('garde les autres jeux trouvés après le plus proche', () => expect(noms('wonders')).toHaveLength(4));
+it.each(['catan', 'azul', 'tarot', 'rami', 'scrabble'])('ne propose rien d’approchant pour un jeu absent : %s', (q) => expect(noms(q)).toEqual([]));

@@ -66,7 +66,7 @@
 			</div>
 		</fieldset>
 		<label class="coche">
-			<input type="checkbox" checked={app.ecranAllume} disabled={!veille} onchange={(e) => app.regler('ecranAllume', e.currentTarget.checked)} />
+			<input type="checkbox" checked={app.ecranAllume && veille} disabled={!veille} onchange={(e) => app.regler('ecranAllume', e.currentTarget.checked)} />
 			<span>Garder l'écran allumé pendant une partie{#if !veille}. Ce navigateur ne le permet pas : allongez la mise en veille dans les réglages du téléphone.{/if}</span>
 		</label>
 		<label class="coche">

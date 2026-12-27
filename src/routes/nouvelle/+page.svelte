@@ -4,10 +4,12 @@
 	import { page } from '$app/state';
 	import { app, messages } from '#lib/etat/app.svelte.ts';
 	import { apparence, chargerFeuille, lancer, nomPartage, nouveauJoueur, poserAmbiance } from '#lib/etat/outils.ts';
-	import { cartes, doublon } from '#lib/etat/liens.ts';
+	import { cartes, doublon, listerParties } from '#lib/etat/liens.ts';
 	import { ambianceDe } from '#lib/jeux/index.ts';
-	import { creerPartie, nouvelId } from '#lib/moteur/partie.ts';
-	import type { Feuille, Joueur, Partage, Participant } from '#lib/moteur/types.ts';
+	import { creerPartie, derniereTablee, nouvelId } from '#lib/moteur/partie.ts';
+	import { commencerPar } from '#lib/moteur/tirage.ts';
+	import { enumerer } from '#lib/moteur/textes.ts';
+	import type { Feuille, Joueur, Partage, Participant, Partie } from '#lib/moteur/types.ts';
 	import Enseigne from '#lib/composants/Enseigne.svelte';
 	import { visuelDe } from '#lib/visuels.ts';
 	import Icone from '#lib/composants/Icone.svelte';
@@ -17,6 +19,7 @@
 	const visuel = $derived(feuille && visuelDe(feuille.id));
 	let introuvable = $state(false);
 	let joueurs = $state.raw<Joueur[]>([]);
+	let parties = $state.raw<Partie[]>([]);
 	/** Identifiants choisis, dans l'ordre du tour de table. */
 	let choisis = $state.raw<string[]>([]);
 	let nom = $state('');
@@ -32,6 +35,11 @@
 	const ouPartager = $derived(partageChoisi ?? partageHabituel);
 	let equipes = $state<Record<string, number>>({});
 	let nombreEquipes = $state(2);
+	/** L'équipe choisie, sinon chacun son tour. Un choix qui n'existe plus ne compte pas. */
+	const equipeDe = (j: Joueur, i: number) => {
+		const e = equipes[j.id];
+		return e !== undefined && e < nombreEquipes ? e : i % nombreEquipes;
+	};
 	let zoneErreur = $state<HTMLElement>();
 	let champNom = $state<HTMLInputElement>();
 
@@ -47,7 +55,8 @@
 			feuille = await chargement;
 			introuvable = !feuille;
 			const depot = await app.depot();
-			const lus = await depot.lister('joueur');
+			const [lus, jouees] = await Promise.all([depot.lister('joueur'), listerParties()]);
+			parties = jouees;
 			/* Un joueur a pu être ajouté pendant la lecture : il reste choisi. */
 			joueurs = [...lus, ...joueurs.filter((j) => !lus.some((x) => x.id === j.id))].sort((a, b) =>
 				a.nom.localeCompare(b.nom, 'fr')
@@ -83,6 +92,12 @@
 		choisis.map((id) => proposes.find((j) => j.id === id)).filter((j) => j !== undefined)
 	);
 
+	/** Proposée tant que personne n'est choisi. */
+	const tablee = $derived(
+		feuille && !selection.length ? derniereTablee(parties, proposes.map((j) => j.id), feuille.joueurs) : []
+	);
+	const nomDe = (id: string) => proposes.find((j) => j.id === id)?.nom ?? '';
+
 	function basculer(id: string) {
 		erreur = '';
 		choisis = choisis.includes(id) ? choisis.filter((x) => x !== id) : [...choisis, id];
@@ -91,6 +106,22 @@
 		const liste = selection.map((j) => j.id);
 		[liste[i - 1], liste[i]] = [liste[i]!, liste[i - 1]!];
 		choisis = liste;
+	}
+
+	let course = $state.raw<typeof import('#lib/tirage/Course.svelte').default | null>(null);
+	let courseOuverte = $state(false);
+	async function tirer() {
+		try {
+			course = (await import('#lib/tirage/Course.svelte')).default;
+			courseOuverte = true;
+		} catch {
+			messages.dire('Pas de réseau. Réessayez une fois connecté.');
+		}
+	}
+	/** Le gagnant passe en tête. En équipes, chacun reste d'abord fixé dans la sienne. */
+	function garder(gagnant: number) {
+		if (feuille?.mode === 'equipes') equipes = Object.fromEntries(selection.map((j, i) => [j.id, equipeDe(j, i)]));
+		choisis = commencerPar(selection.map((j) => j.id), gagnant);
 	}
 
 	/** Un second toucher pendant l'enregistrement ajouterait le joueur deux fois. */
@@ -137,7 +168,7 @@
 		if (f.mode === 'equipes') {
 			const camps: Participant[] = [];
 			for (let n = 0; n < nombreEquipes; n++) {
-				const l = selection.filter((j, i) => (equipes[j.id] ?? i % nombreEquipes) === n);
+				const l = selection.filter((j, i) => equipeDe(j, i) === n);
 				camps.push({
 					id: nouvelId(),
 					nom: l.map((j) => j.nom).join(' et ').slice(0, 40) || `Équipe ${n + 1}`,
@@ -145,7 +176,8 @@
 					joueurs: membres(l)
 				});
 			}
-			return camps;
+			/* L'équipe du premier joueur ouvre le tour. */
+			return selection[0] ? commencerPar(camps, equipeDe(selection[0], 0)) : camps;
 		}
 		return selection.map(({ id, nom, couleur, symbole }) => ({
 			id,
@@ -213,9 +245,12 @@
 			</div>
 		{/if}
 
-		<div class="pile">
+		<div class="pile table">
 		<fieldset>
 			<legend><h2>Qui joue ?</h2></legend>
+			{#if tablee.length}
+				<button class="btn tablee" type="button" onclick={() => ((erreur = ''), (choisis = tablee))}><Icone nom="rejouer" /><span>Comme la dernière fois : {enumerer(tablee.map(nomDe))}</span></button>
+			{/if}
 			{#if proposes.length}
 				<ul class="joueurs">
 					{#each proposes as j (j.id)}
@@ -239,9 +274,12 @@
 				<p class="discret">Écrivez le nom des joueurs ci-dessous. Ils seront proposés la prochaine fois.</p>
 			{/if}
 		</fieldset>
+		{#if selection.length > 1 && feuille}
+			<button class="btn premier" type="button" onclick={tirer}><Icone nom="patte" />Qui commence ?</button>
+		{/if}
 		{#if double}<p>{double[0].nom} a deux cartes. <a href={resolve('/joueurs')}>Les réunir</a></p>{/if}
 
-		<form class="ajout" onsubmit={(e) => (e.preventDefault(), void ajouter())}>
+		<form class="ajout" onsubmit={async (e) => { e.preventDefault(); if (await ajouter()) champNom?.focus(); }}>
 			<div class="champ">
 				<label for="nom">Ajouter un joueur</label>
 				<input
@@ -263,18 +301,14 @@
 
 		{#if selection.length > 1 && feuille}
 			<section class="pile serre" aria-labelledby="ordre">
+				<h2 id="ordre">{feuille.mode === 'equipes' ? 'Équipes' : 'Ordre du tour'}</h2>
 				{#if feuille.mode === 'equipes'}
-					<div class="rang entre">
-						<h2 id="ordre">Équipes</h2>
-						<div class="rang">
-							<label for="nb">Nombre d'équipes</label>
-							<select id="nb" class="btn" bind:value={nombreEquipes}>
-								{#each [2, 3, 4] as n (n)}<option value={n}>{n}</option>{/each}
-							</select>
-						</div>
+					<div class="rang">
+						<label for="nb">Nombre d'équipes</label>
+						<select id="nb" class="btn" bind:value={nombreEquipes}>
+							{#each [2, 3, 4] as n (n)}<option value={n}>{n}</option>{/each}
+						</select>
 					</div>
-				{:else}
-					<h2 id="ordre">Ordre du tour</h2>
 				{/if}
 				<ol class="ordre papier">
 					{#each selection as j, i (j.id)}
@@ -284,7 +318,7 @@
 								<select
 									class="btn"
 									aria-label="Équipe de {j.nom}"
-									value={equipes[j.id] ?? i % nombreEquipes}
+									value={equipeDe(j, i)}
 									onchange={(e) => (equipes[j.id] = Number(e.currentTarget.value))}
 								>
 									{#each { length: nombreEquipes }, n}<option value={n}>Équipe {n + 1}</option>{/each}
@@ -330,6 +364,11 @@
 			</button>
 		</div>
 	</div>
+{/if}
+
+{#if course}
+	{const Course = $derived(course)}
+	<Course joueurs={selection} bind:ouvert={courseOuverte} {garder} />
 {/if}
 
 <style>
@@ -387,9 +426,38 @@
 	.partage {
 		max-width: 34rem;
 	}
-	.entre {
-		justify-content: space-between;
+	/* À côté du titre : visible sans défiler, même à huit joueurs. */
+	.table {
+		position: relative;
+	}
+	.table legend {
+		display: flex;
+		align-items: center;
+		min-height: calc(var(--geste) + var(--proche));
+	}
+	.premier {
+		position: absolute;
+		top: 0;
+		right: 0;
+	}
+	@media (min-width: 48rem) {
+		.premier {
+			right: auto;
+			left: 8rem;
+		}
+	}
+	.tablee {
+		width: 100%;
 		max-width: 34rem;
+		justify-content: flex-start;
+		margin-bottom: 0.625rem;
+		background: var(--papier);
+		text-align: left;
+	}
+	@media (max-width: 20.5rem) {
+		.premier {
+			position: static;
+		}
 	}
 	.ordre {
 		max-width: 34rem;

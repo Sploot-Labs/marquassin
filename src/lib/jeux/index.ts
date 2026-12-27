@@ -13,6 +13,7 @@ export interface EntreeCatalogue {
 	manches: number | null;
 }
 export { catalogue };
+export { chercher, normaliser } from './recherche.ts';
 
 /* Un fichier par jeu, téléchargé à la première ouverture. */
 const fichiers = import.meta.glob<Feuille>('./*.json', { import: 'default' });
@@ -29,13 +30,4 @@ export function entree(f: Feuille): EntreeCatalogue {
 /** Les parties commencées avant les ambiances prennent celle du jeu au catalogue. */
 export function ambianceDe(f: Pick<Feuille, 'id' | 'ambiance'>): string {
 	return f.ambiance ?? catalogue.find((j) => j.id === f.id)?.ambiance ?? 'table';
-}
-
-export function normaliser(texte: string): string {
-	return texte
-		.normalize('NFD')
-		.replace(/\p{Diacritic}/gu, '')
-		.replace(/[^a-z0-9]+/gi, ' ')
-		.trim()
-		.toLowerCase();
 }

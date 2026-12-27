@@ -269,7 +269,7 @@
 		{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 	</section>
 	<details>
-		<summary>Plus</summary>
+		<summary>Plus d'options</summary>
 		<div class="pile">
 			{#if app.compte}
 				{#if joueur.partage.type === 'groupe'}<p>{nomPartage(joueur.partage)}.</p>{/if}

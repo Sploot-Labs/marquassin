@@ -110,7 +110,7 @@ function servir(req: IncomingMessage, res: ServerResponse, voie: string) {
 	if (image && fichier(join(visuels, image))) cible = join(visuels, image);
 	if (voie.endsWith('/')) cible = join(cible, 'index.html');
 	else if (!fichier(cible) && fichier(join(cible, 'index.html')))
-		return void res.writeHead(308, { ...COMMUNS, Location: `${prefixe}${voie}/` }).end();
+		return void res.writeHead(308, { ...COMMUNS, Location: `${prefixe}${voie}/${/\?.*/.exec(req.url ?? '')?.[0] ?? ''}` }).end();
 	if (!fichier(cible)) {
 		statut = 404;
 		cible = join(site, '404.html');

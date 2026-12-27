@@ -114,6 +114,8 @@ test('ma sœur, maman et moi : un lien, puis chaque partie arrive toute seule', 
 	/* Rejouer depuis la partie de Léa : elle est à Julien, avec ses joueurs. */
 	await julien.goto(partie);
 	await julien.getByRole('button', { name: /^Terminer|Terminer la partie maintenant/ }).first().click();
+	/* Maman n'a pas marqué : la page le rappelle avant le résultat. */
+	await julien.getByRole('button', { name: 'Voir le résultat quand même' }).click();
 	await julien.getByRole('button', { name: 'Rejouer' }).click();
 	await expect(julien).not.toHaveURL(partie);
 	await marquer(julien, 1);
@@ -156,7 +158,7 @@ test('un identifiant dicté, une demande, puis la fin du partage', async ({ page
 	await expect(bob.getByRole('button', { name: 'Fiche de Bob' })).toContainText('1 victoire sur 1 partie');
 
 	await bob.getByRole('button', { name: 'Fiche de Ana' }).click();
-	await bob.getByText('Plus', { exact: true }).click();
+	await bob.getByText("Plus d'options").click();
 	await bob.getByRole('button', { name: 'Ne plus partager' }).click();
 	await bob.getByRole('button', { name: 'Arrêter', exact: true }).click();
 	await expect(bob.getByRole('heading', { name: 'Qui est-ce ?' })).toBeVisible();
@@ -222,7 +224,7 @@ test('une famille : je dis qui je suis, et chaque personne garde une seule carte
 
 	/* « C'est moi » se défait, et se retrouve depuis la fiche. */
 	await julien.getByRole('button', { name: 'Fiche de Julien' }).click();
-	await julien.getByText('Plus', { exact: true }).click();
+	await julien.getByText("Plus d'options").click();
 	await julien.getByRole('button', { name: "Ce n'est pas moi" }).click();
 	await julien.getByRole('radio', { name: "C'est moi" }).check();
 	await image(julien, 'fiche');

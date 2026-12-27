@@ -40,7 +40,8 @@ export { local };
 
 class App {
 	theme = $state<Theme>('auto');
-	ecranAllume = $state(false);
+	/** La feuille reste sur la table : l'écran s'éteindrait entre deux tours. */
+	ecranAllume = $state(true);
 	/** Un symbole double la couleur de chaque joueur. */
 	daltonien = $state(false);
 	favoris = $state.raw<string[]>([]);
@@ -60,7 +61,7 @@ class App {
 		this.#depot ??= ouvrirDepot().then(
 			async (d) => {
 				await reprendreSecours(d);
-				this.ecranAllume = (await d.reglage<boolean>('ecranAllume')) ?? false;
+				this.ecranAllume = (await d.reglage<boolean>('ecranAllume')) ?? true;
 				this.daltonien = (await d.reglage<boolean>('daltonien')) ?? false;
 				this.favoris = (await d.reglage<string[]>('favoris')) ?? [];
 				this.compte = (await d.reglage<Compte>('compte')) ?? null;

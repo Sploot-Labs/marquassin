@@ -1,4 +1,4 @@
-import { calculer, type ResultatParticipant } from './calcul.ts';
+import { aucunPoint, calculer, type ResultatParticipant } from './calcul.ts';
 import type { Partie, Sens } from './types.ts';
 
 export interface LigneJoueur {
@@ -87,14 +87,17 @@ export function meilleur(a: number, b: number, sens: Sens): boolean {
 }
 
 export function statistiques(parties: Partie[]): Statistiques {
-	const finies = parties.filter((p) => p.statut === 'terminee' && !p.supprimeLe);
+	const finies = parties
+		.filter((p) => p.statut === 'terminee' && !p.supprimeLe)
+		.map((partie) => ({ partie, resultats: calculer(partie) }))
+		.filter((x) => !aucunPoint(x.resultats));
 	const joueurs = new Map<string, LigneJoueur & { somme: number; vuLe: number }>();
 	const jeux = new Map<string, LigneJeu & { somme: number; scores: number }>();
 
-	for (const partie of finies) {
+	for (const { partie, resultats } of finies) {
 		const { feuille } = partie;
 		const le = partie.termineeLe ?? partie.modifieLe;
-		const { classement } = calculer(partie);
+		const { classement } = resultats;
 		const jeu = jeux.get(feuille.id) ?? {
 			id: feuille.id,
 			nom: feuille.nom,
