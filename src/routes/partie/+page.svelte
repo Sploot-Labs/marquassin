@@ -610,8 +610,7 @@
 	.ratelier button[aria-current] {
 		background: var(--joueur);
 		color: #fff;
-		--jeton-fond: #fff;
-		--jeton-encre: var(--joueur);
+		--jeton-fond: transparent;
 	}
 	/* Le texte du bouton s'aligne sur celui des plaques. */
 	.saisie .btn.nu {

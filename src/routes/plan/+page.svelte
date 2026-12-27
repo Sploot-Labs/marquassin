@@ -4,14 +4,14 @@
 		['/', 'Jouer', 'parties en cours et bibliothèque de jeux'],
 		['/historique', 'Historique', 'toutes les parties'],
 		['/statistiques', 'Statistiques', 'records et classement'],
-		['/joueurs', 'Joueurs', 'noms, couleurs et symboles'],
+		['/joueurs', 'Joueurs', 'noms, couleurs et avatars'],
 		['/feuilles', 'Mes feuilles', 'vos propres décomptes'],
 		['/feuilles/creer', 'Créer une feuille', 'sans code'],
 		['/demander', 'Demander un jeu', 'quand il manque à la bibliothèque'],
 		['/imprimer', 'Imprimer', 'feuilles vierges à la taille de la boîte, en A4 ou en A5'],
 		['/reglages', 'Réglages', 'thème, export et import'],
 		['/compte', 'Compte', 'synchronisation facultative'],
-		['/groupes', 'Groupes', 'classements en famille'],
+		['/groupes', 'Famille et amis', 'groupes et classements'],
 		['/confidentialite', 'Confidentialité', 'ce qui est enregistré, et où'],
 		['/accessibilite', 'Accessibilité', 'déclaration et contact']
 	] as const;

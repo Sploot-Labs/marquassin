@@ -414,7 +414,7 @@ details.papier[open] {
 [data-teinte='noir'] { --t: #22262b; --t-encre: #fff; }
 [data-teinte='blanc'] { --t: #ece7dc; --t-encre: #26231d; }
 
-/* Couleurs des joueurs : toujours doublées d'un symbole et du nom. */
+/* Couleurs des joueurs : toujours doublées du nom et d'un animal, d'un symbole en mode daltonien. */
 [data-couleur='rouge'] { --joueur: #b3261e; }
 [data-couleur='orange'] { --joueur: #a84b00; }
 [data-couleur='jaune'] { --joueur: #7a6000; }

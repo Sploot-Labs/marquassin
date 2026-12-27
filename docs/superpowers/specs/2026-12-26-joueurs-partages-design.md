@@ -154,3 +154,15 @@ Ajout du 27 décembre 2026, après usage : les groupes et les liens s'ignoraient
 - Deux cartes se réunissent sans modifier aucune partie, donc elles se séparent aussi. Un même nom est signalé, jamais réuni sans accord.
 - Toute la liste est proposée dans une partie de groupe. Un joueur qui n'y était pas y entre, pour la même personne.
 - Un membre qui ne connaît une personne que par le groupe ne voit que ses parties du groupe.
+
+## Une seule question
+
+Ajout du 27 décembre 2026, après usage : relier un joueur demandait trop de décisions. Maquette validée par le demandeur le même jour.
+
+La fiche d'un joueur pose une question, « Qui est-ce ? », avec trois réponses : un proche, c'est moi, un joueur sans compte. Inviter un proche ouvre le partage du téléphone, ou montre un code à scanner. Son identifiant à dicter reste possible, au second plan. Les joueurs qui ont déjà joué avec cette personne sont proposés d'office au partage.
+
+Accepter tient en un bouton. Les prénoms identiques sont associés, « corriger » montre qui est qui, et l'écran dit toujours ce que chacun verra de l'autre.
+
+Les familles et groupes d'amis se trouvent dans la page Joueurs. Réunir, séparer, arrêter le partage et supprimer sont sous « Plus ».
+
+Les joueurs portent un animal parmi 36. Le champ `symbole` des fiches ne change pas de nom : ses douze anciennes valeurs se lisent comme douze animaux, donc aucune fiche n'est réécrite. Le mode daltonien, éteint au départ, ajoute à chaque couleur un symbole qui lui est propre.

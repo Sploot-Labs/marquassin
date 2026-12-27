@@ -2,6 +2,8 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { app, messages, type Theme } from '#lib/etat/app.svelte.ts';
+	import Jeton from '#lib/composants/Jeton.svelte';
+	import { RANGS_AVATARS } from '#lib/etat/avatars.ts';
 	import Installer from '#lib/composants/Installer.svelte';
 	import { telecharger } from '#lib/etat/outils.ts';
 	import type { Bilan } from '#lib/stockage/echange.ts';
@@ -67,6 +69,11 @@
 			<input type="checkbox" checked={app.ecranAllume} disabled={!veille} onchange={(e) => app.regler('ecranAllume', e.currentTarget.checked)} />
 			<span>Garder l'écran allumé pendant une partie{#if !veille}. Ce navigateur ne le permet pas : allongez la mise en veille dans les réglages du téléphone.{/if}</span>
 		</label>
+		<label class="coche">
+			<input type="checkbox" checked={app.daltonien} onchange={(e) => app.regler('daltonien', e.currentTarget.checked)} />
+			<span>Mode daltonien : un symbole s'ajoute à la couleur de chaque joueur</span>
+		</label>
+		{#if app.daltonien}<div class="rang" aria-hidden="true">{#each ['rouge', 'bleu', 'vert', 'orange', 'violet'] as c, i (c)}<Jeton couleur={c} symbole={RANGS_AVATARS[i]!} grand />{/each}</div>{/if}
 	</section>
 
 	<Installer fixe />
@@ -96,11 +103,11 @@
 	</section>
 
 	<section class="papier pile serre" aria-labelledby="plus">
-		<h2 id="plus">Compte et groupes</h2>
+		<h2 id="plus">Compte et proches</h2>
 		<p>{app.compte ? `Connecté en tant que ${app.compte.nom}.` : 'Un compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille.'}</p>
 		<div class="rang">
 			<a class="btn" href={resolve('/compte')}>{app.compte ? 'Mon compte' : 'Créer un compte ou se connecter'}</a>
-			{#if app.compte}<a class="btn" href={resolve('/groupes')}>Mes groupes</a>{/if}
+			{#if app.compte}<a class="btn" href={resolve('/joueurs')}>Mes joueurs</a>{/if}
 		</div>
 	</section>
 </div>

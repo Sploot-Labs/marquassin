@@ -1,7 +1,9 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { app, ecouterDocuments, messages, type Liens } from '#lib/etat/app.svelte.ts';
-	import { apparence, copier, COULEURS, ecrireDate, nomPartage, NOMS_SYMBOLES, SYMBOLES } from '#lib/etat/outils.ts';
+	import { apparence, COULEURS, ecrireDate, nomPartage } from '#lib/etat/outils.ts';
+	import { AVATARS, avatarDe, RANGS_AVATARS, SYMBOLE_DE } from '#lib/etat/avatars.ts';
 	import { cartes, cleCouple, doublon, lireBilans, listerParties, reunir } from '#lib/etat/liens.ts';
 	import { direErreur } from '#lib/etat/api.ts';
 	import { nouvelId } from '#lib/moteur/partie.ts';
@@ -24,6 +26,27 @@
 	let ouvert = $state(false);
 	let erreur = $state('');
 	let confirmer = $state(false);
+	/** Ce que montre le dialogue : la fiche, l'invitation, ou le nom et l'avatar. */
+	let vue = $state<'fiche' | 'inviter' | 'modifier'>('fiche');
+	let ecran = $state<HTMLElement>();
+	async function aller(v: typeof vue) {
+		vue = v;
+		await tick();
+		ecran?.focus();
+	}
+	/** Invitations parties de cet appareil, jusqu'à leur expiration. */
+	let invites = $state.raw<Record<string, number>>({});
+	async function noterInvite(id: string) {
+		invites = { ...invites, [id]: Date.now() + 7 * 86_400_000 };
+		await (await app.depot()).regler('invites', invites);
+	}
+	/** Mes familles et groupes, avec la carte de chacun. */
+	const familles = $derived(
+		app.groupes.map((g) => {
+			const ids = new Set((joueurs ?? []).filter((x) => x.partage.type === 'groupe' && x.partage.id === g.id).map((x) => app.liens?.alias[x.id] ?? x.id));
+			return { ...g, joueurs: (joueurs ?? []).filter((x) => ids.has(x.id)) };
+		})
+	);
 
 	const charger = async () => {
 		const depot = await app.depot();
@@ -70,8 +93,9 @@
 	function etatPartage(j: Joueur): string {
 		const f = app.liens?.fiches[j.id];
 		if (app.liens?.moi === j.id) return "C'est vous";
-		if (app.liens?.proches.some((p) => p.id === f?.compte)) return 'Relié à son compte';
-		if (f?.avec.length) return `Partagé avec ${enumerer(f.avec)}`;
+		if (app.liens?.proches.some((p) => p.id === f?.compte)) return 'Relié';
+		if (f?.avec.length) return `Avec ${enumerer(f.avec)}`;
+		if (app.liens && !f?.compte && (invites[j.id] ?? 0) > Date.now()) return 'Invitation envoyée';
 		return j.partage.type === 'groupe' ? nomPartage(j.partage) : '';
 	}
 	$effect(() => {
@@ -81,13 +105,17 @@
 		void charger().catch(console.error);
 	});
 	onMount(() => {
-		void app.depot().then(async (d) => (refus = (await d.reglage<string[]>('distincts')) ?? []));
+		void app.depot().then(async (d) => {
+			refus = (await d.reglage<string[]>('distincts')) ?? [];
+			invites = (await d.reglage<Record<string, number>>('invites')) ?? {};
+		});
 		return ecouterDocuments((t) => (t === 'joueur' || t === 'partie') && void charger());
 	});
 	function ouvrir(j: Joueur | null) {
-		edition = { joueur: j, nom: j?.nom ?? '', ...(j ? { couleur: j.couleur, symbole: j.symbole } : apparence(joueurs ?? [])) };
+		edition = { joueur: j, nom: j?.nom ?? '', ...(j ? { couleur: j.couleur, symbole: avatarDe(j.symbole) } : apparence(joueurs ?? [])) };
 		erreur = '';
 		confirmer = false;
+		vue = j ? 'fiche' : 'modifier';
 		ouvert = true;
 	}
 	async function garder(e: SubmitEvent) {
@@ -105,7 +133,9 @@
 			: { id: nouvelId(), nom, couleur, symbole, partage: app.compte ? { type: 'compte', id: app.compte.id } : { type: 'appareil' }, creeLe: t, modifieLe: t };
 		await (await app.depot()).enregistrer('joueur', doc);
 		await charger();
-		ouvert = false;
+		if (!joueur) return void (ouvert = false);
+		edition = { joueur: doc, nom, couleur, symbole };
+		await aller('fiche');
 	}
 	async function supprimer() {
 		if (!edition?.joueur) return;
@@ -144,9 +174,8 @@
 			{const b = $derived(bilans.get(j.id))}
 			<li>
 				<button class="carte" type="button" data-couleur={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => ouvrir(j)}>
-					<span class="filigrane"><Icone nom={j.symbole} taille={7} /></span>
 					<Jeton {...j} grand />
-					<span id="m-{j.id}" hidden>Modifier</span>
+					<span id="m-{j.id}" hidden>Fiche de</span>
 					<strong id="n-{j.id}">{j.nom}</strong>
 					<small id="b-{j.id}">
 						{#if b?.parties}{b.victoires} victoire{b.victoires > 1 ? 's' : ''} sur {b.parties} partie{b.parties > 1 ? 's' : ''}{:else}Aucune partie terminée{/if}
@@ -157,9 +186,18 @@
 		{/each}
 	</ul>
 	<div><button class="btn principal" type="button" onclick={() => ouvrir(null)}><Icone nom="plus" />Ajouter un joueur</button></div>
-	{#if app.liens}
-		<p>Votre identifiant, à donner à un proche pour qu'il vous relie : <strong class="identifiant">{app.liens.identifiant}</strong></p>
-		<div><button class="btn" type="button" onclick={() => copier(app.liens!.identifiant, 'Identifiant copié.', "Copie refusée. Recopiez l'identifiant à la main.")}>Copier mon identifiant</button></div>
+	{#if app.compte && joueurs}
+		<section class="pile serre" aria-labelledby="familles">
+			<h2 id="familles">Famille et amis</h2>
+			{#each familles as g (g.id)}
+				<div class="papier pile serre">
+					<h3>{g.nom}</h3>
+					{#if g.joueurs.length}<div class="rang visages" role="img" aria-label={enumerer(g.joueurs.map((x) => x.nom))}>{#each g.joueurs as x (x.id)}<Jeton {...x} grand />{/each}</div>{/if}
+					<div><a class="btn" href="{resolve('/groupes')}?id={g.id}" aria-label="Voir le classement de {g.nom}">Voir le classement</a></div>
+				</div>
+			{:else}<p>Un groupe réunit une famille ou des amis : mêmes joueurs, mêmes parties, un seul classement.</p>{/each}
+			<div><a class="btn" href="{resolve('/groupes')}#creer">{familles.length ? 'Créer ou rejoindre un autre groupe' : 'Créer ou rejoindre un groupe'}</a></div>
+		</section>
 	{/if}
 </div>
 
@@ -167,61 +205,79 @@
 	{#if demande}<Accepter demande={{ id: demande.id }} fini={() => (reponse = false)} />{/if}
 </Dialogue>
 
-<Dialogue titre={edition?.joueur ? `Modifier ${edition.joueur.nom}` : 'Nouveau joueur'} bind:ouvert>
+<Dialogue titre={!edition?.joueur ? 'Nouveau joueur' : vue === 'inviter' ? `Inviter ${edition.joueur.nom}` : vue === 'modifier' ? 'Nom et avatar' : edition.joueur.nom} bind:ouvert>
 	{#if edition}
-		{#if edition.joueur}{#key edition.joueur.id}<Relier joueur={edition.joueur} joueurs={joueurs ?? []} fini={() => (ouvert = false)} />{/key}{/if}
-		<form class="pile" onsubmit={garder} novalidate>
-			<div class="carte apercu" data-couleur={edition.couleur}>
-				<span class="filigrane"><Icone nom={edition.symbole} taille={7} /></span>
-				<Jeton couleur={edition.couleur} symbole={edition.symbole} grand /><strong>{edition.nom || 'Joueur'}</strong>
-			</div>
-			<div class="champ">
-				<label for="nom">Nom</label>
-				<input id="nom" bind:value={edition.nom} maxlength="40" autocomplete="off" aria-invalid={erreur ? 'true' : undefined} aria-describedby={erreur ? 'e-nom' : undefined} />
-				{#if erreur}<p class="erreur" id="e-nom" role="alert">{erreur}</p>{/if}
-			</div>
-			<fieldset>
-				<legend><strong>Couleur</strong></legend>
-				<div class="choix couleurs">
-					{#each COULEURS as c (c)}
-						<label class="bascule" data-couleur={c}><input type="radio" name="couleur" value={c} bind:group={edition.couleur} /><span><i></i>{c}</span></label>
-					{/each}
+		<div class="pile" bind:this={ecran} tabindex="-1">
+			{#if edition.joueur && vue !== 'fiche'}<div><button class="btn" type="button" onclick={() => aller('fiche')}>Retour</button></div>{/if}
+			{#if vue !== 'inviter'}
+				{const b = $derived(edition.joueur && bilans.get(edition.joueur.id))}
+				<div class="visage">
+					<Jeton couleur={edition.couleur} symbole={edition.symbole} grand />
+					{#if vue === 'modifier'}<strong>{edition.nom || 'Joueur'}</strong>
+					{:else}
+						<p>{#if b?.parties}{b.victoires} victoire{b.victoires > 1 ? 's' : ''} sur {b.parties} partie{b.parties > 1 ? 's' : ''}{:else}Aucune partie terminée{/if}</p>
+						<button class="btn" type="button" onclick={() => aller('modifier')}>Changer le nom ou l'avatar</button>
+					{/if}
 				</div>
-			</fieldset>
-			<fieldset>
-				<legend><strong>Symbole</strong></legend>
-				<div class="choix symboles" data-couleur={edition.couleur}>
-					{#each SYMBOLES as s (s)}
-						<label class="bascule"><input type="radio" name="symbole" value={s} aria-label={NOMS_SYMBOLES[s] ?? s} bind:group={edition.symbole} /><span><Icone nom={s} taille={1.6} /></span></label>
-					{/each}
-				</div>
-			</fieldset>
-			<button class="btn principal" type="submit">Enregistrer</button>
-			{#if edition.joueur}
-				{#if confirmer}
-					<div class="pile serre" role="alert">
-						<p>Supprimer {edition.joueur.nom} de la liste ? Ses parties passées gardent son nom.{app.liens?.fiches[edition.joueur.id] ? ' Son partage s\'arrête aussi.' : ''}</p>
-						<div class="rang">
-							<button class="btn" type="button" onclick={() => (confirmer = false)}>Garder</button>
-							<button class="btn danger" type="button" onclick={supprimer}>Supprimer définitivement</button>
-						</div>
+			{/if}
+			{#if edition.joueur && vue !== 'modifier'}
+				{const j = $derived(edition.joueur)}
+				{#key j.id}
+					<Relier joueur={j} joueurs={joueurs ?? []} {parties} inviter={vue === 'inviter'} {aller} invite={() => void noterInvite(j.id)} fini={() => (ouvert = false)}>
+						{#if confirmer}
+							<div class="pile serre" role="alert">
+								<p>Supprimer {j.nom} de la liste ? Ses parties passées gardent son nom.{app.liens?.fiches[j.id] ? ' Son partage s\'arrête aussi.' : ''}</p>
+								<div class="rang">
+									<button class="btn" type="button" onclick={() => (confirmer = false)}>Garder</button>
+									<button class="btn danger" type="button" onclick={supprimer}>Supprimer définitivement</button>
+								</div>
+							</div>
+						{:else}<div><button class="btn danger" type="button" onclick={() => (confirmer = true)}>Supprimer ce joueur</button></div>{/if}
+					</Relier>
+				{/key}
+			{/if}
+			{#if vue === 'modifier'}
+				<form class="pile" onsubmit={garder} novalidate>
+					<div class="champ">
+						<label for="nom">Nom</label>
+						<input id="nom" bind:value={edition.nom} maxlength="40" autocomplete="off" aria-invalid={erreur ? 'true' : undefined} aria-describedby={erreur ? 'e-nom' : undefined} />
+						{#if erreur}<p class="erreur" id="e-nom" role="alert">{erreur}</p>{/if}
 					</div>
-				{:else}<button class="btn danger" type="button" onclick={() => (confirmer = true)}>Supprimer ce joueur</button>{/if}
+					<fieldset>
+						<legend><strong>Couleur</strong></legend>
+						<div class="choix couleurs">
+							{#each COULEURS as c (c)}
+								<label class="bascule" data-couleur={c}><input type="radio" name="couleur" value={c} bind:group={edition.couleur} /><span><i>{#if app.daltonien}<Icone nom={SYMBOLE_DE[c] ?? 'rond'} taille={1} />{/if}</i>{c}</span></label>
+							{/each}
+						</div>
+					</fieldset>
+					<fieldset>
+						<legend><strong>Animal</strong></legend>
+						<div class="choix animaux" data-couleur={edition.couleur}>
+							{#each RANGS_AVATARS as a (a)}
+								<label class="bascule"><input type="radio" name="animal" value={a} aria-label={AVATARS[a]} bind:group={edition.symbole} /><span><Jeton couleur={edition.couleur} symbole={a} grand /></span></label>
+							{/each}
+						</div>
+					</fieldset>
+					<button class="btn principal" type="submit">Enregistrer</button>
+				</form>
 			{/if}
-		</form>
-		{#if edition.joueur}
-			{const b = $derived(bilans.get(edition.joueur.id))}
-			{#if b?.parties}
-				<section class="pile serre" aria-labelledby="ses-jeux">
-					<h3 id="ses-jeux">Ses jeux</h3>
-					<ul class="pile serre">
-						{#each b.jeux as x (x.id)}
-							<li><strong>{x.nom}</strong><br />{x.victoires} victoire{x.victoires > 1 ? 's' : ''} sur {x.parties} partie{x.parties > 1 ? 's' : ''}{#if x.record}, record {ecrireNombre(x.record.score)} le {ecrireDate(x.record.le)}{/if}</li>
-						{/each}
-					</ul>
-				</section>
+			{#if vue === 'fiche'}
+				{#if edition.joueur}
+					{const b = $derived(bilans.get(edition.joueur.id))}
+					{#if b?.parties}
+						<section class="pile serre" aria-labelledby="ses-jeux">
+							<h3 id="ses-jeux">Ses jeux</h3>
+							<ul class="pile serre">
+								{#each b.jeux as x (x.id)}
+									<li><strong>{x.nom}</strong><br />{x.victoires} victoire{x.victoires > 1 ? 's' : ''} sur {x.parties} partie{x.parties > 1 ? 's' : ''}{#if x.record}, record {ecrireNombre(x.record.score)} le {ecrireDate(x.record.le)}{/if}</li>
+								{/each}
+							</ul>
+						</section>
+					{/if}
+				{/if}
 			{/if}
-		{/if}
+		</div>
 	{/if}
 </Dialogue>
 
@@ -229,9 +285,20 @@
 	.demande {
 		justify-content: space-between;
 	}
-	.identifiant {
-		overflow-wrap: anywhere;
-		user-select: all;
+	.visages {
+		gap: 0.4rem;
+	}
+	.visage {
+		display: grid;
+		justify-items: center;
+		gap: 0.5rem;
+		text-align: center;
+	}
+	.visage :global(.jeton) {
+		font-size: 3rem;
+	}
+	[tabindex='-1']:focus {
+		outline: none;
 	}
 	.liste {
 		display: grid;
@@ -241,13 +308,13 @@
 	.liste li {
 		display: grid;
 	}
-	/* Une carte à la couleur du joueur, son symbole en grand derrière. */
+	/* Une carte à la couleur du joueur, son animal en grand. */
 	.carte {
 		position: relative;
 		isolation: isolate;
 		overflow: hidden;
 		display: grid;
-		justify-items: start;
+		justify-items: center;
 		align-content: start;
 		gap: 0.15rem;
 		width: 100%;
@@ -257,16 +324,15 @@
 		border-radius: var(--r2);
 		background: var(--joueur);
 		color: #fff;
-		text-align: left;
+		text-align: center;
 		overflow-wrap: anywhere;
 		hyphens: auto;
 		hyphenate-limit-chars: 13 4 4;
-		--jeton-fond: #fff;
-		--jeton-encre: var(--joueur);
+		--jeton-fond: transparent;
 	}
 	.carte strong {
 		margin-top: auto;
-		padding-top: 1rem;
+		padding-top: 0.25rem;
 		font-size: 1.25rem;
 		font-weight: 780;
 		letter-spacing: -0.01em;
@@ -285,24 +351,26 @@
 		font-size: 0.875rem;
 		line-height: 1.3;
 	}
-	.filigrane {
-		position: absolute;
-		right: -1.5rem;
-		top: -1.25rem;
-		z-index: -1;
-		color: rgb(0 0 0 / 0.16);
-		rotate: 12deg;
-	}
-	.apercu {
-		min-height: 0;
+	.carte :global(.jeton) {
+		font-size: 2.5rem;
 	}
 	.choix {
 		display: grid;
 		gap: 0.375rem;
 		grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
 	}
-	.symboles {
-		grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+	.animaux {
+		grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+	}
+	/* Le symbole dit la couleur, la même pour les 36. */
+	.animaux :global(.signe) {
+		display: none;
+	}
+	.animaux .bascule > span {
+		padding: 0.2rem;
+		border-radius: 50%;
+		justify-self: center;
+		--jeton-fond: transparent;
 	}
 	.couleurs .bascule > span {
 		flex-direction: column;
@@ -316,6 +384,9 @@
 		color: #fff;
 	}
 	i {
+		display: grid;
+		place-items: center;
+		color: #fff;
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: 50%;
@@ -323,6 +394,7 @@
 	}
 	input:checked + span i {
 		background: #fff;
+		color: var(--joueur);
 	}
 	legend {
 		padding-bottom: 0.35rem;

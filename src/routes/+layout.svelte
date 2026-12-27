@@ -109,7 +109,6 @@
 				<li><a href={resolve('/feuilles')}>Créer une feuille</a></li>
 				<li><a href={resolve('/imprimer')}>Imprimer</a></li>
 				<li><a href={resolve('/compte')}>Compte</a></li>
-				<li><a href={resolve('/groupes')}>Groupes</a></li>
 				<li><a href={resolve('/plan')}>Plan du site</a></li>
 				<li><a href={resolve('/confidentialite')}>Confidentialité</a></li>
 				<li><a href={resolve('/accessibilite')}>Accessibilité</a></li>

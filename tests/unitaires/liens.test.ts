@@ -154,7 +154,7 @@ describe('relier et partager', () => {
 		await joueurs(LEA, 'l-Lea', 'l-Julien');
 		const code = await inviter(JULIEN, 'j-Julien', 'j-Lea', ['j-Maman']);
 		expect((await appel(JULIEN, 'POST', '/liens/lire', { code })).corps.message).toMatch(/propre invitation/);
-		expect((await appel(LEA, 'POST', '/liens/lire', { code: code.toLowerCase() })).corps).toMatchObject({ de: 'Julien', cible: 'Lea', joueurs: [{ nom: 'Maman' }], aussi: [], moi: null });
+		expect((await appel(LEA, 'POST', '/liens/lire', { code: code.toLowerCase() })).corps).toMatchObject({ de: 'Julien', cible: 'Lea', joueurs: [{ nom: 'Maman' }], aussi: [], moi: null, visages: [{ nom: 'Julien', couleur: 'rouge' }, { nom: 'Lea' }] });
 		const choix = { code, de: 'l-Julien', moi: 'l-Lea' };
 		expect((await appel(LEA, 'POST', '/liens/accepter', { ...choix, moi: 'l-Julien' })).statut).toBe(400);
 		expect((await appel(LEA, 'POST', '/liens/accepter', choix)).statut).toBe(200);

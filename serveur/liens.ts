@@ -542,6 +542,8 @@ export function creerLiens(o: Outils) {
 			de: nomDe(p.de),
 			/* Le nom sous lequel cette personne figure dans la liste de l'autre. */
 			cible: p.cible ? montrer(p.cible).nom : null,
+			/* Leurs avatars dans la liste de l'autre, pour se reconnaître d'un coup d'œil. */
+			visages: [moiDans(p.de), p.cible].map((x) => (x && lireJoueur(p.de, x) ? montrer(x) : null)),
 			joueurs: vivants.map(montrer),
 			aussi: autresGardiens(p, c).map((x) => x.nom),
 			moi: moiDans(c)

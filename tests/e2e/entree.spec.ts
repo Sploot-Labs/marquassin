@@ -11,6 +11,8 @@ async function cle(page: Page) {
 	});
 }
 async function verifier(page: Page) {
+	/* Un message en plein fondu fausserait le contraste. */
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await sansDebordement(page);
 	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 }

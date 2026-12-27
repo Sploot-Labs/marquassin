@@ -72,6 +72,7 @@
 		if (!app.compte) return;
 		if (recu) await lire();
 		else await ouvrir(page.url.searchParams.get('id') ?? app.groupes[0]?.id ?? '');
+		if (location.hash === '#creer') document.getElementById('creer')?.scrollIntoView();
 	});
 	const creer = (e: SubmitEvent) => {
 		e.preventDefault();
@@ -166,9 +167,10 @@
 		});
 </script>
 
-<svelte:head><title>{detail ? `Groupe ${detail.groupe.nom}` : 'Groupes'}, Marquassin</title></svelte:head>
+<svelte:head><title>{detail ? `Groupe ${detail.groupe.nom}` : 'Famille et amis'}, Marquassin</title></svelte:head>
 <div class="pile ecran large">
-	<h1>Groupes</h1>
+	<div><a class="btn" href={resolve('/joueurs')}>Mes joueurs</a></div>
+	<h1>Famille et amis</h1>
 	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 
 	{#if pret && !app.compte}
@@ -224,6 +226,29 @@
 				{/if}
 			</section>
 
+			<section class="papier pile serre" aria-labelledby="me">
+				<h3 id="me">Membres</h3>
+				<ul class="pile serre">
+					{#each d.membres as m (m.id)}
+						<li class="rang entre"><span>{m.nom}{m.role === 'admin' ? ', responsable' : ''}</span>
+							{#if admin && m.id !== app.compte?.id}
+								{#if confirmer === m.id}<button class="btn danger" type="button" onclick={() => exclure(m.id)}>Confirmer le retrait de {m.nom}</button>
+								{:else}<button class="btn" type="button" aria-label="Retirer {m.nom} du groupe" onclick={() => (confirmer = m.id)}>Retirer</button>{/if}
+							{/if}
+						</li>
+					{/each}
+				</ul>
+				{#if admin}<div><button class="btn" type="button" onclick={() => inviter('membre')}>Inviter quelqu'un</button></div>{/if}
+			</section>
+
+			{#if invitation}
+				<section class="papier pile serre" role="alert">
+					<h3>{invitation.usage === 'ligue' ? 'Code pour une autre famille' : `Code pour rejoindre ${d.groupe.nom}`}</h3>
+					<p class="code">{invitation.code}</p>
+					<p>Valable 7 jours. Quiconque l'a peut {invitation.usage === 'ligue' ? 'se comparer à votre groupe' : 'rejoindre le groupe et voir ses parties'}.</p>
+					<div><button class="btn principal" type="button" onclick={partager}>Partager le lien</button></div>
+				</section>
+			{/if}
 			<section class="papier pile serre" aria-labelledby="jo">
 				<h3 id="jo">Joueurs du groupe</h3>
 				<p class="discret">Un joueur n'a pas besoin de compte. Les enfants peuvent figurer sous un pseudonyme.</p>
@@ -249,29 +274,6 @@
 				{#if admin}<div><button class="btn" type="button" onclick={() => inviter('ligue')}>Inviter une autre famille</button></div>{/if}
 			</section>
 
-			<section class="papier pile serre" aria-labelledby="me">
-				<h3 id="me">Membres</h3>
-				<ul class="pile serre">
-					{#each d.membres as m (m.id)}
-						<li class="rang entre"><span>{m.nom}{m.role === 'admin' ? ', responsable' : ''}</span>
-							{#if admin && m.id !== app.compte?.id}
-								{#if confirmer === m.id}<button class="btn danger" type="button" onclick={() => exclure(m.id)}>Confirmer le retrait de {m.nom}</button>
-								{:else}<button class="btn" type="button" aria-label="Retirer {m.nom} du groupe" onclick={() => (confirmer = m.id)}>Retirer</button>{/if}
-							{/if}
-						</li>
-					{/each}
-				</ul>
-				{#if admin}<div><button class="btn" type="button" onclick={() => inviter('membre')}>Inviter un membre</button></div>{/if}
-			</section>
-
-			{#if invitation}
-				<section class="papier pile serre" role="alert">
-					<h3>{invitation.usage === 'ligue' ? 'Code pour une autre famille' : 'Code pour un membre'}</h3>
-					<p class="code">{invitation.code}</p>
-					<p>Valable 7 jours. Quiconque l'a peut {invitation.usage === 'ligue' ? 'se comparer à votre groupe' : 'rejoindre le groupe et voir ses parties'}.</p>
-					<div><button class="btn principal" type="button" onclick={partager}>Partager le lien</button></div>
-				</section>
-			{/if}
 			<div class="rang">
 				{#if confirmer === 'quitter'}
 					<p>{d.membres.length === 1 ? 'Vous êtes seul : le groupe et ses parties seront supprimés pour toujours.' : 'Les parties du groupe quitteront cet appareil.'}</p>
@@ -280,7 +282,7 @@
 			</div>
 		{/if}
 
-		<div class="deux">
+		<div class="deux" id="creer">
 			<form class="papier pile serre" onsubmit={creer}>
 				<h2>Créer un groupe</h2>
 				<div class="champ"><label for="nom">Nom du groupe</label><input id="nom" bind:value={nom} maxlength="40" autocomplete="off" /></div>

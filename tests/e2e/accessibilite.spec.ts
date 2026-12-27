@@ -53,7 +53,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await page.goto('statistiques/');
 		await controler(page, 'statistiques remplies');
 		await page.goto('joueurs/');
-		await page.getByRole('button', { name: 'Modifier Ana' }).click();
+		await page.getByRole('button', { name: 'Fiche de Ana' }).click();
+		await controler(page, 'fiche');
+		await page.getByRole('button', { name: "Changer le nom ou l'avatar" }).click();
 		await controler(page, 'joueur');
 		await demarrer(page, 'yahtzee', ['Ida', 'Jo']);
 		await controler(page, 'yahtzee');

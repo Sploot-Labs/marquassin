@@ -132,7 +132,7 @@
 		const membres = (l: Joueur[]) => l.map((j) => ({ id: j.id, nom: j.nom }));
 		if (f.mode === 'cooperatif')
 			return [
-				{ id: nouvelId(), nom: 'Le groupe', couleur: 'bleu', symbole: 'etoile', joueurs: membres(selection) }
+				{ id: nouvelId(), nom: 'Le groupe', couleur: 'bleu', symbole: 'marcassin', joueurs: membres(selection) }
 			];
 		if (f.mode === 'equipes') {
 			const camps: Participant[] = [];
@@ -358,8 +358,7 @@
 	.tuile input:checked + span {
 		background: var(--joueur);
 		color: #fff;
-		--jeton-fond: #fff;
-		--jeton-encre: var(--joueur);
+		--jeton-fond: transparent;
 	}
 	.nom {
 		max-width: 100%;

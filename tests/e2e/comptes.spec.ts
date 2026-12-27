@@ -80,7 +80,7 @@ test('groupe : invitation, partie commune et classement', async ({ page, context
 	await page.goto('groupes/');
 	await page.getByLabel('Nom du groupe').fill('Les Durand');
 	await page.getByRole('button', { name: 'Créer le groupe' }).click();
-	await page.getByRole('button', { name: 'Inviter un membre' }).click();
+	await page.getByRole('button', { name: "Inviter quelqu'un" }).click();
 	const code = await page.locator('.code').textContent();
 
 	await page.goto('nouvelle/?jeu=feuille-libre');
