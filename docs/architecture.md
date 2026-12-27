@@ -1,0 +1,84 @@
+# Architecture de Marquassin
+
+Une partie se joue, se calcule et s'enregistre dans le navigateur. Le serveur est facultatif : il synchronise plusieurs appareils, relie les joueurs entre comptes, partage un groupe et tient ses classements. Pour héberger ou réutiliser Marquassin, voir [integration.md](./integration.md).
+
+## Vue d'ensemble
+
+```mermaid
+flowchart TB
+  subgraph navigateur["Navigateur"]
+    ecrans["Écrans<br/>src/routes, src/lib/partie"]
+    moteur["Moteur de calcul<br/>src/lib/moteur"]
+    etat["État et synchronisation<br/>src/lib/etat"]
+    stockage["Stockage local, IndexedDB<br/>src/lib/stockage"]
+    sw["Service worker, site en cache<br/>src/service-worker"]
+  end
+  subgraph serveur["Serveur Node, facultatif"]
+    site["Site construit<br/>build"]
+    api["API de comptes<br/>serveur/api.ts"]
+    base["Base SQLite<br/>serveur/base.ts"]
+  end
+  anthropic["Anthropic, lecture des photos<br/>serveur/photo.ts"]
+  github["GitHub, demandes de jeux<br/>serveur/demandes.ts"]
+  brevo["Brevo, codes par e-mail<br/>serveur/courriel.ts"]
+  ecrans --> etat
+  etat --> moteur
+  etat <--> stockage
+  site -->|fichiers du site| sw
+  etat <-->|/api, JSON, même origine| api
+  api <--> base
+  api -->|si une clé est fournie| anthropic
+  api -->|si un jeton est fourni| github
+  api -->|si une clé est fournie| brevo
+```
+
+Sans serveur, seule la partie « Navigateur » fonctionne, à partir du site construit.
+
+## Dans le navigateur
+
+Le site est écrit avec SvelteKit et entièrement prérendu : `build` ne contient que des fichiers statiques, avec des chemins relatifs. Le même export marche à la racine d'un domaine ou dans un sous-dossier.
+
+Le moteur réunit des fonctions pures : calcul des scores, déroulement d'une partie, fusion, migrations, statistiques. Il ne connaît ni l'écran ni le réseau, et le serveur utilise le même code.
+
+Le stockage est la seule partie qui connaît IndexedDB. L'état relie les écrans, le stockage et la synchronisation.
+
+Le service worker met tout le site en cache à la première visite. Une nouvelle version attend l'accord de l'utilisateur ou la fermeture des onglets : elle ne remplace jamais une partie ouverte.
+
+## Sur le serveur
+
+Le dossier `serveur` tient en un seul processus Node, sans framework web. Il sert le site et répond sous `/api/`. Les routes sont dans `api.ts`, l'entrée par e-mail dans `acces.ts` et les joueurs reliés entre comptes dans `liens.ts`. Les données sont dans SQLite, par le module intégré à Node. La base se met à niveau seule au démarrage.
+
+Anthropic, GitHub et Brevo sont facultatifs et éteints par défaut. Rien ne part vers eux sans la clé ou le jeton correspondant.
+
+## Les feuilles de jeu
+
+Un jeu est un fichier JSON dans `src/lib/jeux`, jamais du code. Il décrit les champs à saisir, des calculs intermédiaires et le score, sous forme d'arbres d'opérations pris dans une liste fermée. Rien n'est évalué comme du code. Par exemple, le score de Pixies :
+
+```json
+"score": { "somme": ["cartes", "spirales", { "oppose": "croix" }, "points-zone"] }
+```
+
+Les types complets sont dans `src/lib/moteur/types.ts`, la validation dans `src/lib/moteur/schema.ts`.
+
+## Les données
+
+Trois types de documents circulent : `partie`, `joueur` et `feuille` (créée par l'utilisateur). Chacun porte un partage, qui dit où il vit : sur l'appareil seulement, dans un compte ou dans un groupe. Une partie rangée dans un compte se montre aussi aux comptes reliés à son auteur, s'ils y ont joué. Un document resté sur l'appareil n'est jamais envoyé par la synchronisation.
+
+La partie garde une copie de sa feuille de jeu : une mise à jour du décompte ne change pas une partie commencée. Chaque saisie porte sa date. Une case vide n'est pas un zéro.
+
+## La synchronisation
+
+1. Toute modification d'un document partagé entre dans une file d'envoi locale.
+2. Le navigateur envoie la file à `POST /api/synchro`, avec un curseur par compte et par groupe.
+3. Le serveur valide chaque document, le fusionne avec sa copie et renvoie ce qui a changé depuis le curseur.
+4. Le navigateur fusionne à son tour ce qu'il reçoit.
+
+L'échange part après une modification, au retour du réseau et toutes les 30 secondes tant que la page est visible.
+
+Deux copies d'une partie se réunissent case par case, et la saisie la plus récente l'emporte. L'ordre de synchronisation ne change pas le résultat. Pour un joueur ou une feuille, le dernier enregistrement l'emporte en entier. L'heure des appareils compte donc : le serveur refuse un document daté de plus d'un jour dans le futur.
+
+## Les comptes
+
+Un compte s'ouvre sans mot de passe : avec une clé d'accès (WebAuthn) ou, si le site envoie des courriels, avec un code à 6 chiffres reçu par e-mail. Un code de secours à usage unique sert en cas de perte. La session dure 180 jours, dans un cookie illisible par JavaScript.
+
+Toute écriture dont l'en-tête `Origin` diffère de `ORIGINE` est refusée.

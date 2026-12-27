@@ -129,7 +129,7 @@ Le serveur est un seul programme Node, avec une base SQLite dans un fichier. Les
 
 Le dossier `deploiement` contient un exemple complet avec Caddy, qui obtient le certificat. Copiez-le sur le serveur, renommez `env.exemple` en `.env`, renseignez l'adresse et la version, puis lancez `docker compose up -d`.
 
-`ORIGINE` est l'adresse publique exacte. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
+`ORIGINE` est l'adresse publique exacte, sans chemin ni barre finale : le serveur refuse de démarrer sinon. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
 
 L'entrée par e-mail est facultative. Elle envoie un code à 6 chiffres par [Brevo](https://www.brevo.com/fr/). `BREVO_CLE` est la clé d'API et `MAIL_DE` l'expéditeur, par exemple `Marquassin <contact@exemple.fr>` : les deux, ou aucune. `MAIL_LIMITE` borne les codes par jour pour tout le site, 250 par défaut. Dans Brevo, authentifiez votre domaine (DKIM et DMARC, sans retirer le SPF en place) et coupez le suivi des ouvertures et des clics. Sans ces variables, on entre avec une clé d'accès ou un code de secours. Si vous coupez l'envoi plus tard, les comptes qui n'ont qu'une adresse ne s'ouvrent plus.
 
@@ -150,6 +150,8 @@ Pousser une étiquette `vX.Y.Z` publie l'image `ghcr.io/sploot-labs/marquassin:X
 Le dossier `build` peut aussi être déposé seul sur un hébergement statique. Tout fonctionne alors, sauf les comptes et les groupes.
 
 ## Organisation
+
+[docs/architecture.md](./docs/architecture.md) décrit les composants et leurs échanges, [docs/integration.md](./docs/integration.md) explique comment héberger ou réutiliser Marquassin.
 
 `src/lib/moteur` contient des fonctions pures : calcul, partie, fusion, migrations, statistiques. `src/lib/stockage` est la seule partie qui connaît IndexedDB. `src/lib/etat` relie le tout à l'écran et à la synchronisation. `serveur` réutilise le moteur pour valider, fusionner et classer.
 
