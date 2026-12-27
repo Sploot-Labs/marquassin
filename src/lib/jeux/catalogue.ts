@@ -348,6 +348,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "ancient-knowledge",
+		"nom": "Ancient Knowledge",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"monuments",
+			"civilisation",
+			"savoir",
+			"connaissance",
+			"passé",
+			"frise",
+			"cartes",
+			"antiquité",
+			"iello",
+			"mathieu"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "andor",
 		"nom": "Andor",
 		"symbole": "tour",
@@ -368,6 +393,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "andromedas-edge",
+		"nom": "Andromeda's Edge",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"andromede",
+			"pionniers de la bordure",
+			"espace",
+			"station",
+			"vaisseaux",
+			"modules",
+			"lucky duck",
+			"cardboard alchemy",
+			"laurie"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "anno-1800",
@@ -2426,6 +2475,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "first-rat",
+		"nom": "First Rat",
+		"symbole": "lune",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"first rat",
+			"rat",
+			"rattronaute",
+			"fusée",
+			"lune",
+			"fromage",
+			"décharge",
+			"ausiello",
+			"gigli",
+			"pegasus",
+			"geronimo",
+			"tribuo"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "five-tribes",
 		"nom": "Five Tribes, Les Djinns de Naqala",
 		"symbole": "temple",
@@ -2889,6 +2965,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "iki",
+		"nom": "IKI",
+		"symbole": "temple",
+		"ambiance": "metropole",
+		"motsCles": [
+			"iki",
+			"a game of edo artisans",
+			"koota yamada",
+			"sorry we are french",
+			"gigamic",
+			"edo",
+			"japon",
+			"tokyo",
+			"artisans",
+			"nihonbashi",
+			"kobun",
+			"oyakata"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "imhotep",
 		"nom": "Imhotep, les bâtisseurs d'Égypte",
 		"symbole": "cube",
@@ -3067,6 +3170,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "khora",
+		"nom": "Khôra : L'apogée d'un empire",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"khora",
+			"rise of an empire",
+			"improvement of the polis",
+			"iello",
+			"asobition",
+			"head quarter simulation game club",
+			"grèce",
+			"cité",
+			"antiquité",
+			"gloire",
+			"drachmes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -3394,6 +3523,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "heaven-and-ale",
+		"nom": "Le Bien & Le Malt",
+		"symbole": "tonneau",
+		"ambiance": "salon",
+		"motsCles": [
+			"heaven & ale",
+			"heaven and ale",
+			"le bien et le malt",
+			"bière",
+			"brasserie",
+			"monastère",
+			"moines",
+			"abbaye",
+			"houblon",
+			"kiesling",
+			"schmidt",
+			"eggertspiele",
+			"plan b"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "the-white-castle",
 		"nom": "Le Château Blanc",
 		"symbole": "temple",
@@ -3668,6 +3825,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "tyrants-of-the-underdark",
+		"nom": "Les Tyrans de l'Ombreterre",
+		"symbole": "couronne",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"tyrants of the underdark",
+			"outreterre",
+			"drow",
+			"elfes noirs",
+			"donjons et dragons",
+			"dungeons and dragons",
+			"deckbuilding",
+			"majorité",
+			"gale force nine"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "les-voyages-de-marco-polo",
 		"nom": "Les Voyages de Marco Polo",
 		"symbole": "boussole",
@@ -3684,6 +3865,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"route de la soie",
 			"dés",
 			"chameaux"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "lets-go-to-japan",
+		"nom": "Let's Go! To Japan",
+		"symbole": "train",
+		"ambiance": "metropole",
+		"motsCles": [
+			"japon",
+			"voyage",
+			"tokyo",
+			"kyoto",
+			"itinéraire",
+			"lets go to japan",
+			"josh wood",
+			"aeg",
+			"alderac",
+			"don't panic games"
 		],
 		"joueurs": {
 			"min": 2,
@@ -5203,6 +5409,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "rise-and-fall",
+		"nom": "Rise & Fall",
+		"symbole": "montagne",
+		"ambiance": "prairie",
+		"motsCles": [
+			"rise and fall",
+			"civilisation",
+			"territoire",
+			"trophées",
+			"nomades",
+			"déclin",
+			"ludically",
+			"boelinger"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "risk-star-wars",
 		"nom": "Risk Star Wars : trilogie originale",
 		"symbole": "epee",
@@ -6628,6 +6857,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "vindication",
+		"nom": "Vindication",
+		"symbole": "hexagone",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"honneur",
+			"maîtrise",
+			"compagnons",
+			"reliques",
+			"île",
+			"orange nebula",
+			"lucky duck games",
+			"neidlinger",
+			"epoch the awakening"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

@@ -1,0 +1,294 @@
+{
+	"format": 1,
+	"id": "rise-and-fall",
+	"version": 1,
+	"nom": "Rise & Fall",
+	"motsCles": [
+		"rise and fall",
+		"civilisation",
+		"territoire",
+		"trophées",
+		"nomades",
+		"déclin",
+		"ludically",
+		"boelinger"
+	],
+	"symbole": "montagne",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "or",
+			"libelle": "Pièces d'or",
+			"aide": "Nombre de pièces d'or : 1 point par tranche de 2",
+			"section": "Économie et Trophées",
+			"type": "nombre",
+			"min": 0,
+			"max": 912
+		},
+		{
+			"id": "trophees",
+			"libelle": "Trophées",
+			"aide": "Total des points inscrits sur vos tuiles Trophée",
+			"section": "Économie et Trophées",
+			"type": "nombre",
+			"min": 0,
+			"max": 100,
+			"raccourcis": [
+				10,
+				15,
+				20,
+				25
+			]
+		},
+		{
+			"id": "nomades",
+			"libelle": "Nomades",
+			"unite": "un Nomade",
+			"aide": "1 point chacun. Mettez 0 si la carte est en Déclin ou en réserve",
+			"section": "Développement",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "navires",
+			"libelle": "Navires",
+			"unite": "un Navire",
+			"aide": "5 points chacun. Mettez 0 si la carte est en Déclin ou en réserve",
+			"section": "Développement",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "marchands",
+			"libelle": "Marchands",
+			"unite": "un Marchand",
+			"aide": "1, 4, 9, 16, 25 ou 36 points selon leur nombre. Mettez 0 si la carte est en Déclin ou en réserve",
+			"section": "Développement",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "montagnards",
+			"libelle": "Montagnards",
+			"unite": "un Montagnard",
+			"aide": "2, 5 ou 10 points selon leur nombre. Mettez 0 si la carte est en Déclin ou en réserve",
+			"section": "Développement",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "villes",
+			"libelle": "Villes",
+			"unite": "une Ville",
+			"aide": "1 point pour la première, 2 pour chaque suivante. Mettez 0 si la carte est en Déclin ou en réserve",
+			"section": "Développement",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "temples",
+			"libelle": "Temples",
+			"unite": "un Temple",
+			"aide": "5 points chacun. Mettez 0 si la carte est en Déclin ou en réserve",
+			"section": "Développement",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "plaines",
+			"libelle": "Cases de Plaine",
+			"aide": "Total des cases de vos régions dominées : 1 point par case",
+			"section": "Présence territoriale",
+			"type": "nombre",
+			"min": 0,
+			"max": 102
+		},
+		{
+			"id": "mers",
+			"libelle": "Cases de Mer",
+			"aide": "Total des cases de vos régions dominées : 2 points par case",
+			"section": "Présence territoriale",
+			"type": "nombre",
+			"min": 0,
+			"max": 165
+		},
+		{
+			"id": "forets",
+			"libelle": "Cases de Forêt",
+			"aide": "Total des cases de vos régions dominées : 3 points par case",
+			"section": "Présence territoriale",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "montagnes",
+			"libelle": "Cases de Montagne et de Glacier",
+			"aide": "Total des cases de vos régions dominées : 4 points par case. Les deux forment une même région",
+			"section": "Présence territoriale",
+			"type": "nombre",
+			"min": 0,
+			"max": 33
+		}
+	],
+	"calculs": [
+		{
+			"id": "economie",
+			"libelle": "Points d'économie",
+			"valeur": {
+				"quotient": [
+					"or",
+					2
+				]
+			}
+		},
+		{
+			"id": "developpement",
+			"libelle": "Points de développement",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "nomades",
+							"points": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5,
+								6,
+								7,
+								8
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "navires",
+							"points": [
+								0,
+								5,
+								10,
+								15,
+								20,
+								25
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "marchands",
+							"points": [
+								0,
+								1,
+								4,
+								9,
+								16,
+								25,
+								36
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "montagnards",
+							"points": [
+								0,
+								2,
+								5,
+								10
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "villes",
+							"points": [
+								0,
+								1,
+								3,
+								5,
+								7,
+								9,
+								11,
+								13,
+								15
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "temples",
+							"points": [
+								0,
+								5,
+								10,
+								15
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "presence",
+			"libelle": "Points de présence territoriale",
+			"valeur": {
+				"somme": [
+					"plaines",
+					{
+						"produit": [
+							"mers",
+							2
+						]
+					},
+					{
+						"produit": [
+							"forets",
+							3
+						]
+					},
+					{
+						"produit": [
+							"montagnes",
+							4
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"economie",
+			"trophees",
+			"developpement",
+			"presence"
+		]
+	},
+	"source": {
+		"titre": "Rise & Fall, livret de règles français, Ludically",
+		"url": "https://debacle.fr/wp-content/uploads/2024/08/JLY002-3760184940468-Rise-and-Fall-Regles.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 6 et 7. Les points par nombre de pièces sont lus sur l'image des cartes Civilisation, page 1. Le livret ne prévoit pas de départage. La dernière ligne du bloc de score, vide dans l'exemple, n'est pas expliquée."
+	},
+	"remarques": [
+		"Région : la personne qui a le plus de pièces la domine et en compte toutes les cases. En cas d'égalité, personne ne marque.",
+		"Développement : seules comptent les cartes qui ne sont ni en Déclin ni en réserve. Les pièces restées dans le Monde comptent quand même pour dominer une région.",
+		"Égalité au total : le livret ne prévoit pas de départage, la victoire est partagée."
+	]
+}

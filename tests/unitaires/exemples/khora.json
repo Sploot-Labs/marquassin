@@ -1,0 +1,113 @@
+[
+	{
+		"nom": "livret page 15 pour la gloire de A (5 de gloire, 6 connaissances majeures, 30 points). Le reste et B sont inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 42,
+					"developpements": 6,
+					"politique": 8,
+					"gloire": 5,
+					"connaissances": 6,
+					"drachmes": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 55,
+					"developpements": 0,
+					"politique": 10,
+					"gloire": 4,
+					"connaissances": 3,
+					"drachmes": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 86,
+			"B": 77
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux drachmes, gloire à 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"developpements": 5,
+					"politique": 5,
+					"gloire": 0,
+					"connaissances": 7,
+					"drachmes": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 38,
+					"developpements": 0,
+					"politique": 2,
+					"gloire": 10,
+					"connaissances": 3,
+					"drachmes": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"developpements": 4,
+					"politique": 0,
+					"gloire": 3,
+					"connaissances": 0,
+					"drachmes": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70,
+			"C": 44
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 95,
+					"developpements": 3,
+					"politique": 0,
+					"gloire": 2,
+					"connaissances": 4,
+					"drachmes": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"developpements": 8,
+					"politique": 4,
+					"gloire": 6,
+					"connaissances": 4,
+					"drachmes": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 106,
+			"B": 106
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

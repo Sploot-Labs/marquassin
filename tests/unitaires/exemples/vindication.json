@@ -1,0 +1,156 @@
+[
+	{
+		"nom": "inventé : trois personnes, la maîtrise de la connaissance à égalité n'est donnée à personne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"territoires": 4,
+					"cartes": 6,
+					"quetes": 7,
+					"conviction": 3,
+					"potentiel": 0,
+					"jetons": 2,
+					"maitrise-vision": true,
+					"maitrise-force": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 58,
+					"territoires": 2,
+					"cartes": 8,
+					"quetes": 2,
+					"conviction": 5,
+					"potentiel": 1,
+					"jetons": 1,
+					"maitrise-courage": true,
+					"maitrise-sagesse": true,
+					"maitrise-inspiration": true
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 49,
+					"territoires": 3,
+					"cartes": 0,
+					"quetes": 5,
+					"conviction": 2,
+					"potentiel": 4,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 97,
+			"B": 93,
+			"C": 60
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité aux points et en conviction, départagée par le potentiel",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"territoires": 2,
+					"cartes": 0,
+					"quetes": 0,
+					"conviction": 3,
+					"potentiel": 2,
+					"jetons": 1,
+					"maitrise-force": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"territoires": 3,
+					"cartes": 3,
+					"quetes": 2,
+					"conviction": 3,
+					"potentiel": 0,
+					"jetons": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 61,
+			"B": 61
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par les jetons de déclenchement",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"territoires": 1,
+					"cartes": 0,
+					"quetes": 0,
+					"conviction": 2,
+					"potentiel": 1,
+					"jetons": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 42,
+					"territoires": 0,
+					"cartes": 0,
+					"quetes": 0,
+					"conviction": 2,
+					"potentiel": 1,
+					"jetons": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 42
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : départage laissé vide, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"territoires": 0,
+					"cartes": 0,
+					"quetes": 0,
+					"maitrise-vision": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"territoires": 1,
+					"cartes": 3,
+					"quetes": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 47
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]
