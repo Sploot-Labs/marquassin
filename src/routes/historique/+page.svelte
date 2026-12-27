@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { app, ecouterDocuments } from '#lib/etat/app.svelte.ts';
+	import { listerParties } from '#lib/etat/liens.ts';
 	import { ecrireDate, nomPartage } from '#lib/etat/outils.ts';
 	import { enumerer, phraseResultat } from '#lib/moteur/textes.ts';
 	import type { Partie } from '#lib/moteur/types.ts';
@@ -12,7 +13,7 @@
 	let limite = $state(30);
 
 	const charger = async () => {
-		parties = (await (await app.depot()).lister('partie')).sort((a, b) => b.creeLe - a.creeLe);
+		parties = (await listerParties()).sort((a, b) => b.creeLe - a.creeLe);
 	};
 	onMount(() => {
 		charger().catch(console.error);

@@ -14,6 +14,20 @@ export interface Groupe {
 	role: 'admin' | 'membre';
 }
 
+/** Ce que le serveur dit des joueurs reliés, à chaque synchronisation. */
+export interface Liens {
+	/** À dicter à un proche, par exemple Léa#2075. */
+	identifiant: string;
+	/** Mon joueur dans ma propre liste. */
+	moi: string | null;
+	proches: { id: string; nom: string }[];
+	/** Mes joueurs reliés à un compte, ou partagés avec d'autres. */
+	fiches: Record<string, { compte: string | null; avec: string[] }>;
+	/** Des joueurs d'autres listes vers les miens. */
+	alias: Record<string, string>;
+	demandes: { id: string; de: string; relier: boolean }[];
+}
+
 function local(cle: string, valeur?: string): string | null {
 	try {
 		if (valeur !== undefined) localStorage.setItem(cle, valeur);
@@ -30,6 +44,7 @@ class App {
 	favoris = $state.raw<string[]>([]);
 	compte = $state.raw<Compte | null>(null);
 	groupes = $state.raw<Groupe[]>([]);
+	liens = $state.raw<Liens | null>(null);
 	/** Partage proposé par défaut aux nouvelles parties. */
 	partage = $state.raw<Partage>({ type: 'appareil' });
 	horsLigne = $state(false);
@@ -47,6 +62,7 @@ class App {
 				this.favoris = (await d.reglage<string[]>('favoris')) ?? [];
 				this.compte = (await d.reglage<Compte>('compte')) ?? null;
 				this.groupes = (await d.reglage<Groupe[]>('groupes')) ?? [];
+				this.liens = (await d.reglage<Liens>('liens')) ?? null;
 				this.partage = (await d.reglage<Partage>('partage')) ?? { type: 'appareil' };
 				return d;
 			},
@@ -60,7 +76,7 @@ class App {
 	}
 
 	async regler(
-		cle: 'ecranAllume' | 'favoris' | 'compte' | 'groupes' | 'partage',
+		cle: 'ecranAllume' | 'favoris' | 'compte' | 'groupes' | 'liens' | 'partage',
 		valeur: unknown
 	): Promise<void> {
 		Object.assign(this, { [cle]: valeur });

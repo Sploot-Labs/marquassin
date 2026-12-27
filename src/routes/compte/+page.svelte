@@ -1,18 +1,18 @@
 <script lang="ts">
 	import Marcassin from '#lib/composants/Marcassin.svelte';
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { appeler, direErreur } from '#lib/etat/api.ts';
-	import { app, messages, type Compte, type Groupe } from '#lib/etat/app.svelte.ts';
+	import { app, local, messages } from '#lib/etat/app.svelte.ts';
+	import { garderEtape, lireEtape } from '#lib/etat/entree.ts';
 	import { copier, telecharger } from '#lib/etat/outils.ts';
+	import { enumerer } from '#lib/moteur/textes.ts';
 	import { synchro } from '#lib/etat/synchro.svelte.ts';
 	import Dialogue from '#lib/composants/Dialogue.svelte';
+	import Acces from '#lib/compte/Acces.svelte';
+	import Entrer, { type Entree } from '#lib/compte/Entrer.svelte';
 
-	interface Entree {
-		compte: Compte;
-		groupes: Groupe[];
-		secours?: string;
-	}
 	let etat = $state<'charge' | 'pret' | 'sans-serveur'>('charge');
 	let nom = $state('');
 	let code = $state('');
@@ -22,6 +22,10 @@
 	let locaux = $state(0);
 	let quitter = $state(false);
 	let effacer = $state(false);
+	/** Le site envoie des courriels : on entre avec un code. */
+	let parEmail = $state(false);
+	/** Change quand un moyen d'entrer est ajouté. */
+	let version = $state(0);
 
 	/** Le serveur sait lire les photos : son gérant a besoin de l'identifiant pour autoriser ce compte. */
 	let photos = $state(false);
@@ -39,7 +43,9 @@
 		try {
 			await app.depot();
 			await compter();
-			if (!app.compte) await appeler('GET', '/etat');
+			const moyens = appeler<{ moyens?: { email: boolean } }>('GET', '/etat').then((d) => (parEmail = Boolean(d.moyens?.email)));
+			if (app.compte) moyens.catch(() => {});
+			else await moyens;
 			etat = 'pret';
 		} catch (e) {
 			etat = 'sans-serveur';
@@ -63,7 +69,16 @@
 	async function entrer(d: Entree) {
 		if (d.secours) secours = d.secours;
 		await synchro.connecte(d);
+		/* L'adresse vient d'être prouvée, puis le compte ouvert autrement : elle le rejoint. */
+		const p = lireEtape('preuve');
+		if (p) {
+			garderEtape('preuve', null);
+			await appeler('POST', '/acces/rattacher', { preuve: p.preuve }).catch((e) => messages.dire(direErreur(e)));
+			version++;
+		}
 		await compter();
+		/* Une invitation attendait ce compte. Le code de secours, s'il y en a un, se note d'abord. */
+		if (local('invitation') && !d.secours) await goto(resolve('/relier'));
 	}
 	const inscrire = (e: SubmitEvent) => {
 		e.preventDefault();
@@ -92,11 +107,13 @@
 			const d = await appeler<{ defi: string; options: Parameters<typeof startRegistration>[0]['optionsJSON'] }>('POST', '/cles', {});
 			const reponse = await startRegistration({ optionsJSON: d.options });
 			await appeler('POST', '/cles/verifier', { defi: d.defi, reponse });
+			version++;
 			messages.dire("Clé d'accès ajoutée pour cet appareil.");
 		});
 	const nouveauCode = () =>
 		tenter(async () => {
 			secours = (await appeler<{ secours: string }>('POST', '/secours', {})).secours;
+			version++;
 		});
 	const importer = () =>
 		tenter(async () => {
@@ -128,7 +145,7 @@
 
 <svelte:head><title>Compte, Marquassin</title></svelte:head>
 <div class="pile large">
-	<h1>{app.compte ? app.compte.nom : 'Compte'}</h1>
+	<h1>{!app.compte ? 'Compte' : synchro.etat === 'deconnecte' ? `Reconnectez-vous, ${app.compte.nom}` : app.compte.nom}</h1>
 
 	{#if app.horsLigne}
 		<div class="reseau"><Marcassin pose="endormie" /><p>Pas de réseau. Vos parties continuent de s'enregistrer sur cet appareil.</p></div>
@@ -141,7 +158,7 @@
 			<p class="code">{secours}</p>
 			<div class="rang">
 				<button class="btn" type="button" onclick={() => navigator.clipboard.writeText(secours).then(() => messages.dire('Code copié.'), () => messages.dire('Copie refusée. Recopiez le code à la main.'))}>Copier</button>
-				<button class="btn principal" type="button" onclick={() => (secours = '')}>C'est noté</button>
+				<button class="btn principal" type="button" onclick={() => { secours = ''; if (local('invitation')) void goto(resolve('/relier')); }}>C'est noté</button>
 			</div>
 		</section>
 	{/if}
@@ -169,11 +186,16 @@
 				<a class="btn" href={resolve('/groupes')}>Mes groupes</a>
 			</div>
 		</section>
+		<section class="papier pile serre" aria-labelledby="proches">
+			<h2 id="proches">Proches</h2>
+			{#if app.liens}<p>Votre identifiant : <strong class="identifiant">{app.liens.identifiant}</strong></p>{/if}
+			<p>{app.liens?.proches.length ? `Relié à ${enumerer(app.liens.proches.map((p) => p.nom))}.` : 'Reliez un joueur au compte de la vraie personne : chacun retrouve les parties jouées ensemble.'}</p>
+			<div><a class="btn" href={resolve('/joueurs')}>Mes joueurs</a></div>
+		</section>
 		<section class="papier pile serre" aria-labelledby="acces">
 			<h2 id="acces">Accès et données</h2>
+			<Acces {parEmail} {version} {occupe} {nouvelleCle} {nouveauCode} />
 			<div class="rang">
-				<button class="btn" type="button" disabled={occupe} onclick={nouvelleCle}>Ajouter une clé pour cet appareil</button>
-				<button class="btn" type="button" disabled={occupe} onclick={nouveauCode}>Nouveau code de secours</button>
 				<button class="btn" type="button" disabled={occupe} onclick={exporter}>Exporter mon compte</button>
 				<button class="btn" type="button" onclick={() => (quitter = true)}>Se déconnecter</button>
 				<button class="btn danger" type="button" onclick={() => (effacer = true)}>Supprimer le compte</button>
@@ -184,11 +206,9 @@
 			{/if}
 		</section>
 	{:else}
-		<p>Le compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille. Pas de mot de passe : votre empreinte, votre visage ou le code de votre appareil suffit.</p>
-		<div class="deux">
-			<section class="papier pile serre" aria-labelledby="connexion">
-				<h2 id="connexion">J'ai un compte</h2>
-				<div><button class="btn principal" type="button" disabled={occupe} onclick={connecter}>Se connecter</button></div>
+		{#if !app.compte}<p>Le compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille.{#if !parEmail} Pas de mot de passe : votre empreinte, votre visage ou le code de votre appareil suffit.{/if}</p>{/if}
+		{#snippet existant()}
+				<div><button class="btn principal" type="button" disabled={occupe} onclick={connecter}>{parEmail ? "Entrer avec une clé d'accès" : 'Se connecter'}</button></div>
 				<details>
 					<summary>Utiliser un code de secours</summary>
 					<form class="pile serre" onsubmit={secourir}>
@@ -196,21 +216,34 @@
 						<div><button class="btn" type="submit" disabled={occupe}>Ouvrir mon compte</button></div>
 					</form>
 				</details>
-			</section>
-			{#if !app.compte}
-				<section class="papier pile serre" aria-labelledby="inscription">
-					<h2 id="inscription">Créer un compte</h2>
+		{/snippet}
+		{#snippet inscription()}
 					<form class="pile serre" onsubmit={inscrire}>
 						<div class="champ">
 							<label for="nom">Nom ou pseudonyme</label>
 							<input id="nom" bind:value={nom} maxlength="40" autocomplete="nickname" aria-describedby="nom-aide" />
 							<p class="discret" id="nom-aide">Visible seulement par les membres de vos groupes.</p>
 						</div>
-						<div><button class="btn principal" type="submit" disabled={occupe}>Créer mon compte</button></div>
+						<div><button class={['btn', { principal: !parEmail }]} type="submit" disabled={occupe}>Créer mon compte{parEmail ? ' sans e-mail' : ''}</button></div>
 					</form>
+		{/snippet}
+		{#if parEmail}
+			<Entrer connu={Boolean(app.compte)} {entrer} {existant} sansEmail={inscription} />
+		{:else}
+			<div class="deux">
+				<section class="papier pile serre" aria-labelledby="connexion">
+					<h2 id="connexion">J'ai un compte</h2>
+					{@render existant()}
 				</section>
-			{/if}
-		</div>
+				{#if !app.compte}
+					<section class="papier pile serre" aria-labelledby="inscription">
+						<h2 id="inscription">Créer un compte</h2>
+						{@render inscription()}
+					</section>
+				{/if}
+			</div>
+		{/if}
+		{#if app.compte}<div><button class="btn" type="button" onclick={() => (quitter = true)}>Changer de compte</button></div>{/if}
 		<p><a href={resolve('/confidentialite')}>Ce que le serveur enregistre</a></p>
 	{/if}
 </div>
@@ -222,7 +255,7 @@
 	<button class="btn" type="button" disabled={occupe} onclick={() => partir(false)}>Retirer de cet appareil</button>
 </Dialogue>
 <Dialogue titre="Supprimer le compte" bind:ouvert={effacer}>
-	<p>Le compte, ses parties et ses clés seront effacés du serveur pour toujours. Les parties partagées dans un groupe y restent, sans lien avec vous. Une copie de tout reste sur cet appareil.</p>
+	<p>Le compte, ses parties et ses clés seront effacés du serveur pour toujours. Les parties partagées dans un groupe y restent, et celles que voient vos proches passent à l'un d'eux. Une copie de tout reste sur cet appareil.</p>
 	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 	<button class="btn" type="button" onclick={() => (effacer = false)}>Garder mon compte</button>
 	<button class="btn danger" type="button" disabled={occupe} onclick={supprimer}>Supprimer définitivement</button>

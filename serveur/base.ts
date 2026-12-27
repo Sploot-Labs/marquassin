@@ -2,7 +2,7 @@ import { renameSync, rmSync } from 'node:fs';
 import { backup, DatabaseSync } from 'node:sqlite';
 
 /** Une étape par version. Ne jamais modifier une étape publiée. */
-const ETAPES = [
+export const ETAPES = [
 	`
 	CREATE TABLE comptes (id TEXT PRIMARY KEY, nom TEXT NOT NULL, cree_le INTEGER NOT NULL) STRICT;
 	CREATE TABLE cles (
@@ -62,6 +62,68 @@ const ETAPES = [
 	`
 	CREATE TABLE demandes (
 		cle TEXT PRIMARY KEY, le INTEGER NOT NULL, lien TEXT NOT NULL
+	) STRICT;
+	`,
+	/* Entrer avec son e-mail. `preuves` : une adresse prouvée, en attente d'un nom ou d'un compte. */
+	`
+	CREATE TABLE adresses (
+		compte TEXT PRIMARY KEY REFERENCES comptes ON DELETE CASCADE,
+		email TEXT NOT NULL UNIQUE, verifiee_le INTEGER NOT NULL
+	) STRICT;
+	CREATE TABLE codes (
+		id TEXT PRIMARY KEY, empreinte TEXT NOT NULL, email TEXT NOT NULL, usage TEXT NOT NULL,
+		compte TEXT REFERENCES comptes ON DELETE CASCADE, essais INTEGER NOT NULL, expire_le INTEGER NOT NULL
+	) STRICT;
+	CREATE TABLE preuves (id TEXT PRIMARY KEY, email TEXT NOT NULL, expire_le INTEGER NOT NULL) STRICT;
+	CREATE TABLE compteurs (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, fin INTEGER NOT NULL) STRICT;
+	`,
+	/*
+	 * Joueurs reliés entre comptes. Une fiche dit quelle personne désigne un joueur d'une liste.
+	 * `presences` : qui figure dans chaque partie d'un compte. `vues` : les parties d'autrui que voit un compte.
+	 * `souvenirs` : après une séparation, qui était qui sur les feuilles déjà reçues.
+	 */
+	`
+	CREATE TABLE identifiants (
+		compte TEXT PRIMARY KEY REFERENCES comptes ON DELETE CASCADE,
+		cle TEXT NOT NULL, chiffres TEXT NOT NULL, UNIQUE (cle, chiffres)
+	) STRICT;
+	CREATE TABLE personnes (id TEXT PRIMARY KEY, compte TEXT UNIQUE REFERENCES comptes ON DELETE SET NULL) STRICT;
+	CREATE TABLE fiches (
+		joueur TEXT PRIMARY KEY, compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
+		personne TEXT NOT NULL REFERENCES personnes ON DELETE CASCADE
+	) STRICT;
+	CREATE INDEX fiches_personne ON fiches (personne);
+	CREATE INDEX fiches_compte ON fiches (compte);
+	CREATE TABLE proches (
+		a TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
+		b TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
+		cree_le INTEGER NOT NULL, PRIMARY KEY (a, b), CHECK (a < b)
+	) STRICT;
+	CREATE INDEX proches_b ON proches (b);
+	CREATE TABLE propositions (
+		id TEXT PRIMARY KEY, de TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
+		vers TEXT REFERENCES comptes ON DELETE CASCADE, empreinte TEXT UNIQUE,
+		cible TEXT, joueurs TEXT NOT NULL, ignoree INTEGER NOT NULL, expire_le INTEGER NOT NULL
+	) STRICT;
+	CREATE INDEX propositions_vers ON propositions (vers);
+	CREATE TABLE presences (
+		partie TEXT NOT NULL, auteur TEXT NOT NULL, joueur TEXT NOT NULL, PRIMARY KEY (partie, joueur)
+	) STRICT;
+	CREATE INDEX presences_joueur ON presences (joueur);
+	CREATE INDEX presences_auteur ON presences (auteur);
+	INSERT OR IGNORE INTO presences
+		SELECT d.id, substr(d.portee, 8), json_extract(j.value, '$.id')
+		FROM documents d, json_each(d.contenu, '$.participants') p, json_each(p.value, '$.joueurs') j
+		WHERE d.type = 'partie' AND d.supprime = 0 AND d.portee LIKE 'compte:%' AND json_extract(p.value, '$.retire') IS NOT 1;
+	CREATE TABLE vues (
+		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, partie TEXT NOT NULL,
+		masquee INTEGER NOT NULL, seq INTEGER NOT NULL, PRIMARY KEY (compte, partie)
+	) STRICT;
+	CREATE INDEX vues_partie ON vues (partie);
+	CREATE INDEX vues_seq ON vues (compte, seq);
+	CREATE TABLE souvenirs (
+		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, joueur TEXT NOT NULL, mien TEXT NOT NULL,
+		PRIMARY KEY (compte, joueur)
 	) STRICT;
 	`
 ];

@@ -1,16 +1,24 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { app, ecouterDocuments, messages } from '#lib/etat/app.svelte.ts';
-	import { apparence, COULEURS, nomPartage, NOMS_SYMBOLES, SYMBOLES } from '#lib/etat/outils.ts';
+	import { app, ecouterDocuments, messages, type Liens } from '#lib/etat/app.svelte.ts';
+	import { apparence, copier, COULEURS, ecrireDate, nomPartage, NOMS_SYMBOLES, SYMBOLES } from '#lib/etat/outils.ts';
+	import { lireBilans, listerParties } from '#lib/etat/liens.ts';
 	import { nouvelId } from '#lib/moteur/partie.ts';
-	import { statistiques, type LigneJoueur } from '#lib/moteur/stats.ts';
-	import type { Joueur } from '#lib/moteur/types.ts';
+	import { bilanDe, reunirBilans, type Bilan } from '#lib/moteur/stats.ts';
+	import { ecrireNombre, enumerer } from '#lib/moteur/textes.ts';
+	import type { Joueur, Partie } from '#lib/moteur/types.ts';
 	import Dialogue from '#lib/composants/Dialogue.svelte';
 	import Icone from '#lib/composants/Icone.svelte';
 	import Jeton from '#lib/composants/Jeton.svelte';
+	import Accepter from '#lib/liens/Accepter.svelte';
+	import Relier from '#lib/liens/Relier.svelte';
 
 	let joueurs = $state.raw<Joueur[] | null>(null);
-	let bilans = $state.raw(new Map<string, LigneJoueur>());
+	let parties = $state.raw<Partie[]>([]);
+	/** Calculés par le serveur, avec les parties que je ne vois pas. */
+	let recus = $state.raw<Record<string, Bilan>>({});
+	let demande = $state.raw<Liens['demandes'][number] | null>(null);
+	let reponse = $state(false);
 	let edition = $state<{ joueur: Joueur | null; nom: string; couleur: string; symbole: string } | null>(null);
 	let ouvert = $state(false);
 	let erreur = $state('');
@@ -18,12 +26,34 @@
 
 	const charger = async () => {
 		const depot = await app.depot();
-		const [j, p] = await Promise.all([depot.lister('joueur'), depot.lister('partie')]);
-		bilans = new Map(statistiques(p).joueurs.map((x) => [x.id, x]));
+		const [j, p] = await Promise.all([depot.lister('joueur'), listerParties()]);
+		parties = p;
 		joueurs = j.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 	};
+	const bilans = $derived(
+		new Map(
+			(joueurs ?? []).map((j) => {
+				const ids = new Set([j.id]);
+				const recu = recus[j.id];
+				/* Le serveur a compté les parties des comptes ; restent celles de l'appareil et des groupes. */
+				return [j.id, recu ? reunirBilans([recu, bilanDe(parties.filter((p) => p.partage.type !== 'compte'), ids)]) : bilanDe(parties, ids)];
+			})
+		)
+	);
+	function etatPartage(j: Joueur): string {
+		const f = app.liens?.fiches[j.id];
+		if (j.partage.type === 'groupe') return nomPartage(j.partage);
+		if (app.liens?.moi === j.id) return "C'est vous";
+		if (f?.compte) return 'Relié à son compte';
+		return f?.avec.length ? `Partagé avec ${enumerer(f.avec)}` : '';
+	}
+	$effect(() => {
+		/* Un nouveau lien change les chiffres. */
+		void app.liens;
+		void lireBilans((b) => (recus = b)).catch(console.error);
+		void charger().catch(console.error);
+	});
 	onMount(() => {
-		charger().catch(console.error);
 		return ecouterDocuments((t) => (t === 'joueur' || t === 'partie') && void charger());
 	});
 	function ouvrir(j: Joueur | null) {
@@ -61,6 +91,12 @@
 <svelte:head><title>Joueurs, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Joueurs</h1>
+	{#each app.liens?.demandes ?? [] as d (d.id)}
+		<div class="papier rang demande">
+			<p>{d.relier ? `${d.de} veut relier son compte au vôtre.` : `${d.de} partage un joueur avec vous.`}</p>
+			<button class="btn principal" type="button" onclick={() => { demande = d; reponse = true; }}>Répondre à {d.de}</button>
+		</div>
+	{/each}
 	{#if joueurs?.length === 0}
 		<p>Aucun joueur enregistré. Ajoutez les habitués de votre table, ils seront proposés à chaque partie.</p>
 	{/if}
@@ -68,20 +104,29 @@
 		{#each joueurs ?? [] as j (j.id)}
 			{const b = $derived(bilans.get(j.id))}
 			<li>
-				<button class="carte" type="button" data-couleur={j.couleur} aria-label="Modifier {j.nom}" aria-describedby="b-{j.id}" onclick={() => ouvrir(j)}>
+				<button class="carte" type="button" data-couleur={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => ouvrir(j)}>
 					<span class="filigrane"><Icone nom={j.symbole} taille={7} /></span>
 					<Jeton {...j} grand />
-					<strong>{j.nom}</strong>
+					<span id="m-{j.id}" hidden>Modifier</span>
+					<strong id="n-{j.id}">{j.nom}</strong>
 					<small id="b-{j.id}">
 						{#if b?.parties}{b.victoires} victoire{b.victoires > 1 ? 's' : ''} sur {b.parties} partie{b.parties > 1 ? 's' : ''}{:else}Aucune partie terminée{/if}
-						{#if j.partage.type === 'groupe'}<br />{nomPartage(j.partage)}{/if}
+						{#if etatPartage(j)}<br />{etatPartage(j)}{/if}
 					</small>
 				</button>
 			</li>
 		{/each}
 	</ul>
 	<div><button class="btn principal" type="button" onclick={() => ouvrir(null)}><Icone nom="plus" />Ajouter un joueur</button></div>
+	{#if app.liens}
+		<p>Votre identifiant, à donner à un proche pour qu'il vous relie : <strong class="identifiant">{app.liens.identifiant}</strong></p>
+		<div><button class="btn" type="button" onclick={() => copier(app.liens!.identifiant, 'Identifiant copié.', "Copie refusée. Recopiez l'identifiant à la main.")}>Copier mon identifiant</button></div>
+	{/if}
 </div>
+
+<Dialogue titre="Invitation de {demande?.de ?? ''}" bind:ouvert={reponse}>
+	{#if demande}<Accepter demande={{ id: demande.id }} fini={() => (reponse = false)} />{/if}
+</Dialogue>
 
 <Dialogue titre={edition?.joueur ? `Modifier ${edition.joueur.nom}` : 'Nouveau joueur'} bind:ouvert>
 	{#if edition}
@@ -115,7 +160,7 @@
 			{#if edition.joueur}
 				{#if confirmer}
 					<div class="pile serre" role="alert">
-						<p>Supprimer {edition.joueur.nom} de la liste ? Ses parties passées gardent son nom.</p>
+						<p>Supprimer {edition.joueur.nom} de la liste ? Ses parties passées gardent son nom.{app.liens?.fiches[edition.joueur.id] ? ' Son partage s\'arrête aussi.' : ''}</p>
 						<div class="rang">
 							<button class="btn" type="button" onclick={() => (confirmer = false)}>Garder</button>
 							<button class="btn danger" type="button" onclick={supprimer}>Supprimer définitivement</button>
@@ -124,10 +169,31 @@
 				{:else}<button class="btn danger" type="button" onclick={() => (confirmer = true)}>Supprimer ce joueur</button>{/if}
 			{/if}
 		</form>
+		{#if edition.joueur}
+			{const b = $derived(bilans.get(edition.joueur.id))}
+			{#if b?.parties}
+				<section class="pile serre" aria-labelledby="ses-jeux">
+					<h3 id="ses-jeux">Ses jeux</h3>
+					<ul class="pile serre">
+						{#each b.jeux as x (x.id)}
+							<li><strong>{x.nom}</strong><br />{x.victoires} victoire{x.victoires > 1 ? 's' : ''} sur {x.parties} partie{x.parties > 1 ? 's' : ''}{#if x.record}, record {ecrireNombre(x.record.score)} le {ecrireDate(x.record.le)}{/if}</li>
+						{/each}
+					</ul>
+				</section>
+			{/if}
+			{#key edition.joueur.id}<Relier joueur={edition.joueur} joueurs={joueurs ?? []} />{/key}
+		{/if}
 	{/if}
 </Dialogue>
 
 <style>
+	.demande {
+		justify-content: space-between;
+	}
+	.identifiant {
+		overflow-wrap: anywhere;
+		user-select: all;
+	}
 	.liste {
 		display: grid;
 		gap: 0.75rem;

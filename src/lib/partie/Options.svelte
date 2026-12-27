@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { app, messages } from '#lib/etat/app.svelte.ts';
+	import { estRecue } from '#lib/etat/liens.ts';
 	import { nomFichier, nomPartage, nouveauJoueur, telecharger } from '#lib/etat/outils.ts';
 	import {
 		changerNote,
@@ -33,7 +34,10 @@
 	const f = $derived(partie.feuille);
 	const actifs = $derived(partie.participants.filter((p) => !p.retire));
 	const individuel = $derived(f.mode === 'individuel');
-	const absents = $derived(connus.filter((j) => !partie.participants.some((p) => p.id === j.id)));
+	/** La partie d'un proche : on la corrige, il décide du reste. */
+	const recue = $derived(estRecue(partie));
+	const presents = $derived(new Set(partie.participants.flatMap((p) => [p.id, ...p.joueurs.map((j) => app.liens?.alias[j.id] ?? j.id)])));
+	const absents = $derived(connus.filter((j) => !presents.has(j.id)));
 
 	$effect(() => {
 		void app
@@ -79,7 +83,7 @@
 			erreur = `Cette feuille accepte ${f.joueurs.max} joueurs au plus.`;
 			return;
 		}
-		const j = connu ?? nouveauJoueur(propre, partie.participants as unknown as Joueur[], nouvelId(), $state.snapshot(partie.partage));
+		const j = connu ?? nouveauJoueur(propre, partie.participants as unknown as Joueur[], nouvelId(), recue ? { type: 'compte', id: app.compte!.id } : $state.snapshot(partie.partage));
 		if (!connu) await (await app.depot()).enregistrer('joueur', j);
 		inscrire(j);
 		nom = '';
@@ -109,7 +113,7 @@
 	async function supprimer() {
 		await (await app.depot()).supprimer('partie', partie.id);
 		await goto(resolve('/historique'), { replaceState: true });
-		messages.dire('Partie supprimée.');
+		messages.dire(recue ? 'Partie retirée de votre historique.' : 'Partie supprimée.');
 	}
 </script>
 
@@ -159,7 +163,7 @@
 	<span>Garder l'écran allumé{'wakeLock' in navigator ? '' : ' (non permis par ce navigateur)'}</span>
 </label>
 
-{#if app.compte}
+{#if recue}<p>{nomPartage(partie.partage)}. Vos corrections se voient chez tous ceux qui ont joué.</p>{:else if app.compte}
 	<div class="champ">
 		<label for="opt-partage">Enregistrer la partie dans</label>
 		<select id="opt-partage" value={partie.partage.type === 'groupe' ? partie.partage.id : partie.partage.type} onchange={(e) => partager(e.currentTarget.value)}>
@@ -180,14 +184,14 @@
 
 {#if confirmer}
 	<div class="pile serre" role="alert">
-		<p>Supprimer cette partie efface ses scores pour toujours{partie.partage.type === 'appareil' ? '' : ', sur tous les appareils'}.</p>
+		<p>{#if recue}La partie disparaît de votre historique. Elle reste chez les autres, et dans vos statistiques.{:else}Supprimer cette partie efface ses scores pour toujours{partie.partage.type === 'appareil' ? '' : ', sur tous les appareils, et chez les proches qui y ont joué'}.{/if}</p>
 		<div class="rang">
 			<button class="btn" type="button" onclick={() => (confirmer = false)}>Garder la partie</button>
-			<button class="btn danger" type="button" onclick={supprimer}>Supprimer définitivement</button>
+			<button class="btn danger" type="button" onclick={supprimer}>{recue ? 'Retirer' : 'Supprimer définitivement'}</button>
 		</div>
 	</div>
 {:else}
-	<div><button class="btn danger" type="button" onclick={() => (confirmer = true)}>Supprimer la partie</button></div>
+	<div><button class="btn danger" type="button" onclick={() => (confirmer = true)}>{recue ? 'Retirer de mon historique' : 'Supprimer la partie'}</button></div>
 {/if}
 
 <style>

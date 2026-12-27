@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { app, ecouterDocuments } from '#lib/etat/app.svelte.ts';
+	import { listerParties } from '#lib/etat/liens.ts';
 	import { ecrireDate } from '#lib/etat/outils.ts';
 	import { statistiques } from '#lib/moteur/stats.ts';
 	import { ecrireNombre, enumerer } from '#lib/moteur/textes.ts';
@@ -14,7 +15,7 @@
 	let jeu = $state('');
 	let joueur = $state('');
 	const charger = async () => {
-		parties = await (await app.depot()).lister('partie');
+		parties = await listerParties();
 	};
 	onMount(() => {
 		charger().catch(console.error);
@@ -43,6 +44,7 @@
 <svelte:head><title>Statistiques, Marquassin</title></svelte:head>
 <div class="pile ecran">
 	<h1>Statistiques</h1>
+	{#if app.liens?.proches.length}<p>Ces chiffres viennent des parties que vous pouvez ouvrir. Pour toutes celles d'un proche, touchez sa carte dans Joueurs.</p>{/if}
 	{#if tout.parties}
 		<div class="rang">
 			<div class="champ dedans">

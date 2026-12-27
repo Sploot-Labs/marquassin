@@ -12,9 +12,12 @@ import { fusionner } from '../src/lib/moteur/fusion.ts';
 import { lireDocument, objet } from '../src/lib/moteur/lecture.ts';
 import { ligue, statistiques } from '../src/lib/moteur/stats.ts';
 import type { Documents, Partage, Partie, TypeDocument } from '../src/lib/moteur/types.ts';
+import { creerAcces, type ConfigCourriel } from './acces.ts';
 import { transaction } from './base.ts';
 import type { Depot } from './demandes.ts';
+import { creerLiens } from './liens.ts';
 import { EchecLecture, type JeuPhoto, type Lecteur } from './photo.ts';
+import { Refus } from './refus.ts';
 
 export interface Config {
 	/** Adresse publique du site, par exemple https://scores.exemple.fr */
@@ -33,6 +36,8 @@ export interface Config {
 		limite: number;
 		deposer: Depot;
 	};
+	/** Entrée par e-mail. Absente, restent la clé d'accès et le code de secours. */
+	courriel?: ConfigCourriel;
 }
 export interface Requete {
 	methode: string;
@@ -49,14 +54,6 @@ export interface Reponse {
 	corps: unknown;
 	/** Nouvelle session, ou `null` pour l'effacer. */
 	session?: string | null;
-}
-
-class Refus extends Error {
-	statut: number;
-	constructor(statut: number, message: string) {
-		super(message);
-		this.statut = statut;
-	}
 }
 
 const JOUR = 86_400_000;
@@ -160,6 +157,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	/* Documents */
 
 	const suivante = () => un<{ n: number }>('UPDATE sequence SET n = n + 1 RETURNING n')!.n;
+	const liens = creerLiens({ un, tous, faire, freiner, texte, maintenant, suivante, code, nettoyer, transaction: (f) => transaction(base, f) });
 	const portee = (p: Partage) => (p.type === 'appareil' ? null : `${p.type}:${p.id}`);
 	const accessible = (p: string | null, compte: string) =>
 		p !== null &&
@@ -168,6 +166,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	function retirer(l: Ligne) {
 		faire('DELETE FROM documents WHERE type = ? AND id = ?', l.type, l.id);
 		faire('INSERT OR REPLACE INTO retraits VALUES (?, ?, ?, ?)', l.portee, l.type, l.id, suivante());
+		if (l.type === 'partie') liens.partieChangee(l.id);
 	}
 
 	interface Refuse {
@@ -191,7 +190,13 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		});
 		if (!type || !TYPES.has(type) || !objet(brut)) return refus('format', 'Format inattendu.');
 		const present = un<Ligne>('SELECT * FROM documents WHERE type = ? AND id = ?', type, id);
-		if (present && !accessible(present.portee, compte)) return refus('acces', 'Accès refusé.');
+		/* La partie d'un proche où l'on a joué : on la corrige, ou on la retire de son seul historique. */
+		const recue = Boolean(present && !accessible(present.portee, compte));
+		if (recue && type === 'partie' && typeof brut.supprimeLe === 'number' && liens.masquer(compte, id)) return null;
+		if (recue && !(type === 'partie' && liens.peutCorriger(compte, id))) {
+			if (type === 'partie') liens.lacher(compte, id);
+			return refus('acces', 'Accès refusé.');
+		}
 		if (JSON.stringify(brut).length > TAILLE_DOCUMENT) return refus('limite', 'Document trop volumineux.');
 
 		let doc: Documents[TypeDocument];
@@ -215,10 +220,18 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			doc = l.valeur;
 			/* Une horloge très en avance gagnerait toutes les fusions à venir. */
 			if (doc.modifieLe > maintenant() + JOUR) return refus('horloge', "L'heure de cet appareil est fausse. Réglez-la, puis réessayez.");
-			if (present) doc = fusionner(type, JSON.parse(present.contenu), doc);
+			if (present) {
+				const avant = JSON.parse(present.contenu) as Documents[TypeDocument];
+				/* Seul l'auteur décide où sa partie est enregistrée. */
+				if (recue) {
+					const { partage, dates } = avant as Partie;
+					doc = { ...(doc as Partie), partage, dates: { ...(doc as Partie).dates, partage: dates.partage } };
+				}
+				doc = fusionner(type, avant, doc);
+			}
 		}
 		const p = portee(doc.partage);
-		if (p === null || !accessible(p, compte)) return refus('acces', 'Accès refusé.');
+		if (p === null || !(recue || accessible(p, compte))) return refus('acces', 'Accès refusé.');
 		if (!present) {
 			const { n } = un<{ n: number }>('SELECT count(*) AS n FROM documents WHERE portee = ?', p)!;
 			if (n >= DOCUMENTS_MAX) return refus('limite', 'Limite de documents atteinte.');
@@ -239,6 +252,8 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			doc.supprimeLe ? 1 : 0,
 			suivante()
 		);
+		if (type === 'partie') liens.partieChangee(id);
+		if (type === 'joueur' && doc.supprimeLe) liens.arreter(compte, id);
 		return null;
 	}
 
@@ -261,7 +276,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			const partis: { type: string; id: string; portee: string }[] = [];
 			const curseurs: Record<string, number> = {};
 			let encore = false;
-			for (const p of [`compte:${compte}`, ...groupes.map((g) => `groupe:${g.id}`)]) {
+			for (const p of [`compte:${compte}`, ...groupes.map((g) => `groupe:${g.id}`), liens.recues(compte)]) {
 				const brut = Object.hasOwn(depuis, p) ? depuis[p] : 0;
 				let seq = typeof brut === 'number' && Number.isSafeInteger(brut) ? brut : 0;
 				const place = LOT - recus.length;
@@ -270,12 +285,16 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 					curseurs[p] = seq;
 					continue;
 				}
-				const lignes = tous<Ligne>(
-					'SELECT * FROM documents WHERE portee = ? AND seq > ? ORDER BY seq LIMIT ?',
-					p,
-					seq,
-					place
-				);
+				const lignes =
+					p === liens.recues(compte)
+						? tous<Ligne>(
+								`SELECT d.type, d.id, d.contenu, v.seq FROM vues v JOIN documents d ON d.type = 'partie' AND d.id = v.partie
+								 WHERE v.compte = ? AND v.masquee = 0 AND v.seq > ? ORDER BY v.seq LIMIT ?`,
+								compte,
+								seq,
+								place
+							)
+						: tous<Ligne>('SELECT * FROM documents WHERE portee = ? AND seq > ? ORDER BY seq LIMIT ?', p, seq, place);
 				const fini = lignes.length < place;
 				encore ||= !fini;
 				const borne = fini ? Number.MAX_SAFE_INTEGER : lignes.at(-1)!.seq;
@@ -294,7 +313,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 				}
 				curseurs[p] = seq;
 			}
-			return { compte: identite, groupes, documents: recus, retraits: partis, curseurs, encore, refuses };
+			return { compte: identite, groupes, liens: liens.etat(compte), documents: recus, retraits: partis, curseurs, encore, refuses };
 		});
 	}
 
@@ -385,9 +404,14 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 
 	/* Routes */
 
+	const acces = creerAcces(
+		{ un, faire, freiner, texte, maintenant, ouvrirSession, moi, transaction: (f) => transaction(base, f) },
+		config.courriel
+	);
 	type Traitement = (r: Requete, compte: string, p: string[]) => unknown;
 	const publiques: Record<string, (r: Requete) => unknown> = {
-		'GET /etat': () => ({ ok: true }),
+		...acces.publiques,
+		'GET /etat': () => ({ ok: true, moyens: { email: Boolean(config.courriel) } }),
 		'GET /demandes': () => ({ ouvert: Boolean(config.demandes) }),
 		'POST /demandes': demanderJeu,
 
@@ -485,6 +509,8 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	}
 
 	const privees: [string, RegExp, Traitement][] = [
+		...acces.privees,
+		...liens.privees,
 		['GET', /^\/moi$/, (_, c) => ({ ...moi(c), photos: photosDe(c) })],
 		['POST', /^\/photo$/, (r, c) => lirePhoto(c, r.corps)],
 		[
@@ -520,7 +546,13 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			/^\/compte\/export$/,
 			(_, c) => ({
 				...moi(c),
-				documents: tous<Ligne>("SELECT * FROM documents WHERE portee = ? OR auteur = ?", `compte:${c}`, c).map(
+				acces: acces.lire(c),
+				liens: liens.etat(c),
+				documents: tous<Ligne>(
+					"SELECT * FROM documents WHERE portee = ?1 OR auteur = ?2 OR (type = 'partie' AND id IN (SELECT partie FROM vues WHERE compte = ?2 AND masquee = 0))",
+					`compte:${c}`,
+					c
+				).map(
 					(l) => ({ type: l.type, portee: l.portee, contenu: JSON.parse(l.contenu) as unknown })
 				)
 			})
@@ -532,6 +564,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 				transaction(base, () => {
 					for (const g of tous<{ groupe: string }>('SELECT groupe FROM membres WHERE compte = ?', c))
 						quitter(g.groupe, c);
+					liens.leguer(c);
 					faire('DELETE FROM documents WHERE portee = ?', `compte:${c}`);
 					faire('DELETE FROM retraits WHERE portee = ?', `compte:${c}`);
 					faire("UPDATE documents SET auteur = '' WHERE auteur = ?", c);

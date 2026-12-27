@@ -10,6 +10,12 @@ export interface LigneJoueur {
 	place: number | null;
 	classees: number;
 }
+/** Le bilan d'une personne, sans les noms des autres. */
+export interface Bilan {
+	parties: number;
+	victoires: number;
+	jeux: { id: string; nom: string; sens: Sens; parties: number; victoires: number; record: { score: number; le: number } | null }[];
+}
 export interface LigneJeu {
 	id: string;
 	nom: string;
@@ -23,6 +29,42 @@ export interface Statistiques {
 	joueurs: LigneJoueur[];
 	jeux: LigneJeu[];
 	parties: number;
+}
+
+/** `ids` : tous les joueurs qui désignent cette personne, d'une liste à l'autre. */
+export function bilanDe(parties: Partie[], ids: ReadonlySet<string>): Bilan {
+	const jeux = new Map<string, Bilan['jeux'][number]>();
+	for (const partie of parties) {
+		if (partie.statut !== 'terminee' || partie.supprimeLe) continue;
+		const { classement } = calculer(partie);
+		const r = classement.find((x) => x.participant.joueurs.some((j) => ids.has(j.id)));
+		if (!r) continue;
+		const { id, nom, gagnant: sens, mode } = partie.feuille;
+		const jeu = jeux.get(id) ?? { id, nom, sens, parties: 0, victoires: 0, record: null };
+		jeux.set(id, jeu);
+		jeu.parties++;
+		if (r.gagnant && mode !== 'cooperatif' && pointsDePlace(r, classement) !== null) jeu.victoires++;
+		if (r.total !== null && (!jeu.record || meilleur(r.total, jeu.record.score, sens)))
+			jeu.record = { score: r.total, le: partie.termineeLe ?? partie.modifieLe };
+	}
+	return reunirBilans([{ parties: 0, victoires: 0, jeux: [...jeux.values()] }]);
+}
+/** Additionne des bilans qui ne comptent pas les mêmes parties. */
+export function reunirBilans(bilans: Bilan[]): Bilan {
+	const jeux = new Map<string, Bilan['jeux'][number]>();
+	for (const j of bilans.flatMap((b) => b.jeux)) {
+		const x = jeux.get(j.id);
+		if (!x) {
+			jeux.set(j.id, { ...j });
+			continue;
+		}
+		x.parties += j.parties;
+		x.victoires += j.victoires;
+		if (j.record && (!x.record || meilleur(j.record.score, x.record.score, x.sens))) x.record = j.record;
+	}
+	const l = [...jeux.values()].sort((a, b) => b.parties - a.parties || a.nom.localeCompare(b.nom, 'fr'));
+	const total = (k: 'parties' | 'victoires') => l.reduce((n, j) => n + j[k], 0);
+	return { parties: total('parties'), victoires: total('victoires'), jeux: l };
 }
 
 /** Sous ce nombre de parties, une place moyenne ne veut pas dire grand-chose. */

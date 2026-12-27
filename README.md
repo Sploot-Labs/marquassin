@@ -11,7 +11,7 @@
 
 </div>
 
-Feuilles de score open source pour jeux de société. On choisit un jeu, on choisit les joueurs, on compte. Le site fonctionne sans compte et sans réseau après la première visite. Un compte facultatif synchronise les appareils et ouvre les classements en famille.
+Feuilles de score open source pour jeux de société. On choisit un jeu, on choisit les joueurs, on compte. Le site fonctionne sans compte et sans réseau après la première visite. Un compte facultatif synchronise les appareils, relie vos joueurs aux comptes de vos proches pour que chacun retrouve ses parties, et ouvre les classements en famille.
 
 ## Démarrer
 
@@ -130,6 +130,12 @@ Le serveur est un seul programme Node, avec une base SQLite dans un fichier. Les
 Le dossier `deploiement` contient un exemple complet avec Caddy, qui obtient le certificat. Copiez-le sur le serveur, renommez `env.exemple` en `.env`, renseignez l'adresse et la version, puis lancez `docker compose up -d`.
 
 `ORIGINE` est l'adresse publique exacte. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
+
+L'entrée par e-mail est facultative. Elle envoie un code à 6 chiffres par [Brevo](https://www.brevo.com/fr/). `BREVO_CLE` est la clé d'API et `MAIL_DE` l'expéditeur, par exemple `Marquassin <contact@exemple.fr>` : les deux, ou aucune. `MAIL_LIMITE` borne les codes par jour pour tout le site, 250 par défaut. Dans Brevo, authentifiez votre domaine (DKIM et DMARC, sans retirer le SPF en place) et coupez le suivi des ouvertures et des clics. Sans ces variables, on entre avec une clé d'accès ou un code de secours. Si vous coupez l'envoi plus tard, les comptes qui n'ont qu'une adresse ne s'ouvrent plus.
+
+Gardez une copie de la base avant chaque mise à jour : une ancienne version du serveur refuse une base plus récente.
+
+En développement, `MAIL_LOCAL=http://localhost:8026` envoie les codes à une boîte [Mailpit](https://mailpit.axllent.org) locale, par son API. Le serveur refuse ce réglage sur une adresse https.
 
 Trois variables facultatives ouvrent la lecture des photos. `ANTHROPIC_API_KEY` est votre clé : sans elle, la fonction est éteinte. `PHOTO_COMPTES` liste les comptes autorisés, séparés par des virgules ; une fois la clé en place, chacun trouve son identifiant sur la page Compte. `PHOTO_LIMITE` borne les photos par jour et par compte, 50 par défaut. L'inscription est ouverte à tous, mais un compte absent de la liste ne dépense rien. Fixez tout de même un plafond de dépense dans la console Anthropic.
 

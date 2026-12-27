@@ -68,12 +68,23 @@ export async function lancer(partie: Partie) {
 /** Un geste : même jeu, mêmes joueurs, dernière version de la feuille. */
 export async function rejouerPartie(partie: Partie) {
 	const feuille = (await chargerFeuille(partie.feuille.id).catch(() => null)) ?? partie.feuille;
-	await lancer(rejouer(partie, feuille));
+	/* Depuis la partie d'un proche, la nouvelle est la mienne, avec mes joueurs. */
+	let base = partie;
+	if (app.compte && partie.partage.type === 'compte' && partie.partage.id !== app.compte.id) {
+		const { traduire } = await import('./liens.ts');
+		const noms = new Map((await (await app.depot()).lister('joueur')).map((j) => [j.id, j.nom]));
+		base = { ...traduire(partie, app.liens?.alias ?? {}, noms), partage: { type: 'compte', id: app.compte.id } };
+	}
+	await lancer(rejouer(base, feuille));
 }
 
 export function nomPartage(p: Partage): string {
 	if (p.type === 'appareil') return 'Cet appareil seulement';
-	if (p.type === 'compte') return 'Mon compte';
+	if (p.type === 'compte') {
+		if (!p.id || !app.compte || p.id === app.compte.id) return 'Mon compte';
+		const de = app.liens?.proches.find((x) => x.id === p.id)?.nom;
+		return de ? `Saisie par ${de}` : "Saisie par quelqu'un d'autre";
+	}
 	return `Groupe ${app.groupe(p.id)?.nom ?? 'quitté'}`;
 }
 

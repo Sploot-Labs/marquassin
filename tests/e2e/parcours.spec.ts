@@ -414,3 +414,15 @@ test.describe("installer sur l'écran d'accueil", () => {
 		await expect(carte(page)).toBeHidden();
 	});
 });
+
+test('un nom ajouté avant que la page soit prête ne perd ni le nom, ni le jeu', async ({ page }) => {
+	await page.route(/\/_app\/.*\.js$/, async (r) => {
+		await new Promise((f) => setTimeout(f, 1500));
+		await r.continue();
+	});
+	await page.goto('nouvelle/?jeu=yahtzee', { waitUntil: 'commit' });
+	await page.getByLabel('Ajouter un joueur').fill('Ana');
+	await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+	await expect(page.getByRole('checkbox', { name: 'Ana', exact: true })).toBeChecked();
+	await expect(page).toHaveURL(/jeu=yahtzee/);
+});

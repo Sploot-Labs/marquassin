@@ -10,6 +10,10 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       PHOTO_COMPTES: ${PHOTO_COMPTES:-}
       PHOTO_LIMITE: ${PHOTO_LIMITE:-50}
+      # Entrée par e-mail, facultative, voir README.md.
+      BREVO_CLE: ${BREVO_CLE:-}
+      MAIL_DE: ${MAIL_DE:-}
+      MAIL_LIMITE: ${MAIL_LIMITE:-250}
     volumes:
       - donnees:/donnees
       # Pack d'images facultatif, voir README.md. Sans dossier indiqué, un volume vide.

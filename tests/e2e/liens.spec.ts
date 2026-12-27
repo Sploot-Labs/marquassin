@@ -1,0 +1,146 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, type Page } from '@playwright/test';
+import { sansDebordement, suivant, total } from './aides.ts';
+import { adresse, appareil, demander, inscrire, recopier, test } from './aides-email.ts';
+
+async function verifier(page: Page) {
+	await sansDebordement(page);
+	expect((await new AxeBuilder({ page }).analyze()).violations.flatMap((v) => v.nodes.map((n) => `${v.id} : ${n.html}`))).toEqual([]);
+}
+async function synchroniser(page: Page) {
+	await page.goto('compte/');
+	await page.getByRole('button', { name: 'Synchroniser maintenant' }).click();
+	await expect(page.getByText(/Tout est à jour, /)).toBeVisible();
+}
+const marquer = (page: Page, n: number) => page.locator('.pave').getByRole('button', { name: String(n), exact: true }).click();
+async function jouer(page: Page, scores: Record<string, number>, connus: string[] = []) {
+	const noms = Object.keys(scores);
+	await page.goto('nouvelle/?jeu=feuille-libre');
+	for (const nom of noms) {
+		const ligne = page.getByRole('checkbox', { name: nom, exact: true });
+		/* `setChecked` attend la liste, lue après l'ouverture de la page. */
+		if (connus.includes(nom)) await ligne.setChecked(true, { force: true });
+		else {
+			await page.getByLabel('Ajouter un joueur').fill(nom);
+			await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
+		}
+		await expect(ligne).toBeChecked();
+	}
+	await page.getByRole('button', { name: `Commencer à ${noms.length}` }).click();
+	for (const [i, nom] of noms.entries()) {
+		if (i) await suivant(page).click();
+		await expect(page.locator('#joueur-actif')).toContainText(nom);
+		await marquer(page, scores[nom]!);
+	}
+	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	await expect(page.getByText(/^Victoire de/)).toBeVisible();
+}
+
+test('ma sœur, maman et moi : un lien, puis chaque partie arrive toute seule', async ({ page: lea, browser }) => {
+	test.setTimeout(90_000);
+	/* Léa a déjà joué avec Julien et Maman avant tout lien. */
+	await inscrire(lea, 'Léa');
+	await jouer(lea, { Léa: 5, Julien: 9 });
+	await jouer(lea, { Léa: 4, Maman: 8 }, ['Léa']);
+
+	await lea.goto('joueurs/');
+	await lea.getByRole('button', { name: 'Modifier Julien' }).click();
+	await lea.getByRole('button', { name: 'Relier à son compte' }).click();
+	await expect(lea.getByLabel('Et vous, qui êtes-vous dans cette liste ?')).toHaveValue(/.{8,}/);
+	await lea.getByRole('checkbox', { name: 'Maman' }).check();
+	await verifier(lea);
+	await lea.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+	await lea.getByRole('button', { name: 'Envoyer plutôt un lien' }).click();
+	const lien = (await lea.locator('.lien').textContent())!;
+
+	/* Julien n'a pas de compte : il en crée un et revient à l'invitation. */
+	const julien = await appareil(browser);
+	await julien.goto(lien);
+	await julien.getByRole('link', { name: 'Ouvrir un compte' }).click();
+	const email = adresse('julien');
+	await demander(julien, email);
+	await recopier(julien, email);
+	await julien.getByLabel('Nom ou pseudonyme').fill('Julien');
+	await julien.getByRole('button', { name: 'Créer mon compte' }).click();
+	await expect(julien.getByRole('heading', { level: 1, name: 'Invitation' })).toBeVisible();
+	await expect(julien.getByLabel('Maman est')).toBeVisible();
+	await verifier(julien);
+	await julien.getByRole('button', { name: 'Accepter' }).click();
+	await expect(julien).toHaveURL(/joueurs/);
+	await expect(julien.getByRole('button', { name: 'Modifier Julien' })).toContainText("1 victoire sur 1 partie C'est vous");
+	await expect(julien.getByRole('button', { name: 'Modifier Léa' })).toContainText('0 victoire sur 2 parties Relié à son compte');
+	await expect(julien.getByRole('button', { name: 'Modifier Maman' })).toContainText('1 victoire sur 1 partie Partagé avec Léa');
+	await verifier(julien);
+	await julien.goto('historique/');
+	await expect(julien.getByText('1 partie', { exact: true })).toBeVisible();
+	await expect(julien.getByText('Victoire de Julien avec 9 points.')).toBeVisible();
+	await expect(julien.getByText(/Saisie par Léa/)).toBeVisible();
+
+	/* Léa commence une partie : Julien la suit et corrige son score. */
+	await synchroniser(lea);
+	await lea.goto('nouvelle/?jeu=feuille-libre');
+	for (const n of ['Léa', 'Julien', 'Maman']) await lea.getByRole('checkbox', { name: n, exact: true }).setChecked(true, { force: true });
+	await lea.getByRole('button', { name: 'Commencer à 3' }).click();
+	await expect(lea).toHaveURL(/partie\/\?id=/);
+	const partie = lea.url();
+	await marquer(lea, 6);
+	await synchroniser(lea);
+	await synchroniser(julien);
+	await julien.goto(partie);
+	await expect(total(julien)).toHaveText('6');
+	await suivant(julien).click();
+	await marquer(julien, 7);
+	await synchroniser(julien);
+	await synchroniser(lea);
+	await lea.goto(partie);
+	await expect(lea.locator('.ratelier li').nth(1)).toContainText('7');
+
+	/* Rejouer depuis la partie de Léa : elle est à Julien, avec ses joueurs. */
+	await julien.goto(partie);
+	await julien.getByRole('button', { name: /^Terminer|Terminer la partie maintenant/ }).first().click();
+	await julien.getByRole('button', { name: 'Rejouer' }).click();
+	await expect(julien).not.toHaveURL(partie);
+	await marquer(julien, 1);
+	await synchroniser(julien);
+	await expect(julien.getByText(/élément/)).toHaveCount(0);
+	await julien.goto('historique/');
+	await expect(julien.getByText(/Mon compte/)).toBeVisible();
+	await julien.context().close();
+});
+
+test('un identifiant dicté, une demande, puis la fin du partage', async ({ page: ana, browser }) => {
+	test.setTimeout(60_000);
+	await inscrire(ana, 'Ana');
+	const bob = await appareil(browser);
+	await inscrire(bob, 'Bob');
+	await bob.goto('joueurs/');
+	const identifiant = (await bob.locator('.identifiant').textContent())!;
+	expect(identifiant).toMatch(/^Bob#\d{4,}$/);
+
+	await jouer(ana, { Ana: 3, Bob: 5 });
+	await ana.goto('joueurs/');
+	await ana.getByRole('button', { name: 'Modifier Bob' }).click();
+	await ana.getByRole('button', { name: 'Relier à son compte' }).click();
+	await ana.getByLabel('Son identifiant').fill('bob');
+	await ana.getByRole('button', { name: 'Envoyer la demande' }).click();
+	await expect(ana.getByRole('alert')).toContainText('ressemble à Léa#2075');
+	await ana.getByLabel('Son identifiant').fill(identifiant.toLowerCase());
+	await ana.getByRole('button', { name: 'Envoyer la demande' }).click();
+	await expect(ana.getByText('Si cet identifiant existe, la demande est partie.')).toBeVisible();
+
+	await synchroniser(bob);
+	await bob.goto('joueurs/');
+	await bob.getByRole('button', { name: 'Répondre à Ana' }).click();
+	await expect(bob.getByLabel('Vous êtes')).toBeVisible();
+	await verifier(bob);
+	await bob.getByRole('button', { name: 'Accepter' }).click();
+	await expect(bob.getByRole('button', { name: 'Modifier Bob' })).toContainText('1 victoire sur 1 partie');
+
+	await bob.getByRole('button', { name: 'Modifier Ana' }).click();
+	await bob.getByRole('button', { name: 'Ne plus partager' }).click();
+	await bob.getByRole('button', { name: 'Arrêter', exact: true }).click();
+	await expect(bob.getByRole('button', { name: 'Relier à son compte' })).toBeVisible();
+	await bob.goto('historique/');
+	await expect(bob.getByText('Victoire de Bob avec 5 points.')).toBeVisible();
+	await bob.context().close();
+});
