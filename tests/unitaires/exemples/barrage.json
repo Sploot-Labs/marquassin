@@ -1,0 +1,283 @@
+[
+	{
+		"nom": "exemples du livret, page 21 : 15 ressources font 3 points (Valérie, A), 2 gouttes font 2 points (Antoine, B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ressources": 15
+				}
+			},
+			"B": {
+				"0": {
+					"gouttes": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 2
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre joueurs, deux deuxièmes à égalité, 8 points chacun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 92,
+					"objectif": 7,
+					"ressources": 14,
+					"gouttes": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 88,
+					"objectif": 5,
+					"ressources": 9,
+					"gouttes": 4
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 95,
+					"objectif": 5,
+					"ressources": 4,
+					"gouttes": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 70,
+					"objectif": 2,
+					"ressources": 21,
+					"gouttes": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 112,
+			"B": 101,
+			"C": 103,
+			"D": 80
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois joueurs, deux premiers à égalité, 13 points chacun, victoire départagée à l'énergie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"objectif": 6,
+					"ressources": 10,
+					"gouttes": 2,
+					"energie": 12
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 82,
+					"objectif": 6,
+					"ressources": 4,
+					"gouttes": 2,
+					"energie": 18
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 60,
+					"objectif": 3,
+					"ressources": 5,
+					"gouttes": 1,
+					"energie": 25
+				}
+			}
+		},
+		"totaux": {
+			"A": 97,
+			"B": 97,
+			"C": 67
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : deux joueurs, 15 et 10 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 75,
+					"objectif": 2,
+					"ressources": 24,
+					"gouttes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 71,
+					"objectif": 4,
+					"ressources": 3,
+					"gouttes": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 89,
+			"B": 91
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre joueurs à égalité sur l'objectif, 8 points chacun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"objectif": 3,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 51,
+					"objectif": 3,
+					"ressources": 4,
+					"gouttes": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 52,
+					"objectif": 3,
+					"ressources": 5,
+					"gouttes": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 53,
+					"objectif": 3,
+					"ressources": 0,
+					"gouttes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 58,
+			"B": 59,
+			"C": 61,
+			"D": 62
+		},
+		"gagnants": [
+			"D"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité à deux pour la troisième place, 3 points chacun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"objectif": 9,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"objectif": 8,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"objectif": 1,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 40,
+					"objectif": 1,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 55,
+			"B": 50,
+			"C": 43,
+			"D": 43
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois premiers à égalité, 10 points chacun, rien pour le quatrième",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"objectif": 4,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 41,
+					"objectif": 4,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 42,
+					"objectif": 4,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 45,
+					"objectif": 1,
+					"ressources": 0,
+					"gouttes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 51,
+			"C": 52,
+			"D": 45
+		},
+		"gagnants": [
+			"C"
+		]
+	}
+]

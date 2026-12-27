@@ -359,6 +359,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "barrage",
+		"nom": "Barrage",
+		"symbole": "goutte",
+		"ambiance": "metropole",
+		"motsCles": [
+			"cranio creations",
+			"intrafin",
+			"hydroélectrique",
+			"énergie",
+			"eau",
+			"centrale",
+			"luciani"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "black-stories",
 		"nom": "Black Stories",
 		"symbole": "loupe",
@@ -814,6 +836,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "cosy-casa",
+		"nom": "Cosy Casa",
+		"symbole": "livre",
+		"ambiance": "salon",
+		"motsCles": [
+			"my shelfie",
+			"bibliothèque",
+			"tuiles",
+			"objets",
+			"chat",
+			"gigamic",
+			"cranio creations"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "courtisans",
 		"nom": "Courtisans",
 		"symbole": "couronne",
@@ -1133,6 +1177,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "everdell-farshore",
+		"nom": "Everdell Farshore",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"farshore",
+			"everdell",
+			"starling games",
+			"matagot",
+			"james wilson",
+			"clarissa wilson",
+			"navire",
+			"mer",
+			"créatures",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2055,6 +2124,26 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "looot",
+		"nom": "Looot",
+		"symbole": "epee",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"vikings",
+			"fjord",
+			"drakkars",
+			"gigamic",
+			"jarl"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "loup-garou-pour-une-nuit",
 		"nom": "Loup-Garou pour une nuit",
 		"symbole": "lune",
@@ -2141,6 +2230,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "mon-p-tit-everdell",
+		"nom": "Mon p'tit Everdell",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"my lil everdell",
+			"welcome to everdell",
+			"bienvenue à everdell",
+			"everdell",
+			"matagot",
+			"starling games",
+			"enfants",
+			"famille",
+			"parade"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "monopoly",
@@ -2423,6 +2536,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "pillards-de-scythie",
+		"nom": "Pillards de Scythie",
+		"symbole": "epee",
+		"ambiance": "prairie",
+		"motsCles": [
+			"raiders of scythia",
+			"scythes",
+			"garphill",
+			"pixie games",
+			"shem phillips",
+			"raid",
+			"aigle",
+			"cheval"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "pina-coladice",
 		"nom": "Piña Coladice",
 		"symbole": "de",
@@ -2489,6 +2625,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "point-galaxy",
+		"nom": "Point Galaxy",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"planètes",
+			"espace",
+			"cartes",
+			"système solaire",
+			"flatout games",
+			"aeg",
+			"gigamic"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "potion-ou-poison",
 		"nom": "Potion ou Poison",
 		"symbole": "goutte",
@@ -2549,6 +2707,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "quadropolis",
+		"nom": "Quadropolis",
+		"symbole": "immeuble",
+		"ambiance": "metropole",
+		"motsCles": [
+			"ville",
+			"maire",
+			"architectes",
+			"urbaniste",
+			"bâtiments",
+			"tuiles",
+			"days of wonder",
+			"expert"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -3362,6 +3543,50 @@ export const catalogue: EntreeCatalogue[] = [
 			"max": 4
 		},
 		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "tikal",
+		"nom": "Tikal",
+		"symbole": "pyramide",
+		"ambiance": "jungle",
+		"motsCles": [
+			"temple",
+			"maya",
+			"jungle",
+			"kramer",
+			"kiesling",
+			"super meeple",
+			"volcan",
+			"explorateurs"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 4
+	},
+	{
+		"id": "tiny-towns",
+		"nom": "Tiny Towns",
+		"symbole": "maison",
+		"ambiance": "prairie",
+		"motsCles": [
+			"petites villes",
+			"cubes",
+			"bâtiments",
+			"ressources",
+			"aeg",
+			"alderac"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
 	},

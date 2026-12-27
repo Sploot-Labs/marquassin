@@ -4101,3 +4101,63 @@
 	--cadre: #e39a3b;
 	--vif: #e9ae62;
 }
+[data-jeu='tikal'][data-jeu='tikal'][data-jeu='tikal'] {
+	--ardoise: #12352a;
+	--ardoise-2: #2a493f;
+	--cadre: #b9cf3f;
+	--vif: #b9cf3f;
+}
+[data-jeu='barrage'][data-jeu='barrage'][data-jeu='barrage'] {
+	--ardoise: #1f2b26;
+	--ardoise-2: #35403c;
+	--cadre: #e3b04b;
+	--vif: #e3b04b;
+}
+[data-jeu='everdell-farshore'][data-jeu='everdell-farshore'][data-jeu='everdell-farshore'] {
+	--ardoise: #12344a;
+	--ardoise-2: #2a485c;
+	--cadre: #f0a04b;
+	--vif: #f1a452;
+}
+[data-jeu='looot'][data-jeu='looot'][data-jeu='looot'] {
+	--ardoise: #12384f;
+	--ardoise-2: #2a4c61;
+	--cadre: #f0a63a;
+	--vif: #f1ab46;
+}
+[data-jeu='cosy-casa'][data-jeu='cosy-casa'][data-jeu='cosy-casa'] {
+	--ardoise: #3a1c14;
+	--ardoise-2: #4e332c;
+	--cadre: #f0a13c;
+	--vif: #f0a13c;
+}
+[data-jeu='point-galaxy'][data-jeu='point-galaxy'][data-jeu='point-galaxy'] {
+	--ardoise: #2e0a52;
+	--ardoise-2: #432363;
+	--cadre: #ff9d4d;
+	--vif: #ff9d4d;
+}
+[data-jeu='quadropolis'][data-jeu='quadropolis'][data-jeu='quadropolis'] {
+	--ardoise: #17233f;
+	--ardoise-2: #2e3952;
+	--cadre: #f2b81f;
+	--vif: #f2b81f;
+}
+[data-jeu='mon-p-tit-everdell'][data-jeu='mon-p-tit-everdell'][data-jeu='mon-p-tit-everdell'] {
+	--ardoise: #17301f;
+	--ardoise-2: #2e4535;
+	--cadre: #f0813a;
+	--vif: #f3985d;
+}
+[data-jeu='pillards-de-scythie'][data-jeu='pillards-de-scythie'][data-jeu='pillards-de-scythie'] {
+	--ardoise: #4a1f1a;
+	--ardoise-2: #5c3531;
+	--cadre: #f2b63d;
+	--vif: #f2b63d;
+}
+[data-jeu='tiny-towns'][data-jeu='tiny-towns'][data-jeu='tiny-towns'] {
+	--ardoise: #3a1f16;
+	--ardoise-2: #4e352d;
+	--cadre: #f5b82e;
+	--vif: #f5b82e;
+}

@@ -1,0 +1,87 @@
+{
+	"format": 1,
+	"id": "mon-p-tit-everdell",
+	"version": 1,
+	"nom": "Mon p'tit Everdell",
+	"motsCles": [
+		"my lil everdell",
+		"welcome to everdell",
+		"bienvenue à everdell",
+		"everdell",
+		"matagot",
+		"starling games",
+		"enfants",
+		"famille",
+		"parade"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Points des cartes",
+			"valeur": "cartes",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "cartes",
+			"libelle": "Points des cartes",
+			"aide": "Points imprimés sur toutes vos cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "defiles",
+			"libelle": "Jetons Parade",
+			"aide": "Somme des jetons gagnés : 3 à 6 points chacun, quatre au plus",
+			"type": "nombre",
+			"min": 0,
+			"max": 24,
+			"raccourcis": [
+				3,
+				4,
+				5,
+				6
+			]
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Point",
+			"aide": "Après avoir échangé 2 ressources contre 1 jeton et pris les bonus des cartes violettes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100,
+			"raccourcis": [
+				1,
+				5
+			]
+		}
+	],
+	"score": {
+		"somme": [
+			"cartes",
+			"defiles",
+			"jetons"
+		]
+	},
+	"source": {
+		"titre": "My Lil' Everdell, livret de règles en anglais, Starling Games, 2022",
+		"url": "https://www.dropbox.com/scl/fi/w6pttvj8gwo7sznedhp75/My-Lil-Everdell-rulebook_v4_2022-04-11.pdf?rlkey=lmf9fh4dokuq91czk5sx37chw&dl=0",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret anglais proposé par Matagot. Le livret français n'a pas été trouvé : les mots de la feuille peuvent différer de ceux de la boîte."
+	},
+	"remarques": [
+		"Avant de compter : 2 ressources restantes, quelles qu'elles soient, valent 1 jeton Point, puis chaque carte violette donne ses jetons bonus.",
+		"Égalité : le plus de points sur les cartes l'emporte. Le livret ne prévoit rien au-delà.",
+		"En solo, l'adversaire ne change pas ses ressources en points, et vous gagnez aussi en cas d'égalité."
+	]
+}

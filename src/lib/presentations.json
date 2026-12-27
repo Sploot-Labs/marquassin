@@ -5007,5 +5007,415 @@
 				"teinte": "brun"
 			}
 		}
+	},
+	"tikal": {
+		"titre": "Quelle expédition révèle Tikal ?",
+		"champs": {
+			"temples": {
+				"icone": "pyramide",
+				"teinte": "vert"
+			},
+			"seuls": {
+				"icone": "masque",
+				"teinte": "jaune"
+			},
+			"paires": {
+				"icone": "masque",
+				"teinte": "orange"
+			},
+			"brelans": {
+				"icone": "masque",
+				"teinte": "rouge"
+			},
+			"encheres": {
+				"icone": "retour",
+				"teinte": "gris"
+			},
+			"gardien": {
+				"icone": "bouclier",
+				"teinte": "bleu"
+			},
+			"jetons": {
+				"icone": "medaille",
+				"teinte": "brun"
+			}
+		}
+	},
+	"barrage": {
+		"titre": "Qui dompte la rivière ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"objectif": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"gouttes": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"energie": {
+				"icone": "eclair",
+				"teinte": "violet"
+			}
+		}
+	},
+	"everdell-farshore": {
+		"titre": "Quelle ville règne sur le rivage ?",
+		"champs": {
+			"base": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"prosperite": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"jetons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"navire": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"tresors": {
+				"icone": "perle",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"nb-tuiles": {
+				"icone": "carte",
+				"teinte": "rouge"
+			},
+			"valeur-tuiles": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"looot": {
+		"titre": "Qui deviendra Jarl de tous les vikings ?",
+		"champs": {
+			"chateaux": {
+				"icone": "temple",
+				"teinte": "rose"
+			},
+			"bonus-chateaux": {
+				"icone": "plus",
+				"teinte": "rose"
+			},
+			"tours": {
+				"icone": "tour",
+				"teinte": "gris"
+			},
+			"bonus-tours": {
+				"icone": "plus",
+				"teinte": "gris"
+			},
+			"maisons": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"bonus-maisons": {
+				"icone": "plus",
+				"teinte": "jaune"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "orange"
+			},
+			"bonus-or": {
+				"icone": "plus",
+				"teinte": "orange"
+			},
+			"moutons": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"bonus-moutons": {
+				"icone": "plus",
+				"teinte": "blanc"
+			},
+			"bois": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"bonus-bois": {
+				"icone": "plus",
+				"teinte": "vert"
+			},
+			"port": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"autel": {
+				"icone": "temple",
+				"teinte": "turquoise"
+			},
+			"palais": {
+				"icone": "couronne",
+				"teinte": "brun"
+			},
+			"trophee": {
+				"icone": "trophee",
+				"teinte": "rouge"
+			},
+			"drakkars-rates": {
+				"icone": "vague",
+				"teinte": "violet"
+			}
+		}
+	},
+	"cosy-casa": {
+		"titre": "Qui a la bibliothèque la mieux rangée ?",
+		"champs": {
+			"commun1": {
+				"icone": "medaille",
+				"teinte": "rouge"
+			},
+			"commun2": {
+				"icone": "medaille",
+				"teinte": "bleu"
+			},
+			"fin": {
+				"icone": "drapeaufin",
+				"teinte": "violet"
+			},
+			"perso": {
+				"icone": "carte",
+				"teinte": "brun"
+			},
+			"groupes3": {
+				"icone": "de3",
+				"teinte": "turquoise"
+			},
+			"groupes4": {
+				"icone": "de4",
+				"teinte": "vert"
+			},
+			"groupes5": {
+				"icone": "de5",
+				"teinte": "jaune"
+			},
+			"groupes6": {
+				"icone": "de6",
+				"teinte": "rose"
+			},
+			"place": {
+				"icone": "fauteuil",
+				"teinte": "gris"
+			}
+		}
+	},
+	"point-galaxy": {
+		"titre": "Quelle galaxie brille le plus ?",
+		"champs": {
+			"soleils": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"planetes": {
+				"icone": "planete",
+				"teinte": "bleu"
+			},
+			"lunes": {
+				"icone": "lune",
+				"teinte": "gris"
+			},
+			"recherche": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"jetons-fusee": {
+				"icone": "medaille",
+				"teinte": "rose"
+			},
+			"asteroides": {
+				"icone": "feu",
+				"teinte": "turquoise"
+			},
+			"symboles-fusee": {
+				"icone": "haut",
+				"teinte": "orange"
+			}
+		}
+	},
+	"quadropolis": {
+		"titre": "Qui a bâti la plus belle métropole ?",
+		"champs": {
+			"habitations": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"commerces": {
+				"icone": "piece",
+				"teinte": "violet"
+			},
+			"parcs": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"usines": {
+				"icone": "usine",
+				"teinte": "rouge"
+			},
+			"quartiers": {
+				"icone": "colonne",
+				"teinte": "turquoise"
+			},
+			"imprimes": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"bureaux": {
+				"icone": "immeuble",
+				"teinte": "gris"
+			},
+			"monuments": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"ligne-ports": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"colonne-ports": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"habitants-perdus": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"barils-perdus": {
+				"icone": "tonneau",
+				"teinte": "rouge"
+			},
+			"habitants-places": {
+				"icone": "pion",
+				"teinte": "gris"
+			},
+			"cases-vides": {
+				"icone": "carre",
+				"teinte": "gris"
+			}
+		}
+	},
+	"mon-p-tit-everdell": {
+		"titre": "Qui mènera la plus belle parade ?",
+		"champs": {
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"defiles": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"jetons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"pillards-de-scythie": {
+		"titre": "Qui dominera la steppe ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"equipage": {
+				"icone": "equipe",
+				"teinte": "rouge"
+			},
+			"animaux": {
+				"icone": "patte",
+				"teinte": "brun"
+			},
+			"quetes": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"equipement": {
+				"icone": "bouclier",
+				"teinte": "gris"
+			},
+			"chariots": {
+				"icone": "roue",
+				"teinte": "bleu"
+			},
+			"betail": {
+				"icone": "boeuf",
+				"teinte": "brun"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"reserve": {
+				"icone": "pot",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"tiny-towns": {
+		"titre": "Quelle petite ville est la plus prospère ?",
+		"champs": {
+			"chaumieres-nourries": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"gris": {
+				"icone": "goutte",
+				"teinte": "gris"
+			},
+			"orange": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"vert": {
+				"icone": "tonneau",
+				"teinte": "vert"
+			},
+			"jaune": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"noir": {
+				"icone": "usine",
+				"teinte": "noir"
+			},
+			"monument": {
+				"icone": "colonne",
+				"teinte": "violet"
+			},
+			"vides": {
+				"icone": "grille",
+				"teinte": "brun"
+			},
+			"tours-batisseur": {
+				"icone": "couronne",
+				"teinte": "rose"
+			},
+			"chaumieres-total": {
+				"icone": "immeuble",
+				"teinte": "turquoise"
+			}
+		}
 	}
 }

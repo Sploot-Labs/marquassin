@@ -1,0 +1,223 @@
+{
+	"format": 1,
+	"id": "cosy-casa",
+	"version": 1,
+	"nom": "Cosy Casa",
+	"motsCles": [
+		"my shelfie",
+		"bibliothèque",
+		"tuiles",
+		"objets",
+		"chat",
+		"gigamic",
+		"cranio creations"
+	],
+	"symbole": "livre",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place la plus loin après le premier joueur",
+			"valeur": "place",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "commun1",
+			"libelle": "Premier objectif commun",
+			"aide": "Points du jeton pris sur cette carte, 0 si vous n'en avez pas",
+			"section": "Jetons",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0
+				},
+				{
+					"valeur": 2
+				},
+				{
+					"valeur": 4
+				},
+				{
+					"valeur": 6
+				},
+				{
+					"valeur": 8
+				}
+			]
+		},
+		{
+			"id": "commun2",
+			"libelle": "Second objectif commun",
+			"aide": "À laisser vide si vous jouez avec une seule carte",
+			"section": "Jetons",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0
+				},
+				{
+					"valeur": 2
+				},
+				{
+					"valeur": 4
+				},
+				{
+					"valeur": 6
+				},
+				{
+					"valeur": 8
+				}
+			]
+		},
+		{
+			"id": "fin",
+			"libelle": "Jeton Fin de partie",
+			"aide": "Pour la première bibliothèque entièrement remplie",
+			"section": "Jetons",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "perso",
+			"libelle": "Tuiles bien placées",
+			"unite": "une tuile bien placée",
+			"aide": "Tuiles posées exactement comme sur votre carte : 1, 2, 4, 6, 9 ou 12 points",
+			"section": "Objectif personnel",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "groupes3",
+			"libelle": "Groupes de 3",
+			"unite": "un groupe de 3",
+			"aide": "2 points par groupe de 3 tuiles du même type qui se touchent par un côté",
+			"section": "Tuiles adjacentes",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "groupes4",
+			"libelle": "Groupes de 4",
+			"unite": "un groupe de 4",
+			"aide": "3 points par groupe",
+			"section": "Tuiles adjacentes",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "groupes5",
+			"libelle": "Groupes de 5",
+			"unite": "un groupe de 5",
+			"aide": "5 points par groupe",
+			"section": "Tuiles adjacentes",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "groupes6",
+			"libelle": "Groupes de 6 ou plus",
+			"unite": "un groupe de 6 ou plus",
+			"aide": "8 points par groupe, même s'il compte plus de 6 tuiles",
+			"section": "Tuiles adjacentes",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "place",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "1 pour le premier joueur, puis 2, 3 et 4 dans le sens des aiguilles d'une montre",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-perso",
+			"libelle": "Points de l'objectif personnel",
+			"valeur": {
+				"table": {
+					"valeur": "perso",
+					"points": [
+						0,
+						1,
+						2,
+						4,
+						6,
+						9,
+						12
+					]
+				}
+			}
+		},
+		{
+			"id": "points-groupes",
+			"libelle": "Points des groupes",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"groupes3"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"groupes4"
+						]
+					},
+					{
+						"produit": [
+							5,
+							"groupes5"
+						]
+					},
+					{
+						"produit": [
+							8,
+							"groupes6"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"commun1",
+			"commun2",
+			"fin",
+			"points-perso",
+			"points-groupes"
+		]
+	},
+	"source": {
+		"titre": "Règle Cosy Casa, édition française, Gigamic et Cranio Creations, 2022",
+		"url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=317",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne donne pas de nombre maximal de groupes : les limites des cases viennent des 30 cases de la bibliothèque."
+	},
+	"remarques": [
+		"Égalité : la personne assise le plus loin du premier joueur, dans le sens des aiguilles d'une montre, l'emporte.",
+		"Un groupe réunit des tuiles de même couleur de fond, même si leurs dessins diffèrent."
+	]
+}
