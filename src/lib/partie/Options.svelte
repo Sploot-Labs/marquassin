@@ -156,7 +156,7 @@
 </div>
 
 <label class="coche">
-	<input type="checkbox" checked={app.ecranAllume} disabled={!('wakeLock' in navigator)} onchange={(e) => app.regler('ecranAllume', e.currentTarget.checked)} />
+	<input type="checkbox" checked={app.ecranAllume && 'wakeLock' in navigator} disabled={!('wakeLock' in navigator)} onchange={(e) => app.regler('ecranAllume', e.currentTarget.checked)} />
 	<span>Garder l'écran allumé{'wakeLock' in navigator ? '' : ' (non permis par ce navigateur)'}</span>
 </label>
 

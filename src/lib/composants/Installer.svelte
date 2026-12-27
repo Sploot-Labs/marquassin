@@ -72,7 +72,8 @@
 		padding: 0.75rem;
 	}
 	:global([data-installer]) .fixe,
-	:global([data-installer]:not([data-installer-masque])) .installer {
+	/* Sur l'accueil, après une première partie terminée : pas avant d'avoir servi. */
+	:global([data-installer][data-accueil~='rejouer']:not([data-installer-masque])) .installer {
 		display: flex;
 	}
 	img {
@@ -80,6 +81,7 @@
 	}
 	p {
 		flex: 1;
+		max-width: none;
 		min-width: 0;
 		line-height: 1.3;
 		overflow-wrap: normal;

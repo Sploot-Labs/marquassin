@@ -1,14 +1,16 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { appeler } from '#lib/etat/api.ts';
 	import { app, ecouterDocuments, local, messages } from '#lib/etat/app.svelte.ts';
 	import { copier, poserAmbiance, rejouerPartie } from '#lib/etat/outils.ts';
 	import { aUneFiche } from '#lib/etat/photo.ts';
+	import { estRecue } from '#lib/etat/liens.ts';
 	import { mettreDeCote } from '#lib/etat/secours.ts';
 	import { ambianceDe } from '#lib/jeux/index.ts';
-	import { calculer, type Manche } from '#lib/moteur/calcul.ts';
+	import { calculer, manchesOubliees, rienSaisi, type Manche, type Oubli } from '#lib/moteur/calcul.ts';
 	import {
 		ajouterManche,
 		annuler,
@@ -23,7 +25,7 @@
 		terminer
 	} from '#lib/moteur/partie.ts';
 	import { fusionnerPartie } from '#lib/moteur/fusion.ts';
-	import { ecrireNombre, resume } from '#lib/moteur/textes.ts';
+	import { ecrireNombre, enumerer, resume } from '#lib/moteur/textes.ts';
 	import type { Champ, Participant, Partie, Position, Valeur } from '#lib/moteur/types.ts';
 	import { presentationDe } from '#lib/presentation.ts';
 	import Icone from '#lib/composants/Icone.svelte';
@@ -54,6 +56,16 @@
 		suite && 'participant' in suite ? partie?.participants.find((p) => p.id === suite.participant) : null
 	);
 
+	const oublis = $derived(partie && r && !finie ? manchesOubliees(partie, r) : []);
+	/** Seule la manche qui vient de passer est rappelée pendant la saisie. Les autres attendent la fin. */
+	const oublisRecents = $derived(
+		oublis.filter((o) => o.manche === (pos?.manche === 'F' ? (partie?.manches ?? 0) : (pos?.manche ?? 0)) - 1)
+	);
+	const nomOubli = (o: Oubli) => `${o.participant.nom}, ${nomManche(partie!.feuille, o.manche).toLowerCase()}`;
+	let finOuverte = $state(false);
+	/** La partie d'un proche : lui seul peut l'abandonner. */
+	const recue = $derived(partie ? estRecue(partie) : false);
+
 	const presentation = $derived(presentationDe(partie?.feuille.id ?? ''));
 	/** Garde l'onglet de la manche en cours visible, sans faire bouger la page. */
 	const centrer = (ici: boolean) => (b: HTMLElement) => {
@@ -71,7 +83,10 @@
 	});
 	/* L'accueil garde la place de cette partie dès le premier retour. */
 	$effect(() => {
-		if (partie) local('accueil', finie ? 'rejouer' : local('accueil')?.includes('rejouer') ? 'reprise rejouer' : 'reprise');
+		if (!partie) return;
+		const avant = local('accueil') ?? '';
+		const jeux = /jeux\d/.exec(avant)?.[0] ?? '';
+		local('accueil', `${finie ? 'rejouer' : avant.includes('rejouer') ? 'reprise rejouer' : 'reprise'} ${jeux}`.trim());
 	});
 
 	const id = () => new URL(location.href).searchParams.get('id') ?? '';
@@ -184,13 +199,25 @@
 		document.querySelector<HTMLElement>(selecteur)?.focus({ preventScroll: true });
 		scrollTo({ top: 0 });
 	}
+	/** Un oubli fausserait le résultat, et une partie sans point n'en a pas : on demande d'abord. */
+	function finir(quandMeme = false) {
+		if (!partie) return;
+		finOuverte = !quandMeme && (rienSaisi(partie) || oublis.length > 0);
+		if (finOuverte) return;
+		modifier((x) => terminer(x));
+		void viser('#titre-partie');
+	}
+	async function abandonner() {
+		if (!partie) return;
+		const { id: laquelle } = partie;
+		await file;
+		await (await app.depot()).supprimer('partie', laquelle);
+		await goto(resolve('/'), { replaceState: true });
+		messages.dire("Partie abandonnée. Elle n'apparaît pas dans l'historique.");
+	}
 	function avancer() {
 		if (!suite) return;
-		if (suite.type === 'terminer') {
-			modifier((x) => ({ ...terminer(x), position: { ...x.position } }));
-			void viser('#titre-partie');
-			return;
-		}
+		if (suite.type === 'terminer') return finir();
 		if (suite.type === 'nouvelle-manche')
 			modifier((x) => {
 				const y = ajouterManche(x);
@@ -276,7 +303,7 @@
 	);
 
 	function clavier(e: KeyboardEvent) {
-		if (options || photoOuverte || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+		if (options || photoOuverte || finOuverte || !(e.ctrlKey || e.metaKey) || e.altKey) return;
 		const t = e.key.toLowerCase();
 		if (t === 'z' || t === 'y') {
 			e.preventDefault();
@@ -374,15 +401,21 @@
 				{#if photoPossible}
 					<div><button class="btn photo" type="button" onclick={photographier}><Icone nom="photo" />Compter avec une photo</button></div>
 				{/if}
+				{#if oublisRecents[0]}
+					<div class="papier rang entre oubli" role="status">
+						<p>{nomManche(p.feuille, oublisRecents[0].manche)} : {enumerer(oublisRecents.map((o) => o.participant.nom))} {oublisRecents.length > 1 ? "n'ont" : "n'a"} pas de points.</p>
+						<button class="btn" type="button" onclick={() => corriger(oublisRecents[0]!.participant.id, oublisRecents[0]!.manche)}>Compléter</button>
+					</div>
+				{/if}
 				<Saisie partie={p} participant={actif} resultat={caseActive} saisir={noter} valider={avancer} />
 				{#if r.finAtteinte}
 					<div class="papier rang entre">
 						<p>{p.feuille.seuilFin !== undefined && p.feuille.manches === null ? `Un total a atteint ${p.feuille.seuilFin} : la partie peut s'arrêter.` : 'Tout est rempli.'}</p>
-						<button class="btn" type="button" onclick={() => { modifier((x) => terminer(x)); void viser('#titre-partie'); }}>Voir le résultat</button>
+						<button class="btn" type="button" onclick={() => finir()}>Voir le résultat</button>
 					</div>
 				{:else}
 					<div class="rang">
-						<button class="btn nu" type="button" onclick={() => { modifier((x) => terminer(x)); void viser('#titre-partie'); }}>Terminer la partie maintenant</button>
+						<button class="btn nu" type="button" onclick={() => finir()}>Terminer la partie maintenant</button>
 					</div>
 				{/if}
 			</div>
@@ -413,6 +446,21 @@
 
 	<Dialogue titre="Options de la partie" bind:ouvert={options}>
 		<Options partie={p} {modifier} fermer={() => (options = false)} />
+	</Dialogue>
+	<Dialogue titre={rienSaisi(p) ? 'Aucun point saisi' : 'Il manque des points'} bind:ouvert={finOuverte}>
+		{#if rienSaisi(p)}
+			<p>Cette partie n'a pas de score. Continuez-la, {recue ? 'ou revenez-y plus tard.' : 'ou abandonnez-la : elle ne sera pas gardée.'}</p>
+			<button class="btn principal" type="button" onclick={() => (finOuverte = false)}>Continuer la partie</button>
+			{#if !recue}<button class="btn danger" type="button" onclick={abandonner}>Abandonner la partie</button>{/if}
+		{:else}
+			<p>Une manche vide n'ajoute rien au total, ce qui peut changer le gagnant. Touchez-la pour la compléter.</p>
+			<ul class="pile serre">
+				{#each oublis as o (`${o.participant.id}|${o.manche}`)}
+					<li><button class="btn manque" type="button" onclick={() => { finOuverte = false; corriger(o.participant.id, o.manche); }}><Jeton {...o.participant} />{nomOubli(o)}</button></li>
+				{/each}
+			</ul>
+			<button class="btn principal" type="button" onclick={() => finir(true)}>Voir le résultat quand même</button>
+		{/if}
 	</Dialogue>
 	{#if photo}
 		<photo.Boite partie={p} participant={photo.qui} manche={photo.manche} bind:ouvert={photoOuverte} enregistrer={garderPhoto} />
@@ -607,6 +655,13 @@
 		font-weight: 750;
 		text-align: right;
 	}
+	/* « −102 » tient sur une ligne, à quatre joueurs sur un petit téléphone. */
+	.ratelier .chiffres {
+		white-space: nowrap;
+	}
+	.ratelier :global(.jeton) {
+		font-size: 0.8125rem;
+	}
 	.ratelier button[aria-current] {
 		background: var(--joueur);
 		color: #fff;
@@ -628,6 +683,16 @@
 	}
 	.entre {
 		justify-content: space-between;
+	}
+	.oubli {
+		flex-wrap: nowrap;
+		padding: 0.5rem 0.5rem 0.5rem 1rem;
+		line-height: 1.3;
+	}
+	.manque {
+		width: 100%;
+		justify-content: flex-start;
+		text-align: left;
 	}
 
 	.barre {
@@ -735,6 +800,25 @@
 		}
 		.total strong {
 			font-size: 1.6rem;
+		}
+		.tete {
+			padding-block: 0;
+		}
+		/* Une rangée de plaques basses : le pavé remonte au-dessus de la barre. */
+		.ratelier button {
+			min-height: 2.75rem;
+			grid-template-columns: auto minmax(0, 1fr) auto;
+			padding-block: 0.1rem;
+		}
+		.petit-nom {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.ratelier .chiffres {
+			grid-column: 3;
+		}
+		.saisie {
+			gap: 0.5rem;
 		}
 	}
 	@media (max-width: 18rem) {

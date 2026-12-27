@@ -16,9 +16,13 @@
 		{ route: '/historique', nom: 'Historique', icone: 'historique' },
 		{ route: '/statistiques', nom: 'Stats', icone: 'stats' },
 		{ route: '/joueurs', nom: 'Joueurs', icone: 'joueurs' },
-		{ route: '/reglages', nom: 'Réglages', icone: 'reglages' }
+		{ route: '/plus', nom: 'Plus', icone: 'options' }
 	] as const;
-	const enPartie = $derived(page.route.id === '/partie');
+	/** L'onglet de chaque écran : « Plus » reste allumé sur ceux qu'il contient. */
+	const DANS_PLUS = ['/reglages', '/compte', '/groupes', '/feuilles', '/feuilles/creer', '/imprimer', '/demander', '/plan', '/confidentialite', '/accessibilite'];
+	const courant = (route: string) =>
+		page.route.id === route ? 'page' : route === '/plus' && DANS_PLUS.includes(page.route.id ?? '') ? 'true' : undefined;
+	const pleinEcran = $derived(page.route.id === '/partie' || page.route.id === '/tirage');
 
 	let attente = $state.raw<ServiceWorker | null>(null);
 
@@ -73,15 +77,15 @@
 
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
-<div class={['cadre', { partie: enPartie }]}>
-	{#if !enPartie}
+<div class={['cadre', { partie: pleinEcran }]}>
+	{#if !pleinEcran}
 		<header>
 			<a class="marque" href={resolve('/')}><img src={asset('favicon.svg')} alt="" width="32" height="32" />Marquassin</a>
 			<nav aria-label="Principale">
 				<ul>
 					{#each liens as l (l.route)}
 						<li>
-							<a href={resolve(l.route)} aria-current={page.route.id === l.route ? 'page' : undefined}>
+							<a href={resolve(l.route)} aria-current={courant(l.route)}>
 								<span class="pastille"><Icone nom={l.icone} /></span>
 								{l.nom}
 							</a>
@@ -94,7 +98,7 @@
 
 	<main id="contenu" tabindex="-1">
 		{#if app.panne}<p class="papier erreur" role="alert">{app.panne}</p>{/if}
-		{#if attente && !enPartie}
+		{#if attente && !pleinEcran}
 			<div class="papier rang maj">
 				<p>Une nouvelle version du site est prête.</p>
 				<button class="btn" type="button" onclick={mettreAJour}>Mettre à jour</button>
@@ -103,12 +107,9 @@
 		{@render children()}
 	</main>
 
-	{#if !enPartie}
+	{#if !pleinEcran}
 		<footer>
 			<ul class="rang">
-				<li><a href={resolve('/feuilles')}>Créer une feuille</a></li>
-				<li><a href={resolve('/imprimer')}>Imprimer</a></li>
-				<li><a href={resolve('/compte')}>Compte</a></li>
 				<li><a href={resolve('/plan')}>Plan du site</a></li>
 				<li><a href={resolve('/confidentialite')}>Confidentialité</a></li>
 				<li><a href={resolve('/accessibilite')}>Accessibilité</a></li>

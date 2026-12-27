@@ -44,7 +44,7 @@ type M = { lcp: number; cls: number; inp: number; decalages: string[] };
 const lire = (page: import('@playwright/test').Page) => page.evaluate(() => (window as never as { m: M }).m);
 
 /* Trois passages par page, l'un après l'autre : en parallèle ils se gêneraient. */
-for (const chemin of ['', 'nouvelle/?jeu=pixies', 'statistiques/']) {
+for (const chemin of ['', 'nouvelle/?jeu=pixies', 'statistiques/', 'tirage/']) {
 	const mesures: M[] = [];
 	let octets = 0;
 	for (let i = 0; i < 3; i++) {

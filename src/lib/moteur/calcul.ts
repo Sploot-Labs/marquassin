@@ -283,6 +283,30 @@ export function calculer(partie: DonneesCalcul): Resultats {
 	};
 }
 
+/** Personne n'a de points : la partie n'a pas été jouée. Zéro est un point saisi. */
+export const aucunPoint = (r: Resultats): boolean => r.classement.every((x) => x.total === null && x.victoire === null);
+
+/** Aucune case remplie : il n'y a rien à perdre. Une annonce sans score, elle, est déjà une saisie. */
+export const rienSaisi = ({ saisies }: Pick<Partie, 'saisies'>): boolean =>
+	Object.values(saisies).every(({ v }) => v === null || v === false);
+
+export interface Oubli {
+	participant: Participant;
+	manche: Manche;
+}
+/** Qui est resté vide dans une manche où quelqu'un d'autre a des points. */
+export function manchesOubliees({ feuille }: Pick<Partie, 'feuille'>, r: Resultats): Oubli[] {
+	if (r.classement.some((x) => x.victoire)) return [];
+	const enJeu = r.participants.filter((x) => !x.participant.retire);
+	const manches: Manche[] = (enJeu[0]?.manches ?? []).map((_, i) => i);
+	if (aUneFinale(feuille)) manches.push('F');
+	return manches.flatMap((manche) => {
+		const score = (x: ResultatParticipant) => (manche === 'F' ? x.finale : x.manches[manche])?.score ?? null;
+		const vides = enJeu.filter((x) => score(x) === null);
+		return vides.length === enJeu.length ? [] : vides.map((x) => ({ participant: x.participant, manche }));
+	});
+}
+
 function comparer(a: number | null, b: number | null, sens: 'plus-haut' | 'plus-bas'): number {
 	if (a === b) return 0;
 	if (a === null) return 1;
