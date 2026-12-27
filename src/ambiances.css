@@ -4041,3 +4041,63 @@
 	--cadre: #f0a35c;
 	--vif: #f0a55f;
 }
+[data-jeu='el-grande'][data-jeu='el-grande'][data-jeu='el-grande'] {
+	--ardoise: #3d1226;
+	--ardoise-2: #502a3c;
+	--cadre: #f0a243;
+	--vif: #f0a243;
+}
+[data-jeu='ra'][data-jeu='ra'][data-jeu='ra'] {
+	--ardoise: #14264a;
+	--ardoise-2: #2c3c5c;
+	--cadre: #f2a93b;
+	--vif: #f2a93b;
+}
+[data-jeu='zooloretto'][data-jeu='zooloretto'][data-jeu='zooloretto'] {
+	--ardoise: #17361f;
+	--ardoise-2: #2e4a35;
+	--cadre: #ffb52e;
+	--vif: #ffb52e;
+}
+[data-jeu='teotihuacan'][data-jeu='teotihuacan'][data-jeu='teotihuacan'] {
+	--ardoise: #16302f;
+	--ardoise-2: #2d4544;
+	--cadre: #e59a4c;
+	--vif: #e7a057;
+}
+[data-jeu='pillards-de-la-mer-du-nord'][data-jeu='pillards-de-la-mer-du-nord'][data-jeu='pillards-de-la-mer-du-nord'] {
+	--ardoise: #173447;
+	--ardoise-2: #2e4859;
+	--cadre: #f0b43c;
+	--vif: #f0b43c;
+}
+[data-jeu='paladins-du-royaume-de-l-ouest'][data-jeu='paladins-du-royaume-de-l-ouest'][data-jeu='paladins-du-royaume-de-l-ouest'] {
+	--ardoise: #2a2013;
+	--ardoise-2: #3f362b;
+	--cadre: #e8743b;
+	--vif: #ec8a5a;
+}
+[data-jeu='vicomtes-du-royaume-de-l-ouest'][data-jeu='vicomtes-du-royaume-de-l-ouest'][data-jeu='vicomtes-du-royaume-de-l-ouest'] {
+	--ardoise: #1c2b3d;
+	--ardoise-2: #334050;
+	--cadre: #f0894a;
+	--vif: #f2955c;
+}
+[data-jeu='les-seigneurs-d-eauprofonde'][data-jeu='les-seigneurs-d-eauprofonde'][data-jeu='les-seigneurs-d-eauprofonde'] {
+	--ardoise: #3a1c1a;
+	--ardoise-2: #4e3331;
+	--cadre: #e3ad45;
+	--vif: #e3ad45;
+}
+[data-jeu='puerto-rico-1897'][data-jeu='puerto-rico-1897'][data-jeu='puerto-rico-1897'] {
+	--ardoise: #3b1d10;
+	--ardoise-2: #4f3428;
+	--cadre: #f29a3a;
+	--vif: #f29a3a;
+}
+[data-jeu='planet-unknown'][data-jeu='planet-unknown'][data-jeu='planet-unknown'] {
+	--ardoise: #0f3a40;
+	--ardoise-2: #274e53;
+	--cadre: #e39a3b;
+	--vif: #e9ae62;
+}

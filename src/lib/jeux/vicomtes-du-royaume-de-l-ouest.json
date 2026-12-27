@@ -1,0 +1,399 @@
+{
+	"format": 1,
+	"id": "vicomtes-du-royaume-de-l-ouest",
+	"version": 1,
+	"nom": "Vicomtes du Royaume de l'Ouest",
+	"motsCles": [
+		"viscounts of the west kingdom",
+		"garphill",
+		"pixie games",
+		"château",
+		"manuscrits",
+		"dettes"
+	],
+	"symbole": "livreouvert",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces et ressources",
+			"valeur": "reste",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "ateliers",
+			"libelle": "Ateliers",
+			"unite": "un atelier",
+			"aide": "2, 5 ou 9 points pour 1, 2 ou 3 ateliers",
+			"section": "Bâtiments construits",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "comptoirs",
+			"libelle": "Comptoirs",
+			"unite": "un comptoir",
+			"aide": "4, 9 ou 15 points pour 1, 2 ou 3 comptoirs",
+			"section": "Bâtiments construits",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "maisons",
+			"libelle": "Maisons des corporations",
+			"unite": "une maison des corporations",
+			"aide": "6, 13 ou 21 points pour 1, 2 ou 3 maisons",
+			"section": "Bâtiments construits",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "niveau-1",
+			"libelle": "Ouvriers au niveau 1",
+			"unite": "un ouvrier au niveau 1",
+			"aide": "Niveau extérieur : 1 point par ouvrier",
+			"section": "Ouvriers au château",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "niveau-2",
+			"libelle": "Ouvriers au niveau 2",
+			"unite": "un ouvrier au niveau 2",
+			"aide": "2 points par ouvrier",
+			"section": "Ouvriers au château",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "niveau-3",
+			"libelle": "Ouvriers au niveau 3",
+			"unite": "un ouvrier au niveau 3",
+			"aide": "Centre du château : 3 points par ouvrier",
+			"section": "Ouvriers au château",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "rubans-gris",
+			"libelle": "Rubans gris",
+			"unite": "un ruban gris",
+			"aide": "L'application forme les meilleures séries : 1, 4, 9 ou 16 points pour 1, 2, 3 ou 4 couleurs différentes",
+			"section": "Manuscrits",
+			"type": "compteur",
+			"min": 0,
+			"max": 35
+		},
+		{
+			"id": "rubans-noirs",
+			"libelle": "Rubans noirs",
+			"unite": "un ruban noir",
+			"section": "Manuscrits",
+			"type": "compteur",
+			"min": 0,
+			"max": 35
+		},
+		{
+			"id": "rubans-jaunes",
+			"libelle": "Rubans jaunes",
+			"unite": "un ruban jaune",
+			"section": "Manuscrits",
+			"type": "compteur",
+			"min": 0,
+			"max": 35
+		},
+		{
+			"id": "rubans-bleus",
+			"libelle": "Rubans bleus",
+			"unite": "un ruban bleu",
+			"section": "Manuscrits",
+			"type": "compteur",
+			"min": 0,
+			"max": 35
+		},
+		{
+			"id": "manuscrits",
+			"libelle": "Points inscrits sur les manuscrits",
+			"aide": "Total des bonus de fin de partie de vos manuscrits, sans les séries de rubans",
+			"section": "Manuscrits",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "maitre",
+			"libelle": "Maître du château",
+			"aide": "5 points pour qui détient la carte à la fin",
+			"section": "Cartes",
+			"facultatif": true,
+			"type": "case",
+			"points": 5,
+			"exclusive": true
+		},
+		{
+			"id": "clerge",
+			"libelle": "Cartes bonus clergé",
+			"unite": "une carte bonus clergé",
+			"aide": "3 points par carte",
+			"section": "Cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "dettes",
+			"libelle": "Dettes non payées",
+			"unite": "une dette non payée",
+			"aide": "2 points perdus par dette non payée",
+			"section": "Cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "actes-acquis",
+			"libelle": "Actes de propriété acquis",
+			"unite": "un acte acquis",
+			"aide": "Actes non retournés : 1 point chacun",
+			"section": "Cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "actes-approuves",
+			"libelle": "Actes de propriété approuvés",
+			"unite": "un acte approuvé",
+			"aide": "Actes retournés : 3 points chacun",
+			"section": "Cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "pauvrete",
+			"libelle": "Carte pauvreté",
+			"aide": "Si elle est révélée : 12, 8 et 4 points aux trois joueurs ayant le plus d'actes retournés, un au moins. À 2 joueurs : 12 et 4",
+			"section": "Fin du royaume",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "prosperite",
+			"libelle": "Carte prospérité",
+			"aide": "Si elle est révélée : 12, 8 et 4 points aux trois joueurs ayant le plus de dettes payées, une au moins. À 2 joueurs : 12 et 4",
+			"section": "Fin du royaume",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "reste",
+			"libelle": "Pièces et ressources restantes",
+			"aide": "Ne rapporte rien, sert en cas d'égalité",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-batiments",
+			"libelle": "Points des bâtiments",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "ateliers",
+							"points": [
+								0,
+								2,
+								5,
+								9
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "comptoirs",
+							"points": [
+								0,
+								4,
+								9,
+								15
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "maisons",
+							"points": [
+								0,
+								6,
+								13,
+								21
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-chateau",
+			"libelle": "Points du château",
+			"valeur": {
+				"somme": [
+					"niveau-1",
+					{
+						"produit": [
+							"niveau-2",
+							2
+						]
+					},
+					{
+						"produit": [
+							"niveau-3",
+							3
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-rubans",
+			"libelle": "Points des séries de rubans",
+			"valeur": {
+				"somme": [
+					"rubans-gris",
+					"rubans-noirs",
+					"rubans-jaunes",
+					"rubans-bleus",
+					{
+						"produit": [
+							2,
+							{
+								"somme": [
+									{
+										"min": [
+											"rubans-gris",
+											"rubans-noirs"
+										]
+									},
+									{
+										"min": [
+											"rubans-gris",
+											"rubans-jaunes"
+										]
+									},
+									{
+										"min": [
+											"rubans-gris",
+											"rubans-bleus"
+										]
+									},
+									{
+										"min": [
+											"rubans-noirs",
+											"rubans-jaunes"
+										]
+									},
+									{
+										"min": [
+											"rubans-noirs",
+											"rubans-bleus"
+										]
+									},
+									{
+										"min": [
+											"rubans-jaunes",
+											"rubans-bleus"
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-clerge",
+			"libelle": "Points du clergé",
+			"valeur": {
+				"produit": [
+					"clerge",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-dettes",
+			"libelle": "Points des dettes",
+			"valeur": {
+				"produit": [
+					"dettes",
+					-2
+				]
+			}
+		},
+		{
+			"id": "points-actes",
+			"libelle": "Points des actes",
+			"valeur": {
+				"somme": [
+					"actes-acquis",
+					{
+						"produit": [
+							"actes-approuves",
+							3
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-batiments",
+			"points-chateau",
+			"points-rubans",
+			"manuscrits",
+			"maitre",
+			"points-clerge",
+			"points-dettes",
+			"points-actes",
+			"pauvrete",
+			"prosperite"
+		]
+	},
+	"source": {
+		"titre": "Vicomtes du Royaume de l'Ouest, règle du jeu, Pixie Games",
+		"url": "https://cdn.1j1ju.com/medias/19/19/80-vicomtes-du-royaume-de-louest-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Pages 16, 19, 21, 24 et 25. Le mode solo et les extensions ne sont pas pris en compte. Les bornes des rubans, des points de manuscrits et des restes sont larges, le livret n'en donne pas."
+	},
+	"remarques": [
+		"Pauvreté et prospérité : en cas d'égalité, additionnez les points des places concernées et partagez-les le plus équitablement possible. Deux joueurs premiers à égalité reçoivent 10 points chacun, à 3 ou 4 joueurs.",
+		"Les effets permanents des villageois ne comptent pas pendant le décompte.",
+		"Égalité : le plus de pièces et de ressources l'emporte. Sinon, la victoire est partagée."
+	]
+}

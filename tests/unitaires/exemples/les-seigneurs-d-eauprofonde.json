@@ -1,0 +1,90 @@
+[
+	{
+		"nom": "exemple inventé : or impair, quêtes contre bâtiments",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 118,
+					"aventuriers": 3,
+					"or": 5,
+					"quetes": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 125,
+					"aventuriers": 1,
+					"or": 0,
+					"batiments": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 147,
+			"B": 150
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée à l'or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"aventuriers": 0,
+					"or": 4,
+					"quetes": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"aventuriers": 1,
+					"or": 3,
+					"quetes": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 122,
+			"B": 122
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : même total et même or, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 90,
+					"aventuriers": 2,
+					"or": 1,
+					"quetes": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 92,
+					"aventuriers": 0,
+					"or": 1,
+					"batiments": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 104,
+			"B": 104
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

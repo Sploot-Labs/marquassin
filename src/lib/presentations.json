@@ -4517,5 +4517,495 @@
 				"teinte": "brun"
 			}
 		}
+	},
+	"el-grande": {
+		"titre": "Qui dominera l'Espagne ?",
+		"champs": {
+			"castillo": {
+				"icone": "tour",
+				"teinte": "gris"
+			},
+			"regions": {
+				"icone": "carte",
+				"teinte": "vert"
+			},
+			"roi": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"grande": {
+				"icone": "laurier",
+				"teinte": "violet"
+			},
+			"speciaux": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"ra": {
+		"titre": "Qui a gagné les faveurs de Ra ?",
+		"champs": {
+			"dieux": {
+				"icone": "masque",
+				"teinte": "jaune"
+			},
+			"pharaons": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"nil": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"crues": {
+				"icone": "goutte",
+				"teinte": "turquoise"
+			},
+			"civilisations": {
+				"icone": "tablette",
+				"teinte": "orange"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"perte-non-payee": {
+				"icone": "moins",
+				"teinte": "gris"
+			},
+			"monuments-types": {
+				"icone": "temple",
+				"teinte": "brun"
+			},
+			"monuments-trois": {
+				"icone": "pyramide",
+				"teinte": "brun"
+			},
+			"monuments-quatre": {
+				"icone": "pyramide",
+				"teinte": "orange"
+			},
+			"monuments-cinq": {
+				"icone": "pyramide",
+				"teinte": "rouge"
+			},
+			"soleils": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"soleil-haut": {
+				"icone": "etoile",
+				"teinte": "orange"
+			}
+		}
+	},
+	"zooloretto": {
+		"titre": "Quel zoo attire le plus de visiteurs ?",
+		"champs": {
+			"animaux-4": {
+				"icone": "patte",
+				"teinte": "vert"
+			},
+			"boutique-4": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"animaux-5": {
+				"icone": "patte",
+				"teinte": "turquoise"
+			},
+			"boutique-5": {
+				"icone": "maison",
+				"teinte": "turquoise"
+			},
+			"animaux-6": {
+				"icone": "patte",
+				"teinte": "bleu"
+			},
+			"boutique-6": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"animaux-extension": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"boutique-extension": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"animaux-extension-2": {
+				"icone": "patte",
+				"teinte": "jaune"
+			},
+			"boutique-extension-2": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"types-boutiques": {
+				"icone": "maison",
+				"teinte": "violet"
+			},
+			"especes-etable": {
+				"icone": "barriere",
+				"teinte": "rouge"
+			},
+			"boutiques-etable": {
+				"icone": "barriere",
+				"teinte": "brun"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "gris"
+			}
+		}
+	},
+	"teotihuacan": {
+		"titre": "Qui bâtit la cité des dieux ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"allee": {
+				"icone": "colonne",
+				"teinte": "brun"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "orange"
+			},
+			"pyramide": {
+				"icone": "pyramide",
+				"teinte": "orange"
+			},
+			"eclipse": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"impaye": {
+				"icone": "epi",
+				"teinte": "rouge"
+			},
+			"temples": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"cacao": {
+				"icone": "feuille",
+				"teinte": "brun"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			},
+			"groupe-1": {
+				"icone": "masque",
+				"teinte": "turquoise"
+			},
+			"groupe-2": {
+				"icone": "masque",
+				"teinte": "turquoise"
+			},
+			"groupe-3": {
+				"icone": "masque",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"pillards-de-la-mer-du-nord": {
+		"titre": "Qui impressionnera le Jarl ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"valkyries": {
+				"icone": "crane",
+				"teinte": "gris"
+			},
+			"armement": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"offrandes": {
+				"icone": "pot",
+				"teinte": "orange"
+			},
+			"equipage": {
+				"icone": "epee",
+				"teinte": "bleu"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"fer": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"betail": {
+				"icone": "boeuf",
+				"teinte": "brun"
+			}
+		}
+	},
+	"paladins-du-royaume-de-l-ouest": {
+		"titre": "Qui a le mieux servi le roi ?",
+		"champs": {
+			"ordre-1": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"ordre-2": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"ordre-3": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"force": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"influence": {
+				"icone": "bulle",
+				"teinte": "bleu"
+			},
+			"foi": {
+				"icone": "croix",
+				"teinte": "noir"
+			},
+			"ateliers": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"moines": {
+				"icone": "livre",
+				"teinte": "bleu"
+			},
+			"garnisons": {
+				"icone": "tour",
+				"teinte": "rouge"
+			},
+			"absolutions": {
+				"icone": "vase",
+				"teinte": "turquoise"
+			},
+			"remparts": {
+				"icone": "barriere",
+				"teinte": "gris"
+			},
+			"points-cartes-rempart": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"envahisseurs": {
+				"icone": "bouclier",
+				"teinte": "violet"
+			},
+			"dettes-payees": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"dettes-non-payees": {
+				"icone": "x",
+				"teinte": "noir"
+			},
+			"ressources": {
+				"icone": "piece",
+				"teinte": "brun"
+			},
+			"suspicions": {
+				"icone": "masque",
+				"teinte": "violet"
+			}
+		}
+	},
+	"vicomtes-du-royaume-de-l-ouest": {
+		"titre": "Qui a gagné la faveur du peuple ?",
+		"champs": {
+			"ateliers": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"comptoirs": {
+				"icone": "tonneau",
+				"teinte": "orange"
+			},
+			"maisons": {
+				"icone": "immeuble",
+				"teinte": "jaune"
+			},
+			"niveau-1": {
+				"icone": "de1",
+				"teinte": "gris"
+			},
+			"niveau-2": {
+				"icone": "de2",
+				"teinte": "gris"
+			},
+			"niveau-3": {
+				"icone": "de3",
+				"teinte": "gris"
+			},
+			"rubans-gris": {
+				"icone": "livre",
+				"teinte": "gris"
+			},
+			"rubans-noirs": {
+				"icone": "livre",
+				"teinte": "noir"
+			},
+			"rubans-jaunes": {
+				"icone": "livre",
+				"teinte": "jaune"
+			},
+			"rubans-bleus": {
+				"icone": "livre",
+				"teinte": "bleu"
+			},
+			"manuscrits": {
+				"icone": "plume",
+				"teinte": "violet"
+			},
+			"maitre": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"clerge": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"dettes": {
+				"icone": "parchemin",
+				"teinte": "noir"
+			},
+			"actes-acquis": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"actes-approuves": {
+				"icone": "coche",
+				"teinte": "rouge"
+			},
+			"pauvrete": {
+				"icone": "bas",
+				"teinte": "brun"
+			},
+			"prosperite": {
+				"icone": "haut",
+				"teinte": "vert"
+			},
+			"reste": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"les-seigneurs-d-eauprofonde": {
+		"titre": "Quel Seigneur tient la cité ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"aventuriers": {
+				"icone": "cube",
+				"teinte": "orange"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"quetes": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"puerto-rico-1897": {
+		"titre": "Qui fera prospérer son île ?",
+		"champs": {
+			"jetons": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "brun"
+			},
+			"petites-productions": {
+				"icone": "usine",
+				"teinte": "vert"
+			},
+			"grandes-productions": {
+				"icone": "usine",
+				"teinte": "rouge"
+			},
+			"terrains": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"ouvriers": {
+				"icone": "bouclier",
+				"teinte": "gris"
+			},
+			"douane": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"commerces": {
+				"icone": "colonne",
+				"teinte": "violet"
+			},
+			"reserve": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"planet-unknown": {
+		"titre": "Quelle planète est la plus accueillante ?",
+		"champs": {
+			"planete": {
+				"icone": "planete",
+				"teinte": "orange"
+			},
+			"pistes": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"modules": {
+				"icone": "tonneau",
+				"teinte": "turquoise"
+			},
+			"meteorites": {
+				"icone": "feu",
+				"teinte": "rouge"
+			},
+			"civ": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"objectifs": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"libres": {
+				"icone": "grille",
+				"teinte": "gris"
+			},
+			"restantes": {
+				"icone": "feu",
+				"teinte": "brun"
+			}
+		}
 	}
 }

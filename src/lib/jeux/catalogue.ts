@@ -1052,6 +1052,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "el-grande",
+		"nom": "El Grande (édition 2023)",
+		"symbole": "couronne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"majorité",
+			"espagne",
+			"caballeros",
+			"castillo",
+			"hans im glück",
+			"kramer",
+			"roi"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 3
+	},
+	{
 		"id": "esquisse",
 		"nom": "Esquissé ?",
 		"symbole": "crayon",
@@ -2010,6 +2032,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "les-seigneurs-d-eauprofonde",
+		"nom": "Les Seigneurs d'Eauprofonde",
+		"symbole": "masque",
+		"ambiance": "salon",
+		"motsCles": [
+			"lords of waterdeep",
+			"waterdeep",
+			"eauprofonde",
+			"donjons et dragons",
+			"dungeons & dragons",
+			"placement d'ouvriers",
+			"wizards of the coast",
+			"renegade"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "loup-garou-pour-une-nuit",
 		"nom": "Loup-Garou pour une nuit",
 		"symbole": "lune",
@@ -2271,6 +2316,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "paladins-du-royaume-de-l-ouest",
+		"nom": "Paladins du Royaume de l'Ouest",
+		"symbole": "bouclier",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"paladins of the west kingdom",
+			"garphill",
+			"pixie games",
+			"foi",
+			"influence",
+			"envahisseurs"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "pandemic-legacy-saison-1",
 		"nom": "Pandemic Legacy : saison 1",
 		"symbole": "goutte",
@@ -2336,6 +2402,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "pillards-de-la-mer-du-nord",
+		"nom": "Pillards de la Mer du Nord",
+		"symbole": "epee",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"raiders of the north sea",
+			"vikings",
+			"garphill",
+			"shem phillips",
+			"raid",
+			"valkyrie"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "pina-coladice",
 		"nom": "Piña Coladice",
 		"symbole": "de",
@@ -2375,6 +2462,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 3
+	},
+	{
+		"id": "planet-unknown",
+		"nom": "Planet Unknown",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"origames",
+			"adam's apple games",
+			"ryan lambert",
+			"adam rehberg",
+			"planète",
+			"espace",
+			"tuiles",
+			"polyominos",
+			"terraformation",
+			"station spatiale"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "potion-ou-poison",
@@ -2421,6 +2533,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "puerto-rico-1897",
+		"nom": "Puerto Rico 1897",
+		"symbole": "tonneau",
+		"ambiance": "prairie",
+		"motsCles": [
+			"alea",
+			"ravensburger",
+			"andreas seyfarth",
+			"porto rico",
+			"plantations",
+			"bâtiments",
+			"marchandises"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "queendomino",
 		"nom": "Queendomino",
 		"symbole": "tour",
@@ -2461,6 +2595,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "ra",
+		"nom": "Ra",
+		"symbole": "soleil",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"reiner knizia",
+			"25th century games",
+			"edge",
+			"rio grande",
+			"alea",
+			"encheres",
+			"egypte",
+			"soleil",
+			"pharaon"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 3
 	},
 	{
 		"id": "res-arcana",
@@ -3078,6 +3236,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "teotihuacan",
+		"nom": "Teotihuacan : la cité des dieux",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"teotihuacan city of gods",
+			"city of gods",
+			"pixie games",
+			"nskn",
+			"board & dice",
+			"tascini",
+			"pyramide",
+			"ouvriers",
+			"dés"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "terra-mystica",
 		"nom": "Terra Mystica",
 		"symbole": "hexagone",
@@ -3338,6 +3520,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "vicomtes-du-royaume-de-l-ouest",
+		"nom": "Vicomtes du Royaume de l'Ouest",
+		"symbole": "livreouvert",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"viscounts of the west kingdom",
+			"garphill",
+			"pixie games",
+			"château",
+			"manuscrits",
+			"dettes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "vraiment-tres-fute",
 		"nom": "Vraiment très futé !",
 		"symbole": "de",
@@ -3439,6 +3642,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 10
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "zooloretto",
+		"nom": "Zooloretto",
+		"symbole": "patte",
+		"ambiance": "prairie",
+		"motsCles": [
+			"zoo",
+			"animaux",
+			"enclos",
+			"camion",
+			"boutique",
+			"schacht",
+			"abacus",
+			"coloretto"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

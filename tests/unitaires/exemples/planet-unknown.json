@@ -1,0 +1,109 @@
+[
+	{
+		"nom": "exemple du livret pour Lucie, adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Lucie": {
+				"0": {
+					"planete": 15,
+					"pistes": 15,
+					"modules": 4,
+					"meteorites": 1,
+					"civ": 2,
+					"objectifs": 7
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"planete": 18,
+					"pistes": 12,
+					"modules": 2,
+					"meteorites": 0,
+					"civ": 3,
+					"objectifs": 2
+				}
+			}
+		},
+		"totaux": {
+			"Lucie": 44,
+			"Adversaire inventé": 37
+		},
+		"gagnants": [
+			"Lucie"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité départagée aux cases libres",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"planete": 20,
+					"pistes": 14,
+					"modules": 3,
+					"meteorites": 1,
+					"civ": 0,
+					"objectifs": 5,
+					"libres": 9,
+					"restantes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"planete": 22,
+					"pistes": 13,
+					"modules": 2,
+					"meteorites": 0,
+					"civ": 1,
+					"objectifs": 5,
+					"libres": 7,
+					"restantes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité départagée aux météorites restantes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"planete": 20,
+					"pistes": 14,
+					"modules": 3,
+					"meteorites": 1,
+					"civ": 0,
+					"objectifs": 5,
+					"libres": 8,
+					"restantes": 1
+				}
+			},
+			"B": {
+				"0": {
+					"planete": 22,
+					"pistes": 13,
+					"modules": 2,
+					"meteorites": 0,
+					"civ": 1,
+					"objectifs": 5,
+					"libres": 8,
+					"restantes": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]
