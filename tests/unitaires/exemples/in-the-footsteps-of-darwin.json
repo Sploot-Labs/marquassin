@@ -1,0 +1,119 @@
+[
+	{
+		"nom": "livret page 11, Anna ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Anna": {
+				"0": {
+					"decouvertes": 4,
+					"boussoles": 3,
+					"symboles": 4,
+					"publications": 2,
+					"theories": 12,
+					"darwin": true
+				}
+			},
+			"Adversaire": {
+				"0": {
+					"decouvertes": 9,
+					"boussoles": 2,
+					"symboles": 3,
+					"publications": 1,
+					"theories": 8
+				}
+			}
+		},
+		"totaux": {
+			"Anna": 40,
+			"Adversaire": 28
+		},
+		"gagnants": [
+			"Anna"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux Théories",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"decouvertes": 10,
+					"boussoles": 2,
+					"symboles": 3,
+					"publications": 1,
+					"theories": 9
+				}
+			},
+			"B": {
+				"0": {
+					"decouvertes": 7,
+					"boussoles": 1,
+					"symboles": 4,
+					"publications": 1,
+					"theories": 12,
+					"darwin": true
+				}
+			},
+			"C": {
+				"0": {
+					"decouvertes": 14,
+					"boussoles": 0,
+					"symboles": 5,
+					"publications": 0,
+					"theories": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30,
+			"C": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"decouvertes": 8,
+					"boussoles": 5,
+					"symboles": 2,
+					"publications": 1,
+					"theories": 7
+				}
+			},
+			"B": {
+				"0": {
+					"decouvertes": 6,
+					"boussoles": 3,
+					"symboles": 4,
+					"publications": 1,
+					"theories": 7
+				}
+			},
+			"C": {
+				"0": {
+					"decouvertes": 5,
+					"boussoles": 1,
+					"symboles": 1,
+					"publications": 0,
+					"theories": 3,
+					"darwin": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30,
+			"C": 11
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

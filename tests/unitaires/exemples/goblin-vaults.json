@@ -1,0 +1,127 @@
+[
+	{
+		"nom": "inventé : partie à trois, objectifs Cluster et deux couleurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 4,
+					"etages": 9,
+					"factions": 3,
+					"objectif-base": 9,
+					"objectif-1": 10,
+					"objectif-2": 4
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 2,
+					"etages": 12,
+					"factions": 2,
+					"objectif-base": 18,
+					"objectif-1": 5,
+					"objectif-2": 0
+				}
+			},
+			"C": {
+				"0": {
+					"jetons": 7,
+					"etages": 6,
+					"factions": 4,
+					"objectif-base": 0,
+					"objectif-1": 9,
+					"objectif-2": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 41,
+			"C": 38
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux jetons Engrenage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 3,
+					"etages": 8,
+					"factions": 2,
+					"objectif-base": 9,
+					"objectif-1": 5,
+					"objectif-2": 4
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 6,
+					"etages": 7,
+					"factions": 3,
+					"objectif-base": 4,
+					"objectif-1": 0,
+					"objectif-2": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : mise en place avancée, égalité parfaite et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 5,
+					"etages": 10,
+					"factions": 1,
+					"objectif-base": 9,
+					"objectif-1": 5,
+					"objectif-2": 0,
+					"objectifs-avances": 12
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 5,
+					"etages": 6,
+					"factions": 3,
+					"objectif-base": 4,
+					"objectif-1": 12,
+					"objectif-2": 4,
+					"objectifs-avances": 6
+				}
+			},
+			"C": {
+				"0": {
+					"jetons": 0,
+					"etages": 3,
+					"factions": 0,
+					"objectif-base": 0,
+					"objectif-1": 0,
+					"objectif-2": 0,
+					"objectifs-avances": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43,
+			"C": 3
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

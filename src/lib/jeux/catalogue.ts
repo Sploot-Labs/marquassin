@@ -2292,6 +2292,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "epochs",
+		"nom": "Epochs: Course of Cultures",
+		"symbole": "colonne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"civilisation",
+			"époques",
+			"cultures",
+			"merveilles",
+			"inventions",
+			"ice makes",
+			"devir",
+			"jeffrey cch",
+			"el camino de las culturas",
+			"epochen",
+			"lauf der kulturen"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "ezra-and-nehemiah",
 		"nom": "Esdras et Néhémie",
 		"symbole": "temple",
@@ -2681,6 +2707,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "first-giants",
+		"nom": "First Giants",
+		"symbole": "dino",
+		"ambiance": "jungle",
+		"motsCles": [
+			"dinosaures",
+			"fossiles",
+			"paléontologue",
+			"musée",
+			"collection",
+			"ambre",
+			"matthew dunstan",
+			"brett gilbert",
+			"space cowboys"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "first-rat",
 		"nom": "First Rat",
 		"symbole": "lune",
@@ -2926,6 +2976,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "galileo-project",
+		"nom": "Galileo Project",
+		"symbole": "robot",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"jupiter",
+			"espace",
+			"robots",
+			"satellites",
+			"io",
+			"europe",
+			"ganymède",
+			"callisto",
+			"ganymede",
+			"sorry we are french",
+			"hesling",
+			"moteur"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "gaudi",
 		"nom": "Gaudí",
 		"symbole": "losange",
@@ -2999,6 +3076,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "gnome-hollow",
+		"nom": "Gnome Hollow",
+		"symbole": "pot",
+		"ambiance": "prairie",
+		"motsCles": [
+			"gnome hollow",
+			"gnomes",
+			"champignons",
+			"fleurs",
+			"jardin",
+			"anneaux",
+			"tuiles",
+			"anderson",
+			"the op",
+			"usaopoly"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "goa",
 		"nom": "Goa, une nouvelle expédition",
 		"symbole": "epice",
@@ -3020,6 +3122,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "goblin-vaults",
+		"nom": "Goblin Vaults",
+		"symbole": "cle",
+		"ambiance": "table",
+		"motsCles": [
+			"goblin vaults",
+			"gobelins",
+			"coffres",
+			"butin",
+			"engrenages",
+			"prison",
+			"encheres",
+			"roll player",
+			"glavrun",
+			"matejka",
+			"schlautman",
+			"thunderworks",
+			"gen x"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -3303,6 +3433,37 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "hutan",
+		"nom": "Hutan : La Vie dans la Forêt Tropicale",
+		"symbole": "plante",
+		"ambiance": "jungle",
+		"motsCles": [
+			"hutan",
+			"life in the rainforest",
+			"forêt tropicale",
+			"jungle",
+			"fleurs",
+			"arbres",
+			"animaux",
+			"tigre",
+			"orang-outan",
+			"pangolin",
+			"écosystème",
+			"asger harding granerud",
+			"daniel skjold pedersen",
+			"vincent dutrait",
+			"sidekick games",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "ierusalem-anno-domini",
 		"nom": "Ierusalem: Anno Domini",
 		"symbole": "temple",
@@ -3404,6 +3565,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "imperial-2030",
+		"nom": "Imperial 2030",
+		"symbole": "planete",
+		"ambiance": "metropole",
+		"motsCles": [
+			"gerdts",
+			"pd-verlag",
+			"rio grande",
+			"monde",
+			"investisseur",
+			"obligations",
+			"nations",
+			"rondelle",
+			"puissances",
+			"banque suisse"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "imperial-steam",
 		"nom": "Imperial Steam",
 		"symbole": "train",
@@ -3442,6 +3628,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"origames",
 			"buckle",
 			"turczi"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "inventors-of-the-south-tigris",
+		"nom": "Inventeurs du Tigre du Sud",
+		"symbole": "roue",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"inventors of the south tigris",
+			"inventors",
+			"inventeurs",
+			"tigre du sud",
+			"south tigris",
+			"bagdad",
+			"appareils",
+			"guildes",
+			"garphill",
+			"pixie games",
+			"shem phillips",
+			"macdonald"
 		],
 		"joueurs": {
 			"min": 2,
@@ -4630,6 +4843,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "luna-capital",
+		"nom": "LUNA Capital",
+		"symbole": "lune",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"luna capital",
+			"lune",
+			"colonie lunaire",
+			"espace",
+			"tuiles",
+			"josé ramón palacios",
+			"albert monteys",
+			"devir"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "luthier",
@@ -6843,6 +7079,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "in-the-footsteps-of-darwin",
+		"nom": "Sur les traces de Darwin",
+		"symbole": "patte",
+		"ambiance": "jungle",
+		"motsCles": [
+			"in the footsteps of darwin",
+			"darwin",
+			"beagle",
+			"naturaliste",
+			"animaux",
+			"voyage",
+			"grard",
+			"verdier",
+			"sorry we are french"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

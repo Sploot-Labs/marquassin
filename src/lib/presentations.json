@@ -12533,5 +12533,383 @@
 				"teinte": "orange"
 			}
 		}
+	},
+	"epochs": {
+		"titre": "Quelle culture traversera les époques ?",
+		"champs": {
+			"culture": {
+				"icone": "livreouvert",
+				"teinte": "violet"
+			},
+			"honneur": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"territoires": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			},
+			"villes": {
+				"icone": "immeuble",
+				"teinte": "gris"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"pouvoirs": {
+				"icone": "eclair",
+				"teinte": "orange"
+			},
+			"art": {
+				"icone": "pinceau",
+				"teinte": "turquoise"
+			},
+			"devant": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"first-giants": {
+		"titre": "Quel musée a les plus beaux fossiles ?",
+		"champs": {
+			"journaux-famille": {
+				"icone": "enveloppe",
+				"teinte": "orange"
+			},
+			"journaux-taille": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"jetons-incomplets": {
+				"icone": "barriere",
+				"teinte": "brun"
+			},
+			"jetons-complets": {
+				"icone": "temple",
+				"teinte": "jaune"
+			},
+			"points": {
+				"icone": "feuille",
+				"teinte": "vert"
+			}
+		}
+	},
+	"galileo-project": {
+		"titre": "Qui aménagera les lunes de Jupiter ?",
+		"champs": {
+			"io": {
+				"icone": "planete",
+				"teinte": "orange"
+			},
+			"europe": {
+				"icone": "planete",
+				"teinte": "jaune"
+			},
+			"ganymede": {
+				"icone": "planete",
+				"teinte": "gris"
+			},
+			"callisto": {
+				"icone": "robot",
+				"teinte": "rouge"
+			},
+			"personnages": {
+				"icone": "joueurs",
+				"teinte": "violet"
+			},
+			"technologies": {
+				"icone": "reglages",
+				"teinte": "rose"
+			},
+			"objectifs": {
+				"icone": "medaille",
+				"teinte": "bleu"
+			},
+			"influence": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"gnome-hollow": {
+		"titre": "Qui portera le bonnet rouge ?",
+		"champs": {
+			"fleurs": {
+				"icone": "pot",
+				"teinte": "rose"
+			},
+			"anneaux": {
+				"icone": "anneau",
+				"teinte": "vert"
+			},
+			"tresors": {
+				"icone": "cle",
+				"teinte": "violet"
+			},
+			"champignons": {
+				"icone": "legume",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"goblin-vaults": {
+		"titre": "Qui remplit le meilleur coffre ?",
+		"champs": {
+			"jetons": {
+				"icone": "roue",
+				"teinte": "orange"
+			},
+			"etages": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"factions": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"objectif-base": {
+				"icone": "grille",
+				"teinte": "bleu"
+			},
+			"objectif-1": {
+				"icone": "medaille",
+				"teinte": "vert"
+			},
+			"objectif-2": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"objectifs-avances": {
+				"icone": "plus",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"hutan": {
+		"titre": "Quelle forêt est la plus florissante ?",
+		"champs": {
+			"arbres": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"animaux": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"completes": {
+				"icone": "coche",
+				"teinte": "turquoise"
+			},
+			"incompletes": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"ordre": {
+				"icone": "drapeaufin",
+				"teinte": "gris"
+			},
+			"ecosysteme-1": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"ecosysteme-2": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"ecosysteme-3": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"ecosysteme-4": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"ecosysteme-5": {
+				"icone": "cartes",
+				"teinte": "violet"
+			}
+		}
+	},
+	"imperial-2030": {
+		"titre": "Qui tire les ficelles du monde ?",
+		"champs": {
+			"interets-5": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"interets-4": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"interets-3": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"interets-2": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"interets-1": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"credits-premiere": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"credits-deuxieme": {
+				"icone": "drapeau",
+				"teinte": "brun"
+			}
+		}
+	},
+	"in-the-footsteps-of-darwin": {
+		"titre": "Qui aidera le mieux Darwin ?",
+		"champs": {
+			"decouvertes": {
+				"icone": "patte",
+				"teinte": "vert"
+			},
+			"boussoles": {
+				"icone": "boussole",
+				"teinte": "brun"
+			},
+			"symboles": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"publications": {
+				"icone": "livreouvert",
+				"teinte": "orange"
+			},
+			"theories": {
+				"icone": "plume",
+				"teinte": "rouge"
+			},
+			"darwin": {
+				"icone": "pion",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"inventors-of-the-south-tigris": {
+		"titre": "Quelle invention étonnera Bagdad ?",
+		"champs": {
+			"guilde-bleue": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"guilde-orange": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"guilde-grise": {
+				"icone": "temple",
+				"teinte": "gris"
+			},
+			"royalties": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"recherche": {
+				"icone": "loupe",
+				"teinte": "rouge"
+			},
+			"artisans": {
+				"icone": "equipe",
+				"teinte": "brun"
+			},
+			"ateliers": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"inventions": {
+				"icone": "compas",
+				"teinte": "violet"
+			},
+			"des-test": {
+				"icone": "de5",
+				"teinte": "blanc"
+			},
+			"publies-autre": {
+				"icone": "enveloppe",
+				"teinte": "turquoise"
+			},
+			"publies-soi": {
+				"icone": "plume",
+				"teinte": "bleu"
+			},
+			"conditions-vertes": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"conditions-bleues": {
+				"icone": "coche",
+				"teinte": "bleu"
+			},
+			"reste": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"bateau": {
+				"icone": "ancre",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"luna-capital": {
+		"titre": "Quelle colonie régnera sur la Lune ?",
+		"champs": {
+			"oxygene": {
+				"icone": "carre",
+				"teinte": "rose"
+			},
+			"hydrogene": {
+				"icone": "triangle",
+				"teinte": "bleu"
+			},
+			"eau": {
+				"icone": "hexagone",
+				"teinte": "noir"
+			},
+			"serres": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"fruits": {
+				"icone": "legume",
+				"teinte": "rouge"
+			},
+			"meteorites": {
+				"icone": "planete",
+				"teinte": "gris"
+			},
+			"bureaux": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"constructions": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"concessions": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"echafaudages": {
+				"icone": "grille",
+				"teinte": "brun"
+			}
+		}
 	}
 }
