@@ -1,0 +1,173 @@
+[
+	{
+		"nom": "livret, page 6 : Lisa, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Lisa": {
+				"0": {
+					"generalistes": 18,
+					"specialisees": 21,
+					"statues": 3,
+					"monuments": 3,
+					"ble": 7
+				}
+			},
+			"B": {
+				"0": {
+					"generalistes": 20,
+					"specialisees": 6,
+					"statues": 2,
+					"monuments": 1,
+					"ble": 4
+				}
+			}
+		},
+		"totaux": {
+			"Lisa": 87,
+			"B": 47
+		},
+		"gagnants": [
+			"Lisa"
+		]
+	},
+	{
+		"nom": "inventé : deux premiers et deux deuxièmes aux monuments",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"generalistes": 10,
+					"specialisees": 0,
+					"statues": 1,
+					"monuments": 2,
+					"ble": 0
+				}
+			},
+			"B": {
+				"0": {
+					"generalistes": 12,
+					"specialisees": 5,
+					"statues": 4,
+					"monuments": 2,
+					"ble": 10
+				}
+			},
+			"C": {
+				"0": {
+					"generalistes": 20,
+					"specialisees": 0,
+					"statues": 6,
+					"monuments": 1,
+					"ble": 1
+				}
+			},
+			"D": {
+				"0": {
+					"generalistes": 30,
+					"specialisees": 9,
+					"statues": 5,
+					"monuments": 1,
+					"ble": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 90,
+			"C": 69,
+			"D": 108
+		},
+		"gagnants": [
+			"D"
+		]
+	},
+	{
+		"nom": "inventé : troisième et zéro monument, égalité départagée aux ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"generalistes": 20,
+					"specialisees": 0,
+					"statues": 0,
+					"monuments": 3,
+					"ble": 5,
+					"ressources": 14
+				}
+			},
+			"B": {
+				"0": {
+					"generalistes": 24,
+					"specialisees": 0,
+					"statues": 0,
+					"monuments": 2,
+					"ble": 6,
+					"ressources": 12
+				}
+			},
+			"C": {
+				"0": {
+					"generalistes": 10,
+					"specialisees": 0,
+					"statues": 0,
+					"monuments": 1,
+					"ble": 3,
+					"ressources": 9
+				}
+			},
+			"D": {
+				"0": {
+					"generalistes": 8,
+					"specialisees": 3,
+					"statues": 0,
+					"monuments": 0,
+					"ble": 8,
+					"ressources": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 49,
+			"C": 17,
+			"D": 39
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : personne n'a de monument, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"generalistes": 16,
+					"specialisees": 0,
+					"statues": 2,
+					"monuments": 0,
+					"ble": 2,
+					"ressources": 10
+				}
+			},
+			"B": {
+				"0": {
+					"generalistes": 20,
+					"specialisees": 0,
+					"statues": 1,
+					"monuments": 0,
+					"ble": 2,
+					"ressources": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

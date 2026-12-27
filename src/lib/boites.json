@@ -3366,5 +3366,97 @@
 		"sur": false,
 		"source": "https://boardgamegeek.com/boardgameversion/638139/thai-edition",
 		"note": "Mesures de l'édition thaïlandaise dans l'interface publique de BoardGameGeek (9,06 x 9,06 x 2,76 pouces), compatibles avec la face carrée. L'édition multilingue y est donnée à 230 x 180 x 50 mm, incompatible avec cette face. Rien pour l'édition française."
+	},
+	"elawa": {
+		"mm": null,
+		"sur": false,
+		"source": "https://www.philibertnet.com/en/bombyx/124545-elawa-3770000010619.html",
+		"note": "Dimensions absentes des pages de l'éditeur et des boutiques consultées. Boîte à face presque carrée."
+	},
+	"emberheart": {
+		"mm": [
+			295,
+			295,
+			50
+		],
+		"sur": false,
+		"source": "https://www.ludum.fr/jeux-de-strategie-inities/dragonniers-2235",
+		"note": "Édition française, 29,5 x 29,5 x 5 cm selon la boutique Ludum, source unique."
+	},
+	"explorers-of-navoria": {
+		"mm": [
+			280,
+			220,
+			70
+		],
+		"sur": false,
+		"source": "https://www.espritjeu.com/navoria.html",
+		"note": "28 x 22 x 7 cm, fiche marchande française. Source unique, pas l'éditeur."
+	},
+	"fertility": {
+		"mm": [
+			297,
+			297,
+			71
+		],
+		"sur": true,
+		"source": "https://www.1jour-1jeu.com/jeu-de-plateau/2018-fertility",
+		"note": "Édition anglais et français, code CAT016FE : 29,7 x 29,7 x 7,1 cm selon la fiche 1jour-1jeu ; source unique."
+	},
+	"feyas-swamp": {
+		"mm": [
+			260,
+			260,
+			60
+		],
+		"sur": false,
+		"source": "https://boardgamegeek.com/boardgameversion/764896",
+		"note": "Édition anglaise et française de Grail Games, 10,24 x 10,24 x 2,36 pouces selon BoardGameGeek, converti. Source unique."
+	},
+	"fleet-the-dice-game": {
+		"mm": [
+			216,
+			157,
+			51
+		],
+		"sur": true,
+		"source": "https://api.geekdo.com/api/geekitems?objecttype=version&objectid=393709",
+		"note": "Édition anglaise de 2018 : 8,5 x 6,2 x 2 pouces selon l'interface publique de BoardGameGeek. Source unique."
+	},
+	"formaggio": {
+		"mm": [
+			300,
+			300,
+			80
+		],
+		"sur": false,
+		"source": "https://boardgamegeek.com/boardgameversion/730931/english-edition",
+		"note": "Édition anglaise standard, 11,811 x 11,811 x 3,14961 pouces selon BoardGameGeek, converti. Valeurs lues par l'interface publique du site, source unique. Boîte française non mesurée."
+	},
+	"fountains": {
+		"mm": null,
+		"sur": false,
+		"source": "https://boardgamegeek.com/boardgameversion/749193/english-edition",
+		"note": "Dimensions non renseignées dans l'interface publique de BoardGameGeek pour l'édition anglaise de 2025. Celles d'Amazon (3 x 10,25 x 0,1 pouces) sont incohérentes et écartées."
+	},
+	"funfair": {
+		"mm": [
+			268,
+			268,
+			73
+		],
+		"sur": true,
+		"source": "https://boardgamegeek.com/boardgameversion/615897/french-edition",
+		"note": "Édition française de 2022 selon l'interface publique de BoardGameGeek : 10,5512 x 10,5512 x 2,85433 pouces, convertis. Une annonce de l'édition anglaise donne 10,5 x 10,5 x 3 pouces."
+	},
+	"futuropia": {
+		"mm": [
+			371,
+			272,
+			56
+		],
+		"sur": true,
+		"source": "https://boardgamegeek.com/boardgameversion/464987",
+		"note": "BoardGameGeek donne 14,6 x 10,7 x 2,2 pouces pour l'édition française et espagnole. 1jour-1jeu donne 14,65 x 10,39 x 2,20 pouces, soit 8 mm de moins en largeur. Les proportions de l'image de face vont dans le sens de 272 mm."
 	}
 }

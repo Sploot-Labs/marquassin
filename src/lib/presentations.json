@@ -12911,5 +12911,359 @@
 				"teinte": "brun"
 			}
 		}
+	},
+	"elawa": {
+		"titre": "Quelle tribu brillera près du feu ?",
+		"champs": {
+			"personnages": {
+				"icone": "main",
+				"teinte": "rouge"
+			},
+			"huttes": {
+				"icone": "maison",
+				"teinte": "violet"
+			},
+			"outils": {
+				"icone": "pelle",
+				"teinte": "gris"
+			},
+			"reserves": {
+				"icone": "pot",
+				"teinte": "vert"
+			},
+			"ressources": {
+				"icone": "viande",
+				"teinte": "brun"
+			}
+		}
+	},
+	"emberheart": {
+		"titre": "Qui deviendra Émissaire Dragon ?",
+		"champs": {
+			"dragons": {
+				"icone": "dino",
+				"teinte": "rouge"
+			},
+			"force": {
+				"icone": "patte",
+				"teinte": "rouge"
+			},
+			"perception": {
+				"icone": "loupe",
+				"teinte": "bleu"
+			},
+			"vitesse": {
+				"icone": "eclair",
+				"teinte": "vert"
+			},
+			"heros": {
+				"icone": "epee",
+				"teinte": "violet"
+			},
+			"garnison": {
+				"icone": "bouclier",
+				"teinte": "turquoise"
+			},
+			"ecart": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"cartes-dragon": {
+				"icone": "cartes",
+				"teinte": "gris"
+			}
+		}
+	},
+	"explorers-of-navoria": {
+		"titre": "Qui explorera les nouveaux continents ?",
+		"champs": {
+			"couronnes": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"soldats": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"faveur-humains": {
+				"icone": "masque",
+				"teinte": "bleu"
+			},
+			"faveur-gobelins": {
+				"icone": "medaille",
+				"teinte": "vert"
+			},
+			"faveur-betes": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"faveur-esprits": {
+				"icone": "goutte",
+				"teinte": "violet"
+			}
+		}
+	},
+	"fertility": {
+		"titre": "Qui fera prospérer la vallée du Nil ?",
+		"champs": {
+			"generalistes": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"specialisees": {
+				"icone": "pot",
+				"teinte": "rouge"
+			},
+			"statues": {
+				"icone": "masque",
+				"teinte": "turquoise"
+			},
+			"monuments": {
+				"icone": "pyramide",
+				"teinte": "orange"
+			},
+			"ble": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "gris"
+			}
+		}
+	},
+	"feyas-swamp": {
+		"titre": "Quel clan a le mieux bâti le marais ?",
+		"champs": {
+			"piste": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"iles": {
+				"icone": "ile",
+				"teinte": "vert"
+			},
+			"poissons": {
+				"icone": "poisson",
+				"teinte": "turquoise"
+			},
+			"carte-1": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"carte-2": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"mana": {
+				"icone": "losange",
+				"teinte": "violet"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"fleet-the-dice-game": {
+		"titre": "Qui rentre au port la cale pleine ?",
+		"champs": {
+			"peche": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"bateaux": {
+				"icone": "ancre",
+				"teinte": "rouge"
+			},
+			"permis": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "brun"
+			},
+			"bonus": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"capitaine": {
+				"icone": "roue",
+				"teinte": "turquoise"
+			},
+			"trophee-or": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"trophee-argent": {
+				"icone": "trophee",
+				"teinte": "gris"
+			}
+		}
+	},
+	"formaggio": {
+		"titre": "Qui fera la fierté de l'Italie ?",
+		"champs": {
+			"printemps": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"ete": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"automne": {
+				"icone": "feuille",
+				"teinte": "rouge"
+			},
+			"hiver": {
+				"icone": "montagne",
+				"teinte": "bleu"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "gris"
+			},
+			"fruites": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"confitures": {
+				"icone": "pot",
+				"teinte": "violet"
+			},
+			"commandes": {
+				"icone": "parchemin",
+				"teinte": "turquoise"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"fromages": {
+				"icone": "triangle",
+				"teinte": "orange"
+			}
+		}
+	},
+	"fountains": {
+		"titre": "Qui bâtit la plus belle fontaine ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"bassins": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"poissons": {
+				"icone": "poisson",
+				"teinte": "rouge"
+			},
+			"nenuphars": {
+				"icone": "trefle",
+				"teinte": "vert"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"algues": {
+				"icone": "feuille",
+				"teinte": "brun"
+			},
+			"bonus": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"funfair": {
+		"titre": "Qui a le plus beau parc d'attractions ?",
+		"champs": {
+			"attraction-1": {
+				"icone": "roue",
+				"teinte": "rouge"
+			},
+			"attraction-2": {
+				"icone": "ballon",
+				"teinte": "orange"
+			},
+			"attraction-3": {
+				"icone": "artifice",
+				"teinte": "violet"
+			},
+			"attraction-4": {
+				"icone": "fauteuil",
+				"teinte": "bleu"
+			},
+			"attraction-5": {
+				"icone": "etoile",
+				"teinte": "rose"
+			},
+			"objectifs": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"objectifs-rates": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"personnel": {
+				"icone": "joueurs",
+				"teinte": "brun"
+			},
+			"recompense": {
+				"icone": "medaille",
+				"teinte": "vert"
+			},
+			"etoiles": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"nombre-objectifs": {
+				"icone": "coche",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"futuropia": {
+		"titre": "Qui bâtira la résidence idéale ?",
+		"champs": {
+			"repos": {
+				"icone": "coeur",
+				"teinte": "vert"
+			},
+			"excedent": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			},
+			"logements": {
+				"icone": "immeuble",
+				"teinte": "bleu"
+			},
+			"ressources": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"emprunts": {
+				"icone": "moins",
+				"teinte": "rouge"
+			},
+			"actions": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"tours": {
+				"icone": "spirale",
+				"teinte": "gris"
+			}
+		}
 	}
 }

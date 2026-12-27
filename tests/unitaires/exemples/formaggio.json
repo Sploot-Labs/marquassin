@@ -1,0 +1,139 @@
+[
+	{
+		"nom": "livret page 14, A est le joueur orange : 73 points. B est inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"printemps": 16,
+					"ete": 4,
+					"automne": 10,
+					"hiver": 14,
+					"batiments": 8,
+					"fruites": 3,
+					"confitures": 2,
+					"commandes": 6,
+					"ressources": 2
+				}
+			},
+			"B": {
+				"0": {
+					"printemps": 12,
+					"ete": 14,
+					"automne": 7,
+					"hiver": 7,
+					"batiments": 0,
+					"fruites": 2,
+					"confitures": 1,
+					"commandes": 3,
+					"ressources": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 73,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à trois, égalité départagée aux fromages fabriqués",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"printemps": 12,
+					"ete": 10,
+					"automne": 14,
+					"hiver": 3,
+					"batiments": 0,
+					"fruites": 2,
+					"confitures": 2,
+					"commandes": 2,
+					"ressources": 4,
+					"fromages": 13
+				}
+			},
+			"B": {
+				"0": {
+					"printemps": 6,
+					"ete": 16,
+					"automne": 7,
+					"hiver": 5,
+					"batiments": 4,
+					"fruites": 0,
+					"confitures": 4,
+					"commandes": 4,
+					"ressources": 5,
+					"fromages": 15
+				}
+			},
+			"C": {
+				"0": {
+					"printemps": 4,
+					"ete": 4,
+					"automne": 10,
+					"hiver": 7,
+					"batiments": 3,
+					"fruites": 4,
+					"confitures": 1,
+					"commandes": 1,
+					"ressources": 7,
+					"fromages": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 48,
+			"C": 36
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à deux, huit commandes, égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"printemps": 9,
+					"ete": 2,
+					"automne": 4,
+					"hiver": 3,
+					"batiments": 0,
+					"fruites": 1,
+					"confitures": 3,
+					"commandes": 8,
+					"ressources": 0,
+					"fromages": 14
+				}
+			},
+			"B": {
+				"0": {
+					"printemps": 20,
+					"ete": 6,
+					"automne": 10,
+					"hiver": 1,
+					"batiments": 2,
+					"fruites": 2,
+					"confitures": 1,
+					"commandes": 1,
+					"ressources": 3,
+					"fromages": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

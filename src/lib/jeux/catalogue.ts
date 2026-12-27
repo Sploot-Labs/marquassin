@@ -2079,6 +2079,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "emberheart",
+		"nom": "Dragonniers",
+		"symbole": "feu",
+		"ambiance": "prairie",
+		"motsCles": [
+			"emberheart",
+			"dragonniers",
+			"dragons",
+			"héros",
+			"braconniers",
+			"garnison",
+			"flamme",
+			"placement d'ouvriers",
+			"rob fisher",
+			"adam porter",
+			"andrew bosley",
+			"mindclash",
+			"super meeple"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "dune-imperium",
 		"nom": "Dune : Imperium",
 		"symbole": "goutte",
@@ -2215,6 +2243,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 3
+	},
+	{
+		"id": "elawa",
+		"nom": "Elawa",
+		"symbole": "feu",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"bombyx",
+			"goupy",
+			"lebrat",
+			"préhistoire",
+			"tribu",
+			"cartes",
+			"ressources",
+			"feu"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "elysium",
@@ -2603,6 +2654,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "fertility",
+		"nom": "Fertility",
+		"symbole": "ble",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"égypte",
+			"nil",
+			"nomarque",
+			"métropole",
+			"debens",
+			"tuiles",
+			"cyrille leroy",
+			"jérémie fleury",
+			"catch up games",
+			"blackrock",
+			"min-amun"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "feudum",
 		"nom": "Feudum",
 		"symbole": "couronne",
@@ -2681,6 +2758,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "feyas-swamp",
+		"nom": "Feya's Swamp",
+		"symbole": "maison",
+		"ambiance": "jungle",
+		"motsCles": [
+			"feya",
+			"marais",
+			"swamp",
+			"clan",
+			"crocodile",
+			"grenouille",
+			"salamandre",
+			"tortue",
+			"poisson",
+			"village",
+			"ostertag",
+			"grail games",
+			"fractal juegos"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "finspan",
@@ -2801,6 +2906,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "fleet-the-dice-game",
+		"nom": "Fleet: The Dice Game",
+		"symbole": "poisson",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"fleet",
+			"fleet the dice game",
+			"flotte",
+			"peche",
+			"poissons",
+			"bateaux",
+			"des",
+			"roll and write",
+			"pinchback",
+			"riddle",
+			"eagle-gryphon"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "floriferous",
 		"nom": "Floriferous",
 		"symbole": "pot",
@@ -2869,6 +3000,37 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "formaggio",
+		"nom": "Formaggio",
+		"symbole": "tonneau",
+		"ambiance": "salon",
+		"motsCles": [
+			"formaggio",
+			"fromage",
+			"fromager",
+			"italie",
+			"crèmerie",
+			"banca",
+			"venezia",
+			"vigneto",
+			"regioni",
+			"gondoles",
+			"vin",
+			"plateau tournant",
+			"rosset",
+			"road to infamy",
+			"r2i",
+			"novalis"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "fort",
 		"nom": "Fort",
 		"symbole": "drapeau",
@@ -2889,6 +3051,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "fountains",
+		"nom": "Fountains",
+		"symbole": "goutte",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"fountains",
+			"fontaine",
+			"fontaines",
+			"bassins",
+			"nenuphars",
+			"poissons",
+			"florimelle",
+			"winks",
+			"the op",
+			"usaopoly"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2939,6 +3126,56 @@ export const catalogue: EntreeCatalogue[] = [
 			"gigamic",
 			"deep print games",
 			"capstone"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "funfair",
+		"nom": "Funfair",
+		"symbole": "ticket",
+		"ambiance": "fete",
+		"motsCles": [
+			"funfair",
+			"unfair",
+			"fete foraine",
+			"parc d'attractions",
+			"manege",
+			"grand huit",
+			"joel finch",
+			"mr cuddington",
+			"good games publishing",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "futuropia",
+		"nom": "Futuropia",
+		"symbole": "immeuble",
+		"ambiance": "metropole",
+		"motsCles": [
+			"friese",
+			"2f-spiele",
+			"edge",
+			"utopie",
+			"robots",
+			"énergie",
+			"nourriture",
+			"générateurs",
+			"logements",
+			"économie"
 		],
 		"joueurs": {
 			"min": 1,
@@ -5342,6 +5579,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "explorers-of-navoria",
+		"nom": "Navoria",
+		"symbole": "boussole",
+		"ambiance": "jungle",
+		"motsCles": [
+			"explorers of navoria",
+			"explorateurs",
+			"sylex",
+			"dranda",
+			"qiling",
+			"meng chunlin",
+			"couronnes",
+			"refuge",
+			"faveur",
+			"soldat",
+			"habitants"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

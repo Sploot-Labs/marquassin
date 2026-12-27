@@ -1,0 +1,274 @@
+[
+	{
+		"nom": "livret, exemple des bassins (11, 10 et 8 donnent 10, 6 et 3) ; le reste des cases et les totaux sont inventés",
+		"manches": 1,
+		"saisies": {
+			"Jean": {
+				"0": {
+					"piste": 40,
+					"bassins": 11,
+					"poissons": 7,
+					"nenuphars": 5
+				}
+			},
+			"Kedric": {
+				"0": {
+					"piste": 45,
+					"bassins": 10,
+					"poissons": 6,
+					"nenuphars": 4
+				}
+			},
+			"Valley": {
+				"0": {
+					"piste": 38,
+					"bassins": 8,
+					"poissons": 8,
+					"nenuphars": 6
+				}
+			}
+		},
+		"totaux": {
+			"Jean": 62,
+			"Kedric": 61,
+			"Valley": 55
+		},
+		"gagnants": [
+			"Jean"
+		]
+	},
+	{
+		"nom": "inventé : à deux, bassins à égalité (7 points chacun), départage aux jetons Algues",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"bassins": 7,
+					"poissons": 5,
+					"nenuphars": 4,
+					"algues": 1,
+					"bonus": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 32,
+					"bassins": 7,
+					"poissons": 4,
+					"nenuphars": 3,
+					"algues": 0,
+					"bonus": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 46
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : cinq personnes, deux à égalité en tête puis deux à égalité derrière, variante avancée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"bassins": 9,
+					"poissons": 6,
+					"nenuphars": 4,
+					"cartes": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 44,
+					"bassins": 9,
+					"poissons": 8,
+					"nenuphars": 3,
+					"cartes": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 52,
+					"bassins": 7,
+					"poissons": 5,
+					"nenuphars": 2,
+					"cartes": 8
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 47,
+					"bassins": 6,
+					"poissons": 7,
+					"nenuphars": 5,
+					"cartes": 4
+				}
+			},
+			"E": {
+				"0": {
+					"piste": 55,
+					"bassins": 6,
+					"poissons": 4,
+					"nenuphars": 3,
+					"cartes": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 76,
+			"B": 74,
+			"C": 70,
+			"D": 64,
+			"E": 70
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : cinq nombres de bassins différents",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"bassins": 10,
+					"poissons": 3,
+					"nenuphars": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 22,
+					"bassins": 9,
+					"poissons": 4,
+					"nenuphars": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 25,
+					"bassins": 8,
+					"poissons": 5,
+					"nenuphars": 4
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 24,
+					"bassins": 7,
+					"poissons": 3,
+					"nenuphars": 3
+				}
+			},
+			"E": {
+				"0": {
+					"piste": 27,
+					"bassins": 6,
+					"poissons": 4,
+					"nenuphars": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 34,
+			"C": 37,
+			"D": 31,
+			"E": 33
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes, égalité au deuxième rang, total départagé aux jetons Bonus",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 33,
+					"bassins": 9,
+					"poissons": 4,
+					"nenuphars": 4,
+					"algues": 1,
+					"bonus": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 36,
+					"bassins": 8,
+					"poissons": 5,
+					"nenuphars": 4,
+					"algues": 1,
+					"bonus": 4
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 35,
+					"bassins": 8,
+					"poissons": 3,
+					"nenuphars": 3,
+					"algues": 0,
+					"bonus": 5
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 39,
+					"bassins": 5,
+					"poissons": 6,
+					"nenuphars": 2,
+					"algues": 0,
+					"bonus": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 51,
+			"C": 47,
+			"D": 48
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, la Machine saisie comme adversaire",
+		"manches": 1,
+		"saisies": {
+			"Vous": {
+				"0": {
+					"piste": 46,
+					"bassins": 8,
+					"poissons": 7,
+					"nenuphars": 5
+				}
+			},
+			"Machine": {
+				"0": {
+					"piste": 38,
+					"bassins": 9,
+					"poissons": 5,
+					"nenuphars": 4
+				}
+			}
+		},
+		"totaux": {
+			"Vous": 58,
+			"Machine": 54
+		},
+		"gagnants": [
+			"Vous"
+		]
+	}
+]

@@ -1,0 +1,129 @@
+{
+	"format": 1,
+	"id": "feyas-swamp",
+	"version": 1,
+	"nom": "Feya's Swamp",
+	"motsCles": [
+		"feya",
+		"marais",
+		"swamp",
+		"clan",
+		"crocodile",
+		"grenouille",
+		"salamandre",
+		"tortue",
+		"poisson",
+		"village",
+		"ostertag",
+		"grail games",
+		"fractal juegos"
+	],
+	"symbole": "maison",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de score",
+			"aide": "Vos points déjà marqués autour du plateau Marais, avec 100 ou 200 en plus si vous avez la tuile",
+			"section": "En cours de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "iles",
+			"libelle": "Îles",
+			"aide": "Sur chaque île : vos villages multipliés par les emplacements Esprit. Additionnez toutes les îles",
+			"section": "Le marais",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "poissons",
+			"libelle": "Poissons sur vos villages",
+			"aide": "1 point par poisson encore posé sur vos tuiles village",
+			"section": "Le marais",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "carte-1",
+			"libelle": "Première carte de score",
+			"aide": "Vos points pour la première des deux cartes du plateau Manches. Le détail des cartes est dans les remarques",
+			"section": "Cartes de score",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "carte-2",
+			"libelle": "Seconde carte de score",
+			"aide": "Vos points pour l'autre carte du plateau Manches",
+			"section": "Cartes de score",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "mana",
+			"libelle": "Gemmes de mana",
+			"aide": "1 point par gemme dans votre réserve",
+			"section": "Réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "or",
+			"libelle": "Or",
+			"aide": "Valeur totale de vos pièces : 1 point pour 10 or",
+			"section": "Réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-or",
+			"libelle": "Points de l'or",
+			"valeur": {
+				"quotient": [
+					"or",
+					10
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"iles",
+			"poissons",
+			"carte-1",
+			"carte-2",
+			"mana",
+			"points-or"
+		]
+	},
+	"source": {
+		"titre": "Feya's Swamp, livret anglais, Fractal Juegos, 2026",
+		"url": "https://fractaljuegos.cl/wp-content/uploads/2026/04/Feyas_Swamp_Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 12, cartes de score page 13. Le livret français de Grail Games n'a pas été trouvé en ligne : les termes français peuvent différer."
+	},
+	"remarques": [
+		"Cartes de score, 1 sur 2 : le carré du nombre de villages de votre plus grand groupe ; 3 points par île où vous êtes en tête, même à égalité ; 4 points par village sur la ou les plus grandes îles.",
+		"Cartes de score, 2 sur 2 : 5 points par village à côté d'un emplacement Temple ; 5 points par île où vous avez exactement un village ; 4 points par village sur la ou les plus petites îles.",
+		"Égalité : la victoire est partagée."
+	]
+}
