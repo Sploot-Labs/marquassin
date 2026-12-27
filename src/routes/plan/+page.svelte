@@ -4,7 +4,7 @@
 		['/', 'Jouer', 'parties en cours et bibliothèque de jeux'],
 		['/historique', 'Historique', 'toutes les parties'],
 		['/statistiques', 'Statistiques', 'records et classement'],
-		['/joueurs', 'Joueurs', 'noms, couleurs et symboles'],
+		['/joueurs', 'Joueurs', 'noms, couleurs et avatars'],
 		['/feuilles', 'Mes feuilles', 'vos propres décomptes'],
 		['/feuilles/creer', 'Créer une feuille', 'sans code'],
 		['/demander', 'Demander un jeu', 'quand il manque à la bibliothèque'],

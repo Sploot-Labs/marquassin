@@ -41,6 +41,8 @@ export { local };
 class App {
 	theme = $state<Theme>('auto');
 	ecranAllume = $state(false);
+	/** Un symbole double la couleur de chaque joueur. */
+	daltonien = $state(false);
 	favoris = $state.raw<string[]>([]);
 	compte = $state.raw<Compte | null>(null);
 	groupes = $state.raw<Groupe[]>([]);
@@ -59,6 +61,7 @@ class App {
 			async (d) => {
 				await reprendreSecours(d);
 				this.ecranAllume = (await d.reglage<boolean>('ecranAllume')) ?? false;
+				this.daltonien = (await d.reglage<boolean>('daltonien')) ?? false;
 				this.favoris = (await d.reglage<string[]>('favoris')) ?? [];
 				this.compte = (await d.reglage<Compte>('compte')) ?? null;
 				this.groupes = (await d.reglage<Groupe[]>('groupes')) ?? [];
@@ -76,7 +79,7 @@ class App {
 	}
 
 	async regler(
-		cle: 'ecranAllume' | 'favoris' | 'compte' | 'groupes' | 'liens' | 'partage',
+		cle: 'ecranAllume' | 'daltonien' | 'favoris' | 'compte' | 'groupes' | 'liens' | 'partage',
 		valeur: unknown
 	): Promise<void> {
 		Object.assign(this, { [cle]: valeur });

@@ -4,7 +4,7 @@ import { app, messages } from './app.svelte.ts';
 import { rejouer, traduire } from '../moteur/partie.ts';
 import type { Feuille, Joueur, Partage, Partie } from '../moteur/types.ts';
 import { chargerJeu } from '../jeux/index.ts';
-import { SYMBOLES } from '../composants/Icone.svelte';
+import { avatarDe, RANGS_AVATARS } from './avatars.ts';
 
 export const COULEURS = [
 	'rouge',
@@ -18,14 +18,7 @@ export const COULEURS = [
 	'brun',
 	'gris'
 ];
-const RANGS_SYMBOLES = ['triangle', 'rond', 'carre', 'etoile', 'losange', 'coeur', 'lune', 'goutte', 'trefle', 'eclair', 'croix', 'hexagone'].filter((s) => SYMBOLES.includes(s));
-export { RANGS_SYMBOLES as SYMBOLES };
-
-export const NOMS_SYMBOLES: Record<string, string> = {
-	carre: 'carré', etoile: 'étoile', coeur: 'cœur', trefle: 'trèfle', eclair: 'éclair'
-};
-
-/** Couleur et symbole les moins utilisés, pour distinguer d'emblée les joueurs. */
+/** Couleur et animal les moins utilisés, pour distinguer d'emblée les joueurs. */
 export function apparence(existants: { couleur: string; symbole: string }[]) {
 	const rare = (liste: string[], de: (j: { couleur: string; symbole: string }) => string) => {
 		const n = (x: string) => existants.filter((j) => de(j) === x).length;
@@ -33,7 +26,7 @@ export function apparence(existants: { couleur: string; symbole: string }[]) {
 	};
 	return {
 		couleur: rare(COULEURS, (j) => j.couleur),
-		symbole: rare(RANGS_SYMBOLES, (j) => j.symbole)
+		symbole: rare(RANGS_AVATARS, (j) => avatarDe(j.symbole))
 	};
 }
 

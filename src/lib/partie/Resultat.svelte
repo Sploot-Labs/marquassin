@@ -81,8 +81,7 @@
 		color: #fff;
 		border-radius: var(--r2);
 		font-weight: 750;
-		--jeton-fond: #fff;
-		--jeton-encre: var(--joueur);
+		--jeton-fond: transparent;
 	}
 	.gagnant .nom {
 		font-size: 1.25rem;

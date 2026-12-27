@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { app, ecouterDocuments, messages, type Liens } from '#lib/etat/app.svelte.ts';
-	import { apparence, copier, COULEURS, ecrireDate, nomPartage, NOMS_SYMBOLES, SYMBOLES } from '#lib/etat/outils.ts';
+	import { apparence, copier, COULEURS, ecrireDate, nomPartage } from '#lib/etat/outils.ts';
+	import { AVATARS, avatarDe, RANGS_AVATARS, SYMBOLE_DE } from '#lib/etat/avatars.ts';
 	import { cartes, cleCouple, doublon, lireBilans, listerParties, reunir } from '#lib/etat/liens.ts';
 	import { direErreur } from '#lib/etat/api.ts';
 	import { nouvelId } from '#lib/moteur/partie.ts';
@@ -85,7 +86,7 @@
 		return ecouterDocuments((t) => (t === 'joueur' || t === 'partie') && void charger());
 	});
 	function ouvrir(j: Joueur | null) {
-		edition = { joueur: j, nom: j?.nom ?? '', ...(j ? { couleur: j.couleur, symbole: j.symbole } : apparence(joueurs ?? [])) };
+		edition = { joueur: j, nom: j?.nom ?? '', ...(j ? { couleur: j.couleur, symbole: avatarDe(j.symbole) } : apparence(joueurs ?? [])) };
 		erreur = '';
 		confirmer = false;
 		ouvert = true;
@@ -144,7 +145,6 @@
 			{const b = $derived(bilans.get(j.id))}
 			<li>
 				<button class="carte" type="button" data-couleur={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => ouvrir(j)}>
-					<span class="filigrane"><Icone nom={j.symbole} taille={7} /></span>
 					<Jeton {...j} grand />
 					<span id="m-{j.id}" hidden>Modifier</span>
 					<strong id="n-{j.id}">{j.nom}</strong>
@@ -172,7 +172,6 @@
 		{#if edition.joueur}{#key edition.joueur.id}<Relier joueur={edition.joueur} joueurs={joueurs ?? []} fini={() => (ouvert = false)} />{/key}{/if}
 		<form class="pile" onsubmit={garder} novalidate>
 			<div class="carte apercu" data-couleur={edition.couleur}>
-				<span class="filigrane"><Icone nom={edition.symbole} taille={7} /></span>
 				<Jeton couleur={edition.couleur} symbole={edition.symbole} grand /><strong>{edition.nom || 'Joueur'}</strong>
 			</div>
 			<div class="champ">
@@ -184,15 +183,15 @@
 				<legend><strong>Couleur</strong></legend>
 				<div class="choix couleurs">
 					{#each COULEURS as c (c)}
-						<label class="bascule" data-couleur={c}><input type="radio" name="couleur" value={c} bind:group={edition.couleur} /><span><i></i>{c}</span></label>
+						<label class="bascule" data-couleur={c}><input type="radio" name="couleur" value={c} bind:group={edition.couleur} /><span><i>{#if app.daltonien}<Icone nom={SYMBOLE_DE[c] ?? 'rond'} taille={1} />{/if}</i>{c}</span></label>
 					{/each}
 				</div>
 			</fieldset>
 			<fieldset>
-				<legend><strong>Symbole</strong></legend>
-				<div class="choix symboles" data-couleur={edition.couleur}>
-					{#each SYMBOLES as s (s)}
-						<label class="bascule"><input type="radio" name="symbole" value={s} aria-label={NOMS_SYMBOLES[s] ?? s} bind:group={edition.symbole} /><span><Icone nom={s} taille={1.6} /></span></label>
+				<legend><strong>Animal</strong></legend>
+				<div class="choix animaux" data-couleur={edition.couleur}>
+					{#each RANGS_AVATARS as a (a)}
+						<label class="bascule"><input type="radio" name="animal" value={a} aria-label={AVATARS[a]} bind:group={edition.symbole} /><span><Jeton couleur={edition.couleur} symbole={a} grand /></span></label>
 					{/each}
 				</div>
 			</fieldset>
@@ -241,13 +240,13 @@
 	.liste li {
 		display: grid;
 	}
-	/* Une carte à la couleur du joueur, son symbole en grand derrière. */
+	/* Une carte à la couleur du joueur, son animal en grand. */
 	.carte {
 		position: relative;
 		isolation: isolate;
 		overflow: hidden;
 		display: grid;
-		justify-items: start;
+		justify-items: center;
 		align-content: start;
 		gap: 0.15rem;
 		width: 100%;
@@ -257,16 +256,15 @@
 		border-radius: var(--r2);
 		background: var(--joueur);
 		color: #fff;
-		text-align: left;
+		text-align: center;
 		overflow-wrap: anywhere;
 		hyphens: auto;
 		hyphenate-limit-chars: 13 4 4;
-		--jeton-fond: #fff;
-		--jeton-encre: var(--joueur);
+		--jeton-fond: transparent;
 	}
 	.carte strong {
 		margin-top: auto;
-		padding-top: 1rem;
+		padding-top: 0.25rem;
 		font-size: 1.25rem;
 		font-weight: 780;
 		letter-spacing: -0.01em;
@@ -285,13 +283,8 @@
 		font-size: 0.875rem;
 		line-height: 1.3;
 	}
-	.filigrane {
-		position: absolute;
-		right: -1.5rem;
-		top: -1.25rem;
-		z-index: -1;
-		color: rgb(0 0 0 / 0.16);
-		rotate: 12deg;
+	.carte :global(.jeton) {
+		font-size: 2.5rem;
 	}
 	.apercu {
 		min-height: 0;
@@ -301,8 +294,14 @@
 		gap: 0.375rem;
 		grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
 	}
-	.symboles {
-		grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+	.animaux {
+		grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
+	}
+	.animaux .bascule > span {
+		padding: 0.2rem;
+		border-radius: 50%;
+		justify-self: center;
+		--jeton-fond: transparent;
 	}
 	.couleurs .bascule > span {
 		flex-direction: column;
@@ -316,6 +315,9 @@
 		color: #fff;
 	}
 	i {
+		display: grid;
+		place-items: center;
+		color: #fff;
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: 50%;
@@ -323,6 +325,7 @@
 	}
 	input:checked + span i {
 		background: #fff;
+		color: var(--joueur);
 	}
 	legend {
 		padding-bottom: 0.35rem;
