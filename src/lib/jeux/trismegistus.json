@@ -1,0 +1,270 @@
+{
+	"format": 1,
+	"id": "trismegistus",
+	"version": 1,
+	"nom": "Trismegistus : L'Ultime Formule",
+	"motsCles": [
+		"trismegistus",
+		"the ultimate formula",
+		"hermes",
+		"alchimie",
+		"alchimistes",
+		"tascini",
+		"pierlorenzi",
+		"board and dice",
+		"pixie games",
+		"pierre philosophale",
+		"transmutation",
+		"dés"
+	],
+	"symbole": "pot",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Expériences réalisées",
+			"valeur": {
+				"siVide": [
+					"nombre-experiences",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés à la fin de la troisième manche, avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "experiences",
+			"libelle": "Expériences réalisées",
+			"aide": "Total des points du coin inférieur droit, Chef-d'oeuvre compris s'il est réalisé",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "publications",
+			"libelle": "Publications validées",
+			"aide": "Total des points des cartes validées. Chaque symbole Élément ne sert que pour une seule carte",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "accomplissements",
+			"libelle": "Accomplissements validés",
+			"aide": "Variante : total des points de vos cartes Accomplissement",
+			"section": "Cartes",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "formules",
+			"libelle": "Formules dans le Coffre",
+			"aide": "Nombre de Formules. De 1 à 7 : 0, 1, 4, 9, 16, 25 ou 36 points",
+			"section": "Plateau Laboratoire",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "or",
+			"libelle": "Or restant",
+			"aide": "1 point par cube Or sur votre plateau",
+			"section": "Plateau Laboratoire",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "des",
+			"libelle": "Jetons Dé Éthéré restants",
+			"aide": "1 point par jeton sur votre plateau",
+			"section": "Plateau Laboratoire",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "feu",
+			"libelle": "Piste du Feu",
+			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"section": "Pistes de Maîtrise",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0 à 9"
+				},
+				{
+					"valeur": 2,
+					"libelle": "10"
+				},
+				{
+					"valeur": 4,
+					"libelle": "11"
+				},
+				{
+					"valeur": 7,
+					"libelle": "12"
+				}
+			]
+		},
+		{
+			"id": "eau",
+			"libelle": "Piste de l'Eau",
+			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"section": "Pistes de Maîtrise",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0 à 9"
+				},
+				{
+					"valeur": 2,
+					"libelle": "10"
+				},
+				{
+					"valeur": 4,
+					"libelle": "11"
+				},
+				{
+					"valeur": 7,
+					"libelle": "12"
+				}
+			]
+		},
+		{
+			"id": "terre",
+			"libelle": "Piste de la Terre",
+			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"section": "Pistes de Maîtrise",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0 à 9"
+				},
+				{
+					"valeur": 2,
+					"libelle": "10"
+				},
+				{
+					"valeur": 4,
+					"libelle": "11"
+				},
+				{
+					"valeur": 7,
+					"libelle": "12"
+				}
+			]
+		},
+		{
+			"id": "air",
+			"libelle": "Piste de l'Air",
+			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"section": "Pistes de Maîtrise",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0 à 9"
+				},
+				{
+					"valeur": 2,
+					"libelle": "10"
+				},
+				{
+					"valeur": 4,
+					"libelle": "11"
+				},
+				{
+					"valeur": 7,
+					"libelle": "12"
+				}
+			]
+		},
+		{
+			"id": "nombre-experiences",
+			"libelle": "Nombre d'Expériences réalisées",
+			"aide": "Ne rapporte rien : en cas d'égalité, le plus grand nombre l'emporte",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 64
+		}
+	],
+	"calculs": [
+		{
+			"id": "pierre",
+			"libelle": "Points de la Pierre Philosophale",
+			"valeur": {
+				"table": {
+					"valeur": "formules",
+					"points": [
+						0,
+						0,
+						1,
+						4,
+						9,
+						16,
+						25,
+						36
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"experiences",
+			"publications",
+			{
+				"siVide": [
+					"accomplissements",
+					0
+				]
+			},
+			"pierre",
+			"or",
+			"des",
+			"feu",
+			"eau",
+			"terre",
+			"air"
+		]
+	},
+	"source": {
+		"titre": "Règle Trismegistus : L'Ultime Formule, Board&Dice et Pixie Games, livret français",
+		"url": "https://cdn.1j1ju.com/medias/bc/cd/e6-trismegistus-lultime-formule-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 20, variante Accomplissements page 21, solo page 26. Barème comparé au livret anglais. Première édition (2019) : la nouvelle édition de Board&Dice n'a pas été vérifiée. Le livret ne donne pas d'exemple de décompte."
+	},
+	"remarques": [
+		"Les points gagnés tout de suite en réalisant une Expérience sont déjà sur la piste de score : ne comptez à la fin que ceux du coin inférieur droit.",
+		"Atteindre la case 12 d'une piste de Maîtrise donne aussi un symbole Élément de plus pour valider vos Publications.",
+		"Les Expériences non réalisées, les autres matériaux, les Artefacts, les Essences et les jetons Caméléon ne rapportent rien.",
+		"Égalité : le plus d'Expériences réalisées l'emporte, puis la victoire est partagée.",
+		"En solo, battez le score de Botmegistus. Il se compte autrement (page 26 du livret) : calculez-le à part."
+	]
+}

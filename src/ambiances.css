@@ -4941,3 +4941,63 @@
 	--cadre: #e6b04a;
 	--vif: #e6b04a;
 }
+[data-jeu='imperial'][data-jeu='imperial'][data-jeu='imperial'] {
+	--ardoise: #1c3038;
+	--ardoise-2: #33454c;
+	--cadre: #e6c14a;
+	--vif: #e6c14a;
+}
+[data-jeu='imperium'][data-jeu='imperium'][data-jeu='imperium'] {
+	--ardoise: #3a1830;
+	--ardoise-2: #4e2f45;
+	--cadre: #f04aa6;
+	--vif: #f47dbf;
+}
+[data-jeu='john-company'][data-jeu='john-company'][data-jeu='john-company'] {
+	--ardoise: #4a0f1a;
+	--ardoise-2: #5c2731;
+	--cadre: #e3ae4f;
+	--vif: #e3ae4f;
+}
+[data-jeu='kepler-3042'][data-jeu='kepler-3042'][data-jeu='kepler-3042'] {
+	--ardoise: #0b3440;
+	--ardoise-2: #234853;
+	--cadre: #ff5a4d;
+	--vif: #ff958d;
+}
+[data-jeu='london'][data-jeu='london'][data-jeu='london'] {
+	--ardoise: #0a3644;
+	--ardoise-2: #234a57;
+	--cadre: #e8bf6a;
+	--vif: #e8bf6a;
+}
+[data-jeu='railways-of-the-world'][data-jeu='railways-of-the-world'][data-jeu='railways-of-the-world'] {
+	--ardoise: #17333a;
+	--ardoise-2: #2e474e;
+	--cadre: #e0a63a;
+	--vif: #e1a83e;
+}
+[data-jeu='reavers-of-midgard'][data-jeu='reavers-of-midgard'][data-jeu='reavers-of-midgard'] {
+	--ardoise: #45201a;
+	--ardoise-2: #583631;
+	--cadre: #f0b04f;
+	--vif: #f0b04f;
+}
+[data-jeu='stupor-mundi'][data-jeu='stupor-mundi'][data-jeu='stupor-mundi'] {
+	--ardoise: #1c2836;
+	--ardoise-2: #333e4a;
+	--cadre: #e0b040;
+	--vif: #e0b040;
+}
+[data-jeu='trismegistus'][data-jeu='trismegistus'][data-jeu='trismegistus'] {
+	--ardoise: #12263a;
+	--ardoise-2: #2a3c4e;
+	--cadre: #5cc8d8;
+	--vif: #5cc8d8;
+}
+[data-jeu='unconscious-mind'][data-jeu='unconscious-mind'][data-jeu='unconscious-mind'] {
+	--ardoise: #0c3238;
+	--ardoise-2: #24474c;
+	--cadre: #f0b03c;
+	--vif: #f0b03c;
+}

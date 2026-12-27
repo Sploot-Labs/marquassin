@@ -3016,6 +3016,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "imperial",
+		"nom": "Imperial",
+		"symbole": "usine",
+		"ambiance": "metropole",
+		"motsCles": [
+			"gerdts",
+			"eggertspiele",
+			"pd-verlag",
+			"rio grande",
+			"europe",
+			"investisseur",
+			"obligations",
+			"nations",
+			"rondelle",
+			"impérialisme"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "imperial-steam",
 		"nom": "Imperial Steam",
 		"symbole": "train",
@@ -3027,6 +3052,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"chemin de fer",
 			"florins",
 			"capstone"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "imperium",
+		"nom": "Imperium (Antique, Légendes, Horizons)",
+		"symbole": "couronne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"classics",
+			"legends",
+			"legendes",
+			"horizons",
+			"antique",
+			"civilisation",
+			"cartes",
+			"deckbuilding",
+			"osprey",
+			"origames",
+			"buckle",
+			"turczi"
 		],
 		"joueurs": {
 			"min": 2,
@@ -3103,6 +3155,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "john-company",
+		"nom": "John Company, Seconde Édition",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"john company second edition",
+			"compagnie des indes",
+			"wehrle",
+			"wehrlegig",
+			"2 tomatoes",
+			"négociation",
+			"inde",
+			"familles",
+			"londres"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "kanagawa",
 		"nom": "Kanagawa",
 		"symbole": "pinceau",
@@ -3142,6 +3218,32 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "kepler-3042",
+		"nom": "Kepler 3042",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"kepler-3042",
+			"espace",
+			"galaxie",
+			"planètes",
+			"terraformation",
+			"colonisation",
+			"vaisseaux",
+			"cerruti sola",
+			"placentia games",
+			"origames",
+			"renegade"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -3923,6 +4025,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "london",
+		"nom": "Londres",
+		"symbole": "immeuble",
+		"ambiance": "metropole",
+		"motsCles": [
+			"london",
+			"londres",
+			"second edition",
+			"martin wallace",
+			"wallace",
+			"osprey",
+			"origames",
+			"treefrog",
+			"ville",
+			"grand incendie",
+			"pauvreté",
+			"prestige",
+			"quartiers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "looot",
 		"nom": "Looot",
 		"symbole": "epee",
@@ -4076,6 +4206,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"doublons",
 			"explorateur",
 			"influence"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "reavers-of-midgard",
+		"nom": "Maraudeurs de Midgard",
+		"symbole": "epee",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"reavers of midgard",
+			"reavers",
+			"maraudeurs",
+			"midgard",
+			"vikings",
+			"viking",
+			"drakkar",
+			"gloire",
+			"pillage",
+			"howell",
+			"grey fox",
+			"don't panic games"
 		],
 		"joueurs": {
 			"min": 2,
@@ -5318,6 +5475,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 3
 	},
 	{
+		"id": "railways-of-the-world",
+		"nom": "Railways of the World",
+		"symbole": "rails",
+		"ambiance": "rails",
+		"motsCles": [
+			"railroad tycoon",
+			"chemin de fer",
+			"trains",
+			"rails",
+			"drover",
+			"wallace",
+			"eagle games",
+			"gryphon",
+			"baron du rail",
+			"nabab",
+			"obligations",
+			"locomotive"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "red-rising",
 		"nom": "Red Rising",
 		"symbole": "planete",
@@ -6053,6 +6237,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "stupor-mundi",
+		"nom": "Stupor Mundi",
+		"symbole": "couronne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"nestore mangone",
+			"quined games",
+			"pixie games",
+			"frédéric ii",
+			"frederick",
+			"château",
+			"empereur",
+			"sicile",
+			"moyen âge",
+			"édits"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "sub-terra",
 		"nom": "Sub Terra",
 		"symbole": "loupe",
@@ -6685,6 +6894,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "trismegistus",
+		"nom": "Trismegistus : L'Ultime Formule",
+		"symbole": "pot",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"trismegistus",
+			"the ultimate formula",
+			"hermes",
+			"alchimie",
+			"alchimistes",
+			"tascini",
+			"pierlorenzi",
+			"board and dice",
+			"pixie games",
+			"pierre philosophale",
+			"transmutation",
+			"dés"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "troyes",
 		"nom": "Troyes",
 		"symbole": "temple",
@@ -6747,6 +6983,36 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "unconscious-mind",
+		"nom": "Unconscious Mind, la Société du mercredi",
+		"symbole": "bulle",
+		"ambiance": "salon",
+		"motsCles": [
+			"unconscious mind",
+			"la société du mercredi",
+			"freud",
+			"psychanalyse",
+			"rêves",
+			"vienne",
+			"inconscient",
+			"fantasia games",
+			"lucky duck",
+			"laskas",
+			"jonny pac",
+			"yoma",
+			"zax",
+			"dutrait",
+			"bosley"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",

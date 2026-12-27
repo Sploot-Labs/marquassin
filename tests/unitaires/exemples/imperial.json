@@ -1,0 +1,119 @@
+[
+	{
+		"nom": "livret page 5 : une obligation française, 5 millions d'intérêts au facteur 3, 15 points. Zéros et adversaire B inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"interets-5": 0,
+					"interets-4": 0,
+					"interets-3": 5,
+					"interets-2": 0,
+					"interets-1": 0,
+					"argent": 0
+				}
+			},
+			"B": {
+				"0": {
+					"interets-5": 0,
+					"interets-4": 0,
+					"interets-3": 0,
+					"interets-2": 5,
+					"interets-1": 0,
+					"argent": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 14
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 61, les crédits dans la nation la plus puissante départagent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"interets-5": 6,
+					"interets-4": 3,
+					"interets-3": 0,
+					"interets-2": 5,
+					"interets-1": 2,
+					"argent": 7,
+					"credits-premiere": 16
+				}
+			},
+			"B": {
+				"0": {
+					"interets-5": 5,
+					"interets-4": 6,
+					"interets-3": 2,
+					"interets-2": 0,
+					"interets-1": 1,
+					"argent": 5,
+					"credits-premiere": 12
+				}
+			},
+			"C": {
+				"0": {
+					"interets-5": 0,
+					"interets-4": 4,
+					"interets-3": 3,
+					"interets-2": 1,
+					"interets-1": 0,
+					"argent": 11,
+					"credits-premiere": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 61,
+			"B": 61,
+			"C": 38
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 43 et mêmes crédits dans la première nation, la deuxième départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"interets-5": 5,
+					"interets-4": 4,
+					"interets-3": 0,
+					"interets-2": 0,
+					"interets-1": 0,
+					"argent": 2,
+					"credits-premiere": 12,
+					"credits-deuxieme": 9
+				}
+			},
+			"B": {
+				"0": {
+					"interets-5": 6,
+					"interets-4": 2,
+					"interets-3": 0,
+					"interets-2": 0,
+					"interets-1": 0,
+					"argent": 5,
+					"credits-premiere": 12,
+					"credits-deuxieme": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

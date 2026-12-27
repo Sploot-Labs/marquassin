@@ -11343,5 +11343,431 @@
 				"teinte": "violet"
 			}
 		}
+	},
+	"imperial": {
+		"titre": "Qui tire les ficelles de l'Europe ?",
+		"champs": {
+			"interets-5": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"interets-4": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"interets-3": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"interets-2": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"interets-1": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"credits-premiere": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"credits-deuxieme": {
+				"icone": "drapeau",
+				"teinte": "brun"
+			}
+		}
+	},
+	"imperium": {
+		"titre": "Quel empire marquera son temps ?",
+		"champs": {
+			"progres": {
+				"icone": "haut",
+				"teinte": "jaune"
+			},
+			"paquet": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"jeu": {
+				"icone": "couronne",
+				"teinte": "orange"
+			},
+			"histoire": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"troubles": {
+				"icone": "feu",
+				"teinte": "rouge"
+			},
+			"effondrement": {
+				"icone": "colonne",
+				"teinte": "gris"
+			}
+		}
+	},
+	"john-company": {
+		"titre": "Quelle famille a le mieux profité de la Compagnie ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"firmes": {
+				"icone": "immeuble",
+				"teinte": "orange"
+			},
+			"prix": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"parts": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"ateliers": {
+				"icone": "roue",
+				"teinte": "jaune"
+			},
+			"valeur": {
+				"icone": "piece",
+				"teinte": "brun"
+			},
+			"derniere": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"fenetres": {
+				"icone": "grille",
+				"teinte": "bleu"
+			},
+			"ordre": {
+				"icone": "joueurs",
+				"teinte": "gris"
+			}
+		}
+	},
+	"kepler-3042": {
+		"titre": "Quelle nation peuplera la galaxie ?",
+		"champs": {
+			"proche": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"intermediaire": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"lointaine": {
+				"icone": "spirale",
+				"teinte": "violet"
+			},
+			"cinq-types": {
+				"icone": "planete",
+				"teinte": "vert"
+			},
+			"meme-type": {
+				"icone": "rond",
+				"teinte": "rouge"
+			},
+			"terraformees": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"objectif": {
+				"icone": "carte",
+				"teinte": "rouge"
+			},
+			"piste-coloniale": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"piste-technologique": {
+				"icone": "eclair",
+				"teinte": "turquoise"
+			},
+			"medailles": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"technologies": {
+				"icone": "adn",
+				"teinte": "bleu"
+			},
+			"mines": {
+				"icone": "pepite",
+				"teinte": "gris"
+			},
+			"antimatiere": {
+				"icone": "cube",
+				"teinte": "noir"
+			},
+			"numero": {
+				"icone": "as",
+				"teinte": "brun"
+			}
+		}
+	},
+	"london": {
+		"titre": "Qui rebâtira Londres ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"cartes-ville": {
+				"icone": "immeuble",
+				"teinte": "bleu"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"emprunts": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"pauvrete": {
+				"icone": "cube",
+				"teinte": "noir"
+			},
+			"main": {
+				"icone": "cartes",
+				"teinte": "gris"
+			},
+			"quartiers": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"meilleure-carte": {
+				"icone": "medaille",
+				"teinte": "orange"
+			}
+		}
+	},
+	"railways-of-the-world": {
+		"titre": "Quel réseau traverse le monde ?",
+		"champs": {
+			"piste": {
+				"icone": "train",
+				"teinte": "vert"
+			},
+			"obligations": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"baron": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"liaisons": {
+				"icone": "rails",
+				"teinte": "brun"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"reavers-of-midgard": {
+		"titre": "Qui rapporte le plus de gloire ?",
+		"champs": {
+			"piste": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"terreur": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"artefacts": {
+				"icone": "anneau",
+				"teinte": "turquoise"
+			},
+			"tresor": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"art": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"armure": {
+				"icone": "bouclier",
+				"teinte": "gris"
+			},
+			"gorm": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"buigh": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"dearg": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"ferme": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"mur": {
+				"icone": "barriere",
+				"teinte": "gris"
+			},
+			"bastion": {
+				"icone": "tour",
+				"teinte": "bleu"
+			},
+			"propheties": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"faveur": {
+				"icone": "etoile",
+				"teinte": "rose"
+			}
+		}
+	},
+	"stupor-mundi": {
+		"titre": "Qui émerveillera l'empereur ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"structures": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"cubes": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"augustales": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"grandes": {
+				"icone": "couronne",
+				"teinte": "violet"
+			}
+		}
+	},
+	"trismegistus": {
+		"titre": "Qui percera le secret de la Pierre ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"experiences": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"publications": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"accomplissements": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"formules": {
+				"icone": "grille",
+				"teinte": "vert"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"des": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"feu": {
+				"icone": "feu",
+				"teinte": "rouge"
+			},
+			"eau": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"terre": {
+				"icone": "montagne",
+				"teinte": "vert"
+			},
+			"air": {
+				"icone": "spirale",
+				"teinte": "turquoise"
+			},
+			"nombre-experiences": {
+				"icone": "cartes",
+				"teinte": "gris"
+			}
+		}
+	},
+	"unconscious-mind": {
+		"titre": "Qui fera de l'ombre à Freud ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"reputation": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"premier": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"deuxieme": {
+				"icone": "trophee",
+				"teinte": "gris"
+			},
+			"traites": {
+				"icone": "livre",
+				"teinte": "brun"
+			},
+			"soignes": {
+				"icone": "coeur",
+				"teinte": "vert"
+			},
+			"quartiers": {
+				"icone": "immeuble",
+				"teinte": "violet"
+			},
+			"lignes": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"icones": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"etudes": {
+				"icone": "loupe",
+				"teinte": "rouge"
+			},
+			"piluliers": {
+				"icone": "pot",
+				"teinte": "vert"
+			},
+			"cafe": {
+				"icone": "goutte",
+				"teinte": "brun"
+			},
+			"idees": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			}
+		}
 	}
 }
