@@ -162,6 +162,45 @@ describe('étanchéité', () => {
 		expect(d.contenu.supprimeLe).toBeTruthy();
 		expect(d.contenu.saisies).toBeUndefined();
 	});
+	it('seuls l’auteur et un responsable déplacent une partie du groupe', async () => {
+		const g = await groupe(1);
+		await rejoindre(1, g, 2);
+		await rejoindre(1, g, 3);
+		const p = jouee({ type: 'groupe', id: g });
+		await synchro(2, [envoi(p)]);
+		const autre = await groupe(3, 'Ailleurs');
+		for (const vers of [compte(3), { type: 'groupe', id: autre } as Partage]) {
+			const r = await synchro(3, [envoi(changerPartage(p, vers))]);
+			expect(r.refuses[0]).toMatchObject({ motif: 'deplacement', contenu: { id: p.id, partage: p.partage } });
+		}
+		expect((await synchro(1)).documents[0].contenu.partage).toEqual(p.partage);
+		for (const n of [2, 1]) {
+			const q = jouee({ type: 'groupe', id: g });
+			await synchro(2, [envoi(q)]);
+			expect((await synchro(n, [envoi(changerPartage(q, compte(n)))])).refuses).toEqual([]);
+			expect((await synchro(n)).documents.find((d: Libre) => d.contenu.id === q.id).contenu.partage).toEqual(compte(n));
+		}
+	});
+	it('un déplacement refusé garde les points saisis en même temps', async () => {
+		const g = await groupe(1);
+		await rejoindre(1, g, 2);
+		const p = changerPartage(partie('feuille-libre', 'A', 'B'), { type: 'groupe', id: g });
+		await synchro(1, [envoi(p)]);
+		const r = await synchro(2, [envoi(changerPartage(saisir(p, 0, 'A', 'points', 7), compte(2)))]);
+		expect(r.refuses[0].contenu.saisies['0|A|points'].v).toBe(7);
+		const [d] = (await synchro(1)).documents;
+		expect(d.contenu.partage).toEqual(p.partage);
+		expect(d.contenu.saisies['0|A|points'].v).toBe(7);
+	});
+	it('un simple membre ne déplace pas un joueur du groupe', async () => {
+		const g = await groupe(1);
+		await rejoindre(1, g, 2);
+		const j: Joueur = { id: 'j1', nom: 'Zoé', couleur: 'rouge', symbole: 'rond', partage: { type: 'groupe', id: g }, creeLe: 1, modifieLe: 1 };
+		await synchro(1, [envoi(j)]);
+		const r = await synchro(2, [envoi({ ...j, nom: 'Zo', partage: compte(2), modifieLe: 2 })]);
+		expect(r.refuses[0]).toMatchObject({ motif: 'deplacement', contenu: { nom: 'Zo', partage: j.partage } });
+		expect((await synchro(1)).documents[0].contenu).toMatchObject({ nom: 'Zo', partage: j.partage });
+	});
 	it('une invitation expire, et un simple membre ne peut pas inviter', async () => {
 		const g = await groupe(1);
 		const { code } = (await appel(1, 'POST', `/groupes/${g}/invitations`, {})).corps;
