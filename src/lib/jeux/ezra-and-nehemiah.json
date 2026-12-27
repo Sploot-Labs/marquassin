@@ -1,0 +1,298 @@
+{
+	"format": 1,
+	"id": "ezra-and-nehemiah",
+	"version": 1,
+	"nom": "Esdras et Néhémie",
+	"motsCles": [
+		"ezra and nehemiah",
+		"ezra",
+		"nehemiah",
+		"esdras",
+		"néhémie",
+		"jérusalem",
+		"temple",
+		"torah",
+		"sabbat",
+		"garphill",
+		"pixie games",
+		"shem phillips",
+		"macdonald"
+	],
+	"symbole": "temple",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Avance sur la piste de l'autel",
+			"valeur": "autel",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points déjà marqués",
+			"aide": "Position de votre marqueur avant le décompte final, après le 3e sabbat. Ajoutez 100 par tour de piste",
+			"type": "nombre",
+			"min": -50,
+			"max": 300
+		},
+		{
+			"id": "batiments",
+			"libelle": "Murailles et portes",
+			"aide": "Total des points imprimés en bas à gauche des cartes que vous avez construites",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "developpement",
+			"libelle": "Tuiles Développement retournées",
+			"unite": "une tuile",
+			"aide": "2 points chacune",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "scribes-1",
+			"libelle": "Rangée du bas",
+			"unite": "un scribe",
+			"aide": "1 point par scribe",
+			"section": "Scribes par rangée",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "scribes-2",
+			"libelle": "Deuxième rangée",
+			"unite": "un scribe",
+			"aide": "2 points par scribe",
+			"section": "Scribes par rangée",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "scribes-3",
+			"libelle": "Troisième rangée",
+			"unite": "un scribe",
+			"aide": "3 points par scribe",
+			"section": "Scribes par rangée",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "scribes-4",
+			"libelle": "Rangée du haut",
+			"unite": "un scribe",
+			"aide": "4 points par scribe, sans les conditions des tuiles",
+			"section": "Scribes par rangée",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "parchemins",
+			"libelle": "Conditions des parchemins du haut",
+			"aide": "Points de fin de partie des tuiles de la rangée du haut où vous avez un scribe. 0 si aucune",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent",
+			"aide": "Valeur en argent de vos pièces et de vos bourses",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "or",
+			"libelle": "Or",
+			"unite": "un or",
+			"aide": "Chaque or vaut 3 argent",
+			"section": "Ressources restantes",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "materiaux",
+			"libelle": "Pierre, bois et nourriture",
+			"unite": "un élément",
+			"aide": "Tout additionné. Chaque élément vaut 2 argent",
+			"section": "Ressources restantes",
+			"type": "compteur",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "cendres",
+			"libelle": "Cendres",
+			"unite": "une cendre",
+			"aide": "Chaque cendre vaut 1 argent",
+			"section": "Ressources restantes",
+			"type": "compteur",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "taux",
+			"libelle": "Parchemin « 1 point pour 3 argent »",
+			"aide": "À cocher si votre scribe occupe cette tuile de la rangée du haut. Sinon, 1 point pour 5 argent",
+			"section": "Ressources restantes",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "autel",
+			"libelle": "Rang sur la piste de l'autel",
+			"aide": "Le plus à droite est 1er et gagne 3 points. Sur une même case, le marqueur du dessous est devant. Ce rang départage les égalités",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1er"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-scribes",
+			"libelle": "Points des scribes",
+			"valeur": {
+				"somme": [
+					"scribes-1",
+					{
+						"produit": [
+							"scribes-2",
+							2
+						]
+					},
+					{
+						"produit": [
+							"scribes-3",
+							3
+						]
+					},
+					{
+						"produit": [
+							"scribes-4",
+							4
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "valeur-argent",
+			"libelle": "Total converti en argent",
+			"valeur": {
+				"somme": [
+					"argent",
+					{
+						"produit": [
+							"or",
+							3
+						]
+					},
+					{
+						"produit": [
+							"materiaux",
+							2
+						]
+					},
+					"cendres"
+				]
+			}
+		},
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"valeur-argent",
+					{
+						"si": {
+							"compare": [
+								"taux",
+								"=",
+								1
+							]
+						},
+						"alors": 3,
+						"sinon": 5
+					}
+				]
+			}
+		},
+		{
+			"id": "points-autel",
+			"libelle": "Points de l'autel",
+			"valeur": {
+				"si": {
+					"compare": [
+						"autel",
+						"=",
+						1
+					]
+				},
+				"alors": 3,
+				"sinon": 0
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"batiments",
+			{
+				"produit": [
+					"developpement",
+					2
+				]
+			},
+			"points-scribes",
+			"parchemins",
+			"points-argent",
+			"points-autel"
+		]
+	},
+	"source": {
+		"titre": "Ezra and Nehemiah, Rulebook, Garphill Games, livret anglais de 40 pages",
+		"url": "https://www.garphill.com/cdn/shop/files/EzraNehemiah-Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 29, rangées de parchemins pages 6 et 20, tuiles page 38. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums des points déjà marqués, des murailles, des parchemins et de l'argent sont choisis larges."
+	},
+	"remarques": [
+		"Égalité : la personne la plus avancée sur la piste de l'autel l'emporte. Sur une même case, le marqueur du dessous est devant.",
+		"Le scribe posé sur une tuile de la rangée du haut rapporte ses 4 points en plus de la condition de la tuile.",
+		"Le mode solo n'est pas couvert : l'adversaire automatique suit des règles de décompte à part."
+	]
+}

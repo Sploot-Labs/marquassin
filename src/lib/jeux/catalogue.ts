@@ -668,6 +668,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "bark-avenue",
+		"nom": "Bark Avenue",
+		"symbole": "chien",
+		"ambiance": "metropole",
+		"motsCles": [
+			"chiens",
+			"promenade",
+			"new york",
+			"manhattan",
+			"promeneur de chiens",
+			"dog walker",
+			"terredice",
+			"good games publishing",
+			"jungck"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "barrage",
 		"nom": "Barrage",
 		"symbole": "goutte",
@@ -726,6 +750,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"colonisation",
 			"civilisation",
 			"soleil"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "biblios",
+		"nom": "Biblios",
+		"symbole": "livre",
+		"ambiance": "salon",
+		"motsCles": [
+			"steve finn",
+			"iello",
+			"doctor finn",
+			"moines",
+			"abbé",
+			"monastère",
+			"enchères",
+			"bibliothèque",
+			"manuscrits",
+			"moyen âge"
 		],
 		"joueurs": {
 			"min": 2,
@@ -1433,6 +1482,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "clash-of-cultures",
+		"nom": "Clash of Cultures: Monumental Edition",
+		"symbole": "epee",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"civilisation",
+			"conquête",
+			"développements",
+			"merveilles",
+			"monumental",
+			"édition monumentale",
+			"aztèques",
+			"civilisations",
+			"matagot",
+			"wizkids",
+			"marcussen"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "coffee-traders",
 		"nom": "Coffee Traders",
 		"symbole": "feuille",
@@ -1671,6 +1746,32 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "creature-comforts",
+		"nom": "Creature Comforts",
+		"symbole": "fauteuil",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"creature comforts",
+			"confort",
+			"demeure",
+			"animaux",
+			"forêt",
+			"hiver",
+			"taylor",
+			"tenney",
+			"ktbg",
+			"kids table",
+			"matagot"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 5
 		},
 		"mode": "individuel",
@@ -1998,6 +2099,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "dwellings-of-eldervale",
+		"nom": "Dwellings of Eldervale",
+		"symbole": "maison",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"eldervale",
+			"habitations",
+			"elements",
+			"dragons",
+			"monstres",
+			"ouvriers",
+			"breaking games",
+			"laurie"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "earth",
 		"nom": "Earth",
 		"symbole": "plante",
@@ -2132,6 +2256,34 @@ export const catalogue: EntreeCatalogue[] = [
 			"mammouth",
 			"mégalithes",
 			"tribu"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "ezra-and-nehemiah",
+		"nom": "Esdras et Néhémie",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"ezra and nehemiah",
+			"ezra",
+			"nehemiah",
+			"esdras",
+			"néhémie",
+			"jérusalem",
+			"temple",
+			"torah",
+			"sabbat",
+			"garphill",
+			"pixie games",
+			"shem phillips",
+			"macdonald"
 		],
 		"joueurs": {
 			"min": 2,
@@ -2301,6 +2453,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "explorers-of-the-north-sea",
+		"nom": "Explorateurs de la Mer du Nord",
+		"symbole": "ile",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"explorers of the north sea",
+			"explorers",
+			"explorateurs",
+			"mer du nord",
+			"north sea",
+			"vikings",
+			"viking",
+			"drakkar",
+			"tuiles",
+			"îles",
+			"shem phillips",
+			"garphill",
+			"pixie games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "fantasy-realms",
@@ -2940,6 +3120,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "honey-buzz",
+		"nom": "Honey Buzz",
+		"symbole": "hexagone",
+		"ambiance": "prairie",
+		"motsCles": [
+			"honey buzz",
+			"abeille",
+			"miel",
+			"ruche",
+			"nectar",
+			"pollen",
+			"reine",
+			"beeple",
+			"salomon",
+			"heidsieck",
+			"elf creek",
+			"lucky duck"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "ierusalem-anno-domini",
 		"nom": "Ierusalem: Anno Domini",
 		"symbole": "temple",
@@ -3489,6 +3696,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "glory-to-rome",
+		"nom": "La Gloire de Rome",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"glory to rome",
+			"carl chudyk",
+			"ed carter",
+			"cambridge games factory",
+			"filosofia",
+			"cartes",
+			"néron",
+			"bâtiments",
+			"antiquité"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "guerre-de-l-anneau-2",
@@ -5899,6 +6130,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"cge",
 			"iello",
 			"holek"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "imperial-settlers",
+		"nom": "Settlers : Naissance d'un Empire",
+		"symbole": "maison",
+		"ambiance": "prairie",
+		"motsCles": [
+			"imperial settlers",
+			"colons",
+			"empire",
+			"cartes",
+			"civilisation",
+			"romains",
+			"barbares",
+			"égyptiens",
+			"japonais",
+			"edge",
+			"portal games",
+			"trzewiczek"
 		],
 		"joueurs": {
 			"min": 1,

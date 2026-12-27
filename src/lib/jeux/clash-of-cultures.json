@@ -1,0 +1,283 @@
+{
+	"format": 1,
+	"id": "clash-of-cultures",
+	"version": 1,
+	"nom": "Clash of Cultures: Monumental Edition",
+	"motsCles": [
+		"civilisation",
+		"conquête",
+		"développements",
+		"merveilles",
+		"monumental",
+		"édition monumentale",
+		"aztèques",
+		"civilisations",
+		"matagot",
+		"wizkids",
+		"marcussen"
+	],
+	"symbole": "epee",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Grande Pyramide",
+			"valeur": {
+				"siVide": [
+					"pyramide",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Colonies et bâtiments",
+			"valeur": {
+				"siVide": [
+					"batiments",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Développements",
+			"valeur": {
+				"siVide": [
+					"developpements",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Objectifs",
+			"valeur": {
+				"siVide": [
+					"objectifs",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Merveilles, puis Événements, puis chefs vaincus",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"interne-merveilles",
+							10000
+						]
+					},
+					{
+						"produit": [
+							{
+								"siVide": [
+									"evenements",
+									0
+								]
+							},
+							100
+						]
+					},
+					{
+						"siVide": [
+							"chefs",
+							0
+						]
+					}
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "batiments",
+			"libelle": "Colonies et bâtiments",
+			"aide": "1 point par pièce à votre couleur sur le plateau, même dans une ville adverse. Sans les Merveilles",
+			"type": "nombre",
+			"min": 0,
+			"max": 42
+		},
+		{
+			"id": "developpements",
+			"libelle": "Développements",
+			"aide": "Un demi-point chacun, sans arrondir. Comptez aussi ceux de votre civilisation",
+			"type": "nombre",
+			"min": 0,
+			"max": 52
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs accomplis",
+			"unite": "un objectif",
+			"aide": "2 points chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 38
+		},
+		{
+			"id": "merveilles",
+			"libelle": "Merveilles entières",
+			"unite": "une Merveille",
+			"aide": "4 points chacune : vous l'avez construite et vous la tenez encore. Sans la Grande Pyramide",
+			"section": "Merveilles",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "partagees",
+			"libelle": "Merveilles partagées",
+			"unite": "une Merveille partagée",
+			"aide": "2 points chacune : vous l'avez conquise, ou construite puis perdue face à une autre personne",
+			"section": "Merveilles",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "pyramide",
+			"libelle": "Grande Pyramide construite",
+			"aide": "5 points pour qui l'a construite, même si sa ville a été capturée",
+			"section": "Merveilles",
+			"facultatif": true,
+			"type": "case",
+			"points": 5,
+			"exclusive": true
+		},
+		{
+			"id": "evenements",
+			"libelle": "Points des cartes Événement",
+			"aide": "Seulement les points écrits sur vos cartes",
+			"section": "Autres points",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "chefs",
+			"libelle": "Chefs adverses vaincus",
+			"unite": "un chef vaincu",
+			"aide": "2 points par carte Chef prise au combat",
+			"section": "Autres points",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "captifs",
+			"libelle": "Captifs (Aztèques)",
+			"unite": "un captif",
+			"aide": "Un demi-point chacun, pour les Aztèques seulement",
+			"section": "Autres points",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "druides",
+			"libelle": "Influence druidique (Celtes)",
+			"unite": "un jeton",
+			"aide": "1 point par jeton Culture sous une colonie barbare, pour les Celtes seulement",
+			"section": "Autres points",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-merveilles",
+			"libelle": "Points des Merveilles",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							{
+								"siVide": [
+									"merveilles",
+									0
+								]
+							},
+							4
+						]
+					},
+					{
+						"produit": [
+							{
+								"siVide": [
+									"partagees",
+									0
+								]
+							},
+							2
+						]
+					},
+					{
+						"siVide": [
+							"pyramide",
+							0
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"batiments",
+			{
+				"produit": [
+					"developpements",
+					0.5
+				]
+			},
+			{
+				"produit": [
+					"objectifs",
+					2
+				]
+			},
+			"interne-merveilles",
+			"evenements",
+			{
+				"produit": [
+					"chefs",
+					2
+				]
+			},
+			{
+				"produit": [
+					"captifs",
+					0.5
+				]
+			},
+			"druides"
+		]
+	},
+	"source": {
+		"titre": "Clash of Cultures: Monumental Edition, livret de règles anglais, WizKids",
+		"url": "https://eadn-wc03-13179282.nxedge.io/posters/repository/wizkids/Clash-of-Cultures---Rulebook---WEB---2021-02-05-compressed.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 8, Chefs page 13, Merveilles pages 28 et 29, Aztèques et Celtes page 32. Livret français de cette édition non trouvé : les termes français sont à comparer à la boîte de Matagot. Pas d'exemple chiffré. Le maximum des points d'Événement n'est pas donné."
+	},
+	"remarques": [
+		"Égalité : la Grande Pyramide l'emporte. Sinon, comparez les points des colonies et bâtiments, puis des développements, des objectifs, des Merveilles, des Événements et des chefs vaincus. Si tout est égal, la victoire est partagée.",
+		"Une Merveille conquise rapporte 2 points à qui la tient et 2 points à qui l'a construite. Une Merveille détruite ne rapporte rien.",
+		"Un bâtiment influencé par la Culture compte pour la personne dont il porte la couleur, pas pour la ville."
+	]
+}

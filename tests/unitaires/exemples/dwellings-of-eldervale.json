@@ -1,0 +1,170 @@
+[
+	{
+		"nom": "inventé : partie complète, B a plus de cartes que sa limite",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 38,
+					"orbes": 1,
+					"depart": 5,
+					"piste-1": 5,
+					"habitations-1": 2,
+					"cartes-1": 3,
+					"piste-2": 4,
+					"habitations-2": 2,
+					"cartes-2": 4,
+					"piste-3": 3,
+					"habitations-3": 1,
+					"cartes-3": 2,
+					"piste-4": 2,
+					"habitations-4": 0,
+					"cartes-4": 1,
+					"coffres": 4,
+					"propheties": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"orbes": 0,
+					"depart": 4,
+					"piste-1": 4,
+					"habitations-1": 1,
+					"cartes-1": 5,
+					"piste-2": 5,
+					"habitations-2": 1,
+					"cartes-2": 2,
+					"piste-3": 2,
+					"habitations-3": 0,
+					"cartes-3": 3,
+					"piste-4": 0,
+					"habitations-4": 0,
+					"cartes-4": 0,
+					"coffres": 0,
+					"propheties": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 128,
+			"B": 98
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux ressources, une habitation dans un élément sans marqueur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"orbes": 2,
+					"depart": 3,
+					"piste-1": 3,
+					"habitations-1": 0,
+					"cartes-1": 4,
+					"piste-2": 0,
+					"habitations-2": 0,
+					"cartes-2": 0,
+					"piste-3": 0,
+					"habitations-3": 0,
+					"cartes-3": 0,
+					"piste-4": 0,
+					"habitations-4": 0,
+					"cartes-4": 0,
+					"coffres": 0,
+					"propheties": 0,
+					"habitations-autres": 1,
+					"ressources": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 29,
+					"orbes": 0,
+					"depart": 2,
+					"piste-1": 2,
+					"habitations-1": 1,
+					"cartes-1": 1,
+					"piste-2": 0,
+					"habitations-2": 0,
+					"cartes-2": 0,
+					"piste-3": 0,
+					"habitations-3": 0,
+					"cartes-3": 0,
+					"piste-4": 0,
+					"habitations-4": 0,
+					"cartes-4": 0,
+					"coffres": 0,
+					"propheties": 0,
+					"ressources": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 37
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucune habitation donc aucune carte aventure, contre six habitations",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"orbes": 0,
+					"depart": 0,
+					"piste-1": 5,
+					"habitations-1": 0,
+					"cartes-1": 3,
+					"piste-2": 4,
+					"habitations-2": 0,
+					"cartes-2": 2,
+					"piste-3": 4,
+					"habitations-3": 0,
+					"cartes-3": 1,
+					"piste-4": 2,
+					"habitations-4": 0,
+					"cartes-4": 1,
+					"coffres": 0,
+					"propheties": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 8,
+					"orbes": 0,
+					"depart": 4,
+					"piste-1": 4,
+					"habitations-1": 6,
+					"cartes-1": 18,
+					"piste-2": 0,
+					"habitations-2": 0,
+					"cartes-2": 0,
+					"piste-3": 0,
+					"habitations-3": 0,
+					"cartes-3": 0,
+					"piste-4": 0,
+					"habitations-4": 0,
+					"cartes-4": 0,
+					"coffres": 0,
+					"propheties": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 112
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

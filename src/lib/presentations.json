@@ -11769,5 +11769,419 @@
 				"teinte": "jaune"
 			}
 		}
+	},
+	"bark-avenue": {
+		"titre": "Qui a le mieux promené ses chiens ?",
+		"champs": {
+			"chiens": {
+				"icone": "chien",
+				"teinte": "brun"
+			},
+			"pourboires": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"objectifs": {
+				"icone": "coche",
+				"teinte": "violet"
+			},
+			"avis": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"publicites": {
+				"icone": "cocktail",
+				"teinte": "orange"
+			}
+		}
+	},
+	"biblios": {
+		"titre": "Qui aura la plus belle bibliothèque ?",
+		"champs": {
+			"pigments": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"livres": {
+				"icone": "livre",
+				"teinte": "vert"
+			},
+			"moines": {
+				"icone": "pion",
+				"teinte": "brun"
+			},
+			"manuscrits": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"grimoires": {
+				"icone": "crane",
+				"teinte": "rouge"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"clash-of-cultures": {
+		"titre": "Quelle culture dominera le monde ?",
+		"champs": {
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"developpements": {
+				"icone": "livreouvert",
+				"teinte": "bleu"
+			},
+			"objectifs": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"merveilles": {
+				"icone": "temple",
+				"teinte": "jaune"
+			},
+			"partagees": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"pyramide": {
+				"icone": "pyramide",
+				"teinte": "jaune"
+			},
+			"evenements": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"chefs": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"captifs": {
+				"icone": "anneau",
+				"teinte": "gris"
+			},
+			"druides": {
+				"icone": "feuille",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"creature-comforts": {
+		"titre": "Qui passera l'hiver bien au chaud ?",
+		"champs": {
+			"conforts": {
+				"icone": "fauteuil",
+				"teinte": "orange"
+			},
+			"ameliorations": {
+				"icone": "pelle",
+				"teinte": "brun"
+			},
+			"maisons": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"histoires": {
+				"icone": "livreouvert",
+				"teinte": "rose"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "violet"
+			},
+			"materiaux": {
+				"icone": "ble",
+				"teinte": "vert"
+			}
+		}
+	},
+	"dwellings-of-eldervale": {
+		"titre": "Qui régnera sur Eldervale ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"orbes": {
+				"icone": "perle",
+				"teinte": "violet"
+			},
+			"depart": {
+				"icone": "carte",
+				"teinte": "brun"
+			},
+			"piste-1": {
+				"icone": "etoile",
+				"teinte": "rouge"
+			},
+			"habitations-1": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"cartes-1": {
+				"icone": "cartes",
+				"teinte": "rouge"
+			},
+			"piste-2": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"habitations-2": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"cartes-2": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"piste-3": {
+				"icone": "etoile",
+				"teinte": "vert"
+			},
+			"habitations-3": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"cartes-3": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"piste-4": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"habitations-4": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"cartes-4": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"habitations-autres": {
+				"icone": "maison",
+				"teinte": "gris"
+			},
+			"coffres": {
+				"icone": "cle",
+				"teinte": "brun"
+			},
+			"propheties": {
+				"icone": "livreouvert",
+				"teinte": "violet"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "gris"
+			}
+		}
+	},
+	"explorers-of-the-north-sea": {
+		"titre": "Qui règne sur les îles du Nord ?",
+		"champs": {
+			"cochon": {
+				"icone": "sanglier",
+				"teinte": "rose"
+			},
+			"poule": {
+				"icone": "plume",
+				"teinte": "orange"
+			},
+			"chevre": {
+				"icone": "patte",
+				"teinte": "gris"
+			},
+			"mouton": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"vache": {
+				"icone": "boeuf",
+				"teinte": "noir"
+			},
+			"cheval": {
+				"icone": "patte",
+				"teinte": "brun"
+			},
+			"avant-postes": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"bateaux": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"colonies": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"vikings": {
+				"icone": "crane",
+				"teinte": "gris"
+			},
+			"iles": {
+				"icone": "ile",
+				"teinte": "vert"
+			},
+			"capitaine": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"nombre-colonies": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"ezra-and-nehemiah": {
+		"titre": "Qui aura relevé Jérusalem ?",
+		"champs": {
+			"piste": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"batiments": {
+				"icone": "barriere",
+				"teinte": "brun"
+			},
+			"developpement": {
+				"icone": "tablette",
+				"teinte": "vert"
+			},
+			"scribes-1": {
+				"icone": "plume",
+				"teinte": "turquoise"
+			},
+			"scribes-2": {
+				"icone": "plume",
+				"teinte": "bleu"
+			},
+			"scribes-3": {
+				"icone": "plume",
+				"teinte": "violet"
+			},
+			"scribes-4": {
+				"icone": "plume",
+				"teinte": "rose"
+			},
+			"parchemins": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"materiaux": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"cendres": {
+				"icone": "feu",
+				"teinte": "noir"
+			},
+			"taux": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"autel": {
+				"icone": "feu",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"glory-to-rome": {
+		"titre": "Qui rebâtira Rome ?",
+		"champs": {
+			"influence": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"coffre": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"bonus": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"statue": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"muraille": {
+				"icone": "barriere",
+				"teinte": "brun"
+			},
+			"immediate": {
+				"icone": "trophee",
+				"teinte": "rouge"
+			},
+			"main": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"honey-buzz": {
+		"titre": "Quelle ruche fera son miel ?",
+		"champs": {
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"excedent": {
+				"icone": "goutte",
+				"teinte": "orange"
+			},
+			"concours": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"commandes": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"nombre-commandes": {
+				"icone": "cartes",
+				"teinte": "vert"
+			}
+		}
+	},
+	"imperial-settlers": {
+		"titre": "Quel empire a le mieux grandi ?",
+		"champs": {
+			"piste": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"communs": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"faction": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"bonus": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"marchandises": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"main": {
+				"icone": "main",
+				"teinte": "bleu"
+			}
+		}
 	}
 }

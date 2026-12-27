@@ -1,0 +1,180 @@
+[
+	{
+		"nom": "inventé : une partie à trois, 1 point pour 5 argent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 42,
+					"batiments": 14,
+					"developpement": 3,
+					"scribes-1": 1,
+					"scribes-2": 1,
+					"scribes-3": 1,
+					"scribes-4": 1,
+					"parchemins": 5,
+					"argent": 7,
+					"or": 1,
+					"materiaux": 3,
+					"cendres": 2,
+					"autel": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 38,
+					"batiments": 18,
+					"developpement": 2,
+					"scribes-1": 1,
+					"scribes-2": 0,
+					"scribes-3": 2,
+					"scribes-4": 0,
+					"parchemins": 0,
+					"argent": 4,
+					"or": 0,
+					"materiaux": 2,
+					"cendres": 0,
+					"autel": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 45,
+					"batiments": 6,
+					"developpement": 1,
+					"scribes-1": 0,
+					"scribes-2": 1,
+					"scribes-3": 0,
+					"scribes-4": 0,
+					"parchemins": 0,
+					"argent": 0,
+					"or": 0,
+					"materiaux": 0,
+					"cendres": 0,
+					"autel": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 83,
+			"B": 68,
+			"C": 55
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : parchemin à 1 point pour 3 argent, puis égalité départagée à l'autel",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"batiments": 10,
+					"developpement": 0,
+					"scribes-1": 0,
+					"scribes-2": 0,
+					"scribes-3": 0,
+					"scribes-4": 1,
+					"parchemins": 0,
+					"argent": 5,
+					"or": 1,
+					"materiaux": 2,
+					"cendres": 2,
+					"autel": 3,
+					"taux": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 48,
+					"batiments": 10,
+					"developpement": 0,
+					"scribes-1": 0,
+					"scribes-2": 0,
+					"scribes-3": 0,
+					"scribes-4": 0,
+					"parchemins": 0,
+					"argent": 4,
+					"or": 0,
+					"materiaux": 0,
+					"cendres": 0,
+					"autel": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 20,
+					"batiments": 0,
+					"developpement": 0,
+					"scribes-1": 0,
+					"scribes-2": 0,
+					"scribes-3": 0,
+					"scribes-4": 0,
+					"parchemins": 0,
+					"argent": 0,
+					"or": 0,
+					"materiaux": 0,
+					"cendres": 0,
+					"autel": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 58,
+			"B": 58,
+			"C": 23
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : marqueur sous zéro, et 100 points dépassés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": -4,
+					"batiments": 0,
+					"developpement": 0,
+					"scribes-1": 0,
+					"scribes-2": 0,
+					"scribes-3": 0,
+					"scribes-4": 0,
+					"parchemins": 0,
+					"argent": 4,
+					"or": 0,
+					"materiaux": 0,
+					"cendres": 0,
+					"autel": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 104,
+					"batiments": 30,
+					"developpement": 5,
+					"scribes-1": 3,
+					"scribes-2": 4,
+					"scribes-3": 5,
+					"scribes-4": 6,
+					"parchemins": 20,
+					"argent": 0,
+					"or": 2,
+					"materiaux": 0,
+					"cendres": 0,
+					"autel": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": -4,
+			"B": 218
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

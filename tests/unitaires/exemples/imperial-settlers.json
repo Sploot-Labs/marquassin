@@ -1,0 +1,121 @@
+[
+	{
+		"nom": "inventé : partie à trois avec un bonus japonais",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 38,
+					"communs": 7,
+					"faction": 9,
+					"bonus": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"communs": 10,
+					"faction": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 29,
+					"communs": 12,
+					"faction": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 69,
+			"B": 65,
+			"C": 57
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par les ouvriers et les ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"communs": 6,
+					"faction": 7,
+					"marchandises": 2,
+					"main": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 42,
+					"communs": 8,
+					"faction": 5,
+					"marchandises": 4,
+					"main": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : départage par les cartes en main, puis victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"communs": 4,
+					"faction": 8,
+					"marchandises": 3,
+					"main": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 34,
+					"communs": 6,
+					"faction": 5,
+					"marchandises": 3,
+					"main": 4
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 32,
+					"communs": 0,
+					"faction": 9,
+					"marchandises": 3,
+					"main": 4
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"communs": 0,
+					"faction": 0,
+					"marchandises": 0,
+					"main": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50,
+			"C": 50,
+			"D": 0
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	}
+]

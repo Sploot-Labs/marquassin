@@ -1,0 +1,146 @@
+{
+	"format": 1,
+	"id": "creature-comforts",
+	"version": 1,
+	"nom": "Creature Comforts",
+	"motsCles": [
+		"creature comforts",
+		"confort",
+		"demeure",
+		"animaux",
+		"forêt",
+		"hiver",
+		"taylor",
+		"tenney",
+		"ktbg",
+		"kids table",
+		"matagot"
+	],
+	"symbole": "fauteuil",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "conforts",
+			"libelle": "Cartes Confort",
+			"aide": "Total des valeurs de vos cartes fabriquées, points bonus compris",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "ameliorations",
+			"libelle": "Améliorations",
+			"aide": "Total des valeurs de vos cartes bâties, points bonus compris",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "maisons",
+			"libelle": "Espaces Maison vides",
+			"unite": "un espace Maison vide",
+			"aide": "Nombre d'espaces sans Maison sur votre Demeure. Du bas vers le haut, ils valent 1, 2, 4 et 1",
+			"section": "Demeure",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "histoires",
+			"libelle": "Histoires",
+			"unite": "une Histoire",
+			"aide": "2 points chacune",
+			"section": "Ressources restantes",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces",
+			"unite": "une Pièce",
+			"aide": "1 point chacune",
+			"section": "Ressources restantes",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "materiaux",
+			"libelle": "Matériaux",
+			"aide": "Bois, Pierres, Fruits, Champignons, Ficelles et Céréales, comptés ensemble. 1 point par groupe de 3. Ne comptez pas ceux qui sont stockés sur un Confort",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-maisons",
+			"libelle": "Points des espaces Maison",
+			"valeur": {
+				"table": {
+					"valeur": "maisons",
+					"points": [
+						0,
+						1,
+						3,
+						7,
+						8
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"histoires",
+							2
+						]
+					},
+					"pieces",
+					{
+						"quotient": [
+							"materiaux",
+							3
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"conforts",
+			"ameliorations",
+			"points-maisons",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Règle Creature Comforts, Kids Table Board Gaming, 2022, livret français",
+		"url": "https://cdn.1j1ju.com/medias/54/19/80-creature-comforts-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 14, rappel page 16. Valeurs des espaces Maison lues sur l'image de la page 2. Copie du livret hébergée par 1jour-1jeu. Plafonds choisis larges."
+	},
+	"remarques": [
+		"Avant de compter, chacun peut encore fabriquer les Conforts qu'il a en main, s'il en a les ressources.",
+		"Chaque ressource ne sert qu'une fois : stockée sur un Confort ou comptée comme restante.",
+		"Les Leçons apprises ne sont pas des Matériaux.",
+		"Égalité : la victoire est partagée."
+	]
+}

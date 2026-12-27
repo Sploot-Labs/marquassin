@@ -1,0 +1,127 @@
+{
+	"format": 1,
+	"id": "bark-avenue",
+	"version": 1,
+	"nom": "Bark Avenue",
+	"motsCles": [
+		"chiens",
+		"promenade",
+		"new york",
+		"manhattan",
+		"promeneur de chiens",
+		"dog walker",
+		"terredice",
+		"good games publishing",
+		"jungck"
+	],
+	"symbole": "chien",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Avis obtenus",
+			"valeur": "avis",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "chiens",
+			"libelle": "Chiens ramenés",
+			"aide": "Total en dollars des cartes Chien ramenées chez elles, même en retard. Un chien encore en promenade ne rapporte pas sa carte",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "pourboires",
+			"libelle": "Pourboires",
+			"aide": "Total en dollars de vos jetons Pourboire (2 $ ou 6 $), avec ceux déjà gagnés par les chiens encore en promenade",
+			"type": "nombre",
+			"min": 0,
+			"max": 200,
+			"raccourcis": [
+				2,
+				6
+			]
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectif personnel",
+			"aide": "Dollars rapportés par votre carte Objectif. Avec « Tip Jar », comptez 1 $ de plus par tranche de 2 $ de pourboires",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "avis",
+			"libelle": "Avis obtenus",
+			"unite": "un avis",
+			"aide": "Étoiles retirées de votre plateau, y compris celles posées en publicité. La 5e rapporte 10 $. Départage aussi les égalités",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "publicites",
+			"libelle": "Publicités",
+			"unite": "une publicité",
+			"aide": "Vos étoiles posées sur des cafés du plateau, 4 $ chacune",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		}
+	],
+	"calculs": [
+		{
+			"id": "bonus-etoile",
+			"libelle": "Bonus de la 5e étoile",
+			"valeur": {
+				"si": {
+					"compare": [
+						"avis",
+						">=",
+						5
+					]
+				},
+				"alors": 10,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-publicites",
+			"libelle": "Dollars des publicités",
+			"valeur": {
+				"produit": [
+					"publicites",
+					4
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"chiens",
+			"pourboires",
+			"objectifs",
+			"bonus-etoile",
+			"points-publicites"
+		]
+	},
+	"source": {
+		"titre": "Règle Bark Avenue, TerreDice Games et Good Games Publishing, livret anglais de 20 pages",
+		"url": "https://www.terredicegames.com/rules/bark-avenue",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 14, avis et publicités page 13. Pas d'édition française trouvée : les libellés sont traduits par nos soins. Les maximums des dollars sont choisis larges, le livret n'en donne pas."
+	},
+	"remarques": [
+		"Égalité : le plus grand nombre d'avis l'emporte, puis la victoire est partagée.",
+		"En solo, ajoutez vos deux rivaux comme participants et notez le total de leurs cartes dans « Chiens ramenés », avec 0 ailleurs. Vous gagnez si vous battez chacun d'eux ; le livret ne dit rien d'une égalité."
+	]
+}

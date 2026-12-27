@@ -1,0 +1,148 @@
+[
+	{
+		"nom": "livret page 12 : la joueuse jaune",
+		"manches": 1,
+		"saisies": {
+			"Jaune": {
+				"0": {
+					"pieces": 38,
+					"excedent": 3,
+					"concours": 30,
+					"commandes": 15,
+					"nombre-commandes": 2
+				}
+			}
+		},
+		"totaux": {
+			"Jaune": 86
+		},
+		"gagnants": [
+			"Jaune"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux ressources restantes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 40,
+					"excedent": 5,
+					"concours": 20,
+					"commandes": 14,
+					"nombre-commandes": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 42,
+					"excedent": 3,
+					"concours": 20,
+					"commandes": 14,
+					"nombre-commandes": 3
+				}
+			},
+			"C": {
+				"0": {
+					"pieces": 30,
+					"excedent": 0,
+					"concours": 0,
+					"commandes": 6,
+					"nombre-commandes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 79,
+			"B": 79,
+			"C": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au nombre de commandes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 35,
+					"excedent": 2,
+					"concours": 20,
+					"commandes": 16,
+					"nombre-commandes": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 33,
+					"excedent": 2,
+					"concours": 20,
+					"commandes": 18,
+					"nombre-commandes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 73,
+			"B": 73
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 50,
+					"excedent": 1,
+					"concours": 10,
+					"commandes": 7,
+					"nombre-commandes": 1
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 40,
+					"excedent": 1,
+					"concours": 20,
+					"commandes": 7,
+					"nombre-commandes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 68,
+			"B": 68
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, concours négatifs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 12,
+					"excedent": 0,
+					"concours": -15,
+					"commandes": 0,
+					"nombre-commandes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -3
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]
