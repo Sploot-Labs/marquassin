@@ -5,6 +5,8 @@ import { adresse, appareil, demander, inscrire, recopier, test } from './aides-e
 
 const image = (p: Page, n: string) => (process.env.CAPTURES ? p.screenshot({ path: `${process.env.CAPTURES}/${n}-${test.info().project.name}.png`, fullPage: true }) : null);
 async function verifier(page: Page) {
+	/* Un message en plein fondu fausserait le contraste. */
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await sansDebordement(page);
 	expect((await new AxeBuilder({ page }).analyze()).violations.flatMap((v) => v.nodes.map((n) => `${v.id} : ${n.html}`))).toEqual([]);
 }
@@ -181,6 +183,8 @@ test('une famille : je dis qui je suis, et chaque personne garde une seule carte
 	await lea.getByLabel('Enregistrer la partie dans').selectOption({ label: 'Groupe Durand' });
 	await lea.getByLabel('Ajouter un joueur').fill('Julien');
 	await lea.getByRole('button', { name: 'Ajouter', exact: true }).click();
+	/* Son arrivée décale les tuiles. */
+	await expect(lea.getByRole('checkbox', { name: 'Julien', exact: true })).toBeChecked();
 	await lea.getByRole('checkbox', { name: 'Maman', exact: true }).setChecked(true, { force: true });
 	await lea.getByRole('button', { name: 'Commencer à 2' }).click();
 	await marquer(lea, 8);
