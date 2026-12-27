@@ -1,0 +1,152 @@
+{
+	"format": 1,
+	"id": "saint-petersbourg",
+	"version": 1,
+	"nom": "Saint-Pétersbourg",
+	"motsCles": [
+		"sankt petersburg",
+		"saint petersburg",
+		"st petersburg",
+		"filosofia",
+		"hans im glück",
+		"brunnhofer",
+		"tummelhofer",
+		"nobles",
+		"aristocrates",
+		"roubles",
+		"russie"
+	],
+	"symbole": "couronne",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Roubles restants après l'échange",
+			"valeur": "interne-reste",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés à la fin de la dernière manche, avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "nobles",
+			"libelle": "Nobles différents",
+			"unite": "un noble",
+			"aide": "Dans votre aire de jeu, un même nom ne compte qu'une fois. De 1 à 55 points, le maximum dès 10 nobles",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "roubles",
+			"libelle": "Roubles restants",
+			"aide": "1 point par tranche de 10 roubles. Le reste départage les égalités",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 382
+		},
+		{
+			"id": "main",
+			"libelle": "Cartes restées en main",
+			"unite": "une carte",
+			"aide": "5 points perdus par carte",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-nobles",
+			"libelle": "Points des nobles",
+			"valeur": {
+				"table": {
+					"valeur": "nobles",
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10,
+						15,
+						21,
+						28,
+						36,
+						45,
+						55
+					]
+				}
+			}
+		},
+		{
+			"id": "points-roubles",
+			"libelle": "Points des roubles",
+			"valeur": {
+				"quotient": [
+					"roubles",
+					10
+				]
+			}
+		},
+		{
+			"id": "points-main",
+			"libelle": "Points perdus pour la main",
+			"valeur": {
+				"produit": [
+					-5,
+					"main"
+				]
+			}
+		},
+		{
+			"id": "interne-reste",
+			"libelle": "Roubles restants après l'échange",
+			"valeur": {
+				"difference": [
+					"roubles",
+					{
+						"produit": [
+							10,
+							"points-roubles"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-nobles",
+			"points-roubles",
+			"points-main"
+		]
+	},
+	"source": {
+		"titre": "Règle Saint-Pétersbourg, deuxième édition, Filosofia, jeu de base",
+		"url": "https://cdn.1j1ju.com/medias/79/16/9d-saint-petersbourg-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 12 et 13. L'exemple du livret ne donne ni le score de la piste ni les cartes en main. Les modules d'extension, dont Le Marché, ne sont pas couverts."
+	},
+	"remarques": [
+		"Les points gagnés pendant la partie sont déjà sur la piste de score : relevez-la avant le décompte final.",
+		"Égalité : on compare les roubles qui restent une fois les dizaines échangées, donc de 0 à 9. Si l'égalité persiste, la victoire est partagée.",
+		"À cinq, le livret impose l'extension Le Marché, que cette feuille ne couvre pas."
+	]
+}

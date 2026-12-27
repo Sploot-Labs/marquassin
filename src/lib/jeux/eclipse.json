@@ -1,0 +1,265 @@
+{
+	"format": 1,
+	"id": "eclipse",
+	"version": 1,
+	"nom": "Eclipse : Second Dawn for the Galaxy",
+	"motsCles": [
+		"eclipse",
+		"second éveil de la galaxie",
+		"seconde aube pour la galaxie",
+		"eclipse 2",
+		"matagot",
+		"lautapelit",
+		"tahkokallio",
+		"espace",
+		"4x",
+		"vaisseaux"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ressources en stock",
+			"valeur": "ressources",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "reputation",
+			"libelle": "Tuiles Réputation",
+			"aide": "Somme des points de vos tuiles, de 1 à 4 chacune. 0 sans tuile",
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "ambassadeurs",
+			"libelle": "Tuiles Ambassadeur reçues",
+			"unite": "un ambassadeur",
+			"aide": "À partir de 4 personnes. 1 point par tuile d'un autre Peuple",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "secteurs",
+			"libelle": "Secteurs contrôlés",
+			"aide": "Somme des points imprimés sur vos Secteurs, de 1 à 4 chacun, sans les Monolithes",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "monolithes",
+			"libelle": "Monolithes",
+			"unite": "un monolithe",
+			"aide": "Dans vos Secteurs contrôlés, 3 points chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "decouvertes",
+			"libelle": "Tuiles Découverte gardées",
+			"unite": "une découverte",
+			"aide": "Seulement celles gardées face 2 points, 2 points chacune",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "militaire",
+			"libelle": "Piste militaire",
+			"unite": "une technologie",
+			"aide": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
+			"section": "Technologies",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "avancee",
+			"libelle": "Piste avancée",
+			"unite": "une technologie",
+			"aide": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
+			"section": "Technologies",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "nano",
+			"libelle": "Piste nano",
+			"unite": "une technologie",
+			"aide": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
+			"section": "Technologies",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "peuple",
+			"libelle": "Bonus de Peuple",
+			"aide": "Descendants de Draco : 1 point par Ancien encore sur le plateau. Planta : 1 point par Secteur contrôlé",
+			"section": "Bonus et malus",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "portails",
+			"libelle": "Portails dimensionnels",
+			"aide": "Module facultatif. Dans vos Secteurs contrôlés : 2 points pour la tuile Découverte, 1 point pour celle de la technologie",
+			"section": "Bonus et malus",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				}
+			]
+		},
+		{
+			"id": "traitre",
+			"libelle": "Tuile Traître",
+			"aide": "2 points perdus pour qui la détient en fin de partie",
+			"section": "Bonus et malus",
+			"facultatif": true,
+			"type": "case",
+			"points": -2,
+			"exclusive": true
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources en stock",
+			"aide": "Minerai, science et crédits additionnés. Le plus grand total l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-monolithes",
+			"libelle": "Points des Monolithes",
+			"valeur": {
+				"produit": [
+					"monolithes",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-decouvertes",
+			"libelle": "Points des tuiles Découverte",
+			"valeur": {
+				"produit": [
+					"decouvertes",
+					2
+				]
+			}
+		},
+		{
+			"id": "points-technologies",
+			"libelle": "Points des technologies",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "militaire",
+							"points": [
+								0,
+								0,
+								0,
+								0,
+								1,
+								2,
+								3,
+								5
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "avancee",
+							"points": [
+								0,
+								0,
+								0,
+								0,
+								1,
+								2,
+								3,
+								5
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "nano",
+							"points": [
+								0,
+								0,
+								0,
+								0,
+								1,
+								2,
+								3,
+								5
+							]
+						}
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"reputation",
+			"ambassadeurs",
+			"secteurs",
+			"points-monolithes",
+			"points-decouvertes",
+			"points-technologies",
+			"peuple",
+			"portails",
+			"traitre"
+		]
+	},
+	"source": {
+		"titre": "Règles Eclipse : Second Dawn for the Galaxy, Lautapelit.fi et Matagot, édition française",
+		"url": "https://cdn.1j1ju.com/medias/b0/f5/6c-eclipse-second-dawn-for-the-galaxy-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 25, portails dimensionnels pages 7, 9 et 11. Le premier exemple vient du livret, sauf l'adversaire. Les extensions ne sont pas couvertes, ni la première édition de 2011."
+	},
+	"remarques": [
+		"La partie se termine après la 8e manche.",
+		"À égalité de points, le plus grand total de minerai, de science et de crédits en stock l'emporte.",
+		"Seuls les Descendants de Draco et Planta ont un bonus de Peuple dans la boîte de base."
+	]
+}

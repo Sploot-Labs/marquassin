@@ -406,6 +406,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "barenpark",
+		"nom": "Bärenpark",
+		"symbole": "patte",
+		"ambiance": "prairie",
+		"motsCles": [
+			"barenpark",
+			"baerenpark",
+			"ours",
+			"zoo",
+			"parc",
+			"panda",
+			"koala",
+			"walker-harding",
+			"funforge",
+			"lookout",
+			"polyominos"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "barrage",
 		"nom": "Barrage",
 		"symbole": "goutte",
@@ -480,6 +506,30 @@ export const catalogue: EntreeCatalogue[] = [
 			"canaux",
 			"charbon",
 			"bière",
+			"brass"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 2
+	},
+	{
+		"id": "brass-lancashire",
+		"nom": "Brass: Lancashire",
+		"symbole": "train",
+		"ambiance": "rails",
+		"motsCles": [
+			"roxley",
+			"funforge",
+			"martin wallace",
+			"révolution industrielle",
+			"canaux",
+			"chemins de fer",
+			"charbon",
+			"coton",
 			"brass"
 		],
 		"joueurs": {
@@ -1168,6 +1218,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "eclipse",
+		"nom": "Eclipse : Second Dawn for the Galaxy",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"eclipse",
+			"second éveil de la galaxie",
+			"seconde aube pour la galaxie",
+			"eclipse 2",
+			"matagot",
+			"lautapelit",
+			"tahkokallio",
+			"espace",
+			"4x",
+			"vaisseaux"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "el-grande",
 		"nom": "El Grande (édition 2023)",
 		"symbole": "couronne",
@@ -1188,6 +1263,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 3
+	},
+	{
+		"id": "elysium",
+		"nom": "Elysium",
+		"symbole": "colonne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"space cowboys",
+			"dunstan",
+			"gilbert",
+			"mythologie",
+			"grece",
+			"olympe",
+			"legendes",
+			"dieux",
+			"cartes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "esquisse",
@@ -2002,6 +2101,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "la-traversee-du-desert",
+		"nom": "La Traversée du désert",
+		"symbole": "soleil",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"through the desert",
+			"durch die wüste",
+			"chameaux",
+			"caravane",
+			"oasis",
+			"sahara",
+			"knizia",
+			"allplay"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "labyrinthe-en-bois",
 		"nom": "Labyrinthe en bois",
 		"symbole": "grille",
@@ -2247,6 +2369,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "les-tribus-du-vent",
+		"nom": "Les Tribus du vent",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"tribes of the wind",
+			"thôme",
+			"dutrait",
+			"la boîte de jeu",
+			"voltigeurs",
+			"temples",
+			"forêt",
+			"pollution",
+			"village"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "les-voyages-de-marco-polo",
 		"nom": "Les Voyages de Marco Polo",
 		"symbole": "boussole",
@@ -2382,6 +2528,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "mission-planete-rouge",
+		"nom": "Mission : Planète Rouge (deuxième édition)",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"mission red planet",
+			"mars",
+			"cathala",
+			"faidutti",
+			"edge",
+			"fantasy flight",
+			"steampunk",
+			"astronautes",
+			"majorité"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "mito",
 		"nom": "Mito",
 		"symbole": "cartes",
@@ -2509,6 +2679,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "mur-d-hadrien",
+		"nom": "Mur d'Hadrien",
+		"symbole": "bouclier",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"hadrian's wall",
+			"hadrians wall",
+			"le mur d'hadrien",
+			"garphill games",
+			"pixie games",
+			"bobby hill",
+			"flip and write",
+			"romains",
+			"pictes"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "nidavellir",
@@ -3093,6 +3287,32 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "saint-petersbourg",
+		"nom": "Saint-Pétersbourg",
+		"symbole": "couronne",
+		"ambiance": "metropole",
+		"motsCles": [
+			"sankt petersburg",
+			"saint petersburg",
+			"st petersburg",
+			"filosofia",
+			"hans im glück",
+			"brunnhofer",
+			"tummelhofer",
+			"nobles",
+			"aristocrates",
+			"roubles",
+			"russie"
+		],
+		"joueurs": {
+			"min": 2,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -4079,6 +4299,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "world-wonders",
+		"nom": "World Wonders",
+		"symbole": "colonne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"merveilles",
+			"monuments",
+			"cité",
+			"tuiles",
+			"zé mendes",
+			"super meeple",
+			"mundus",
+			"meeple br",
+			"antiquité"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "wyrmspan",

@@ -1,0 +1,126 @@
+[
+	{
+		"nom": "exemple inventé : deux périodes, argent arrondi vers le bas et livres impayées",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"liaisons": 14,
+					"industries": 21
+				},
+				"1": {
+					"liaisons": 32,
+					"industries": 58
+				},
+				"F": {
+					"argent": 47,
+					"impayes": 3,
+					"revenu": -2
+				}
+			},
+			"B": {
+				"0": {
+					"liaisons": 10,
+					"industries": 25
+				},
+				"1": {
+					"liaisons": 28,
+					"industries": 49
+				},
+				"F": {
+					"argent": 9,
+					"revenu": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 126,
+			"B": 112
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au revenu, malgré moins d'argent",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"liaisons": 10,
+					"industries": 20
+				},
+				"1": {
+					"liaisons": 30,
+					"industries": 40
+				},
+				"F": {
+					"argent": 20,
+					"revenu": 11
+				}
+			},
+			"B": {
+				"0": {
+					"liaisons": 12,
+					"industries": 18
+				},
+				"1": {
+					"liaisons": 30,
+					"industries": 40
+				},
+				"F": {
+					"argent": 29,
+					"revenu": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 102,
+			"B": 102
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : même revenu, départage à l'argent",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"liaisons": 10,
+					"industries": 20
+				},
+				"1": {
+					"liaisons": 30,
+					"industries": 40
+				},
+				"F": {
+					"argent": 20,
+					"revenu": 9
+				}
+			},
+			"B": {
+				"0": {
+					"liaisons": 12,
+					"industries": 18
+				},
+				"1": {
+					"liaisons": 30,
+					"industries": 40
+				},
+				"F": {
+					"argent": 29,
+					"revenu": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 102,
+			"B": 102
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

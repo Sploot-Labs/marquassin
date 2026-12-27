@@ -1,0 +1,135 @@
+{
+	"format": 1,
+	"id": "brass-lancashire",
+	"version": 1,
+	"nom": "Brass: Lancashire",
+	"motsCles": [
+		"roxley",
+		"funforge",
+		"martin wallace",
+		"révolution industrielle",
+		"canaux",
+		"chemins de fer",
+		"charbon",
+		"coton",
+		"brass"
+	],
+	"symbole": "train",
+	"ambiance": "rails",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 2,
+	"nomManche": "Période",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Niveau de revenu",
+			"valeur": "revenu",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Argent restant",
+			"valeur": "argent",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "liaisons",
+			"libelle": "Points des liaisons",
+			"aide": "Pour chaque liaison, 1 point par icône de liaison dans les lieux adjacents",
+			"type": "nombre",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "industries",
+			"libelle": "Points des industries",
+			"aide": "Tuiles retournées seulement, celles de niveau 2 et plus comptent aux deux périodes",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent restant",
+			"aide": "En livres, à la fin des chemins de fer : 1 point par tranche de 10. Départage aussi une égalité de revenu",
+			"section": "Fin de partie",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "impayes",
+			"libelle": "Points perdus, revenu impayé",
+			"unite": "un point perdu",
+			"aide": "Pendant les chemins de fer, 1 point perdu par livre impayée, sans descendre sous 0",
+			"section": "Fin de partie",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "revenu",
+			"libelle": "Niveau de revenu",
+			"aide": "Sert seulement à départager une égalité",
+			"section": "Départage",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": -10,
+			"max": 30
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"argent",
+					10
+				]
+			},
+			"portee": "partie"
+		}
+	],
+	"score": {
+		"somme": [
+			"liaisons",
+			"industries"
+		]
+	},
+	"final": {
+		"somme": [
+			"points-argent",
+			{
+				"oppose": {
+					"siVide": [
+						"impayes",
+						0
+					]
+				}
+			}
+		]
+	},
+	"source": {
+		"titre": "Livret français Brass: Lancashire, Roxley et Funforge, version v2018.11",
+		"url": "https://cdn.shopify.com/s/files/1/0618/9996/4569/files/BrassLancashire_rules.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne chiffre aucun score complet. Les maximums des cases sont des estimations larges."
+	},
+	"remarques": [
+		"Première période : les canaux. Seconde période : les chemins de fer.",
+		"L'argent ne rapporte des points qu'à la fin de la seconde période.",
+		"Égalité : le plus haut niveau de revenu l'emporte, puis le plus d'argent, puis la victoire est partagée.",
+		"Livres impayées pendant les canaux : rien à noter, personne n'a encore de points à perdre.",
+		"La partie d'introduction, arrêtée après les canaux, a un autre décompte qui n'est pas repris ici."
+	]
+}

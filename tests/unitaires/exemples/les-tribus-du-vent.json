@@ -1,0 +1,161 @@
+[
+	{
+		"nom": "exemple du livret, page 12 : Joachim, 43 points (B est un adversaire inventé)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fin": false,
+					"villages": 5,
+					"temples": 2,
+					"polluees": 1,
+					"tuiles": 7,
+					"cartes": 18
+				}
+			},
+			"B": {
+				"0": {
+					"fin": true,
+					"villages": 5,
+					"temples": 3,
+					"polluees": 3,
+					"tuiles": 6,
+					"cartes": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 31
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : tous les plafonds, et aucun village",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fin": true,
+					"villages": 5,
+					"temples": 4,
+					"polluees": 0,
+					"tuiles": 9,
+					"cartes": 30
+				}
+			},
+			"B": {
+				"0": {
+					"fin": false,
+					"villages": 0,
+					"temples": 0,
+					"polluees": 12,
+					"tuiles": 1,
+					"cartes": 0
+				}
+			},
+			"C": {
+				"0": {
+					"fin": false,
+					"villages": 4,
+					"temples": 4,
+					"polluees": 2,
+					"tuiles": 8,
+					"cartes": 10
+				}
+			},
+			"D": {
+				"0": {
+					"fin": false,
+					"villages": 5,
+					"temples": 3,
+					"polluees": 0,
+					"tuiles": 12,
+					"cartes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 81,
+			"B": 0,
+			"C": 39,
+			"D": 42
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux jetons Eau",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fin": true,
+					"villages": 5,
+					"temples": 2,
+					"polluees": 2,
+					"tuiles": 7,
+					"cartes": 8,
+					"eau": 3
+				}
+			},
+			"B": {
+				"0": {
+					"fin": false,
+					"villages": 4,
+					"temples": 3,
+					"polluees": 1,
+					"tuiles": 8,
+					"cartes": 5,
+					"eau": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 34
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fin": true,
+					"villages": 5,
+					"temples": 2,
+					"polluees": 2,
+					"tuiles": 7,
+					"cartes": 8,
+					"eau": 4
+				}
+			},
+			"B": {
+				"0": {
+					"fin": false,
+					"villages": 4,
+					"temples": 3,
+					"polluees": 1,
+					"tuiles": 8,
+					"cartes": 5,
+					"eau": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 34
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

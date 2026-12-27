@@ -1,0 +1,200 @@
+{
+	"format": 1,
+	"id": "mission-planete-rouge",
+	"version": 1,
+	"nom": "Mission : Planète Rouge (deuxième édition)",
+	"motsCles": [
+		"mission red planet",
+		"mars",
+		"cathala",
+		"faidutti",
+		"edge",
+		"fantasy flight",
+		"steampunk",
+		"astronautes",
+		"majorité"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Nombre de jetons de points",
+			"valeur": {
+				"somme": [
+					"glace",
+					"sylvanite",
+					"celerium"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "missions",
+			"libelle": "Missions accomplies",
+			"aide": "Additionnez les points de vos missions accomplies, sans le Monopole de glace",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "glace",
+			"libelle": "Jetons Glace",
+			"aide": "Nombre de jetons : 1 point chacun",
+			"section": "Jetons de points",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "sylvanite",
+			"libelle": "Jetons Sylvanite",
+			"aide": "Nombre de jetons : 2 points chacun",
+			"section": "Jetons de points",
+			"type": "nombre",
+			"min": 0,
+			"max": 23
+		},
+		{
+			"id": "celerium",
+			"libelle": "Jetons Célérium",
+			"aide": "Nombre de jetons : 3 points chacun",
+			"section": "Jetons de points",
+			"type": "nombre",
+			"min": 0,
+			"max": 23
+		},
+		{
+			"id": "decouvertes",
+			"libelle": "Découvertes",
+			"aide": "Points gagnés ou perdus au décompte final, peut être négatif. Laissez vide si aucune ne vous touche",
+			"section": "Cartes",
+			"facultatif": true,
+			"type": "nombre",
+			"min": -50,
+			"max": 50
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-jetons",
+			"libelle": "Points des jetons",
+			"valeur": {
+				"somme": [
+					"glace",
+					{
+						"produit": [
+							2,
+							"sylvanite"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"celerium"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-tete",
+			"libelle": "En tête pour la glace",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"glace",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"glace",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "glace"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-nombre",
+			"libelle": "Nombre de personnes en tête",
+			"valeur": {
+				"somme": [
+					"interne-tete",
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": "interne-tete"
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "monopole",
+			"libelle": "Monopole de glace",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-tete",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"quotient": [
+						9,
+						"interne-nombre"
+					]
+				},
+				"sinon": 0
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"missions",
+			"points-jetons",
+			"monopole",
+			"decouvertes"
+		]
+	},
+	"source": {
+		"titre": "Mission: Red Planet, Rules of Play, Fantasy Flight Games, 2015, « Final Scoring Phase », page 5",
+		"url": "https://cdn.shopify.com/s/files/1/2546/6116/files/rules-mission-red-planet.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret anglais : la règle française d'Edge n'a pas été trouvée, les noms des cartes sont donc traduits. Le livret ne chiffre aucun décompte complet, les exemples sont inventés. Les maximums des missions et des découvertes ne viennent pas du livret."
+	},
+	"remarques": [
+		"Monopole de glace : 9 points à qui a le plus de jetons Glace, partagés et arrondis vers le bas en cas d'égalité. L'application le calcule.",
+		"Égalité : le plus de jetons de points, quelle que soit leur valeur, puis la victoire est partagée.",
+		"À deux, chaque couleur neutre compte comme une personne : ajoutez-les à la partie. Si une couleur neutre a seule le plus haut score, vous perdez tous les deux. À égalité avec une couleur neutre, la couleur principale l'emporte, même si l'application en décide autrement."
+	]
+}

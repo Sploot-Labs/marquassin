@@ -4221,3 +4221,63 @@
 	--cadre: #e0a83e;
 	--vif: #e0a83e;
 }
+[data-jeu='eclipse'][data-jeu='eclipse'][data-jeu='eclipse'] {
+	--ardoise: #10263a;
+	--ardoise-2: #283c4e;
+	--cadre: #58c4e6;
+	--vif: #58c4e6;
+}
+[data-jeu='les-tribus-du-vent'][data-jeu='les-tribus-du-vent'][data-jeu='les-tribus-du-vent'] {
+	--ardoise: #123049;
+	--ardoise-2: #2a455b;
+	--cadre: #f2b441;
+	--vif: #f2b441;
+}
+[data-jeu='world-wonders'][data-jeu='world-wonders'][data-jeu='world-wonders'] {
+	--ardoise: #2e2a20;
+	--ardoise-2: #433f36;
+	--cadre: #e8834a;
+	--vif: #ec996b;
+}
+[data-jeu='mur-d-hadrien'][data-jeu='mur-d-hadrien'][data-jeu='mur-d-hadrien'] {
+	--ardoise: #4a1518;
+	--ardoise-2: #5c2c2f;
+	--cadre: #e6b54a;
+	--vif: #e6b54a;
+}
+[data-jeu='la-traversee-du-desert'][data-jeu='la-traversee-du-desert'][data-jeu='la-traversee-du-desert'] {
+	--ardoise: #1b2250;
+	--ardoise-2: #323862;
+	--cadre: #e5b94a;
+	--vif: #e5b94a;
+}
+[data-jeu='mission-planete-rouge'][data-jeu='mission-planete-rouge'][data-jeu='mission-planete-rouge'] {
+	--ardoise: #4a1a12;
+	--ardoise-2: #5c312a;
+	--cadre: #f2a03d;
+	--vif: #f2a03d;
+}
+[data-jeu='elysium'][data-jeu='elysium'][data-jeu='elysium'] {
+	--ardoise: #4a1512;
+	--ardoise-2: #5c2c2a;
+	--cadre: #e2ab5f;
+	--vif: #e2ab5f;
+}
+[data-jeu='brass-lancashire'][data-jeu='brass-lancashire'][data-jeu='brass-lancashire'] {
+	--ardoise: #2e1613;
+	--ardoise-2: #432d2b;
+	--cadre: #ee8450;
+	--vif: #ee8450;
+}
+[data-jeu='saint-petersbourg'][data-jeu='saint-petersbourg'][data-jeu='saint-petersbourg'] {
+	--ardoise: #0f3540;
+	--ardoise-2: #274953;
+	--cadre: #e8b04a;
+	--vif: #e8b04a;
+}
+[data-jeu='barenpark'][data-jeu='barenpark'][data-jeu='barenpark'] {
+	--ardoise: #4a1c10;
+	--ardoise-2: #5c3328;
+	--cadre: #f0b54a;
+	--vif: #f0b54a;
+}

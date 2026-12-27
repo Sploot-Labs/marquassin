@@ -1,0 +1,202 @@
+{
+	"format": 1,
+	"id": "les-tribus-du-vent",
+	"version": 1,
+	"nom": "Les Tribus du vent",
+	"motsCles": [
+		"tribes of the wind",
+		"thôme",
+		"dutrait",
+		"la boîte de jeu",
+		"voltigeurs",
+		"temples",
+		"forêt",
+		"pollution",
+		"village"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Jetons Eau",
+			"valeur": "eau",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "fin",
+			"libelle": "Jeton Fin de partie",
+			"aide": "5 points pour la première personne à avoir construit son 5e village",
+			"facultatif": true,
+			"type": "case",
+			"points": 5,
+			"exclusive": true
+		},
+		{
+			"id": "villages",
+			"libelle": "Pions Village",
+			"unite": "un village",
+			"aide": "3 points par pion placé",
+			"section": "Zone Terrain",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "temples",
+			"libelle": "Pions Temple",
+			"unite": "un temple",
+			"aide": "3 temples placés : 3 points, 4 temples : 7 points",
+			"section": "Zone Terrain",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "polluees",
+			"libelle": "Cases encore polluées",
+			"unite": "une case polluée",
+			"aide": "Comptez les cases, pas les jetons. Aucune : 12 points, 1 : 7, 2 : 3",
+			"section": "Zone Terrain",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "tuiles",
+			"libelle": "Tuiles posées",
+			"unite": "une tuile",
+			"aide": "Avec ou sans village, tuile de départ comprise. 7 tuiles : 3 points, 8 : 7, 9 ou plus : 12",
+			"section": "Zone Terrain",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes Village réussies",
+			"aide": "Additionnez les points des cartes dont l'objectif est rempli, 0 si aucune",
+			"section": "Objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "eau",
+			"libelle": "Jetons Eau restants",
+			"aide": "Un jeton marqué 5 compte pour 5. Ne rapporte aucun point",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-villages",
+			"libelle": "Points des villages",
+			"valeur": {
+				"produit": [
+					3,
+					"villages"
+				]
+			}
+		},
+		{
+			"id": "points-temples",
+			"libelle": "Points des temples",
+			"valeur": {
+				"table": {
+					"valeur": "temples",
+					"points": [
+						0,
+						0,
+						0,
+						3,
+						7
+					]
+				}
+			}
+		},
+		{
+			"id": "points-pollution",
+			"libelle": "Points de dépollution",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							"polluees",
+							3
+						]
+					},
+					"points": [
+						12,
+						7,
+						3,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "points-tuiles",
+			"libelle": "Points des tuiles",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"max": [
+							0,
+							{
+								"difference": [
+									{
+										"min": [
+											"tuiles",
+											9
+										]
+									},
+									6
+								]
+							}
+						]
+					},
+					"points": [
+						0,
+						3,
+						7,
+						12
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"fin",
+			"points-villages",
+			"points-temples",
+			"points-pollution",
+			"points-tuiles",
+			"cartes"
+		]
+	},
+	"source": {
+		"titre": "Les Tribus du vent, règle française, La Boîte de Jeu, « Décompte des points », pages 11 et 12",
+		"url": "https://laboitedejeu.fr/wp-content/uploads/2022/08/TRI-FR-STD-rules-web.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Les maximums des cartes Village et des jetons Eau ne viennent pas du livret. L'exemple du livret ne montre qu'une personne."
+	},
+	"remarques": [
+		"Le 5e village déclenche la fin : on termine la manche en cours, puis on joue une dernière manche complète.",
+		"Une carte Village dont l'objectif n'est pas rempli ne rapporte rien et ne coûte rien.",
+		"Égalité : le plus de jetons Eau l'emporte, puis la victoire est partagée."
+	]
+}

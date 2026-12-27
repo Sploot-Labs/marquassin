@@ -5827,5 +5827,351 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"eclipse": {
+		"titre": "Quel peuple domine la galaxie ?",
+		"champs": {
+			"reputation": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"ambassadeurs": {
+				"icone": "main",
+				"teinte": "vert"
+			},
+			"secteurs": {
+				"icone": "hexagone",
+				"teinte": "bleu"
+			},
+			"monolithes": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"decouvertes": {
+				"icone": "losange",
+				"teinte": "violet"
+			},
+			"militaire": {
+				"icone": "epee",
+				"teinte": "rose"
+			},
+			"avancee": {
+				"icone": "grille",
+				"teinte": "vert"
+			},
+			"nano": {
+				"icone": "adn",
+				"teinte": "jaune"
+			},
+			"peuple": {
+				"icone": "soucoupe",
+				"teinte": "turquoise"
+			},
+			"portails": {
+				"icone": "spirale",
+				"teinte": "bleu"
+			},
+			"traitre": {
+				"icone": "masque",
+				"teinte": "rouge"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "brun"
+			}
+		}
+	},
+	"les-tribus-du-vent": {
+		"titre": "Quelle tribu fait refleurir la terre ?",
+		"champs": {
+			"fin": {
+				"icone": "drapeaufin",
+				"teinte": "orange"
+			},
+			"villages": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"temples": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"polluees": {
+				"icone": "goutte",
+				"teinte": "rouge"
+			},
+			"tuiles": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"cartes": {
+				"icone": "carte",
+				"teinte": "jaune"
+			},
+			"eau": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"world-wonders": {
+		"titre": "Quelle cité émerveille le monde ?",
+		"champs": {
+			"population": {
+				"icone": "joueurs",
+				"teinte": "gris"
+			},
+			"nourriture": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"poterie": {
+				"icone": "vase",
+				"teinte": "rouge"
+			},
+			"engrenages": {
+				"icone": "roue",
+				"teinte": "bleu"
+			},
+			"monuments": {
+				"icone": "temple",
+				"teinte": "jaune"
+			},
+			"naturelles": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"quartiers": {
+				"icone": "immeuble",
+				"teinte": "turquoise"
+			},
+			"emprunt": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"objectifs": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"nombre-monuments": {
+				"icone": "colonne",
+				"teinte": "brun"
+			}
+		}
+	},
+	"mur-d-hadrien": {
+		"titre": "Qui tiendra le mur face aux Pictes ?",
+		"champs": {
+			"renommee": {
+				"icone": "colonne",
+				"teinte": "jaune"
+			},
+			"piete": {
+				"icone": "laurier",
+				"teinte": "violet"
+			},
+			"bravoure": {
+				"icone": "epee",
+				"teinte": "noir"
+			},
+			"discipline": {
+				"icone": "bouclier",
+				"teinte": "turquoise"
+			},
+			"chemins": {
+				"icone": "cartes",
+				"teinte": "rouge"
+			},
+			"dedain": {
+				"icone": "pouce",
+				"teinte": "gris"
+			}
+		}
+	},
+	"la-traversee-du-desert": {
+		"titre": "Quelle caravane règne sur le désert ?",
+		"champs": {
+			"caravanes": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"cinq": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"eau3": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"eau2": {
+				"icone": "goutte",
+				"teinte": "turquoise"
+			},
+			"eau1": {
+				"icone": "goutte",
+				"teinte": "gris"
+			},
+			"zones": {
+				"icone": "hexagone",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"mission-planete-rouge": {
+		"titre": "Quelle corporation conquiert Mars ?",
+		"champs": {
+			"missions": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"glace": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"sylvanite": {
+				"icone": "losange",
+				"teinte": "violet"
+			},
+			"celerium": {
+				"icone": "pepite",
+				"teinte": "orange"
+			},
+			"decouvertes": {
+				"icone": "loupe",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"elysium": {
+		"titre": "Qui écrit la plus belle légende ?",
+		"champs": {
+			"pv": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"bonus": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"chronos": {
+				"icone": "spirale",
+				"teinte": "violet"
+			},
+			"famille-2": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"famille-3": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"niveau-2": {
+				"icone": "colonne",
+				"teinte": "turquoise"
+			},
+			"niveau-3": {
+				"icone": "colonne",
+				"teinte": "turquoise"
+			},
+			"niveau-4": {
+				"icone": "colonne",
+				"teinte": "turquoise"
+			},
+			"niveau-5": {
+				"icone": "colonne",
+				"teinte": "turquoise"
+			},
+			"citoyens": {
+				"icone": "masque",
+				"teinte": "gris"
+			},
+			"prestige": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"brass-lancashire": {
+		"titre": "Qui règne sur le coton ?",
+		"champs": {
+			"liaisons": {
+				"icone": "rails",
+				"teinte": "gris"
+			},
+			"industries": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"argent": {
+				"icone": "livre",
+				"teinte": "jaune"
+			},
+			"impayes": {
+				"icone": "moins",
+				"teinte": "rouge"
+			},
+			"revenu": {
+				"icone": "stats",
+				"teinte": "vert"
+			}
+		}
+	},
+	"saint-petersbourg": {
+		"titre": "Qui fait rayonner la ville du tsar ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"nobles": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"roubles": {
+				"icone": "piece",
+				"teinte": "turquoise"
+			},
+			"main": {
+				"icone": "cartes",
+				"teinte": "orange"
+			}
+		}
+	},
+	"barenpark": {
+		"titre": "Quel parc fera le bonheur des ours ?",
+		"champs": {
+			"statues": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"gobi": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"koalas": {
+				"icone": "patte",
+				"teinte": "vert"
+			},
+			"polaires": {
+				"icone": "patte",
+				"teinte": "bleu"
+			},
+			"pandas": {
+				"icone": "patte",
+				"teinte": "gris"
+			},
+			"objectifs": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"reserve": {
+				"icone": "cube",
+				"teinte": "brun"
+			}
+		}
 	}
 }

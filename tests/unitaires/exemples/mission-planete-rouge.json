@@ -1,0 +1,187 @@
+[
+	{
+		"nom": "exemple inventé : trois corporations, découvertes en plus et en moins",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 12,
+					"glace": 8,
+					"sylvanite": 5,
+					"celerium": 4
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 7,
+					"glace": 5,
+					"sylvanite": 6,
+					"celerium": 6,
+					"decouvertes": 6
+				}
+			},
+			"C": {
+				"0": {
+					"missions": 9,
+					"glace": 3,
+					"sylvanite": 2,
+					"celerium": 7,
+					"decouvertes": -3
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 48,
+			"C": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : glace partagée à deux, égalité départagée aux jetons",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 5,
+					"glace": 6,
+					"sylvanite": 3,
+					"celerium": 2
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 8,
+					"glace": 6,
+					"sylvanite": 3,
+					"celerium": 1
+				}
+			},
+			"C": {
+				"0": {
+					"missions": 3,
+					"glace": 2,
+					"sylvanite": 1,
+					"celerium": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27,
+			"C": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : glace partagée à quatre et arrondie, 2 points chacun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 10,
+					"glace": 3,
+					"sylvanite": 0,
+					"celerium": 0
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 4,
+					"glace": 3,
+					"sylvanite": 0,
+					"celerium": 0,
+					"decouvertes": -2
+				}
+			},
+			"C": {
+				"0": {
+					"missions": 0,
+					"glace": 3,
+					"sylvanite": 4,
+					"celerium": 0
+				}
+			},
+			"D": {
+				"0": {
+					"missions": 0,
+					"glace": 3,
+					"sylvanite": 0,
+					"celerium": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 7,
+			"C": 13,
+			"D": 11
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 5,
+					"glace": 4,
+					"sylvanite": 2,
+					"celerium": 3
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 5,
+					"glace": 4,
+					"sylvanite": 2,
+					"celerium": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 26
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : aucun jeton Glace, pas de monopole",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"missions": 4,
+					"glace": 0,
+					"sylvanite": 0,
+					"celerium": 1
+				}
+			},
+			"B": {
+				"0": {
+					"missions": 2,
+					"glace": 0,
+					"sylvanite": 2,
+					"celerium": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 7,
+			"B": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]
