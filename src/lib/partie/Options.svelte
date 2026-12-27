@@ -15,6 +15,7 @@
 	import { csv } from '#lib/moteur/textes.ts';
 	import type { Joueur, Partage, Participant, Partie } from '#lib/moteur/types.ts';
 	import Jeton from '#lib/composants/Jeton.svelte';
+	import LienVideo from '#lib/composants/LienVideo.svelte';
 
 	let {
 		partie,
@@ -113,6 +114,8 @@
 		messages.dire(recue ? 'Partie retirée de votre historique.' : 'Partie supprimée.');
 	}
 </script>
+
+<LienVideo jeu={f} />
 
 <section class="pile serre">
 	<h3>Joueurs</h3>

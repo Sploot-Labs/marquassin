@@ -14,6 +14,7 @@
 	import { visuelDe } from '#lib/visuels.ts';
 	import Icone from '#lib/composants/Icone.svelte';
 	import Jeton from '#lib/composants/Jeton.svelte';
+	import LienVideo from '#lib/composants/LienVideo.svelte';
 
 	let feuille = $state.raw<Feuille | null>(null);
 	const visuel = $derived(feuille && visuelDe(feuille.id));
@@ -233,6 +234,8 @@
 {:else}
 	<div class="pile ecran">
 		<Enseigne {feuille} />
+		<!-- La place du lien est gardée pendant la lecture de la feuille : la suite ne saute pas. -->
+		{#if feuille}<LienVideo jeu={feuille} />{:else}<div class="place-video" aria-hidden="true"></div>{/if}
 
 		{#if app.compte}
 			<div class="champ dedans partage">
@@ -412,6 +415,12 @@
 		right: 0.6rem;
 		font-size: 1.05rem;
 		font-weight: 800;
+	}
+	.place-video {
+		height: var(--geste);
+	}
+	:global([data-sans-video]) .place-video {
+		display: none;
 	}
 	.ajout {
 		display: grid;

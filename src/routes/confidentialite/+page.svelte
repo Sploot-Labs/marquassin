@@ -1,7 +1,7 @@
 <svelte:head><title>Confidentialité, Marquassin</title></svelte:head>
 <div class="pile">
 	<h1>Confidentialité</h1>
-	<p>Le site n'utilise ni traceur, ni mesure d'audience. Trois services tiers peuvent intervenir, et seulement si vous le demandez : Brevo pour vous envoyer un code de connexion, Anthropic pour lire une photo, GitHub pour recevoir une demande de jeu.</p>
+	<p>Le site n'utilise ni traceur, ni mesure d'audience. Quatre services tiers peuvent intervenir, et seulement si vous le demandez : Brevo pour vous envoyer un code de connexion, Anthropic pour lire une photo, GitHub pour recevoir une demande de jeu, YouTube pour montrer les règles en vidéo.</p>
 	<h2>Sans compte</h2>
 	<p>Vos parties, joueurs et feuilles restent dans ce navigateur. Rien n'est envoyé. Vider les données de navigation les efface.</p>
 	<h2>Avec un compte</h2>
@@ -18,6 +18,8 @@
 	<p>Marquassin ne garde pas la photo, seulement les points que vous enregistrez et le nombre de photos envoyées dans la journée par votre compte. Anthropic efface la photo et sa réponse dans les 30 jours, sauf si la loi l'oblige à les garder ou si ses contrôles y voient une infraction à ses règles d'usage : la durée peut alors atteindre 2 ans. Voir <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noreferrer">sa politique de conservation</a> (en anglais).</p>
 	<h2>Demander un jeu</h2>
 	<p>Une demande de jeu est publique. Le nom du jeu, le lien et l'explication que vous écrivez sont publiés sur GitHub, puis lus par Claude, le modèle d'Anthropic, pour préparer la feuille. La demande part sans votre nom, votre compte ni votre adresse réseau. Celle-ci sert un jour au plus, en mémoire, à limiter le nombre de demandes. Marquassin garde le nom du jeu et le lien de la demande.</p>
+	<h2>Règles en vidéo</h2>
+	<p>Le lien vers une vidéo ouvre YouTube dans un nouvel onglet. Rien n'est chargé depuis YouTube avant que vous le touchiez. Ensuite, ce sont les règles de Google qui s'appliquent.</p>
 	<h2>Vos droits</h2>
 	<p>La page Compte permet d'exporter vos données et de supprimer le compte. La suppression est immédiate. Les parties laissées dans un groupe y restent sans lien avec votre compte. Celles que voyaient vos proches passent à l'un d'eux.</p>
 </div>
