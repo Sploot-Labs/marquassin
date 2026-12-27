@@ -163,6 +163,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "above-and-below",
+		"nom": "Above and Below : les royaumes du dessous",
+		"symbole": "maison",
+		"ambiance": "prairie",
+		"motsCles": [
+			"above and below",
+			"ryan laukat",
+			"red raven",
+			"lucky duck",
+			"village",
+			"grotte",
+			"caverne",
+			"exploration",
+			"villageois"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "abyss",
 		"nom": "Abyss",
 		"symbole": "poisson",
@@ -243,6 +267,29 @@ export const catalogue: EntreeCatalogue[] = [
 			"théories",
 			"déduction",
 			"ingrédients"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "anachrony",
+		"nom": "Anachrony",
+		"symbole": "spirale",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"mindclash games",
+			"mindclash",
+			"turczi",
+			"voyage dans le temps",
+			"vortex",
+			"exosquelettes",
+			"ouvriers",
+			"science-fiction"
 		],
 		"joueurs": {
 			"min": 2,
@@ -822,6 +869,28 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "clans-of-caledonia",
+		"nom": "Clans of Caledonia",
+		"symbole": "tonneau",
+		"ambiance": "prairie",
+		"motsCles": [
+			"karma games",
+			"pixie games",
+			"juma al-joujou",
+			"écosse",
+			"whisky",
+			"highlands",
+			"économie"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -1742,6 +1811,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "hegemony",
+		"nom": "Hegemony",
+		"symbole": "usine",
+		"ambiance": "metropole",
+		"motsCles": [
+			"hegemony lead your class to victory",
+			"menez votre classe à la victoire",
+			"hegemonic project games",
+			"don't panic games",
+			"politique",
+			"classe ouvrière",
+			"capitaliste"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "hitster",
 		"nom": "Hitster",
 		"symbole": "rond",
@@ -2574,6 +2665,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "mombasa",
+		"nom": "Mombasa",
+		"symbole": "livre",
+		"ambiance": "salon",
+		"motsCles": [
+			"gigamic",
+			"eggertspiele",
+			"pfister",
+			"compagnies",
+			"comptoirs",
+			"parts",
+			"diamants",
+			"livres de comptes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "mon-p-tit-everdell",
 		"nom": "Mon p'tit Everdell",
 		"symbole": "arbre",
@@ -2836,6 +2950,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": 12
+	},
+	{
+		"id": "parade",
+		"nom": "Parade",
+		"symbole": "cartes",
+		"ambiance": "fete",
+		"motsCles": [
+			"alice",
+			"pays des merveilles",
+			"défilé",
+			"cartes",
+			"naoki homma",
+			"filosofia",
+			"z-man"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-bas",
+		"manches": 1
 	},
 	{
 		"id": "parks",
@@ -3189,6 +3325,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "revive",
+		"nom": "Revive",
+		"symbole": "plante",
+		"ambiance": "prairie",
+		"motsCles": [
+			"aporta games",
+			"matagot",
+			"artefacts",
+			"tribus",
+			"post-apocalyptique",
+			"machines",
+			"svensson",
+			"ostby"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "revolver-noir",
 		"nom": "Revolver Noir",
 		"symbole": "loupe",
@@ -3394,6 +3553,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"cge",
 			"iello",
 			"holek"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "settlers-naissance-d-un-empire",
+		"nom": "Settlers : Naissance d'un Empire",
+		"symbole": "maison",
+		"ambiance": "prairie",
+		"motsCles": [
+			"imperial settlers",
+			"colons",
+			"trzewiczek",
+			"portal games",
+			"edge",
+			"romains",
+			"barbares",
+			"egyptiens",
+			"japonais",
+			"cartes"
 		],
 		"joueurs": {
 			"min": 1,
@@ -3902,6 +4086,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "terraforming-mars-expedition-ares",
+		"nom": "Terraforming Mars : Expédition Arès",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"ares expedition",
+			"terraforming mars ares expedition",
+			"fryxgames",
+			"intrafin",
+			"stronghold",
+			"jacob fryxelius",
+			"sydney engelstein",
+			"nick little",
+			"espace",
+			"planète rouge",
+			"corporations",
+			"nt"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "texas-holdem",
 		"nom": "Texas Hold'em",
 		"symbole": "trefle",
@@ -4044,6 +4255,30 @@ export const catalogue: EntreeCatalogue[] = [
 			"dés",
 			"that's pretty clever",
 			"ganz schön clever",
+			"schmidt",
+			"wolfgang warsch",
+			"roll and write",
+			"renard"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "tres-fute-a-la-puissance-trois",
+		"nom": "Très futé à la puissance trois",
+		"symbole": "de",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"dés",
+			"hyper futé",
+			"clever cubed",
+			"clever hoch drei",
+			"très futé 3",
 			"schmidt",
 			"wolfgang warsch",
 			"roll and write",

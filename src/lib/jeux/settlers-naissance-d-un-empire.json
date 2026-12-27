@@ -1,0 +1,141 @@
+{
+	"format": 1,
+	"id": "settlers-naissance-d-un-empire",
+	"version": 1,
+	"nom": "Settlers : Naissance d'un Empire",
+	"motsCles": [
+		"imperial settlers",
+		"colons",
+		"trzewiczek",
+		"portal games",
+		"edge",
+		"romains",
+		"barbares",
+		"egyptiens",
+		"japonais",
+		"cartes"
+	],
+	"symbole": "maison",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ouvriers et ressources restants",
+			"valeur": "reserve",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cartes en main",
+			"valeur": "main",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Votre score sur la piste à la fin du cinquième round, avant de compter les lieux",
+			"section": "Pendant la partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "communs",
+			"libelle": "Lieux communs",
+			"unite": "un lieu commun",
+			"aide": "1 point chacun. Ne comptez pas les fondations",
+			"section": "Votre empire",
+			"type": "compteur",
+			"min": 0,
+			"max": 84
+		},
+		{
+			"id": "faction",
+			"libelle": "Lieux de faction",
+			"unite": "un lieu de faction",
+			"aide": "2 points chacun. Ne comptez pas les affaires glissées sous votre plateau",
+			"section": "Votre empire",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "japonais",
+			"libelle": "Bonus de l'Oratoire et de la Porte",
+			"aide": "Faction japonaise seulement : points de fin de partie indiqués sur ces deux cartes",
+			"section": "Votre empire",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "reserve",
+			"libelle": "Ouvriers et ressources restants",
+			"aide": "Total de vos ouvriers, bois, pierres et nourritures à la fin",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "main",
+			"libelle": "Cartes en main",
+			"aide": "Nombre de cartes qu'il vous reste en main",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 120
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-lieux",
+			"libelle": "Points des lieux",
+			"valeur": {
+				"somme": [
+					"communs",
+					{
+						"produit": [
+							2,
+							"faction"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-lieux",
+			{
+				"siVide": [
+					"japonais",
+					0
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Settlers : Naissance d'un Empire, règle française, Edge, « Fin de la partie », page 7",
+		"url": "https://cdn.1j1ju.com/medias/31/92/00-settlers-naissance-dun-empire-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret numérisé, lu sur image. Il ne chiffre aucun décompte complet : les exemples sont inventés. Il renvoie aux cartes pour les points de l'Oratoire et de la Porte. Les maximums ne viennent pas du décompte."
+	},
+	"remarques": [
+		"La partie dure cinq rounds, puis on ajoute les points des lieux au score de la piste.",
+		"Au dernier round, on ne joue pas la phase d'entretien : les ouvriers et ressources restants servent à départager.",
+		"Égalité : le plus d'ouvriers et de ressources, puis le plus de cartes en main, puis la victoire est partagée.",
+		"En solo, vous perdez si le joueur virtuel a au moins autant de cartes dans sa réserve que vous avez de lieux de faction. Sinon, vous avez gagné et vous comptez vos points comme d'habitude."
+	]
+}

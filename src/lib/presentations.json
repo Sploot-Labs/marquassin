@@ -6173,5 +6173,463 @@
 				"teinte": "brun"
 			}
 		}
+	},
+	"terraforming-mars-expedition-ares": {
+		"titre": "Qui rend Mars habitable ?",
+		"champs": {
+			"nt": {
+				"icone": "planete",
+				"teinte": "orange"
+			},
+			"forets": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "brun"
+			}
+		}
+	},
+	"anachrony": {
+		"titre": "Quelle Voie guidera l'humanité ?",
+		"champs": {
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "gris"
+			},
+			"superprojets": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"voyage": {
+				"icone": "spirale",
+				"teinte": "violet"
+			},
+			"moral": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"jetons": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"cercles": {
+				"icone": "rond",
+				"teinte": "turquoise"
+			},
+			"triangles": {
+				"icone": "triangle",
+				"teinte": "turquoise"
+			},
+			"carres": {
+				"icone": "carre",
+				"teinte": "turquoise"
+			},
+			"anomalies": {
+				"icone": "eclair",
+				"teinte": "rouge"
+			},
+			"vortex": {
+				"icone": "retour",
+				"teinte": "rouge"
+			},
+			"conditions": {
+				"icone": "medaille",
+				"teinte": "vert"
+			},
+			"eau": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "brun"
+			}
+		}
+	},
+	"hegemony": {
+		"titre": "Quelle classe prend le pouvoir ?",
+		"champs": {
+			"classe": {
+				"icone": "equipe",
+				"teinte": "gris"
+			},
+			"piste": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"politiques": {
+				"icone": "colonne",
+				"teinte": "violet"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"emprunts": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"nourriture": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"luxe": {
+				"icone": "perle",
+				"teinte": "bleu"
+			},
+			"sante": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"education": {
+				"icone": "livre",
+				"teinte": "orange"
+			},
+			"influence": {
+				"icone": "bulle",
+				"teinte": "violet"
+			},
+			"cubes": {
+				"icone": "cube",
+				"teinte": "brun"
+			}
+		}
+	},
+	"clans-of-caledonia": {
+		"titre": "Quel clan fait la fierté de l'Écosse ?",
+		"champs": {
+			"gloire": {
+				"icone": "laurier",
+				"teinte": "vert"
+			},
+			"base": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"transformes": {
+				"icone": "tonneau",
+				"teinte": "brun"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"houblon": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"coton": {
+				"icone": "plante",
+				"teinte": "blanc"
+			},
+			"tabac": {
+				"icone": "epi",
+				"teinte": "orange"
+			},
+			"canne": {
+				"icone": "legume",
+				"teinte": "turquoise"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "rose"
+			},
+			"villages": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"enchere": {
+				"icone": "moins",
+				"teinte": "rouge"
+			},
+			"fixes": {
+				"icone": "coche",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"revive": {
+		"titre": "Quelle tribu fera renaître le monde ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "bleu"
+			},
+			"progression": {
+				"icone": "tour",
+				"teinte": "violet"
+			},
+			"technologies": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			},
+			"lieux": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "turquoise"
+			},
+			"tuile": {
+				"icone": "drapeaufin",
+				"teinte": "noir"
+			},
+			"mineurs": {
+				"icone": "masque",
+				"teinte": "gris"
+			},
+			"ressources": {
+				"icone": "epi",
+				"teinte": "brun"
+			},
+			"carte-violet": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"artefacts-violet": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"carte-orange": {
+				"icone": "carte",
+				"teinte": "orange"
+			},
+			"artefacts-orange": {
+				"icone": "masque",
+				"teinte": "orange"
+			},
+			"carte-blanc": {
+				"icone": "carte",
+				"teinte": "blanc"
+			},
+			"artefacts-blanc": {
+				"icone": "masque",
+				"teinte": "blanc"
+			},
+			"machines": {
+				"icone": "roue",
+				"teinte": "gris"
+			}
+		}
+	},
+	"settlers-naissance-d-un-empire": {
+		"titre": "Quel empire prospère le mieux ?",
+		"champs": {
+			"piste": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"communs": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"faction": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"japonais": {
+				"icone": "temple",
+				"teinte": "rose"
+			},
+			"reserve": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"main": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"mombasa": {
+		"titre": "Qui a le mieux investi ?",
+		"champs": {
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"valeur-mombasa": {
+				"icone": "maison",
+				"teinte": "noir"
+			},
+			"parts-mombasa": {
+				"icone": "parchemin",
+				"teinte": "noir"
+			},
+			"valeur-cape-town": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"parts-cape-town": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"valeur-saint-louis": {
+				"icone": "maison",
+				"teinte": "blanc"
+			},
+			"parts-saint-louis": {
+				"icone": "parchemin",
+				"teinte": "blanc"
+			},
+			"valeur-caire": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"parts-caire": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"diamants": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			},
+			"comptes": {
+				"icone": "livreouvert",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"parade": {
+		"titre": "Qui garde le défilé intact ?",
+		"champs": {
+			"n-rouge": {
+				"icone": "cartes",
+				"teinte": "rouge"
+			},
+			"n-bleu": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"n-violet": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"n-vert": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"n-gris": {
+				"icone": "cartes",
+				"teinte": "gris"
+			},
+			"n-orange": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"v-rouge": {
+				"icone": "plus",
+				"teinte": "rouge"
+			},
+			"v-bleu": {
+				"icone": "plus",
+				"teinte": "bleu"
+			},
+			"v-violet": {
+				"icone": "plus",
+				"teinte": "violet"
+			},
+			"v-vert": {
+				"icone": "plus",
+				"teinte": "vert"
+			},
+			"v-gris": {
+				"icone": "plus",
+				"teinte": "gris"
+			},
+			"v-orange": {
+				"icone": "plus",
+				"teinte": "orange"
+			}
+		}
+	},
+	"above-and-below": {
+		"titre": "Quel village prospère dessus et dessous ?",
+		"champs": {
+			"m1": {
+				"icone": "legume",
+				"teinte": "brun"
+			},
+			"m2": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"m3": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"m4": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"m5": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"m6": {
+				"icone": "pepite",
+				"teinte": "violet"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "jaune"
+			},
+			"place": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"case-reputation": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"villageois": {
+				"icone": "joueurs",
+				"teinte": "rose"
+			}
+		}
+	},
+	"tres-fute-a-la-puissance-trois": {
+		"titre": "Qui est futé puissance trois ?",
+		"champs": {
+			"jaune": {
+				"icone": "coche",
+				"teinte": "jaune"
+			},
+			"turquoise": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"bleu": {
+				"icone": "de",
+				"teinte": "bleu"
+			},
+			"brun": {
+				"icone": "x",
+				"teinte": "brun"
+			},
+			"rose": {
+				"icone": "de6",
+				"teinte": "rose"
+			},
+			"renards": {
+				"icone": "patte",
+				"teinte": "rouge"
+			}
+		}
 	}
 }

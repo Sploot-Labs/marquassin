@@ -1,0 +1,491 @@
+{
+	"format": 1,
+	"id": "hegemony",
+	"version": 1,
+	"nom": "Hegemony",
+	"motsCles": [
+		"hegemony lead your class to victory",
+		"menez votre classe à la victoire",
+		"hegemonic project games",
+		"don't panic games",
+		"politique",
+		"classe ouvrière",
+		"capitaliste"
+	],
+	"symbole": "usine",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Politiques favorables",
+			"valeur": "politiques",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "L'État l'emporte",
+			"valeur": {
+				"si": {
+					"compare": [
+						"classe",
+						"=",
+						4
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cubes Vote",
+			"valeur": {
+				"siVide": [
+					"cubes",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "classe",
+			"libelle": "Classe jouée",
+			"aide": "Une classe différente par personne : le calcul de fin de partie en dépend",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "Classe Ouvrière"
+				},
+				{
+					"valeur": 2,
+					"libelle": "Classe Moyenne"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Classe Capitaliste"
+				},
+				{
+					"valeur": 4,
+					"libelle": "État"
+				}
+			]
+		},
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Points de victoire gagnés pendant les 5 manches, décompte de la cinquième compris",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "politiques",
+			"libelle": "Politiques favorables",
+			"unite": "une politique favorable",
+			"aide": "Politiques 1 à 5 en section A pour la Classe Ouvrière, B pour la Moyenne, C pour la Capitaliste. Pour l'État, celles de son Agenda Politique : elles servent seulement au départage",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent restant",
+			"aide": "Avant le remboursement final des emprunts. Ne rapporte rien à la Classe Capitaliste",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 3000
+		},
+		{
+			"id": "emprunts",
+			"libelle": "Emprunts restants",
+			"unite": "un emprunt",
+			"aide": "L'application rembourse 55 par emprunt et retire 1 point par tranche de 5 impayée. Classe Capitaliste : 5 points perdus par emprunt",
+			"section": "Fin de partie",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "nourriture",
+			"libelle": "Nourriture",
+			"aide": "1 point par tranche de 2. Rien pour la Classe Ouvrière",
+			"section": "Entrepôts",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "luxe",
+			"libelle": "Luxe",
+			"aide": "1 point par tranche de 3. Rien pour la Classe Ouvrière",
+			"section": "Entrepôts",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "sante",
+			"libelle": "Santé",
+			"aide": "1 point par tranche de 3. Rien pour la Classe Ouvrière",
+			"section": "Entrepôts",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "education",
+			"libelle": "Éducation",
+			"aide": "1 point par tranche de 3. Rien pour la Classe Ouvrière",
+			"section": "Entrepôts",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "influence",
+			"libelle": "Influence médiatique",
+			"aide": "Pour l'État seulement : 1 point par tranche de 3",
+			"section": "Entrepôts",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "cubes",
+			"libelle": "Cubes Vote",
+			"aide": "Ne rapporte rien, sert en cas d'égalité",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-du",
+			"libelle": "Emprunts à rembourser",
+			"valeur": {
+				"si": {
+					"compare": [
+						"classe",
+						"=",
+						3
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"produit": [
+						55,
+						{
+							"siVide": [
+								"emprunts",
+								0
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-verse",
+			"libelle": "Somme remboursée",
+			"valeur": {
+				"min": [
+					"interne-du",
+					{
+						"produit": [
+							5,
+							{
+								"quotient": [
+									"argent",
+									5
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-reste",
+			"libelle": "Argent après remboursement",
+			"valeur": {
+				"difference": [
+					"argent",
+					"interne-verse"
+				]
+			}
+		},
+		{
+			"id": "points-politiques",
+			"libelle": "Points des politiques",
+			"valeur": {
+				"si": {
+					"compare": [
+						"classe",
+						"=",
+						4
+					]
+				},
+				"alors": {
+					"produit": [
+						"politiques",
+						0
+					]
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"classe",
+							"=",
+							2
+						]
+					},
+					"alors": {
+						"table": {
+							"valeur": "politiques",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					"sinon": {
+						"table": {
+							"valeur": "politiques",
+							"points": [
+								0,
+								1,
+								4,
+								8,
+								12,
+								18
+							]
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"si": {
+					"compare": [
+						"classe",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"min": [
+						15,
+						{
+							"quotient": [
+								"interne-reste",
+								10
+							]
+						}
+					]
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"classe",
+							"=",
+							2
+						]
+					},
+					"alors": {
+						"quotient": [
+							"interne-reste",
+							15
+						]
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								"classe",
+								"=",
+								3
+							]
+						},
+						"alors": {
+							"produit": [
+								"argent",
+								0
+							]
+						},
+						"sinon": {
+							"quotient": [
+								"interne-reste",
+								30
+							]
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-entrepots",
+			"libelle": "Points des entrepôts",
+			"valeur": {
+				"si": {
+					"compare": [
+						"classe",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"somme": [
+						{
+							"quotient": [
+								{
+									"siVide": [
+										"nourriture",
+										0
+									]
+								},
+								2
+							]
+						},
+						{
+							"quotient": [
+								{
+									"siVide": [
+										"luxe",
+										0
+									]
+								},
+								3
+							]
+						},
+						{
+							"quotient": [
+								{
+									"siVide": [
+										"sante",
+										0
+									]
+								},
+								3
+							]
+						},
+						{
+							"quotient": [
+								{
+									"siVide": [
+										"education",
+										0
+									]
+								},
+								3
+							]
+						},
+						{
+							"si": {
+								"compare": [
+									"classe",
+									"=",
+									4
+								]
+							},
+							"alors": {
+								"quotient": [
+									{
+										"siVide": [
+											"influence",
+											0
+										]
+									},
+									3
+								]
+							},
+							"sinon": 0
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-perte",
+			"libelle": "Points perdus en emprunts",
+			"valeur": {
+				"si": {
+					"compare": [
+						"classe",
+						"=",
+						3
+					]
+				},
+				"alors": {
+					"produit": [
+						5,
+						{
+							"siVide": [
+								"emprunts",
+								0
+							]
+						}
+					]
+				},
+				"sinon": {
+					"quotient": [
+						{
+							"difference": [
+								"interne-du",
+								"interne-verse"
+							]
+						},
+						5
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-politiques",
+			"points-argent",
+			"interne-entrepots",
+			{
+				"oppose": "interne-perte"
+			}
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Hegemony, version française corrigée du 31 janvier 2024, Don't Panic Games",
+		"url": "https://www.dontpanicgames.com/static/Hegemony_RULEBOOK_Errata_31-01-24.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Barème de la version française, confirmé par les aides de jeu de l'éditeur. Un ancien livret anglais donne d'autres valeurs. Extensions non couvertes."
+	},
+	"remarques": [
+		"À 2 : Classe Ouvrière et Classe Capitaliste. À 3 : la Classe Moyenne s'ajoute. À 4 : l'État aussi.",
+		"Classe Capitaliste : comptez aussi les biens de la Zone de Libre-Échange. Classe Moyenne : ne comptez pas la zone de Biens et Services.",
+		"Égalité : le plus de politiques favorables, puis l'État, puis le plus de cubes Vote. Sinon, la victoire est partagée."
+	]
+}

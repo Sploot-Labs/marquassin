@@ -1,0 +1,135 @@
+[
+	{
+		"nom": "exemple du livret, page 11 (A), total additionné par nos soins, adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jaune": 34,
+					"turquoise": 44,
+					"bleu": 30,
+					"brun": 14,
+					"rose": 24,
+					"renards": 3
+				}
+			},
+			"B": {
+				"0": {
+					"jaune": 26,
+					"turquoise": 31,
+					"bleu": 22,
+					"brun": 27,
+					"rose": 35,
+					"renards": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 188,
+			"B": 163
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : une zone à 0 annule les renards",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jaune": 42,
+					"turquoise": 40,
+					"bleu": 0,
+					"brun": 35,
+					"rose": 50,
+					"renards": 4
+				}
+			},
+			"B": {
+				"0": {
+					"jaune": 20,
+					"turquoise": 20,
+					"bleu": 20,
+					"brun": 20,
+					"rose": 20,
+					"renards": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 167,
+			"B": 140
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée par la meilleure zone",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jaune": 30,
+					"turquoise": 30,
+					"bleu": 30,
+					"brun": 30,
+					"rose": 30,
+					"renards": 0
+				}
+			},
+			"B": {
+				"0": {
+					"jaune": 20,
+					"turquoise": 40,
+					"bleu": 30,
+					"brun": 25,
+					"rose": 35,
+					"renards": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 150,
+			"B": 150
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jaune": 40,
+					"turquoise": 20,
+					"bleu": 30,
+					"brun": 20,
+					"rose": 10,
+					"renards": 1
+				}
+			},
+			"B": {
+				"0": {
+					"jaune": 10,
+					"turquoise": 40,
+					"bleu": 20,
+					"brun": 30,
+					"rose": 20,
+					"renards": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 130,
+			"B": 130
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

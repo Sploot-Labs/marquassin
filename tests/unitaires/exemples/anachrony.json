@@ -1,0 +1,198 @@
+[
+	{
+		"nom": "inventé : partie complète, séries de Découvertes, Anomalie et Moral négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 9,
+					"superprojets": 8,
+					"voyage": 6,
+					"moral": 2,
+					"jetons": 14,
+					"cercles": 2,
+					"triangles": 1,
+					"carres": 3,
+					"anomalies": 1,
+					"vortex": 0,
+					"conditions": 2
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 7,
+					"superprojets": 5,
+					"voyage": 12,
+					"moral": -3,
+					"jetons": 21,
+					"cercles": 0,
+					"triangles": 2,
+					"carres": 1,
+					"anomalies": 0,
+					"vortex": 2,
+					"conditions": 1
+				}
+			},
+			"C": {
+				"0": {
+					"batiments": 12,
+					"superprojets": 3,
+					"voyage": 2,
+					"moral": 4,
+					"jetons": 10,
+					"cercles": 1,
+					"triangles": 1,
+					"carres": 1,
+					"anomalies": 2,
+					"vortex": 1,
+					"conditions": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 44,
+			"C": 37
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'Eau",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 5,
+					"superprojets": 4,
+					"voyage": 4,
+					"moral": 0,
+					"jetons": 10,
+					"cercles": 1,
+					"triangles": 0,
+					"carres": 0,
+					"anomalies": 0,
+					"vortex": 0,
+					"conditions": 1,
+					"eau": 3,
+					"ressources": 6
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 6,
+					"superprojets": 4,
+					"voyage": 2,
+					"moral": 2,
+					"jetons": 12,
+					"cercles": 0,
+					"triangles": 0,
+					"carres": 0,
+					"anomalies": 0,
+					"vortex": 1,
+					"conditions": 1,
+					"eau": 5,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même Eau, égalité départagée aux Ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 5,
+					"superprojets": 0,
+					"voyage": 2,
+					"moral": 0,
+					"jetons": 6,
+					"cercles": 0,
+					"triangles": 0,
+					"carres": 0,
+					"anomalies": 0,
+					"vortex": 0,
+					"conditions": 0,
+					"eau": 4,
+					"ressources": 2
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 4,
+					"superprojets": 0,
+					"voyage": 2,
+					"moral": 0,
+					"jetons": 7,
+					"cercles": 0,
+					"triangles": 0,
+					"carres": 0,
+					"anomalies": 0,
+					"vortex": 0,
+					"conditions": 0,
+					"eau": 4,
+					"ressources": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 13
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 0,
+					"superprojets": 0,
+					"voyage": 0,
+					"moral": -4,
+					"jetons": 1,
+					"cercles": 0,
+					"triangles": 0,
+					"carres": 0,
+					"anomalies": 3,
+					"vortex": 4,
+					"conditions": 0
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 2,
+					"superprojets": 0,
+					"voyage": 0,
+					"moral": 0,
+					"jetons": 0,
+					"cercles": 2,
+					"triangles": 2,
+					"carres": 0,
+					"anomalies": 0,
+					"vortex": 0,
+					"conditions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -20,
+			"B": 6
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

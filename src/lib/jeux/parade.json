@@ -1,0 +1,439 @@
+{
+	"format": 1,
+	"id": "parade",
+	"version": 1,
+	"nom": "Parade",
+	"motsCles": [
+		"alice",
+		"pays des merveilles",
+		"défilé",
+		"cartes",
+		"naoki homma",
+		"filosofia",
+		"z-man"
+	],
+	"symbole": "cartes",
+	"ambiance": "fete",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-bas",
+	"departage": [
+		{
+			"libelle": "Moins de cartes devant soi",
+			"valeur": "cartes",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "n-rouge",
+			"libelle": "Cartes rouges",
+			"unite": "une carte rouge",
+			"aide": "0 si vous n'en avez pas",
+			"section": "Nombre de cartes devant vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "n-bleu",
+			"libelle": "Cartes bleues",
+			"unite": "une carte bleue",
+			"aide": "0 si vous n'en avez pas",
+			"section": "Nombre de cartes devant vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "n-violet",
+			"libelle": "Cartes violettes",
+			"unite": "une carte violette",
+			"aide": "0 si vous n'en avez pas",
+			"section": "Nombre de cartes devant vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "n-vert",
+			"libelle": "Cartes vertes",
+			"unite": "une carte verte",
+			"aide": "0 si vous n'en avez pas",
+			"section": "Nombre de cartes devant vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "n-gris",
+			"libelle": "Cartes grises",
+			"unite": "une carte grise",
+			"aide": "0 si vous n'en avez pas",
+			"section": "Nombre de cartes devant vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "n-orange",
+			"libelle": "Cartes orange",
+			"unite": "une carte orange",
+			"aide": "0 si vous n'en avez pas",
+			"section": "Nombre de cartes devant vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "v-rouge",
+			"libelle": "Valeur des rouges",
+			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"section": "Total imprimé, couleurs sans majorité",
+			"type": "nombre",
+			"min": 0,
+			"max": 55
+		},
+		{
+			"id": "v-bleu",
+			"libelle": "Valeur des bleues",
+			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"section": "Total imprimé, couleurs sans majorité",
+			"type": "nombre",
+			"min": 0,
+			"max": 55
+		},
+		{
+			"id": "v-violet",
+			"libelle": "Valeur des violettes",
+			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"section": "Total imprimé, couleurs sans majorité",
+			"type": "nombre",
+			"min": 0,
+			"max": 55
+		},
+		{
+			"id": "v-vert",
+			"libelle": "Valeur des vertes",
+			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"section": "Total imprimé, couleurs sans majorité",
+			"type": "nombre",
+			"min": 0,
+			"max": 55
+		},
+		{
+			"id": "v-gris",
+			"libelle": "Valeur des grises",
+			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"section": "Total imprimé, couleurs sans majorité",
+			"type": "nombre",
+			"min": 0,
+			"max": 55
+		},
+		{
+			"id": "v-orange",
+			"libelle": "Valeur des orange",
+			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"section": "Total imprimé, couleurs sans majorité",
+			"type": "nombre",
+			"min": 0,
+			"max": 55
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-ecart",
+			"libelle": "Écart exigé pour la majorité",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": 2,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "p-rouge",
+			"libelle": "Points rouge",
+			"valeur": {
+				"si": {
+					"compare": [
+						"n-rouge",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"difference": [
+									"n-rouge",
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "n-rouge"
+										}
+									}
+								]
+							},
+							">=",
+							"interne-ecart"
+						]
+					},
+					"alors": "n-rouge",
+					"sinon": "v-rouge"
+				}
+			}
+		},
+		{
+			"id": "p-bleu",
+			"libelle": "Points bleu",
+			"valeur": {
+				"si": {
+					"compare": [
+						"n-bleu",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"difference": [
+									"n-bleu",
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "n-bleu"
+										}
+									}
+								]
+							},
+							">=",
+							"interne-ecart"
+						]
+					},
+					"alors": "n-bleu",
+					"sinon": "v-bleu"
+				}
+			}
+		},
+		{
+			"id": "p-violet",
+			"libelle": "Points violet",
+			"valeur": {
+				"si": {
+					"compare": [
+						"n-violet",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"difference": [
+									"n-violet",
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "n-violet"
+										}
+									}
+								]
+							},
+							">=",
+							"interne-ecart"
+						]
+					},
+					"alors": "n-violet",
+					"sinon": "v-violet"
+				}
+			}
+		},
+		{
+			"id": "p-vert",
+			"libelle": "Points vert",
+			"valeur": {
+				"si": {
+					"compare": [
+						"n-vert",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"difference": [
+									"n-vert",
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "n-vert"
+										}
+									}
+								]
+							},
+							">=",
+							"interne-ecart"
+						]
+					},
+					"alors": "n-vert",
+					"sinon": "v-vert"
+				}
+			}
+		},
+		{
+			"id": "p-gris",
+			"libelle": "Points gris",
+			"valeur": {
+				"si": {
+					"compare": [
+						"n-gris",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"difference": [
+									"n-gris",
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "n-gris"
+										}
+									}
+								]
+							},
+							">=",
+							"interne-ecart"
+						]
+					},
+					"alors": "n-gris",
+					"sinon": "v-gris"
+				}
+			}
+		},
+		{
+			"id": "p-orange",
+			"libelle": "Points orange",
+			"valeur": {
+				"si": {
+					"compare": [
+						"n-orange",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"difference": [
+									"n-orange",
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "n-orange"
+										}
+									}
+								]
+							},
+							">=",
+							"interne-ecart"
+						]
+					},
+					"alors": "n-orange",
+					"sinon": "v-orange"
+				}
+			}
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes devant vous",
+			"valeur": {
+				"somme": [
+					"n-rouge",
+					"n-bleu",
+					"n-violet",
+					"n-vert",
+					"n-gris",
+					"n-orange"
+				]
+			}
+		}
+	],
+	"score": {
+		"difference": [
+			{
+				"difference": [
+					{
+						"difference": [
+							{
+								"difference": [
+									{
+										"difference": [
+											"p-rouge",
+											{
+												"oppose": "p-bleu"
+											}
+										]
+									},
+									{
+										"oppose": "p-violet"
+									}
+								]
+							},
+							{
+								"oppose": "p-vert"
+							}
+						]
+					},
+					{
+						"oppose": "p-gris"
+					}
+				]
+			},
+			{
+				"oppose": "p-orange"
+			}
+		]
+	},
+	"source": {
+		"titre": "Parade, règle française, Filosofia, 2014-2015, « Décompte », pages 4 à 6",
+		"url": "https://cdn.1j1ju.com/medias/a5/bb/81-parade-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Même barème dans le livret anglais de Z-Man Games (2013-2015). Les autres éditions n'ont pas été comparées."
+	},
+	"remarques": [
+		"Avant de compter, chacun défausse 2 cartes de sa main et ajoute les 2 autres à celles posées devant soi. Les cartes restées dans le défilé ne comptent pas.",
+		"Dans chaque couleur, la personne qui a le plus de cartes marque 1 point par carte au lieu de leur valeur. À égalité, toutes les personnes concernées en profitent.",
+		"À deux, il faut au moins 2 cartes de plus que l'autre pour avoir la majorité.",
+		"Entrez d'abord le nombre de cartes de tout le monde : l'application trouve les majorités. Avec la majorité, la valeur saisie ne compte pas.",
+		"Le plus petit total gagne. Égalité : la personne qui a le moins de cartes devant elle l'emporte, puis la victoire est partagée."
+	]
+}
