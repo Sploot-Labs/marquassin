@@ -208,6 +208,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "age-of-innovation",
+		"nom": "Age of Innovation",
+		"symbole": "hexagone",
+		"ambiance": "metropole",
+		"motsCles": [
+			"terra mystica",
+			"factions",
+			"innovations",
+			"recherche",
+			"super meeple",
+			"feuerland",
+			"capstone",
+			"gestion"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "agricola",
 		"nom": "Agricola (édition révisée)",
 		"symbole": "epi",
@@ -347,6 +370,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "anno-1800",
+		"nom": "Anno 1800 : le jeu de plateau",
+		"symbole": "usine",
+		"ambiance": "metropole",
+		"motsCles": [
+			"anno 1800 the board game",
+			"anno 1800 das brettspiel",
+			"iello",
+			"kosmos",
+			"wallace",
+			"ubisoft",
+			"industrie",
+			"îles"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "apiary",
 		"nom": "Apiary",
 		"symbole": "hexagone",
@@ -412,6 +458,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
+	},
+	{
+		"id": "arcs",
+		"nom": "Arcs",
+		"symbole": "soucoupe",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"guerre et déclin dans les confins",
+			"conflict and collapse in the reach",
+			"leder games",
+			"matagot",
+			"cole wehrle",
+			"espace",
+			"plis"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 5
 	},
 	{
 		"id": "ark-nova",
@@ -1096,6 +1164,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "civolution",
+		"nom": "Civolution",
+		"symbole": "adn",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"grail games",
+			"matagot",
+			"deep print games",
+			"pegasus",
+			"stefan feld",
+			"feld",
+			"civilisation",
+			"agera",
+			"académie"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "clank-catacombes",
 		"nom": "Clank! Catacombes",
 		"symbole": "pepite",
@@ -1713,6 +1805,32 @@ export const catalogue: EntreeCatalogue[] = [
 			"océan",
 			"sous-marin",
 			"exploration"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "endless-winter",
+		"nom": "Endless Winter : Paleoamericans",
+		"symbole": "montagne",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"paléoaméricains",
+			"paleoamericains",
+			"hiver sans fin",
+			"fantasia games",
+			"matagot",
+			"kordonskiy",
+			"the mico",
+			"préhistoire",
+			"mammouth",
+			"mégalithes",
+			"tribu"
 		],
 		"joueurs": {
 			"min": 2,
@@ -2728,6 +2846,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "glass-road",
+		"nom": "La Route du Verre",
+		"symbole": "vase",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"glass road",
+			"glasstrasse",
+			"la route du verre",
+			"rosenberg",
+			"filosofia",
+			"feuerland",
+			"bavière",
+			"verrerie",
+			"verre"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "la-traversee-du-desert",
 		"nom": "La Traversée du désert",
 		"symbole": "soleil",
@@ -3662,6 +3804,30 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "ora-et-labora",
+		"nom": "Ora & Labora",
+		"symbole": "tonneau",
+		"ambiance": "prairie",
+		"motsCles": [
+			"ora et labora",
+			"rosenberg",
+			"lookout",
+			"filosofia",
+			"monastère",
+			"abbaye",
+			"moines",
+			"france",
+			"irlande"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -5039,6 +5205,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "fields-of-arle",
+		"nom": "Terres d'Arle",
+		"symbole": "ble",
+		"ambiance": "prairie",
+		"motsCles": [
+			"fields of arle",
+			"arler erde",
+			"arle",
+			"rosenberg",
+			"super meeple",
+			"filosofia",
+			"feuerland",
+			"frise",
+			"ferme",
+			"lin",
+			"tourbe",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "texas-holdem",
 		"nom": "Texas Hold'em",
 		"symbole": "trefle",
@@ -5146,6 +5339,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 4
+	},
+	{
+		"id": "tiletum",
+		"nom": "Tiletum",
+		"symbole": "de4",
+		"ambiance": "fete",
+		"motsCles": [
+			"board & dice",
+			"pixie games",
+			"simone luciani",
+			"daniele tascini",
+			"marchands",
+			"renaissance",
+			"foires",
+			"dés",
+			"tielt"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "tiny-towns",
@@ -5483,6 +5700,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "woodcraft",
+		"nom": "Woodcraft",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"suchy",
+			"arnold",
+			"delicious games",
+			"intrafin",
+			"bois",
+			"atelier",
+			"menuiserie",
+			"forêt",
+			"dés",
+			"myrtilles",
+			"noisettes"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "world-wonders",

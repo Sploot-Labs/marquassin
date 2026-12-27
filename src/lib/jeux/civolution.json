@@ -1,0 +1,318 @@
+{
+	"format": 1,
+	"id": "civolution",
+	"version": 1,
+	"nom": "Civolution",
+	"motsCles": [
+		"grail games",
+		"matagot",
+		"deep print games",
+		"pegasus",
+		"stefan feld",
+		"feld",
+		"civilisation",
+		"agera",
+		"académie"
+	],
+	"symbole": "adn",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Améliorations de modules",
+			"valeur": {
+				"siVide": [
+					"ameliorations",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Place dans l'ordre du tour",
+			"valeur": {
+				"siVide": [
+					"ordre",
+					5
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final, avec 100 points par jeton 100. Statues de la dernière ère comprises",
+			"type": "nombre",
+			"min": 0,
+			"max": 1200
+		},
+		{
+			"id": "technologie",
+			"libelle": "Technologie",
+			"aide": "Nombre inscrit sous votre disque sur cette piste, multiplié par la valeur affichée au décompte final",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "prestige",
+			"libelle": "Prestige",
+			"aide": "Nombre inscrit sous votre disque sur cette piste, multiplié par la valeur affichée au décompte final",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "connaissance",
+			"libelle": "Connaissance",
+			"aide": "Nombre inscrit sous votre disque sur cette piste, multiplié par la valeur affichée au décompte final",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "construction",
+			"libelle": "Construction",
+			"aide": "Nombre inscrit sous votre disque sur cette piste, multiplié par la valeur affichée au décompte final",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "culture",
+			"libelle": "Culture",
+			"aide": "Nombre inscrit sous votre disque sur cette piste, multiplié par la valeur affichée au décompte final",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "evolution",
+			"libelle": "Évolution",
+			"aide": "Vos marqueurs sur les cases de caractéristiques, multipliés par la valeur affichée",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "prosperite",
+			"libelle": "Prospérité",
+			"aide": "Vos diamants actifs (nourriture, argent, colonies, réserve), multipliés par la valeur affichée",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "population",
+			"libelle": "Population",
+			"aide": "Vos tribus sur le continent, multipliées par la valeur affichée",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "expansion",
+			"libelle": "Expansion",
+			"aide": "Les territoires où vous avez au moins une tribu, multipliés par la valeur affichée",
+			"section": "Catégories",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "etage-1",
+			"libelle": "Cartes et jetons, étage 1",
+			"unite": "une carte ou un jeton à l'étage 1",
+			"aide": "2 points par carte ou jeton visible à cet étage",
+			"section": "Console",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "etage-2",
+			"libelle": "Cartes et jetons, étage 2",
+			"unite": "une carte ou un jeton à l'étage 2",
+			"aide": "3 points par carte ou jeton visible à cet étage",
+			"section": "Console",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "etage-3",
+			"libelle": "Cartes et jetons, étage 3",
+			"unite": "une carte ou un jeton à l'étage 3",
+			"aide": "4 points par carte ou jeton visible à cet étage",
+			"section": "Console",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "etage-4",
+			"libelle": "Cartes et jetons, étage 4",
+			"unite": "une carte ou un jeton à l'étage 4",
+			"aide": "7 points par carte ou jeton visible à cet étage. Comptez 0 si la tuile de l'étage est restée inactive",
+			"section": "Console",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "etage-5",
+			"libelle": "Cartes et jetons, étage 5",
+			"unite": "une carte ou un jeton à l'étage 5",
+			"aide": "10 points par carte ou jeton visible à cet étage. Comptez 0 si la tuile de l'étage est restée inactive",
+			"section": "Console",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "bonus",
+			"libelle": "Cartes à bonus de points",
+			"aide": "Pour chacune : cartes et jetons Revenu de sa colonne, elle comprise, multipliés par son bonus. Étages inactifs compris",
+			"section": "Console",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "ameliorations",
+			"libelle": "Améliorations de modules",
+			"unite": "une amélioration",
+			"aide": "1 par module principal au niveau II, 2 au niveau III. Ne rapporte pas de points",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "Depuis la personne qui a le monolithe de départ, dans le sens horaire. Seulement si l'égalité persiste",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1re"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-etage-1",
+			"libelle": "Points de l'étage 1",
+			"valeur": {
+				"produit": [
+					2,
+					"etage-1"
+				]
+			}
+		},
+		{
+			"id": "points-etage-2",
+			"libelle": "Points de l'étage 2",
+			"valeur": {
+				"produit": [
+					3,
+					"etage-2"
+				]
+			}
+		},
+		{
+			"id": "points-etage-3",
+			"libelle": "Points de l'étage 3",
+			"valeur": {
+				"produit": [
+					4,
+					"etage-3"
+				]
+			}
+		},
+		{
+			"id": "points-etage-4",
+			"libelle": "Points de l'étage 4",
+			"valeur": {
+				"produit": [
+					7,
+					"etage-4"
+				]
+			}
+		},
+		{
+			"id": "points-etage-5",
+			"libelle": "Points de l'étage 5",
+			"valeur": {
+				"produit": [
+					10,
+					"etage-5"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"technologie",
+			"prestige",
+			"connaissance",
+			"construction",
+			"culture",
+			"evolution",
+			"prosperite",
+			"population",
+			"expansion",
+			"points-etage-1",
+			"points-etage-2",
+			"points-etage-3",
+			"points-etage-4",
+			"points-etage-5",
+			"bonus"
+		]
+	},
+	"source": {
+		"titre": "Civolution Rules, version anglaise 1.0, Deep Print Games",
+		"url": "https://www.deep-print-games.com/wp-content/uploads/2025/01/Civolution_Rules_US_web_v1_0.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 35 à 37. Livret français de Grail Games introuvable en ligne : les termes sont traduits par nous et peuvent différer de la boîte. Mode solo et extension Lettre d'admission non couverts."
+	},
+	"remarques": [
+		"Au décompte final, la valeur d'une catégorie est celle de la case sous son symbole, ou de la tuile qui la recouvre.",
+		"Une carte à bonus de points compte tous les étages de sa colonne, même ceux restés inactifs.",
+		"Les catégories marquées pendant les quatre ères sont déjà sur la piste de score."
+	]
+}

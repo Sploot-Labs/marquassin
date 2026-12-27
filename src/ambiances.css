@@ -4581,3 +4581,63 @@
 	--cadre: #f08fa0;
 	--vif: #f198a8;
 }
+[data-jeu='tiletum'][data-jeu='tiletum'][data-jeu='tiletum'] {
+	--ardoise: #2e1c1d;
+	--ardoise-2: #433334;
+	--cadre: #e2574c;
+	--vif: #ea867e;
+}
+[data-jeu='glass-road'][data-jeu='glass-road'][data-jeu='glass-road'] {
+	--ardoise: #3a1e12;
+	--ardoise-2: #4e352a;
+	--cadre: #f2ac34;
+	--vif: #f2ac34;
+}
+[data-jeu='woodcraft'][data-jeu='woodcraft'][data-jeu='woodcraft'] {
+	--ardoise: #12352b;
+	--ardoise-2: #2a4940;
+	--cadre: #e8a33d;
+	--vif: #e8a541;
+}
+[data-jeu='ora-et-labora'][data-jeu='ora-et-labora'][data-jeu='ora-et-labora'] {
+	--ardoise: #38292d;
+	--ardoise-2: #4c3e42;
+	--cadre: #45b4e8;
+	--vif: #54baea;
+}
+[data-jeu='endless-winter'][data-jeu='endless-winter'][data-jeu='endless-winter'] {
+	--ardoise: #17324a;
+	--ardoise-2: #2e475c;
+	--cadre: #4fb8e6;
+	--vif: #5dbee8;
+}
+[data-jeu='arcs'][data-jeu='arcs'][data-jeu='arcs'] {
+	--ardoise: #14282c;
+	--ardoise-2: #2c3e41;
+	--cadre: #e2703a;
+	--vif: #e99269;
+}
+[data-jeu='fields-of-arle'][data-jeu='fields-of-arle'][data-jeu='fields-of-arle'] {
+	--ardoise: #17324f;
+	--ardoise-2: #2e4761;
+	--cadre: #7db8ea;
+	--vif: #82bbeb;
+}
+[data-jeu='anno-1800'][data-jeu='anno-1800'][data-jeu='anno-1800'] {
+	--ardoise: #1c2836;
+	--ardoise-2: #333e4a;
+	--cadre: #e3a857;
+	--vif: #e3a857;
+}
+[data-jeu='civolution'][data-jeu='civolution'][data-jeu='civolution'] {
+	--ardoise: #1a2c40;
+	--ardoise-2: #314153;
+	--cadre: #62cbe8;
+	--vif: #62cbe8;
+}
+[data-jeu='age-of-innovation'][data-jeu='age-of-innovation'][data-jeu='age-of-innovation'] {
+	--ardoise: #46190d;
+	--ardoise-2: #593025;
+	--cadre: #efb24a;
+	--vif: #efb24a;
+}

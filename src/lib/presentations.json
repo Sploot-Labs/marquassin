@@ -8575,5 +8575,475 @@
 				"teinte": "vert"
 			}
 		}
+	},
+	"tiletum": {
+		"titre": "Quel marchand brille à la foire ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"maisons": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"piliers": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "brun"
+			},
+			"ressources": {
+				"icone": "tonneau",
+				"teinte": "orange"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"glass-road": {
+		"titre": "Qui souffle le plus beau verre ?",
+		"champs": {
+			"conversion": {
+				"icone": "usine",
+				"teinte": "bleu"
+			},
+			"immediats": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"bonus": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"sable": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"campement": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"brique": {
+				"icone": "cube",
+				"teinte": "rouge"
+			},
+			"confrerie": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"verre": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"sylvestre": {
+				"icone": "maison",
+				"teinte": "vert"
+			}
+		}
+	},
+	"woodcraft": {
+		"titre": "Quel atelier fait la fierté de la forêt ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"des": {
+				"icone": "de5",
+				"teinte": "vert"
+			},
+			"myrtilles": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"jetons": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"commandes": {
+				"icone": "coche",
+				"teinte": "orange"
+			},
+			"reputation": {
+				"icone": "medaille",
+				"teinte": "rouge"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"ora-et-labora": {
+		"titre": "Quel monastère a le mieux prospéré ?",
+		"champs": {
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"livres": {
+				"icone": "livre",
+				"teinte": "bleu"
+			},
+			"ceramiques": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"ornements": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			},
+			"reliquaires": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"merveilles": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"vin": {
+				"icone": "goutte",
+				"teinte": "rouge"
+			},
+			"whiskey": {
+				"icone": "tonneau",
+				"teinte": "brun"
+			},
+			"economie": {
+				"icone": "bouclier",
+				"teinte": "gris"
+			},
+			"agglomerations": {
+				"icone": "maison",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"endless-winter": {
+		"titre": "Quelle tribu passera l'hiver ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"offrande": {
+				"icone": "main",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "viande",
+				"teinte": "rouge"
+			},
+			"honneur": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"enterrees": {
+				"icone": "crane",
+				"teinte": "gris"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"animaux": {
+				"icone": "patte",
+				"teinte": "brun"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"arcs": {
+		"titre": "Qui domine les Confins ?",
+		"champs": {
+			"ambitions": {
+				"icone": "trophee",
+				"teinte": "turquoise"
+			},
+			"remportees": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"cites": {
+				"icone": "immeuble",
+				"teinte": "orange"
+			},
+			"autre": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"ordre": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
+	},
+	"fields-of-arle": {
+		"titre": "Qui fera prospérer Arle ?",
+		"champs": {
+			"etoffes": {
+				"icone": "cube",
+				"teinte": "orange"
+			},
+			"vetements": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"poutres": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"equipement": {
+				"icone": "roue",
+				"teinte": "brun"
+			},
+			"vehicule": {
+				"icone": "tonneau",
+				"teinte": "rouge"
+			},
+			"voyage": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			},
+			"outils": {
+				"icone": "pelle",
+				"teinte": "gris"
+			},
+			"cases-7": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"cases-11": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"case-15": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"depot": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"domaine": {
+				"icone": "temple",
+				"teinte": "vert"
+			},
+			"tourbieres": {
+				"icone": "goutte",
+				"teinte": "turquoise"
+			},
+			"assechees": {
+				"icone": "losange",
+				"teinte": "brun"
+			},
+			"vasieres": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"moutons": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"vaches": {
+				"icone": "boeuf",
+				"teinte": "noir"
+			},
+			"chevaux": {
+				"icone": "patte",
+				"teinte": "brun"
+			},
+			"penuries": {
+				"icone": "feu",
+				"teinte": "rouge"
+			},
+			"premier": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
+	},
+	"anno-1800": {
+		"titre": "Quelle île entre dans l'ère industrielle ?",
+		"champs": {
+			"cartes-3": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"cartes-5": {
+				"icone": "feuille",
+				"teinte": "orange"
+			},
+			"cartes-8": {
+				"icone": "usine",
+				"teinte": "violet"
+			},
+			"expedition": {
+				"icone": "boussole",
+				"teinte": "turquoise"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"feux": {
+				"icone": "artifice",
+				"teinte": "rouge"
+			},
+			"objectif-1": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"objectif-2": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"objectif-3": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"objectif-4": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"objectif-5": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"constructions": {
+				"icone": "ancre",
+				"teinte": "gris"
+			},
+			"main": {
+				"icone": "cartes",
+				"teinte": "brun"
+			}
+		}
+	},
+	"civolution": {
+		"titre": "Quelle civilisation réussit l'examen ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"technologie": {
+				"icone": "roue",
+				"teinte": "brun"
+			},
+			"prestige": {
+				"icone": "couronne",
+				"teinte": "vert"
+			},
+			"connaissance": {
+				"icone": "loupe",
+				"teinte": "orange"
+			},
+			"construction": {
+				"icone": "compas",
+				"teinte": "bleu"
+			},
+			"culture": {
+				"icone": "plume",
+				"teinte": "violet"
+			},
+			"evolution": {
+				"icone": "adn",
+				"teinte": "turquoise"
+			},
+			"prosperite": {
+				"icone": "losange",
+				"teinte": "bleu"
+			},
+			"population": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"expansion": {
+				"icone": "montagne",
+				"teinte": "vert"
+			},
+			"etage-1": {
+				"icone": "de1",
+				"teinte": "gris"
+			},
+			"etage-2": {
+				"icone": "de2",
+				"teinte": "brun"
+			},
+			"etage-3": {
+				"icone": "de3",
+				"teinte": "orange"
+			},
+			"etage-4": {
+				"icone": "de4",
+				"teinte": "rose"
+			},
+			"etage-5": {
+				"icone": "de5",
+				"teinte": "violet"
+			},
+			"bonus": {
+				"icone": "cartes",
+				"teinte": "jaune"
+			},
+			"ameliorations": {
+				"icone": "haut",
+				"teinte": "turquoise"
+			},
+			"ordre": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
+	},
+	"age-of-innovation": {
+		"titre": "Quelle faction invente l'avenir ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "brun"
+			},
+			"agglomeration": {
+				"icone": "immeuble",
+				"teinte": "vert"
+			},
+			"economie": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"droit": {
+				"icone": "livre",
+				"teinte": "bleu"
+			},
+			"ingenierie": {
+				"icone": "roue",
+				"teinte": "orange"
+			},
+			"medecine": {
+				"icone": "coeur",
+				"teinte": "blanc"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"neutre": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
 	}
 }

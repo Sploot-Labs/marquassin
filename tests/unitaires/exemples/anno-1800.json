@@ -1,0 +1,148 @@
+[
+	{
+		"nom": "livret : le décompte de Lina, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Lina": {
+				"0": {
+					"cartes-3": 11,
+					"cartes-8": 3,
+					"cartes-5": 4,
+					"expedition": 8,
+					"or": 5,
+					"feux": true,
+					"objectif-1": 0,
+					"objectif-2": 6,
+					"objectif-3": 6,
+					"objectif-4": 2
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"cartes-3": 9,
+					"cartes-8": 4,
+					"cartes-5": 2,
+					"expedition": 5,
+					"or": 7,
+					"objectif-1": 10,
+					"objectif-2": 0,
+					"objectif-3": 6,
+					"objectif-4": 1
+				}
+			}
+		},
+		"totaux": {
+			"Lina": 107,
+			"Adversaire inventé": 93
+		},
+		"gagnants": [
+			"Lina"
+		]
+	},
+	{
+		"nom": "inventé : Pyrophorien négatif, Or sous 3, objectif à effet laissée vide",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes-3": 5,
+					"cartes-8": 2,
+					"cartes-5": 0,
+					"expedition": 0,
+					"or": 2,
+					"objectif-1": -8,
+					"objectif-2": 18
+				}
+			},
+			"B": {
+				"0": {
+					"cartes-3": 6,
+					"cartes-8": 1,
+					"cartes-5": 1,
+					"expedition": 4,
+					"or": 3,
+					"feux": true,
+					"objectif-1": 0,
+					"objectif-2": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 41,
+			"B": 43
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux constructions",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes-3": 4,
+					"cartes-8": 2,
+					"cartes-5": 1,
+					"expedition": 3,
+					"or": 6,
+					"constructions": 14,
+					"main": 2
+				}
+			},
+			"B": {
+				"0": {
+					"cartes-3": 4,
+					"cartes-8": 2,
+					"cartes-5": 1,
+					"expedition": 5,
+					"or": 0,
+					"constructions": 12,
+					"main": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 38
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cartes en main",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes-3": 4,
+					"cartes-8": 2,
+					"cartes-5": 1,
+					"expedition": 3,
+					"or": 6,
+					"constructions": 12,
+					"main": 5
+				}
+			},
+			"B": {
+				"0": {
+					"cartes-3": 4,
+					"cartes-8": 2,
+					"cartes-5": 1,
+					"expedition": 5,
+					"or": 0,
+					"constructions": 12,
+					"main": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 38
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

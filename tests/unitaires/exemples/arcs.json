@@ -1,0 +1,174 @@
+[
+	{
+		"nom": "livret : égalité en Abondance, Mikah et Dane",
+		"manches": 1,
+		"saisies": {
+			"Mikah": {
+				"0": {
+					"ambitions": 3,
+					"remportees": 0,
+					"cites": 2
+				}
+			},
+			"Dane": {
+				"0": {
+					"ambitions": 3
+				}
+			}
+		},
+		"totaux": {
+			"Mikah": 3,
+			"Dane": 3
+		},
+		"gagnants": [
+			"Mikah",
+			"Dane"
+		]
+	},
+	{
+		"nom": "inventé : seuil de 27 dépassé à 4 joueurs",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"ambitions": 5,
+					"remportees": 1,
+					"cites": 0
+				},
+				"1": {
+					"ambitions": 9,
+					"remportees": 1,
+					"cites": 2
+				},
+				"2": {
+					"ambitions": 9,
+					"remportees": 2,
+					"cites": 5
+				}
+			},
+			"B": {
+				"0": {
+					"ambitions": 3
+				},
+				"1": {
+					"ambitions": 4
+				},
+				"2": {
+					"ambitions": 6,
+					"remportees": 1,
+					"cites": 2
+				}
+			},
+			"C": {
+				"0": {
+					"ambitions": 2
+				},
+				"1": {
+					"ambitions": 3
+				},
+				"2": {
+					"ambitions": 0
+				}
+			},
+			"D": {
+				"0": {
+					"ambitions": 0
+				},
+				"1": {
+					"ambitions": 6,
+					"remportees": 1,
+					"cites": 2
+				},
+				"2": {
+					"ambitions": 4,
+					"remportees": 0,
+					"cites": 2,
+					"autre": -1
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 15,
+			"C": 5,
+			"D": 11
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité après 5 chapitres, ordre du tour",
+		"manches": 5,
+		"saisies": {
+			"A": {
+				"0": {
+					"ambitions": 5
+				},
+				"1": {
+					"ambitions": 3
+				},
+				"2": {
+					"ambitions": 2
+				},
+				"3": {
+					"ambitions": 4
+				},
+				"4": {
+					"ambitions": 6
+				},
+				"F": {
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"ambitions": 3
+				},
+				"1": {
+					"ambitions": 5
+				},
+				"2": {
+					"ambitions": 3
+				},
+				"3": {
+					"ambitions": 5
+				},
+				"4": {
+					"ambitions": 4
+				},
+				"F": {
+					"ordre": 1
+				}
+			},
+			"C": {
+				"0": {
+					"ambitions": 0
+				},
+				"1": {
+					"ambitions": 2
+				},
+				"2": {
+					"ambitions": 5
+				},
+				"3": {
+					"ambitions": 0
+				},
+				"4": {
+					"ambitions": 3
+				},
+				"F": {
+					"ordre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20,
+			"C": 10
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

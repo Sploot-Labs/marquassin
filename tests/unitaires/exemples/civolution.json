@@ -1,0 +1,220 @@
+[
+	{
+		"nom": "livret page 37 : la console illustrée (A), total de 96 calculé par nous, avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"technologie": 0,
+					"prestige": 0,
+					"connaissance": 0,
+					"construction": 0,
+					"culture": 0,
+					"evolution": 0,
+					"prosperite": 0,
+					"population": 0,
+					"expansion": 0,
+					"etage-1": 4,
+					"etage-2": 6,
+					"etage-3": 6,
+					"etage-4": 4,
+					"etage-5": 0,
+					"bonus": 18
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"technologie": 3,
+					"prestige": 4,
+					"connaissance": 2,
+					"construction": 0,
+					"culture": 1,
+					"evolution": 6,
+					"prosperite": 3,
+					"population": 8,
+					"expansion": 6,
+					"etage-1": 2,
+					"etage-2": 1,
+					"etage-3": 0,
+					"etage-4": 0,
+					"etage-5": 0,
+					"bonus": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 96,
+			"B": 80
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : partie complète, étage 5 actif et tour de piste",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 112,
+					"technologie": 5,
+					"prestige": 8,
+					"connaissance": 3,
+					"construction": 6,
+					"culture": 4,
+					"evolution": 8,
+					"prosperite": 7,
+					"population": 14,
+					"expansion": 10,
+					"etage-1": 4,
+					"etage-2": 6,
+					"etage-3": 5,
+					"etage-4": 4,
+					"etage-5": 2,
+					"bonus": 12
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 98,
+					"technologie": 6,
+					"prestige": 4,
+					"connaissance": 5,
+					"construction": 10,
+					"culture": 2,
+					"evolution": 10,
+					"prosperite": 4,
+					"population": 12,
+					"expansion": 8,
+					"etage-1": 4,
+					"etage-2": 5,
+					"etage-3": 3,
+					"etage-4": 1,
+					"etage-5": 0,
+					"bonus": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 283,
+			"B": 207
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux améliorations",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"technologie": 0,
+					"prestige": 0,
+					"connaissance": 0,
+					"construction": 0,
+					"culture": 0,
+					"evolution": 0,
+					"prosperite": 0,
+					"population": 0,
+					"expansion": 0,
+					"etage-1": 1,
+					"etage-2": 0,
+					"etage-3": 0,
+					"etage-4": 0,
+					"etage-5": 0,
+					"bonus": 0,
+					"ameliorations": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 52,
+					"technologie": 0,
+					"prestige": 0,
+					"connaissance": 0,
+					"construction": 0,
+					"culture": 0,
+					"evolution": 0,
+					"prosperite": 0,
+					"population": 0,
+					"expansion": 0,
+					"etage-1": 0,
+					"etage-2": 0,
+					"etage-3": 0,
+					"etage-4": 0,
+					"etage-5": 0,
+					"bonus": 0,
+					"ameliorations": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 52,
+			"B": 52
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"technologie": 0,
+					"prestige": 0,
+					"connaissance": 0,
+					"construction": 0,
+					"culture": 0,
+					"evolution": 0,
+					"prosperite": 0,
+					"population": 0,
+					"expansion": 0,
+					"etage-1": 1,
+					"etage-2": 0,
+					"etage-3": 0,
+					"etage-4": 0,
+					"etage-5": 0,
+					"bonus": 0,
+					"ameliorations": 6,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 52,
+					"technologie": 0,
+					"prestige": 0,
+					"connaissance": 0,
+					"construction": 0,
+					"culture": 0,
+					"evolution": 0,
+					"prosperite": 0,
+					"population": 0,
+					"expansion": 0,
+					"etage-1": 0,
+					"etage-2": 0,
+					"etage-3": 0,
+					"etage-4": 0,
+					"etage-5": 0,
+					"bonus": 0,
+					"ameliorations": 6,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 52,
+			"B": 52
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]
