@@ -620,6 +620,58 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "rise-of-augustus",
+		"nom": "Augustus",
+		"symbole": "bouclier",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"rise of augustus",
+			"rome",
+			"empire romain",
+			"légions",
+			"sénateurs",
+			"provinces",
+			"bingo",
+			"paolo mori",
+			"vincent dutrait",
+			"hurrican"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "walking-in-burano",
+		"nom": "Balade à Burano",
+		"symbole": "maison",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"walking in burano",
+			"burano",
+			"buntes burano",
+			"venise",
+			"maisons",
+			"façades",
+			"chats",
+			"touristes",
+			"wei-min ling",
+			"emperors4",
+			"legion distribution",
+			"aeg"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "bang",
 		"nom": "BANG!",
 		"symbole": "etoile",
@@ -1207,6 +1259,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "caper-europe",
+		"nom": "Caper: Europe",
+		"symbole": "masque",
+		"ambiance": "metropole",
+		"motsCles": [
+			"caper",
+			"cambriolage",
+			"voleurs",
+			"casse",
+			"unai rubio",
+			"josh emrich",
+			"keymaster games",
+			"draft",
+			"duel"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2630,6 +2706,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"navire",
 			"mer",
 			"créatures",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "everdell-silverfrost",
+		"nom": "Everdell Silverfrost",
+		"symbole": "montagne",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"silverfrost",
+			"everdell",
+			"édition essentielle",
+			"matagot",
+			"tycoon games",
+			"james wilson",
+			"clarissa wilson",
+			"neige",
+			"hiver",
+			"créatures",
+			"constructions",
 			"ouvriers"
 		],
 		"joueurs": {
@@ -4504,6 +4607,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "the-guild-of-merchant-explorers",
+		"nom": "La Guilde des Expéditions Marchandes",
+		"symbole": "boussole",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"the guild of merchant explorers",
+			"guild of merchant explorers",
+			"exploration",
+			"carte",
+			"villages",
+			"tigomé",
+			"dunstan",
+			"gilbert",
+			"aeg",
+			"origames"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "la-petite-mort",
 		"nom": "La Petite Mort",
 		"symbole": "croix",
@@ -5983,6 +6111,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "ohanami",
+		"nom": "Ohanami",
+		"symbole": "feuille",
+		"ambiance": "prairie",
+		"motsCles": [
+			"jardin",
+			"japon",
+			"cerisier",
+			"cartes",
+			"draft",
+			"benndorf",
+			"nsv",
+			"nürnberger-spielkarten-verlag",
+			"oya",
+			"pandasaurus",
+			"il faut cultiver votre jardin"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 3
+	},
+	{
 		"id": "on-mars",
 		"nom": "On Mars",
 		"symbole": "planete",
@@ -6215,6 +6369,31 @@ export const catalogue: EntreeCatalogue[] = [
 		},
 		"mode": "individuel",
 		"gagnant": "plus-bas",
+		"manches": 1
+	},
+	{
+		"id": "paris-la-cite-de-la-lumiere",
+		"nom": "Paris : Ville Lumière",
+		"symbole": "immeuble",
+		"ambiance": "metropole",
+		"motsCles": [
+			"paris la cité de la lumière",
+			"city of light",
+			"réverbères",
+			"bâtiments",
+			"éclairage",
+			"1889",
+			"cartes postales",
+			"abascal",
+			"devir",
+			"iello"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
 		"manches": 1
 	},
 	{
@@ -7063,6 +7242,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "santa-monica",
+		"nom": "Santa Monica",
+		"symbole": "vague",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"plage",
+			"rue",
+			"bord de mer",
+			"californie",
+			"cartes",
+			"touristes",
+			"vip",
+			"josh wood",
+			"aeg",
+			"alderac"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "scout",
 		"nom": "Scout",
 		"symbole": "cartes",
@@ -7219,6 +7423,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"robin des bois",
 			"cmon",
 			"funforge"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "sheriff-of-nottingham",
+		"nom": "Sheriff of Nottingham (2e édition)",
+		"symbole": "couronne",
+		"ambiance": "table",
+		"motsCles": [
+			"shérif de nottingham",
+			"sheriff de nottingham",
+			"sherif",
+			"robin des bois",
+			"contrebande",
+			"marchands",
+			"bluff",
+			"sérgio halaban",
+			"andré zatz",
+			"cmon",
+			"funforge",
+			"arcane wonders"
 		],
 		"joueurs": {
 			"min": 3,
@@ -8143,6 +8374,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "tiny-epic-galaxies",
+		"nom": "Tiny Epic Galaxies",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"espace",
+			"galaxie",
+			"planètes",
+			"planetes",
+			"dés",
+			"des",
+			"vaisseaux",
+			"empire",
+			"gamelyn games",
+			"pixie games",
+			"scott almes",
+			"almes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

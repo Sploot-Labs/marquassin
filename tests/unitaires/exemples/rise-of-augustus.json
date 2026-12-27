@@ -1,0 +1,96 @@
+[
+	{
+		"nom": "livret, page 5 : Paolo, 64 points, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Paolo": {
+				"0": {
+					"recompenses": 15,
+					"objectifs": 31,
+					"pouvoir-1": 8,
+					"pouvoir-2": 10
+				}
+			},
+			"B": {
+				"0": {
+					"recompenses": 6,
+					"objectifs": 40
+				}
+			}
+		},
+		"totaux": {
+			"Paolo": 64,
+			"B": 46
+		},
+		"gagnants": [
+			"Paolo"
+		]
+	},
+	{
+		"nom": "inventé : six objectifs « ? » contre aucun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"recompenses": 10,
+					"objectifs": 5,
+					"pouvoir-1": 8,
+					"pouvoir-2": 10,
+					"pouvoir-3": 6,
+					"pouvoir-4": 15,
+					"pouvoir-5": 0,
+					"pouvoir-6": 3
+				}
+			},
+			"B": {
+				"0": {
+					"recompenses": 0,
+					"objectifs": 52
+				}
+			},
+			"C": {
+				"0": {
+					"recompenses": 12,
+					"objectifs": 44,
+					"pouvoir-1": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 52,
+			"C": 60
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux sénateurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"recompenses": 12,
+					"objectifs": 30,
+					"senateurs": 2
+				}
+			},
+			"B": {
+				"0": {
+					"recompenses": 4,
+					"objectifs": 28,
+					"pouvoir-1": 10,
+					"senateurs": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 42
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

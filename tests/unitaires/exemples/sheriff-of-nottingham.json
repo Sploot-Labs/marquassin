@@ -1,0 +1,283 @@
+[
+	{
+		"nom": "livret, page 12 : David de Doncaster, 125 points, avec trois adversaires inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pommes": 4,
+					"fromage": 6,
+					"pain": 1,
+					"poulets": 4,
+					"poivre": 2,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 1,
+					"or": 42
+				}
+			},
+			"B": {
+				"0": {
+					"pommes": 10,
+					"fromage": 2,
+					"pain": 5,
+					"poulets": 6,
+					"poivre": 1,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 5
+				}
+			},
+			"C": {
+				"0": {
+					"pommes": 8,
+					"fromage": 5,
+					"pain": 2,
+					"poulets": 4,
+					"poivre": 0,
+					"hydromel": 1,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 20
+				}
+			},
+			"D": {
+				"0": {
+					"pommes": 3,
+					"fromage": 0,
+					"pain": 6,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 1,
+					"arbaletes": 0,
+					"or": 60
+				}
+			}
+		},
+		"totaux": {
+			"A": 125,
+			"B": 116,
+			"C": 102,
+			"D": 107
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé d'après la page 13 : 10 fromages et un gouda royal passent devant 11 fromages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pommes": 0,
+					"fromage": 12,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 0
+				}
+			},
+			"B": {
+				"0": {
+					"pommes": 0,
+					"fromage": 11,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 0
+				}
+			},
+			"C": {
+				"0": {
+					"pommes": 3,
+					"fromage": 0,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 43,
+			"C": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : Roi partagé à deux et à trois, Reine partagée, marché noir, départage aux marchandises légales",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pommes": 5,
+					"fromage": 4,
+					"pain": 0,
+					"poulets": 3,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 20
+				}
+			},
+			"B": {
+				"0": {
+					"pommes": 5,
+					"fromage": 4,
+					"pain": 0,
+					"poulets": 1,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 36
+				}
+			},
+			"C": {
+				"0": {
+					"pommes": 2,
+					"fromage": 4,
+					"pain": 0,
+					"poulets": 1,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 10,
+					"marche-noir": 27
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 87,
+			"C": 67
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à la contrebande",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pommes": 0,
+					"fromage": 0,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 3,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 10
+				}
+			},
+			"B": {
+				"0": {
+					"pommes": 0,
+					"fromage": 0,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 2,
+					"or": 10
+				}
+			},
+			"C": {
+				"0": {
+					"pommes": 0,
+					"fromage": 0,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 1,
+					"soie": 1,
+					"arbaletes": 0,
+					"or": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 28,
+			"C": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pommes": 2,
+					"fromage": 0,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 1,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 10
+				}
+			},
+			"B": {
+				"0": {
+					"pommes": 2,
+					"fromage": 0,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 1,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 10
+				}
+			},
+			"C": {
+				"0": {
+					"pommes": 0,
+					"fromage": 0,
+					"pain": 0,
+					"poulets": 0,
+					"poivre": 0,
+					"hydromel": 0,
+					"soie": 0,
+					"arbaletes": 0,
+					"or": 30
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 36,
+			"C": 30
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

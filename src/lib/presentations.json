@@ -14101,5 +14101,351 @@
 				"teinte": "rouge"
 			}
 		}
+	},
+	"caper-europe": {
+		"titre": "Qui a réussi le plus beau coup ?",
+		"champs": {
+			"lieux": {
+				"icone": "immeuble",
+				"teinte": "brun"
+			},
+			"voleurs": {
+				"icone": "masque",
+				"teinte": "gris"
+			},
+			"materiel": {
+				"icone": "cle",
+				"teinte": "vert"
+			},
+			"diamants": {
+				"icone": "losange",
+				"teinte": "bleu"
+			},
+			"peintures": {
+				"icone": "pinceau",
+				"teinte": "rouge"
+			},
+			"antiquites": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"everdell-silverfrost": {
+		"titre": "Quelle ville passera l'hiver ?",
+		"champs": {
+			"base": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"prosperite": {
+				"icone": "maison",
+				"teinte": "violet"
+			},
+			"quetes": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"jetons": {
+				"icone": "triangle",
+				"teinte": "turquoise"
+			},
+			"voyage": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			},
+			"neiges": {
+				"icone": "montagne",
+				"teinte": "gris"
+			},
+			"recompense": {
+				"icone": "tablette",
+				"teinte": "gris"
+			},
+			"nb-quetes": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"feux": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "feuille",
+				"teinte": "vert"
+			}
+		}
+	},
+	"ohanami": {
+		"titre": "Quel jardin fleurit le mieux ?",
+		"champs": {
+			"bleues": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"vertes": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"grises": {
+				"icone": "montagne",
+				"teinte": "gris"
+			},
+			"roses": {
+				"icone": "arbre",
+				"teinte": "rose"
+			}
+		}
+	},
+	"paris-la-cite-de-la-lumiere": {
+		"titre": "Qui fera briller Paris ?",
+		"champs": {
+			"eclaires": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			},
+			"groupe": {
+				"icone": "immeuble",
+				"teinte": "orange"
+			},
+			"non-construits": {
+				"icone": "barriere",
+				"teinte": "rouge"
+			},
+			"cartes": {
+				"icone": "enveloppe",
+				"teinte": "bleu"
+			},
+			"visibles": {
+				"icone": "grille",
+				"teinte": "gris"
+			}
+		}
+	},
+	"rise-of-augustus": {
+		"titre": "Qui le sénat élira-t-il consul ?",
+		"champs": {
+			"recompenses": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"objectifs": {
+				"icone": "laurier",
+				"teinte": "vert"
+			},
+			"pouvoir-1": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"pouvoir-2": {
+				"icone": "epee",
+				"teinte": "bleu"
+			},
+			"pouvoir-3": {
+				"icone": "roue",
+				"teinte": "orange"
+			},
+			"pouvoir-4": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"pouvoir-5": {
+				"icone": "carte",
+				"teinte": "turquoise"
+			},
+			"pouvoir-6": {
+				"icone": "zone",
+				"teinte": "rose"
+			},
+			"senateurs": {
+				"icone": "colonne",
+				"teinte": "gris"
+			}
+		}
+	},
+	"santa-monica": {
+		"titre": "Qui dessine le plus beau front de mer ?",
+		"champs": {
+			"cercles": {
+				"icone": "anneau",
+				"teinte": "orange"
+			},
+			"vip": {
+				"icone": "pion",
+				"teinte": "vert"
+			},
+			"plage": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"rue": {
+				"icone": "immeuble",
+				"teinte": "gris"
+			},
+			"objectif-1": {
+				"icone": "vague",
+				"teinte": "turquoise"
+			},
+			"objectif-2": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"objectif-3": {
+				"icone": "joueurs",
+				"teinte": "rouge"
+			},
+			"dollars": {
+				"icone": "piece",
+				"teinte": "brun"
+			},
+			"chaine": {
+				"icone": "rails",
+				"teinte": "rose"
+			}
+		}
+	},
+	"sheriff-of-nottingham": {
+		"titre": "Qui passera sous le nez du shérif ?",
+		"champs": {
+			"pommes": {
+				"icone": "legume",
+				"teinte": "rouge"
+			},
+			"fromage": {
+				"icone": "triangle",
+				"teinte": "jaune"
+			},
+			"pain": {
+				"icone": "ble",
+				"teinte": "brun"
+			},
+			"poulets": {
+				"icone": "plume",
+				"teinte": "orange"
+			},
+			"poivre": {
+				"icone": "epice",
+				"teinte": "gris"
+			},
+			"hydromel": {
+				"icone": "cocktail",
+				"teinte": "vert"
+			},
+			"soie": {
+				"icone": "spirale",
+				"teinte": "violet"
+			},
+			"arbaletes": {
+				"icone": "epee",
+				"teinte": "bleu"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"marche-noir": {
+				"icone": "masque",
+				"teinte": "noir"
+			}
+		}
+	},
+	"the-guild-of-merchant-explorers": {
+		"titre": "Qui revient les coffres pleins ?",
+		"champs": {
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"vases": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"autres-tresors": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"tours": {
+				"icone": "tour",
+				"teinte": "violet"
+			},
+			"villages": {
+				"icone": "maison",
+				"teinte": "vert"
+			}
+		}
+	},
+	"tiny-epic-galaxies": {
+		"titre": "Quel empire colonisera la galaxie ?",
+		"champs": {
+			"planetes": {
+				"icone": "planete",
+				"teinte": "orange"
+			},
+			"empire": {
+				"icone": "couronne",
+				"teinte": "bleu"
+			},
+			"mission": {
+				"icone": "enveloppe",
+				"teinte": "rouge"
+			},
+			"nombre-planetes": {
+				"icone": "drapeau",
+				"teinte": "vert"
+			},
+			"ressources": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"walking-in-burano": {
+		"titre": "Qui fleurit la plus belle rue ?",
+		"champs": {
+			"maison-1": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"maison-2": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"maison-3": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"maison-4": {
+				"icone": "maison",
+				"teinte": "rose"
+			},
+			"maison-5": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"boutiques": {
+				"icone": "etoile",
+				"teinte": "vert"
+			},
+			"jetons": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			},
+			"fenetres": {
+				"icone": "x",
+				"teinte": "brun"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"chats": {
+				"icone": "patte",
+				"teinte": "noir"
+			}
+		}
 	}
 }

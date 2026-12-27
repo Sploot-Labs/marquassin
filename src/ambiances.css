@@ -5361,3 +5361,63 @@
 	--cadre: #e3ab3f;
 	--vif: #e3ab3f;
 }
+[data-jeu='caper-europe'][data-jeu='caper-europe'][data-jeu='caper-europe'] {
+	--ardoise: #12372c;
+	--ardoise-2: #2a4b41;
+	--cadre: #ee6b2d;
+	--vif: #f4a079;
+}
+[data-jeu='everdell-silverfrost'][data-jeu='everdell-silverfrost'][data-jeu='everdell-silverfrost'] {
+	--ardoise: #152c47;
+	--ardoise-2: #2c4159;
+	--cadre: #f5a93a;
+	--vif: #f5a93a;
+}
+[data-jeu='ohanami'][data-jeu='ohanami'][data-jeu='ohanami'] {
+	--ardoise: #1c2a45;
+	--ardoise-2: #333f58;
+	--cadre: #f28fb4;
+	--vif: #f28fb4;
+}
+[data-jeu='paris-la-cite-de-la-lumiere'][data-jeu='paris-la-cite-de-la-lumiere'][data-jeu='paris-la-cite-de-la-lumiere'] {
+	--ardoise: #12344a;
+	--ardoise-2: #2a485c;
+	--cadre: #f7dc6a;
+	--vif: #f7dc6a;
+}
+[data-jeu='rise-of-augustus'][data-jeu='rise-of-augustus'][data-jeu='rise-of-augustus'] {
+	--ardoise: #0f3a57;
+	--ardoise-2: #274e68;
+	--cadre: #f0b545;
+	--vif: #f0b545;
+}
+[data-jeu='santa-monica'][data-jeu='santa-monica'][data-jeu='santa-monica'] {
+	--ardoise: #0f3a46;
+	--ardoise-2: #274e59;
+	--cadre: #ff8a7a;
+	--vif: #ffa195;
+}
+[data-jeu='sheriff-of-nottingham'][data-jeu='sheriff-of-nottingham'][data-jeu='sheriff-of-nottingham'] {
+	--ardoise: #5a1420;
+	--ardoise-2: #6b2c36;
+	--cadre: #f2b632;
+	--vif: #f2b632;
+}
+[data-jeu='the-guild-of-merchant-explorers'][data-jeu='the-guild-of-merchant-explorers'][data-jeu='the-guild-of-merchant-explorers'] {
+	--ardoise: #17384a;
+	--ardoise-2: #2e4c5c;
+	--cadre: #f4cf5a;
+	--vif: #f4cf5a;
+}
+[data-jeu='tiny-epic-galaxies'][data-jeu='tiny-epic-galaxies'][data-jeu='tiny-epic-galaxies'] {
+	--ardoise: #3a1416;
+	--ardoise-2: #4e2c2d;
+	--cadre: #f0533f;
+	--vif: #f47c6d;
+}
+[data-jeu='walking-in-burano'][data-jeu='walking-in-burano'][data-jeu='walking-in-burano'] {
+	--ardoise: #12305c;
+	--ardoise-2: #2a456c;
+	--cadre: #ffb03a;
+	--vif: #ffb03a;
+}

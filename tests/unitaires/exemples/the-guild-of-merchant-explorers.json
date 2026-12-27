@@ -1,0 +1,127 @@
+[
+	{
+		"nom": "inventé : vases et autres cartes Trésor",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 86,
+					"vases": 3,
+					"autres-tresors": 5,
+					"tours": 3,
+					"villages": 8
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 92,
+					"vases": 0,
+					"autres-tresors": 4,
+					"tours": 4,
+					"villages": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 96
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : cinquième vase à 4 pièces, égalité départagée aux tours",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 80,
+					"vases": 5,
+					"autres-tresors": 0,
+					"tours": 3,
+					"villages": 9
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 84,
+					"vases": 4,
+					"autres-tresors": 0,
+					"tours": 4,
+					"villages": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 100
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : mêmes tours, départage aux villages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 70,
+					"vases": 2,
+					"autres-tresors": 6,
+					"tours": 3,
+					"villages": 7
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 79,
+					"vases": 1,
+					"autres-tresors": 0,
+					"tours": 3,
+					"villages": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 75,
+					"vases": 0,
+					"autres-tresors": 5,
+					"tours": 3,
+					"villages": 7
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 80,
+					"vases": 0,
+					"autres-tresors": 0,
+					"tours": 3,
+					"villages": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

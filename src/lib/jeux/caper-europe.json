@@ -1,0 +1,183 @@
+{
+	"format": 1,
+	"id": "caper-europe",
+	"version": 1,
+	"nom": "Caper: Europe",
+	"motsCles": [
+		"caper",
+		"cambriolage",
+		"voleurs",
+		"casse",
+		"unai rubio",
+		"josh emrich",
+		"keymaster games",
+		"draft",
+		"duel"
+	],
+	"symbole": "masque",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 2
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces",
+			"valeur": {
+				"siVide": [
+					"pieces",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Biens volés",
+			"valeur": {
+				"somme": [
+					"diamants",
+					"peintures",
+					"antiquites"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "lieux",
+			"libelle": "Lieux",
+			"aide": "Points des lieux que vous avez gagnés, avec le bonus de la piste. Un lieu dont le pion est resté au milieu ne revient à personne",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "voleurs",
+			"libelle": "Voleurs",
+			"aide": "Points de vos cartes Voleur dans les trois lieux, même perdus",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "materiel",
+			"libelle": "Matériel",
+			"aide": "Points de vos cartes Matériel dans les trois lieux, même perdus",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "diamants",
+			"libelle": "Diamants",
+			"unite": "un diamant",
+			"aide": "Nombre de jetons dans votre planque",
+			"section": "Biens volés",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "peintures",
+			"libelle": "Peintures",
+			"unite": "une peinture",
+			"aide": "Nombre de jetons dans votre planque",
+			"section": "Biens volés",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "antiquites",
+			"libelle": "Antiquités",
+			"unite": "une antiquité",
+			"aide": "Nombre de jetons dans votre planque",
+			"section": "Biens volés",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces",
+			"unite": "une pièce",
+			"aide": "Ne rapportent aucun point : elles départagent une égalité",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-series",
+			"libelle": "Séries de trois biens",
+			"valeur": {
+				"min": [
+					"diamants",
+					"peintures",
+					"antiquites"
+				]
+			}
+		},
+		{
+			"id": "interne-plus-nombreux",
+			"libelle": "Type de bien le plus nombreux",
+			"valeur": {
+				"max": [
+					"diamants",
+					"peintures",
+					"antiquites"
+				]
+			}
+		},
+		{
+			"id": "points-biens",
+			"libelle": "Points des biens volés",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							3,
+							{
+								"somme": [
+									"diamants",
+									"peintures",
+									"antiquites"
+								]
+							}
+						]
+					},
+					{
+						"oppose": "interne-plus-nombreux"
+					},
+					"interne-series"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"lieux",
+			"voleurs",
+			"materiel",
+			"points-biens"
+		]
+	},
+	"source": {
+		"titre": "Caper: Europe Rulebook, Keymaster Games, février 2022, livret anglais",
+		"url": "https://gamers-hq.de/media/pdf/f6/e9/a9/Caper-Europe-Rulebook-MAIN-vFeb2022.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 14, exemple pages 15 et 16. Copie du livret hébergée par une boutique. Aucune édition française trouvée : les termes français sont les nôtres. Les plafonds des lieux, des voleurs et du matériel sont choisis larges."
+	},
+	"remarques": [
+		"Biens volés : 9 points pour une série de trois biens différents, 5 points pour deux biens différents, 2 points pour un bien seul. L'application forme les séries les plus avantageuses.",
+		"Les points par bien volé inscrits sur une carte se comptent avec cette carte (lieu, voleur ou matériel).",
+		"Égalité : le plus de pièces l'emporte, puis le plus de biens volés, puis la victoire est partagée."
+	]
+}
