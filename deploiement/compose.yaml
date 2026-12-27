@@ -6,6 +6,7 @@ services:
     environment:
       ORIGINE: https://${ADRESSE:?à renseigner dans .env}
       MANDATAIRE: '1'
+      SOUS_DOSSIER: ${SOUS_DOSSIER:-}
       # Lecture des photos, facultative, voir README.md.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       PHOTO_COMPTES: ${PHOTO_COMPTES:-}
@@ -14,6 +15,10 @@ services:
       BREVO_CLE: ${BREVO_CLE:-}
       MAIL_DE: ${MAIL_DE:-}
       MAIL_LIMITE: ${MAIL_LIMITE:-250}
+      # Demandes de jeux, facultatives, voir README.md.
+      DEMANDES_JETON: ${DEMANDES_JETON:-}
+      DEMANDES_DEPOT: ${DEMANDES_DEPOT:-Sploot-Labs/marquassin}
+      DEMANDES_LIMITE: ${DEMANDES_LIMITE:-10}
     volumes:
       - donnees:/donnees
       # Pack d'images facultatif, voir README.md. Sans dossier indiqué, un volume vide.

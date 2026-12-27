@@ -12,6 +12,9 @@ import { chargerJeux, creerLecteur } from './photo.ts';
 const env = process.env;
 const port = Number(env.PORT ?? 4173);
 const origine = env.ORIGINE ?? `http://localhost:${port}`;
+/* Comparée telle quelle à l'en-tête Origin : le moindre écart ferait refuser toutes les connexions. */
+if (!/^https?:/.test(origine) || !URL.canParse(origine) || new URL(origine).origin !== origine)
+	throw new Error('ORIGINE doit être une adresse sans chemin ni barre finale, par exemple https://scores.exemple.fr. Le sous-dossier se règle dans SOUS_DOSSIER.');
 /** Sous-dossier public, par exemple /scores. Vide à la racine d'un domaine. */
 const prefixe = (env.SOUS_DOSSIER ?? '').replace(/\/$/, '');
 const site = resolve(env.SITE ?? join(import.meta.dirname, '../build'));
