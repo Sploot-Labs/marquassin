@@ -1,0 +1,233 @@
+[
+	{
+		"nom": "livret, page 6 : 9 points de jouets pour A (5 + 3 + 1), tout le reste et l'adversaire sont inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nourris": 5,
+					"points-chats": 15,
+					"affames": 1,
+					"restes": 2,
+					"costumes": 3,
+					"herbe": 2,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 1,
+					"serie-2": 1,
+					"serie-1": 1,
+					"jetons": 1
+				}
+			},
+			"B": {
+				"0": {
+					"nourris": 4,
+					"points-chats": 12,
+					"affames": 0,
+					"restes": 0,
+					"costumes": 1,
+					"herbe": 1,
+					"serie-5": 0,
+					"serie-4": 1,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 18
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalités aux costumes et à la nourriture en trop, série de 5, aucun costume",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nourris": 6,
+					"points-chats": 20,
+					"affames": 0,
+					"restes": 3,
+					"costumes": 2,
+					"herbe": 4,
+					"serie-5": 1,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			},
+			"B": {
+				"0": {
+					"nourris": 5,
+					"points-chats": 18,
+					"affames": 2,
+					"restes": 3,
+					"costumes": 2,
+					"herbe": 3,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 1,
+					"serie-1": 0,
+					"jetons": 2
+				}
+			},
+			"C": {
+				"0": {
+					"nourris": 3,
+					"points-chats": 9,
+					"affames": 0,
+					"restes": 1,
+					"costumes": 0,
+					"herbe": 0,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 2,
+					"jetons": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 45,
+			"B": 27,
+			"C": 11
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes à égalité aux costumes, soit 1,5 point chacune, et aucun reste",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nourris": 4,
+					"points-chats": 12,
+					"affames": 0,
+					"restes": 0,
+					"costumes": 1,
+					"herbe": 0,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			},
+			"B": {
+				"0": {
+					"nourris": 3,
+					"points-chats": 10,
+					"affames": 0,
+					"restes": 0,
+					"costumes": 1,
+					"herbe": 0,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			},
+			"C": {
+				"0": {
+					"nourris": 2,
+					"points-chats": 8,
+					"affames": 0,
+					"restes": 0,
+					"costumes": 1,
+					"herbe": 0,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			},
+			"D": {
+				"0": {
+					"nourris": 1,
+					"points-chats": 3,
+					"affames": 0,
+					"restes": 0,
+					"costumes": 1,
+					"herbe": 1,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 13.5,
+			"B": 11.5,
+			"C": 9.5,
+			"D": 2.5
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité au total, départagée par les chats nourris",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nourris": 4,
+					"points-chats": 14,
+					"affames": 0,
+					"restes": 0,
+					"costumes": 2,
+					"herbe": 0,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			},
+			"B": {
+				"0": {
+					"nourris": 5,
+					"points-chats": 20,
+					"affames": 0,
+					"restes": 0,
+					"costumes": 1,
+					"herbe": 0,
+					"serie-5": 0,
+					"serie-4": 0,
+					"serie-3": 0,
+					"serie-2": 0,
+					"serie-1": 0,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

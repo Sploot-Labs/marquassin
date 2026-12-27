@@ -1,0 +1,107 @@
+{
+	"format": 1,
+	"id": "trekking-the-world",
+	"version": 1,
+	"nom": "Trekking the World (première édition)",
+	"motsCles": [
+		"trekking",
+		"voyage",
+		"tour du monde",
+		"randonneur",
+		"souvenirs",
+		"valise",
+		"destinations",
+		"charlie bink",
+		"underdog games"
+	],
+	"symbole": "boussole",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cubes Souvenir",
+			"valeur": "cubes",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "majorites",
+			"libelle": "Tuiles Majorité",
+			"aide": "Total des points inscrits sur les tuiles que vous détenez. Prenez la face qui correspond au nombre de joueurs",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "regions",
+			"libelle": "Jetons Bonus de Région",
+			"aide": "Total de vos jetons, de 2 à 6 points chacun",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons PV",
+			"aide": "Total de vos jetons de 3 et 5 points",
+			"type": "nombre",
+			"min": 0,
+			"max": 114
+		},
+		{
+			"id": "destinations",
+			"libelle": "Cartes Destination",
+			"aide": "Total des points inscrits sur vos cartes visitées",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "sets",
+			"libelle": "Sets de Souvenirs",
+			"aide": "Seulement le nombre inscrit sous la dernière colonne complète de votre valise. De 3 à 5 joueurs : 5, 10, 17 ou 25 points pour 1, 2, 3 ou 4 sets",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "cubes",
+			"libelle": "Cubes Souvenir",
+			"unite": "un cube",
+			"aide": "Nombre total de cubes dans votre valise. Ne rapporte aucun point, sert seulement à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 48
+		}
+	],
+	"score": {
+		"somme": [
+			"majorites",
+			"regions",
+			"jetons",
+			"destinations",
+			"sets"
+		]
+	},
+	"source": {
+		"titre": "Règle Trekking the World, Underdog Games, première édition, livret français",
+		"url": "https://cdn.shopify.com/s/files/1/0592/0112/6585/files/TTW-Rulebook-French.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 7. La valise et les tuiles Majorité ont une face pour 2 joueurs dont le livret ne donne pas les valeurs : les points se lisent sur le matériel. Les plafonds des tuiles, des cartes Destination et des sets sont choisis larges."
+	},
+	"remarques": [
+		"Cette feuille vaut pour la première édition (2020). La seconde édition a un autre matériel et d'autres règles.",
+		"Un set réunit 4 cubes, un de chaque couleur. Quatre sets au plus rapportent des points, et les valeurs des colonnes ne s'additionnent pas.",
+		"Valise et tuiles Majorité ont deux faces : une pour 2 joueurs, une pour 3 à 5 joueurs.",
+		"Égalité : la personne qui a le plus de cubes Souvenir l'emporte, puis la victoire est partagée."
+	]
+}

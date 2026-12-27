@@ -1,0 +1,226 @@
+[
+	{
+		"nom": "livret, page 10 : exemples des sets (24 points) et des attaques (12 points perdus) réunis, autres cases à 0 inventées",
+		"manches": 1,
+		"saisies": {
+			"Vous": {
+				"0": {
+					"gemmes-pures": 0,
+					"gemmes-infinies": 0,
+					"lois": 0,
+					"pouvoir": 0,
+					"magie": 5,
+					"bonus-magie": 0,
+					"science": 3,
+					"defense": 2,
+					"attaque": 0
+				}
+			},
+			"B": {
+				"0": {
+					"gemmes-pures": 0,
+					"gemmes-infinies": 0,
+					"lois": 0,
+					"pouvoir": 0,
+					"magie": 0,
+					"bonus-magie": 0,
+					"science": 0,
+					"defense": 0,
+					"attaque": 2
+				}
+			},
+			"C": {
+				"0": {
+					"gemmes-pures": 0,
+					"gemmes-infinies": 0,
+					"lois": 0,
+					"pouvoir": 0,
+					"magie": 0,
+					"bonus-magie": 0,
+					"science": 0,
+					"defense": 0,
+					"attaque": 3
+				}
+			}
+		},
+		"totaux": {
+			"Vous": 12,
+			"B": -12,
+			"C": -8
+		},
+		"gagnants": [
+			"Vous"
+		]
+	},
+	{
+		"nom": "livret, page 10 : gemme pure (6), gemme infinie (7) et magie (21) réunies, adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Vous": {
+				"0": {
+					"gemmes-pures": 6,
+					"gemmes-infinies": 7,
+					"lois": 0,
+					"pouvoir": 0,
+					"magie": 3,
+					"bonus-magie": 7,
+					"science": 0,
+					"defense": 0,
+					"attaque": 0
+				}
+			},
+			"B": {
+				"0": {
+					"gemmes-pures": 10,
+					"gemmes-infinies": 3,
+					"lois": 0,
+					"pouvoir": 12,
+					"magie": 2,
+					"bonus-magie": 0,
+					"science": 1,
+					"defense": 0,
+					"attaque": 0
+				}
+			}
+		},
+		"totaux": {
+			"Vous": 34,
+			"B": 25
+		},
+		"gagnants": [
+			"Vous"
+		]
+	},
+	{
+		"nom": "inventé : partie complète à quatre, une défense plus forte que les attaques",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gemmes-pures": 14,
+					"gemmes-infinies": 9,
+					"lois": 8,
+					"pouvoir": 27,
+					"magie": 4,
+					"bonus-magie": 5,
+					"science": 2,
+					"defense": 3,
+					"attaque": 1
+				}
+			},
+			"B": {
+				"0": {
+					"gemmes-pures": 20,
+					"gemmes-infinies": 6,
+					"lois": 0,
+					"pouvoir": 34,
+					"magie": 2,
+					"bonus-magie": 3,
+					"science": 4,
+					"defense": 1,
+					"attaque": 2
+				}
+			},
+			"C": {
+				"0": {
+					"gemmes-pures": 8,
+					"gemmes-infinies": 12,
+					"lois": 15,
+					"pouvoir": 19,
+					"magie": 0,
+					"bonus-magie": 8,
+					"science": 5,
+					"defense": 6,
+					"attaque": 0
+				}
+			},
+			"D": {
+				"0": {
+					"gemmes-pures": 17,
+					"gemmes-infinies": 4,
+					"lois": 6,
+					"pouvoir": 40,
+					"magie": 3,
+					"bonus-magie": 0,
+					"science": 1,
+					"defense": 1,
+					"attaque": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 102,
+			"B": 74,
+			"C": 54,
+			"D": 71
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gemmes-pures": 10,
+					"gemmes-infinies": 5,
+					"lois": 0,
+					"pouvoir": 15,
+					"magie": 0,
+					"bonus-magie": 0,
+					"science": 0,
+					"defense": 0,
+					"attaque": 0
+				}
+			},
+			"B": {
+				"0": {
+					"gemmes-pures": 12,
+					"gemmes-infinies": 3,
+					"lois": 5,
+					"pouvoir": 10,
+					"magie": 0,
+					"bonus-magie": 0,
+					"science": 0,
+					"defense": 0,
+					"attaque": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : partie en solitaire, sans attaque subie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gemmes-pures": 18,
+					"gemmes-infinies": 7,
+					"lois": 6,
+					"pouvoir": 22,
+					"magie": 3,
+					"bonus-magie": 5,
+					"science": 2,
+					"defense": 2,
+					"attaque": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 92
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

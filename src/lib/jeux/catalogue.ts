@@ -1357,6 +1357,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "cat-lady",
+		"nom": "Cat Lady",
+		"symbole": "patte",
+		"ambiance": "salon",
+		"motsCles": [
+			"chats",
+			"chat",
+			"dame aux chats",
+			"jouets",
+			"costumes",
+			"herbe à chat",
+			"cartes",
+			"josh wood",
+			"aeg",
+			"alderac",
+			"edge"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "caverna",
 		"nom": "Caverna",
 		"symbole": "montagne",
@@ -1486,6 +1512,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "shipwrights-of-the-north-sea",
+		"nom": "Charpentiers de la Mer du Nord",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"shipwrights of the north sea",
+			"shipwrights",
+			"charpentiers",
+			"mer du nord",
+			"north sea",
+			"vikings",
+			"viking",
+			"drakkar",
+			"bateaux",
+			"shem phillips",
+			"garphill",
+			"pixie games",
+			"renegade"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2095,6 +2149,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"board&dice",
 			"pixie games",
 			"4x"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "dinner-in-paris",
+		"nom": "Dinner in Paris",
+		"symbole": "cocktail",
+		"ambiance": "metropole",
+		"motsCles": [
+			"dîner à paris",
+			"restaurant",
+			"terrasses",
+			"paris",
+			"pigeon",
+			"les trolls associés",
+			"the trolls",
+			"alain boyer",
+			"funnyfox",
+			"hachette"
 		],
 		"joueurs": {
 			"min": 2,
@@ -3900,6 +3979,31 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "herbaceous",
+		"nom": "Herbaceous",
+		"symbole": "pot",
+		"ambiance": "prairie",
+		"motsCles": [
+			"ayez la main verte",
+			"herbes",
+			"aromates",
+			"jardin",
+			"récipients",
+			"lavande",
+			"steve finn",
+			"eduardo baraf",
+			"matagot",
+			"pencil first games"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -6039,6 +6143,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "new-york-slice",
+		"nom": "New York Slice",
+		"symbole": "triangle",
+		"ambiance": "table",
+		"motsCles": [
+			"pizza",
+			"parts de pizza",
+			"pepperoni",
+			"anchois",
+			"partage",
+			"majorités",
+			"jeffrey allers",
+			"bézier games",
+			"bezier"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -8683,6 +8811,53 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "trekking-the-world",
+		"nom": "Trekking the World (première édition)",
+		"symbole": "boussole",
+		"ambiance": "prairie",
+		"motsCles": [
+			"trekking",
+			"voyage",
+			"tour du monde",
+			"randonneur",
+			"souvenirs",
+			"valise",
+			"destinations",
+			"charlie bink",
+			"underdog games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "trekking-through-history",
+		"nom": "Trekking Through History : Retour vers le passé",
+		"symbole": "boussole",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"trekking through history",
+			"retour vers le passé",
+			"trekking",
+			"histoire",
+			"voyage dans le temps",
+			"chronologie",
+			"charlie bink",
+			"underdog games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "tres-fute",
 		"nom": "Très futé !",
 		"symbole": "de",
@@ -8948,6 +9123,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "valeria-card-kingdoms",
+		"nom": "Valeria : Le Royaume",
+		"symbole": "bouclier",
+		"ambiance": "table",
+		"motsCles": [
+			"valeria card kingdoms",
+			"card kingdoms",
+			"valeria",
+			"monstres",
+			"citoyens",
+			"domaines",
+			"ducs",
+			"dés",
+			"isaias vallejo",
+			"mihajlo dimitrievski",
+			"daily magic games",
+			"pixie games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "verdant",
 		"nom": "Verdant",
 		"symbole": "plante",
@@ -8963,6 +9165,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "viceroy",
+		"nom": "Viceroy",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"viceroy",
+			"vice-roi",
+			"pyramide",
+			"pouvoir",
+			"gemmes",
+			"berserk",
+			"laar",
+			"enchères",
+			"yuri zhuravlev",
+			"funforge",
+			"hobby world",
+			"mayday games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -9205,6 +9434,35 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "wonderland-s-war",
+		"nom": "Wonderland's War",
+		"symbole": "coeur",
+		"ambiance": "fete",
+		"motsCles": [
+			"alice",
+			"pays des merveilles",
+			"guerre",
+			"thé",
+			"chapelier",
+			"jabberwocky",
+			"chat du cheshire",
+			"reine rouge",
+			"folie",
+			"druid city",
+			"skybound",
+			"lucky duck",
+			"eisner",
+			"moss"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "wondrous-creatures",

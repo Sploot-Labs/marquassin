@@ -1,0 +1,102 @@
+[
+	{
+		"nom": "inventé : biscuit et herbes restantes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"grand-pot": 6,
+					"jardiniere": 5,
+					"petits-pots": 3,
+					"bocal": 3,
+					"speciales": 6,
+					"biscuit": true,
+					"jardin": 2
+				}
+			},
+			"B": {
+				"0": {
+					"grand-pot": 5,
+					"jardiniere": 7,
+					"petits-pots": 2,
+					"bocal": 3,
+					"speciales": 2,
+					"jardin": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 59,
+			"B": 52
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au bocal",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"grand-pot": 4,
+					"jardiniere": 4,
+					"petits-pots": 2,
+					"bocal": 3,
+					"speciales": 3,
+					"jardin": 1
+				}
+			},
+			"B": {
+				"0": {
+					"grand-pot": 5,
+					"jardiniere": 4,
+					"petits-pots": 1,
+					"bocal": 3,
+					"speciales": 1,
+					"jardin": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 38
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : récipients pleins, jardinière à une seule carte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"grand-pot": 7,
+					"jardiniere": 1,
+					"petits-pots": 6,
+					"bocal": 2,
+					"speciales": 0,
+					"jardin": 0
+				}
+			},
+			"B": {
+				"0": {
+					"grand-pot": 1,
+					"jardiniere": 2,
+					"petits-pots": 4,
+					"bocal": 1,
+					"speciales": 3,
+					"jardin": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 32
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -5481,3 +5481,63 @@
 	--cadre: #dd985e;
 	--vif: #e0a06b;
 }
+[data-jeu='cat-lady'][data-jeu='cat-lady'][data-jeu='cat-lady'] {
+	--ardoise: #4a1740;
+	--ardoise-2: #5c2e53;
+	--cadre: #f59ac6;
+	--vif: #f59ac6;
+}
+[data-jeu='dinner-in-paris'][data-jeu='dinner-in-paris'][data-jeu='dinner-in-paris'] {
+	--ardoise: #2b1a4d;
+	--ardoise-2: #40315f;
+	--cadre: #ff9d42;
+	--vif: #ff9d42;
+}
+[data-jeu='herbaceous'][data-jeu='herbaceous'][data-jeu='herbaceous'] {
+	--ardoise: #0b3d36;
+	--ardoise-2: #23504a;
+	--cadre: #c3a2f0;
+	--vif: #caadf2;
+}
+[data-jeu='new-york-slice'][data-jeu='new-york-slice'][data-jeu='new-york-slice'] {
+	--ardoise: #4a1014;
+	--ardoise-2: #5c282c;
+	--cadre: #fbb040;
+	--vif: #fbb040;
+}
+[data-jeu='shipwrights-of-the-north-sea'][data-jeu='shipwrights-of-the-north-sea'][data-jeu='shipwrights-of-the-north-sea'] {
+	--ardoise: #43261a;
+	--ardoise-2: #563c31;
+	--cadre: #f2c230;
+	--vif: #f2c230;
+}
+[data-jeu='trekking-the-world'][data-jeu='trekking-the-world'][data-jeu='trekking-the-world'] {
+	--ardoise: #17324f;
+	--ardoise-2: #2e4761;
+	--cadre: #f2b33d;
+	--vif: #f2b33d;
+}
+[data-jeu='trekking-through-history'][data-jeu='trekking-through-history'][data-jeu='trekking-through-history'] {
+	--ardoise: #38203f;
+	--ardoise-2: #4c3652;
+	--cadre: #f0965a;
+	--vif: #f0965a;
+}
+[data-jeu='valeria-card-kingdoms'][data-jeu='valeria-card-kingdoms'][data-jeu='valeria-card-kingdoms'] {
+	--ardoise: #43143f;
+	--ardoise-2: #562c52;
+	--cadre: #8fd0e0;
+	--vif: #8fd0e0;
+}
+[data-jeu='viceroy'][data-jeu='viceroy'][data-jeu='viceroy'] {
+	--ardoise: #1c2a4f;
+	--ardoise-2: #333f61;
+	--cadre: #e3a92f;
+	--vif: #e3a92f;
+}
+[data-jeu='wonderland-s-war'][data-jeu='wonderland-s-war'][data-jeu='wonderland-s-war'] {
+	--ardoise: #3a0f33;
+	--ardoise-2: #4e2747;
+	--cadre: #f1d964;
+	--vif: #f1d964;
+}

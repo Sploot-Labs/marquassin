@@ -1,0 +1,130 @@
+[
+	{
+		"nom": "livret page 12 : joueurs A et B. Le livret ne donne pas l'or, la case reste vide",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bateaux": 9,
+					"militaires": 5,
+					"batiments": 1
+				}
+			},
+			"B": {
+				"0": {
+					"bateaux": 8,
+					"militaires": 3,
+					"batiments": 0,
+					"hangar": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 14
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé, sauf la Salle du Trésor de A : 10 Or, 2 points, livret page 10. Bonus militaire partagé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bateaux": 10,
+					"militaires": 4,
+					"batiments": 3,
+					"or": 10,
+					"tresor": true
+				}
+			},
+			"B": {
+				"0": {
+					"bateaux": 9,
+					"militaires": 4,
+					"batiments": 2,
+					"or": 12,
+					"marche": 2
+				}
+			},
+			"C": {
+				"0": {
+					"bateaux": 7,
+					"militaires": 1,
+					"batiments": 6,
+					"or": 3,
+					"hangar": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 16,
+			"C": 15
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bateaux": 12,
+					"militaires": 3,
+					"batiments": 1,
+					"or": 5
+				}
+			},
+			"B": {
+				"0": {
+					"bateaux": 14,
+					"militaires": 2,
+					"batiments": 2,
+					"or": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucun bateau militaire, pas de bonus, et égalité complète",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bateaux": 3,
+					"militaires": 0,
+					"batiments": 2,
+					"or": 4
+				}
+			},
+			"B": {
+				"0": {
+					"bateaux": 2,
+					"militaires": 0,
+					"batiments": 3,
+					"or": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 5
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

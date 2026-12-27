@@ -1,0 +1,1302 @@
+{
+	"format": 1,
+	"id": "trekking-through-history",
+	"version": 1,
+	"nom": "Trekking Through History : Retour vers le passé",
+	"motsCles": [
+		"trekking through history",
+		"retour vers le passé",
+		"trekking",
+		"histoire",
+		"voyage dans le temps",
+		"chronologie",
+		"charlie bink",
+		"underdog games"
+	],
+	"symbole": "boussole",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Trek le plus long",
+			"valeur": "interne-plus-long",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Treks suivants, du plus long au plus court",
+			"valeur": "interne-suite-des-treks",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de score",
+			"aide": "Points marqués pendant les trois jours : itinéraires, bonus de ponctualité et autres gains",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "cristaux",
+			"libelle": "Cristaux du temps",
+			"unite": "un cristal",
+			"aide": "Cristaux restants dans votre réservoir : 1 point chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "trek-1",
+			"libelle": "Trek 1",
+			"unite": "une carte au Trek 1",
+			"aide": "Nombre de cartes, ancêtres compris. Comptez aussi le Trek en cours. Un Trek d'une seule carte coûte 3 points",
+			"section": "Cartes dans chaque Trek",
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-2",
+			"libelle": "Trek 2",
+			"unite": "une carte au Trek 2",
+			"aide": "Une case par Trek, dans l'ordre de votre choix. Laissez vides les cases en trop",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-3",
+			"libelle": "Trek 3",
+			"unite": "une carte au Trek 3",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-4",
+			"libelle": "Trek 4",
+			"unite": "une carte au Trek 4",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-5",
+			"libelle": "Trek 5",
+			"unite": "une carte au Trek 5",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-6",
+			"libelle": "Trek 6",
+			"unite": "une carte au Trek 6",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-7",
+			"libelle": "Trek 7",
+			"unite": "une carte au Trek 7",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-8",
+			"libelle": "Trek 8",
+			"unite": "une carte au Trek 8",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-9",
+			"libelle": "Trek 9",
+			"unite": "une carte au Trek 9",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "trek-10",
+			"libelle": "Trek 10",
+			"unite": "une carte au Trek 10",
+			"section": "Cartes dans chaque Trek",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-treks",
+			"libelle": "Points des Treks",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "trek-1",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-2",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-3",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-4",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-5",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-6",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-7",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-8",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-9",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "trek-10",
+							"points": [
+								0,
+								-3,
+								0,
+								2,
+								4,
+								7,
+								10,
+								15,
+								18,
+								21,
+								30,
+								33,
+								36,
+								39,
+								42,
+								45,
+								48,
+								51,
+								54,
+								57,
+								60,
+								63,
+								66,
+								69,
+								72,
+								75,
+								78,
+								81,
+								84,
+								87,
+								90,
+								93,
+								96,
+								99,
+								102,
+								105,
+								108
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-plus-long",
+			"libelle": "Trek le plus long",
+			"valeur": {
+				"max": [
+					{
+						"siVide": [
+							"trek-1",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-2",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-3",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-4",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-5",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-6",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-7",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-8",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-9",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"trek-10",
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-suite-des-treks",
+			"libelle": "Rang des Treks",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-1",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-1",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-2",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-2",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-3",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-3",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-4",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-4",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-5",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-5",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-6",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-6",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-7",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-7",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-8",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-8",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-9",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-9",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-10",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171,
+										19487171
+									]
+								}
+							},
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"trek-10",
+											0
+										]
+									},
+									"points": [
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										1,
+										11,
+										121,
+										1331,
+										14641,
+										161051,
+										1771561,
+										19487171
+									]
+								}
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"cristaux",
+			"points-treks"
+		]
+	},
+	"source": {
+		"titre": "Livret Trekking Through History, Underdog Games, français, 8 pages",
+		"url": "https://cdn.shopify.com/s/files/1/0008/7703/5638/files/TTH_Rulebook_-_French.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et départage page 8. Le barème des Treks est lu sur l'image du tableau, page 8. Ce livret mis en ligne par l'éditeur peut différer de celui de la boîte française. Les maximums sont choisis larges."
+	},
+	"remarques": [
+		"Un Trek de 1 carte coûte 3 points, 2 cartes : 0, 3 : 2, 4 : 4, 5 : 7, 6 : 10, 7 : 15, 8 : 18, 9 : 21, 10 : 30, puis 3 points par carte en plus.",
+		"Égalité : le Trek le plus long l'emporte, puis le deuxième plus long, et ainsi de suite. Si tout est égal, la victoire est partagée.",
+		"Les points des itinéraires et le bonus de ponctualité sont déjà sur la piste de score : ne les recomptez pas.",
+		"En solo, ajoutez l'Historien comme deuxième joueur : son score se compte de la même façon. S'il gagne d'office par son itinéraire, l'application ne le voit pas."
+	]
+}

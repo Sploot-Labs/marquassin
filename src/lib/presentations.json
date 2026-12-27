@@ -14877,5 +14877,419 @@
 				"teinte": "jaune"
 			}
 		}
+	},
+	"cat-lady": {
+		"titre": "Qui a les chats les plus heureux ?",
+		"champs": {
+			"nourris": {
+				"icone": "patte",
+				"teinte": "vert"
+			},
+			"points-chats": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"affames": {
+				"icone": "patte",
+				"teinte": "rouge"
+			},
+			"restes": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"costumes": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"herbe": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"serie-5": {
+				"icone": "ballon",
+				"teinte": "rose"
+			},
+			"serie-4": {
+				"icone": "ballon",
+				"teinte": "rose"
+			},
+			"serie-3": {
+				"icone": "ballon",
+				"teinte": "rose"
+			},
+			"serie-2": {
+				"icone": "ballon",
+				"teinte": "rose"
+			},
+			"serie-1": {
+				"icone": "ballon",
+				"teinte": "gris"
+			},
+			"jetons": {
+				"icone": "coeur",
+				"teinte": "rose"
+			}
+		}
+	},
+	"dinner-in-paris": {
+		"titre": "Qui tient la meilleure table de Paris ?",
+		"champs": {
+			"friteries": {
+				"icone": "legume",
+				"teinte": "vert"
+			},
+			"taille-3": {
+				"icone": "poisson",
+				"teinte": "turquoise"
+			},
+			"taille-4": {
+				"icone": "viande",
+				"teinte": "rouge"
+			},
+			"brasseries": {
+				"icone": "cocktail",
+				"teinte": "brun"
+			},
+			"gastronomique": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"t-friteries": {
+				"icone": "carre",
+				"teinte": "vert"
+			},
+			"t-taille-3": {
+				"icone": "carre",
+				"teinte": "turquoise"
+			},
+			"t-taille-4": {
+				"icone": "carre",
+				"teinte": "rouge"
+			},
+			"t-taille-5": {
+				"icone": "carre",
+				"teinte": "brun"
+			},
+			"majorite-1": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"majorite-2": {
+				"icone": "couronne",
+				"teinte": "orange"
+			},
+			"majorite-3": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"objectifs": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"objectifs-manques": {
+				"icone": "x",
+				"teinte": "gris"
+			}
+		}
+	},
+	"herbaceous": {
+		"titre": "Qui a la main la plus verte ?",
+		"champs": {
+			"grand-pot": {
+				"icone": "pot",
+				"teinte": "bleu"
+			},
+			"jardiniere": {
+				"icone": "feuille",
+				"teinte": "violet"
+			},
+			"petits-pots": {
+				"icone": "plante",
+				"teinte": "brun"
+			},
+			"bocal": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"speciales": {
+				"icone": "etoile",
+				"teinte": "turquoise"
+			},
+			"biscuit": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"jardin": {
+				"icone": "main",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"new-york-slice": {
+		"titre": "Qui aura la meilleure part ?",
+		"champs": {
+			"parts-3": {
+				"icone": "triangle",
+				"teinte": "vert"
+			},
+			"parts-4": {
+				"icone": "triangle",
+				"teinte": "turquoise"
+			},
+			"parts-5": {
+				"icone": "triangle",
+				"teinte": "rose"
+			},
+			"parts-6": {
+				"icone": "triangle",
+				"teinte": "orange"
+			},
+			"parts-7": {
+				"icone": "triangle",
+				"teinte": "bleu"
+			},
+			"parts-8": {
+				"icone": "triangle",
+				"teinte": "brun"
+			},
+			"parts-9": {
+				"icone": "triangle",
+				"teinte": "violet"
+			},
+			"parts-10": {
+				"icone": "triangle",
+				"teinte": "rouge"
+			},
+			"parts-11": {
+				"icone": "triangle",
+				"teinte": "jaune"
+			},
+			"speciaux": {
+				"icone": "tableau",
+				"teinte": "bleu"
+			},
+			"pepperonis": {
+				"icone": "rond",
+				"teinte": "rouge"
+			},
+			"parts-mangees": {
+				"icone": "retour",
+				"teinte": "gris"
+			}
+		}
+	},
+	"shipwrights-of-the-north-sea": {
+		"titre": "Qui lance la plus belle flotte ?",
+		"champs": {
+			"bateaux": {
+				"icone": "ancre",
+				"teinte": "jaune"
+			},
+			"militaires": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"tresor": {
+				"icone": "pepite",
+				"teinte": "orange"
+			},
+			"hangar": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"marche": {
+				"icone": "ble",
+				"teinte": "vert"
+			}
+		}
+	},
+	"trekking-the-world": {
+		"titre": "Qui a le plus beau carnet de voyage ?",
+		"champs": {
+			"majorites": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"regions": {
+				"icone": "parchemin",
+				"teinte": "turquoise"
+			},
+			"jetons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"destinations": {
+				"icone": "photo",
+				"teinte": "rouge"
+			},
+			"sets": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"cubes": {
+				"icone": "cube",
+				"teinte": "gris"
+			}
+		}
+	},
+	"trekking-through-history": {
+		"titre": "Qui a le mieux remonté le temps ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "turquoise"
+			},
+			"cristaux": {
+				"icone": "losange",
+				"teinte": "rose"
+			},
+			"trek-1": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"trek-2": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"trek-3": {
+				"icone": "cartes",
+				"teinte": "turquoise"
+			},
+			"trek-4": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"trek-5": {
+				"icone": "cartes",
+				"teinte": "jaune"
+			},
+			"trek-6": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"trek-7": {
+				"icone": "cartes",
+				"teinte": "rouge"
+			},
+			"trek-8": {
+				"icone": "cartes",
+				"teinte": "rose"
+			},
+			"trek-9": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"trek-10": {
+				"icone": "cartes",
+				"teinte": "gris"
+			}
+		}
+	},
+	"valeria-card-kingdoms": {
+		"titre": "Qui montera sur le trône de Valeria ?",
+		"champs": {
+			"monstres": {
+				"icone": "crane",
+				"teinte": "rouge"
+			},
+			"domaines": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"jetons": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"duc": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "gris"
+			}
+		}
+	},
+	"viceroy": {
+		"titre": "Qui atteindra le sommet du pouvoir ?",
+		"champs": {
+			"gemmes-pures": {
+				"icone": "losange",
+				"teinte": "vert"
+			},
+			"gemmes-infinies": {
+				"icone": "spirale",
+				"teinte": "bleu"
+			},
+			"lois": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"pouvoir": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"magie": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"bonus-magie": {
+				"icone": "plus",
+				"teinte": "violet"
+			},
+			"science": {
+				"icone": "roue",
+				"teinte": "orange"
+			},
+			"defense": {
+				"icone": "bouclier",
+				"teinte": "turquoise"
+			},
+			"attaque": {
+				"icone": "epee",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"wonderland-s-war": {
+		"titre": "Qui régnera sur le pays des merveilles ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"chateaux": {
+				"icone": "tour",
+				"teinte": "violet"
+			},
+			"valeur-chateau": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"quetes-moitie": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"quetes-entieres": {
+				"icone": "trophee",
+				"teinte": "vert"
+			},
+			"eclats": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			},
+			"unites": {
+				"icone": "pion",
+				"teinte": "bleu"
+			}
+		}
 	}
 }
