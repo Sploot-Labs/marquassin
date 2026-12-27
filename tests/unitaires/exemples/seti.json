@@ -1,0 +1,92 @@
+[
+	{
+		"nom": "exemple inventé : décompte complet à deux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 142,
+					"cartes": 12,
+					"tech-pv": 11,
+					"tech-series": 2,
+					"missions-pv": 3,
+					"missions-series": 4,
+					"autres-pv": 8,
+					"autres-series": 3,
+					"especes": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 150,
+					"cartes": 6,
+					"tech-pv": 8,
+					"tech-series": 2,
+					"missions-pv": 4,
+					"missions-series": 5,
+					"revenus-pv": 5,
+					"revenus-series": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 217,
+			"B": 197
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 88,
+					"autres-pv": 6,
+					"autres-series": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 100
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : marqueur sans aucune série",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"tech-pv": 7,
+					"tech-series": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"especes": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

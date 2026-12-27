@@ -38,7 +38,12 @@ function rang(j: EntreeCatalogue, q: string, mots: string[]): number | null {
 	const cles = j.motsCles.map(normaliser);
 	let total = 2;
 	for (const mot of mots) {
-		if (debute(nom, mot)) continue;
+		const place = ` ${nom}`.indexOf(` ${mot}`);
+		if (place >= 0) {
+			/* Plus le mot arrive tôt dans le nom, mieux c'est : « aventurier » vise Les Aventuriers du Rail avant Clank!. */
+			total += place / 1000;
+			continue;
+		}
 		const cle = cles.findIndex((c) => debute(c, mot));
 		if (cle >= 0) total += 1 + cle / 100;
 		/* « uno » ne doit pas trouver « Bruno » : au milieu d'un mot, il en faut plus. */

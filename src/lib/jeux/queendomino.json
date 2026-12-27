@@ -1,0 +1,187 @@
+{
+	"format": 1,
+	"id": "queendomino",
+	"version": 1,
+	"nom": "Queendomino",
+	"motsCles": [
+		"dominos",
+		"royaume",
+		"blue orange",
+		"bruno cathala",
+		"reine",
+		"bâtiments",
+		"chevaliers"
+	],
+	"symbole": "tour",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Domaine le plus étendu",
+			"valeur": "plus-grand",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "pieces",
+			"libelle": "Pièces",
+			"aide": "Valeur totale de vos pièces : 1 point par tranche de 3",
+			"section": "Fortune",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "ble",
+			"libelle": "Champs de blé",
+			"aide": "Pour chaque domaine : cases x couronnes. Additionnez les domaines du même paysage. La Reine vaut une couronne sur votre plus grand domaine",
+			"section": "Domaines",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "foret",
+			"libelle": "Forêts",
+			"section": "Domaines",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "lac",
+			"libelle": "Lacs et rivières",
+			"section": "Domaines",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "prairie",
+			"libelle": "Prairies",
+			"section": "Domaines",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "marais",
+			"libelle": "Marais",
+			"section": "Domaines",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "montagne",
+			"libelle": "Montagnes",
+			"section": "Domaines",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "ville",
+			"libelle": "Villes",
+			"aide": "Cases x couronnes, comme les autres domaines",
+			"section": "Domaines",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "bat-domaines",
+			"libelle": "Bonus par domaine",
+			"aide": "Pour chaque bâtiment qui l'indique : 2 points par domaine du type montré, avec ou sans couronne",
+			"section": "Bâtiments",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bat-tours",
+			"libelle": "Bonus par tour",
+			"aide": "Si un bâtiment l'indique : 1 point par tour de votre royaume",
+			"section": "Bâtiments",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "bat-chevaliers",
+			"libelle": "Bonus par chevalier",
+			"aide": "Si un bâtiment l'indique : 1 point par chevalier, royaume et réserve",
+			"section": "Bâtiments",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "bat-points",
+			"libelle": "Points inscrits",
+			"aide": "Somme des points marqués en bas à droite de vos bâtiments",
+			"section": "Bâtiments",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "plus-grand",
+			"libelle": "Cases du plus grand domaine",
+			"unite": "une case",
+			"aide": "Avec ou sans couronne, villes comprises. Sert seulement à départager une égalité",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 48
+		}
+	],
+	"calculs": [
+		{
+			"id": "fortune",
+			"libelle": "Points de fortune",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					3
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"fortune",
+			"ble",
+			"foret",
+			"lac",
+			"prairie",
+			"marais",
+			"montagne",
+			"ville",
+			"bat-domaines",
+			"bat-tours",
+			"bat-chevaliers",
+			"bat-points"
+		]
+	},
+	"source": {
+		"titre": "Règles de Queendomino, Blue Orange, livret français",
+		"url": "https://ilo307.fidelio.ca/Public/pdf/BO-QUEENDOMINO-002_REGLES_FR.PDF",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret hébergée par un distributeur. Le livret ne donne pas de maximum : les bornes des cases sont larges."
+	},
+	"remarques": [
+		"Un domaine est un groupe de cases du même paysage qui se touchent par un côté.",
+		"La Reine se place sur le plus grand domaine de qui la possède, villes comprises, et y compte pour une couronne.",
+		"Égalité : le domaine le plus étendu l'emporte. Ensuite, la victoire est partagée.",
+		"Les modes « Royal Wedding », qui réunissent Kingdomino et Queendomino à 5 joueurs ou plus ou en équipes, ne sont pas couverts."
+	]
+}

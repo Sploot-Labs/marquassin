@@ -1,0 +1,256 @@
+{
+	"format": 1,
+	"id": "seti",
+	"version": 1,
+	"nom": "SETI : Recherche d'intelligence extraterrestre",
+	"motsCles": [
+		"Search for Extraterrestrial Intelligence",
+		"espace",
+		"sonde",
+		"télescope",
+		"extraterrestre",
+		"cge",
+		"iello",
+		"holek"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de score",
+			"aide": "Votre position à la fin de la manche 5, avant le décompte final. Ajoutez 100 par tour complet.",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes Fin de partie",
+			"aide": "Total des points des cartes à encart doré que vous avez jouées.",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "tech-pv",
+			"libelle": "Technologies : points du marqueur",
+			"aide": "Points indiqués sous votre marqueur. Laissez vide si vous n'en avez pas sur cette tuile.",
+			"section": "Tuile dorée : Technologies",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 3
+				},
+				{
+					"valeur": 5
+				},
+				{
+					"valeur": 7
+				},
+				{
+					"valeur": 8
+				},
+				{
+					"valeur": 11
+				}
+			]
+		},
+		{
+			"id": "tech-series",
+			"libelle": "Technologies : séries",
+			"unite": "une série",
+			"aide": "Selon la tuile : séries de 3 types différents, ou paires de technologies.",
+			"section": "Tuile dorée : Technologies",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "missions-pv",
+			"libelle": "Missions : points du marqueur",
+			"aide": "Points indiqués sous votre marqueur. Laissez vide si vous n'en avez pas sur cette tuile.",
+			"section": "Tuile dorée : Missions",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 2
+				},
+				{
+					"valeur": 3
+				},
+				{
+					"valeur": 4
+				},
+				{
+					"valeur": 6
+				},
+				{
+					"valeur": 8
+				}
+			]
+		},
+		{
+			"id": "missions-series",
+			"libelle": "Missions : séries",
+			"unite": "une série",
+			"aide": "Selon la tuile : missions accomplies, ou paires de cartes Mission accomplies ou Fin de partie.",
+			"section": "Tuile dorée : Missions",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "revenus-pv",
+			"libelle": "Revenus : points du marqueur",
+			"aide": "Points indiqués sous votre marqueur. Laissez vide si vous n'en avez pas sur cette tuile.",
+			"section": "Tuile dorée : Revenus",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 3
+				},
+				{
+					"valeur": 4
+				},
+				{
+					"valeur": 5
+				},
+				{
+					"valeur": 8
+				},
+				{
+					"valeur": 11
+				}
+			]
+		},
+		{
+			"id": "revenus-series",
+			"libelle": "Revenus : séries",
+			"unite": "une série",
+			"aide": "Selon la tuile : séries de 3 types de cartes sous vos revenus, ou cartes du type le plus fréquent entre crédit et énergie. La carte Revenus de départ ne compte pas.",
+			"section": "Tuile dorée : Revenus",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "autres-pv",
+			"libelle": "Autres objectifs : points du marqueur",
+			"aide": "Points indiqués sous votre marqueur. Laissez vide si vous n'en avez pas sur cette tuile.",
+			"section": "Tuile dorée : Autres",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 4
+				},
+				{
+					"valeur": 6
+				},
+				{
+					"valeur": 8
+				}
+			]
+		},
+		{
+			"id": "autres-series",
+			"libelle": "Autres objectifs : séries",
+			"unite": "une série",
+			"aide": "Selon la tuile : séries de 3 types de traces de vie, ou paires d'un secteur couvert avec un orbiteur ou un atterrisseur.",
+			"section": "Tuile dorée : Autres",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "especes",
+			"libelle": "Espèces extraterrestres",
+			"aide": "Seulement si la fiche d'une espèce découverte ajoute des points au décompte final.",
+			"section": "Espèces",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-tech",
+			"libelle": "Points, technologies",
+			"valeur": {
+				"produit": [
+					"tech-pv",
+					"tech-series"
+				]
+			}
+		},
+		{
+			"id": "interne-missions",
+			"libelle": "Points, missions",
+			"valeur": {
+				"produit": [
+					"missions-pv",
+					"missions-series"
+				]
+			}
+		},
+		{
+			"id": "interne-revenus",
+			"libelle": "Points, revenus",
+			"valeur": {
+				"produit": [
+					"revenus-pv",
+					"revenus-series"
+				]
+			}
+		},
+		{
+			"id": "interne-autres",
+			"libelle": "Points, autres",
+			"valeur": {
+				"produit": [
+					"autres-pv",
+					"autres-series"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"cartes",
+			"interne-tech",
+			"interne-missions",
+			"interne-revenus",
+			"interne-autres",
+			"especes"
+		]
+	},
+	"source": {
+		"titre": "SETI, livret de règles français, IELLO (Czech Games Edition)",
+		"url": "https://iello.fr/wp-content/uploads/2024/12/SE-rulebook-FR-10.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Jeu de base, décompte page 21. Le livret ne donne pas d'exemple de décompte complet et renvoie aux fiches des espèces, qui n'ont pas été lues."
+	},
+	"remarques": [
+		"Égalité : la victoire est partagée.",
+		"Chaque personne a au plus un marqueur par tuile dorée.",
+		"En solo, votre adversaire ne décompte pas les tuiles dorées : il gagne 5 points par objectif que vous n'avez pas accompli. Vous gagnez si vous avez plus de points que lui."
+	]
+}

@@ -574,6 +574,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "century-la-route-des-epices",
+		"nom": "Century : La route des épices",
+		"symbole": "epice",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"century spice road",
+			"spice road",
+			"century golem",
+			"édition golem",
+			"épices",
+			"caravane",
+			"plan b games",
+			"emerson matsuuchi"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "challengers",
 		"nom": "Challengers!",
 		"symbole": "ballon",
@@ -612,6 +635,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "clank",
+		"nom": "Clank! Les Aventuriers du deck-building",
+		"symbole": "pepite",
+		"ambiance": "table",
+		"motsCles": [
+			"clank",
+			"a deck-building adventure",
+			"dragon",
+			"donjon",
+			"voleurs",
+			"renegade",
+			"origames",
+			"dire wolf"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1102,6 +1148,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "finspan",
+		"nom": "Finspan",
+		"symbole": "poisson",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"poissons",
+			"océan",
+			"matagot",
+			"stonemaier",
+			"wingspan",
+			"plongeurs",
+			"bancs",
+			"juvéniles",
+			"un jeu wingspan"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "five-tribes",
 		"nom": "Five Tribes, Les Djinns de Naqala",
 		"symbole": "temple",
@@ -1337,6 +1407,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "isle-of-skye",
+		"nom": "Isle of Skye : de laird à roi",
+		"symbole": "mouton",
+		"ambiance": "prairie",
+		"motsCles": [
+			"from chieftain to king",
+			"ile de skye",
+			"ecosse",
+			"clan",
+			"tuiles",
+			"pfister",
+			"pelikan",
+			"whisky",
+			"parchemins"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "its-a-wonderful-world",
 		"nom": "It's a Wonderful World",
 		"symbole": "cube",
@@ -1400,6 +1494,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "kingdomino-origins",
+		"nom": "Kingdomino Origins",
+		"symbole": "feu",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"dominos",
+			"préhistoire",
+			"blue orange",
+			"bruno cathala",
+			"volcan",
+			"tribu",
+			"totem",
+			"cro-magnon"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "kronologic",
 		"nom": "Kronologic : Paris 1920",
 		"symbole": "loupe",
@@ -1435,6 +1552,31 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "l-ile-des-chats",
+		"nom": "L'Île des Chats",
+		"symbole": "ile",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"the isle of cats",
+			"isle of cats",
+			"chat",
+			"chats",
+			"bateau",
+			"oshax",
+			"tuiles",
+			"frank west",
+			"city of games",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -1546,6 +1688,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "le-havre",
+		"nom": "Le Havre",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"port",
+			"bateaux",
+			"bâtiments",
+			"marchandises",
+			"uwe rosenberg",
+			"lookout",
+			"ystari",
+			"filosofia"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2074,6 +2239,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "queendomino",
+		"nom": "Queendomino",
+		"symbole": "tour",
+		"ambiance": "prairie",
+		"motsCles": [
+			"dominos",
+			"royaume",
+			"blue orange",
+			"bruno cathala",
+			"reine",
+			"bâtiments",
+			"chevaliers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "quoridor",
 		"nom": "Quoridor",
 		"symbole": "grille",
@@ -2275,6 +2462,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "seti",
+		"nom": "SETI : Recherche d'intelligence extraterrestre",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"Search for Extraterrestrial Intelligence",
+			"espace",
+			"sonde",
+			"télescope",
+			"extraterrestre",
+			"cge",
+			"iello",
+			"holek"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2808,6 +3018,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 3,
 			"max": 8
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "tzolk-in",
+		"nom": "Tzolk'in : le calendrier maya",
+		"symbole": "roue",
+		"ambiance": "jungle",
+		"motsCles": [
+			"tzolkin",
+			"tzolk'in",
+			"the mayan calendar",
+			"calendrier maya",
+			"maya",
+			"iello",
+			"czech games edition",
+			"rouages",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

@@ -1,0 +1,182 @@
+[
+	{
+		"nom": "exemple du livret, page 17 : Sara (A), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rats": 2,
+					"pieces": 4,
+					"familles-3": 4,
+					"familles-4": 0,
+					"familles-5": 1,
+					"familles-6": 0,
+					"familles-7": 0,
+					"chats-en-plus": 0,
+					"tresors": 1,
+					"traditions": 13,
+					"publiques": 18
+				}
+			},
+			"B": {
+				"0": {
+					"rats": 5,
+					"pieces": 3,
+					"familles-3": 0,
+					"familles-4": 1,
+					"familles-5": 0,
+					"familles-6": 0,
+					"familles-7": 1,
+					"chats-en-plus": 2,
+					"tresors": 2,
+					"traditions": 9,
+					"publiques": 10,
+					"poissons": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 59,
+			"B": 51
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux poissons",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rats": 1,
+					"pieces": 1,
+					"familles-3": 1,
+					"familles-4": 0,
+					"familles-5": 1,
+					"familles-6": 0,
+					"familles-7": 0,
+					"chats-en-plus": 0,
+					"tresors": 1,
+					"traditions": 5,
+					"publiques": 0,
+					"poissons": 4
+				}
+			},
+			"B": {
+				"0": {
+					"rats": 0,
+					"pieces": 2,
+					"familles-3": 1,
+					"familles-4": 0,
+					"familles-5": 0,
+					"familles-6": 1,
+					"familles-7": 0,
+					"chats-en-plus": 0,
+					"tresors": 0,
+					"traditions": 7,
+					"publiques": 0,
+					"poissons": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 25
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : scores négatifs et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rats": 10,
+					"pieces": 7,
+					"familles-3": 1,
+					"familles-4": 0,
+					"familles-5": 0,
+					"familles-6": 0,
+					"familles-7": 0,
+					"chats-en-plus": 0,
+					"tresors": 0,
+					"traditions": 0,
+					"publiques": 0,
+					"poissons": 0
+				}
+			},
+			"B": {
+				"0": {
+					"rats": 9,
+					"pieces": 7,
+					"familles-3": 0,
+					"familles-4": 0,
+					"familles-5": 0,
+					"familles-6": 0,
+					"familles-7": 0,
+					"chats-en-plus": 0,
+					"tresors": 0,
+					"traditions": 7,
+					"publiques": 0,
+					"poissons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -37,
+			"B": -37
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : une famille de 10 chats vaut 40 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rats": 0,
+					"pieces": 0,
+					"familles-3": 0,
+					"familles-4": 0,
+					"familles-5": 0,
+					"familles-6": 0,
+					"familles-7": 1,
+					"chats-en-plus": 3,
+					"tresors": 0,
+					"traditions": 0,
+					"publiques": 0,
+					"poissons": 0
+				}
+			},
+			"B": {
+				"0": {
+					"rats": 0,
+					"pieces": 0,
+					"familles-3": 0,
+					"familles-4": 0,
+					"familles-5": 0,
+					"familles-6": 0,
+					"familles-7": 1,
+					"chats-en-plus": 0,
+					"tresors": 0,
+					"traditions": 0,
+					"publiques": 0,
+					"poissons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 25
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

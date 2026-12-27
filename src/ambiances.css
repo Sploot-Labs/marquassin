@@ -3921,3 +3921,63 @@
 	--cadre: #e6bf4f;
 	--vif: #e6bf4f;
 }
+[data-jeu='century-la-route-des-epices'][data-jeu='century-la-route-des-epices'][data-jeu='century-la-route-des-epices'] {
+	--ardoise: #4b1a26;
+	--ardoise-2: #5d313c;
+	--cadre: #f0a53c;
+	--vif: #f0a53c;
+}
+[data-jeu='le-havre'][data-jeu='le-havre'][data-jeu='le-havre'] {
+	--ardoise: #1b2547;
+	--ardoise-2: #323b59;
+	--cadre: #e3b94b;
+	--vif: #e3b94b;
+}
+[data-jeu='queendomino'][data-jeu='queendomino'][data-jeu='queendomino'] {
+	--ardoise: #5a1f2b;
+	--ardoise-2: #6b3540;
+	--cadre: #f7c12f;
+	--vif: #f7c12f;
+}
+[data-jeu='isle-of-skye'][data-jeu='isle-of-skye'][data-jeu='isle-of-skye'] {
+	--ardoise: #0f3436;
+	--ardoise-2: #27484a;
+	--cadre: #c1cf44;
+	--vif: #c1cf44;
+}
+[data-jeu='l-ile-des-chats'][data-jeu='l-ile-des-chats'][data-jeu='l-ile-des-chats'] {
+	--ardoise: #14304a;
+	--ardoise-2: #2c455c;
+	--cadre: #f2a03d;
+	--vif: #f2a03d;
+}
+[data-jeu='kingdomino-origins'][data-jeu='kingdomino-origins'][data-jeu='kingdomino-origins'] {
+	--ardoise: #43230f;
+	--ardoise-2: #563927;
+	--cadre: #ffb52e;
+	--vif: #ffb52e;
+}
+[data-jeu='seti'][data-jeu='seti'][data-jeu='seti'] {
+	--ardoise: #0d3546;
+	--ardoise-2: #254959;
+	--cadre: #f28a3a;
+	--vif: #f5a161;
+}
+[data-jeu='finspan'][data-jeu='finspan'][data-jeu='finspan'] {
+	--ardoise: #0a3a48;
+	--ardoise-2: #234e5a;
+	--cadre: #f58a72;
+	--vif: #f7a491;
+}
+[data-jeu='clank'][data-jeu='clank'][data-jeu='clank'] {
+	--ardoise: #2b2524;
+	--ardoise-2: #403b3a;
+	--cadre: #f39a2b;
+	--vif: #f39a2b;
+}
+[data-jeu='tzolk-in'][data-jeu='tzolk-in'][data-jeu='tzolk-in'] {
+	--ardoise: #0f3d4c;
+	--ardoise-2: #27505e;
+	--cadre: #f0a92e;
+	--vif: #f1b03f;
+}

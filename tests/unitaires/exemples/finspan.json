@@ -1,0 +1,122 @@
+[
+	{
+		"nom": "décompte du livret, sans les points Succès qu'il ne chiffre pas (total additionné par nous)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fin": 3,
+					"poissons": 46,
+					"oeufs": 4,
+					"juveniles": 3,
+					"bancs": 3,
+					"consommes": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 78
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité tranchée par les cartes en main",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"semaine-1": 7,
+					"semaine-2": 6,
+					"semaine-3": 8,
+					"fin": 3,
+					"poissons": 46,
+					"oeufs": 4,
+					"juveniles": 3,
+					"bancs": 3,
+					"consommes": 4,
+					"main": 2
+				}
+			},
+			"B": {
+				"0": {
+					"semaine-1": 10,
+					"semaine-2": 4,
+					"semaine-3": 11,
+					"fin": 0,
+					"poissons": 50,
+					"oeufs": 6,
+					"juveniles": 2,
+					"bancs": 2,
+					"consommes": 4,
+					"main": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 99,
+			"B": 99
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"semaine-1": 5,
+					"semaine-2": 4,
+					"semaine-3": 2,
+					"fin": 0,
+					"poissons": 30,
+					"oeufs": 3,
+					"juveniles": 1,
+					"bancs": 2,
+					"consommes": 1,
+					"main": 1
+				}
+			},
+			"B": {
+				"0": {
+					"semaine-1": 4,
+					"semaine-2": 2,
+					"semaine-3": 6,
+					"fin": 5,
+					"poissons": 30,
+					"oeufs": 0,
+					"juveniles": 5,
+					"bancs": 1,
+					"consommes": 0,
+					"main": 1
+				}
+			},
+			"C": {
+				"0": {
+					"semaine-1": 0,
+					"semaine-2": 0,
+					"semaine-3": 0,
+					"fin": 0,
+					"poissons": 20,
+					"oeufs": 0,
+					"juveniles": 0,
+					"bancs": 0,
+					"consommes": 0,
+					"main": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 58,
+			"B": 58,
+			"C": 20
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,124 @@
+{
+	"format": 1,
+	"id": "isle-of-skye",
+	"version": 1,
+	"nom": "Isle of Skye : de laird à roi",
+	"motsCles": [
+		"from chieftain to king",
+		"ile de skye",
+		"ecosse",
+		"clan",
+		"tuiles",
+		"pfister",
+		"pelikan",
+		"whisky",
+		"parchemins"
+	],
+	"symbole": "mouton",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": null,
+	"nomManche": "Tour",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces d'or",
+			"valeur": "pieces",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "tuiles",
+			"libelle": "Tuiles Score du tour",
+			"aide": "Total des points des tuiles Score en jeu ce tour. Les rubans A à D de la piste compte-tours les indiquent",
+			"type": "nombre",
+			"min": 0,
+			"max": 100,
+			"raccourcis": [
+				1,
+				2,
+				3,
+				5
+			]
+		},
+		{
+			"id": "parchemins-ouverts",
+			"libelle": "Parchemins, zone non complétée",
+			"aide": "Total des points de vos parchemins situés dans une zone encore ouverte",
+			"section": "Parchemins",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "parchemins-fermes",
+			"libelle": "Parchemins, zone complétée",
+			"aide": "Total de leurs points avant doublement. L'application les compte double",
+			"section": "Parchemins",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces d'or",
+			"aide": "Valeur de l'or qui vous reste. 1 point par tranche de 5",
+			"section": "Trésor",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-fermes",
+			"libelle": "Parchemins doublés",
+			"valeur": {
+				"produit": [
+					2,
+					"parchemins-fermes"
+				]
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "points-or",
+			"libelle": "Points de l'or",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					5
+				]
+			},
+			"portee": "partie"
+		}
+	],
+	"score": "tuiles",
+	"final": {
+		"somme": [
+			"parchemins-ouverts",
+			"points-fermes",
+			"points-or"
+		]
+	},
+	"source": {
+		"titre": "Règle Isle of Skye : de laird à roi, Funforge, 2016",
+		"url": "https://cdn.1j1ju.com/medias/18/4e/93-isle-of-skye-de-laird-a-roi-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français hébergé par 1jour-1jeu. Il ne donne pas d'exemple de score complet. Les extensions ne sont pas couvertes."
+	},
+	"remarques": [
+		"La partie dure 6 tours de 2 à 4 personnes, et 5 tours à 5 personnes.",
+		"Un parchemin rapporte 1 point par paire de moutons, de tuiles Whisky ou de bateaux, ou 1 point par tête de bétail, broch, ferme ou phare, selon son dessin.",
+		"Tuiles Score qui comparent les clans : 5 points au premier, 2 au deuxième. À égalité en tête, chacun marque 5 et personne ne marque 2. À égalité au deuxième rang, chacun marque 2. Il faut posséder au moins un élément compté.",
+		"Égalité en fin de partie : le plus de pièces d'or l'emporte."
+	]
+}

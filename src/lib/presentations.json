@@ -3681,5 +3681,439 @@
 				"teinte": "noir"
 			}
 		}
+	},
+	"century-la-route-des-epices": {
+		"titre": "Quelle caravane fait fortune ?",
+		"champs": {
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"cubes": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"place": {
+				"icone": "joueurs",
+				"teinte": "violet"
+			}
+		}
+	},
+	"le-havre": {
+		"titre": "Qui a fait fortune sur les quais ?",
+		"champs": {
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"bateaux": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"bonus": {
+				"icone": "plus",
+				"teinte": "vert"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"emprunts": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"queendomino": {
+		"titre": "Quel royaume plaira à la Reine ?",
+		"champs": {
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"ble": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"foret": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"lac": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"prairie": {
+				"icone": "mouton",
+				"teinte": "turquoise"
+			},
+			"marais": {
+				"icone": "goutte",
+				"teinte": "brun"
+			},
+			"montagne": {
+				"icone": "montagne",
+				"teinte": "noir"
+			},
+			"ville": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"bat-domaines": {
+				"icone": "zone",
+				"teinte": "rouge"
+			},
+			"bat-tours": {
+				"icone": "tour",
+				"teinte": "gris"
+			},
+			"bat-chevaliers": {
+				"icone": "epee",
+				"teinte": "noir"
+			},
+			"bat-points": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"plus-grand": {
+				"icone": "grille",
+				"teinte": "gris"
+			}
+		}
+	},
+	"isle-of-skye": {
+		"titre": "Qui régnera sur l'île ?",
+		"champs": {
+			"tuiles": {
+				"icone": "tablette",
+				"teinte": "vert"
+			},
+			"parchemins-ouverts": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"parchemins-fermes": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"l-ile-des-chats": {
+		"titre": "Quel bateau sauve le plus de chats ?",
+		"champs": {
+			"rats": {
+				"icone": "moins",
+				"teinte": "gris"
+			},
+			"pieces": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"familles-3": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"familles-4": {
+				"icone": "patte",
+				"teinte": "bleu"
+			},
+			"familles-5": {
+				"icone": "patte",
+				"teinte": "vert"
+			},
+			"familles-6": {
+				"icone": "patte",
+				"teinte": "rouge"
+			},
+			"familles-7": {
+				"icone": "patte",
+				"teinte": "violet"
+			},
+			"chats-en-plus": {
+				"icone": "plus",
+				"teinte": "violet"
+			},
+			"tresors": {
+				"icone": "perle",
+				"teinte": "jaune"
+			},
+			"traditions": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"publiques": {
+				"icone": "livreouvert",
+				"teinte": "turquoise"
+			},
+			"poissons": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"kingdomino-origins": {
+		"titre": "Quelle tribu vit le mieux ?",
+		"champs": {
+			"desert": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"steppe": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"lac": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"jungle": {
+				"icone": "arbre",
+				"teinte": "turquoise"
+			},
+			"carriere": {
+				"icone": "montagne",
+				"teinte": "brun"
+			},
+			"totem-mammouth": {
+				"icone": "patte",
+				"teinte": "vert"
+			},
+			"totem-poisson": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"totem-champignon": {
+				"icone": "plante",
+				"teinte": "turquoise"
+			},
+			"totem-silex": {
+				"icone": "triangle",
+				"teinte": "brun"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "orange"
+			},
+			"chasseur": {
+				"icone": "patte",
+				"teinte": "brun"
+			},
+			"pecheuse": {
+				"icone": "poisson",
+				"teinte": "turquoise"
+			},
+			"cueilleuse": {
+				"icone": "plante",
+				"teinte": "rouge"
+			},
+			"sculptrice": {
+				"icone": "triangle",
+				"teinte": "gris"
+			},
+			"peintre": {
+				"icone": "pinceau",
+				"teinte": "violet"
+			},
+			"dame-feu": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"shaman": {
+				"icone": "masque",
+				"teinte": "rose"
+			},
+			"guerriers": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"empire-feu": {
+				"icone": "maison",
+				"teinte": "violet"
+			},
+			"homo-habilis": {
+				"icone": "grille",
+				"teinte": "orange"
+			},
+			"plus-grand": {
+				"icone": "zone",
+				"teinte": "gris"
+			},
+			"feux": {
+				"icone": "feu",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"seti": {
+		"titre": "Qui a percé le secret des étoiles ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeaufin",
+				"teinte": "turquoise"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "jaune"
+			},
+			"especes": {
+				"icone": "soucoupe",
+				"teinte": "violet"
+			},
+			"tech-pv": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"tech-series": {
+				"icone": "robot",
+				"teinte": "orange"
+			},
+			"missions-pv": {
+				"icone": "medaille",
+				"teinte": "vert"
+			},
+			"missions-series": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"revenus-pv": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"revenus-series": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"autres-pv": {
+				"icone": "medaille",
+				"teinte": "rose"
+			},
+			"autres-series": {
+				"icone": "adn",
+				"teinte": "rose"
+			}
+		}
+	},
+	"finspan": {
+		"titre": "Quel océan grouille de vie ?",
+		"champs": {
+			"semaine-1": {
+				"icone": "de1",
+				"teinte": "turquoise"
+			},
+			"semaine-2": {
+				"icone": "de2",
+				"teinte": "turquoise"
+			},
+			"semaine-3": {
+				"icone": "de3",
+				"teinte": "turquoise"
+			},
+			"fin": {
+				"icone": "drapeaufin",
+				"teinte": "jaune"
+			},
+			"poissons": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"oeufs": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"juveniles": {
+				"icone": "goutte",
+				"teinte": "vert"
+			},
+			"bancs": {
+				"icone": "vague",
+				"teinte": "rose"
+			},
+			"consommes": {
+				"icone": "viande",
+				"teinte": "brun"
+			},
+			"main": {
+				"icone": "main",
+				"teinte": "gris"
+			}
+		}
+	},
+	"clank": {
+		"titre": "Qui échappe au Dragon les poches pleines ?",
+		"champs": {
+			"destin": {
+				"icone": "drapeaufin",
+				"teinte": "rouge"
+			},
+			"artefact": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"autres-artefacts": {
+				"icone": "vase",
+				"teinte": "brun"
+			},
+			"jetons": {
+				"icone": "cle",
+				"teinte": "bleu"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "vert"
+			}
+		}
+	},
+	"tzolk-in": {
+		"titre": "Qui a gagné la faveur des dieux ?",
+		"champs": {
+			"piste": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"mais": {
+				"icone": "epi",
+				"teinte": "jaune"
+			},
+			"bois": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"pierre": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"cranes": {
+				"icone": "crane",
+				"teinte": "turquoise"
+			},
+			"monuments": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			}
+		}
 	}
 }
