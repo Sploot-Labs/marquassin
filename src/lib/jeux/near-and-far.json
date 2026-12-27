@@ -273,7 +273,7 @@
 			"id": "points-reputation",
 			"libelle": "Points de réputation",
 			"valeur": {
-				"somme": [
+				"difference": [
 					{
 						"paliers": {
 							"valeur": "reputation",
@@ -305,7 +305,9 @@
 							]
 						}
 					},
-					"interne-malus"
+					{
+						"oppose": "interne-malus"
+					}
 				]
 			}
 		}
