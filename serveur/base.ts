@@ -125,6 +125,24 @@ export const ETAPES = [
 		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE, joueur TEXT NOT NULL, mien TEXT NOT NULL,
 		PRIMARY KEY (compte, joueur)
 	) STRICT;
+	`,
+	/* Un joueur de groupe désigne aussi une personne : une fiche appartient à un compte ou à un groupe. */
+	`
+	CREATE TABLE fiches_6 (
+		joueur TEXT PRIMARY KEY, compte TEXT REFERENCES comptes ON DELETE CASCADE,
+		groupe TEXT REFERENCES groupes ON DELETE CASCADE,
+		personne TEXT NOT NULL REFERENCES personnes ON DELETE CASCADE, CHECK ((compte IS NULL) <> (groupe IS NULL))
+	) STRICT;
+	INSERT INTO fiches_6 SELECT joueur, compte, NULL, personne FROM fiches ORDER BY rowid;
+	DROP TABLE fiches;
+	ALTER TABLE fiches_6 RENAME TO fiches;
+	CREATE INDEX fiches_personne ON fiches (personne);
+	CREATE INDEX fiches_compte ON fiches (compte);
+	CREATE INDEX fiches_groupe ON fiches (groupe);
+	INSERT OR IGNORE INTO presences
+		SELECT d.id, d.portee, json_extract(j.value, '$.id')
+		FROM documents d, json_each(d.contenu, '$.participants') p, json_each(p.value, '$.joueurs') j
+		WHERE d.type = 'partie' AND d.supprime = 0 AND d.portee LIKE 'groupe:%' AND json_extract(p.value, '$.retire') IS NOT 1;
 	`
 ];
 

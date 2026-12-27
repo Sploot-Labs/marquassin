@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { app, messages } from '#lib/etat/app.svelte.ts';
-	import { estRecue } from '#lib/etat/liens.ts';
+	import { cartes, estRecue } from '#lib/etat/liens.ts';
 	import { nomFichier, nomPartage, nouveauJoueur, telecharger } from '#lib/etat/outils.ts';
 	import {
 		changerNote,
@@ -36,7 +36,7 @@
 	const individuel = $derived(f.mode === 'individuel');
 	/** La partie d'un proche : on la corrige, il décide du reste. */
 	const recue = $derived(estRecue(partie));
-	const presents = $derived(new Set(partie.participants.flatMap((p) => [p.id, ...p.joueurs.map((j) => app.liens?.alias[j.id] ?? j.id)])));
+	const presents = $derived(new Set(partie.participants.flatMap((p) => [app.liens?.alias[p.id] ?? p.id, ...p.joueurs.map((j) => app.liens?.alias[j.id] ?? j.id)])));
 	const absents = $derived(connus.filter((j) => !presents.has(j.id)));
 
 	$effect(() => {
@@ -44,10 +44,7 @@
 			.depot()
 			.then((d) => d.lister('joueur'))
 			.then((l) => {
-				const g = partie.partage;
-				connus = l.filter((j) =>
-					g.type !== 'groupe' || (j.partage.type === 'groupe' && j.partage.id === g.id)
-				);
+				connus = cartes(l);
 			});
 	});
 

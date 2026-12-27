@@ -2,7 +2,8 @@
 	import { onMount } from 'svelte';
 	import { app, ecouterDocuments, messages, type Liens } from '#lib/etat/app.svelte.ts';
 	import { apparence, copier, COULEURS, ecrireDate, nomPartage, NOMS_SYMBOLES, SYMBOLES } from '#lib/etat/outils.ts';
-	import { lireBilans, listerParties } from '#lib/etat/liens.ts';
+	import { cartes, cleCouple, doublon, lireBilans, listerParties, reunir } from '#lib/etat/liens.ts';
+	import { direErreur } from '#lib/etat/api.ts';
 	import { nouvelId } from '#lib/moteur/partie.ts';
 	import { bilanDe, reunirBilans, type Bilan } from '#lib/moteur/stats.ts';
 	import { ecrireNombre, enumerer } from '#lib/moteur/textes.ts';
@@ -30,22 +31,48 @@
 		parties = p;
 		joueurs = j.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 	};
+	const liste = $derived(joueurs && cartes(joueurs));
+	/** Couples dont on a dit que ce sont deux personnes, retenus sur cet appareil. */
+	let refus = $state.raw<string[]>([]);
+	const double = $derived(app.liens && liste ? doublon(liste, refus) : null);
+	let erreurDouble = $state('');
+	let occupe = $state(false);
+	const ouEst = (j: Joueur) => (j.partage.type === 'groupe' ? `le ${nomPartage(j.partage).replace(/^Groupe/, 'groupe')}` : 'votre liste');
+	async function repondreDouble(memes: boolean) {
+		if (!double || occupe) return;
+		occupe = true;
+		erreurDouble = '';
+		const [a, b] = double;
+		try {
+			if (memes) {
+				await reunir(a, b);
+				messages.dire(`${a.nom} n'a plus qu'une carte.`);
+			} else {
+				refus = [...refus, cleCouple(a, b)];
+				await (await app.depot()).regler('distincts', refus);
+			}
+		} catch (e) {
+			erreurDouble = direErreur(e);
+		} finally {
+			occupe = false;
+		}
+	}
 	const bilans = $derived(
 		new Map(
 			(joueurs ?? []).map((j) => {
 				const ids = new Set([j.id]);
 				const recu = recus[j.id];
-				/* Le serveur a compté les parties des comptes ; restent celles de l'appareil et des groupes. */
-				return [j.id, recu ? reunirBilans([recu, bilanDe(parties.filter((p) => p.partage.type !== 'compte'), ids)]) : bilanDe(parties, ids)];
+				/* Le serveur a compté les parties des comptes ; restent celles de l'appareil. */
+				return [j.id, recu ? reunirBilans([recu, bilanDe(parties.filter((p) => p.partage.type === 'appareil'), ids)]) : bilanDe(parties, ids)];
 			})
 		)
 	);
 	function etatPartage(j: Joueur): string {
 		const f = app.liens?.fiches[j.id];
-		if (j.partage.type === 'groupe') return nomPartage(j.partage);
 		if (app.liens?.moi === j.id) return "C'est vous";
-		if (f?.compte) return 'Relié à son compte';
-		return f?.avec.length ? `Partagé avec ${enumerer(f.avec)}` : '';
+		if (app.liens?.proches.some((p) => p.id === f?.compte)) return 'Relié à son compte';
+		if (f?.avec.length) return `Partagé avec ${enumerer(f.avec)}`;
+		return j.partage.type === 'groupe' ? nomPartage(j.partage) : '';
 	}
 	$effect(() => {
 		/* Un nouveau lien change les chiffres. */
@@ -54,6 +81,7 @@
 		void charger().catch(console.error);
 	});
 	onMount(() => {
+		void app.depot().then(async (d) => (refus = (await d.reglage<string[]>('distincts')) ?? []));
 		return ecouterDocuments((t) => (t === 'joueur' || t === 'partie') && void charger());
 	});
 	function ouvrir(j: Joueur | null) {
@@ -97,11 +125,22 @@
 			<button class="btn principal" type="button" onclick={() => { demande = d; reponse = true; }}>Répondre à {d.de}</button>
 		</div>
 	{/each}
+	{#if double}
+		<section class="papier pile serre" aria-labelledby="double">
+			<h2 id="double">{double[0].nom} a deux cartes</h2>
+			<p>Une dans {ouEst(double[0])}, une dans {ouEst(double[1])}. Si c'est la même personne, ses parties et ses statistiques seront réunies. Vous pourrez séparer les cartes.</p>
+			{#if erreurDouble}<p class="erreur" role="alert">{erreurDouble}</p>{/if}
+			<div class="rang">
+				<button class="btn principal" type="button" aria-disabled={occupe} onclick={() => repondreDouble(true)}>C'est la même personne</button>
+				<button class="btn" type="button" onclick={() => repondreDouble(false)}>Ce sont deux personnes</button>
+			</div>
+		</section>
+	{/if}
 	{#if joueurs?.length === 0}
 		<p>Aucun joueur enregistré. Ajoutez les habitués de votre table, ils seront proposés à chaque partie.</p>
 	{/if}
 	<ul class="liste">
-		{#each joueurs ?? [] as j (j.id)}
+		{#each liste ?? [] as j (j.id)}
 			{const b = $derived(bilans.get(j.id))}
 			<li>
 				<button class="carte" type="button" data-couleur={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => ouvrir(j)}>
@@ -130,6 +169,7 @@
 
 <Dialogue titre={edition?.joueur ? `Modifier ${edition.joueur.nom}` : 'Nouveau joueur'} bind:ouvert>
 	{#if edition}
+		{#if edition.joueur}{#key edition.joueur.id}<Relier joueur={edition.joueur} joueurs={joueurs ?? []} fini={() => (ouvert = false)} />{/key}{/if}
 		<form class="pile" onsubmit={garder} novalidate>
 			<div class="carte apercu" data-couleur={edition.couleur}>
 				<span class="filigrane"><Icone nom={edition.symbole} taille={7} /></span>
@@ -181,7 +221,6 @@
 					</ul>
 				</section>
 			{/if}
-			{#key edition.joueur.id}<Relier joueur={edition.joueur} joueurs={joueurs ?? []} />{/key}
 		{/if}
 	{/if}
 </Dialogue>

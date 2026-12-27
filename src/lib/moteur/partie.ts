@@ -320,3 +320,19 @@ export function suivant(partie: Partie, seuilAtteint = false): Suite {
 		return { type: 'aller', participant: premier, manche: 'F' };
 	return { type: 'terminer' };
 }
+
+/** Remplace les joueurs d'une autre liste par les miens, avec mes prénoms. Pour lire, jamais pour enregistrer. */
+export function traduire(p: Partie, alias: Record<string, string>, noms: ReadonlyMap<string, string>): Partie {
+	if (!p.participants.some((x) => x.joueurs.some((j) => alias[j.id]))) return p;
+	return {
+		...p,
+		participants: p.participants.map((x) => {
+			const joueurs = x.joueurs.map((j) => {
+				const mien = alias[j.id];
+				return mien ? { id: mien, nom: noms.get(mien) ?? j.nom } : j;
+			});
+			const seul = x.joueurs.length === 1 && x.nom === x.joueurs[0]!.nom;
+			return { ...x, joueurs, nom: seul ? joueurs[0]!.nom : x.nom };
+		})
+	};
+}

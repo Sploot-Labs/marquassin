@@ -204,8 +204,10 @@ test('exporter puis importer sur un autre appareil, et CSV', async ({ page, brow
 	const autre = await browser.newContext({ baseURL: test.info().project.use.baseURL });
 	const p2 = await autre.newPage();
 	await p2.goto('reglages/');
+	await expect(p2.getByLabel('Importer un export')).toBeEnabled();
 	await p2.getByLabel('Importer un export').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{}') });
 	await expect(p2.getByText("Ce fichier ne vient pas de Marquassin")).toBeVisible();
+	await expect(p2.getByLabel('Importer un export')).toBeEnabled();
 	await p2.getByLabel('Importer un export').setInputFiles(fichier);
 	await expect(p2.getByText('3 éléments en plus')).toBeVisible();
 	await p2.goto('');

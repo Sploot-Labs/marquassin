@@ -7,6 +7,7 @@ import { createHash, randomBytes, randomInt } from 'node:crypto';
 import type { SQLInputValue } from 'node:sqlite';
 import { objet } from '../src/lib/moteur/lecture.ts';
 import { bilanDe, type Bilan } from '../src/lib/moteur/stats.ts';
+import { traduire } from '../src/lib/moteur/partie.ts';
 import type { Joueur, Partie } from '../src/lib/moteur/types.ts';
 import type { Requete } from './api.ts';
 import { Refus } from './refus.ts';
@@ -39,6 +40,9 @@ const JOUR = 86_400_000;
 const PROCHES_MAX = 100;
 const FICHES_MAX = 500;
 const DEJA = 'Ce joueur est déjà relié à un autre compte.';
+/** Vrai si le compte `c` peut ouvrir la partie de la présence `p`, ou l'a retirée de son historique. */
+const visible = (c: string) => `(p.auteur = ${c} OR p.auteur IN (SELECT 'groupe:' || groupe FROM membres WHERE compte = ${c})
+	OR EXISTS (SELECT 1 FROM vues v WHERE v.compte = ${c} AND v.partie = p.partie))`;
 /** Vrai si les comptes `x` et `y`, des expressions SQL, sont reliés. */
 const relies = (x: string, y: string) => `EXISTS (SELECT 1 FROM proches WHERE a = min(${x}, ${y}) AND b = max(${x}, ${y}))`;
 
@@ -85,12 +89,17 @@ export function creerLiens(o: Outils) {
 
 	/* Personnes et fiches */
 
-	function joueurDe(c: string, id: unknown): Joueur {
-		const l = un<{ contenu: string }>(
-			"SELECT contenu FROM documents WHERE type = 'joueur' AND id = ? AND portee = ? AND supprime = 0",
+	const membre = (g: string, c: string) => Boolean(un('SELECT 1 FROM membres WHERE groupe = ? AND compte = ?', g, c));
+	/** Un joueur vivant de sa liste ou d'un de ses groupes. */
+	const lireJoueur = (c: string, id: unknown) =>
+		un<{ contenu: string; portee: string }>(
+			`SELECT contenu, portee FROM documents WHERE type = 'joueur' AND id = ?1 AND supprime = 0
+			 AND (portee = 'compte:' || ?2 OR portee IN (SELECT 'groupe:' || groupe FROM membres WHERE compte = ?2))`,
 			String(id),
-			`compte:${c}`
+			c
 		);
+	function joueurDe(c: string, id: unknown): Joueur {
+		const l = lireJoueur(c, id);
 		if (!l) throw new Refus(400, "Ce joueur n'est pas encore dans votre compte. Synchronisez, puis réessayez.");
 		return JSON.parse(l.contenu) as Joueur;
 	}
@@ -98,9 +107,14 @@ export function creerLiens(o: Outils) {
 		un<Personne>('SELECT p.* FROM personnes p JOIN fiches f ON f.personne = p.id WHERE f.joueur = ?', joueur);
 	const personneDuCompte = (c: string) => un<Personne>('SELECT * FROM personnes WHERE compte = ?', c);
 	function noterFiche(c: string, joueur: string, personne: string) {
+		const portee = lireJoueur(c, joueur)!.portee;
+		if (portee.startsWith('groupe:')) {
+			faire('INSERT INTO fiches VALUES (?, NULL, ?, ?)', joueur, portee.slice(7), personne);
+			return;
+		}
 		if (un<{ n: number }>('SELECT count(*) AS n FROM fiches WHERE compte = ?', c)!.n >= FICHES_MAX)
 			throw new Refus(400, 'Vous partagez déjà beaucoup de joueurs. Arrêtez un partage pour en ajouter un.');
-		faire('INSERT INTO fiches VALUES (?, ?, ?)', joueur, c, personne);
+		faire('INSERT INTO fiches VALUES (?, ?, NULL, ?)', joueur, c, personne);
 	}
 	/** La personne que désigne un joueur, créée au besoin. */
 	function designer(c: string, joueur: string): Personne {
@@ -129,14 +143,17 @@ export function creerLiens(o: Outils) {
 		if (deja) reunir(p, deja);
 		else noterFiche(c, joueur, p.id);
 	}
-	/** Le joueur vivant qui représente ce compte dans sa propre liste. */
-	const moiDans = (c: string) =>
-		un<{ joueur: string }>(
-			`SELECT f.joueur FROM fiches f JOIN personnes p ON p.id = f.personne AND p.compte = f.compte
+	/** Mes joueurs vivants qui désignent quelqu'un. Pour une même personne, le premier est sa carte : ma liste avant les groupes. */
+	const cartes = (c: string) =>
+		tous<{ joueur: string; personne: string; compte: string | null }>(
+			`SELECT f.joueur, f.personne, q.compte FROM fiches f JOIN personnes q ON q.id = f.personne
 			 JOIN documents d ON d.type = 'joueur' AND d.id = f.joueur AND d.supprime = 0
-			 WHERE f.compte = ? ORDER BY f.rowid LIMIT 1`,
+			 WHERE f.compte = ?1 OR f.groupe IN (SELECT groupe FROM membres WHERE compte = ?1)
+			 ORDER BY f.compte IS NULL, f.rowid`,
 			c
-		)?.joueur ?? null;
+		);
+	/** La carte qui représente ce compte. */
+	const moiDans = (c: string) => cartes(c).find((x) => x.compte === c)?.joueur ?? null;
 	function etreMoi(c: string, joueur: unknown): Personne {
 		const p = personneDuCompte(c);
 		if (p && moiDans(c)) return p;
@@ -173,7 +190,7 @@ export function creerLiens(o: Outils) {
 			tous<{ compte: string }>(
 				`SELECT DISTINCT q.compte FROM presences p JOIN fiches f ON f.joueur = p.joueur JOIN personnes q ON q.id = f.personne
 				 WHERE p.partie = ?1 AND q.compte IS NOT NULL AND q.compte <> ?2 AND ${relies('q.compte', '?2')}
-				 AND (f.compte = ?2 OR ${relies('f.compte', '?2')})`,
+				 AND (f.compte = ?2 OR ${relies('f.compte', '?2')} OR f.groupe IN (SELECT groupe FROM membres WHERE compte = ?2))`,
 				partie,
 				auteur
 			).map((x) => x.compte)
@@ -195,16 +212,32 @@ export function creerLiens(o: Outils) {
 		}
 	}
 	/** À appeler après chaque écriture d'une partie. */
-	function partieChangee(partie: string) {
+	function partieChangee(partie: string, compte?: string) {
 		faire('DELETE FROM presences WHERE partie = ?', partie);
 		faire(
 			`INSERT OR IGNORE INTO presences
-			 SELECT d.id, substr(d.portee, 8), json_extract(j.value, '$.id')
+			 SELECT d.id, CASE WHEN d.portee LIKE 'compte:%' THEN substr(d.portee, 8) ELSE d.portee END, json_extract(j.value, '$.id')
 			 FROM documents d, json_each(d.contenu, '$.participants') p, json_each(p.value, '$.joueurs') j
-			 WHERE d.type = 'partie' AND d.id = ? AND d.supprime = 0 AND d.portee LIKE 'compte:%' AND json_extract(p.value, '$.retire') IS NOT 1`,
+			 WHERE d.type = 'partie' AND d.id = ? AND d.supprime = 0 AND json_extract(p.value, '$.retire') IS NOT 1`,
 			partie
 		);
+		if (compte)
+			for (const { joueur, auteur } of tous<{ joueur: string; auteur: string }>('SELECT joueur, auteur FROM presences WHERE partie = ?', partie))
+				if (auteur.startsWith('groupe:')) copier(compte, auteur.slice(7), joueur);
 		distribuer(partie, true);
+	}
+	/** Fait entrer un joueur dans un groupe, sans en faire quelqu'un d'autre : les deux désignent la même personne. */
+	function copier(c: string, groupe: string, joueur: string) {
+		const l = lireJoueur(c, joueur);
+		if (!l || !membre(groupe, c) || l.portee === `groupe:${groupe}`) return;
+		if (!personneDe(joueur) && un<{ n: number }>('SELECT count(*) AS n FROM fiches WHERE compte = ?', c)!.n >= FICHES_MAX) return;
+		const p = designer(c, joueur);
+		if (un("SELECT 1 FROM fiches f JOIN documents d ON d.type = 'joueur' AND d.id = f.joueur AND d.supprime = 0 WHERE f.groupe = ? AND f.personne = ?", groupe, p.id)) return;
+		const { nom, couleur, symbole } = JSON.parse(l.contenu) as Joueur;
+		const t = maintenant();
+		const copie: Joueur = { id: nouvelId(), nom, couleur, symbole, partage: { type: 'groupe', id: groupe }, creeLe: t, modifieLe: t };
+		faire("INSERT INTO documents VALUES ('joueur', ?, ?, ?, ?, 0, ?)", copie.id, `groupe:${groupe}`, c, JSON.stringify(copie), o.suivante());
+		faire('INSERT INTO fiches VALUES (?, NULL, ?, ?)', copie.id, groupe, p.id);
 	}
 	/** Après un nouveau lien, les parties passées trouvent leur place. */
 	function redistribuer(personnes: string[]) {
@@ -244,10 +277,45 @@ export function creerLiens(o: Outils) {
 
 	const retenir = (c: string, x: string, mien: string) => faire('INSERT OR REPLACE INTO souvenirs VALUES (?, ?, ?)', c, x, mien);
 
+	/** Le joueur a changé de liste, ou de groupe. */
+	function deplacer(joueur: string, portee: string) {
+		const [type, id] = portee.split(':') as [string, string];
+		faire('UPDATE fiches SET compte = ?, groupe = ? WHERE joueur = ?', type === 'compte' ? id : null, type === 'groupe' ? id : null, joueur);
+	}
+	/** Supprimer une carte en trop n'arrête pas le partage : une autre désigne encore cette personne. */
+	function joueurSupprime(c: string, joueur: string) {
+		const p = personneDe(joueur);
+		if (p && !cartes(c).some((x) => x.personne === p.id)) arreter(c, joueur);
+	}
+	/** Ce joueur ne désigne plus la même personne que les autres. */
+	function detacher(c: string, joueur: string) {
+		joueurDe(c, joueur);
+		const f = un<{ compte: string | null }>('SELECT compte FROM fiches WHERE joueur = ?', joueur);
+		if (!f) return;
+		const p = personneDe(joueur)!;
+		if (!f.compte && p.compte && p.compte !== c) throw new Refus(403, 'Ce joueur est relié à un compte : seule cette personne peut le séparer.');
+		faire('DELETE FROM fiches WHERE joueur = ?', joueur);
+		nettoyerPersonnes();
+		for (const { partie } of tous<{ partie: string }>('SELECT partie FROM presences WHERE joueur = ?', joueur)) distribuer(partie, false);
+	}
+	/** Dans un groupe, ceux qui ont dit « C'est moi » sont reliés entre eux. */
+	function relierGroupes(c: string) {
+		for (const { compte } of tous<{ compte: string }>(
+			`SELECT DISTINCT q.compte FROM fiches f JOIN personnes p ON p.id = f.personne AND p.compte = ?1
+			 JOIN membres m ON m.groupe = f.groupe AND m.compte = ?1
+			 JOIN fiches g ON g.groupe = f.groupe JOIN personnes q ON q.id = g.personne AND q.compte <> ?1
+			 JOIN membres n ON n.groupe = f.groupe AND n.compte = q.compte`,
+			c
+		))
+			relierComptes(c, compte);
+	}
+	const personnesProches = (c: string) =>
+		tous<{ id: string }>(`SELECT id FROM personnes WHERE compte = ?1 OR (compte IS NOT NULL AND ${relies('compte', '?1')})`, c).map((p) => p.id);
 	function arreter(c: string, joueur: string) {
 		const p = personneDe(joueur);
-		if (!p || !un('SELECT 1 FROM fiches WHERE joueur = ? AND compte = ?', joueur, c) || p.compte === c) return;
-		const touches = new Set([c, ...tous<{ compte: string }>('SELECT compte FROM fiches WHERE personne = ?', p.id).map((x) => x.compte)]);
+		const f = un<{ compte: string | null; groupe: string | null }>('SELECT compte, groupe FROM fiches WHERE joueur = ?', joueur);
+		if (!p || !f || p.compte === c || !(f.compte === c || (f.groupe && membre(f.groupe, c)))) return;
+		const touches = new Set([c, ...tous<{ compte: string }>('SELECT compte FROM fiches WHERE personne = ? AND compte IS NOT NULL', p.id).map((x) => x.compte)]);
 		if (p.compte) touches.add(p.compte);
 		const avant = [...touches].map((x) => [x, alias(x)] as const);
 		if (p.compte) {
@@ -311,30 +379,29 @@ export function creerLiens(o: Outils) {
 
 	/* État rendu à chaque synchronisation */
 
-	/** Les joueurs des autres listes, vus dans mes parties, vers les miens. */
-	const alias = (c: string): Record<string, string> =>
-		Object.fromEntries([
-			...tous<{ x: string; mien: string }>(
-				`SELECT s.joueur AS x, s.mien FROM souvenirs s
-				 JOIN documents d ON d.type = 'joueur' AND d.id = s.mien AND d.supprime = 0 WHERE s.compte = ?`,
-				c
-			),
-			...tous<{ x: string; mien: string }>(
-				`SELECT f.joueur AS x, min(m.joueur) AS mien FROM fiches f
-				 JOIN fiches m ON m.personne = f.personne AND m.compte = ?1 AND m.joueur <> f.joueur
-				 JOIN documents d ON d.type = 'joueur' AND d.id = m.joueur AND d.supprime = 0
-				 WHERE f.compte <> ?1 AND EXISTS (
-					SELECT 1 FROM presences p WHERE p.joueur = f.joueur
-					AND (p.auteur = ?1 OR EXISTS (SELECT 1 FROM vues v WHERE v.compte = ?1 AND v.partie = p.partie)))
-				 GROUP BY f.joueur`,
-				c
-			)
-		].map((l) => [l.x, l.mien]));
+	/** Tout joueur qui désigne quelqu'un de ma liste, vers sa carte : mes doublons réunis, et ceux des autres listes vus dans mes parties. */
+	function alias(c: string): Record<string, string> {
+		const miens = cartes(c);
+		const carte = new Map<string, string>();
+		for (const x of miens) if (!carte.has(x.personne)) carte.set(x.personne, x.joueur);
+		const connus = new Map(miens.map((x) => [x.joueur, carte.get(x.personne)!]));
+		const l: Record<string, string> = {};
+		for (const s of tous<{ joueur: string; mien: string }>('SELECT joueur, mien FROM souvenirs WHERE compte = ?', c))
+			if (!connus.has(s.joueur) && lireJoueur(c, s.mien)) l[s.joueur] = connus.get(s.mien) ?? s.mien;
+		for (const f of tous<{ joueur: string; personne: string }>(
+			`SELECT f.joueur, f.personne FROM fiches f
+			 WHERE f.personne IN (SELECT value FROM json_each(?2)) AND EXISTS (SELECT 1 FROM presences p WHERE p.joueur = f.joueur AND ${visible('?1')})`,
+			c,
+			JSON.stringify([...carte.keys()])
+		))
+			l[f.joueur] = carte.get(f.personne)!;
+		for (const [x, mien] of connus)
+			if (x === mien) delete l[x];
+			else l[x] = mien;
+		return l;
+	}
 	function etat(c: string) {
-		const fiches = tous<{ joueur: string; personne: string; compte: string | null }>(
-			'SELECT f.joueur, f.personne, p.compte FROM fiches f JOIN personnes p ON p.id = f.personne WHERE f.compte = ?',
-			c
-		);
+		const fiches = cartes(c);
 		return {
 			identifiant: identifiant(c),
 			moi: moiDans(c),
@@ -349,7 +416,8 @@ export function creerLiens(o: Outils) {
 						compte: f.compte,
 						/* Avec qui ce joueur sans compte est partagé. */
 						avec: f.compte ? [] : tous<{ nom: string }>(
-							'SELECT DISTINCT c.nom FROM fiches f JOIN comptes c ON c.id = f.compte WHERE f.personne = ? AND f.compte <> ? ORDER BY c.nom',
+							`SELECT DISTINCT c.nom FROM fiches f JOIN comptes c ON c.id = f.compte WHERE f.personne = ?1 AND f.compte <> ?2
+							 AND EXISTS (SELECT 1 FROM fiches m WHERE m.personne = ?1 AND m.compte = ?2) ORDER BY c.nom`,
 							f.personne, c
 						).map((x) => x.nom)
 					}
@@ -364,15 +432,31 @@ export function creerLiens(o: Outils) {
 		};
 	}
 
+	/** Dans les parties d'un groupe, une personne n'a qu'un nom : celui de son joueur dans ce groupe. */
+	function unifier(groupe: string, parties: Partie[]): Partie[] {
+		const l = tous<{ joueur: string; personne: string; contenu: string | null }>(
+			`SELECT f.joueur, f.personne, d.contenu FROM fiches f
+			 LEFT JOIN documents d ON d.type = 'joueur' AND d.id = f.joueur AND d.portee = ?1 AND d.supprime = 0
+			 WHERE f.personne IN (SELECT g.personne FROM presences p JOIN fiches g ON g.joueur = p.joueur WHERE p.auteur = ?1)
+			 ORDER BY d.contenu IS NULL, f.rowid`,
+			`groupe:${groupe}`
+		);
+		const garde = new Map<string, string>();
+		const noms = new Map<string, string>();
+		const vers: Record<string, string> = {};
+		for (const x of l) {
+			if (!garde.has(x.personne)) garde.set(x.personne, x.joueur);
+			const g = garde.get(x.personne)!;
+			if (g !== x.joueur) vers[x.joueur] = g;
+			else if (x.contenu) noms.set(g, (JSON.parse(x.contenu) as Joueur).nom);
+		}
+		return parties.map((p) => traduire(p, vers, noms));
+	}
+
 	/** Le bilan de chacun de mes joueurs reliés ou partagés, ou qui l'ont été. */
 	function bilans(c: string): Record<string, Bilan> {
-		const fiches = new Map(
-			tous<{ joueur: string; personne: string; compte: string | null }>(
-				'SELECT f.joueur, f.personne, p.compte FROM fiches f JOIN personnes p ON p.id = f.personne WHERE f.compte = ?',
-				c
-			).map((f) => [f.joueur, f])
-		);
 		const noms = alias(c);
+		const fiches = new Map(cartes(c).filter((f) => !noms[f.joueur]).map((f) => [f.joueur, f]));
 		const lues = (sql: string, ...p: string[]) => tous<{ id: string; contenu: string }>(sql, ...p).map((x) => [x.id, x.contenu] as const);
 		const l: Record<string, Bilan> = {};
 		for (const mien of new Set([...fiches.keys(), ...Object.values(noms)])) {
@@ -382,18 +466,21 @@ export function creerLiens(o: Outils) {
 			const parties = new Map(
 				lues(
 					`SELECT DISTINCT d.id, d.contenu FROM presences p JOIN documents d ON d.type = 'partie' AND d.id = p.partie AND d.supprime = 0
-					 WHERE p.joueur IN (SELECT value FROM json_each(?1))
-					 AND (p.auteur = ?2 OR EXISTS (SELECT 1 FROM vues v WHERE v.compte = ?2 AND v.partie = p.partie))`,
+					 WHERE p.joueur IN (SELECT value FROM json_each(?1)) AND ${visible('?2')}`,
 					JSON.stringify([...ids]),
 					c
 				)
 			);
-			if (f && (!f.compte || f.compte === c || proche(f.compte, c))) {
+			/* Un joueur connu du seul groupe s'en tient aux parties que l'on peut ouvrir. */
+			const partage = f && (f.compte ? f.compte === c || proche(f.compte, c) : un('SELECT 1 FROM fiches WHERE compte = ? AND personne = ?', c, f.personne));
+			if (f && partage) {
 				for (const x of tous<{ joueur: string }>('SELECT joueur FROM fiches WHERE personne = ?', f.personne)) ids.add(x.joueur);
 				for (const [id, contenu] of lues(
 					`SELECT DISTINCT d.id, d.contenu FROM fiches f JOIN presences p ON p.joueur = f.joueur
 					 JOIN documents d ON d.type = 'partie' AND d.id = p.partie AND d.supprime = 0
-					 WHERE f.personne = ? AND (f.compte = p.auteur OR ${relies('f.compte', 'p.auteur')})`,
+					 WHERE f.personne = ? AND (f.compte = p.auteur OR ${relies('f.compte', 'p.auteur')} OR p.auteur = 'groupe:' || f.groupe
+					 OR EXISTS (SELECT 1 FROM membres m WHERE (m.groupe = f.groupe AND m.compte = p.auteur)
+						OR ('groupe:' || m.groupe = p.auteur AND m.compte = f.compte)))`,
 					f.personne
 				))
 					parties.set(id, contenu);
@@ -420,8 +507,7 @@ export function creerLiens(o: Outils) {
 		const p = parCode
 			? un<Proposition>('SELECT * FROM propositions WHERE empreinte = ? AND expire_le > ?', empreinte(o.nettoyer(texteDe(corps, 'code'))), maintenant())
 			: un<Proposition>('SELECT * FROM propositions WHERE id = ? AND vers = ? AND ignoree = 0 AND expire_le > ?', texteDe(corps, 'id'), c, maintenant());
-		const present = (id: string) => un("SELECT 1 FROM documents WHERE type = 'joueur' AND id = ? AND portee = ? AND supprime = 0", id, `compte:${p?.de}`);
-		if (!p || (p.cible && !present(p.cible))) throw new Refus(404, 'Cette invitation a déjà servi ou a expiré. Demandez-en une nouvelle.');
+		if (!p || (p.cible && !lireJoueur(p.de, p.cible))) throw new Refus(404, 'Cette invitation a déjà servi ou a expiré. Demandez-en une nouvelle.');
 		if (p.de === c) throw new Refus(400, "C'est votre propre invitation. Envoyez le lien à la personne à relier.");
 		return p;
 	}
@@ -451,9 +537,7 @@ export function creerLiens(o: Outils) {
 			const { nom, couleur, symbole } = joueurDe(p.de, id);
 			return { id, nom, couleur, symbole };
 		};
-		const vivants = (JSON.parse(p.joueurs) as string[]).filter((id) =>
-			un("SELECT 1 FROM documents WHERE type = 'joueur' AND id = ? AND portee = ? AND supprime = 0", id, `compte:${p.de}`)
-		);
+		const vivants = (JSON.parse(p.joueurs) as string[]).filter((id) => lireJoueur(p.de, id));
 		return {
 			de: nomDe(p.de),
 			/* Le nom sous lequel cette personne figure dans la liste de l'autre. */
@@ -523,7 +607,8 @@ export function creerLiens(o: Outils) {
 					etreMoi(c, d.moi);
 					const moi = moiDans(c);
 					if (cible === moi || joueurs.includes(moi!)) throw new Refus(400, 'Ce joueur, c\'est vous. Choisissez-en un autre.');
-					if (personneDe(cible)?.compte) throw new Refus(409, 'Ce joueur est déjà relié à un compte.');
+					const sien = personneDe(cible)?.compte;
+					if (sien && proche(c, sien)) throw new Refus(409, 'Ce joueur est déjà relié à son compte.');
 					joueurDe(c, cible);
 					for (const j of joueurs) partageable(c, j);
 					if (d.identifiant === undefined) {
@@ -573,7 +658,55 @@ export function creerLiens(o: Outils) {
 				return etat(c);
 			}
 		],
+		[
+			'POST',
+			/^\/liens\/moi$/,
+			(r, c) => {
+				const joueur = texteDe(r.corps, 'joueur');
+				return o.transaction(() => {
+					const deja = personneDe(joueur);
+					if (deja?.compte && deja.compte !== c) throw new Refus(409, DEJA);
+					const p = personneDuCompte(c);
+					if (p) attacher(c, joueur, p);
+					else faire('UPDATE personnes SET compte = ? WHERE id = ?', c, designer(c, joueur).id);
+					nettoyerPersonnes();
+					relierGroupes(c);
+					redistribuer(personnesProches(c));
+					return etat(c);
+				});
+			}
+		],
+		[
+			'POST',
+			/^\/liens\/reunir$/,
+			(r, c) => {
+				const [a, b] = [texteDe(r.corps, 'joueur'), texteDe(r.corps, 'avec')];
+				return o.transaction(() => {
+					const x = designer(c, a);
+					const y = designer(c, b);
+					if (x.compte && y.compte && x.compte !== y.compte) throw new Refus(409, 'Ces deux joueurs ont chacun leur compte : ce sont deux personnes.');
+					const p = reunir(x, y);
+					if (p.compte === c) relierGroupes(c);
+					redistribuer(p.compte === c ? personnesProches(c) : [p.id]);
+					return etat(c);
+				});
+			}
+		],
+		['POST', /^\/liens\/separer$/, (r, c) => o.transaction(() => (detacher(c, texteDe(r.corps, 'joueur')), etat(c)))],
+		[
+			'POST',
+			/^\/liens\/groupe$/,
+			(r, c) => {
+				const groupe = texteDe(r.corps, 'groupe');
+				if (!membre(groupe, c)) throw new Refus(404, "Ce groupe n'existe pas, ou vous n'en faites pas partie.");
+				return o.transaction(() => {
+					joueurDe(c, texteDe(r.corps, 'joueur'));
+					copier(c, groupe, texteDe(r.corps, 'joueur'));
+					return etat(c);
+				});
+			}
+		],
 		['DELETE', /^\/liens\/joueurs\/([\w-]{1,64})$/, (_, c, [j]) => o.transaction(() => (arreter(c, j!), etat(c)))]
 	];
-	return { privees, etat, recues, partieChangee, peutCorriger, masquer, lacher, arreter, leguer };
+	return { privees, etat, recues, partieChangee, peutCorriger, masquer, lacher, deplacer, joueurSupprime, leguer, unifier };
 }

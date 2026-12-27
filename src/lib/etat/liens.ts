@@ -1,4 +1,5 @@
 import type { Bilan } from '../moteur/stats.ts';
+import { traduire } from '../moteur/partie.ts';
 import type { Joueur, Partie } from '../moteur/types.ts';
 import { appeler } from './api.ts';
 import { app, type Liens } from './app.svelte.ts';
@@ -7,21 +8,6 @@ import { synchro } from './synchro.svelte.ts';
 /** La partie vient du compte de quelqu'un d'autre. */
 export const estRecue = (p: Partie): boolean => p.partage.type === 'compte' && p.partage.id !== app.compte?.id;
 
-/** Remplace les joueurs d'une autre liste par les miens, avec mes prénoms. Pour lire, jamais pour enregistrer. */
-export function traduire(p: Partie, alias: Record<string, string>, noms: ReadonlyMap<string, string>): Partie {
-	if (!p.participants.some((x) => x.joueurs.some((j) => alias[j.id]))) return p;
-	return {
-		...p,
-		participants: p.participants.map((x) => {
-			const joueurs = x.joueurs.map((j) => {
-				const mien = alias[j.id];
-				return mien ? { id: mien, nom: noms.get(mien) ?? j.nom } : j;
-			});
-			const seul = x.joueurs.length === 1 && x.nom === x.joueurs[0]!.nom;
-			return { ...x, joueurs, nom: seul ? joueurs[0]!.nom : x.nom };
-		})
-	};
-}
 export async function listerParties(): Promise<Partie[]> {
 	const depot = await app.depot();
 	const parties = await depot.lister('partie');
@@ -56,4 +42,20 @@ export async function garderLiens(l: Liens) {
 	await app.regler('liens', l);
 	await synchro.lancer();
 }
+/** Une carte par personne : les doublons réunis ne se montrent plus. */
+export const cartes = (l: Joueur[]): Joueur[] => l.filter((j) => !app.liens?.alias[j.id]);
+/** Le premier couple de cartes au même nom qui pourrait être une seule personne. */
+export function doublon(l: Joueur[], refus: readonly string[]): [Joueur, Joueur] | null {
+	const compte = (j: Joueur) => app.liens?.fiches[j.id]?.compte;
+	for (const [i, a] of l.entries())
+		for (const b of l.slice(i + 1))
+			if (memeNom(a.nom, b.nom) && !(compte(a) && compte(b)) && !refus.includes(cleCouple(a, b))) return [a, b];
+	return null;
+}
+export const cleCouple = (a: Joueur, b: Joueur) => [a.id, b.id].sort().join(' ');
+export async function reunir(a: Joueur, b: Joueur) {
+	await mettreAuCompte([a, b]);
+	await garderLiens(await appeler<Liens>('POST', '/liens/reunir', { joueur: a.id, avec: b.id }));
+}
+
 export const memeNom = (a: string, b: string) => a.localeCompare(b, 'fr', { sensitivity: 'base' }) === 0;

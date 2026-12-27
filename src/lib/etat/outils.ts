@@ -1,7 +1,7 @@
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { app, messages } from './app.svelte.ts';
-import { rejouer } from '../moteur/partie.ts';
+import { rejouer, traduire } from '../moteur/partie.ts';
 import type { Feuille, Joueur, Partage, Partie } from '../moteur/types.ts';
 import { chargerJeu } from '../jeux/index.ts';
 import { SYMBOLES } from '../composants/Icone.svelte';
@@ -71,7 +71,6 @@ export async function rejouerPartie(partie: Partie) {
 	/* Depuis la partie d'un proche, la nouvelle est la mienne, avec mes joueurs. */
 	let base = partie;
 	if (app.compte && partie.partage.type === 'compte' && partie.partage.id !== app.compte.id) {
-		const { traduire } = await import('./liens.ts');
 		const noms = new Map((await (await app.depot()).lister('joueur')).map((j) => [j.id, j.nom]));
 		base = { ...traduire(partie, app.liens?.alias ?? {}, noms), partage: { type: 'compte', id: app.compte.id } };
 	}
