@@ -1,0 +1,153 @@
+{
+	"format": 1,
+	"id": "bonsai",
+	"version": 1,
+	"nom": "Bonsai",
+	"motsCles": [
+		"bonsai",
+		"bonsaï",
+		"arbre",
+		"japon",
+		"tuiles",
+		"battiato",
+		"borzi",
+		"chiacchiera",
+		"dv games",
+		"dv giochi",
+		"gigamic",
+		"ravensburger"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place la plus tardive dans l'ordre du tour",
+			"valeur": "position",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "feuilles",
+			"libelle": "Tuiles Feuilles",
+			"unite": "une tuile Feuilles",
+			"aide": "Nombre de tuiles posées : 3 points chacune. Le Bois et la réserve ne rapportent rien",
+			"section": "Tuiles du bonsaï",
+			"type": "compteur",
+			"min": 0,
+			"max": 52
+		},
+		{
+			"id": "fleurs",
+			"libelle": "Points des Fleurs",
+			"aide": "1 point par côté de Fleur qui ne touche aucune autre tuile, de 0 à 5 par Fleur. Notez le total",
+			"section": "Tuiles du bonsaï",
+			"type": "nombre",
+			"min": 0,
+			"max": 130
+		},
+		{
+			"id": "fruits",
+			"libelle": "Tuiles Fruit",
+			"unite": "une tuile Fruit",
+			"aide": "Nombre de tuiles posées : 7 points chacune",
+			"section": "Tuiles du bonsaï",
+			"type": "compteur",
+			"min": 0,
+			"max": 26
+		},
+		{
+			"id": "parchemins",
+			"libelle": "Cartes Parchemin",
+			"aide": "Total des cartes. 1 point par tuile Bois (bourgeon compris) ou Feuilles, 2 par Fleur, Fruit, carte Croissance, Apprenti ou Maître, selon l'image",
+			"section": "Bonus",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Tuiles Objectif",
+			"aide": "Total des points inscrits sur vos tuiles revendiquées, une au plus par couleur",
+			"section": "Bonus",
+			"type": "nombre",
+			"min": 0,
+			"max": 52
+		},
+		{
+			"id": "position",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "À partir du premier joueur. Le plus tardif gagne. Ne change pas le total",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1er"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-feuilles",
+			"libelle": "Points des Feuilles",
+			"valeur": {
+				"produit": [
+					"feuilles",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-fruits",
+			"libelle": "Points des Fruits",
+			"valeur": {
+				"produit": [
+					"fruits",
+					7
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-feuilles",
+			"fleurs",
+			"points-fruits",
+			"parchemins",
+			"objectifs"
+		]
+	},
+	"source": {
+		"titre": "Bonsaï, livret français, DV Games et Gigamic, 2023",
+		"url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=453",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 6, cartes et objectifs page 12, solo pages 7 à 9. Plafond des cartes Parchemin choisi large. L'édition française de Ravensburger n'a pas été lue."
+	},
+	"remarques": [
+		"Égalité au total : parmi les ex aequo, la personne qui jouait le plus tard dans l'ordre du tour l'emporte.",
+		"Les tuiles restées en réserve ne rapportent rien.",
+		"En solo, il faut atteindre le total du niveau choisi (80, 100, 120 ou 140) et remplir les objectifs demandés par le livret : l'application ne le vérifie pas."
+	]
+}

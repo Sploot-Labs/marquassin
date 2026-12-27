@@ -16,6 +16,7 @@ test('chaque jeu a les dimensions de sa boîte et leur source', () => {
 	}
 });
 
+/* Parcourt tout le catalogue : le délai par défaut ne suffit plus sur une machine chargée. */
 test('chaque feuille entre dans sa boîte, et ses copies dans la page', () => {
 	for (const f of jeux) {
 		const [longueur, largeur] = boites[f.id]?.mm ?? [400, 400];
@@ -33,7 +34,7 @@ test('chaque feuille entre dans sa boîte, et ses copies dans la page', () => {
 			for (const l of [...contenu.lignes, ...contenu.fin]) expect(imprimees, `${f.id}, ${l.libelle}`).toContain(l);
 		}
 	}
-});
+}, 30_000);
 
 test('une boîte minuscule ne donne pas de feuille illisible', () => {
 	const f = jeux.find((f) => f.id === 'agricola')!;

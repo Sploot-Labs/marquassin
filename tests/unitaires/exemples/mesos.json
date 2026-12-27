@@ -1,0 +1,118 @@
+[
+	{
+		"nom": "livret page 7, Yaniv à 68 points ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Yaniv": {
+				"0": {
+					"prestige": 19,
+					"batisseurs": 4,
+					"inventeurs": 5,
+					"inventions": 4,
+					"artistes": 0,
+					"batiments": 25
+				}
+			},
+			"Adversaire": {
+				"0": {
+					"prestige": 27,
+					"batisseurs": 6,
+					"inventeurs": 2,
+					"inventions": 2,
+					"artistes": 3,
+					"batiments": 9
+				}
+			}
+		},
+		"totaux": {
+			"Yaniv": 68,
+			"Adversaire": 56
+		},
+		"gagnants": [
+			"Yaniv"
+		]
+	},
+	{
+		"nom": "inventé : prestige négatif, artistes impairs, égalité départagée à la nourriture",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"prestige": -6,
+					"batisseurs": 5,
+					"inventeurs": 3,
+					"inventions": 3,
+					"artistes": 5,
+					"batiments": 12,
+					"nourriture": 1
+				}
+			},
+			"B": {
+				"0": {
+					"prestige": 20,
+					"batisseurs": 0,
+					"inventeurs": 0,
+					"inventions": 0,
+					"artistes": 2,
+					"batiments": 10,
+					"nourriture": 4
+				}
+			},
+			"C": {
+				"0": {
+					"prestige": 15,
+					"batisseurs": 3,
+					"inventeurs": 4,
+					"inventions": 2,
+					"artistes": 1,
+					"batiments": 0,
+					"nourriture": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40,
+			"C": 26
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"prestige": 18,
+					"batisseurs": 2,
+					"inventeurs": 1,
+					"inventions": 1,
+					"artistes": 4,
+					"batiments": 4,
+					"nourriture": 2
+				}
+			},
+			"B": {
+				"0": {
+					"prestige": 30,
+					"batisseurs": 7,
+					"inventeurs": 4,
+					"inventions": 2,
+					"artistes": 0,
+					"batiments": 0,
+					"nourriture": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 45,
+			"B": 45
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -883,6 +883,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "blue-lagoon",
+		"nom": "Blue Lagoon",
+		"symbole": "ile",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"polynésie",
+			"archipel",
+			"îles",
+			"lagon",
+			"colons",
+			"villages",
+			"statuettes",
+			"reiner knizia",
+			"tomek larek",
+			"blue orange"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 2
+	},
+	{
 		"id": "bomb-busters",
 		"nom": "Bomb Busters",
 		"symbole": "bombe",
@@ -920,6 +945,33 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "bonsai",
+		"nom": "Bonsai",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"bonsai",
+			"bonsaï",
+			"arbre",
+			"japon",
+			"tuiles",
+			"battiato",
+			"borzi",
+			"chiacchiera",
+			"dv games",
+			"dv giochi",
+			"gigamic",
+			"ravensburger"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -2359,6 +2411,35 @@ export const catalogue: EntreeCatalogue[] = [
 			"el camino de las culturas",
 			"epochen",
 			"lauf der kulturen"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "scholars-of-the-south-tigris",
+		"nom": "Érudits du Tigre du Sud",
+		"symbole": "parchemin",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"scholars of the south tigris",
+			"scholars",
+			"érudits",
+			"tigre du sud",
+			"south tigris",
+			"bagdad",
+			"calife",
+			"parchemins",
+			"traducteurs",
+			"maison de la sagesse",
+			"garphill",
+			"pixie games",
+			"shem phillips",
+			"macdonald"
 		],
 		"joueurs": {
 			"min": 2,
@@ -4256,6 +4337,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "caesars-empire",
+		"nom": "L'Empire de César",
+		"symbole": "laurier",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"caesar's empire",
+			"caesars empire",
+			"astérix",
+			"rome",
+			"routes",
+			"villes",
+			"richesses",
+			"matthieu podevin",
+			"synapses games",
+			"holy grail games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "l-ile-des-chats",
 		"nom": "L'Île des Chats",
 		"symbole": "ile",
@@ -5281,6 +5387,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "mesos",
+		"nom": "Mesos",
+		"symbole": "feu",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"cranio",
+			"gigamic",
+			"luciani",
+			"kahana",
+			"préhistoire",
+			"mésolithique",
+			"tribu",
+			"cartes",
+			"prestige"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -6494,6 +6624,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "rebirth",
+		"nom": "Rebirth",
+		"symbole": "feuille",
+		"ambiance": "prairie",
+		"motsCles": [
+			"knizia",
+			"reiner knizia",
+			"mighty boards",
+			"lucky duck games",
+			"écosse",
+			"irlande",
+			"château",
+			"cathédrale",
+			"clan",
+			"tuiles"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "red-rising",
 		"nom": "Red Rising",
 		"symbole": "planete",
@@ -6970,6 +7125,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 3,
 			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "skara-brae",
+		"nom": "Skara Brae",
+		"symbole": "maison",
+		"ambiance": "prairie",
+		"motsCles": [
+			"skara",
+			"brae",
+			"néolithique",
+			"orcades",
+			"écosse",
+			"colons",
+			"détritus",
+			"midden",
+			"garphill",
+			"pixie games",
+			"renegade",
+			"shem phillips"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -8063,6 +8245,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "undergrove",
+		"nom": "Undergrove",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"undergrove",
+			"champignons",
+			"foret",
+			"racines",
+			"arbres",
+			"sapin",
+			"carbone",
+			"hargrave",
+			"wootton",
+			"alderac",
+			"aeg"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "underwater-cities",
 		"nom": "Underwater Cities",
 		"symbole": "vague",
@@ -8196,6 +8404,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "wayfarers-of-the-south-tigris",
+		"nom": "Voyageurs du Tigre du Sud",
+		"symbole": "boussole",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"wayfarers of the south tigris",
+			"wayfarers",
+			"voyageurs",
+			"tigre du sud",
+			"south tigris",
+			"bagdad",
+			"caravane",
+			"astronomie",
+			"garphill",
+			"pixie games",
+			"shem phillips",
+			"macdonald"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "vraiment-tres-fute",
 		"nom": "Vraiment très futé !",
 		"symbole": "de",
@@ -8209,6 +8444,30 @@ export const catalogue: EntreeCatalogue[] = [
 			"wolfgang warsch",
 			"roll and write",
 			"renard"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "windmill-valley",
+		"nom": "Windmill Valley",
+		"symbole": "roue",
+		"ambiance": "prairie",
+		"motsCles": [
+			"windmill valley",
+			"moulin",
+			"tulipes",
+			"pays-bas",
+			"fleurs",
+			"roues",
+			"dani garcia",
+			"board&dice",
+			"pixie games"
 		],
 		"joueurs": {
 			"min": 1,

@@ -3458,5 +3458,97 @@
 		"sur": true,
 		"source": "https://boardgamegeek.com/boardgameversion/464987",
 		"note": "BoardGameGeek donne 14,6 x 10,7 x 2,2 pouces pour l'édition française et espagnole. 1jour-1jeu donne 14,65 x 10,39 x 2,20 pouces, soit 8 mm de moins en largeur. Les proportions de l'image de face vont dans le sens de 272 mm."
+	},
+	"blue-lagoon": {
+		"mm": [
+			265,
+			265,
+			70
+		],
+		"sur": true,
+		"source": "https://www.1jour-1jeu.com/jeu-de-plateau/2018-blue-lagoon",
+		"note": "26,5 x 26,5 x 7,0 cm selon la fiche 1jour-1jeu ; source unique."
+	},
+	"bonsai": {
+		"mm": [
+			250,
+			250,
+			60
+		],
+		"sur": true,
+		"source": "https://boardgamegeek.com/boardgame/366994/bonsai",
+		"note": "Interface publique de BoardGameGeek, édition française Gigamic de 2023 : 9,84 x 9,84 x 2,36 pouces, convertis."
+	},
+	"caesars-empire": {
+		"mm": null,
+		"sur": false,
+		"source": "https://www.1jour-1jeu.com/jeu-de-plateau/2021-lempire-de-cesar",
+		"note": "Aucune dimension sur la fiche consultée. Boîte carrée d'après l'image de face."
+	},
+	"mesos": {
+		"mm": [
+			260,
+			260,
+			55
+		],
+		"sur": true,
+		"source": "https://www.gigamic.com/jeux-de-strategie/1242-mesos-3421277414715.html",
+		"note": "Dimensions données par Gigamic pour l'édition française : H260 x L260 x P55 mm."
+	},
+	"rebirth": {
+		"mm": [
+			270,
+			270,
+			75
+		],
+		"sur": false,
+		"source": "https://boardgamegeek.com/boardgameversion/781420",
+		"note": "Édition française, 10,63 x 10,63 x 2,95 pouces selon BoardGameGeek, converti. Source unique."
+	},
+	"scholars-of-the-south-tigris": {
+		"mm": [
+			297,
+			297,
+			71
+		],
+		"sur": false,
+		"source": "https://www.ludum.fr/gestion-optimisation/erudits-du-tigre-du-sud-4814",
+		"note": "Édition française selon le vendeur Ludum (29,7 x 7,1 x 29,7 cm), non mesurée. Le vendeur Esprit Jeu annonce 23 x 23 x 7 cm."
+	},
+	"skara-brae": {
+		"mm": [
+			230,
+			230,
+			67
+		],
+		"sur": false,
+		"source": "https://boardgamegeek.com/boardgameversion/741577/french-edition",
+		"note": "Édition française selon BoardGameGeek (9,055 x 9,055 x 2,638 pouces), source unique, non mesurée."
+	},
+	"undergrove": {
+		"mm": null,
+		"sur": false,
+		"source": "https://api.geekdo.com/api/geekitems?objecttype=version&objectid=643440",
+		"note": "Dimensions absentes pour l'édition anglaise courante. L'édition anglaise de luxe est donnée à 9,4 x 9,4 x 4 pouces."
+	},
+	"wayfarers-of-the-south-tigris": {
+		"mm": [
+			230,
+			230,
+			70
+		],
+		"sur": false,
+		"source": "https://www.espritjeu.com/voyageurs-du-tigre-du-sud.html",
+		"note": "Édition française selon le vendeur Esprit Jeu (23 x 23 x 7 cm), source unique, non mesurée."
+	},
+	"windmill-valley": {
+		"mm": [
+			297,
+			297,
+			71
+		],
+		"sur": true,
+		"source": "https://boardgamegeek.com/boardgameversion/690256",
+		"note": "Fiche de l'édition française sur BoardGameGeek, lue par l'interface publique : 11,7 x 11,7 x 2,8 pouces, convertis. Source unique."
 	}
 }

@@ -13265,5 +13265,487 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"blue-lagoon": {
+		"titre": "Quelle tribu peuplera l'archipel ?",
+		"champs": {
+			"iles": {
+				"icone": "ile",
+				"teinte": "vert"
+			},
+			"liaisons": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"majorites": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"coco": {
+				"icone": "ballon",
+				"teinte": "blanc"
+			},
+			"bambou": {
+				"icone": "plante",
+				"teinte": "jaune"
+			},
+			"eau": {
+				"icone": "goutte",
+				"teinte": "turquoise"
+			},
+			"pierres": {
+				"icone": "losange",
+				"teinte": "vert"
+			},
+			"statuettes": {
+				"icone": "masque",
+				"teinte": "rouge"
+			},
+			"pions": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
+	},
+	"bonsai": {
+		"titre": "Qui fait pousser le plus beau bonsaï ?",
+		"champs": {
+			"feuilles": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"fleurs": {
+				"icone": "plante",
+				"teinte": "rose"
+			},
+			"fruits": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"parchemins": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"objectifs": {
+				"icone": "medaille",
+				"teinte": "brun"
+			},
+			"position": {
+				"icone": "pion",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"caesars-empire": {
+		"titre": "Qui mènera toutes les routes à Rome ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "vert"
+			},
+			"villes": {
+				"icone": "temple",
+				"teinte": "rouge"
+			},
+			"rangee-1": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"rangee-2": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"rangee-3": {
+				"icone": "viande",
+				"teinte": "rose"
+			},
+			"rangee-4": {
+				"icone": "perle",
+				"teinte": "turquoise"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"routes": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"couleurs": {
+				"icone": "colonne",
+				"teinte": "gris"
+			}
+		}
+	},
+	"mesos": {
+		"titre": "Quelle tribu gagne le plus de prestige ?",
+		"champs": {
+			"prestige": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"batisseurs": {
+				"icone": "pelle",
+				"teinte": "brun"
+			},
+			"inventeurs": {
+				"icone": "roue",
+				"teinte": "turquoise"
+			},
+			"inventions": {
+				"icone": "anneau",
+				"teinte": "turquoise"
+			},
+			"artistes": {
+				"icone": "pinceau",
+				"teinte": "orange"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "violet"
+			},
+			"nourriture": {
+				"icone": "viande",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"rebirth": {
+		"titre": "Quel clan fait renaître sa terre ?",
+		"champs": {
+			"piste": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"villes": {
+				"icone": "maison",
+				"teinte": "turquoise"
+			},
+			"chateaux": {
+				"icone": "tour",
+				"teinte": "rose"
+			},
+			"missions": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"premier-chateau": {
+				"icone": "trefle",
+				"teinte": "blanc"
+			},
+			"stirling": {
+				"icone": "trefle",
+				"teinte": "vert"
+			},
+			"tara": {
+				"icone": "montagne",
+				"teinte": "vert"
+			}
+		}
+	},
+	"scholars-of-the-south-tigris": {
+		"titre": "Quel savoir éclairera Bagdad ?",
+		"champs": {
+			"des-couleur": {
+				"icone": "de5",
+				"teinte": "rouge"
+			},
+			"des-blancs": {
+				"icone": "de5",
+				"teinte": "blanc"
+			},
+			"traducteurs": {
+				"icone": "bulle",
+				"teinte": "brun"
+			},
+			"guilde-violette": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"guilde-orange": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"guilde-verte": {
+				"icone": "temple",
+				"teinte": "vert"
+			},
+			"calife-haut": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"calife-milieu": {
+				"icone": "couronne",
+				"teinte": "gris"
+			},
+			"piste-violette": {
+				"icone": "livre",
+				"teinte": "violet"
+			},
+			"piste-rouge": {
+				"icone": "livre",
+				"teinte": "rouge"
+			},
+			"piste-orange": {
+				"icone": "livre",
+				"teinte": "orange"
+			},
+			"piste-jaune": {
+				"icone": "livre",
+				"teinte": "jaune"
+			},
+			"piste-verte": {
+				"icone": "livre",
+				"teinte": "vert"
+			},
+			"piste-bleue": {
+				"icone": "livre",
+				"teinte": "bleu"
+			},
+			"parchemins": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"employes": {
+				"icone": "equipe",
+				"teinte": "turquoise"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "brun"
+			}
+		}
+	},
+	"skara-brae": {
+		"titre": "Quel village tiendra l'hiver ?",
+		"champs": {
+			"rivage": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"collines": {
+				"icone": "montagne",
+				"teinte": "vert"
+			},
+			"fourres": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"champs": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"amenagement": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"commerce": {
+				"icone": "pot",
+				"teinte": "violet"
+			},
+			"tuiles": {
+				"icone": "retour",
+				"teinte": "turquoise"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"nourriture": {
+				"icone": "viande",
+				"teinte": "rouge"
+			},
+			"couteaux": {
+				"icone": "triangle",
+				"teinte": "gris"
+			},
+			"detritus": {
+				"icone": "moins",
+				"teinte": "vert"
+			},
+			"curseur": {
+				"icone": "moins",
+				"teinte": "rouge"
+			},
+			"ordre": {
+				"icone": "pion",
+				"teinte": "blanc"
+			}
+		}
+	},
+	"undergrove": {
+		"titre": "Quelles racines ont porté leurs fruits ?",
+		"champs": {
+			"objectif-1": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"objectif-2": {
+				"icone": "carte",
+				"teinte": "turquoise"
+			},
+			"objectif-3": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"plant-1": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"plant-2": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"plant-3": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"plant-4": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"plant-5": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"plant-6": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"bonus": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "orange"
+			},
+			"arbres": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"carbone": {
+				"icone": "rond",
+				"teinte": "gris"
+			}
+		}
+	},
+	"wayfarers-of-the-south-tigris": {
+		"titre": "Qui rapportera la plus belle carte à Bagdad ?",
+		"champs": {
+			"cites": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"panoramas": {
+				"icone": "montagne",
+				"teinte": "vert"
+			},
+			"ports": {
+				"icone": "ancre",
+				"teinte": "turquoise"
+			},
+			"mers": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"espace": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"caravane": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"guilde-noire": {
+				"icone": "longuevue",
+				"teinte": "gris"
+			},
+			"guilde-jaune": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"guilde-bleue": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"windmill-valley": {
+		"titre": "Quelle ferme fleurira la vallée ?",
+		"champs": {
+			"piste": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"moulins": {
+				"icone": "roue",
+				"teinte": "brun"
+			},
+			"plantees": {
+				"icone": "plante",
+				"teinte": "rouge"
+			},
+			"reserve": {
+				"icone": "pot",
+				"teinte": "violet"
+			},
+			"batis": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"rangee1": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"rangee2": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"rangee3": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"rangee4": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"colonne1": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"colonne2": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"colonne3": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"colonne4": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"colonne5": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"colonne6": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			}
+		}
 	}
 }

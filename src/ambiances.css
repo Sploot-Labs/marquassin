@@ -5241,3 +5241,63 @@
 	--cadre: #8fd14a;
 	--vif: #8fd14a;
 }
+[data-jeu='blue-lagoon'][data-jeu='blue-lagoon'][data-jeu='blue-lagoon'] {
+	--ardoise: #0d3a52;
+	--ardoise-2: #254e63;
+	--cadre: #f6b545;
+	--vif: #f6b545;
+}
+[data-jeu='bonsai'][data-jeu='bonsai'][data-jeu='bonsai'] {
+	--ardoise: #12383f;
+	--ardoise-2: #2a4c52;
+	--cadre: #b5dc4a;
+	--vif: #b5dc4a;
+}
+[data-jeu='caesars-empire'][data-jeu='caesars-empire'][data-jeu='caesars-empire'] {
+	--ardoise: #4a1512;
+	--ardoise-2: #5c2c2a;
+	--cadre: #f5b02e;
+	--vif: #f5b02e;
+}
+[data-jeu='mesos'][data-jeu='mesos'][data-jeu='mesos'] {
+	--ardoise: #3a1522;
+	--ardoise-2: #4e2c38;
+	--cadre: #f5a02c;
+	--vif: #f5a02c;
+}
+[data-jeu='rebirth'][data-jeu='rebirth'][data-jeu='rebirth'] {
+	--ardoise: #0b3346;
+	--ardoise-2: #234759;
+	--cadre: #f28c28;
+	--vif: #f49e4a;
+}
+[data-jeu='scholars-of-the-south-tigris'][data-jeu='scholars-of-the-south-tigris'][data-jeu='scholars-of-the-south-tigris'] {
+	--ardoise: #332a12;
+	--ardoise-2: #473f2a;
+	--cadre: #d9a92e;
+	--vif: #d9a92e;
+}
+[data-jeu='skara-brae'][data-jeu='skara-brae'][data-jeu='skara-brae'] {
+	--ardoise: #3a251a;
+	--ardoise-2: #4e3b31;
+	--cadre: #e8a55f;
+	--vif: #e8a55f;
+}
+[data-jeu='undergrove'][data-jeu='undergrove'][data-jeu='undergrove'] {
+	--ardoise: #1d3324;
+	--ardoise-2: #34473a;
+	--cadre: #f0a04b;
+	--vif: #f0a04b;
+}
+[data-jeu='wayfarers-of-the-south-tigris'][data-jeu='wayfarers-of-the-south-tigris'][data-jeu='wayfarers-of-the-south-tigris'] {
+	--ardoise: #123a3c;
+	--ardoise-2: #2a4e50;
+	--cadre: #f0d35a;
+	--vif: #f0d35a;
+}
+[data-jeu='windmill-valley'][data-jeu='windmill-valley'][data-jeu='windmill-valley'] {
+	--ardoise: #12305c;
+	--ardoise-2: #2a456c;
+	--cadre: #ffc933;
+	--vif: #ffc933;
+}

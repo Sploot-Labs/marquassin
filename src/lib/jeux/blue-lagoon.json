@@ -1,0 +1,274 @@
+{
+	"format": 1,
+	"id": "blue-lagoon",
+	"version": 1,
+	"nom": "Blue Lagoon",
+	"motsCles": [
+		"polynésie",
+		"archipel",
+		"îles",
+		"lagon",
+		"colons",
+		"villages",
+		"statuettes",
+		"reiner knizia",
+		"tomek larek",
+		"blue orange"
+	],
+	"symbole": "ile",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 2,
+	"nomManche": "Phase",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Plus de pions à la fin",
+			"valeur": "pions",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "iles",
+			"libelle": "Îles occupées",
+			"unite": "une île",
+			"aide": "Îles où vous avez au moins un Colon ou un Village : 10 points pour 7 îles, 20 pour les 8, rien en dessous",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "liaisons",
+			"libelle": "Îles reliées",
+			"unite": "une île reliée",
+			"aide": "Îles touchées par votre meilleure chaîne continue de Colons et de Villages : 5 points par île",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "majorites",
+			"libelle": "Majorités",
+			"aide": "Total des îles où vous avez le plus de pièces : 6, 8 ou 10 points, inscrits au bord du plateau. À égalité, partagez les points et arrondissez vers le bas",
+			"type": "nombre",
+			"min": 0,
+			"max": 62
+		},
+		{
+			"id": "coco",
+			"libelle": "Noix de coco",
+			"unite": "une noix de coco",
+			"aide": "Nombre de pions, 0 compris : 5, 10 ou 20 points pour 2, 3 ou 4 et plus. Une ressource de chaque sorte : 10 points de plus, une fois",
+			"section": "Pions récoltés",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "bambou",
+			"libelle": "Bambou",
+			"unite": "un bambou",
+			"aide": "Nombre de pions, 0 compris : 5, 10 ou 20 points pour 2, 3 ou 4 et plus",
+			"section": "Pions récoltés",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "eau",
+			"libelle": "Eau",
+			"unite": "un pion eau",
+			"aide": "Nombre de pions, 0 compris : 5, 10 ou 20 points pour 2, 3 ou 4 et plus",
+			"section": "Pions récoltés",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "pierres",
+			"libelle": "Pierres précieuses",
+			"unite": "une pierre précieuse",
+			"aide": "Nombre de pions, 0 compris : 5, 10 ou 20 points pour 2, 3 ou 4 et plus",
+			"section": "Pions récoltés",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "statuettes",
+			"libelle": "Statuettes",
+			"unite": "une statuette",
+			"aide": "4 points par statuette",
+			"section": "Pions récoltés",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "pions",
+			"libelle": "Pions à la fin",
+			"aide": "Seulement en cas d'égalité : vos ressources et statuettes récoltées pendant la dernière phase, le plus l'emporte. Ne rapporte rien",
+			"section": "Départage",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 32
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-iles",
+			"libelle": "Points des 7 ou 8 îles",
+			"valeur": {
+				"table": {
+					"valeur": "iles",
+					"points": [
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						0,
+						10,
+						20
+					]
+				}
+			}
+		},
+		{
+			"id": "points-liaisons",
+			"libelle": "Points des liaisons",
+			"valeur": {
+				"produit": [
+					"liaisons",
+					5
+				]
+			}
+		},
+		{
+			"id": "points-identiques",
+			"libelle": "Ressources identiques",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "coco",
+							"points": [
+								0,
+								0,
+								5,
+								10,
+								20,
+								20,
+								20
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "bambou",
+							"points": [
+								0,
+								0,
+								5,
+								10,
+								20,
+								20,
+								20
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "eau",
+							"points": [
+								0,
+								0,
+								5,
+								10,
+								20,
+								20,
+								20
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "pierres",
+							"points": [
+								0,
+								0,
+								5,
+								10,
+								20,
+								20,
+								20
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-differentes",
+			"libelle": "Quatre ressources différentes",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"min": [
+								"coco",
+								"bambou",
+								"eau",
+								"pierres"
+							]
+						},
+						">=",
+						1
+					]
+				},
+				"alors": 10,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-statuettes",
+			"libelle": "Points des statuettes",
+			"valeur": {
+				"produit": [
+					"statuettes",
+					4
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-iles",
+			"points-liaisons",
+			"majorites",
+			"points-identiques",
+			"points-differentes",
+			"points-statuettes"
+		]
+	},
+	"source": {
+		"titre": "Règle Blue Lagoon, Blue Orange, 2018, livret multilingue, partie française",
+		"url": "https://blueorangegames.eu/wp-content/uploads/2018/09/BLUE-LAGOON_rules_ML.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 6 et 7, départage page 8. Valeurs des îles lues sur l'image du plateau, page 7 (total 62). L'arrondi vers le bas des majorités partagées est déduit de l'exemple du livret. Le départage est compris comme portant sur les pions de la dernière phase."
+	},
+	"remarques": [
+		"Phase 1 : Exploration. Phase 2 : Peuplement. Le même décompte se fait à la fin de chacune, et les deux scores s'ajoutent.",
+		"Pour une première partie, le livret conseille de ne jouer que l'Exploration : terminez alors la partie après la première phase.",
+		"Les pions récoltés retournent dans le sac entre les deux phases : comptez à chaque fois ceux de la phase en cours.",
+		"Égalité : le plus de ressources et de statuettes l'emporte, puis la victoire est partagée."
+	]
+}
