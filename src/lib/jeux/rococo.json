@@ -1,0 +1,359 @@
+{
+	"format": 1,
+	"id": "rococo",
+	"version": 1,
+	"nom": "Rococo",
+	"motsCles": [
+		"maîtres couturiers",
+		"rokoko",
+		"rococo deluxe",
+		"cramer",
+		"malz",
+		"eagle-gryphon",
+		"filosofia",
+		"couture",
+		"bal",
+		"louis xv"
+	],
+	"symbole": "couronne",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Louis d'or restants",
+			"valeur": "interne-reste",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points de prestige déjà gagnés",
+			"aide": "Piste de prestige relevée avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "or",
+			"libelle": "Louis d'or restants",
+			"aide": "1 point par tranche de 10. Le reste départage les égalités",
+			"section": "Bal et commis",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "commis",
+			"libelle": "Bonus de fin des commis",
+			"aide": "Cartes de niveau VI à couronne et fond bleu, à compter avant de déplacer des tenues. 0 sinon",
+			"section": "Bal et commis",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "faveur",
+			"libelle": "Faveur de la Reine",
+			"aide": "3 points pour qui possède le jeton à la fin",
+			"section": "Bal et commis",
+			"facultatif": true,
+			"type": "case",
+			"points": 3,
+			"exclusive": true
+		},
+		{
+			"id": "salles",
+			"libelle": "Majorités des 5 salles",
+			"aide": "Total des points affichés pour vos premières et deuxièmes places. À deux, la première place seulement",
+			"section": "Majorités",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "feux",
+			"libelle": "Majorité des feux d'artifice",
+			"aide": "À égalité, la décoration la plus chère l'emporte. Première : 6 points, ou 7 à quatre et cinq. Deuxième : 2 ou 3, rien à deux",
+			"section": "Majorités",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucune"
+				},
+				{
+					"valeur": 2,
+					"libelle": "Deuxième"
+				},
+				{
+					"valeur": 1,
+					"libelle": "Première"
+				}
+			]
+		},
+		{
+			"id": "statues",
+			"libelle": "Statues financées",
+			"unite": "une statue",
+			"aide": "Chacune rapporte 2 points par couleur différente de tenue",
+			"section": "Statues",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "tenues-bleues",
+			"libelle": "Tenues bleues",
+			"unite": "une tenue bleue",
+			"aide": "Sur le plateau, balcon compris. Inutile sans statue",
+			"section": "Statues",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "tenues-roses",
+			"libelle": "Tenues roses",
+			"unite": "une tenue rose",
+			"aide": "Sur le plateau, balcon compris. Inutile sans statue",
+			"section": "Statues",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "tenues-vertes",
+			"libelle": "Tenues vertes",
+			"unite": "une tenue verte",
+			"aide": "Sur le plateau, balcon compris. Inutile sans statue",
+			"section": "Statues",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "tenues-oranges",
+			"libelle": "Tenues orange",
+			"unite": "une tenue orange",
+			"aide": "Sur le plateau, balcon compris. Inutile sans statue",
+			"section": "Statues",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "tenues",
+			"libelle": "Points des tenues dans les salles",
+			"aide": "Total inscrit sur vos tenues restées dans les salles",
+			"section": "Jetons propriété",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "balcon",
+			"libelle": "Points des tenues au balcon",
+			"aide": "Valeur de chaque tenue multipliée par 2 ou 3 selon sa décoration. 0 sinon",
+			"section": "Jetons propriété",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "decorations",
+			"libelle": "Points des décorations",
+			"aide": "Total inscrit sous vos musiciens, statues et cases de cuisine",
+			"section": "Jetons propriété",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "toutes",
+			"libelle": "Bonus « Toutes les salles »",
+			"aide": "Points de votre case, si vous en occupez une",
+			"section": "Jetons propriété",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 8
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-or",
+			"libelle": "Points des Louis d'or",
+			"valeur": {
+				"quotient": [
+					"or",
+					10
+				]
+			}
+		},
+		{
+			"id": "interne-reste",
+			"libelle": "Louis d'or restants après conversion",
+			"valeur": {
+				"difference": [
+					"or",
+					{
+						"produit": [
+							10,
+							"points-or"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-feux",
+			"libelle": "Points des feux d'artifice",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						">=",
+						4
+					]
+				},
+				"alors": {
+					"table": {
+						"valeur": "feux",
+						"points": [
+							0,
+							7,
+							3
+						]
+					}
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"nombreJoueurs": true
+							},
+							"=",
+							3
+						]
+					},
+					"alors": {
+						"table": {
+							"valeur": "feux",
+							"points": [
+								0,
+								6,
+								2
+							]
+						}
+					},
+					"sinon": {
+						"table": {
+							"valeur": "feux",
+							"points": [
+								0,
+								6,
+								0
+							]
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "points-statues",
+			"libelle": "Points des statues",
+			"valeur": {
+				"produit": [
+					2,
+					{
+						"somme": [
+							{
+								"min": [
+									"statues",
+									{
+										"siVide": [
+											"tenues-bleues",
+											0
+										]
+									}
+								]
+							},
+							{
+								"min": [
+									"statues",
+									{
+										"siVide": [
+											"tenues-roses",
+											0
+										]
+									}
+								]
+							},
+							{
+								"min": [
+									"statues",
+									{
+										"siVide": [
+											"tenues-vertes",
+											0
+										]
+									}
+								]
+							},
+							{
+								"min": [
+									"statues",
+									{
+										"siVide": [
+											"tenues-oranges",
+											0
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-or",
+			"commis",
+			"faveur",
+			"salles",
+			"points-feux",
+			"points-statues",
+			"tenues",
+			"balcon",
+			"decorations",
+			"toutes"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Rococo, édition Deluxe, en français, Eagle-Gryphon Games",
+		"url": "https://cdn.1j1ju.com/medias/4f/7a/54-rococo-deluxe-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 11, bonus des commis pages 12 et 13. Même barème que l'édition de 2013, Maîtres Couturiers. Les 6 et 2 points des feux d'artifice jusqu'à trois sont déduits du texte et du plateau à quatre. Le mode solo et les extensions ne sont pas couverts."
+	},
+	"remarques": [
+		"Bonus de fin des commis : 2, 5, 8 ou 11 points dès 5, 7, 9 ou 11 cartes de personnel, 3 par paire de fil et dentelle défaussée, 3 par paire de tenues sur des cases d'invités principaux, 2 par paire d'une robe et d'un costume.",
+		"Salles à égalité : le plus de tenues sur les cases d'invités principaux, puis le musicien de la salle. Sinon chacun marque la première place et personne la deuxième.",
+		"Édition de 2013, Maîtres Couturiers : les tenues sont jaunes, rouges, bleues et vertes. Comptez les jaunes en orange et les rouges en rose, le résultat est le même. Les points gagnés en cours de partie sont vos jetons Prestige."
+	]
+}

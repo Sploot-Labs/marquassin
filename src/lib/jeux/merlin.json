@@ -1,0 +1,108 @@
+{
+	"format": 1,
+	"id": "merlin",
+	"version": 1,
+	"nom": "Merlin",
+	"motsCles": [
+		"feld",
+		"stefan feld",
+		"rieneck",
+		"michael rieneck",
+		"queen games",
+		"table ronde",
+		"roi arthur",
+		"chevaliers",
+		"excalibur",
+		"graal",
+		"dés"
+	],
+	"symbole": "couronne",
+	"ambiance": "table",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après le score du 6e round. Ajoutez 100 si vous avez votre tuile 100 points",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "pommes",
+			"libelle": "Pommes restantes",
+			"unite": "une Pomme",
+			"aide": "1 point par Pomme",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "batons",
+			"libelle": "Bâtons de Merlin restants",
+			"unite": "un Bâton de Merlin",
+			"aide": "2 points par Bâton",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "accessoires",
+			"libelle": "Boucliers, Drapeaux et Matériaux restants",
+			"aide": "Comptez-les tous ensemble sur votre Château : 1 point par tranche de 3",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 108
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-batons",
+			"libelle": "Points des Bâtons de Merlin",
+			"valeur": {
+				"produit": [
+					2,
+					"batons"
+				]
+			}
+		},
+		{
+			"id": "points-accessoires",
+			"libelle": "Points des Boucliers, Drapeaux et Matériaux",
+			"valeur": {
+				"quotient": [
+					"accessoires",
+					3
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"pommes",
+			"points-batons",
+			"points-accessoires"
+		]
+	},
+	"source": {
+		"titre": "Règle Merlin, Queen Games, 2017, livret français",
+		"url": "https://rules.queen-games.com/merlin_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret de l'éditeur, score pages 8 et 9, fin de partie page 10. Il ne chiffre aucun score complet : seul l'exemple des accessoires en vient, le reste des exemples est inventé."
+	},
+	"remarques": [
+		"Le score des rounds 2, 4 et 6 (Traîtres, Domaine, Influence, Serviteurs) se marque sur la piste pendant la partie, comme les cartes Quête.",
+		"Au 6e round, repoussez d'abord les Traîtres : les Boucliers dépensés ne comptent plus parmi les accessoires restants.",
+		"Égalité : la victoire est partagée."
+	]
+}

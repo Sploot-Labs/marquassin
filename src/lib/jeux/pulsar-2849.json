@@ -1,0 +1,222 @@
+{
+	"format": 1,
+	"id": "pulsar-2849",
+	"version": 1,
+	"nom": "Pulsar 2849",
+	"motsCles": [
+		"suchy",
+		"czech games edition",
+		"cge",
+		"iello",
+		"espace",
+		"dés",
+		"girodyne",
+		"planètes",
+		"stations",
+		"technologies"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Avance sur la piste d'Initiative",
+			"valeur": "initiative",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après la phase de Production de la 8e manche, avant le décompte final. Ajoutez 100 ou 200 selon votre marqueur",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "brevets",
+			"libelle": "Brevets violets",
+			"aide": "Points de fin de partie de vos Technologies violettes. Celles qui valent une station se comptent plus bas, avec les stations",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Tuiles Objectif",
+			"aide": "Total des trois tuiles : objectif rempli, puis bonus payés en cubes Ingénierie",
+			"type": "nombre",
+			"min": 0,
+			"max": 57
+		},
+		{
+			"id": "pulsars",
+			"libelle": "Pulsars sans Girodyne en rotation",
+			"unite": "un Pulsar",
+			"aide": "Vos Pulsars vides ou dont le Girodyne est encore en construction, 1 point chacun",
+			"section": "Restes",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "girodynes",
+			"libelle": "Girodynes non terminés",
+			"unite": "un Girodyne",
+			"aide": "En construction ou encore devant vous, 1 point chacun. Pas ceux en rotation",
+			"section": "Restes",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "cubes",
+			"libelle": "Cubes Ingénierie restants",
+			"unite": "un cube",
+			"aide": "Après avoir payé les bonus d'objectif. 1 point par paire",
+			"section": "Restes",
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "initiative",
+			"libelle": "Points de la piste d'Initiative",
+			"aide": "1re place 7, 2e place 4, 3e place 2 (0 à trois). À deux, additionnez les places de vos deux marqueurs",
+			"section": "Initiative et stations",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				},
+				{
+					"valeur": 7,
+					"libelle": "7"
+				},
+				{
+					"valeur": 9,
+					"libelle": "9"
+				},
+				{
+					"valeur": 11,
+					"libelle": "11"
+				}
+			]
+		},
+		{
+			"id": "stations",
+			"libelle": "Stations",
+			"unite": "une station",
+			"aide": "Vos stations dans les Systèmes Planétaires, plus les tuiles et Technologies qui comptent comme une station",
+			"section": "Initiative et stations",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-cubes",
+			"libelle": "Points des cubes",
+			"valeur": {
+				"quotient": [
+					"cubes",
+					2
+				]
+			}
+		},
+		{
+			"id": "points-stations",
+			"libelle": "Points des stations",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": {
+								"min": [
+									"stations",
+									13
+								]
+							},
+							"points": [
+								0,
+								0,
+								2,
+								4,
+								6,
+								9,
+								12,
+								16,
+								20,
+								25,
+								30,
+								36,
+								42,
+								50
+							]
+						}
+					},
+					{
+						"produit": [
+							3,
+							{
+								"max": [
+									0,
+									{
+										"difference": [
+											"stations",
+											13
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"brevets",
+			"objectifs",
+			"pulsars",
+			"girodynes",
+			"points-cubes",
+			"initiative",
+			"points-stations"
+		]
+	},
+	"source": {
+		"titre": "Règle Pulsar 2849, Czech Games Edition et Iello, livret français",
+		"url": "https://cdn.1j1ju.com/medias/94/54/4b-pulsar-2849-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 17, objectifs page 18, partie à deux page 19. Le barème des stations est lu sur l'image de l'Aide de Jeu. Le Guide des Technologies n'a pas été lu : les points des brevets violets se calculent à la main."
+	},
+	"remarques": [
+		"Un Pulsar dont le Girodyne est en construction rapporte 1 point, et ce Girodyne 1 point aussi.",
+		"Deux objectifs qui demandent des Girodynes en rotation ne peuvent pas utiliser les mêmes Girodynes.",
+		"Égalité : la personne la plus en avance sur la piste d'Initiative l'emporte."
+	]
+}

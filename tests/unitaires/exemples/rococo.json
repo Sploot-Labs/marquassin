@@ -1,0 +1,218 @@
+[
+	{
+		"nom": "livret page 11 : statues de Mike (8 + 4), seul élément chiffré, tout le reste mis à 0 par nous, adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Mike": {
+				"0": {
+					"piste": 0,
+					"or": 0,
+					"commis": 0,
+					"salles": 0,
+					"feux": 0,
+					"statues": 2,
+					"tenues": 0,
+					"balcon": 0,
+					"decorations": 0,
+					"tenues-bleues": 2,
+					"tenues-roses": 1,
+					"tenues-vertes": 3,
+					"tenues-oranges": 1
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"piste": 0,
+					"or": 10,
+					"commis": 0,
+					"salles": 0,
+					"feux": 0,
+					"statues": 0,
+					"tenues": 0,
+					"balcon": 0,
+					"decorations": 0
+				}
+			}
+		},
+		"totaux": {
+			"Mike": 12,
+			"Adversaire inventé": 1
+		},
+		"gagnants": [
+			"Mike"
+		]
+	},
+	{
+		"nom": "livret de 2013, page 7 : exemples partiels réunis, le reste à 0, couleurs transposées, totaux calculés par nous",
+		"manches": 1,
+		"saisies": {
+			"Mathilde": {
+				"0": {
+					"piste": 0,
+					"or": 0,
+					"commis": 0,
+					"salles": 3,
+					"feux": 0,
+					"statues": 0,
+					"tenues": 0,
+					"balcon": 0,
+					"decorations": 0
+				}
+			},
+			"Alice": {
+				"0": {
+					"piste": 0,
+					"or": 0,
+					"commis": 0,
+					"salles": 1,
+					"feux": 1,
+					"statues": 0,
+					"tenues": 5,
+					"balcon": 18,
+					"decorations": 5,
+					"toutes": 6
+				}
+			},
+			"José": {
+				"0": {
+					"piste": 0,
+					"or": 0,
+					"commis": 0,
+					"salles": 0,
+					"feux": 2,
+					"statues": 2,
+					"tenues": 0,
+					"balcon": 0,
+					"decorations": 0,
+					"tenues-bleues": 1,
+					"tenues-roses": 3,
+					"tenues-vertes": 1,
+					"tenues-oranges": 2
+				}
+			}
+		},
+		"totaux": {
+			"Mathilde": 3,
+			"Alice": 41,
+			"José": 14
+		},
+		"gagnants": [
+			"Alice"
+		]
+	},
+	{
+		"nom": "inventé : partie complète à quatre, feux d'artifice à 7 et 3",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 9,
+					"or": 27,
+					"commis": 8,
+					"salles": 10,
+					"feux": 1,
+					"statues": 1,
+					"tenues": 14,
+					"balcon": 13,
+					"decorations": 6,
+					"tenues-bleues": 3,
+					"tenues-roses": 2,
+					"tenues-oranges": 1,
+					"toutes": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 5,
+					"or": 9,
+					"commis": 0,
+					"salles": 9,
+					"feux": 2,
+					"statues": 0,
+					"tenues": 20,
+					"balcon": 6,
+					"decorations": 3,
+					"faveur": true,
+					"toutes": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 12,
+					"or": 30,
+					"commis": 6,
+					"salles": 4,
+					"feux": 0,
+					"statues": 3,
+					"tenues": 19,
+					"balcon": 0,
+					"decorations": 8,
+					"tenues-bleues": 4,
+					"tenues-roses": 2,
+					"tenues-vertes": 1
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"or": 4,
+					"commis": 0,
+					"salles": 7,
+					"feux": 0,
+					"statues": 0,
+					"tenues": 22,
+					"balcon": 0,
+					"decorations": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 83,
+			"B": 54,
+			"C": 64,
+			"D": 31
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à deux, la deuxième place des feux ne rapporte rien, égalité au reste des Louis d'or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"or": 21,
+					"commis": 0,
+					"salles": 0,
+					"feux": 1,
+					"statues": 0,
+					"tenues": 10,
+					"balcon": 0,
+					"decorations": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"or": 17,
+					"commis": 0,
+					"salles": 0,
+					"feux": 2,
+					"statues": 0,
+					"tenues": 7,
+					"balcon": 0,
+					"decorations": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 28
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

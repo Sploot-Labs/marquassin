@@ -1,0 +1,128 @@
+[
+	{
+		"nom": "livret p. 8 : les 25 points de Jean-François (piste laissée à 0), adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"personnages": 7,
+					"moines-1": 0,
+					"moines-2": 1,
+					"moines-3": 2,
+					"yuan": 4,
+					"riz": 1,
+					"artifice": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"personnages": 5,
+					"moines-1": 0,
+					"moines-2": 0,
+					"moines-3": 1,
+					"yuan": 2,
+					"riz": 0,
+					"artifice": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 13
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 88,
+					"personnages": 8,
+					"moines-1": 1,
+					"moines-2": 0,
+					"moines-3": 2,
+					"yuan": 7,
+					"riz": 0,
+					"artifice": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 97,
+					"personnages": 6,
+					"moines-1": 0,
+					"moines-2": 0,
+					"moines-3": 0,
+					"yuan": 5,
+					"riz": 0,
+					"artifice": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 71,
+					"personnages": 9,
+					"moines-1": 0,
+					"moines-2": 2,
+					"moines-3": 4,
+					"yuan": 0,
+					"riz": 3,
+					"artifice": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 114,
+			"B": 110,
+			"C": 108
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la piste des personnages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"personnages": 6,
+					"moines-1": 0,
+					"moines-2": 0,
+					"moines-3": 0,
+					"yuan": 3,
+					"riz": 0,
+					"artifice": 0,
+					"piste-personnages": 34
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 82,
+					"personnages": 5,
+					"moines-1": 0,
+					"moines-2": 0,
+					"moines-3": 0,
+					"yuan": 1,
+					"riz": 1,
+					"artifice": 0,
+					"piste-personnages": 41
+				}
+			}
+		},
+		"totaux": {
+			"A": 93,
+			"B": 93
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

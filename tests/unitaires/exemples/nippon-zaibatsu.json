@@ -1,0 +1,118 @@
+[
+	{
+		"nom": "livret page 19, Violet : 13 pièces, sans les 2 marchandises dessinées dans les usines ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 109,
+					"stock": 13,
+					"argent": 11,
+					"navires": 8,
+					"machines": 20,
+					"trains": 16,
+					"recherche": 5,
+					"mines": 10,
+					"finance": 0,
+					"usines": 14,
+					"contrats": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"stock": 2,
+					"argent": 4,
+					"navires": 5,
+					"usines": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": 188,
+			"B": 111
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : le dessin de la page 19 avec ses 15 pièces, soit 5 points et non les 4 du texte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 109,
+					"stock": 15,
+					"argent": 11,
+					"navires": 8,
+					"machines": 20,
+					"trains": 16,
+					"recherche": 5,
+					"mines": 10,
+					"finance": 0,
+					"usines": 14,
+					"contrats": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"stock": 2,
+					"argent": 4,
+					"navires": 5,
+					"usines": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": 189,
+			"B": 111
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, la personne qui a joué le plus tard l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"stock": 3,
+					"argent": 5,
+					"trains": 10,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 95,
+					"stock": 9,
+					"argent": 14,
+					"contrats": 12,
+					"recherche": 0,
+					"ordre": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 80,
+					"stock": 0,
+					"argent": 0,
+					"finance": 20,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 112,
+			"B": 112,
+			"C": 100
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

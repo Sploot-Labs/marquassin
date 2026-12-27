@@ -691,6 +691,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "black-forest",
+		"nom": "Black Forest",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"black forest",
+			"forêt noire",
+			"rosenberg",
+			"lorenz",
+			"super meeple",
+			"feuerland",
+			"verrerie",
+			"verre",
+			"domaine"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "black-stories",
 		"nom": "Black Stories",
 		"symbole": "loupe",
@@ -2755,6 +2779,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "l-annee-du-dragon",
+		"nom": "L'Année du Dragon",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"in the year of the dragon",
+			"im jahr des drachen",
+			"feld",
+			"stefan feld",
+			"alea",
+			"ravensburger",
+			"filosofia",
+			"chine",
+			"palais",
+			"moines",
+			"yuan"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "l-ile-des-chats",
 		"nom": "L'Île des Chats",
 		"symbole": "ile",
@@ -3397,6 +3447,57 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "merlin",
+		"nom": "Merlin",
+		"symbole": "couronne",
+		"ambiance": "table",
+		"motsCles": [
+			"feld",
+			"stefan feld",
+			"rieneck",
+			"michael rieneck",
+			"queen games",
+			"table ronde",
+			"roi arthur",
+			"chevaliers",
+			"excalibur",
+			"graal",
+			"dés"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "messina-1347",
+		"nom": "Messina 1347",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"messine",
+			"suchy",
+			"aparicio",
+			"delicious games",
+			"peste",
+			"peste noire",
+			"sicile",
+			"rats",
+			"moyen âge",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "mission-planete-rouge",
 		"nom": "Mission : Planète Rouge (deuxième édition)",
 		"symbole": "planete",
@@ -3688,6 +3789,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "nippon-zaibatsu",
+		"nom": "Nippon : Zaibatsu",
+		"symbole": "usine",
+		"ambiance": "rails",
+		"motsCles": [
+			"nippon",
+			"zaibatsu",
+			"nippon zaibatsu",
+			"emperor's edition",
+			"crowd games",
+			"soledade",
+			"sentieiro",
+			"japon",
+			"meiji",
+			"industrie",
+			"usines",
+			"majorité"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -4078,6 +4206,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "pipeline",
+		"nom": "Pipeline",
+		"symbole": "tonneau",
+		"ambiance": "metropole",
+		"motsCles": [
+			"capstone games",
+			"ryan courtney",
+			"pétrole",
+			"raffinerie",
+			"oléoduc",
+			"tuyaux",
+			"argent",
+			"dollars"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "pixies",
 		"nom": "Pixies",
 		"symbole": "feuille",
@@ -4228,6 +4379,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "pulsar-2849",
+		"nom": "Pulsar 2849",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"suchy",
+			"czech games edition",
+			"cge",
+			"iello",
+			"espace",
+			"dés",
+			"girodyne",
+			"planètes",
+			"stations",
+			"technologies"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -4433,6 +4609,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "rococo",
+		"nom": "Rococo",
+		"symbole": "couronne",
+		"ambiance": "salon",
+		"motsCles": [
+			"maîtres couturiers",
+			"rokoko",
+			"rococo deluxe",
+			"cramer",
+			"malz",
+			"eagle-gryphon",
+			"filosofia",
+			"couture",
+			"bal",
+			"louis xv"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "roll-player",
@@ -5053,6 +5254,30 @@ export const catalogue: EntreeCatalogue[] = [
 			"grenouille",
 			"nénuphar",
 			"jérémy partinico"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "tabannusi",
+		"nom": "Tabannusi : Les bâtisseurs d'Ur",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"tabannusi",
+			"builders of ur",
+			"board & dice",
+			"pixie games",
+			"david spada",
+			"daniele tascini",
+			"mésopotamie",
+			"ziggourat",
+			"dés"
 		],
 		"joueurs": {
 			"min": 2,
@@ -5807,6 +6032,30 @@ export const catalogue: EntreeCatalogue[] = [
 			"meiji",
 			"marchands",
 			"yokohama deluxe"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "zapotec",
+		"nom": "Zapotec",
+		"symbole": "pyramide",
+		"ambiance": "jungle",
+		"motsCles": [
+			"board & dice",
+			"pixie games",
+			"fabio lopiano",
+			"zapotèque",
+			"mexique",
+			"oaxaca",
+			"pyramides",
+			"rituels",
+			"maïs"
 		],
 		"joueurs": {
 			"min": 2,
