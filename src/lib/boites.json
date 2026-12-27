@@ -3166,5 +3166,105 @@
 		"sur": false,
 		"source": "https://en.1jour-1jeu.com/cardgame/2014-imperial-settlers",
 		"note": "Dimensions de l'édition française non trouvées."
+	},
+	"dice-settlers": {
+		"mm": [
+			297,
+			297,
+			71
+		],
+		"sur": false,
+		"source": "https://api.geekdo.com/api/geekitems?objecttype=version&objectid=495130",
+		"note": "Édition française selon BoardGameGeek : 11,7 x 11,7 x 2,8 pouces, convertis en millimètres. Source unique, boîte non mesurée."
+	},
+	"fields-of-green": {
+		"mm": [
+			295,
+			295,
+			70
+		],
+		"sur": true,
+		"source": "https://www.matagot.com/fr/expert-games/795-le-temps-des-moissons.html",
+		"note": "La fiche de Matagot annonce 295 x 295 x 70 mm. L'interface publique de BoardGameGeek donne 11,7 x 11,7 x 2,8 pouces pour l'édition française, ce qui concorde."
+	},
+	"floriferous": {
+		"mm": [
+			193,
+			135,
+			41
+		],
+		"sur": true,
+		"source": "https://boardgamegeek.com/boardgame/322622/floriferous",
+		"note": "Interface publique de BoardGameGeek, édition anglaise de 2021 : 7,6 x 5,3 x 1,6 pouces, convertis. Les éditions allemande et polonaise sont à quelques millimètres près."
+	},
+	"fort": {
+		"mm": [
+			225,
+			145,
+			55
+		],
+		"sur": true,
+		"source": "https://www.ludum.fr/jeux-de-societe-strategie/fort-1686",
+		"note": "Boîte française Matagot de 2021, 14,5 x 5,5 x 22,5 cm selon Ludum. La fiche BoardGameGeek de l'édition française donne les mêmes mesures en pouces."
+	},
+	"fromage": {
+		"mm": [
+			297,
+			297,
+			71
+		],
+		"sur": false,
+		"source": "https://boardgamegeek.com/boardgameversion/789727/french-edition",
+		"note": "Édition française, 11,7 x 11,7 x 2,8 pouces selon BoardGameGeek, converti. Valeurs lues par l'interface publique du site, source unique."
+	},
+	"gaudi": {
+		"mm": [
+			230,
+			230,
+			65
+		],
+		"sur": true,
+		"source": "https://www.espritjeu.com/gaudi.html",
+		"note": "Esprit Jeu annonce 23 x 23 x 6,5 cm pour l'édition IELLO. L'interface publique de BoardGameGeek donne les mêmes mesures pour les éditions allemande, coréenne et polonaise."
+	},
+	"juicy-fruits": {
+		"mm": [
+			295,
+			295,
+			70
+		],
+		"sur": true,
+		"source": "https://www.galaxus.ch/en/s5/product/gigamic-frutopia-f-french-board-games-16645064",
+		"note": "Édition française : Galaxus annonce 29,5 x 29,5 x 7 cm (valeur lue dans un résultat de recherche). Toys Boulevard donne 30 x 30 x 7 cm, sans doute arrondi."
+	},
+	"life-of-the-amazonia": {
+		"mm": [
+			300,
+			300,
+			75
+		],
+		"sur": false,
+		"source": "https://www.ludum.fr/gestion-optimisation/life-of-the-amazonia-14001",
+		"note": "Édition française de Super Meeple, 30 x 30 x 7,5 cm selon la boutique Ludum. Esprit Jeu donne 29,5 x 29,5 cm sans épaisseur."
+	},
+	"lions-of-lydia": {
+		"mm": [
+			305,
+			222,
+			70
+		],
+		"sur": false,
+		"source": "https://www.nobleknight.com/P/2147885045/Lions-of-Lydia",
+		"note": "Édition Bellwether Games, 12 x 8,75 x 2,75 pouces convertis, selon une seule boutique."
+	},
+	"lowlands": {
+		"mm": [
+			315,
+			225,
+			64
+		],
+		"sur": false,
+		"source": "https://boardgamegeek.com/boardgameversion/395629",
+		"note": "Édition anglaise, 12,42 x 8,87 x 2,52 pouces selon BoardGameGeek, converti. Source unique, l'édition française n'y est pas mesurée."
 	}
 }

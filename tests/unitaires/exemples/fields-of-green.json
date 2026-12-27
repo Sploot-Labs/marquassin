@@ -1,0 +1,118 @@
+[
+	{
+		"nom": "livret page 10, Maria et Mike",
+		"manches": 1,
+		"saisies": {
+			"Maria": {
+				"0": {
+					"cartes": 23,
+					"outillages": 8,
+					"capacites": 17,
+					"sous": 22,
+					"nourriture": 8,
+					"chateaux": 3
+				}
+			},
+			"Mike": {
+				"0": {
+					"cartes": 26,
+					"outillages": 6,
+					"capacites": 15,
+					"sous": 32,
+					"nourriture": 3,
+					"chateaux": 1
+				}
+			}
+		},
+		"totaux": {
+			"Maria": 62,
+			"Mike": 59
+		},
+		"gagnants": [
+			"Maria"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cartes Lieu, malgré moins de sous",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 20,
+					"outillages": 3,
+					"capacites": 10,
+					"sous": 2,
+					"nourriture": 1,
+					"chateaux": 2,
+					"lieux": 15
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 18,
+					"outillages": 0,
+					"capacites": 12,
+					"sous": 11,
+					"nourriture": 4,
+					"chateaux": 0,
+					"lieux": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux sous, puis victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 25,
+					"outillages": 2,
+					"capacites": 8,
+					"sous": 8,
+					"nourriture": 3,
+					"chateaux": 1,
+					"lieux": 14
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 24,
+					"outillages": 2,
+					"capacites": 9,
+					"sous": 8,
+					"nourriture": 2,
+					"chateaux": 1,
+					"lieux": 14
+				}
+			},
+			"C": {
+				"0": {
+					"cartes": 26,
+					"outillages": 2,
+					"capacites": 8,
+					"sous": 7,
+					"nourriture": 1,
+					"chateaux": 1,
+					"lieux": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 39,
+			"C": 39
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

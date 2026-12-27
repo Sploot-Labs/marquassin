@@ -12183,5 +12183,355 @@
 				"teinte": "bleu"
 			}
 		}
+	},
+	"dice-settlers": {
+		"titre": "Qui a bâti la plus belle colonie ?",
+		"champs": {
+			"tuiles": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			},
+			"des": {
+				"icone": "de",
+				"teinte": "violet"
+			},
+			"technologies": {
+				"icone": "livre",
+				"teinte": "rouge"
+			},
+			"maisons": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"jetons": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"fields-of-green": {
+		"titre": "À qui la plus belle ferme ?",
+		"champs": {
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"outillages": {
+				"icone": "pelle",
+				"teinte": "brun"
+			},
+			"capacites": {
+				"icone": "drapeaufin",
+				"teinte": "violet"
+			},
+			"sous": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"nourriture": {
+				"icone": "ble",
+				"teinte": "orange"
+			},
+			"chateaux": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"lieux": {
+				"icone": "maison",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"floriferous": {
+		"titre": "Qui cueille le plus beau jardin ?",
+		"champs": {
+			"compositions": {
+				"icone": "vase",
+				"teinte": "rose"
+			},
+			"desirs": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"primes": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"sculptures": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"pierres": {
+				"icone": "pepite",
+				"teinte": "bleu"
+			},
+			"the": {
+				"icone": "pot",
+				"teinte": "orange"
+			},
+			"position": {
+				"icone": "pion",
+				"teinte": "vert"
+			}
+		}
+	},
+	"fort": {
+		"titre": "Qui a la meilleure cabane ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"niveau": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"regle": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"macaronis": {
+				"icone": "medaille",
+				"teinte": "orange"
+			}
+		}
+	},
+	"fromage": {
+		"titre": "Qui affine les meilleurs fromages ?",
+		"champs": {
+			"bistro": {
+				"icone": "cocktail",
+				"teinte": "rouge"
+			},
+			"festival": {
+				"icone": "artifice",
+				"teinte": "orange"
+			},
+			"fromagerie": {
+				"icone": "tablette",
+				"teinte": "jaune"
+			},
+			"villes": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "gris"
+			},
+			"fruites": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"confitures": {
+				"icone": "pot",
+				"teinte": "violet"
+			},
+			"commandes": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"fromages": {
+				"icone": "triangle",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"gaudi": {
+		"titre": "Quelle œuvre trouvera son équilibre ?",
+		"champs": {
+			"nature": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"catalogne": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"religion": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"groupe2": {
+				"icone": "losange",
+				"teinte": "orange"
+			},
+			"groupe3": {
+				"icone": "hexagone",
+				"teinte": "turquoise"
+			},
+			"expert": {
+				"icone": "options",
+				"teinte": "gris"
+			}
+		}
+	},
+	"juicy-fruits": {
+		"titre": "Qui fera fructifier son île ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "orange"
+			},
+			"plages": {
+				"icone": "ile",
+				"teinte": "turquoise"
+			},
+			"mobiles": {
+				"icone": "pot",
+				"teinte": "bleu"
+			},
+			"etoiles": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"bouteilles": {
+				"icone": "cocktail",
+				"teinte": "rose"
+			},
+			"ordre": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
+	},
+	"life-of-the-amazonia": {
+		"titre": "Quelle jungle est la plus vivante ?",
+		"champs": {
+			"pics": {
+				"icone": "plume",
+				"teinte": "vert"
+			},
+			"rainettes": {
+				"icone": "goutte",
+				"teinte": "vert"
+			},
+			"tamarins": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"toucans": {
+				"icone": "plume",
+				"teinte": "noir"
+			},
+			"aras": {
+				"icone": "plume",
+				"teinte": "rouge"
+			},
+			"caimans": {
+				"icone": "vague",
+				"teinte": "brun"
+			},
+			"loutres": {
+				"icone": "poisson",
+				"teinte": "brun"
+			},
+			"jaguars": {
+				"icone": "patte",
+				"teinte": "jaune"
+			},
+			"paysages": {
+				"icone": "carte",
+				"teinte": "turquoise"
+			},
+			"piste-terrain": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			},
+			"piste-arbres": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"piste-fleurs": {
+				"icone": "plante",
+				"teinte": "rose"
+			},
+			"graines": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"fin": {
+				"icone": "drapeaufin",
+				"teinte": "blanc"
+			},
+			"nombre-animaux": {
+				"icone": "patte",
+				"teinte": "gris"
+			}
+		}
+	},
+	"lions-of-lydia": {
+		"titre": "Qui brille le plus en Lydie ?",
+		"champs": {
+			"terres": {
+				"icone": "carte",
+				"teinte": "jaune"
+			},
+			"influence": {
+				"icone": "colonne",
+				"teinte": "brun"
+			},
+			"violettes": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"puits": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"extensions": {
+				"icone": "pyramide",
+				"teinte": "vert"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"lowlands": {
+		"titre": "Quelle ferme tiendra face à la mer ?",
+		"champs": {
+			"extensions": {
+				"icone": "eclair",
+				"teinte": "violet"
+			},
+			"repere": {
+				"icone": "options",
+				"teinte": "gris"
+			},
+			"digue": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"moutons": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"tuiles": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"devant": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			}
+		}
 	}
 }

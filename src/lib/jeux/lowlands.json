@@ -1,0 +1,225 @@
+{
+	"format": 1,
+	"id": "lowlands",
+	"version": 1,
+	"nom": "Les Basses Terres",
+	"motsCles": [
+		"lowlands",
+		"les basses terres",
+		"das tiefe land",
+		"digue",
+		"moutons",
+		"ferme",
+		"marée",
+		"inondation",
+		"mer du nord",
+		"partenheimer",
+		"feuerland",
+		"z-man",
+		"zman"
+	],
+	"symbole": "mouton",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Points de digue",
+			"valeur": "digue",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Marqueur devant ou au-dessus",
+			"valeur": "devant",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "extensions",
+			"libelle": "Extensions « ! »",
+			"aide": "Points gagnés par vos tuiles marquées « ! », avant la dernière vérification de la digue",
+			"section": "Onde de tempête",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "repere",
+			"libelle": "Case du repère de valeur",
+			"aide": "La même pour tout le monde : les deux chiffres encadrés sur la piste de valeur en fin de partie",
+			"section": "Digue et moutons",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "Digue 3, mouton 2"
+				},
+				{
+					"valeur": 2,
+					"libelle": "Digue 2, mouton 2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Digue 2, mouton 3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "Digue 1, mouton 3"
+				},
+				{
+					"valeur": 5,
+					"libelle": "Digue 1, mouton 4"
+				},
+				{
+					"valeur": 6,
+					"libelle": "Digue 0, mouton 4"
+				},
+				{
+					"valeur": 7,
+					"libelle": "Digue 0, mouton 5"
+				}
+			]
+		},
+		{
+			"id": "digue",
+			"libelle": "Points de digue",
+			"aide": "Le nombre sous votre marqueur sur la piste de digue. Ajoutez 20 si vous en avez fait le tour",
+			"section": "Digue et moutons",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "moutons",
+			"libelle": "Moutons",
+			"aide": "Ceux qui vous restent, une fois les jetons brèche réglés",
+			"section": "Digue et moutons",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "tuiles",
+			"libelle": "Bâtiments et aménagements",
+			"aide": "Total des boucliers de vos tuiles. Un « ! » vaut 0 ici",
+			"section": "Ferme et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces",
+			"aide": "1 point par pièce. En négatif, les pièces qui vous ont manqué pour régler vos jetons brèche",
+			"section": "Ferme et réserve",
+			"type": "nombre",
+			"min": -200,
+			"max": 300
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes ressource",
+			"aide": "Nombre de cartes en main : 1 point pour 2 cartes",
+			"section": "Ferme et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "devant",
+			"libelle": "Marqueur devant à égalité",
+			"aide": "Seulement si le total et les points de digue sont égaux : cochez pour le marqueur le plus avancé, ou celui du dessus sur une même case. Ne rapporte aucun point",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-digue",
+			"libelle": "Points de la digue",
+			"valeur": {
+				"produit": [
+					"digue",
+					{
+						"table": {
+							"valeur": "repere",
+							"points": [
+								0,
+								3,
+								2,
+								2,
+								1,
+								1,
+								0,
+								0
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-moutons",
+			"libelle": "Points des moutons",
+			"valeur": {
+				"produit": [
+					"moutons",
+					{
+						"table": {
+							"valeur": "repere",
+							"points": [
+								0,
+								2,
+								2,
+								3,
+								3,
+								4,
+								4,
+								5
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-cartes",
+			"libelle": "Points des cartes",
+			"valeur": {
+				"quotient": [
+					"cartes",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"extensions",
+			"points-digue",
+			"points-moutons",
+			"tuiles",
+			"pieces",
+			"points-cartes"
+		]
+	},
+	"source": {
+		"titre": "Lowlands, livret anglais, Feuerland et Z-Man Games, 2018",
+		"url": "https://cdn.1j1ju.com/medias/62/2d/dc-lowlands-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 11, piste de digue page 7. Les valeurs de la digue et des moutons sont lues sur les images des pages 3 et 11. Le livret français n'a pas été trouvé : les termes français peuvent différer."
+	},
+	"remarques": [
+		"Avant de compter, réglez la dernière vérification de la digue. Si elle cède, chaque jeton brèche coûte un mouton, à défaut des pièces à la valeur du mouton, à défaut 1 point par pièce manquante.",
+		"Égalité : le marqueur le plus avancé sur la piste de digue l'emporte, puis celui qui est au-dessus."
+	]
+}

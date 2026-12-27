@@ -1,0 +1,153 @@
+[
+	{
+		"nom": "livret page 11, Bleu ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Bleu": {
+				"0": {
+					"compositions": 5,
+					"desirs": 20,
+					"primes": 7,
+					"sculptures": 2,
+					"pierres": 5,
+					"the": true
+				}
+			},
+			"Adversaire": {
+				"0": {
+					"compositions": 3,
+					"desirs": 14,
+					"primes": 5,
+					"sculptures": 3,
+					"pierres": 4
+				}
+			}
+		},
+		"totaux": {
+			"Bleu": 39,
+			"Adversaire": 29
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "inventé : égalité de Sculptures en tête, places suivantes, une personne sans Sculpture",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"compositions": 5,
+					"desirs": 10,
+					"primes": 5,
+					"sculptures": 2,
+					"pierres": 3
+				}
+			},
+			"B": {
+				"0": {
+					"compositions": 3,
+					"desirs": 12,
+					"primes": 3,
+					"sculptures": 2,
+					"pierres": 6,
+					"the": true
+				}
+			},
+			"C": {
+				"0": {
+					"compositions": 1,
+					"desirs": 15,
+					"primes": 0,
+					"sculptures": 1,
+					"pierres": 1
+				}
+			},
+			"D": {
+				"0": {
+					"compositions": 0,
+					"desirs": 18,
+					"primes": 2,
+					"sculptures": 0,
+					"pierres": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 28,
+			"C": 19,
+			"D": 22
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : trois nombres de Sculptures différents, égalité départagée au pion",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"compositions": 3,
+					"desirs": 12,
+					"primes": 5,
+					"sculptures": 3,
+					"pierres": 2,
+					"position": 2
+				}
+			},
+			"B": {
+				"0": {
+					"compositions": 5,
+					"desirs": 10,
+					"primes": 5,
+					"sculptures": 2,
+					"pierres": 6,
+					"position": 1
+				}
+			},
+			"C": {
+				"0": {
+					"compositions": 0,
+					"desirs": 9,
+					"primes": 2,
+					"sculptures": 0,
+					"pierres": 7,
+					"the": true,
+					"position": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 26,
+			"C": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo sans Sculpture, tasse de thé gardée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"compositions": 6,
+					"desirs": 18,
+					"primes": 8,
+					"sculptures": 0,
+					"pierres": 5,
+					"the": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

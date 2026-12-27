@@ -5061,3 +5061,63 @@
 	--cadre: #f2b632;
 	--vif: #f2b632;
 }
+[data-jeu='dice-settlers'][data-jeu='dice-settlers'][data-jeu='dice-settlers'] {
+	--ardoise: #1d3a1f;
+	--ardoise-2: #344e35;
+	--cadre: #f4c542;
+	--vif: #f4c542;
+}
+[data-jeu='fields-of-green'][data-jeu='fields-of-green'][data-jeu='fields-of-green'] {
+	--ardoise: #17351c;
+	--ardoise-2: #2e4933;
+	--cadre: #e8cf3a;
+	--vif: #e8cf3a;
+}
+[data-jeu='floriferous'][data-jeu='floriferous'][data-jeu='floriferous'] {
+	--ardoise: #4a0f2e;
+	--ardoise-2: #5c2743;
+	--cadre: #ffd23f;
+	--vif: #ffd23f;
+}
+[data-jeu='fort'][data-jeu='fort'][data-jeu='fort'] {
+	--ardoise: #4a1a1c;
+	--ardoise-2: #5c3133;
+	--cadre: #f6a72c;
+	--vif: #f6a72c;
+}
+[data-jeu='fromage'][data-jeu='fromage'][data-jeu='fromage'] {
+	--ardoise: #26304a;
+	--ardoise-2: #3c455c;
+	--cadre: #f2c14e;
+	--vif: #f2c14e;
+}
+[data-jeu='gaudi'][data-jeu='gaudi'][data-jeu='gaudi'] {
+	--ardoise: #14264f;
+	--ardoise-2: #2c3c61;
+	--cadre: #f6a52a;
+	--vif: #f6a52a;
+}
+[data-jeu='juicy-fruits'][data-jeu='juicy-fruits'][data-jeu='juicy-fruits'] {
+	--ardoise: #0e3a50;
+	--ardoise-2: #264e62;
+	--cadre: #f8a01f;
+	--vif: #f9aa35;
+}
+[data-jeu='life-of-the-amazonia'][data-jeu='life-of-the-amazonia'][data-jeu='life-of-the-amazonia'] {
+	--ardoise: #12351f;
+	--ardoise-2: #2a4935;
+	--cadre: #ff6a4d;
+	--vif: #ff947f;
+}
+[data-jeu='lions-of-lydia'][data-jeu='lions-of-lydia'][data-jeu='lions-of-lydia'] {
+	--ardoise: #4f1d1c;
+	--ardoise-2: #613433;
+	--cadre: #f0c33c;
+	--vif: #f0c33c;
+}
+[data-jeu='lowlands'][data-jeu='lowlands'][data-jeu='lowlands'] {
+	--ardoise: #15283a;
+	--ardoise-2: #2c3e4e;
+	--cadre: #f2a83c;
+	--vif: #f2a83c;
+}

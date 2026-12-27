@@ -1,0 +1,119 @@
+[
+	{
+		"nom": "livret page 16, une seule personne",
+		"manches": 1,
+		"saisies": {
+			"Roser": {
+				"0": {
+					"nature": 31,
+					"catalogne": 34,
+					"religion": 33,
+					"groupe2": 6,
+					"groupe3": 4
+				}
+			}
+		},
+		"totaux": {
+			"Roser": 74
+		},
+		"gagnants": [
+			"Roser"
+		]
+	},
+	{
+		"nom": "livret page 18, règles Expert, une seule personne",
+		"manches": 1,
+		"saisies": {
+			"Roser": {
+				"0": {
+					"nature": 35,
+					"catalogne": 41,
+					"religion": 34,
+					"groupe2": 6,
+					"groupe3": 4,
+					"expert": 1
+				}
+			}
+		},
+		"totaux": {
+			"Roser": 117
+		},
+		"gagnants": [
+			"Roser"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au Pilier le plus avancé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nature": 40,
+					"catalogne": 30,
+					"religion": 20,
+					"groupe2": 5,
+					"groupe3": 3
+				}
+			},
+			"B": {
+				"0": {
+					"nature": 45,
+					"catalogne": 25,
+					"religion": 25,
+					"groupe2": 4,
+					"groupe3": 4
+				}
+			},
+			"C": {
+				"0": {
+					"nature": 10,
+					"catalogne": 60,
+					"religion": 12,
+					"groupe2": 6,
+					"groupe3": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 58,
+			"B": 58,
+			"C": 28
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : règles Expert choisies par une seule personne, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nature": 30,
+					"catalogne": 30,
+					"religion": 20,
+					"groupe2": 5,
+					"groupe3": 3,
+					"expert": 1
+				}
+			},
+			"B": {
+				"0": {
+					"nature": 28,
+					"catalogne": 22,
+					"religion": 30,
+					"groupe2": 3,
+					"groupe3": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 81,
+			"B": 81
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

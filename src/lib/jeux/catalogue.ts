@@ -1900,6 +1900,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "dice-settlers",
+		"nom": "Dice Settlers",
+		"symbole": "de",
+		"ambiance": "prairie",
+		"motsCles": [
+			"colons",
+			"dés",
+			"settlers",
+			"pionniers",
+			"far west",
+			"tentes",
+			"turczi",
+			"nskn",
+			"board&dice",
+			"pixie games",
+			"4x"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "dinosaur-island-rawr-n-write",
 		"nom": "Dinosaur Island: Rawr 'n Write",
 		"symbole": "crayon",
@@ -2725,6 +2751,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "floriferous",
+		"nom": "Floriferous",
+		"symbole": "pot",
+		"ambiance": "prairie",
+		"motsCles": [
+			"floriferous",
+			"fleurs",
+			"jardin",
+			"bouquet",
+			"blumengarten",
+			"finn",
+			"baraf",
+			"campardou",
+			"pencil first"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "flow",
 		"nom": "Flow",
 		"symbole": "goutte",
@@ -2769,6 +2819,86 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "fort",
+		"nom": "Fort",
+		"symbole": "drapeau",
+		"ambiance": "fete",
+		"motsCles": [
+			"grant rodiek",
+			"leder games",
+			"matagot",
+			"kyle ferrin",
+			"cartes",
+			"deckbuilding",
+			"enfants",
+			"cabane",
+			"pizza",
+			"jouets",
+			"copains"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "fromage",
+		"nom": "Fromage",
+		"symbole": "tonneau",
+		"ambiance": "salon",
+		"motsCles": [
+			"fromage",
+			"fromager",
+			"fromagerie",
+			"crèmerie",
+			"bistro",
+			"festival",
+			"villes",
+			"ouvriers",
+			"plateau tournant",
+			"rosset",
+			"o'malley",
+			"road to infamy",
+			"r2i"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "juicy-fruits",
+		"nom": "Frutopia",
+		"symbole": "soleil",
+		"ambiance": "jungle",
+		"motsCles": [
+			"juicy fruits",
+			"fruits",
+			"île",
+			"bateaux",
+			"glaces",
+			"jus de fruits",
+			"stöhr",
+			"heller",
+			"gigamic",
+			"deep print games",
+			"capstone"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "galactic-cruise",
 		"nom": "Galactic Cruise",
 		"symbole": "planete",
@@ -2786,6 +2916,32 @@ export const catalogue: EntreeCatalogue[] = [
 			"thompson",
 			"o'toole",
 			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "gaudi",
+		"nom": "Gaudí",
+		"symbole": "losange",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"gaudi",
+			"gaudí",
+			"trencadís",
+			"mosaïque",
+			"barcelone",
+			"architecte",
+			"sagrada familia",
+			"dani garcia",
+			"edu valls",
+			"devir",
+			"iello"
 		],
 		"joueurs": {
 			"min": 1,
@@ -3931,6 +4087,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "fields-of-green",
+		"nom": "Le temps des moissons",
+		"symbole": "ble",
+		"ambiance": "prairie",
+		"motsCles": [
+			"fields of green",
+			"temps des moissons",
+			"ferme",
+			"agriculture",
+			"champs",
+			"bétail",
+			"silo",
+			"bagiartakis",
+			"artipia",
+			"matagot"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "la-main-du-roi",
 		"nom": "Le Trône de Fer : La Main du Roi",
 		"symbole": "couronne",
@@ -3969,6 +4150,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "lowlands",
+		"nom": "Les Basses Terres",
+		"symbole": "mouton",
+		"ambiance": "prairie",
+		"motsCles": [
+			"lowlands",
+			"les basses terres",
+			"das tiefe land",
+			"digue",
+			"moutons",
+			"ferme",
+			"marée",
+			"inondation",
+			"mer du nord",
+			"partenheimer",
+			"feuerland",
+			"z-man",
+			"zman"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -4223,6 +4432,59 @@ export const catalogue: EntreeCatalogue[] = [
 			"aeg",
 			"alderac",
 			"don't panic games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "life-of-the-amazonia",
+		"nom": "Life of the Amazonia",
+		"symbole": "arbre",
+		"ambiance": "jungle",
+		"motsCles": [
+			"amazonia",
+			"amazonie",
+			"amazon",
+			"jungle",
+			"animaux",
+			"ara",
+			"perroquet",
+			"jaguar",
+			"tuiles",
+			"construction de sac",
+			"jamie bloom",
+			"bad comet",
+			"super meeple"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "lions-of-lydia",
+		"nom": "Lions of Lydia",
+		"symbole": "piece",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"lydie",
+			"crésus",
+			"marchands",
+			"pièces",
+			"antiquité",
+			"sac",
+			"im reich von könig krösus",
+			"bellwether games",
+			"spielefaible",
+			"jonny pac"
 		],
 		"joueurs": {
 			"min": 2,
