@@ -3,7 +3,10 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { appeler, direErreur } from '#lib/etat/api.ts';
-	import { app, messages, type Groupe } from '#lib/etat/app.svelte.ts';
+	import { app, messages, type Groupe, type Liens } from '#lib/etat/app.svelte.ts';
+	import { cartes, garderLiens, mettreAuCompte } from '#lib/etat/liens.ts';
+	import { nouveauJoueur } from '#lib/etat/outils.ts';
+	import { nouvelId } from '#lib/moteur/partie.ts';
 	import { synchro } from '#lib/etat/synchro.svelte.ts';
 	import { ecrireNombre } from '#lib/moteur/textes.ts';
 	import type { Ligue, Statistiques } from '#lib/moteur/stats.ts';
@@ -33,7 +36,11 @@
 	const admin = $derived(detail?.groupe.role === 'admin');
 	const administres = $derived(app.groupes.filter((g) => g.role === 'admin'));
 	const duGroupe = $derived(joueurs.filter((j) => j.partage.type === 'groupe' && j.partage.id === choisi));
-	const autres = $derived(joueurs.filter((j) => j.partage.type !== 'groupe'));
+	const carte = (id: string) => app.liens?.alias[id] ?? id;
+	const autres = $derived(cartes(joueurs).filter((j) => !duGroupe.some((x) => carte(x.id) === j.id)));
+	/** Tant qu'on n'a pas dit qui l'on est dans ce groupe. */
+	const inconnu = $derived(Boolean(app.liens) && !duGroupe.some((j) => carte(j.id) === app.liens?.moi));
+	const libres = $derived(duGroupe.filter((j) => !app.liens?.fiches[j.id]?.compte));
 	const nomDe = (id: string) => (id === detail?.groupe.id ? detail.groupe.nom : (detail?.familles.find((f) => f.id === id)?.nom ?? 'Groupe'));
 
 	async function essayer(f: () => Promise<void>) {
@@ -125,11 +132,37 @@
 			await appeler('DELETE', `/groupes/${choisi}/familles/${id}`);
 			await ouvrir(choisi);
 		});
-	const ajouterJoueur = (j: Joueur) =>
+	const relire = async () => (joueurs = (await (await app.depot()).lister('joueur')).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')));
+	let occupe = false;
+	const uneFois = (f: () => Promise<void>) =>
 		essayer(async () => {
-			await (await app.depot()).enregistrer('joueur', { ...j, partage: { type: 'groupe', id: choisi }, modifieLe: Math.max(Date.now(), j.modifieLe + 1) });
-			joueurs = (await (await app.depot()).lister('joueur')).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-			await synchro.lancer();
+			if (occupe) return;
+			occupe = true;
+			try {
+				await f();
+				await relire();
+			} finally {
+				occupe = false;
+			}
+		});
+	/** Le joueur garde sa carte, le groupe en reçoit une pour la même personne. */
+	const ajouterJoueur = (j: Joueur) =>
+		uneFois(async () => {
+			await mettreAuCompte([j]);
+			await garderLiens(await appeler<Liens>('POST', '/liens/groupe', { groupe: choisi, joueur: j.id }));
+		});
+	const moiIci = (j: Joueur | null) =>
+		uneFois(async () => {
+			const depot = await app.depot();
+			let moi = j?.id ?? app.liens?.moi;
+			if (!moi) {
+				const n = nouveauJoueur(app.compte!.nom, joueurs, nouvelId(), { type: 'groupe', id: choisi });
+				await depot.enregistrer('joueur', n);
+				await mettreAuCompte([]);
+				moi = n.id;
+			} else if (!j) await appeler('POST', '/liens/groupe', { groupe: choisi, joueur: moi });
+			await garderLiens(await appeler<Liens>('POST', '/liens/moi', { joueur: moi }));
+			messages.dire(`Vous jouez dans ${detail!.groupe.nom}.`);
 		});
 </script>
 
@@ -167,6 +200,16 @@
 		{#if detail}
 			{const d = $derived(detail)}
 			<h2 class="nom">{d.groupe.nom}</h2>
+			{#if inconnu}
+				<section class="papier pile serre" aria-labelledby="qui">
+					<h3 id="qui">Qui êtes-vous dans ce groupe ?</h3>
+					<p>Touchez votre nom : ses parties seront les vôtres. Vous serez relié aux membres qui se sont aussi reconnus, et chacun verra les statistiques de l'autre et les parties jouées ensemble.</p>
+					<div class="rang">
+						{#each libres as j (j.id)}<button class="btn" type="button" aria-label="Je suis {j.nom}" onclick={() => moiIci(j)}><Jeton {...j} />{j.nom}</button>{/each}
+						<button class="btn" type="button" onclick={() => moiIci(null)}>{libres.length ? 'Pas dans la liste, m\'ajouter' : 'M\'ajouter'}</button>
+					</div>
+				</section>
+			{/if}
 			<section class="pile serre" aria-labelledby="cl">
 				<h3 id="cl">Classement du groupe</h3>
 				{#if d.classement.joueurs.length}

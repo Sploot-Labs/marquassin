@@ -17,7 +17,7 @@ Suivre ses parties d'un compte à l'autre, sans se soucier de qui a tenu la feui
 
 - Reconnaître une même partie saisie deux fois par deux personnes.
 - Un annuaire, une recherche de personnes par nom, un fil d'actualité, des notifications.
-- Retirer les groupes. Ils restent tels quels, leur avenir se décidera après usage. (Choix du concepteur.)
+- Retirer les groupes. Ils restent, mais voir « Une carte par personne » plus bas.
 
 ## Ce qui serait un échec
 
@@ -144,3 +144,13 @@ L'écran d'acceptation dit ce qui sera visible avant d'accepter. La page Confide
 ## Laissé au réalisateur
 
 Noms des tables et des routes, découpage des fichiers, dessin précis des écrans dans le style existant, textes exacts.
+
+## Une carte par personne
+
+Ajout du 27 décembre 2026, après usage : les groupes et les liens s'ignoraient, ce qui créait des doublons, et personne ne pouvait dire « c'est moi » sur un joueur de groupe.
+
+- Un joueur de groupe désigne une personne, comme un joueur de sa liste. Une personne n'a qu'une carte : celle de sa liste, sinon celle du groupe.
+- « C'est moi » se dit sur tout joueur sans compte, ou en rejoignant un groupe. Les membres d'un groupe qui se sont reconnus sont reliés entre eux, et l'écran le dit avant.
+- Deux cartes se réunissent sans modifier aucune partie, donc elles se séparent aussi. Un même nom est signalé, jamais réuni sans accord.
+- Toute la liste est proposée dans une partie de groupe. Un joueur qui n'y était pas y entre, pour la même personne.
+- Un membre qui ne connaît une personne que par le groupe ne voit que ses parties du groupe.

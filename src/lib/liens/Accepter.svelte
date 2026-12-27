@@ -42,7 +42,7 @@
 	);
 	const lireListe = async () =>
 		(joueurs = (await (await app.depot()).lister('joueur'))
-			.filter((j) => j.partage.type !== 'groupe' && !app.liens?.fiches[j.id]?.compte)
+			.filter((j) => !app.liens?.alias[j.id] && !app.liens?.fiches[j.id]?.compte)
 			.sort((a, b) => a.nom.localeCompare(b.nom, 'fr')));
 
 	onMount(async () => {

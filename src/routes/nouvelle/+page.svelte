@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { app, messages } from '#lib/etat/app.svelte.ts';
 	import { apparence, chargerFeuille, lancer, nomPartage, nouveauJoueur, poserAmbiance } from '#lib/etat/outils.ts';
+	import { cartes, doublon } from '#lib/etat/liens.ts';
 	import { ambianceDe } from '#lib/jeux/index.ts';
 	import { creerPartie, nouvelId } from '#lib/moteur/partie.ts';
 	import type { Feuille, Joueur, Partage, Participant } from '#lib/moteur/types.ts';
@@ -53,7 +54,9 @@
 			);
 
 			const demandes = page.url.searchParams.get('joueurs')?.split(',') ?? [];
-			choisis = [...demandes.filter((x) => joueurs.some((j) => j.id === x) && !choisis.includes(x)), ...choisis];
+			const carte = (x: string) => app.liens?.alias[x] ?? x;
+			choisis = [...new Set(demandes.map(carte))].filter((x) => joueurs.some((j) => j.id === x) && !choisis.includes(x)).concat(choisis);
+			refus = (await depot.reglage<string[]>('distincts')) ?? [];
 		} catch (e) {
 			console.error(e);
 			introuvable = !feuille;
@@ -69,13 +72,13 @@
 				? { type: 'compte', id: app.compte?.id ?? '' }
 				: { type: 'groupe', id: ouPartager }
 	);
-	/* En groupe, on joue avec les profils du groupe : c'est ce qui relie les scores. */
-	const proposes = $derived(
-		joueurs.filter((j) =>
-			partage.type !== 'groupe' ||
-				(j.partage.type === 'groupe' && j.partage.id === partage.id)
-		)
-	);
+	/* Tous les joueurs, une carte par personne. En groupe, les siens d'abord ; les autres y entrent en jouant. */
+	const duGroupe = (j: Joueur) =>
+		partage.type === 'groupe' &&
+		joueurs.some((x) => x.partage.type === 'groupe' && x.partage.id === partage.id && (app.liens?.alias[x.id] ?? x.id) === j.id);
+	const proposes = $derived(cartes(joueurs).sort((a, b) => Number(duGroupe(b)) - Number(duGroupe(a))));
+	let refus = $state.raw<string[]>([]);
+	const double = $derived(app.liens ? doublon(proposes, refus) : null);
 	const selection = $derived(
 		choisis.map((id) => proposes.find((j) => j.id === id)).filter((j) => j !== undefined)
 	);
@@ -236,6 +239,7 @@
 				<p class="discret">Écrivez le nom des joueurs ci-dessous. Ils seront proposés la prochaine fois.</p>
 			{/if}
 		</fieldset>
+		{#if double}<p>{double[0].nom} a deux cartes. <a href={resolve('/joueurs')}>Les réunir</a></p>{/if}
 
 		<form class="ajout" onsubmit={(e) => (e.preventDefault(), void ajouter())}>
 			<div class="champ">

@@ -252,8 +252,9 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			doc.supprimeLe ? 1 : 0,
 			suivante()
 		);
-		if (type === 'partie') liens.partieChangee(id);
-		if (type === 'joueur' && doc.supprimeLe) liens.arreter(compte, id);
+		if (type === 'partie') liens.partieChangee(id, compte);
+		if (type === 'joueur' && present && present.portee !== p) liens.deplacer(id, p);
+		if (type === 'joueur' && doc.supprimeLe) liens.joueurSupprime(compte, id);
 		return null;
 	}
 
@@ -318,10 +319,13 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 	}
 
 	function partiesDuGroupe(groupe: string): Partie[] {
-		return tous<{ contenu: string }>(
-			"SELECT contenu FROM documents WHERE portee = ? AND type = 'partie' AND supprime = 0",
-			`groupe:${groupe}`
-		).map((l) => JSON.parse(l.contenu) as Partie);
+		return liens.unifier(
+			groupe,
+			tous<{ contenu: string }>(
+				"SELECT contenu FROM documents WHERE portee = ? AND type = 'partie' AND supprime = 0",
+				`groupe:${groupe}`
+			).map((l) => JSON.parse(l.contenu) as Partie)
+		);
 	}
 
 	/** Jeux que ce compte peut lire en photo, avec la version de leur feuille. `null` : fonction éteinte. */

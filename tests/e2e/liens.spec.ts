@@ -144,3 +144,65 @@ test('un identifiant dicté, une demande, puis la fin du partage', async ({ page
 	await expect(bob.getByText('Victoire de Bob avec 5 points.')).toBeVisible();
 	await bob.context().close();
 });
+
+test('une famille : je dis qui je suis, et chaque personne garde une seule carte', async ({ page: lea, browser }) => {
+	test.setTimeout(90_000);
+	const image = (p: Page, n: string) => (process.env.CAPTURES ? p.screenshot({ path: `${process.env.CAPTURES}/${n}-${test.info().project.name}.png`, fullPage: true }) : null);
+	await inscrire(lea, 'Léa');
+	await jouer(lea, { Léa: 5, Maman: 9 });
+	await lea.goto('groupes/');
+	await lea.getByLabel('Nom du groupe').fill('Durand');
+	await lea.getByRole('button', { name: 'Créer le groupe' }).click();
+	await expect(lea.getByRole('heading', { name: 'Qui êtes-vous dans ce groupe ?' })).toBeVisible();
+	await lea.getByRole('button', { name: "M'ajouter" }).click();
+	await expect(lea.getByRole('heading', { name: 'Qui êtes-vous dans ce groupe ?' })).toHaveCount(0);
+	await lea.getByRole('button', { name: 'Inviter un membre' }).click();
+	const code = (await lea.locator('.code').textContent())!;
+
+	/* Maman vient de sa liste, Julien est nouveau : personne n'est recréé. */
+	await lea.goto('nouvelle/?jeu=feuille-libre');
+	await lea.getByLabel('Enregistrer la partie dans').selectOption({ label: 'Groupe Durand' });
+	await lea.getByLabel('Ajouter un joueur').fill('Julien');
+	await lea.getByRole('button', { name: 'Ajouter', exact: true }).click();
+	await lea.getByRole('checkbox', { name: 'Maman', exact: true }).setChecked(true, { force: true });
+	await lea.getByRole('button', { name: 'Commencer à 2' }).click();
+	await marquer(lea, 8);
+	await suivant(lea).click();
+	await marquer(lea, 3);
+	await lea.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	await synchroniser(lea);
+	await lea.goto('joueurs/');
+	/* Son compte s'appelle Léa, comme la carte qu'elle avait déjà. */
+	await lea.getByRole('heading', { name: 'Léa a deux cartes' }).waitFor();
+	await image(lea, 'double');
+	await verifier(lea);
+	await lea.getByRole('button', { name: "C'est la même personne" }).click();
+	await expect(lea.getByRole('button', { name: /^Modifier/ })).toHaveCount(3);
+	await expect(lea.getByRole('button', { name: 'Modifier Léa' })).toContainText("0 victoire sur 1 partie C'est vous");
+	await expect(lea.getByRole('button', { name: 'Modifier Maman' })).toContainText('sur 2 parties');
+
+	const julien = await appareil(browser);
+	await inscrire(julien, 'Julien');
+	await julien.goto(`groupes/#code=${code}`);
+	await julien.getByRole('button', { name: 'Accepter' }).click();
+	await expect(julien.getByRole('button', { name: 'Je suis Julien' })).toBeVisible();
+	await expect(julien.getByRole('button', { name: 'Je suis Léa' })).toHaveCount(0);
+	await image(julien, 'qui');
+	await verifier(julien);
+	await julien.getByRole('button', { name: 'Je suis Julien' }).click();
+	await expect(julien.getByRole('heading', { name: 'Qui êtes-vous dans ce groupe ?' })).toHaveCount(0);
+	await julien.goto('joueurs/');
+	await expect(julien.getByRole('button', { name: /^Modifier/ })).toHaveCount(3);
+	await expect(julien.getByRole('button', { name: 'Modifier Julien' })).toContainText("sur 1 partie C'est vous");
+	await expect(julien.getByRole('button', { name: 'Modifier Léa' })).toContainText('sur 1 partie Relié à son compte');
+
+	/* « C'est moi » se défait, et se retrouve depuis la fiche. */
+	await julien.getByRole('button', { name: 'Modifier Julien' }).click();
+	await julien.getByRole('button', { name: "Ce n'est pas moi" }).click();
+	await julien.getByRole('button', { name: "C'est moi", exact: true }).click();
+	await image(julien, 'fiche');
+	await verifier(julien);
+	await julien.getByRole('button', { name: "Oui, c'est moi" }).click();
+	await expect(julien.getByRole('button', { name: 'Modifier Julien' })).toContainText("C'est vous");
+	await julien.context().close();
+});

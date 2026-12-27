@@ -31,7 +31,7 @@ async function joueurs(n: number, ...ids: string[]) {
 const feuille = modele('feuille-libre', 'A', 'B').feuille;
 function jouee(auteur: number, scores: Record<string, number>): Partie {
 	const ids = Object.keys(scores);
-	let p = creerPartie(feuille, ids.map((x) => ({ id: x, nom: x.split('-')[1]!, couleur: 'rouge', symbole: 'rond', joueurs: [{ id: x, nom: x.split('-')[1]! }] })), compte(auteur));
+	let p = creerPartie(feuille, ids.map((x) => ({ id: x, nom: x.split('-')[1] ?? x, couleur: 'rouge', symbole: 'rond', joueurs: [{ id: x, nom: x.split('-')[1] ?? x }] })), compte(auteur));
 	for (const [x, n] of Object.entries(scores)) p = saisir(p, 0, x, 'points', n);
 	return terminer(p);
 }
@@ -299,6 +299,112 @@ it("la mise à jour d'une base en service retrouve qui a joué", async () => {
 	avant.close();
 	const apres = ouvrirBase(chemin);
 	expect(apres.prepare('SELECT joueur FROM presences ORDER BY joueur').all().map((x) => x.joueur)).toEqual(['a-Ana', 'a-Bob']);
+	apres.close();
+	rmSync(dossier, { recursive: true });
+});
+
+describe('les joueurs de groupe', () => {
+	const G = id(77);
+	const enGroupe: Partage = { type: 'groupe', id: G };
+	/** Un groupe de Julien et Léa, avec ses joueurs. */
+	async function groupe(...ids: string[]) {
+		base.prepare('INSERT INTO groupes VALUES (?, ?, 1)').run(G, 'Durand');
+		for (const n of [JULIEN, LEA]) base.prepare("INSERT INTO membres VALUES (?, ?, 'membre', 1)").run(G, id(n));
+		await synchro(JULIEN, ids.map((x) => ({ type: 'joueur', contenu: { id: x, nom: x.split('-')[1]!, couleur: 'rouge', symbole: 'rond', partage: enGroupe, creeLe: 1, modifieLe: 1 } })));
+	}
+	const jouerEnGroupe = async (n: number, scores: Record<string, number>) => {
+		const p = { ...jouee(n, scores), partage: enGroupe };
+		expect((await synchro(n, [{ type: 'partie', contenu: p }])).refuses).toEqual([]);
+		return p;
+	};
+	const poster = async (n: number, route: string, corps: unknown) => appel(n, 'POST', `/liens/${route}`, corps);
+	const joueursDuGroupe = async (n: number) => ((await synchro(n)).documents as Libre[]).filter((d) => d.type === 'joueur' && d.contenu.partage.type === 'groupe').map((d) => d.contenu.nom).sort();
+
+	it("« C'est moi » sur un joueur du groupe, puis chacun retrouve ses parties", async () => {
+		await groupe('g-Julien', 'g-Lea', 'g-Maman');
+		await jouerEnGroupe(LEA, { 'g-Lea': 1, 'g-Julien': 4 });
+		const seul = (await poster(JULIEN, 'moi', { joueur: 'g-Julien' })).corps;
+		expect(seul).toMatchObject({ moi: 'g-Julien', proches: [] });
+		expect((await bilan(JULIEN, 'g-Julien')).parties).toBe(1);
+		expect((await poster(LEA, 'moi', { joueur: 'g-Julien' })).statut).toBe(409);
+		const e = (await poster(LEA, 'moi', { joueur: 'g-Lea' })).corps;
+		expect(e.proches.map((p: Libre) => p.nom)).toEqual(['Julien']);
+		/* Hors du groupe aussi, avec les mêmes cartes. */
+		const p = await jouer(LEA, { 'g-Lea': 5, 'g-Julien': 9 });
+		expect(await vues(JULIEN)).toContain(p.id);
+		expect((await bilan(JULIEN, 'g-Julien')).parties).toBe(2);
+		expect((await poster(EVE, 'moi', { joueur: 'g-Maman' })).statut).toBe(400);
+	});
+	it('réunit ma liste et le groupe en une carte, sans perdre de partie, et sait les séparer', async () => {
+		await groupe('g-Julien', 'g-Maman');
+		await joueurs(JULIEN, 'j-Julien', 'j-Maman');
+		await jouer(JULIEN, { 'j-Julien': 1, 'j-Maman': 2 });
+		await jouerEnGroupe(JULIEN, { 'g-Julien': 1, 'g-Maman': 2 });
+		await poster(JULIEN, 'moi', { joueur: 'j-Julien' });
+		await poster(JULIEN, 'moi', { joueur: 'g-Julien' });
+		const e = (await poster(JULIEN, 'reunir', { joueur: 'g-Maman', avec: 'j-Maman' })).corps;
+		expect(e.alias).toEqual({ 'g-Julien': 'j-Julien', 'g-Maman': 'j-Maman' });
+		expect(e.moi).toBe('j-Julien');
+		const b = (await appel(JULIEN, 'GET', '/bilans')).corps;
+		expect(b['j-Julien'].parties).toBe(2);
+		expect(b['j-Maman']).toMatchObject({ parties: 2, victoires: 2 });
+		/* Léa ne connaît Maman que par le groupe : elle n'apprend rien des autres parties. */
+		expect((await bilan(LEA, 'g-Maman')).parties).toBe(1);
+		expect((await poster(JULIEN, 'reunir', { joueur: 'g-Maman', avec: 'l-Inconnu' })).statut).toBe(400);
+		expect((await poster(JULIEN, 'separer', { joueur: 'g-Maman' })).corps.alias).toEqual({ 'g-Julien': 'j-Julien' });
+		expect((await bilan(JULIEN, 'j-Maman')).parties).toBe(1);
+	});
+	it('un joueur de ma liste joue en groupe : il y entre une seule fois', async () => {
+		await groupe('g-Julien');
+		await joueurs(JULIEN, 'j-Maman');
+		await jouerEnGroupe(JULIEN, { 'g-Julien': 1, 'j-Maman': 2 });
+		await jouerEnGroupe(JULIEN, { 'g-Julien': 1, 'j-Maman': 5 });
+		expect(await joueursDuGroupe(LEA)).toEqual(['Julien', 'Maman']);
+		const { alias } = (await synchro(LEA)).liens;
+		await jouerEnGroupe(LEA, { 'g-Julien': 7, [alias['j-Maman']]: 3 });
+		const { classement } = (await appel(LEA, 'GET', `/groupes/${G}`)).corps;
+		expect(classement.joueurs).toHaveLength(2);
+		expect((await bilan(JULIEN, 'j-Maman')).parties).toBe(3);
+	});
+	it("on relie quelqu'un depuis sa carte de groupe, et on accepte avec une carte de groupe", async () => {
+		await groupe('g-Julien', 'g-Lea');
+		const code = await inviter(JULIEN, 'g-Julien', 'g-Lea');
+		const e = (await poster(LEA, 'accepter', { code, de: 'g-Julien', moi: 'g-Lea' })).corps;
+		expect(e.message).toBeUndefined();
+		expect(e.moi).toBe('g-Lea');
+		expect(e.alias).toEqual({});
+		await poster(JULIEN, 'demander', {});
+		expect((await appel(JULIEN, 'DELETE', '/liens/joueurs/g-Lea')).corps.proches).toEqual([]);
+		expect((await synchro(LEA)).liens.moi).toBe('g-Lea');
+		expect((await poster(JULIEN, 'separer', { joueur: 'g-Lea' })).statut).toBe(403);
+		expect((await poster(LEA, 'separer', { joueur: 'g-Lea' })).corps.moi).toBeNull();
+	});
+	it("supprimer la carte en trop garde le lien, et quitter le groupe garde ma liste", async () => {
+		await famille();
+		await groupe('g-Lea');
+		await poster(JULIEN, 'reunir', { joueur: 'g-Lea', avec: 'j-Lea' });
+		await synchro(JULIEN, [{ type: 'joueur', contenu: { id: 'j-Lea', partage: compte(JULIEN), creeLe: 1, modifieLe: t, supprimeLe: t } }]);
+		const e = (await synchro(JULIEN)).liens;
+		expect(e.proches).toHaveLength(1);
+		expect(e.fiches['g-Lea'].compte).toBe(id(LEA));
+		await appel(JULIEN, 'DELETE', `/groupes/${G}/membres/${id(JULIEN)}`);
+		expect((await synchro(JULIEN)).liens.moi).toBe('j-Julien');
+	});
+});
+
+it("la base de la version 0.6 garde ses liens, et compte les parties de groupe", () => {
+	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
+	const chemin = join(dossier, 'a.db');
+	const avant = new DatabaseSync(chemin);
+	for (const e of ETAPES.slice(0, 5)) avant.exec(e);
+	const p = { ...jouee(1, { 'g-Ana': 1, 'g-Bob': 2 }), partage: { type: 'groupe', id: id(9) } };
+	avant.exec(`PRAGMA user_version = 5; INSERT INTO comptes VALUES ('${id(1)}', 'Ana', 1); INSERT INTO groupes VALUES ('${id(9)}', 'G', 1);
+		INSERT INTO personnes VALUES ('p', '${id(1)}'); INSERT INTO fiches VALUES ('a-Ana', '${id(1)}', 'p')`);
+	avant.prepare("INSERT INTO documents VALUES ('partie', ?, ?, ?, ?, 0, 1)").run(p.id, `groupe:${id(9)}`, id(1), JSON.stringify(p));
+	avant.close();
+	const apres = ouvrirBase(chemin);
+	expect(apres.prepare('SELECT * FROM fiches').all().map((x) => ({ ...x }))).toEqual([{ joueur: 'a-Ana', compte: id(1), groupe: null, personne: 'p' }]);
+	expect(apres.prepare('SELECT count(*) AS n FROM presences WHERE auteur = ?').get(`groupe:${id(9)}`)).toEqual({ n: 2 });
 	apres.close();
 	rmSync(dossier, { recursive: true });
 });

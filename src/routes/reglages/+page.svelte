@@ -11,6 +11,9 @@
 	let bilan = $state<Bilan | null>(null);
 	let erreur = $state('');
 	let occupe = $state(false);
+	/** Un fichier choisi avant cela serait ignoré. */
+	let pret = $state(false);
+	$effect(() => void (pret = true));
 	onMount(async () => {
 		veille = 'wakeLock' in navigator;
 		protege = (await navigator.storage?.persisted?.()) ?? false;
@@ -76,7 +79,7 @@
 		<div class="rang">
 			<button class="btn principal" type="button" onclick={exporter}>Exporter mes données</button>
 			<label class="btn fichier">
-				<input type="file" accept="application/json,.json" onchange={importer} disabled={occupe} />
+				<input type="file" accept="application/json,.json" onchange={importer} disabled={occupe || !pret} />
 				{occupe ? 'Import en cours…' : 'Importer un export'}
 			</label>
 			{#if protege === false}<button class="btn" type="button" onclick={proteger}>Demander une protection</button>{/if}
