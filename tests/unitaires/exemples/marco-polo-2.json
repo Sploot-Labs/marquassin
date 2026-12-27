@@ -1,0 +1,231 @@
+[
+	{
+		"nom": "livret, blasons de Bleu seuls (17 points) ; les autres cases à 0 et l'adversaire Vert sont inventés",
+		"manches": 1,
+		"saisies": {
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"objectif": 0,
+					"blasons": 7,
+					"bonus": 2,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 0
+				}
+			},
+			"Vert": {
+				"0": {
+					"piste": 0,
+					"objectif": 0,
+					"blasons": 1,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 1
+				}
+			}
+		},
+		"totaux": {
+			"Bleu": 17,
+			"Vert": 8
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes, égalité en tête aux contrats, plus de 13 blasons, piste négative",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"objectif": 10,
+					"blasons": 8,
+					"bonus": 3,
+					"marchandises": 5,
+					"pieces": 23,
+					"contrats": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"objectif": 5,
+					"blasons": 6,
+					"bonus": 1,
+					"marchandises": 4,
+					"pieces": 9,
+					"contrats": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 55,
+					"objectif": 0,
+					"blasons": 9,
+					"bonus": 5,
+					"marchandises": 1,
+					"pieces": 10,
+					"contrats": 4
+				}
+			},
+			"D": {
+				"0": {
+					"piste": -3,
+					"objectif": 0,
+					"blasons": 1,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 112,
+			"B": 95,
+			"C": 103,
+			"D": -3
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à deux, rien pour le deuxième aux contrats, égalité départagée aux chameaux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"objectif": 0,
+					"blasons": 0,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 5,
+					"chameaux": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 44,
+					"objectif": 0,
+					"blasons": 4,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 4,
+					"chameaux": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 48
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à trois, deuxième place partagée aux contrats, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"objectif": 0,
+					"blasons": 0,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 3,
+					"chameaux": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 34,
+					"objectif": 0,
+					"blasons": 0,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 2,
+					"chameaux": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 20,
+					"objectif": 0,
+					"blasons": 0,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 2,
+					"chameaux": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 38,
+			"C": 24
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à trois, une seule personne a rempli des contrats",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"objectif": 0,
+					"blasons": 0,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"objectif": 0,
+					"blasons": 0,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 9,
+					"objectif": 0,
+					"blasons": 0,
+					"bonus": 0,
+					"marchandises": 0,
+					"pieces": 0,
+					"contrats": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 10,
+			"C": 9
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

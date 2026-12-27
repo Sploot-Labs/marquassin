@@ -1,0 +1,124 @@
+{
+	"format": 1,
+	"id": "nusfjord",
+	"version": 1,
+	"nom": "Nusfjord",
+	"motsCles": [
+		"uwe rosenberg",
+		"lookout",
+		"mayfair",
+		"peche",
+		"poisson",
+		"norvege",
+		"lofoten",
+		"port",
+		"ouvriers"
+	],
+	"symbole": "poisson",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "navires",
+			"libelle": "Points des navires",
+			"aide": "Valeurs imprimées sur vos tuiles : sloop 1, cotre 2, goélette 4",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "batiments",
+			"libelle": "Points fixes des bâtiments",
+			"aide": "Valeurs imprimées sur vos cartes, certaines sont négatives",
+			"type": "nombre",
+			"min": -30,
+			"max": 150
+		},
+		{
+			"id": "conditions",
+			"libelle": "Bâtiments à astérisque",
+			"aide": "Points obtenus selon la condition de chaque carte, 0 sinon",
+			"type": "nombre",
+			"min": -30,
+			"max": 150
+		},
+		{
+			"id": "actions",
+			"libelle": "Actions émises",
+			"unite": "une action émise",
+			"aide": "1 point chacune, de toute couleur, si elle est en votre possession",
+			"type": "compteur",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "or",
+			"libelle": "Or",
+			"aide": "1 point par or du plateau rond. Celui laissé dans la Réserve du port ne compte pas",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "emplacements",
+			"libelle": "Emplacements de bâtiment libres",
+			"unite": "un emplacement libre",
+			"aide": "1 point perdu chacun. Une case couverte par une forêt n'est pas libre",
+			"section": "Points perdus",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "non-emises",
+			"libelle": "Actions non émises",
+			"unite": "une action non émise",
+			"aide": "1 point perdu chacune",
+			"section": "Points perdus",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		}
+	],
+	"calculs": [
+		{
+			"id": "pertes",
+			"libelle": "Points perdus",
+			"valeur": {
+				"oppose": {
+					"somme": [
+						"emplacements",
+						"non-emises"
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"navires",
+			"batiments",
+			"conditions",
+			"actions",
+			"or",
+			"pertes"
+		]
+	},
+	"source": {
+		"titre": "Règle Nusfjord, Lookout Games et Mayfair Games, 2017, en anglais",
+		"url": "https://boardgame.bg/nusfjord%20rules.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret officiel hébergée par une boutique, décompte page 15. Pas de livret français trouvé : les termes sont traduits par nos soins. L'annexe qui détaille les bâtiments n'a pas pu être lue. L'édition Big Box et les paquets supplémentaires ne sont pas vérifiés."
+	},
+	"remarques": [
+		"À égalité, la victoire est partagée.",
+		"Les actions restées sur le plateau Action ne rapportent rien : elles ne sont en possession de personne.",
+		"En solo, le décompte est le même. Selon le livret, un bon score se situe entre 30 et 40 points."
+	]
+}

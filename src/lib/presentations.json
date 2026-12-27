@@ -6631,5 +6631,431 @@
 				"teinte": "rouge"
 			}
 		}
+	},
+	"glen-more-2": {
+		"titre": "Quel clan domine les Highlands ?",
+		"champs": {
+			"ecossais": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"lieux": {
+				"icone": "carte",
+				"teinte": "vert"
+			},
+			"tonneaux": {
+				"icone": "tonneau",
+				"teinte": "brun"
+			},
+			"personnages": {
+				"icone": "main",
+				"teinte": "violet"
+			},
+			"jetons": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"tuiles": {
+				"icone": "grille",
+				"teinte": "vert"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"armadale": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"ressources": {
+				"icone": "ble",
+				"teinte": "gris"
+			}
+		}
+	},
+	"hallertau": {
+		"titre": "Quel village prospère au pays du houblon ?",
+		"champs": {
+			"foyer": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"artisans": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"moutons": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"bijoux": {
+				"icone": "anneau",
+				"teinte": "turquoise"
+			},
+			"champs": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"reserve": {
+				"icone": "tonneau",
+				"teinte": "orange"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"nusfjord": {
+		"titre": "Qui fait prospérer le port ?",
+		"champs": {
+			"navires": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"conditions": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"actions": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"emplacements": {
+				"icone": "grille",
+				"teinte": "gris"
+			},
+			"non-emises": {
+				"icone": "enveloppe",
+				"teinte": "brun"
+			}
+		}
+	},
+	"great-western-trail-argentine": {
+		"titre": "Qui règne sur la pampa ?",
+		"champs": {
+			"pesos": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"navires": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"villes": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"gares": {
+				"icone": "train",
+				"teinte": "gris"
+			},
+			"fermiers": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"betail": {
+				"icone": "boeuf",
+				"teinte": "brun"
+			},
+			"objectifs": {
+				"icone": "parchemin",
+				"teinte": "turquoise"
+			},
+			"chefs": {
+				"icone": "ticket",
+				"teinte": "violet"
+			},
+			"travailleurs": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"disque": {
+				"icone": "rond",
+				"teinte": "vert"
+			},
+			"jeton": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"marco-polo-2": {
+		"titre": "Qui sert le mieux le Grand Khan ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"objectif": {
+				"icone": "carte",
+				"teinte": "orange"
+			},
+			"blasons": {
+				"icone": "bouclier",
+				"teinte": "bleu"
+			},
+			"bonus": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"marchandises": {
+				"icone": "epice",
+				"teinte": "violet"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"chameaux": {
+				"icone": "patte",
+				"teinte": "orange"
+			}
+		}
+	},
+	"clank-catacombes": {
+		"titre": "Qui remonte des catacombes les poches pleines ?",
+		"champs": {
+			"destin": {
+				"icone": "drapeaufin",
+				"teinte": "rouge"
+			},
+			"artefact": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"autres-artefacts": {
+				"icone": "vase",
+				"teinte": "brun"
+			},
+			"jetons": {
+				"icone": "cle",
+				"teinte": "bleu"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"prisonniers": {
+				"icone": "barriere",
+				"teinte": "violet"
+			}
+		}
+	},
+	"roll-player": {
+		"titre": "Quel héros entre dans la légende ?",
+		"champs": {
+			"objectifs": {
+				"icone": "de6",
+				"teinte": "orange"
+			},
+			"des-classe": {
+				"icone": "de3",
+				"teinte": "rouge"
+			},
+			"alignement": {
+				"icone": "boussole",
+				"teinte": "turquoise"
+			},
+			"antecedents": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"armure": {
+				"icone": "bouclier",
+				"teinte": "gris"
+			},
+			"ensembles": {
+				"icone": "medaille",
+				"teinte": "bleu"
+			},
+			"traits": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"endeavor-eaux-profondes": {
+		"titre": "Qui veillera sur l'océan ?",
+		"champs": {
+			"reputation": {
+				"icone": "bulle",
+				"teinte": "orange"
+			},
+			"inspiration": {
+				"icone": "soleil",
+				"teinte": "vert"
+			},
+			"coordination": {
+				"icone": "boussole",
+				"teinte": "jaune"
+			},
+			"ingeniosite": {
+				"icone": "reglages",
+				"teinte": "bleu"
+			},
+			"impact": {
+				"icone": "hexagone",
+				"teinte": "violet"
+			},
+			"revues": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"objectif-1": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"objectif-2": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"objectif-3": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"recherche": {
+				"icone": "adn",
+				"teinte": "vert"
+			},
+			"disques": {
+				"icone": "rond",
+				"teinte": "gris"
+			}
+		}
+	},
+	"darwins-journey": {
+		"titre": "Qui fera avancer la science ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"argentes": {
+				"icone": "medaille",
+				"teinte": "gris"
+			},
+			"dores": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"colonne": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"tentes": {
+				"icone": "triangle",
+				"teinte": "orange"
+			},
+			"cinq": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"six": {
+				"icone": "pion",
+				"teinte": "violet"
+			},
+			"rangees": {
+				"icone": "colonne",
+				"teinte": "brun"
+			},
+			"livres": {
+				"icone": "livreouvert",
+				"teinte": "turquoise"
+			},
+			"livre-bonus": {
+				"icone": "livre",
+				"teinte": "turquoise"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"savoir": {
+				"icone": "bulle",
+				"teinte": "violet"
+			},
+			"position": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"apiary": {
+		"titre": "Quelle ruche conquiert les étoiles ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"graines": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"fermes": {
+				"icone": "ble",
+				"teinte": "vert"
+			},
+			"recrues": {
+				"icone": "equipe",
+				"teinte": "bleu"
+			},
+			"innovations": {
+				"icone": "eclair",
+				"teinte": "rose"
+			},
+			"sculptures": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"faveur": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"ruche": {
+				"icone": "hexagone",
+				"teinte": "orange"
+			},
+			"cadres": {
+				"icone": "grille",
+				"teinte": "bleu"
+			},
+			"faction": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"hibernation": {
+				"icone": "lune",
+				"teinte": "gris"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "brun"
+			}
+		}
 	}
 }

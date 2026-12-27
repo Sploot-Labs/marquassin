@@ -1,0 +1,108 @@
+[
+	{
+		"nom": "exemple du livret, page 15 (actions et or séparés d'après l'image : 5 et 16)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"navires": 7,
+					"batiments": 4,
+					"conditions": 8,
+					"actions": 5,
+					"or": 16,
+					"emplacements": 3,
+					"non-emises": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 35
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : bâtiments à valeur négative et score sous 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"navires": 0,
+					"batiments": -2,
+					"conditions": 0,
+					"actions": 2,
+					"or": 1,
+					"emplacements": 5,
+					"non-emises": 3
+				}
+			},
+			"B": {
+				"0": {
+					"navires": 9,
+					"batiments": 12,
+					"conditions": 6,
+					"actions": 7,
+					"or": 4,
+					"emplacements": 0,
+					"non-emises": 0
+				}
+			},
+			"C": {
+				"0": {
+					"navires": 4,
+					"batiments": 5,
+					"conditions": 0,
+					"actions": 3,
+					"or": 2,
+					"emplacements": 1,
+					"non-emises": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": -7,
+			"B": 38,
+			"C": 12
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"navires": 6,
+					"batiments": 10,
+					"conditions": 5,
+					"actions": 4,
+					"or": 3,
+					"emplacements": 2,
+					"non-emises": 1
+				}
+			},
+			"B": {
+				"0": {
+					"navires": 8,
+					"batiments": 6,
+					"conditions": 0,
+					"actions": 6,
+					"or": 5,
+					"emplacements": 0,
+					"non-emises": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 25
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

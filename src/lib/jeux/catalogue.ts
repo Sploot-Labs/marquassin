@@ -322,6 +322,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "apiary",
+		"nom": "Apiary",
+		"symbole": "hexagone",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"stonemaier",
+			"matagot",
+			"vogelmann",
+			"abeilles",
+			"ruche",
+			"espace",
+			"mellifera",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "arboretum",
 		"nom": "Arboretum",
 		"symbole": "arbre",
@@ -853,6 +876,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "clank-catacombes",
+		"nom": "Clank! Catacombes",
+		"symbole": "pepite",
+		"ambiance": "table",
+		"motsCles": [
+			"clank",
+			"catacombs",
+			"catacombes",
+			"deck-building",
+			"dragon",
+			"squelette",
+			"donjon",
+			"tuiles",
+			"voleurs",
+			"origames",
+			"dire wolf"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "clank",
 		"nom": "Clank! Les Aventuriers du deck-building",
 		"symbole": "pepite",
@@ -1038,6 +1087,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "darwins-journey",
+		"nom": "Darwin's Journey",
+		"symbole": "boussole",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"darwin",
+			"journey",
+			"voyage de darwin",
+			"beagle",
+			"galapagos",
+			"evolution",
+			"thundergryph",
+			"luciani",
+			"mangone",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1348,6 +1422,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"legendes",
 			"dieux",
 			"cartes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "endeavor-eaux-profondes",
+		"nom": "Endeavor : Eaux profondes",
+		"symbole": "vague",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"endeavor deep sea",
+			"deep sea",
+			"super meeple",
+			"burnt island games",
+			"grand gamers guild",
+			"de visser",
+			"jarratt gray",
+			"océan",
+			"sous-marin",
+			"exploration"
 		],
 		"joueurs": {
 			"min": 2,
@@ -1681,6 +1780,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "glen-more-2",
+		"nom": "Glen More II : Chronicles",
+		"symbole": "montagne",
+		"ambiance": "prairie",
+		"motsCles": [
+			"glen more",
+			"glen more 2",
+			"glen more ii chronicles",
+			"écosse",
+			"clan",
+			"whisky",
+			"highlands",
+			"cramer",
+			"funtails",
+			"super meeple",
+			"tuiles"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 4
+	},
+	{
 		"id": "gloomhaven",
 		"nom": "Gloomhaven",
 		"symbole": "epee",
@@ -1726,6 +1851,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "great-western-trail-argentine",
+		"nom": "Great Western Trail : Argentine",
+		"symbole": "boeuf",
+		"ambiance": "prairie",
+		"motsCles": [
+			"great western trail argentina",
+			"great western",
+			"gwt",
+			"argentina",
+			"vaches",
+			"bétail",
+			"buenos aires",
+			"gaucho",
+			"pampa",
+			"pfister",
+			"eggertspiele"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "great-western-trail",
 		"nom": "Great Western Trail (première édition)",
 		"symbole": "boeuf",
@@ -1742,6 +1893,29 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "hallertau",
+		"nom": "Hallertau",
+		"symbole": "feuille",
+		"ambiance": "prairie",
+		"motsCles": [
+			"rosenberg",
+			"funforge",
+			"lookout",
+			"houblon",
+			"bavière",
+			"moutons",
+			"foyer rural",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -2619,6 +2793,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "marco-polo-2",
+		"nom": "Marco Polo II",
+		"symbole": "boussole",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"marco polo 2",
+			"in the service of the khan",
+			"im auftrag des khan",
+			"au service du khan",
+			"les voyages de marco polo",
+			"hans im glück",
+			"z-man",
+			"tascini",
+			"luciani",
+			"route de la soie",
+			"dés",
+			"chameaux"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "mission-planete-rouge",
 		"nom": "Mission : Planète Rouge (deuxième édition)",
 		"symbole": "planete",
@@ -2863,6 +3064,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "nusfjord",
+		"nom": "Nusfjord",
+		"symbole": "poisson",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"uwe rosenberg",
+			"lookout",
+			"mayfair",
+			"peche",
+			"poisson",
+			"norvege",
+			"lofoten",
+			"port",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "orleans",
@@ -3389,6 +3614,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "roll-player",
+		"nom": "Roll Player",
+		"symbole": "epee",
+		"ambiance": "salon",
+		"motsCles": [
+			"dés",
+			"héros",
+			"fantasy",
+			"personnage",
+			"matejka",
+			"thunderworks",
+			"intrafin",
+			"jeu de rôle"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "rummikub",

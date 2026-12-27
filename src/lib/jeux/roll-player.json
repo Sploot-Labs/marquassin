@@ -1,0 +1,181 @@
+{
+	"format": 1,
+	"id": "roll-player",
+	"version": 1,
+	"nom": "Roll Player",
+	"motsCles": [
+		"dés",
+		"héros",
+		"fantasy",
+		"personnage",
+		"matejka",
+		"thunderworks",
+		"intrafin",
+		"jeu de rôle"
+	],
+	"symbole": "epee",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces d'or",
+			"valeur": "or",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Le moins de dés à la couleur de la Classe",
+			"valeur": "des-classe",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs de Caractéristique",
+			"aide": "Additionnez les étoiles des lignes dont l'objectif est atteint, bonus de Race et d'Armes compris",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "des-classe",
+			"libelle": "Dés à la couleur de la Classe",
+			"unite": "un dé de Classe",
+			"aide": "1 point par dé de votre fiche",
+			"type": "compteur",
+			"min": 0,
+			"max": 18
+		},
+		{
+			"id": "alignement",
+			"libelle": "Alignement",
+			"aide": "Points de la case où se trouve votre pion, parfois négatifs",
+			"type": "nombre",
+			"min": -10,
+			"max": 10
+		},
+		{
+			"id": "antecedents",
+			"libelle": "Dés conformes aux Antécédents",
+			"unite": "un dé bien placé",
+			"aide": "Couleur et position justes. 2 ou 3 dés : 1 point, 4 ou 5 : 3 points, 6 : 6 points",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "armure",
+			"libelle": "Points des ensembles d'Armure",
+			"aide": "Additionnez, pour la Maille, le Cuir et le Mystique, l'étoile qui correspond à votre nombre de cartes",
+			"section": "Armure",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "ensembles",
+			"libelle": "Ensembles adaptés à la Classe",
+			"unite": "un ensemble adapté",
+			"aide": "1 point par ensemble porté dont la carte cite la couleur de votre Classe, pas par carte",
+			"section": "Armure",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "traits",
+			"libelle": "Traits de caractère",
+			"aide": "Total des points de vos cartes Trait",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "or",
+			"libelle": "Pièces d'or restantes",
+			"aide": "Départage une égalité. En solo : 1 point par groupe de 8 pièces",
+			"section": "Or",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-antecedents",
+			"libelle": "Points des Antécédents",
+			"valeur": {
+				"table": {
+					"valeur": "antecedents",
+					"points": [
+						0,
+						0,
+						1,
+						1,
+						3,
+						3,
+						6
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-or-solo",
+			"libelle": "Points de l'or en solo",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"quotient": [
+						{
+							"siVide": [
+								"or",
+								0
+							]
+						},
+						8
+					]
+				},
+				"sinon": 0
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"objectifs",
+			"des-classe",
+			"alignement",
+			"points-antecedents",
+			"armure",
+			"ensembles",
+			"traits",
+			"interne-or-solo"
+		]
+	},
+	"source": {
+		"titre": "Roll Player, livret de règles français, Intrafin Games, « Score final », pages 11 et 12, et mode solo, page 15",
+		"url": "https://cdn.1j1ju.com/medias/fe/7e/61-roll-player-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne chiffre que l'armure, pas un score complet. Les maximums des objectifs, de l'alignement, de l'armure, des traits et de l'or ne viennent pas du livret."
+	},
+	"remarques": [
+		"Un objectif à valeur unique doit être atteint exactement ; une plage comprend ses deux bornes ; un « + » accepte toute valeur supérieure.",
+		"Égalité : le plus de pièces d'or, puis le moins de dés à la couleur de sa Classe, puis la victoire est partagée.",
+		"En solo : 21 ou moins, PNJ ; 22 à 25, Mercenaire ; 26 à 29, Aventurier ; 30 à 33, Sommité ; 34 à 37, Chef de Clan ; 38 et plus, Véritable Héros.",
+		"Jeu de base seulement, sans les extensions."
+	]
+}

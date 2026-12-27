@@ -1,0 +1,213 @@
+[
+	{
+		"nom": "exemple du livret : l'armure du Clerc, 4 cartes de Maille, seule partie chiffrée ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"armure": 7,
+					"ensembles": 1
+				}
+			},
+			"B": {
+				"0": {
+					"armure": 4,
+					"ensembles": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 4
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : décompte complet à trois, alignement négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 9,
+					"des-classe": 5,
+					"alignement": 3,
+					"antecedents": 4,
+					"armure": 7,
+					"ensembles": 1,
+					"traits": 4,
+					"or": 3
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 12,
+					"des-classe": 4,
+					"alignement": -1,
+					"antecedents": 6,
+					"armure": 2,
+					"ensembles": 0,
+					"traits": 3,
+					"or": 6
+				}
+			},
+			"C": {
+				"0": {
+					"objectifs": 7,
+					"des-classe": 6,
+					"alignement": 0,
+					"antecedents": 1,
+					"armure": 0,
+					"ensembles": 0,
+					"traits": 8,
+					"or": 20
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 26,
+			"C": 21
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée à l'or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 10,
+					"des-classe": 4,
+					"alignement": 1,
+					"antecedents": 2,
+					"armure": 4,
+					"ensembles": 0,
+					"traits": 2,
+					"or": 3
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 8,
+					"des-classe": 5,
+					"alignement": 1,
+					"antecedents": 3,
+					"armure": 4,
+					"ensembles": 1,
+					"traits": 2,
+					"or": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 22
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : même or, départage au moins de dés de Classe",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 10,
+					"des-classe": 4,
+					"alignement": 1,
+					"antecedents": 2,
+					"armure": 4,
+					"ensembles": 0,
+					"traits": 2,
+					"or": 5
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 8,
+					"des-classe": 5,
+					"alignement": 1,
+					"antecedents": 3,
+					"armure": 4,
+					"ensembles": 1,
+					"traits": 2,
+					"or": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 22
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 10,
+					"des-classe": 4,
+					"alignement": 1,
+					"antecedents": 2,
+					"armure": 4,
+					"ensembles": 0,
+					"traits": 2,
+					"or": 5
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 9,
+					"des-classe": 4,
+					"alignement": 1,
+					"antecedents": 3,
+					"armure": 4,
+					"ensembles": 1,
+					"traits": 2,
+					"or": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 22
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : solo, 17 pièces d'or rapportent 2 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 10,
+					"des-classe": 5,
+					"alignement": 2,
+					"antecedents": 5,
+					"armure": 4,
+					"ensembles": 1,
+					"traits": 3,
+					"or": 17
+				}
+			}
+		},
+		"totaux": {
+			"A": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

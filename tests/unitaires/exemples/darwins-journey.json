@@ -1,0 +1,182 @@
+[
+	{
+		"nom": "livret page 25, exemples partiels : plateau (A, 43 + 4 du livre bonus), piste (B, 36), le reste supposé à 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"argentes": 9,
+					"dores": 12,
+					"cinq": 1,
+					"six": 1,
+					"rangees": 2,
+					"livres": 0,
+					"pieces": 0,
+					"savoir": 0,
+					"colonne": true,
+					"tentes": true,
+					"livre-bonus": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"argentes": 0,
+					"dores": 0,
+					"cinq": 0,
+					"six": 0,
+					"rangees": 2,
+					"livres": 9,
+					"pieces": 0,
+					"savoir": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 88,
+					"argentes": 4,
+					"dores": 9,
+					"cinq": 2,
+					"six": 0,
+					"rangees": 3,
+					"livres": 7,
+					"pieces": 9,
+					"savoir": 2,
+					"tentes": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 74,
+					"argentes": 11,
+					"dores": 21,
+					"cinq": 0,
+					"six": 2,
+					"rangees": 3,
+					"livres": 8,
+					"pieces": 4,
+					"savoir": 0,
+					"colonne": true,
+					"livre-bonus": true
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 101,
+					"argentes": 1,
+					"dores": 0,
+					"cinq": 0,
+					"six": 0,
+					"rangees": 3,
+					"livres": 3,
+					"pieces": 15,
+					"savoir": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 150,
+			"B": 175,
+			"C": 121
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'avancée sur la piste Évolution",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"argentes": 0,
+					"dores": 0,
+					"cinq": 0,
+					"six": 0,
+					"rangees": 0,
+					"livres": 5,
+					"pieces": 5,
+					"savoir": 0,
+					"position": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 61,
+					"argentes": 0,
+					"dores": 0,
+					"cinq": 0,
+					"six": 0,
+					"rangees": 0,
+					"livres": 5,
+					"pieces": 4,
+					"savoir": 0,
+					"position": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 71,
+			"B": 71
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux pièces restantes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"argentes": 0,
+					"dores": 0,
+					"cinq": 0,
+					"six": 0,
+					"rangees": 0,
+					"livres": 6,
+					"pieces": 6,
+					"savoir": 0,
+					"position": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"argentes": 0,
+					"dores": 0,
+					"cinq": 0,
+					"six": 0,
+					"rangees": 0,
+					"livres": 6,
+					"pieces": 8,
+					"savoir": 0,
+					"position": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 63,
+			"B": 63
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]
