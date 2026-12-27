@@ -14,6 +14,7 @@
 	import {
 		ajouterManche,
 		annuler,
+		faireCommencer,
 		nomManche,
 		peutAjouterManche,
 		retablir,
@@ -194,6 +195,25 @@
 		modifier((x) => saisirPhoto(x, manche, qui.id, valeurs));
 		annoncer(`Photo de ${qui.nom} enregistrée`);
 	}
+	/** Tant que rien n'est fait, il n'y a rien à annuler : la barre propose de tirer le premier joueur. */
+	const auDepart = $derived(!!partie && !partie.journal.length && !partie.refaire.length);
+	const coureurs = $derived(partie?.participants.filter((p) => !p.retire) ?? []);
+	let course = $state.raw<typeof import('#lib/tirage/Course.svelte').default | null>(null);
+	let courseOuverte = $state(false);
+	async function tirer() {
+		try {
+			course = (await import('#lib/tirage/Course.svelte')).default;
+			courseOuverte = true;
+		} catch {
+			messages.dire('Pas de réseau. Réessayez une fois connecté.');
+		}
+	}
+	function garderOrdre(gagnant: number) {
+		const premier = coureurs[gagnant];
+		if (!premier) return;
+		modifier((x) => faireCommencer(x, premier.id));
+		void viser('#joueur-actif');
+	}
 	async function viser(selecteur: string) {
 		await tick();
 		document.querySelector<HTMLElement>(selecteur)?.focus({ preventScroll: true });
@@ -303,7 +323,7 @@
 	);
 
 	function clavier(e: KeyboardEvent) {
-		if (options || photoOuverte || finOuverte || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+		if (options || photoOuverte || courseOuverte || finOuverte || !(e.ctrlKey || e.metaKey) || e.altKey) return;
 		const t = e.key.toLowerCase();
 		if (t === 'z' || t === 'y') {
 			e.preventDefault();
@@ -427,8 +447,12 @@
 		</div>
 
 		<div class="barre" role="group" aria-label="Actions de la partie">
-			<button type="button" aria-disabled={!p.journal.length} onclick={() => reculer(annuler, 'Annulé')}><Icone nom="annuler" />Annuler</button>
-			<button type="button" aria-disabled={!p.refaire.length} onclick={() => reculer(retablir, 'Rétabli')}><Icone nom="retablir" />Rétablir</button>
+			{#if auDepart && coureurs.length > 1}
+				<button class="premier" type="button" onclick={tirer}><Icone nom="patte" />Qui commence ?</button>
+			{:else}
+				<button type="button" aria-disabled={!p.journal.length} onclick={() => reculer(annuler, 'Annulé')}><Icone nom="annuler" />Annuler</button>
+				<button type="button" aria-disabled={!p.refaire.length} onclick={() => reculer(retablir, 'Rétabli')}><Icone nom="retablir" />Rétablir</button>
+			{/if}
 			{#if pos.vue === 'saisie'}
 				<button class="vue" type="button" onclick={() => { aller({ vue: 'tableau' }); void viser('#t-tableau'); }}><Icone nom="tableau" />Tableau</button>
 			{:else}
@@ -462,6 +486,10 @@
 			<button class="btn principal" type="button" onclick={() => finir(true)}>Voir le résultat quand même</button>
 		{/if}
 	</Dialogue>
+	{#if course}
+		{const Course = $derived(course)}
+		<Course joueurs={coureurs} bind:ouvert={courseOuverte} garder={garderOrdre} />
+	{/if}
 	{#if photo}
 		<photo.Boite partie={p} participant={photo.qui} manche={photo.manche} bind:ouvert={photoOuverte} enregistrer={garderPhoto} />
 	{/if}
@@ -717,6 +745,11 @@
 		border-radius: var(--r2);
 		background: none;
 		font-size: 0.8125rem;
+	}
+	/* À la place d'« Annuler » et « Rétablir ». */
+	.barre .premier {
+		grid-column: span 2;
+		font-weight: 700;
 	}
 	.barre button[aria-disabled='true'] {
 		color: var(--encre-2);

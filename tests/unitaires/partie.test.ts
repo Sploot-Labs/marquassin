@@ -7,6 +7,7 @@ import {
 	changerNote,
 	changerParticipants,
 	changerPartage,
+	faireCommencer,
 	rejouer,
 	retablir,
 	retirerManche,
@@ -98,6 +99,18 @@ describe('feuille figée', () => {
 		expect(n.participants.map((x) => x.id)).toEqual(['A', 'B']);
 		expect(n.saisies).toEqual({});
 		expect(n.id).not.toBe(p.id);
+	});
+	it("fait commencer un joueur sans changer l'ordre de la table, et s'annule", () => {
+		const p = partie('pixies', 'A', 'B', 'C', 'D');
+		p.participants[1]!.retire = true;
+		const n = faireCommencer(p, 'C');
+		expect(n.participants.map((x) => x.id)).toEqual(['C', 'D', 'A', 'B']);
+		expect(n.position.participant).toBe('C');
+		expect(annuler(n).participants).toEqual(p.participants);
+		/* Déjà en tête : rien à annuler. */
+		expect(faireCommencer(p, 'A').journal).toEqual([]);
+		expect(faireCommencer(p, 'B')).toBe(p);
+		expect(faireCommencer(p, 'inconnu')).toBe(p);
 	});
 });
 

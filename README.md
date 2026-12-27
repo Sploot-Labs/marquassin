@@ -68,7 +68,7 @@ Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les 
 
 ## Tirer au sort
 
-Deux tirages, sans compte et sans réseau. Depuis l'accueil, `/tirage` désigne un premier joueur ou forme des groupes avec les doigts posés sur l'écran, ou d'après le nombre de joueurs s'il n'est pas tactile. Dans « Qui joue ? », le bouton « Qui commence ? » lance une course de sangliers aux couleurs des joueurs, et le gagnant passe en tête du tour.
+Deux tirages, sans compte et sans réseau. Depuis l'accueil, `/tirage` désigne un premier joueur ou forme des groupes avec les doigts posés sur l'écran, ou d'après le nombre de joueurs s'il n'est pas tactile. Dans « Qui joue ? », le bouton « Qui commence ? » lance une course de sangliers aux couleurs des joueurs, et le gagnant passe en tête du tour. Une partie relancée saute cet écran : le même bouton est dans la barre du bas de la feuille, jusqu'à la première action.
 
 Le résultat est tiré avant l'animation, dans `src/lib/moteur/tirage.ts`. Les dessins sont dans `src/lib/tirage`. Quand l'appareil demande moins d'animations, le résultat de la course s'affiche directement.
 

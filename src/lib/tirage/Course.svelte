@@ -7,7 +7,7 @@
 		joueurs,
 		ouvert = $bindable(false),
 		garder
-	}: { joueurs: { id: string; nom: string; couleur: string }[]; ouvert?: boolean; garder: (gagnant: number) => void } = $props();
+	}: { joueurs: { id: string; nom: string; couleur: string; joueurs?: unknown[] }[]; ouvert?: boolean; garder: (gagnant: number) => void } = $props();
 
 	const id = $props.id();
 	let boite: HTMLDialogElement;
@@ -71,7 +71,7 @@
 			<button class="btn passer" type="button" autofocus bind:this={bouton} onclick={() => course?.passer()}>Passer la course</button>
 		{:else}
 			<div class="carte pile serre" bind:this={carte}>
-				<h2 id="{id}-t" tabindex="-1" bind:this={titre}>{joueurs[gagnant]!.nom} commence !</h2>
+				<h2 id="{id}-t" tabindex="-1" bind:this={titre}>{joueurs[gagnant]!.nom} {(joueurs[gagnant]!.joueurs?.length ?? 1) > 1 ? 'commencent' : 'commence'} !</h2>
 				<p>Ordre du tour : {commencerPar(joueurs, gagnant).map((j) => j.nom).join(', ')}.</p>
 				<div class="rang">
 					<button class="btn principal" type="button" onclick={() => (garder(gagnant!), (ouvert = false))}>Garder cet ordre</button>
