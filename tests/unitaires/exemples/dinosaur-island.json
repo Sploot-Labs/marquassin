@@ -1,0 +1,112 @@
+[
+	{
+		"nom": "objectif à 8 points partagé tiré du livret page 16, tout le reste et les totaux inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 43,
+					"attractions": 9,
+					"dinosaures": 28,
+					"enclos-vides": 0,
+					"objectifs": 8,
+					"argent": 12
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 38,
+					"attractions": 6,
+					"dinosaures": 31,
+					"enclos-vides": 1,
+					"objectifs": 15,
+					"argent": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 81
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'argent restant",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"attractions": 5,
+					"dinosaures": 20,
+					"enclos-vides": 0,
+					"objectifs": 7,
+					"argent": 11
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 41,
+					"attractions": 5,
+					"dinosaures": 20,
+					"enclos-vides": 0,
+					"objectifs": 6,
+					"argent": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 74,
+			"B": 74
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : enclos vides, score négatif et piste dépassée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 3,
+					"attractions": 0,
+					"dinosaures": 1,
+					"enclos-vides": 2,
+					"objectifs": 0,
+					"argent": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 62,
+					"attractions": 12,
+					"dinosaures": 44,
+					"enclos-vides": 0,
+					"objectifs": 21,
+					"argent": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 20,
+					"attractions": 3,
+					"dinosaures": 10,
+					"enclos-vides": 1,
+					"objectifs": 6,
+					"argent": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -16,
+			"B": 140,
+			"C": 29
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

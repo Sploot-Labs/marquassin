@@ -1,0 +1,88 @@
+[
+	{
+		"nom": "exemple du livret, page 13 (A : Paul, B : George, C : Ringo, D : John)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"haut-a": 19,
+					"haut-b": 19,
+					"bas-a": 23,
+					"bas-b": 18,
+					"jetons": 1,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"haut-a": 16,
+					"haut-b": 17,
+					"bas-a": 23,
+					"bas-b": 21,
+					"jetons": 1,
+					"ordre": 3
+				}
+			},
+			"C": {
+				"0": {
+					"haut-a": 20,
+					"haut-b": 17,
+					"bas-a": 22,
+					"bas-b": 19,
+					"jetons": 0,
+					"ordre": 2
+				}
+			},
+			"D": {
+				"0": {
+					"haut-a": 18,
+					"haut-b": 22,
+					"bas-a": 19,
+					"bas-b": 15,
+					"jetons": 1,
+					"ordre": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 38,
+			"C": 36,
+			"D": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : pistes au maximum, deux jetons de la tribu Seneca, et une piste restée à zéro",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"haut-a": 25,
+					"haut-b": 25,
+					"bas-a": 25,
+					"bas-b": 25,
+					"jetons": 2
+				}
+			},
+			"B": {
+				"0": {
+					"haut-a": 0,
+					"haut-b": 25,
+					"bas-a": 12,
+					"bas-b": 9,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 52,
+			"B": 9
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

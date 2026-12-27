@@ -1,0 +1,154 @@
+{
+	"format": 1,
+	"id": "wendake",
+	"version": 1,
+	"nom": "Wendake",
+	"motsCles": [
+		"wendat",
+		"hurons",
+		"tribus",
+		"grands lacs",
+		"amérindiens",
+		"tortue",
+		"masques",
+		"placentia games",
+		"post scriptum",
+		"renegade",
+		"danilo sabia"
+	],
+	"symbole": "feu",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place dans l'ordre du tour",
+			"valeur": {
+				"siVide": [
+					"ordre",
+					9
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "haut-a",
+			"libelle": "Premier duo, une piste",
+			"aide": "Position finale de votre marqueur, points des tuiles Tortues compris. 25 au plus",
+			"section": "Premier duo de pistes",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "haut-b",
+			"libelle": "Premier duo, l'autre piste",
+			"aide": "La piste collée à la précédente. Seule la plus faible des deux compte",
+			"section": "Premier duo de pistes",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "bas-a",
+			"libelle": "Second duo, une piste",
+			"aide": "Position finale de votre marqueur, points des tuiles Tortues compris. 25 au plus",
+			"section": "Second duo de pistes",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "bas-b",
+			"libelle": "Second duo, l'autre piste",
+			"aide": "La piste collée à la précédente. Seule la plus faible des deux compte",
+			"section": "Second duo de pistes",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "jetons",
+			"libelle": "Échange de tuiles non utilisé",
+			"unite": "un jeton",
+			"aide": "1 point par jeton encore en votre possession. Un seul jeton par personne, deux pour la tribu Seneca",
+			"section": "Bonus",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "Seulement en cas d'égalité : la personne la plus proche de la première place l'emporte",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1re"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "premier-duo",
+			"libelle": "Points du premier duo",
+			"valeur": {
+				"min": [
+					"haut-a",
+					"haut-b"
+				]
+			}
+		},
+		{
+			"id": "second-duo",
+			"libelle": "Points du second duo",
+			"valeur": {
+				"min": [
+					"bas-a",
+					"bas-b"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"premier-duo",
+			"second-duo",
+			"jetons"
+		]
+	},
+	"source": {
+		"titre": "Wendake, livret de règles français, Placentia Games, 2017, 16 pages",
+		"url": "https://cdn.1j1ju.com/medias/32/14/26-wendake-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et exemple page 13, formation des duos page 4, tribu Seneca page 16. Dans l'exemple, les valeurs qui ne comptent pas et l'ordre du tour ont été lus sur l'image. Mode solo et extension non couverts."
+	},
+	"remarques": [
+		"Avant de saisir, révélez vos tuiles Tortues et avancez vos marqueurs sur les pistes indiquées.",
+		"Les duos sont formés au hasard à la mise en place, parmi Économie, Guerre, Rituels et Masques. Tout le monde saisit les pistes dans le même ordre.",
+		"Égalité : la personne la plus proche de la première place dans l'ordre du tour l'emporte."
+	]
+}

@@ -595,6 +595,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "thebes",
+		"nom": "Au-delà de Thèbes",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"thebes",
+			"thèbes",
+			"jenseits von theben",
+			"archéologie",
+			"fouilles",
+			"expositions",
+			"congrès",
+			"peter prinz",
+			"michael menzel",
+			"queen games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "bang",
 		"nom": "BANG!",
 		"symbole": "etoile",
@@ -1971,6 +1996,29 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "dinosaur-island",
+		"nom": "Dinosaur Island",
+		"symbole": "dino",
+		"ambiance": "jungle",
+		"motsCles": [
+			"dinosaures",
+			"parc",
+			"adn",
+			"jonathan gilmour",
+			"brian lewis",
+			"kwanchai moriya",
+			"pandasaurus",
+			"jurassique"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -6461,6 +6509,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "san-juan",
+		"nom": "Puerto Rico : le jeu de cartes",
+		"symbole": "maison",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"san juan",
+			"puerto rico",
+			"andreas seyfarth",
+			"alea",
+			"ravensburger",
+			"cartes",
+			"bâtiments",
+			"gouverneur",
+			"caraïbes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "puerto-rico-1897",
 		"nom": "Puerto Rico 1897",
 		"symbole": "tonneau",
@@ -6757,6 +6829,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "rising-sun",
+		"nom": "Rising Sun",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"japon",
+			"clans",
+			"kamis",
+			"guerre",
+			"honneur",
+			"alliances",
+			"saisons",
+			"samouraï",
+			"cmon",
+			"edge",
+			"lang"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -7642,6 +7740,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "take-it-easy",
+		"nom": "Take it Easy!",
+		"symbole": "hexagone",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"hexagones",
+			"tuiles",
+			"tuyaux",
+			"lignes",
+			"solitaire",
+			"simultané",
+			"peter burley",
+			"iello",
+			"ravensburger",
+			"burley games",
+			"hextension"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "takenoko",
 		"nom": "Takenoko",
 		"symbole": "plante",
@@ -8454,6 +8578,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "wendake",
+		"nom": "Wendake",
+		"symbole": "feu",
+		"ambiance": "prairie",
+		"motsCles": [
+			"wendat",
+			"hurons",
+			"tribus",
+			"grands lacs",
+			"amérindiens",
+			"tortue",
+			"masques",
+			"placentia games",
+			"post scriptum",
+			"renegade",
+			"danilo sabia"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "windmill-valley",
 		"nom": "Windmill Valley",
 		"symbole": "roue",
@@ -8500,6 +8650,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "wispwood",
+		"nom": "Wispwood",
+		"symbole": "luciole",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"feux follets",
+			"chat",
+			"forêt",
+			"tuiles",
+			"citrouille",
+			"sorcière",
+			"orbe",
+			"ambrose",
+			"cge",
+			"czech games edition",
+			"iello"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 3
+	},
+	{
 		"id": "wonder-book",
 		"nom": "Wonder Book",
 		"symbole": "dino",
@@ -8518,6 +8694,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "wondrous-creatures",
+		"nom": "Wondrous Creatures",
+		"symbole": "patte",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"créatures",
+			"animaux fantastiques",
+			"oeufs",
+			"explorateurs",
+			"trophées",
+			"ouvriers",
+			"tingent",
+			"yeom",
+			"bad comet",
+			"super meeple"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "woodcraft",
@@ -8612,6 +8813,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "yedo",
+		"nom": "Yedo",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"yedo",
+			"yedo deluxe master set",
+			"edo",
+			"japon",
+			"shogun",
+			"clan",
+			"samouraï",
+			"vande ginste",
+			"plancke",
+			"eggertspiele",
+			"iello",
+			"board&dice"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "yokohama",
 		"nom": "Yokohama",
 		"symbole": "ancre",
@@ -8649,6 +8877,35 @@ export const catalogue: EntreeCatalogue[] = [
 			"pyramides",
 			"rituels",
 			"maïs"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "zhanguo-the-first-empire",
+		"nom": "Zhanguo: The First Empire",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"zhan guo",
+			"premier empire",
+			"chine",
+			"empereur",
+			"qin",
+			"mausolée",
+			"mausolee",
+			"muraille",
+			"terre cuite",
+			"gouverneurs",
+			"alchimistes",
+			"sorry we are french",
+			"canetta",
+			"niccolini"
 		],
 		"joueurs": {
 			"min": 2,

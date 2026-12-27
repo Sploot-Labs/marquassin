@@ -1,0 +1,251 @@
+{
+	"format": 1,
+	"id": "san-juan",
+	"version": 1,
+	"nom": "Puerto Rico : le jeu de cartes",
+	"motsCles": [
+		"san juan",
+		"puerto rico",
+		"andreas seyfarth",
+		"alea",
+		"ravensburger",
+		"cartes",
+		"bâtiments",
+		"gouverneur",
+		"caraïbes"
+	],
+	"symbole": "maison",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cartes en main et marchandises",
+			"valeur": "cartes",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments",
+			"aide": "Additionnez les chiffres imprimés au bas de vos bâtiments, monuments compris",
+			"section": "Bâtiments",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "chapelle",
+			"libelle": "Cartes sous la Chapelle",
+			"unite": "une carte",
+			"aide": "1 point par carte glissée sous votre Chapelle",
+			"section": "Bâtiments",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "arc",
+			"libelle": "Arc de Triomphe : monuments",
+			"unite": "un monument",
+			"aide": "Seulement si vous l'avez. Statue, Colonne et Bronze : 4 points pour un, 6 pour deux, 8 pour trois",
+			"section": "Bâtiments de valeur 6",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "guilde",
+			"libelle": "Guilde : bâtiments de production",
+			"unite": "un bâtiment de production",
+			"aide": "Seulement si vous l'avez. 1 point par bâtiment de production",
+			"section": "Bâtiments de valeur 6",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "types",
+			"libelle": "Guilde : types de production",
+			"unite": "un type",
+			"aide": "Seulement si vous avez la Guilde. 1 point par type différent, parmi indigo, sucre, tabac, café et argent",
+			"section": "Bâtiments de valeur 6",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "hotel",
+			"libelle": "Hôtel de ville : bâtiments beiges",
+			"unite": "un bâtiment beige",
+			"aide": "Seulement si vous l'avez. 1 point par bâtiment beige, l'Hôtel de ville compris",
+			"section": "Bâtiments de valeur 6",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "palais",
+			"libelle": "Palais",
+			"aide": "Cochez si vous l'avez : 1 point par tranche de 4 points gagnés ailleurs, calculé pour vous",
+			"section": "Bâtiments de valeur 6",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "reserve",
+			"libelle": "Cartes sous la Banque et le Port",
+			"unite": "une carte",
+			"aide": "1 point par carte glissée sous ces deux bâtiments",
+			"section": "Extension",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "residence",
+			"libelle": "Résidence : lots de 3",
+			"unite": "un lot",
+			"aide": "Seulement si vous l'avez. Un lot : 3 bâtiments différents de même coût. 4 points, puis 3, 2 et 1",
+			"section": "Extension",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "cathedrale",
+			"libelle": "Cathédrale : bâtiments à 6 adverses",
+			"unite": "un bâtiment à 6",
+			"aide": "Une seule personne peut l'avoir. Comptez les bâtiments de coût 6 de tous les autres : 4 points, puis 3, 2 et 1, rien ensuite",
+			"section": "Extension",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes en main et marchandises",
+			"unite": "une carte",
+			"aide": "Ne rapportent rien : elles départagent les égalités. Votre main, plus les cartes posées sur vos bâtiments de production",
+			"section": "Fin de partie",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-arc",
+			"libelle": "Points de l'Arc de Triomphe",
+			"valeur": {
+				"table": {
+					"valeur": "arc",
+					"points": [
+						0,
+						4,
+						6,
+						8
+					]
+				}
+			}
+		},
+		{
+			"id": "points-residence",
+			"libelle": "Points de la Résidence",
+			"valeur": {
+				"table": {
+					"valeur": "residence",
+					"points": [
+						0,
+						4,
+						7,
+						9,
+						10
+					]
+				}
+			}
+		},
+		{
+			"id": "points-cathedrale",
+			"libelle": "Points de la Cathédrale",
+			"valeur": {
+				"table": {
+					"valeur": "cathedrale",
+					"points": [
+						0,
+						4,
+						7,
+						9,
+						10
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-hors-palais",
+			"libelle": "Points hors Palais",
+			"valeur": {
+				"somme": [
+					"batiments",
+					"chapelle",
+					"points-arc",
+					"guilde",
+					"types",
+					"hotel",
+					"reserve",
+					"points-residence",
+					"points-cathedrale"
+				]
+			}
+		},
+		{
+			"id": "points-palais",
+			"libelle": "Points du Palais",
+			"valeur": {
+				"produit": [
+					"palais",
+					{
+						"quotient": [
+							"interne-hors-palais",
+							4
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"interne-hors-palais",
+			"points-palais"
+		]
+	},
+	"source": {
+		"titre": "Puerto Rico, le jeu de cartes, règle française, alea et Ravensburger, 2018",
+		"url": "https://cdn.1j1ju.com/medias/8b/44/44-puerto-rico-le-jeu-de-cartes-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 12, bâtiments de fin de partie pages 21 à 23, extension pages 26 à 28. C'est la version française de San Juan, seconde édition. La première édition de 2004 n'a pas été vérifiée."
+	},
+	"remarques": [
+		"Le Palais se compte en dernier, sur tous les autres points, arrondi vers le bas.",
+		"Les monuments comptent à la fois pour leur valeur imprimée, pour l'Arc de Triomphe et pour l'Hôtel de ville.",
+		"Égalité : la personne qui a le plus de cartes en main et sur ses bâtiments de production l'emporte.",
+		"Sans l'extension « Nouveaux bâtiments », laissez vides la Banque, le Port, la Résidence et la Cathédrale."
+	]
+}

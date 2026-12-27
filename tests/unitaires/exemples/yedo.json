@@ -1,0 +1,145 @@
+[
+	{
+		"nom": "inventé : partie sans module",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 47,
+					"bonus": 9,
+					"chantage": 1,
+					"mon": 23
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 52,
+					"bonus": 4,
+					"chantage": 0,
+					"mon": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 38,
+					"bonus": 0,
+					"chantage": 1,
+					"mon": 40
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 56,
+			"C": 44
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : Maison de thé et clan Généreux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"bonus": 6,
+					"chantage": 2,
+					"mon": 10,
+					"personnages": 2,
+					"annexes": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 51,
+					"bonus": 3,
+					"chantage": 0,
+					"mon": 19,
+					"personnages": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 59,
+			"B": 58
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"bonus": 5,
+					"chantage": 1,
+					"mon": 0,
+					"rang": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 44,
+					"bonus": 0,
+					"chantage": 0,
+					"mon": 30,
+					"rang": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 30,
+					"bonus": 2,
+					"chantage": 0,
+					"mon": 5,
+					"rang": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 47,
+			"C": 32
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité gagnée par le clan Fortuné",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"bonus": 5,
+					"chantage": 1,
+					"mon": 0,
+					"rang": 3,
+					"fortune": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 44,
+					"bonus": 0,
+					"chantage": 0,
+					"mon": 30,
+					"rang": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 47
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

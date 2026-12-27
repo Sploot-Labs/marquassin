@@ -5301,3 +5301,63 @@
 	--cadre: #ffc933;
 	--vif: #ffc933;
 }
+[data-jeu='dinosaur-island'][data-jeu='dinosaur-island'][data-jeu='dinosaur-island'] {
+	--ardoise: #2c1f52;
+	--ardoise-2: #413563;
+	--cadre: #ff62ab;
+	--vif: #ff7eba;
+}
+[data-jeu='rising-sun'][data-jeu='rising-sun'][data-jeu='rising-sun'] {
+	--ardoise: #4a120c;
+	--ardoise-2: #5c2a24;
+	--cadre: #e58a2b;
+	--vif: #e68f33;
+}
+[data-jeu='san-juan'][data-jeu='san-juan'][data-jeu='san-juan'] {
+	--ardoise: #14304f;
+	--ardoise-2: #2c4561;
+	--cadre: #f0c65a;
+	--vif: #f0c65a;
+}
+[data-jeu='take-it-easy'][data-jeu='take-it-easy'][data-jeu='take-it-easy'] {
+	--ardoise: #4a0a25;
+	--ardoise-2: #5c233b;
+	--cadre: #ffc93c;
+	--vif: #ffc93c;
+}
+[data-jeu='thebes'][data-jeu='thebes'][data-jeu='thebes'] {
+	--ardoise: #16305c;
+	--ardoise-2: #2d456c;
+	--cadre: #f0b73a;
+	--vif: #f0b73a;
+}
+[data-jeu='wendake'][data-jeu='wendake'][data-jeu='wendake'] {
+	--ardoise: #1b3352;
+	--ardoise-2: #324763;
+	--cadre: #f0a24a;
+	--vif: #f1a651;
+}
+[data-jeu='wispwood'][data-jeu='wispwood'][data-jeu='wispwood'] {
+	--ardoise: #10284f;
+	--ardoise-2: #283e61;
+	--cadre: #4fd8e8;
+	--vif: #4fd8e8;
+}
+[data-jeu='wondrous-creatures'][data-jeu='wondrous-creatures'][data-jeu='wondrous-creatures'] {
+	--ardoise: #0c3538;
+	--ardoise-2: #24494c;
+	--cadre: #f0c95a;
+	--vif: #f0c95a;
+}
+[data-jeu='yedo'][data-jeu='yedo'][data-jeu='yedo'] {
+	--ardoise: #231f20;
+	--ardoise-2: #393536;
+	--cadre: #dba92c;
+	--vif: #dba92c;
+}
+[data-jeu='zhanguo-the-first-empire'][data-jeu='zhanguo-the-first-empire'][data-jeu='zhanguo-the-first-empire'] {
+	--ardoise: #0c2a45;
+	--ardoise-2: #243f58;
+	--cadre: #e3ab3f;
+	--vif: #e3ab3f;
+}

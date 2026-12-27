@@ -1,0 +1,131 @@
+[
+	{
+		"nom": "livret page 21 : exemple de décompte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 27,
+					"cartes-fin": 8,
+					"creatures": 25,
+					"objectifs": 51,
+					"trophees": 5,
+					"ressources": 6,
+					"filets": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 127
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux trophées, filets et ressources réunis",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"cartes-fin": 4,
+					"creatures": 20,
+					"objectifs": 27,
+					"trophees": 3,
+					"ressources": 3,
+					"filets": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"cartes-fin": 2,
+					"creatures": 20,
+					"objectifs": 27,
+					"trophees": 4,
+					"ressources": 3,
+					"filets": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 91,
+			"B": 91
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : mêmes points et mêmes trophées, départage aux ressources seules",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"cartes-fin": 0,
+					"creatures": 18,
+					"objectifs": 24,
+					"trophees": 4,
+					"ressources": 2,
+					"filets": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"cartes-fin": 0,
+					"creatures": 18,
+					"objectifs": 24,
+					"trophees": 4,
+					"ressources": 4,
+					"filets": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 95,
+			"B": 95
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 35,
+					"cartes-fin": 6,
+					"creatures": 20,
+					"objectifs": 21,
+					"trophees": 3,
+					"ressources": 3,
+					"filets": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 41,
+					"cartes-fin": 0,
+					"creatures": 20,
+					"objectifs": 21,
+					"trophees": 3,
+					"ressources": 3,
+					"filets": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 91,
+			"B": 91
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]
