@@ -71,6 +71,20 @@ test('compte : clé, reprise sur un second appareil, coupure et réunion des sai
 	await expect(page.getByRole('heading', { name: 'Ana' })).toBeVisible();
 	await page.goto(partie);
 	await expect(page.locator('.ratelier li').nth(1)).toContainText('8');
+
+	/* Tout déconnecter : les deux appareils demandent une reconnexion et gardent leurs parties. */
+	await page.goto('compte/');
+	await page.getByRole('button', { name: 'Déconnecter tous mes appareils' }).click();
+	await page.getByRole('button', { name: 'Tout déconnecter' }).click();
+	await p2.goto('compte/');
+	for (const p of [page, p2]) {
+		await expect(p.getByRole('heading', { name: 'Reconnectez-vous, Ana' })).toBeVisible();
+		await p.goto(partie);
+		await expect(p.locator('.ratelier li').nth(1)).toContainText('8');
+	}
+	await page.goto('compte/');
+	await page.getByRole('button', { name: 'Se connecter' }).click();
+	await expect(page.getByRole('heading', { name: 'Ana', exact: true })).toBeVisible();
 	await autre.close();
 });
 

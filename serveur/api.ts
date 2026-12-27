@@ -171,7 +171,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 
 	interface Refuse {
 		/** Dit au client quoi faire de sa copie. */
-		motif: 'format' | 'acces' | 'suppression' | 'horloge' | 'limite';
+		motif: 'format' | 'acces' | 'suppression' | 'deplacement' | 'horloge' | 'limite';
 		type: string;
 		id: string;
 		raison: string;
@@ -199,12 +199,15 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		}
 		if (JSON.stringify(brut).length > TAILLE_DOCUMENT) return refus('limite', 'Document trop volumineux.');
 
+		/* Dans un groupe, seuls l'auteur et les responsables suppriment ou déplacent. */
+		const groupe = present?.portee.startsWith('groupe:') ? present.portee.slice(7) : null;
+		const decide = !recue && (!groupe || present!.auteur === compte || role(groupe, compte) === 'admin');
+		let retenu = false;
 		let doc: Documents[TypeDocument];
 		if (typeof brut.supprimeLe === 'number') {
 			if (!present) return null;
 			const contenu = JSON.parse(present.contenu) as Documents[TypeDocument];
-			const groupe = present.portee.startsWith('groupe:') ? present.portee.slice(7) : null;
-			if (groupe && present.auteur !== compte && role(groupe, compte) !== 'admin')
+			if (groupe && !decide)
 				return refus('suppression', "Seuls l'auteur et les responsables du groupe peuvent supprimer.", contenu);
 			const t = maintenant();
 			doc = {
@@ -222,10 +225,12 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			if (doc.modifieLe > maintenant() + JOUR) return refus('horloge', "L'heure de cet appareil est fausse. Réglez-la, puis réessayez.");
 			if (present) {
 				const avant = JSON.parse(present.contenu) as Documents[TypeDocument];
-				/* Seul l'auteur décide où sa partie est enregistrée. */
-				if (recue) {
-					const { partage, dates } = avant as Partie;
-					doc = { ...(doc as Partie), partage, dates: { ...(doc as Partie).dates, partage: dates.partage } };
+				if (!decide) {
+					retenu = !recue && portee(fusionner(type, avant, doc).partage) !== present.portee;
+					/* Le déplacement est ignoré, les points saisis en même temps sont gardés. */
+					doc = { ...doc, partage: avant.partage };
+					if (type === 'partie')
+						doc = { ...(doc as Partie), dates: { ...(doc as Partie).dates, partage: (avant as Partie).dates.partage } };
 				}
 				doc = fusionner(type, avant, doc);
 			}
@@ -238,7 +243,10 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		}
 		const contenu = JSON.stringify(doc);
 		faire('DELETE FROM retraits WHERE portee = ? AND type = ? AND id = ?', p, type, id);
-		if (present?.contenu === contenu) return null;
+		const issue = retenu
+			? refus('deplacement', "Seuls l'auteur et les responsables du groupe peuvent changer l'endroit où il est enregistré.", doc)
+			: null;
+		if (present?.contenu === contenu) return issue;
 		if (present && present.portee !== p)
 			faire('INSERT OR REPLACE INTO retraits VALUES (?, ?, ?, ?)', present.portee, type, id, suivante());
 		faire(
@@ -255,7 +263,7 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		if (type === 'partie') liens.partieChangee(id, compte);
 		if (type === 'joueur' && present && present.portee !== p) liens.deplacer(id, p);
 		if (type === 'joueur' && doc.supprimeLe) liens.joueurSupprime(compte, id);
-		return null;
+		return issue;
 	}
 
 	function synchroniser(compte: string, corps: unknown) {
@@ -527,6 +535,14 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		],
 		[
 			'POST',
+			/^\/deconnexion\/partout$/,
+			(_, c) => {
+				faire('DELETE FROM sessions WHERE compte = ?', c);
+				return { session: null, corps: { ok: true } };
+			}
+		],
+		[
+			'POST',
 			/^\/cles$/,
 			async (_, c) => {
 				const { nom } = un<{ nom: string }>('SELECT nom FROM comptes WHERE id = ?', c)!;
@@ -705,7 +721,12 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		} else faire("UPDATE membres SET role = 'admin' WHERE groupe = ? AND compte = ?", g, premier.compte);
 	}
 
-	return async function traiter(r: Requete): Promise<Reponse> {
+	const compteDe = (session: string | undefined) =>
+		session
+			? un<{ compte: string }>('SELECT compte FROM sessions WHERE empreinte = ? AND expire_le > ?', empreinte(session), maintenant())?.compte
+			: undefined;
+
+	async function traiter(r: Requete): Promise<Reponse> {
 		try {
 			/* Le navigateur envoie toujours Origin sur une écriture : on refuse les autres sites. */
 			if (r.methode !== 'GET' && r.origine !== config.origine) throw new Refus(403, 'Origine refusée.');
@@ -715,12 +736,10 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			else {
 				const route = privees.find(([m, x]) => m === r.methode && x.test(r.chemin));
 				if (!route) throw new Refus(404, 'Adresse inconnue.');
-				const s = r.session
-					? un<{ compte: string }>('SELECT compte FROM sessions WHERE empreinte = ? AND expire_le > ?', empreinte(r.session), maintenant())
-					: undefined;
-				if (!s) throw new Refus(401, 'Votre session a expiré. Reconnectez-vous.');
-				freiner(`compte:${s.compte}`, 300);
-				rendu = await route[2](r, s.compte, route[1].exec(r.chemin)!.slice(1));
+				const compte = compteDe(r.session);
+				if (!compte) throw new Refus(401, 'Votre session a expiré. Reconnectez-vous.');
+				freiner(`compte:${compte}`, 300);
+				rendu = await route[2](r, compte, route[1].exec(r.chemin)!.slice(1));
 			}
 			if (objet(rendu) && 'session' in rendu)
 				return { statut: 200, corps: rendu.corps, session: rendu.session as string | null };
@@ -730,5 +749,6 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 			console.error(e);
 			return { statut: 500, corps: { message: 'Le serveur a rencontré une erreur. Réessayez plus tard.' } };
 		}
-	};
+	}
+	return Object.assign(traiter, { connecte: (session: string | undefined) => compteDe(session) !== undefined });
 }

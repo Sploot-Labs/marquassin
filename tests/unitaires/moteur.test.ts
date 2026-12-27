@@ -28,9 +28,10 @@ describe('exemples de chaque jeu', () => {
 		const ids = readdirSync(join(import.meta.dirname, '../../src/lib/jeux'))
 			.filter((f) => f.endsWith('.json'))
 			.map((f) => f.slice(0, -5));
+		const connus = exemples();
 		for (const id of ids) {
 			expect(lireFeuille(jeu(id)), id).toMatchObject({ ok: true });
-			expect(exemples()[id]?.length, id).toBeGreaterThan(0);
+			expect(connus[id]?.length, id).toBeGreaterThan(0);
 		}
 	});
 });

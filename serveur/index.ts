@@ -24,6 +24,8 @@ const securise = origine.startsWith('https:');
 /* Le préfixe __Host- exige HTTPS. */
 const COOKIE = securise ? '__Host-session' : 'session';
 const CORPS_MAX = 20_000_000;
+/** Sans connexion, rien de ce que le site envoie n'approche cette taille. */
+const CORPS_ANONYME = 64_000;
 
 if (chemin !== ':memory:') mkdirSync(dirname(chemin), { recursive: true });
 const base = ouvrirBase(chemin);
@@ -138,16 +140,18 @@ function servir(req: IncomingMessage, res: ServerResponse, voie: string) {
 	createReadStream(envoye).on('error', () => res.destroy()).pipe(res);
 }
 
-async function lireCorps(req: IncomingMessage): Promise<unknown> {
+/** Au-delà de `garde`, la suite est reçue sans être gardée en mémoire et la demande passe pour vide. */
+async function lireCorps(req: IncomingMessage, garde: number): Promise<unknown> {
 	if (!String(req.headers['content-type']).startsWith('application/json')) return undefined;
 	const morceaux: Buffer[] = [];
 	let taille = 0;
 	for await (const m of req as AsyncIterable<Buffer>) {
 		taille += m.length;
 		if (taille > CORPS_MAX) throw new RangeError();
-		morceaux.push(m);
+		if (taille > garde) morceaux.length = 0;
+		else morceaux.push(m);
 	}
-	return taille ? (JSON.parse(Buffer.concat(morceaux).toString('utf8')) as unknown) : undefined;
+	return taille && taille <= garde ? (JSON.parse(Buffer.concat(morceaux).toString('utf8')) as unknown) : undefined;
 }
 
 async function repondreApi(req: IncomingMessage, res: ServerResponse, voie: string) {
@@ -156,14 +160,14 @@ async function repondreApi(req: IncomingMessage, res: ServerResponse, voie: stri
 		'Content-Type': 'application/json; charset=utf-8',
 		'Cache-Control': 'no-store'
 	};
+	const session = new RegExp(`(?:^|; )${COOKIE}=([\\w-]+)`).exec(req.headers.cookie ?? '')?.[1];
 	let corps: unknown;
 	try {
-		corps = await lireCorps(req);
+		corps = await lireCorps(req, api.connecte(session) ? CORPS_MAX : CORPS_ANONYME);
 	} catch (e) {
 		const statut = e instanceof RangeError ? 413 : 400;
 		return void res.writeHead(statut, { ...entetes, Connection: 'close' }).end('{"message":"Demande illisible."}');
 	}
-	const session = new RegExp(`(?:^|; )${COOKIE}=([\\w-]+)`).exec(req.headers.cookie ?? '')?.[1];
 	/* Derrière un mandataire de confiance, la dernière adresse ajoutée fait foi. */
 	const transmise = env.MANDATAIRE ? String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)?.trim() : '';
 	const r = await api({
