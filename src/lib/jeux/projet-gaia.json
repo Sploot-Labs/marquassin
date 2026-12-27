@@ -1,0 +1,811 @@
+{
+	"format": 1,
+	"id": "projet-gaia",
+	"version": 1,
+	"nom": "Projet Gaia",
+	"motsCles": [
+		"gaia project",
+		"terra mystica",
+		"factions",
+		"espace",
+		"planètes",
+		"feuerland",
+		"super meeple"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Votre marqueur à la fin du sixième round, avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 400,
+			"raccourcis": [
+				1,
+				5,
+				10
+			]
+		},
+		{
+			"id": "objectif1",
+			"libelle": "Position sur la piste 1",
+			"aide": "Ce que la tuile demande de compter : bâtiments, planètes, secteurs ou satellites",
+			"section": "Tuile Score Final 1",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "neutre1",
+			"libelle": "Joueur neutre, piste 1",
+			"aide": "À deux joueurs seulement : le chiffre imprimé sur la tuile. Une seule personne le remplit.",
+			"section": "Tuile Score Final 1",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "objectif2",
+			"libelle": "Position sur la piste 2",
+			"aide": "Ce que la tuile demande de compter : bâtiments, planètes, secteurs ou satellites",
+			"section": "Tuile Score Final 2",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "neutre2",
+			"libelle": "Joueur neutre, piste 2",
+			"aide": "À deux joueurs seulement : le chiffre imprimé sur la tuile. Une seule personne le remplit.",
+			"section": "Tuile Score Final 2",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "recherche",
+			"libelle": "Niveaux de recherche 3, 4 et 5",
+			"aide": "Pour chaque domaine : 1 si vous êtes au niveau 3, 2 au niveau 4, 3 au niveau 5. Additionnez les six domaines.",
+			"section": "Recherche et ressources",
+			"type": "compteur",
+			"min": 0,
+			"max": 18
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"aide": "Crédits, connaissances et minerais additionnés : 1 point par lot de 3",
+			"section": "Recherche et ressources",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-haut1",
+			"libelle": "Meilleure position des autres",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": "objectif1"
+				}
+			}
+		},
+		{
+			"id": "interne-bas1",
+			"libelle": "Plus basse position des autres",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": "objectif1"
+				}
+			}
+		},
+		{
+			"id": "interne-satellite1",
+			"libelle": "Position du joueur neutre",
+			"valeur": {
+				"siVide": [
+					{
+						"max": [
+							"neutre1",
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "neutre1"
+								}
+							}
+						]
+					},
+					{
+						"siVide": [
+							"neutre1",
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "neutre1"
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-second1",
+			"libelle": "Deuxième position à comparer",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": "interne-satellite1",
+				"sinon": "interne-bas1"
+			}
+		},
+		{
+			"id": "interne-tiers1",
+			"libelle": "Troisième position à comparer",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						4
+					]
+				},
+				"alors": {
+					"difference": [
+						{
+							"autres": {
+								"operation": "somme",
+								"valeur": "objectif1"
+							}
+						},
+						{
+							"somme": [
+								"interne-haut1",
+								"interne-bas1"
+							]
+						}
+					]
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-devant1",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-haut1",
+								">",
+								"objectif1"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-second1",
+								">",
+								"objectif1"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-tiers1",
+								">",
+								"objectif1"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-egaux1",
+			"libelle": "Joueurs à égalité, vous compris",
+			"valeur": {
+				"somme": [
+					1,
+					{
+						"si": {
+							"compare": [
+								"interne-haut1",
+								"=",
+								"objectif1"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-second1",
+								"=",
+								"objectif1"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-tiers1",
+								"=",
+								"objectif1"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-objectif1",
+			"libelle": "Points de la tuile 1",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"objectif1",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								{
+									"autres": {
+										"operation": "somme",
+										"valeur": {
+											"si": {
+												"compare": [
+													"objectif1",
+													">=",
+													0
+												]
+											},
+											"alors": 1,
+											"sinon": 0
+										}
+									}
+								},
+								"=",
+								{
+									"difference": [
+										{
+											"nombreJoueurs": true
+										},
+										1
+									]
+								}
+							]
+						},
+						{
+							"compare": [
+								"interne-second1",
+								">=",
+								0
+							]
+						}
+					]
+				},
+				"alors": {
+					"quotient": [
+						{
+							"difference": [
+								{
+									"table": {
+										"valeur": {
+											"somme": [
+												"interne-devant1",
+												"interne-egaux1"
+											]
+										},
+										"points": [
+											0,
+											18,
+											30,
+											36,
+											36
+										]
+									}
+								},
+								{
+									"table": {
+										"valeur": "interne-devant1",
+										"points": [
+											0,
+											18,
+											30,
+											36,
+											36
+										]
+									}
+								}
+							]
+						},
+						"interne-egaux1"
+					]
+				},
+				"sinon": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-haut2",
+			"libelle": "Meilleure position des autres",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": "objectif2"
+				}
+			}
+		},
+		{
+			"id": "interne-bas2",
+			"libelle": "Plus basse position des autres",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": "objectif2"
+				}
+			}
+		},
+		{
+			"id": "interne-satellite2",
+			"libelle": "Position du joueur neutre",
+			"valeur": {
+				"siVide": [
+					{
+						"max": [
+							"neutre2",
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "neutre2"
+								}
+							}
+						]
+					},
+					{
+						"siVide": [
+							"neutre2",
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "neutre2"
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-second2",
+			"libelle": "Deuxième position à comparer",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": "interne-satellite2",
+				"sinon": "interne-bas2"
+			}
+		},
+		{
+			"id": "interne-tiers2",
+			"libelle": "Troisième position à comparer",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						4
+					]
+				},
+				"alors": {
+					"difference": [
+						{
+							"autres": {
+								"operation": "somme",
+								"valeur": "objectif2"
+							}
+						},
+						{
+							"somme": [
+								"interne-haut2",
+								"interne-bas2"
+							]
+						}
+					]
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-devant2",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-haut2",
+								">",
+								"objectif2"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-second2",
+								">",
+								"objectif2"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-tiers2",
+								">",
+								"objectif2"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-egaux2",
+			"libelle": "Joueurs à égalité, vous compris",
+			"valeur": {
+				"somme": [
+					1,
+					{
+						"si": {
+							"compare": [
+								"interne-haut2",
+								"=",
+								"objectif2"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-second2",
+								"=",
+								"objectif2"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-tiers2",
+								"=",
+								"objectif2"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-objectif2",
+			"libelle": "Points de la tuile 2",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"objectif2",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								{
+									"autres": {
+										"operation": "somme",
+										"valeur": {
+											"si": {
+												"compare": [
+													"objectif2",
+													">=",
+													0
+												]
+											},
+											"alors": 1,
+											"sinon": 0
+										}
+									}
+								},
+								"=",
+								{
+									"difference": [
+										{
+											"nombreJoueurs": true
+										},
+										1
+									]
+								}
+							]
+						},
+						{
+							"compare": [
+								"interne-second2",
+								">=",
+								0
+							]
+						}
+					]
+				},
+				"alors": {
+					"quotient": [
+						{
+							"difference": [
+								{
+									"table": {
+										"valeur": {
+											"somme": [
+												"interne-devant2",
+												"interne-egaux2"
+											]
+										},
+										"points": [
+											0,
+											18,
+											30,
+											36,
+											36
+										]
+									}
+								},
+								{
+									"table": {
+										"valeur": "interne-devant2",
+										"points": [
+											0,
+											18,
+											30,
+											36,
+											36
+										]
+									}
+								}
+							]
+						},
+						"interne-egaux2"
+					]
+				},
+				"sinon": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "points-recherche",
+			"libelle": "Points de recherche",
+			"valeur": {
+				"produit": [
+					"recherche",
+					4
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					"ressources",
+					3
+				]
+			}
+		}
+	],
+	"score": {
+		"si": {
+			"et": [
+				{
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				{
+					"ou": [
+						{
+							"et": [
+								{
+									"compare": [
+										{
+											"siVide": [
+												"objectif1",
+												-1
+											]
+										},
+										">=",
+										0
+									]
+								},
+								{
+									"compare": [
+										{
+											"siVide": [
+												{
+													"autres": {
+														"operation": "max",
+														"valeur": "objectif1"
+													}
+												},
+												-1
+											]
+										},
+										">=",
+										0
+									]
+								},
+								{
+									"compare": [
+										{
+											"siVide": [
+												"interne-satellite1",
+												-1
+											]
+										},
+										"<",
+										0
+									]
+								}
+							]
+						},
+						{
+							"et": [
+								{
+									"compare": [
+										{
+											"siVide": [
+												"objectif2",
+												-1
+											]
+										},
+										">=",
+										0
+									]
+								},
+								{
+									"compare": [
+										{
+											"siVide": [
+												{
+													"autres": {
+														"operation": "max",
+														"valeur": "objectif2"
+													}
+												},
+												-1
+											]
+										},
+										">=",
+										0
+									]
+								},
+								{
+									"compare": [
+										{
+											"siVide": [
+												"interne-satellite2",
+												-1
+											]
+										},
+										"<",
+										0
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"alors": {
+			"quotient": [
+				0,
+				0
+			]
+		},
+		"sinon": {
+			"somme": [
+				"piste",
+				"points-objectif1",
+				"points-objectif2",
+				"points-recherche",
+				"points-ressources"
+			]
+		}
+	},
+	"source": {
+		"titre": "Règle de Projet Gaia, version française, Super Meeple",
+		"url": "https://cdn.1j1ju.com/medias/9f/1e/b9-projet-gaia-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte lu page 18, joueur neutre page 7. Jeu de base seul : ni le mode solo contre l'Automa, ni l'extension. Copie de la règle hébergée par 1jour-1jeu."
+	},
+	"remarques": [
+		"Remplissez les deux pistes de tout le monde : leurs points dépendent du classement et n'apparaissent qu'une fois la table complète.",
+		"À deux joueurs, indiquez aussi la position du joueur neutre sur chaque piste : il prend une place dans le classement. Le total reste vide tant qu'elle manque.",
+		"À égalité sur une piste, les points des places concernées sont partagés.",
+		"Égalité au total : la victoire est partagée."
+	]
+}

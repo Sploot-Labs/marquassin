@@ -1,0 +1,151 @@
+{
+	"format": 1,
+	"id": "sushi-go-party",
+	"version": 1,
+	"nom": "Sushi Go Party!",
+	"motsCles": [
+		"cocktail games",
+		"gamewright",
+		"cartes",
+		"draft",
+		"phil walker-harding",
+		"menu",
+		"maki"
+	],
+	"symbole": "poisson",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 8
+	},
+	"mode": "individuel",
+	"manches": 3,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cartes Dessert",
+			"valeur": {
+				"siVide": [
+					"cartes-dessert",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "sushis",
+			"libelle": "Points des sushis",
+			"aide": "Omelette 1, saumon 2, calamar 3 ; sur un wasabi : 3, 6 ou 9",
+			"type": "nombre",
+			"min": 0,
+			"max": 45,
+			"raccourcis": [
+				1,
+				2,
+				3,
+				6,
+				9
+			]
+		},
+		{
+			"id": "makis",
+			"libelle": "Points des makis",
+			"aide": "Makis saumon, California ou Temaki, selon votre menu ; barèmes dans les remarques",
+			"type": "nombre",
+			"min": -4,
+			"max": 16,
+			"raccourcis": [
+				2,
+				3,
+				4,
+				6,
+				8
+			]
+		},
+		{
+			"id": "hors-d-oeuvre",
+			"libelle": "Points des hors-d'oeuvre",
+			"aide": "Additionnez les trois sortes de votre menu ; une anguille seule fait perdre 3 points",
+			"type": "nombre",
+			"min": -3,
+			"max": 60,
+			"raccourcis": [
+				1,
+				3,
+				5,
+				6,
+				10
+			]
+		},
+		{
+			"id": "supplements",
+			"libelle": "Points des suppléments",
+			"aide": "Sauce soja, thé et cartes mises en boîte ; laissez vide s'il n'y en a pas",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60,
+			"raccourcis": [
+				1,
+				2,
+				4
+			]
+		},
+		{
+			"id": "desserts",
+			"libelle": "Points des desserts",
+			"aide": "Une seule fois, après la troisième manche ; peut être négatif",
+			"portee": "partie",
+			"type": "nombre",
+			"min": -6,
+			"max": 60,
+			"raccourcis": [
+				1,
+				3,
+				6,
+				10,
+				12
+			]
+		},
+		{
+			"id": "cartes-dessert",
+			"libelle": "Cartes Dessert",
+			"unite": "un dessert",
+			"aide": "Seulement pour départager une égalité",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 24
+		}
+	],
+	"score": {
+		"somme": [
+			"sushis",
+			"makis",
+			"hors-d-oeuvre",
+			"supplements"
+		]
+	},
+	"final": "desserts",
+	"source": {
+		"titre": "Règles du jeu Sushi Go Party!, Cocktail Games",
+		"url": "https://www.cocktailgames.com/wp-content/uploads/2022/01/Sushi_go_party_regles.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne donne pas de maximum par famille de cartes : les limites des cases sont larges. Il ne dit rien d'une égalité qui persiste après les desserts."
+	},
+	"remarques": [
+		"Le menu change à chaque partie : comptez les points de chaque famille sur la table, la feuille les additionne.",
+		"Makis saumon : 6 points au plus grand nombre de symboles, 3 au deuxième. De 6 à 8 joueurs : 6, 4 et 2 points. California : 8 points au premier qui réunit 10 symboles, 6 à la deuxième fois, puis 2 points à qui en a le plus en fin de manche.",
+		"Temaki : 4 points à qui en a le plus, 4 de moins à qui en a le moins, même aucun. À 2 joueurs, personne ne perd de points.",
+		"Pour les makis et les flans, les ex aequo touchent ou perdent chacun la totalité des points.",
+		"Tempura : 5 points la paire. Sashimis : 10 points le trio. Gyoza : 1, 3, 6, 10, puis 15 points à partir de 5 cartes. Soupe miso : 3 points.",
+		"Tofu : 2 points pour un, 6 pour deux, 0 à partir de trois. Anguille : 3 de moins pour une seule, 7 points dès deux. Onigiri : 1, 4, 9 ou 16 points par série de formes différentes.",
+		"Edamame : chaque carte vaut 1 point par adversaire qui en a aussi, 4 au plus. Sauce soja : 4 points par carte si vous avez le plus de couleurs, même à égalité. Thé : chaque carte vaut 1 point par carte de votre couleur choisie. Carte mise en boîte : 2 points.",
+		"Commande spéciale : comptez-la comme la carte copiée. Menu, baguettes et cuillère ne rapportent rien.",
+		"Glace matcha : 12 points par série de 4. Flan : 6 points à qui en a le plus, 6 de moins à qui en a le moins, sauf à 2 joueurs. Fruits : pour chacune des trois sortes, 0 symbole fait perdre 2 points, puis 0, 1, 3, 6 et 10 points de 1 à 5 symboles.",
+		"Égalité : le plus de cartes Dessert l'emporte, puis la victoire est partagée ici."
+	]
+}

@@ -1,0 +1,144 @@
+{
+	"format": 1,
+	"id": "extravagants-chateaux-de-baviere",
+	"version": 1,
+	"nom": "Les extravagants châteaux de Bavière",
+	"motsCles": [
+		"castles of mad king ludwig",
+		"châteaux du roi fou",
+		"louis ii",
+		"bezier games",
+		"lucky duck games",
+		"ted alspach",
+		"tuiles"
+	],
+	"symbole": "couronne",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Surface du château",
+			"valeur": "surface",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Argent restant",
+			"valeur": "argent",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points en cours de partie",
+			"aide": "Position de votre cygne sur la piste, avant le décompte final",
+			"type": "nombre",
+			"min": -50,
+			"max": 400
+		},
+		{
+			"id": "piles",
+			"libelle": "Tuiles de piles épuisées",
+			"unite": "une tuile",
+			"aide": "Vos tuiles dont la pile n'a plus de tuile face cachée : 2 points chacune. Couloirs et escaliers comptent aussi si leur pile est vide",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "faveurs",
+			"libelle": "Faveurs du roi",
+			"aide": "Pour chaque faveur : 8, 4, 2 et 1 points selon le rang, 0 si vous n'avez aucun élément demandé. À égalité, partagez les points des rangs occupés, arrondis vers le bas. Mettez 0 en solo",
+			"type": "nombre",
+			"min": 0,
+			"max": 32,
+			"raccourcis": [
+				1,
+				2,
+				3,
+				4,
+				6,
+				8
+			]
+		},
+		{
+			"id": "bonus",
+			"libelle": "Cartes bonus",
+			"aide": "Total de vos cartes bonus révélées",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent restant",
+			"aide": "Valeur totale de vos pièces : 1 point par 10000. Une carte bonus sur l'argent se compte avec les cartes bonus",
+			"type": "nombre",
+			"min": 0,
+			"max": 198000,
+			"raccourcis": [
+				1000,
+				5000,
+				10000
+			]
+		},
+		{
+			"id": "surface",
+			"libelle": "Surface du château",
+			"aide": "Somme des tailles inscrites sur vos salles, utile seulement pour départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30000
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-piles",
+			"libelle": "Points des piles épuisées",
+			"valeur": {
+				"produit": [
+					2,
+					"piles"
+				]
+			}
+		},
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"argent",
+					10000
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-piles",
+			"faveurs",
+			"bonus",
+			"points-argent"
+		]
+	},
+	"source": {
+		"titre": "Castles of Mad King Ludwig, livret anglais de la deuxième édition, Bézier Games",
+		"url": "https://www.rulespal.com/rulebooks/castles-of-mad-king-ludwig.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par un site tiers. Le livret français de Lucky Duck Games n'a pas été trouvé : les termes français sont les nôtres."
+	},
+	"remarques": [
+		"Égalité : le château le plus grand l'emporte, puis la plus grosse somme d'argent. Si l'égalité persiste, la victoire va à la première personne à égalité qui attrape le jeton de maître bâtisseur.",
+		"Une pile est épuisée s'il n'y reste aucune tuile face cachée. Les tuiles du marché ne comptent pas, ni celles posées sur la pioche au dernier tour.",
+		"En solo, les faveurs du roi ne sont pas utilisées."
+	]
+}

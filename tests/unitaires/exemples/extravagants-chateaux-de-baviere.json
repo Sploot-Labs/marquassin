@@ -1,0 +1,158 @@
+[
+	{
+		"nom": "livret, page 13 : faveur des salles carrées seule, jaune, rouge, vert et bleu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"faveurs": 6
+				}
+			},
+			"B": {
+				"0": {
+					"faveurs": 6
+				}
+			},
+			"C": {
+				"0": {
+					"faveurs": 2
+				}
+			},
+			"D": {
+				"0": {
+					"faveurs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6,
+			"C": 2,
+			"D": 0
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "livret, page 13 : piles épuisées de vert (A), adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piles": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piles": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 2
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : décompte complet à deux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 74,
+					"piles": 4,
+					"faveurs": 14,
+					"bonus": 9,
+					"argent": 29000
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 81,
+					"piles": 1,
+					"faveurs": 8,
+					"bonus": 6,
+					"argent": 9000
+				}
+			}
+		},
+		"totaux": {
+			"A": 107,
+			"B": 97
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité tranchée par la surface",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"piles": 0,
+					"faveurs": 8,
+					"bonus": 5,
+					"argent": 19000,
+					"surface": 3200
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"piles": 2,
+					"faveurs": 4,
+					"bonus": 5,
+					"argent": 10000,
+					"surface": 3450
+				}
+			}
+		},
+		"totaux": {
+			"A": 74,
+			"B": 74
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : même surface, égalité tranchée par l'argent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"piles": 0,
+					"faveurs": 8,
+					"bonus": 5,
+					"argent": 19000,
+					"surface": 3200
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"piles": 2,
+					"faveurs": 4,
+					"bonus": 5,
+					"argent": 10000,
+					"surface": 3200
+				}
+			}
+		},
+		"totaux": {
+			"A": 74,
+			"B": 74
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

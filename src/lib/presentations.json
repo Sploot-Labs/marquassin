@@ -4115,5 +4115,407 @@
 				"teinte": "jaune"
 			}
 		}
+	},
+	"kanagawa": {
+		"titre": "Quelle estampe séduira le maître ?",
+		"champs": {
+			"estampe": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"saisons": {
+				"icone": "feuille",
+				"teinte": "orange"
+			},
+			"harmonie-estampe": {
+				"icone": "pinceau",
+				"teinte": "rouge"
+			},
+			"harmonie-atelier": {
+				"icone": "pot",
+				"teinte": "brun"
+			},
+			"diplomes": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"grand-maitre": {
+				"icone": "pion",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"caylus": {
+		"titre": "Quel bâtisseur a la faveur du Roi ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "bleu"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"cubes": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"deniers": {
+				"icone": "piece",
+				"teinte": "orange"
+			}
+		}
+	},
+	"sushi-go-party": {
+		"titre": "Qui a composé le meilleur menu ?",
+		"champs": {
+			"sushis": {
+				"icone": "poisson",
+				"teinte": "jaune"
+			},
+			"makis": {
+				"icone": "spirale",
+				"teinte": "rouge"
+			},
+			"hors-d-oeuvre": {
+				"icone": "epi",
+				"teinte": "vert"
+			},
+			"supplements": {
+				"icone": "epice",
+				"teinte": "orange"
+			},
+			"desserts": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"cartes-dessert": {
+				"icone": "cartes",
+				"teinte": "violet"
+			}
+		}
+	},
+	"everdell-duo": {
+		"titre": "Quelle ville brille le plus ?",
+		"champs": {
+			"base": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"prosperite": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"jetons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"evenements": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"nb-evenements": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "feuille",
+				"teinte": "brun"
+			},
+			"cartes-ville": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"cartes-main": {
+				"icone": "main",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"imhotep": {
+		"titre": "Qui a bâti la gloire du pharaon ?",
+		"champs": {
+			"piste": {
+				"icone": "pyramide",
+				"teinte": "jaune"
+			},
+			"chambre": {
+				"icone": "zone",
+				"teinte": "rouge"
+			},
+			"obelisques": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"decorations": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"statues": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"bleues": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"colere": {
+				"icone": "eclair",
+				"teinte": "orange"
+			},
+			"reserve": {
+				"icone": "cube",
+				"teinte": "brun"
+			}
+		}
+	},
+	"troyes": {
+		"titre": "Qui marquera l'histoire de Troyes ?",
+		"champs": {
+			"jetons": {
+				"icone": "trophee",
+				"teinte": "bleu"
+			},
+			"evenements": {
+				"icone": "eclair",
+				"teinte": "rouge"
+			},
+			"metiers": {
+				"icone": "pion",
+				"teinte": "brun"
+			},
+			"niveaux": {
+				"icone": "temple",
+				"teinte": "gris"
+			},
+			"chretien": {
+				"icone": "plume",
+				"teinte": "rose"
+			},
+			"urbain": {
+				"icone": "cube",
+				"teinte": "jaune"
+			},
+			"thibaut": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"hugues": {
+				"icone": "bouclier",
+				"teinte": "orange"
+			},
+			"florentin": {
+				"icone": "pinceau",
+				"teinte": "violet"
+			},
+			"henry": {
+				"icone": "epee",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"a-la-gloire-d-odin": {
+		"titre": "Quel clan festoie avec Odin ?",
+		"champs": {
+			"baleiniers": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"knarrs": {
+				"icone": "vague",
+				"teinte": "turquoise"
+			},
+			"drakkars": {
+				"icone": "ancre",
+				"teinte": "rouge"
+			},
+			"emigrations-knarr": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"emigrations-drakkar": {
+				"icone": "drapeaufin",
+				"teinte": "rouge"
+			},
+			"exploration": {
+				"icone": "ile",
+				"teinte": "vert"
+			},
+			"remises": {
+				"icone": "barriere",
+				"teinte": "brun"
+			},
+			"maisons-pierre": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"maisons-longues": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"moutons": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"brebis": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"bovins": {
+				"icone": "boeuf",
+				"teinte": "brun"
+			},
+			"vaches": {
+				"icone": "coeur",
+				"teinte": "orange"
+			},
+			"metiers": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"revenu": {
+				"icone": "plus",
+				"teinte": "jaune"
+			},
+			"couronne": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"cases-negatives": {
+				"icone": "moins",
+				"teinte": "noir"
+			},
+			"penalites": {
+				"icone": "x",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"projet-gaia": {
+		"titre": "Quelle faction règne sur la galaxie ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"objectif1": {
+				"icone": "planete",
+				"teinte": "vert"
+			},
+			"neutre1": {
+				"icone": "pion",
+				"teinte": "gris"
+			},
+			"objectif2": {
+				"icone": "immeuble",
+				"teinte": "violet"
+			},
+			"neutre2": {
+				"icone": "pion",
+				"teinte": "gris"
+			},
+			"recherche": {
+				"icone": "adn",
+				"teinte": "bleu"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "orange"
+			}
+		}
+	},
+	"descendance": {
+		"titre": "Quelle famille entre dans les Archives ?",
+		"champs": {
+			"piste": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"cites": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			},
+			"niveau2": {
+				"icone": "colonne",
+				"teinte": "vert"
+			},
+			"niveau3": {
+				"icone": "colonne",
+				"teinte": "vert"
+			},
+			"niveau4": {
+				"icone": "couronne",
+				"teinte": "vert"
+			},
+			"fenetre1": {
+				"icone": "temple",
+				"teinte": "brun"
+			},
+			"fenetre2": {
+				"icone": "temple",
+				"teinte": "brun"
+			},
+			"fenetre3": {
+				"icone": "temple",
+				"teinte": "brun"
+			},
+			"fenetre4": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"archives": {
+				"icone": "livreouvert",
+				"teinte": "violet"
+			},
+			"clients": {
+				"icone": "main",
+				"teinte": "rouge"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"servis": {
+				"icone": "joueurs",
+				"teinte": "gris"
+			},
+			"vivants": {
+				"icone": "coeur",
+				"teinte": "rose"
+			}
+		}
+	},
+	"extravagants-chateaux-de-baviere": {
+		"titre": "Quel château ravira le roi ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"piles": {
+				"icone": "maison",
+				"teinte": "gris"
+			},
+			"faveurs": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"bonus": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"surface": {
+				"icone": "grille",
+				"teinte": "brun"
+			}
+		}
 	}
 }

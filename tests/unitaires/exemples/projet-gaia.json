@@ -1,0 +1,201 @@
+[
+	{
+		"nom": "exemple du livret, page 18 : deux joueurs premiers à égalité, 15 points chacun (reste inventé)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectif1": 9
+				}
+			},
+			"B": {
+				"0": {
+					"objectif1": 9
+				}
+			},
+			"C": {
+				"0": {
+					"objectif1": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 15,
+			"C": 6
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre joueurs, égalités à deux et à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 90,
+					"objectif1": 12,
+					"objectif2": 3,
+					"recherche": 8,
+					"ressources": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 84,
+					"objectif1": 10,
+					"objectif2": 6,
+					"recherche": 6,
+					"ressources": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 101,
+					"objectif1": 10,
+					"objectif2": 3,
+					"recherche": 3,
+					"ressources": 2
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 77,
+					"objectif1": 4,
+					"objectif2": 3,
+					"recherche": 12,
+					"ressources": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 148,
+			"B": 136,
+			"C": 128,
+			"D": 134
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : deux joueurs et le joueur neutre, qui prend une place",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"objectif1": 7,
+					"objectif2": 10,
+					"recherche": 5,
+					"ressources": 4,
+					"neutre1": 8,
+					"neutre2": 10
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 95,
+					"objectif1": 5,
+					"objectif2": 6,
+					"recherche": 3,
+					"ressources": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 118,
+			"B": 120
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité à quatre sur une piste, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"objectif1": 5,
+					"objectif2": 8,
+					"recherche": 0,
+					"ressources": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 66,
+					"objectif1": 5,
+					"objectif2": 6,
+					"recherche": 0,
+					"ressources": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"objectif1": 5,
+					"objectif2": 4,
+					"recherche": 0,
+					"ressources": 3
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 40,
+					"objectif1": 5,
+					"objectif2": 2,
+					"recherche": 0,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 87,
+			"C": 56,
+			"D": 49
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : deux joueurs à égalité avec le joueur neutre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"objectif1": 8,
+					"objectif2": 4,
+					"recherche": 0,
+					"ressources": 0,
+					"neutre1": 8,
+					"neutre2": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"objectif1": 8,
+					"objectif2": 3,
+					"recherche": 0,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 74,
+			"B": 58
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

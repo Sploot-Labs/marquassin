@@ -1,0 +1,139 @@
+[
+	{
+		"nom": "exemple inventé : partie ordinaire",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 24,
+					"prosperite": 9,
+					"jetons": 11,
+					"evenements": 13,
+					"nb-evenements": 3,
+					"ressources": 2,
+					"cartes-ville": 13,
+					"cartes-main": 4
+				}
+			},
+			"B": {
+				"0": {
+					"base": 27,
+					"prosperite": 5,
+					"jetons": 8,
+					"evenements": 9,
+					"nb-evenements": 2,
+					"ressources": 0,
+					"cartes-ville": 14,
+					"cartes-main": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux événements",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 25,
+					"prosperite": 6,
+					"jetons": 9,
+					"evenements": 10,
+					"nb-evenements": 2,
+					"ressources": 5
+				}
+			},
+			"B": {
+				"0": {
+					"base": 22,
+					"prosperite": 8,
+					"jetons": 6,
+					"evenements": 14,
+					"nb-evenements": 3,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux cartes en main",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 25,
+					"prosperite": 6,
+					"jetons": 9,
+					"evenements": 10,
+					"nb-evenements": 2,
+					"ressources": 1,
+					"cartes-ville": 12,
+					"cartes-main": 3
+				}
+			},
+			"B": {
+				"0": {
+					"base": 22,
+					"prosperite": 8,
+					"jetons": 10,
+					"evenements": 10,
+					"nb-evenements": 2,
+					"ressources": 1,
+					"cartes-ville": 12,
+					"cartes-main": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : départages non remplis, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 20,
+					"prosperite": 5,
+					"jetons": 5,
+					"evenements": 10
+				}
+			},
+			"B": {
+				"0": {
+					"base": 18,
+					"prosperite": 7,
+					"jetons": 8,
+					"evenements": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

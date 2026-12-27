@@ -3981,3 +3981,63 @@
 	--cadre: #f0a92e;
 	--vif: #f1b03f;
 }
+[data-jeu='kanagawa'][data-jeu='kanagawa'][data-jeu='kanagawa'] {
+	--ardoise: #1c3640;
+	--ardoise-2: #334a53;
+	--cadre: #f2956b;
+	--vif: #f4a480;
+}
+[data-jeu='caylus'][data-jeu='caylus'][data-jeu='caylus'] {
+	--ardoise: #152a55;
+	--ardoise-2: #2c3f66;
+	--cadre: #e2b04a;
+	--vif: #e2b04a;
+}
+[data-jeu='sushi-go-party'][data-jeu='sushi-go-party'][data-jeu='sushi-go-party'] {
+	--ardoise: #3a1420;
+	--ardoise-2: #4e2c36;
+	--cadre: #f5a800;
+	--vif: #f5a800;
+}
+[data-jeu='everdell-duo'][data-jeu='everdell-duo'][data-jeu='everdell-duo'] {
+	--ardoise: #12384a;
+	--ardoise-2: #2a4c5c;
+	--cadre: #f2b13c;
+	--vif: #f2b13c;
+}
+[data-jeu='imhotep'][data-jeu='imhotep'][data-jeu='imhotep'] {
+	--ardoise: #3d1f3c;
+	--ardoise-2: #503550;
+	--cadre: #f2b63c;
+	--vif: #f2b63c;
+}
+[data-jeu='troyes'][data-jeu='troyes'][data-jeu='troyes'] {
+	--ardoise: #2a1a14;
+	--ardoise-2: #3f312c;
+	--cadre: #e9b53c;
+	--vif: #e9b53c;
+}
+[data-jeu='a-la-gloire-d-odin'][data-jeu='a-la-gloire-d-odin'][data-jeu='a-la-gloire-d-odin'] {
+	--ardoise: #173247;
+	--ardoise-2: #2e4759;
+	--cadre: #e5a63c;
+	--vif: #e6a840;
+}
+[data-jeu='projet-gaia'][data-jeu='projet-gaia'][data-jeu='projet-gaia'] {
+	--ardoise: #1d2140;
+	--ardoise-2: #343753;
+	--cadre: #f2a93b;
+	--vif: #f2a93b;
+}
+[data-jeu='descendance'][data-jeu='descendance'][data-jeu='descendance'] {
+	--ardoise: #243820;
+	--ardoise-2: #3a4c36;
+	--cadre: #f0b83c;
+	--vif: #f0b83c;
+}
+[data-jeu='extravagants-chateaux-de-baviere'][data-jeu='extravagants-chateaux-de-baviere'][data-jeu='extravagants-chateaux-de-baviere'] {
+	--ardoise: #26304f;
+	--ardoise-2: #3c4561;
+	--cadre: #f0a35c;
+	--vif: #f0a55f;
+}

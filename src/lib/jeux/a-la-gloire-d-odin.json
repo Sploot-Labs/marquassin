@@ -1,0 +1,356 @@
+{
+	"format": 1,
+	"id": "a-la-gloire-d-odin",
+	"version": 1,
+	"nom": "À la gloire d'Odin",
+	"motsCles": [
+		"a feast for odin",
+		"un festin pour odin",
+		"ein fest für odin",
+		"vikings",
+		"uwe rosenberg",
+		"super meeple",
+		"feuerland",
+		"z-man",
+		"placement"
+	],
+	"symbole": "ancre",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "baleiniers",
+			"libelle": "Baleiniers",
+			"unite": "un baleinier",
+			"aide": "3 points chacun",
+			"section": "Navires et émigrations",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "knarrs",
+			"libelle": "Knarrs",
+			"unite": "un knarr",
+			"aide": "5 points chacun, sans ceux partis en émigration",
+			"section": "Navires et émigrations",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "drakkars",
+			"libelle": "Drakkars",
+			"unite": "un drakkar",
+			"aide": "8 points chacun, sans ceux partis en émigration",
+			"section": "Navires et émigrations",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "emigrations-knarr",
+			"libelle": "Émigrations en knarr",
+			"unite": "une émigration en knarr",
+			"aide": "18 points chacune",
+			"section": "Navires et émigrations",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "emigrations-drakkar",
+			"libelle": "Émigrations en drakkar",
+			"unite": "une émigration en drakkar",
+			"aide": "21 points chacune",
+			"section": "Navires et émigrations",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "exploration",
+			"libelle": "Plateaux d'exploration",
+			"aide": "Total des valeurs imprimées en haut à droite, de 4 à 38 par plateau. Les cases négatives se comptent plus bas",
+			"section": "Territoires et bâtiments",
+			"type": "nombre",
+			"min": 0,
+			"max": 152
+		},
+		{
+			"id": "remises",
+			"libelle": "Remises",
+			"unite": "une remise",
+			"aide": "8 points chacune",
+			"section": "Territoires et bâtiments",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "maisons-pierre",
+			"libelle": "Maisons de pierre",
+			"unite": "une maison de pierre",
+			"aide": "10 points chacune",
+			"section": "Territoires et bâtiments",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "maisons-longues",
+			"libelle": "Maisons longues",
+			"unite": "une maison longue",
+			"aide": "17 points chacune",
+			"section": "Territoires et bâtiments",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "moutons",
+			"libelle": "Moutons",
+			"unite": "un mouton",
+			"aide": "2 points chacun, sans les brebis gestantes",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "brebis",
+			"libelle": "Brebis gestantes",
+			"unite": "une brebis gestante",
+			"aide": "3 points chacune",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "bovins",
+			"libelle": "Bovins",
+			"unite": "un bovin",
+			"aide": "3 points chacun, sans les vaches gestantes",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "vaches",
+			"libelle": "Vaches gestantes",
+			"unite": "une vache gestante",
+			"aide": "4 points chacune",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "metiers",
+			"libelle": "Cartes Métier",
+			"aide": "Total des valeurs imprimées sur vos cartes jouées, parfois négatives. Les cartes en main ne comptent pas",
+			"section": "Clan et trésor",
+			"type": "nombre",
+			"min": -20,
+			"max": 150
+		},
+		{
+			"id": "argent",
+			"libelle": "Pièces d'argent",
+			"aide": "1 point par pièce de votre réserve. L'argent posé sur les plateaux ne vaut rien",
+			"section": "Clan et trésor",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "revenu",
+			"libelle": "Revenu final",
+			"aide": "Revenu de la dernière manche, s'il n'a pas déjà été versé dans votre réserve",
+			"section": "Clan et trésor",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "couronne",
+			"libelle": "Couronne d'Angleterre",
+			"aide": "2 points pour qui possède cette tuile, en réserve ou posée",
+			"section": "Clan et trésor",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		},
+		{
+			"id": "cases-negatives",
+			"libelle": "Cases négatives visibles",
+			"aide": "Comptez les -1 non recouverts : plateau personnel, exploration, remises et maisons. 1 point perdu chacun",
+			"section": "Points perdus",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "penalites",
+			"libelle": "Pénalités du Thing",
+			"unite": "une pénalité",
+			"aide": "3 points perdus par tuile",
+			"section": "Points perdus",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-navires",
+			"libelle": "Points des navires et émigrations",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							3,
+							"baleiniers"
+						]
+					},
+					{
+						"produit": [
+							5,
+							"knarrs"
+						]
+					},
+					{
+						"produit": [
+							8,
+							"drakkars"
+						]
+					},
+					{
+						"produit": [
+							18,
+							"emigrations-knarr"
+						]
+					},
+					{
+						"produit": [
+							21,
+							"emigrations-drakkar"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-batiments",
+			"libelle": "Points des bâtiments",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							8,
+							"remises"
+						]
+					},
+					{
+						"produit": [
+							10,
+							"maisons-pierre"
+						]
+					},
+					{
+						"produit": [
+							17,
+							"maisons-longues"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-animaux",
+			"libelle": "Points des animaux",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"moutons"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"brebis"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"bovins"
+						]
+					},
+					{
+						"produit": [
+							4,
+							"vaches"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-pertes",
+			"libelle": "Points perdus",
+			"valeur": {
+				"somme": [
+					"cases-negatives",
+					{
+						"produit": [
+							3,
+							"penalites"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"difference": [
+			{
+				"somme": [
+					"points-navires",
+					"exploration",
+					"points-batiments",
+					"points-animaux",
+					"metiers",
+					"argent",
+					"revenu",
+					"couronne"
+				]
+			},
+			"interne-pertes"
+		]
+	},
+	"source": {
+		"titre": "A Feast for Odin, Rulebook, Z-Man Games et Feuerland Spiele (en anglais)",
+		"url": "https://www.rulespal.com/rulebooks/a-feast-for-odin.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Pages 7, 11, 22 et 23. Livret français de Super Meeple introuvable : les noms français des éléments sont traduits, ceux de votre boîte peuvent différer. Extension Les Norvégiens non couverte."
+	},
+	"remarques": [
+		"Égalité : la victoire est partagée.",
+		"Avant de compter, placez le bois, la pierre et les marchandises qui vous restent là où les règles le permettent.",
+		"Comptez le revenu final une seule fois : dans sa case, ou avec l'argent de la réserve.",
+		"En solo, le livret juge un total de 100 très bon."
+	]
+}

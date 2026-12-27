@@ -46,8 +46,8 @@ function rang(j: EntreeCatalogue, q: string, mots: string[]): number | null {
 		}
 		const cle = cles.findIndex((c) => debute(c, mot));
 		if (cle >= 0) total += 1 + cle / 100;
-		/* « uno » ne doit pas trouver « Bruno » : au milieu d'un mot, il en faut plus. */
-		else if (mot.length > 3 && [nom, ...cles].some((c) => c.includes(mot))) total += 10;
+		/* « uno » ne doit pas trouver « Bruno », ni « rami » « pyramide » : au milieu d'un mot, il en faut plus. */
+		else if (mot.length > 4 && [nom, ...cles].some((c) => c.includes(mot))) total += 10;
 		else return null;
 	}
 	return total;

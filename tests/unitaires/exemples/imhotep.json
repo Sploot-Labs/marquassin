@@ -1,0 +1,152 @@
+[
+	{
+		"nom": "exemple du livret, page 8 : les obélisques seuls, à 4",
+		"manches": 1,
+		"saisies": {
+			"Blanc": {
+				"0": {
+					"obelisques": 15
+				}
+			},
+			"Gris": {
+				"0": {
+					"obelisques": 7
+				}
+			},
+			"Noir": {
+				"0": {
+					"obelisques": 7
+				}
+			},
+			"Marron": {
+				"0": {
+					"obelisques": 0
+				}
+			}
+		},
+		"totaux": {
+			"Blanc": 15,
+			"Gris": 7,
+			"Noir": 7,
+			"Marron": 0
+		},
+		"gagnants": [
+			"Blanc"
+		]
+	},
+	{
+		"nom": "exemple du livret, page 8 : la chambre funéraire seule, à 4",
+		"manches": 1,
+		"saisies": {
+			"Blanc": {
+				"0": {
+					"chambre": 3
+				}
+			},
+			"Noir": {
+				"0": {
+					"chambre": 1
+				}
+			},
+			"Marron": {
+				"0": {
+					"chambre": 7
+				}
+			},
+			"Gris": {
+				"0": {
+					"chambre": 17
+				}
+			}
+		},
+		"totaux": {
+			"Blanc": 3,
+			"Noir": 1,
+			"Marron": 7,
+			"Gris": 17
+		},
+		"gagnants": [
+			"Gris"
+		]
+	},
+	{
+		"nom": "partie complète inventée à 3, avec 3 et 6 statues",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 21,
+					"chambre": 9,
+					"obelisques": 12,
+					"decorations": 4,
+					"statues": 3,
+					"bleues": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 18,
+					"chambre": 6,
+					"obelisques": 6,
+					"decorations": 0,
+					"statues": 6,
+					"bleues": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 24,
+					"chambre": 17,
+					"obelisques": 1,
+					"decorations": 3,
+					"statues": 0,
+					"bleues": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 47,
+			"C": 47
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité tranchée par la réserve, variante du pharaon",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"chambre": 10,
+					"obelisques": 10,
+					"decorations": 0,
+					"statues": 1,
+					"bleues": 0,
+					"colere": true,
+					"reserve": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 22,
+					"chambre": 12,
+					"obelisques": 1,
+					"decorations": 0,
+					"statues": 0,
+					"bleues": 1,
+					"reserve": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

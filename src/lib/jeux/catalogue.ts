@@ -139,6 +139,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "a-la-gloire-d-odin",
+		"nom": "À la gloire d'Odin",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"a feast for odin",
+			"un festin pour odin",
+			"ein fest für odin",
+			"vikings",
+			"uwe rosenberg",
+			"super meeple",
+			"feuerland",
+			"z-man",
+			"placement"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "abyss",
 		"nom": "Abyss",
 		"symbole": "poisson",
@@ -553,6 +577,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "caylus",
+		"nom": "Caylus",
+		"symbole": "immeuble",
+		"ambiance": "table",
+		"motsCles": [
+			"château",
+			"ouvriers",
+			"philippe le bel",
+			"william attia",
+			"ystari",
+			"prévôt",
+			"bailli"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "celestia",
 		"nom": "Celestia",
 		"symbole": "avion",
@@ -782,6 +828,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "descendance",
+		"nom": "Descendance",
+		"symbole": "livreouvert",
+		"ambiance": "prairie",
+		"motsCles": [
+			"village",
+			"inka et markus brand",
+			"eggertspiele",
+			"gigamic",
+			"famille",
+			"générations",
+			"moyen âge"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1020,6 +1088,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "everdell-duo",
+		"nom": "Everdell Duo",
+		"symbole": "soleil",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"everdell",
+			"starling games",
+			"matagot",
+			"james wilson",
+			"clarissa wilson",
+			"deux joueurs",
+			"lièvre",
+			"tortue"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1386,6 +1477,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "imhotep",
+		"nom": "Imhotep, les bâtisseurs d'Égypte",
+		"symbole": "cube",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"kosmos",
+			"iello",
+			"phil walker-harding",
+			"builder of egypt",
+			"baumeister ägyptens",
+			"pyramide",
+			"obélisque",
+			"pierres",
+			"bateaux"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "imperial-steam",
 		"nom": "Imperial Steam",
 		"symbole": "train",
@@ -1471,6 +1586,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "kanagawa",
+		"nom": "Kanagawa",
+		"symbole": "pinceau",
+		"ambiance": "salon",
+		"motsCles": [
+			"iello",
+			"estampe",
+			"peinture",
+			"japon",
+			"hokusai",
+			"cathala",
+			"chevallier",
+			"cartes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "kingdomino",
@@ -1776,6 +1914,28 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "extravagants-chateaux-de-baviere",
+		"nom": "Les extravagants châteaux de Bavière",
+		"symbole": "couronne",
+		"ambiance": "salon",
+		"motsCles": [
+			"castles of mad king ludwig",
+			"châteaux du roi fou",
+			"louis ii",
+			"bezier games",
+			"lucky duck games",
+			"ted alspach",
+			"tuiles"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -2237,6 +2397,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "projet-gaia",
+		"nom": "Projet Gaia",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"gaia project",
+			"terra mystica",
+			"factions",
+			"espace",
+			"planètes",
+			"feuerland",
+			"super meeple"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "queendomino",
@@ -2810,6 +2992,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "sushi-go-party",
+		"nom": "Sushi Go Party!",
+		"symbole": "poisson",
+		"ambiance": "salon",
+		"motsCles": [
+			"cocktail games",
+			"gamewright",
+			"cartes",
+			"draft",
+			"phil walker-harding",
+			"menu",
+			"maki"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 8
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 3
+	},
+	{
 		"id": "sushi-go",
 		"nom": "Sushi Go!",
 		"symbole": "poisson",
@@ -2995,6 +3199,29 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "troyes",
+		"nom": "Troyes",
+		"symbole": "temple",
+		"ambiance": "table",
+		"motsCles": [
+			"pearl games",
+			"cathédrale",
+			"dés",
+			"moyen âge",
+			"champagne",
+			"dujardin",
+			"georges",
+			"orban"
+		],
+		"joueurs": {
+			"min": 2,
 			"max": 4
 		},
 		"mode": "individuel",

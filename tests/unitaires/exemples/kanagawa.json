@@ -1,0 +1,67 @@
+[
+	{
+		"nom": "exemple du livret, page 14 (B est un adversaire inventé)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"estampe": 13,
+					"saisons": 7,
+					"harmonie-estampe": 3,
+					"harmonie-atelier": -1,
+					"diplomes": 14,
+					"grand-maitre": true
+				}
+			},
+			"B": {
+				"0": {
+					"estampe": 10,
+					"saisons": 4,
+					"harmonie-estampe": 2,
+					"harmonie-atelier": 0,
+					"diplomes": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 25
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"estampe": 12,
+					"saisons": 5,
+					"harmonie-estampe": 1,
+					"harmonie-atelier": 0,
+					"diplomes": 7,
+					"grand-maitre": true
+				}
+			},
+			"B": {
+				"0": {
+					"estampe": 11,
+					"saisons": 6,
+					"harmonie-estampe": 2,
+					"harmonie-atelier": -2,
+					"diplomes": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]
