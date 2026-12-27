@@ -4821,3 +4821,63 @@
 	--cadre: #5fd0e0;
 	--vif: #5fd0e0;
 }
+[data-jeu='luthier'][data-jeu='luthier'][data-jeu='luthier'] {
+	--ardoise: #3a1710;
+	--ardoise-2: #4e2e28;
+	--cadre: #f2a02e;
+	--vif: #f2a02e;
+}
+[data-jeu='men-nefer'][data-jeu='men-nefer'][data-jeu='men-nefer'] {
+	--ardoise: #14302f;
+	--ardoise-2: #2c4544;
+	--cadre: #e0a83c;
+	--vif: #e0a83c;
+}
+[data-jeu='monumental'][data-jeu='monumental'][data-jeu='monumental'] {
+	--ardoise: #3a1a0c;
+	--ardoise-2: #4e3124;
+	--cadre: #e8a33a;
+	--vif: #e8a33a;
+}
+[data-jeu='orloj'][data-jeu='orloj'][data-jeu='orloj'] {
+	--ardoise: #0d1c33;
+	--ardoise-2: #253347;
+	--cadre: #ebab46;
+	--vif: #ebab46;
+}
+[data-jeu='pampero'][data-jeu='pampero'][data-jeu='pampero'] {
+	--ardoise: #1c2f63;
+	--ardoise-2: #334473;
+	--cadre: #f2b632;
+	--vif: #f2b632;
+}
+[data-jeu='septima'][data-jeu='septima'][data-jeu='septima'] {
+	--ardoise: #2a1f3d;
+	--ardoise-2: #3f3550;
+	--cadre: #e79ad0;
+	--vif: #e79ad0;
+}
+[data-jeu='speakeasy'][data-jeu='speakeasy'][data-jeu='speakeasy'] {
+	--ardoise: #0f3335;
+	--ardoise-2: #274749;
+	--cadre: #f0a63c;
+	--vif: #f0a63c;
+}
+[data-jeu='terracotta-army'][data-jeu='terracotta-army'][data-jeu='terracotta-army'] {
+	--ardoise: #142430;
+	--ardoise-2: #2c3a45;
+	--cadre: #e39a5c;
+	--vif: #e39a5c;
+}
+[data-jeu='tianxia'][data-jeu='tianxia'][data-jeu='tianxia'] {
+	--ardoise: #3a1c18;
+	--ardoise-2: #4e332f;
+	--cadre: #f0b040;
+	--vif: #f0b040;
+}
+[data-jeu='tawantinsuyu'][data-jeu='tawantinsuyu'][data-jeu='tawantinsuyu'] {
+	--ardoise: #38200f;
+	--ardoise-2: #4c3627;
+	--cadre: #f0a13a;
+	--vif: #f0a13a;
+}

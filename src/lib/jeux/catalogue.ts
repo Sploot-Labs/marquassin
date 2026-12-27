@@ -3803,6 +3803,34 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "luthier",
+		"nom": "Luthier",
+		"symbole": "medaille",
+		"ambiance": "salon",
+		"motsCles": [
+			"le génie de l'instrument",
+			"the art of the instrument",
+			"violon",
+			"musique",
+			"orchestre",
+			"instruments",
+			"mécènes",
+			"paverson",
+			"lucky duck",
+			"beck",
+			"burson",
+			"dutrait",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "luxor",
 		"nom": "Luxor",
 		"symbole": "colonne",
@@ -3877,6 +3905,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
+	},
+	{
+		"id": "men-nefer",
+		"nom": "Men-Nefer",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"men nefer",
+			"mennefer",
+			"memphis",
+			"égypte",
+			"pyramide",
+			"nil",
+			"ludonova",
+			"germán millán",
+			"millan",
+			"pharaons"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 3
 	},
 	{
 		"id": "merlin",
@@ -4059,6 +4112,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "monumental",
+		"nom": "Monumental",
+		"symbole": "pyramide",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"civilisation",
+			"deckbuilding",
+			"merveilles",
+			"automa",
+			"domination",
+			"politiques culturelles",
+			"conquête",
+			"funforge",
+			"dunstan"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -4469,6 +4546,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "orloj",
+		"nom": "Orloj : L'horloge astronomique de Prague",
+		"symbole": "roue",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"orloj",
+			"the prague astronomical clock",
+			"prague",
+			"horloge",
+			"pascual",
+			"sanchez",
+			"perro loko games",
+			"frost bite games",
+			"devir",
+			"apotres",
+			"vitraux",
+			"zodiaque"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "otys",
 		"nom": "Otys",
 		"symbole": "goutte",
@@ -4502,6 +4606,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"foi",
 			"influence",
 			"envahisseurs"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "pampero",
+		"nom": "Pampero",
+		"symbole": "eclair",
+		"ambiance": "prairie",
+		"motsCles": [
+			"pombo",
+			"ape games",
+			"intrafin",
+			"éolienne",
+			"énergie",
+			"électricité",
+			"uruguay",
+			"vent",
+			"o'toole",
+			"lacerda"
 		],
 		"joueurs": {
 			"min": 2,
@@ -5317,6 +5446,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "septima",
+		"nom": "Septima",
+		"symbole": "lune",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"sorcières",
+			"sorcière",
+			"couvent",
+			"coven",
+			"sagesse",
+			"noctenburg",
+			"potions",
+			"procès",
+			"mindclash",
+			"super meeple",
+			"hegedus",
+			"hegedűs"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "seti",
 		"nom": "SETI : Recherche d'intelligence extraterrestre",
 		"symbole": "planete",
@@ -5552,6 +5708,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "speakeasy",
+		"nom": "Speakeasy",
+		"symbole": "cocktail",
+		"ambiance": "metropole",
+		"motsCles": [
+			"lacerda",
+			"eagle-gryphon",
+			"prohibition",
+			"mafia",
+			"gangster",
+			"manhattan",
+			"alcool",
+			"lucky luciano",
+			"new york",
+			"o'toole",
+			"argent"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -5845,6 +6027,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "tawantinsuyu",
+		"nom": "Tawantinsuyu : L'Empire Inca",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"tawantinsuyu",
+			"the inca empire",
+			"inca",
+			"turczi",
+			"board and dice",
+			"pixie games",
+			"cuzco",
+			"sapa inca",
+			"temple",
+			"tapisserie",
+			"ouvriers",
+			"festival"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "teotihuacan",
 		"nom": "Teotihuacan : la cité des dieux",
 		"symbole": "pyramide",
@@ -5884,6 +6093,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "terracotta-army",
+		"nom": "Terracotta Army : L'Armée de terre cuite",
+		"symbole": "pot",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"terracotta army",
+			"armée de terre cuite",
+			"fornal",
+			"kwapinski",
+			"board and dice",
+			"pixie games",
+			"chine",
+			"empereur",
+			"mausolée",
+			"guerriers",
+			"statues",
+			"argile"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -6048,6 +6284,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"max": 4
 		},
 		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "tianxia",
+		"nom": "Tianxia",
+		"symbole": "tour",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"tianxia",
+			"tascini",
+			"petrelli",
+			"board and dice",
+			"pixie games",
+			"chine",
+			"royaumes combattants",
+			"grande muraille",
+			"nomades",
+			"jade",
+			"palais",
+			"gouverneurs"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
 	},

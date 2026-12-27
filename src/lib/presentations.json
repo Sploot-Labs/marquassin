@@ -10463,5 +10463,423 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"luthier": {
+		"titre": "Quel atelier donne le ton ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"sieges": {
+				"icone": "fauteuil",
+				"teinte": "rouge"
+			},
+			"mecenes": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"objectifs": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"specialistes": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"finition-1": {
+				"icone": "pinceau",
+				"teinte": "orange"
+			},
+			"finition-2": {
+				"icone": "pinceau",
+				"teinte": "orange"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"autres": {
+				"icone": "cube",
+				"teinte": "vert"
+			}
+		}
+	},
+	"men-nefer": {
+		"titre": "Qui bâtira la gloire de Memphis ?",
+		"champs": {
+			"immediats": {
+				"icone": "etoile",
+				"teinte": "violet"
+			},
+			"duat": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"necropole": {
+				"icone": "tablette",
+				"teinte": "jaune"
+			},
+			"obelisque": {
+				"icone": "colonne",
+				"teinte": "noir"
+			},
+			"grande-pyramide": {
+				"icone": "pyramide",
+				"teinte": "jaune"
+			},
+			"reines": {
+				"icone": "couronne",
+				"teinte": "orange"
+			},
+			"purete": {
+				"icone": "plume",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"monumental": {
+		"titre": "Quelle civilisation marquera l'histoire ?",
+		"champs": {
+			"provinces": {
+				"icone": "zone",
+				"teinte": "rouge"
+			},
+			"connaissances": {
+				"icone": "livreouvert",
+				"teinte": "bleu"
+			},
+			"merveilles": {
+				"icone": "temple",
+				"teinte": "jaune"
+			},
+			"politiques": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"culture": {
+				"icone": "colonne",
+				"teinte": "violet"
+			},
+			"automa": {
+				"icone": "robot",
+				"teinte": "gris"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"orloj": {
+		"titre": "Qui a fait battre le coeur de Prague ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"innovation": {
+				"icone": "losange",
+				"teinte": "bleu"
+			},
+			"precision": {
+				"icone": "losange",
+				"teinte": "rose"
+			},
+			"observation": {
+				"icone": "losange",
+				"teinte": "jaune"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "orange"
+			},
+			"rouages": {
+				"icone": "roue",
+				"teinte": "gris"
+			},
+			"assistants": {
+				"icone": "pion",
+				"teinte": "turquoise"
+			},
+			"objectifs": {
+				"icone": "trophee",
+				"teinte": "vert"
+			},
+			"apotres": {
+				"icone": "temple",
+				"teinte": "violet"
+			}
+		}
+	},
+	"pampero": {
+		"titre": "Qui tire le meilleur parti du vent ?",
+		"champs": {
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"tuiles-score": {
+				"icone": "laurier",
+				"teinte": "rouge"
+			},
+			"cartes-score": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"bonus-pylone": {
+				"icone": "eclair",
+				"teinte": "bleu"
+			},
+			"capital": {
+				"icone": "enveloppe",
+				"teinte": "orange"
+			},
+			"reduction": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"eoliennes": {
+				"icone": "roue",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"septima": {
+		"titre": "Qui sera la nouvelle Septima ?",
+		"champs": {
+			"fideles": {
+				"icone": "pion",
+				"teinte": "violet"
+			},
+			"jetons": {
+				"icone": "lune",
+				"teinte": "jaune"
+			},
+			"objectifs": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"aveugle": {
+				"icone": "masque",
+				"teinte": "rouge"
+			},
+			"paralyse": {
+				"icone": "main",
+				"teinte": "bleu"
+			},
+			"infecte": {
+				"icone": "coeur",
+				"teinte": "vert"
+			},
+			"porte-bonheur": {
+				"icone": "pot",
+				"teinte": "orange"
+			},
+			"potions": {
+				"icone": "goutte",
+				"teinte": "turquoise"
+			},
+			"ressources": {
+				"icone": "feuille",
+				"teinte": "rose"
+			},
+			"sorcieres": {
+				"icone": "etoile",
+				"teinte": "gris"
+			}
+		}
+	},
+	"speakeasy": {
+		"titre": "Qui a fait fortune sous la Prohibition ?",
+		"champs": {
+			"liquide": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"coffre": {
+				"icone": "cle",
+				"teinte": "gris"
+			},
+			"speakeasies": {
+				"icone": "cocktail",
+				"teinte": "orange"
+			},
+			"distillerie": {
+				"icone": "usine",
+				"teinte": "brun"
+			},
+			"boites": {
+				"icone": "lune",
+				"teinte": "violet"
+			},
+			"casinos": {
+				"icone": "de5",
+				"teinte": "rouge"
+			},
+			"aides": {
+				"icone": "cartes",
+				"teinte": "jaune"
+			},
+			"proteges": {
+				"icone": "bouclier",
+				"teinte": "bleu"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "turquoise"
+			},
+			"livres": {
+				"icone": "livreouvert",
+				"teinte": "rose"
+			},
+			"famille": {
+				"icone": "pion",
+				"teinte": "noir"
+			}
+		}
+	},
+	"terracotta-army": {
+		"titre": "Qui a façonné la plus belle armée ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"serviteurs": {
+				"icone": "temple",
+				"teinte": "turquoise"
+			},
+			"groupes": {
+				"icone": "equipe",
+				"teinte": "brun"
+			},
+			"archers": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"argiles": {
+				"icone": "pot",
+				"teinte": "orange"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
+	},
+	"tianxia": {
+		"titre": "Quelle famille a le plus de prestige ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"statues": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"blanc": {
+				"icone": "temple",
+				"teinte": "blanc"
+			},
+			"rouge": {
+				"icone": "temple",
+				"teinte": "rouge"
+			},
+			"noir": {
+				"icone": "temple",
+				"teinte": "noir"
+			},
+			"bleu": {
+				"icone": "temple",
+				"teinte": "bleu"
+			},
+			"objectifs": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"biens": {
+				"icone": "ble",
+				"teinte": "brun"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"tours": {
+				"icone": "tour",
+				"teinte": "gris"
+			},
+			"murs": {
+				"icone": "barriere",
+				"teinte": "gris"
+			}
+		}
+	},
+	"tawantinsuyu": {
+		"titre": "Qui sera Sapa Inca ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"temple": {
+				"icone": "temple",
+				"teinte": "turquoise"
+			},
+			"tapisserie1": {
+				"icone": "grille",
+				"teinte": "rouge"
+			},
+			"tapisserie2": {
+				"icone": "grille",
+				"teinte": "orange"
+			},
+			"tapisserie3": {
+				"icone": "grille",
+				"teinte": "rose"
+			},
+			"tapisseries-autres": {
+				"icone": "plus",
+				"teinte": "gris"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"dieux": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"z06": {
+				"icone": "colonne",
+				"teinte": "violet"
+			},
+			"armee": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "vert"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"ressources": {
+				"icone": "legume",
+				"teinte": "gris"
+			}
+		}
 	}
 }

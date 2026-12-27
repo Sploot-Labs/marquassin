@@ -1,0 +1,141 @@
+[
+	{
+		"nom": "inventé : trois personnes, un marqueur neutre classé sur chaque piste Palais",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 84,
+					"statues": 4,
+					"blanc": 7,
+					"rouge": 4,
+					"noir": 0,
+					"bleu": 2,
+					"objectifs": 25,
+					"biens": 6,
+					"pieces": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 97,
+					"statues": 2,
+					"blanc": 4,
+					"rouge": 7,
+					"noir": 4,
+					"bleu": 0,
+					"objectifs": 12,
+					"biens": 7,
+					"pieces": 8
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 71,
+					"statues": 6,
+					"blanc": 0,
+					"rouge": 0,
+					"noir": 2,
+					"bleu": 7,
+					"objectifs": 31,
+					"biens": 0,
+					"pieces": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 133,
+			"B": 130,
+			"C": 132
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, mêmes Tours, les Murs tranchent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 90,
+					"statues": 1,
+					"blanc": 7,
+					"rouge": 7,
+					"noir": 0,
+					"bleu": 0,
+					"objectifs": 10,
+					"biens": 5,
+					"pieces": 0,
+					"tours": 1,
+					"murs": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 88,
+					"statues": 3,
+					"blanc": 4,
+					"rouge": 2,
+					"noir": 4,
+					"bleu": 4,
+					"objectifs": 7,
+					"biens": 2,
+					"pieces": 3,
+					"tours": 1,
+					"murs": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 116,
+			"B": 116
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucun bonus final, les Pièces tranchent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"statues": 0,
+					"blanc": 0,
+					"rouge": 0,
+					"noir": 0,
+					"bleu": 0,
+					"objectifs": 0,
+					"biens": 0,
+					"pieces": 4,
+					"tours": 1,
+					"murs": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"statues": 0,
+					"blanc": 0,
+					"rouge": 0,
+					"noir": 0,
+					"bleu": 0,
+					"objectifs": 0,
+					"biens": 1,
+					"pieces": 3,
+					"tours": 1,
+					"murs": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 100
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,143 @@
+[
+	{
+		"nom": "inventé : trois civilisations, provinces et connaissances à égalité de domination",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"provinces": 6,
+					"connaissances": 4,
+					"merveilles": 2,
+					"politiques": 3,
+					"or": 2,
+					"culture": 0
+				}
+			},
+			"B": {
+				"0": {
+					"provinces": 5,
+					"connaissances": 4,
+					"merveilles": 3,
+					"politiques": 2,
+					"or": 4,
+					"culture": 1
+				}
+			},
+			"C": {
+				"0": {
+					"provinces": 6,
+					"connaissances": 1,
+					"merveilles": 0,
+					"politiques": 1,
+					"or": 7,
+					"culture": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 29,
+			"B": 25,
+			"C": 12
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité aux points et à l'Or, départagée par la Culture",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"provinces": 5,
+					"connaissances": 3,
+					"merveilles": 2,
+					"politiques": 2,
+					"or": 3,
+					"culture": 1
+				}
+			},
+			"B": {
+				"0": {
+					"provinces": 5,
+					"connaissances": 5,
+					"merveilles": 1,
+					"politiques": 2,
+					"or": 3,
+					"culture": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 25
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, B est l'Automa et son Or rapporte 2 points, celui de A aucun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"provinces": 7,
+					"connaissances": 5,
+					"merveilles": 2,
+					"politiques": 3,
+					"or": 9,
+					"culture": 0
+				}
+			},
+			"B": {
+				"0": {
+					"provinces": 5,
+					"connaissances": 3,
+					"merveilles": 2,
+					"politiques": 1,
+					"or": 8,
+					"culture": 0,
+					"automa": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 19
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : aucune Connaissance, égalité parfaite et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"provinces": 3,
+					"connaissances": 0,
+					"merveilles": 1,
+					"politiques": 1
+				}
+			},
+			"B": {
+				"0": {
+					"provinces": 3,
+					"connaissances": 0,
+					"merveilles": 1,
+					"politiques": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

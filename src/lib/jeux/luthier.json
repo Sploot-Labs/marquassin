@@ -1,0 +1,324 @@
+{
+	"format": 1,
+	"id": "luthier",
+	"version": 1,
+	"nom": "Luthier",
+	"motsCles": [
+		"le génie de l'instrument",
+		"the art of the instrument",
+		"violon",
+		"musique",
+		"orchestre",
+		"instruments",
+		"mécènes",
+		"paverson",
+		"lucky duck",
+		"beck",
+		"burson",
+		"dutrait",
+		"ouvriers"
+	],
+	"symbole": "medaille",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Argent restant après conversion",
+			"valeur": "interne-argent-restant",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Prestige sur la piste de score",
+			"aide": "Relevé avant le décompte final. Ajoutez 50 ou 100 si votre jeton le montre",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "sieges",
+			"libelle": "Premières chaises occupées",
+			"unite": "une première chaise",
+			"aide": "Vos jetons au-dessus de la ligne dans l'orchestre. Chaque instrument rare compte. Le mécène Leopold II en ajoute une",
+			"section": "Orchestre",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "mecenes",
+			"libelle": "Pouvoirs de fin des mécènes B",
+			"aide": "Additionnez les points de vos mécènes B satisfaits. Leopold II se compte avec les premières chaises",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs personnels",
+			"aide": "Pour chaque objectif, seulement le plus haut niveau atteint",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "specialistes",
+			"libelle": "Cartes Ouvrier spécialisé",
+			"unite": "une carte Ouvrier spécialisé",
+			"aide": "Chacune donne 1 point",
+			"section": "Cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "finition-1",
+			"libelle": "Premier instrument",
+			"aide": "Prestige inscrit sur la carte. L'application en compte la moitié, arrondie au-dessus",
+			"section": "Restés sur le banc de finition",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "finition-2",
+			"libelle": "Second instrument",
+			"aide": "Prestige inscrit sur la carte, s'il y en a une deuxième",
+			"section": "Restés sur le banc de finition",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent",
+			"aide": "La somme, pas le nombre de pièces. Départage aussi les égalités",
+			"section": "Réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "autres",
+			"libelle": "Inspiration, matériaux et apprentis",
+			"aide": "Comptez-les tous ensemble. Avec l'argent, 10 ressources donnent 1 point",
+			"section": "Réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-sieges",
+			"libelle": "Points des premières chaises",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						">=",
+						4
+					]
+				},
+				"alors": {
+					"paliers": {
+						"valeur": "sieges",
+						"seuils": [
+							[
+								0,
+								0
+							],
+							[
+								2,
+								2
+							],
+							[
+								3,
+								4
+							],
+							[
+								4,
+								6
+							],
+							[
+								5,
+								9
+							],
+							[
+								6,
+								13
+							],
+							[
+								7,
+								18
+							],
+							[
+								8,
+								24
+							]
+						]
+					}
+				},
+				"sinon": {
+					"paliers": {
+						"valeur": "sieges",
+						"seuils": [
+							[
+								0,
+								0
+							],
+							[
+								2,
+								1
+							],
+							[
+								3,
+								2
+							],
+							[
+								4,
+								4
+							],
+							[
+								5,
+								6
+							],
+							[
+								6,
+								9
+							],
+							[
+								7,
+								13
+							],
+							[
+								8,
+								18
+							],
+							[
+								9,
+								24
+							]
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-finition",
+			"libelle": "Points du banc de finition",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"somme": [
+									{
+										"siVide": [
+											"finition-1",
+											0
+										]
+									},
+									1
+								]
+							},
+							2
+						]
+					},
+					{
+						"quotient": [
+							{
+								"somme": [
+									{
+										"siVide": [
+											"finition-2",
+											0
+										]
+									},
+									1
+								]
+							},
+							2
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					{
+						"somme": [
+							"argent",
+							"autres"
+						]
+					},
+					10
+				]
+			}
+		},
+		{
+			"id": "interne-argent-restant",
+			"libelle": "Argent restant",
+			"valeur": {
+				"min": [
+					"argent",
+					{
+						"difference": [
+							{
+								"somme": [
+									"argent",
+									"autres"
+								]
+							},
+							{
+								"produit": [
+									10,
+									"points-ressources"
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-sieges",
+			"mecenes",
+			"objectifs",
+			"specialistes",
+			"interne-finition",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Luthier, livret anglais, Paverson Games, 2025",
+		"url": "https://www.rulespal.com/rulebooks/luthier.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et exemple page 26, premières chaises pages 24 et 25. Le tableau des premières chaises est lu sur une image. Livret français introuvable en ligne : les termes sont traduits et peuvent différer de la boîte. Livret solo non lu."
+	},
+	"remarques": [
+		"Les points des premières chaises suivent le nombre de participants : un barème de 1 à 3, un autre à 4.",
+		"Si l'adversaire automatique remplace une personne, ajoutez-le aux participants. Son décompte n'a pas été vérifié.",
+		"Encore à égalité après l'argent restant : la victoire est partagée."
+	]
+}
