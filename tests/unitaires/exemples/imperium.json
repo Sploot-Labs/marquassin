@@ -1,0 +1,128 @@
+[
+	{
+		"nom": "inventé : décompte ordinaire à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"progres": 14,
+					"paquet": 32,
+					"jeu": 21,
+					"histoire": 18,
+					"troubles": 3
+				}
+			},
+			"B": {
+				"0": {
+					"progres": 6,
+					"paquet": 40,
+					"jeu": 17,
+					"histoire": 9,
+					"troubles": 0
+				}
+			},
+			"C": {
+				"0": {
+					"progres": 9,
+					"paquet": 12,
+					"jeu": 8,
+					"histoire": 5,
+					"troubles": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 79,
+			"B": 72,
+			"C": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée, et total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"progres": 10,
+					"paquet": 20,
+					"jeu": 15,
+					"histoire": 5,
+					"troubles": 2
+				}
+			},
+			"B": {
+				"0": {
+					"progres": 0,
+					"paquet": 30,
+					"jeu": 18,
+					"histoire": 4,
+					"troubles": 3
+				}
+			},
+			"C": {
+				"0": {
+					"progres": 1,
+					"paquet": -2,
+					"jeu": 3,
+					"histoire": 0,
+					"troubles": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 46,
+			"C": -14
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : effondrement, deux personnes ont le moins de troubles et leurs points les départagent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"progres": 12,
+					"paquet": 45,
+					"jeu": 20,
+					"histoire": 10,
+					"troubles": 6
+				}
+			},
+			"B": {
+				"0": {
+					"progres": 3,
+					"paquet": 14,
+					"jeu": 10,
+					"histoire": 2,
+					"troubles": 1,
+					"effondrement": true
+				}
+			},
+			"C": {
+				"0": {
+					"progres": 5,
+					"paquet": 16,
+					"jeu": 9,
+					"histoire": 4,
+					"troubles": 1,
+					"effondrement": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 75,
+			"B": 27,
+			"C": 32
+		},
+		"gagnants": [
+			"C"
+		]
+	}
+]

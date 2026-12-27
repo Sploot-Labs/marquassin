@@ -1,0 +1,283 @@
+{
+	"format": 1,
+	"id": "draftosaurus",
+	"version": 1,
+	"nom": "Draftosaurus",
+	"motsCles": [
+		"ankama",
+		"dinosaures",
+		"zoo",
+		"draft",
+		"enclos",
+		"été",
+		"hiver"
+	],
+	"symbole": "dino",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Moins de T. rex",
+			"valeur": "trex",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "foret",
+			"libelle": "Forêt des Similaires",
+			"unite": "un dinosaure",
+			"aide": "2, 4, 8, 12, 18 ou 24 points selon le nombre de dinosaures",
+			"section": "Face été",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "plaine",
+			"libelle": "Plaine des Différences",
+			"unite": "un dinosaure",
+			"aide": "1, 3, 6, 10, 15 ou 21 points selon le nombre de dinosaures",
+			"section": "Face été",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "prairie",
+			"libelle": "Couples de la prairie",
+			"unite": "un couple",
+			"aide": "5 points par couple de même espèce",
+			"section": "Face été",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "trio",
+			"libelle": "Trio des bois complet",
+			"aide": "Exactement 3 dinosaures",
+			"section": "Face été",
+			"facultatif": true,
+			"type": "case",
+			"points": 7
+		},
+		{
+			"id": "roi",
+			"libelle": "Roi de la Jungle réussi",
+			"aide": "Aucun autre zoo n'a plus de dinosaures de cette espèce que le vôtre",
+			"section": "Face été",
+			"facultatif": true,
+			"type": "case",
+			"points": 7
+		},
+		{
+			"id": "solitaire",
+			"libelle": "Île du Solitaire réussie",
+			"aide": "Le seul de son espèce dans tout votre zoo",
+			"section": "Face été",
+			"facultatif": true,
+			"type": "case",
+			"points": 7
+		},
+		{
+			"id": "bois",
+			"libelle": "Bois Bien Ordonné",
+			"unite": "un dinosaure",
+			"aide": "2, 4, 8, 12, 18 ou 24 points selon le nombre de dinosaures",
+			"section": "Face hiver",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "pont",
+			"libelle": "Couples du pont",
+			"unite": "un couple",
+			"aide": "6 points par couple de même espèce, un dinosaure sur chaque rive",
+			"section": "Face hiver",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "pyramide",
+			"libelle": "Pyramide",
+			"unite": "un dinosaure",
+			"aide": "2 points par dinosaure en bas, 4 au milieu, 7 en haut ; comptez-les tous ensemble",
+			"section": "Face hiver",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "vue",
+			"libelle": "Point de vue",
+			"unite": "un dinosaure du voisin",
+			"aide": "Dinosaures de la même espèce dans le zoo de votre voisin de droite : 2 points chacun",
+			"section": "Face hiver",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "riviere",
+			"libelle": "Rivière",
+			"unite": "un dinosaure",
+			"aide": "1 point par dinosaure",
+			"section": "Sur les deux faces",
+			"type": "compteur",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "enclos-trex",
+			"libelle": "Enclos avec un T. rex",
+			"unite": "un enclos",
+			"aide": "1 point par enclos, même avec plusieurs T. rex ; la rivière ne compte pas",
+			"section": "Sur les deux faces",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "trex",
+			"libelle": "T. rex dans tout le zoo",
+			"unite": "un T. rex",
+			"aide": "Ne rapporte rien : à remplir pour tous les ex aequo en cas d'égalité",
+			"section": "Sur les deux faces",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-ete",
+			"libelle": "Points de la face été",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "foret",
+							"points": [
+								0,
+								2,
+								4,
+								8,
+								12,
+								18,
+								24
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "plaine",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15,
+								21
+							]
+						}
+					},
+					{
+						"produit": [
+							5,
+							"prairie"
+						]
+					},
+					"trio",
+					"roi",
+					"solitaire"
+				]
+			}
+		},
+		{
+			"id": "points-hiver",
+			"libelle": "Points de la face hiver",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "bois",
+							"points": [
+								0,
+								2,
+								4,
+								8,
+								12,
+								18,
+								24
+							]
+						}
+					},
+					{
+						"produit": [
+							6,
+							"pont"
+						]
+					},
+					{
+						"table": {
+							"valeur": "pyramide",
+							"points": [
+								0,
+								2,
+								4,
+								6,
+								10,
+								14,
+								21
+							]
+						}
+					},
+					{
+						"produit": [
+							2,
+							"vue"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-ete",
+			"points-hiver",
+			"riviere",
+			"enclos-trex"
+		]
+	},
+	"source": {
+		"titre": "Règles de Draftosaurus, Ankama",
+		"url": "https://cdn.1j1ju.com/medias/20/4d/eb-draftosaurus-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu. Les points de la pyramide sont illisibles sur l'image du livret : 2, 4 et 7 viennent de l'aide de jeu allemande de H@LL9000, confirmée par une foire aux questions en anglais. L'exemple du livret annonce 30 pour 5 + 8 + 7 + 1 + 10, qui font 31."
+	},
+	"remarques": [
+		"Remplissez seulement la face jouée. Pour la variante été / hiver, remplissez les deux et additionnez rivière et enclos avec un T. rex.",
+		"Face hiver : déplacez le dinosaure de la zone de quarantaine avant de compter.",
+		"Les deux rives du pont des Amoureux sont deux enclos différents pour le T. rex.",
+		"Égalité : le moins de T. rex l'emporte, puis la victoire est partagée."
+	]
+}

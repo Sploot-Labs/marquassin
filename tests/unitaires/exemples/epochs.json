@@ -1,0 +1,155 @@
+[
+	{
+		"nom": "inventé : trois civilisations, or impair et sept chefs-d'œuvre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"culture": 28,
+					"honneur": 5,
+					"territoires": 12,
+					"villes": 4,
+					"or": 7,
+					"pouvoirs": 6,
+					"art": 3
+				}
+			},
+			"B": {
+				"0": {
+					"culture": 35,
+					"honneur": 3,
+					"territoires": 10,
+					"villes": 5,
+					"or": 4,
+					"pouvoirs": 0,
+					"art": 1
+				}
+			},
+			"C": {
+				"0": {
+					"culture": 19,
+					"honneur": 7,
+					"territoires": 15,
+					"villes": 3,
+					"or": 10,
+					"pouvoirs": 9,
+					"art": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 75,
+			"B": 71,
+			"C": 89
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité, départagée par la culture",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"culture": 25,
+					"honneur": 5,
+					"territoires": 10,
+					"villes": 3,
+					"or": 3,
+					"pouvoirs": 4,
+					"art": 2
+				}
+			},
+			"B": {
+				"0": {
+					"culture": 22,
+					"honneur": 5,
+					"territoires": 11,
+					"villes": 4,
+					"or": 2,
+					"pouvoirs": 0,
+					"art": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité de total et de culture, le marqueur du dessus gagne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"culture": 20,
+					"honneur": 5,
+					"territoires": 8,
+					"villes": 2,
+					"or": 0,
+					"pouvoirs": 0,
+					"art": 0
+				}
+			},
+			"B": {
+				"0": {
+					"culture": 20,
+					"honneur": 4,
+					"territoires": 9,
+					"villes": 2,
+					"or": 0,
+					"pouvoirs": 0,
+					"art": 0,
+					"devant": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 41,
+			"B": 41
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : plus de sept chefs-d'œuvre, aucune ville, une seule pièce d'or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"culture": 10,
+					"honneur": 0,
+					"territoires": 5,
+					"villes": 0,
+					"or": 1,
+					"pouvoirs": 0,
+					"art": 8
+				}
+			},
+			"B": {
+				"0": {
+					"culture": 12,
+					"honneur": 10,
+					"territoires": 6,
+					"villes": 1,
+					"or": 2,
+					"pouvoirs": 2,
+					"art": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 52
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

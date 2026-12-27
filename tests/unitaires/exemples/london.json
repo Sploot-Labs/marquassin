@@ -1,0 +1,116 @@
+[
+	{
+		"nom": "inventé : emprunts remboursés en partie, pauvreté au-delà de 10",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 21,
+					"cartes-ville": 28,
+					"argent": 47,
+					"emprunts": 3,
+					"pauvrete": 4,
+					"main": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"cartes-ville": 30,
+					"argent": 20,
+					"emprunts": 2,
+					"pauvrete": 14,
+					"main": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 18,
+					"cartes-ville": 32,
+					"argent": 31,
+					"emprunts": 0,
+					"pauvrete": 16,
+					"main": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 33,
+			"C": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à la pauvreté",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"cartes-ville": 20,
+					"argent": 3,
+					"emprunts": 0,
+					"pauvrete": 5,
+					"main": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"cartes-ville": 20,
+					"argent": 0,
+					"emprunts": 0,
+					"pauvrete": 2,
+					"main": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même pauvreté et même nombre de quartiers, la meilleure carte tranche",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 15,
+					"cartes-ville": 20,
+					"argent": 2,
+					"emprunts": 0,
+					"pauvrete": 5,
+					"main": 0,
+					"quartiers": 4,
+					"meilleure-carte": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"cartes-ville": 15,
+					"argent": 0,
+					"emprunts": 0,
+					"pauvrete": 3,
+					"main": 2,
+					"quartiers": 4,
+					"meilleure-carte": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,91 @@
+[
+	{
+		"nom": "exemple inventé : bonus repris des exemples chiffrés de la page 11 du livret, réunis en deux scores",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 30,
+					"batiments": 16,
+					"douane": 1,
+					"terrains": 10,
+					"ouvriers": 22
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 20,
+					"batiments": 19,
+					"petites-productions": 1,
+					"grandes-productions": 3,
+					"commerces": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 65,
+			"B": 53
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : seuils de la résidence et arrondis vers le bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 15,
+					"batiments": 12,
+					"terrains": 9,
+					"ouvriers": 14,
+					"douane": 1
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 15,
+					"batiments": 12,
+					"terrains": 12,
+					"ouvriers": 2,
+					"douane": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux pièces et marchandises",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 24,
+					"batiments": 15,
+					"reserve": 3
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 21,
+					"batiments": 18,
+					"reserve": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 39
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

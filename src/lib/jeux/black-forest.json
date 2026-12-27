@@ -1,0 +1,155 @@
+{
+	"format": 1,
+	"id": "black-forest",
+	"version": 1,
+	"nom": "Black Forest",
+	"motsCles": [
+		"black forest",
+		"forêt noire",
+		"rosenberg",
+		"lorenz",
+		"super meeple",
+		"feuerland",
+		"verrerie",
+		"verre",
+		"domaine"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Fin déclenchée, puis prochain tour",
+			"valeur": {
+				"siVide": [
+					"ordre",
+					5
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "verre",
+			"libelle": "Verres",
+			"unite": "un verre",
+			"aide": "Nombre de verres sur le cadran : 1 point chacun",
+			"section": "Cadrans",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "four",
+			"libelle": "Cadran Four",
+			"aide": "Points que montre la grande aiguille",
+			"section": "Cadrans",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parcelles",
+			"libelle": "Petites parcelles",
+			"unite": "une petite parcelle",
+			"aide": "2 points chacune. Sans la parcelle principale",
+			"section": "Domaine",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "animaux",
+			"libelle": "Animaux dans un pâturage",
+			"aide": "Bœufs et cochons : 1 point chacun. Rien pour ceux des étables et des forêts",
+			"section": "Domaine",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "batiments",
+			"libelle": "Valeur des bâtiments",
+			"aide": "Total des étoiles imprimées, petits et grands bâtiments",
+			"section": "Bâtiments",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "effets",
+			"libelle": "Effets de fin de partie",
+			"aide": "Points des bâtiments à lanterne, en plus de leur étoile. Un effet peut retirer jusqu'à 5 points",
+			"section": "Bâtiments",
+			"type": "nombre",
+			"min": -5,
+			"max": 150
+		},
+		{
+			"id": "ordre",
+			"libelle": "Prochain tour",
+			"aide": "À remplir seulement en cas d'égalité. Comptez dans le sens horaire après la personne qui a déclenché la fin",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "A déclenché la fin"
+				},
+				{
+					"valeur": 2,
+					"libelle": "Rejouerait en 1er"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Rejouerait en 2e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "Rejouerait en 3e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-parcelles",
+			"libelle": "Points des parcelles",
+			"valeur": {
+				"produit": [
+					"parcelles",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"verre",
+			"four",
+			"points-parcelles",
+			"animaux",
+			"batiments",
+			"effets"
+		]
+	},
+	"source": {
+		"titre": "Règle Black Forest, Super Meeple, édition française",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/BF_Rules_FR-ok_comp.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 10, solo page 11, bâtiments pages 12 à 16. Les plafonds des cases sont larges et ne viennent pas du livret, sauf les 12 petites parcelles du matériel."
+	},
+	"remarques": [
+		"Égalité : la personne à égalité qui a déclenché la fin de partie l'emporte. Sinon, c'est celle qui aurait joué son prochain tour la première.",
+		"Un animal compte dans un pâturage même si un bâtiment à lanterne le compte aussi.",
+		"En solo, le livret donne un titre tous les 10 points : Porteur d'eau à 20, Petit propriétaire à 30, Grand propriétaire à 40, Maître bâtisseur à 50, Maître verrier à 60, Duchesse à 70."
+	]
+}

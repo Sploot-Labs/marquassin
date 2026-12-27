@@ -1,0 +1,97 @@
+[
+	{
+		"nom": "cartes Objectif de Mary, exemple partiel du livret (adversaire inventé)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 9
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "décompte complet, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pesos": 23,
+					"batiments": 17,
+					"navires": 12,
+					"villes": 10,
+					"gares": 9,
+					"fermiers": 4,
+					"betail": 21,
+					"objectifs": 8,
+					"chefs": 6,
+					"travailleurs": 3,
+					"disque": true,
+					"jeton": true
+				}
+			},
+			"B": {
+				"0": {
+					"pesos": 4,
+					"batiments": 8,
+					"navires": -6,
+					"villes": 3,
+					"gares": 3,
+					"fermiers": 1,
+					"betail": -2,
+					"objectifs": -4,
+					"chefs": 0,
+					"travailleurs": 0,
+					"disque": false,
+					"jeton": false
+				}
+			}
+		},
+		"totaux": {
+			"A": 111,
+			"B": 4
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité, victoire partagée, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pesos": 9,
+					"betail": 11
+				}
+			},
+			"B": {
+				"0": {
+					"travailleurs": 2,
+					"fermiers": 1,
+					"disque": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

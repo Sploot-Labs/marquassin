@@ -1,0 +1,198 @@
+[
+	{
+		"nom": "exemple du livret, page 25, avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"force": 11,
+					"influence": 10,
+					"foi": 7,
+					"ateliers": 4,
+					"moines": 6,
+					"garnisons": 4,
+					"absolutions": 2,
+					"remparts": 6,
+					"points-cartes-rempart": 3,
+					"envahisseurs": 8,
+					"dettes-payees": 2,
+					"dettes-non-payees": 1,
+					"ressources": 4,
+					"ordre-1": true,
+					"ordre-3": true
+				}
+			},
+			"B": {
+				"0": {
+					"force": 4,
+					"influence": 5,
+					"foi": 2,
+					"ateliers": 0,
+					"moines": 0,
+					"garnisons": 0,
+					"absolutions": 0,
+					"remparts": 0,
+					"points-cartes-rempart": 0,
+					"envahisseurs": 0,
+					"dettes-payees": 0,
+					"dettes-non-payees": 0,
+					"ressources": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 66,
+			"B": 7
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : bouts des pistes et total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"force": 12,
+					"influence": 9,
+					"foi": 8,
+					"ateliers": 8,
+					"moines": 7,
+					"garnisons": 7,
+					"absolutions": 7,
+					"remparts": 7,
+					"points-cartes-rempart": 0,
+					"envahisseurs": 0,
+					"dettes-payees": 0,
+					"dettes-non-payees": 0,
+					"ressources": 5,
+					"ordre-2": true
+				}
+			},
+			"B": {
+				"0": {
+					"force": 1,
+					"influence": 0,
+					"foi": 0,
+					"ateliers": 5,
+					"moines": 4,
+					"garnisons": 0,
+					"absolutions": 0,
+					"remparts": 0,
+					"points-cartes-rempart": 0,
+					"envahisseurs": 0,
+					"dettes-payees": 0,
+					"dettes-non-payees": 2,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 83,
+			"B": -6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux ordres du Roi",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"force": 0,
+					"influence": 0,
+					"foi": 0,
+					"ateliers": 0,
+					"moines": 0,
+					"garnisons": 0,
+					"absolutions": 0,
+					"remparts": 0,
+					"points-cartes-rempart": 0,
+					"envahisseurs": 0,
+					"dettes-payees": 0,
+					"dettes-non-payees": 0,
+					"ressources": 0,
+					"ordre-1": true,
+					"suspicions": 3
+				}
+			},
+			"B": {
+				"0": {
+					"force": 0,
+					"influence": 0,
+					"foi": 0,
+					"ateliers": 0,
+					"moines": 0,
+					"garnisons": 0,
+					"absolutions": 0,
+					"remparts": 0,
+					"points-cartes-rempart": 0,
+					"envahisseurs": 4,
+					"dettes-payees": 0,
+					"dettes-non-payees": 0,
+					"ressources": 0,
+					"suspicions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 4
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux cartes Suspicion",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"force": 0,
+					"influence": 0,
+					"foi": 0,
+					"ateliers": 0,
+					"moines": 0,
+					"garnisons": 6,
+					"absolutions": 0,
+					"remparts": 0,
+					"points-cartes-rempart": 0,
+					"envahisseurs": 0,
+					"dettes-payees": 0,
+					"dettes-non-payees": 0,
+					"ressources": 0,
+					"suspicions": 2
+				}
+			},
+			"B": {
+				"0": {
+					"force": 0,
+					"influence": 0,
+					"foi": 0,
+					"ateliers": 0,
+					"moines": 0,
+					"garnisons": 6,
+					"absolutions": 0,
+					"remparts": 0,
+					"points-cartes-rempart": 0,
+					"envahisseurs": 0,
+					"dettes-payees": 0,
+					"dettes-non-payees": 0,
+					"ressources": 0,
+					"suspicions": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 5
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

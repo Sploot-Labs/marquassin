@@ -1,0 +1,189 @@
+{
+	"format": 1,
+	"id": "viceroy",
+	"version": 1,
+	"nom": "Viceroy",
+	"motsCles": [
+		"viceroy",
+		"vice-roi",
+		"pyramide",
+		"pouvoir",
+		"gemmes",
+		"berserk",
+		"laar",
+		"enchères",
+		"yuri zhuravlev",
+		"funforge",
+		"hobby world",
+		"mayday games"
+	],
+	"symbole": "pyramide",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "gemmes-pures",
+			"libelle": "Gemmes pures",
+			"aide": "Pour chaque gemme pure, le niveau de la carte du haut, plus vos jetons bonus de sa couleur. Purifiez d'abord avec vos gemmes restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "gemmes-infinies",
+			"libelle": "Gemmes infinies",
+			"aide": "Pour chaque gemme infinie, le niveau de sa carte, plus vos jetons bonus de sa couleur",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "lois",
+			"libelle": "Cartes Loi",
+			"aide": "Points écrits sur les cartes Loi de votre pyramide. Celles de votre main ne comptent pas",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "pouvoir",
+			"libelle": "Jetons Pouvoir",
+			"aide": "Somme des valeurs de vos jetons Pouvoir",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "magie",
+			"libelle": "Jetons Magie",
+			"unite": "un jeton Magie",
+			"aide": "Nombre de jetons Magie. Chacun rapporte le total de vos bonus de magie",
+			"section": "Jetons de la pyramide",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "bonus-magie",
+			"libelle": "Total des bonus de magie",
+			"aide": "Additionnez vos jetons bonus de magie : +2, +3 ou +5 chacun",
+			"section": "Jetons de la pyramide",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "science",
+			"libelle": "Jetons Science",
+			"unite": "un jeton Science",
+			"aide": "Un set de Magie, Science et Défense rapporte 12 points",
+			"section": "Jetons de la pyramide",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "defense",
+			"libelle": "Jetons Défense",
+			"unite": "un jeton Défense",
+			"aide": "Chacun annule un jeton Attaque adverse et peut aussi compter dans un set",
+			"section": "Jetons de la pyramide",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "attaque",
+			"libelle": "Jetons Attaque restants",
+			"unite": "un jeton Attaque",
+			"aide": "Jetons non utilisés, derrière votre paravent. Chacun fait perdre 4 points à chaque adversaire",
+			"section": "Attaques",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-magie",
+			"libelle": "Points de magie",
+			"valeur": {
+				"produit": [
+					"magie",
+					"bonus-magie"
+				]
+			}
+		},
+		{
+			"id": "points-sets",
+			"libelle": "Sets complets",
+			"valeur": {
+				"produit": [
+					12,
+					{
+						"min": [
+							"magie",
+							"science",
+							"defense"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "penalite",
+			"libelle": "Attaques subies",
+			"valeur": {
+				"produit": [
+					4,
+					{
+						"min": [
+							0,
+							{
+								"difference": [
+									"defense",
+									{
+										"autres": {
+											"operation": "somme",
+											"valeur": "attaque"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"gemmes-pures",
+			"gemmes-infinies",
+			"lois",
+			"pouvoir",
+			"points-magie",
+			"points-sets",
+			"penalite"
+		]
+	},
+	"source": {
+		"titre": "Viceroy, Règles du jeu, Funforge, 2014, livret français",
+		"url": "https://cdn.1j1ju.com/medias/f8/be/04-viceroy-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne prévoit pas de départage. Les cartes Loi n'y sont pas détaillées : leurs points se saisissent à la main. Les plafonds des cases sont choisis larges."
+	},
+	"remarques": [
+		"Gemme pure : ses 4 fragments sont de la même couleur. Elle vaut le niveau de la carte du haut, plus vos jetons bonus de cette couleur.",
+		"Un set réunit 1 jeton Magie, 1 jeton Science et 1 jeton Défense. Un jeton ne sert que dans un seul set.",
+		"Les attaques de tous les adversaires s'additionnent, puis chacun de vos jetons Défense en annule une. Un total peut être négatif.",
+		"Le livret ne donne pas de départage : à égalité, la victoire est partagée.",
+		"En solitaire, aucune attaque ne compte : essayez de battre votre record."
+	]
+}

@@ -1,0 +1,220 @@
+{
+	"format": 1,
+	"id": "vindication",
+	"version": 1,
+	"nom": "Vindication",
+	"motsCles": [
+		"honneur",
+		"maîtrise",
+		"compagnons",
+		"reliques",
+		"île",
+		"orange nebula",
+		"lucky duck games",
+		"neidlinger",
+		"epoch the awakening"
+	],
+	"symbole": "hexagone",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cubes de conviction",
+			"valeur": {
+				"siVide": [
+					"conviction",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cubes de potentiel restants",
+			"valeur": {
+				"siVide": [
+					"potentiel",
+					0
+				]
+			},
+			"sens": "plus-bas"
+		},
+		{
+			"libelle": "Jetons de déclenchement",
+			"valeur": {
+				"siVide": [
+					"jetons",
+					0
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Honneur sur la piste",
+			"aide": "Position de votre marqueur avant les bonus de fin de partie",
+			"section": "Honneur",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "territoires",
+			"libelle": "Territoires contrôlés",
+			"unite": "un territoire",
+			"aide": "2 points chacun, en plus des 2 points déjà reçus à la prise de contrôle",
+			"section": "Honneur",
+			"type": "compteur",
+			"min": 0,
+			"max": 27
+		},
+		{
+			"id": "cartes",
+			"libelle": "Bonus de vos cartes",
+			"aide": "Points de fin de partie inscrits sur vos monstres vaincus, et sur le compagnon Groll si vous l'avez",
+			"section": "Honneur",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "quetes",
+			"libelle": "Quêtes secrètes réussies",
+			"aide": "Total des points des quêtes accomplies. Une quête manquée ne coûte rien",
+			"section": "Honneur",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "maitrise-inspiration",
+			"libelle": "Maîtrise : inspiration",
+			"aide": "7 points au plus grand total de cartes de couleur jaune ; une tuile d'aptitude compte pour 2 cartes. À égalité, personne ne l'obtient",
+			"section": "Tuiles de Maîtrise",
+			"facultatif": true,
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "maitrise-connaissance",
+			"libelle": "Maîtrise : connaissance",
+			"aide": "7 points au plus grand total de cartes de couleur bleue ; une tuile d'aptitude compte pour 2 cartes. À égalité, personne ne l'obtient",
+			"section": "Tuiles de Maîtrise",
+			"facultatif": true,
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "maitrise-force",
+			"libelle": "Maîtrise : force",
+			"aide": "7 points au plus grand total de cartes de couleur rouge ; une tuile d'aptitude compte pour 2 cartes. À égalité, personne ne l'obtient",
+			"section": "Tuiles de Maîtrise",
+			"facultatif": true,
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "maitrise-courage",
+			"libelle": "Maîtrise : courage",
+			"aide": "7 points au plus grand total de cartes de couleur orange ; une tuile d'aptitude compte pour 2 cartes. À égalité, personne ne l'obtient",
+			"section": "Tuiles de Maîtrise",
+			"facultatif": true,
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "maitrise-sagesse",
+			"libelle": "Maîtrise : sagesse",
+			"aide": "7 points au plus grand total de cartes de couleur verte ; une tuile d'aptitude compte pour 2 cartes. À égalité, personne ne l'obtient",
+			"section": "Tuiles de Maîtrise",
+			"facultatif": true,
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "maitrise-vision",
+			"libelle": "Maîtrise : vision",
+			"aide": "7 points au plus grand total de cartes de couleur violette ; une tuile d'aptitude compte pour 2 cartes. À égalité, personne ne l'obtient",
+			"section": "Tuiles de Maîtrise",
+			"facultatif": true,
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "conviction",
+			"libelle": "Cubes de conviction",
+			"unite": "un cube de conviction",
+			"aide": "Le plus grand nombre l'emporte à égalité",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 21
+		},
+		{
+			"id": "potentiel",
+			"libelle": "Cubes de potentiel restants",
+			"unite": "un cube de potentiel",
+			"aide": "Le plus petit nombre l'emporte si l'égalité persiste",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 21
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons de déclenchement de fin de partie",
+			"unite": "un jeton",
+			"aide": "Le plus petit nombre l'emporte en dernier recours",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			{
+				"produit": [
+					"territoires",
+					2
+				]
+			},
+			"cartes",
+			"quetes",
+			"maitrise-inspiration",
+			"maitrise-connaissance",
+			"maitrise-force",
+			"maitrise-courage",
+			"maitrise-sagesse",
+			"maitrise-vision"
+		]
+	},
+	"source": {
+		"titre": "Vindication, livret de règles français",
+		"url": "https://cdn.1j1ju.com/medias/d0/14/57-vindication-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et départage page 21, territoires page 11, monstres page 26, quêtes pages 20 et 31. Le livret ne chiffre pas de partie complète et ne donne pas de maximum pour la piste, les monstres et les quêtes."
+	},
+	"remarques": [
+		"L'honneur des compagnons, attraits, reliques, monstres et montures se marque aussitôt sur la piste : ne le recomptez pas à la fin.",
+		"Maîtrise : comptez vos cartes de la couleur, 2 par tuile d'aptitude, plus les bonus d'autres cartes. En cas d'égalité, la tuile n'est donnée à personne.",
+		"Égalité : le plus de cubes de conviction, puis le moins de cubes de potentiel, puis le moins de jetons de déclenchement de fin de partie."
+	]
+}

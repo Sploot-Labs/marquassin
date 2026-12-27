@@ -1,0 +1,309 @@
+{
+	"format": 1,
+	"id": "take-it-easy",
+	"version": 1,
+	"nom": "Take it Easy!",
+	"motsCles": [
+		"hexagones",
+		"tuiles",
+		"tuyaux",
+		"lignes",
+		"solitaire",
+		"simultané",
+		"peter burley",
+		"iello",
+		"ravensburger",
+		"burley games",
+		"hextension"
+	],
+	"symbole": "hexagone",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 1,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": null,
+	"nomManche": "Manche",
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "lignes-1",
+			"libelle": "Lignes de 1",
+			"unite": "une tuile de 1",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 1, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes verticales",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-5",
+			"libelle": "Lignes de 5",
+			"unite": "une tuile de 5",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 5, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes verticales",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-9",
+			"libelle": "Lignes de 9",
+			"unite": "une tuile de 9",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 9, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes verticales",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-2",
+			"libelle": "Lignes de 2",
+			"unite": "une tuile de 2",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 2, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes montantes",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-6",
+			"libelle": "Lignes de 6",
+			"unite": "une tuile de 6",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 6, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes montantes",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-7",
+			"libelle": "Lignes de 7",
+			"unite": "une tuile de 7",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 7, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes montantes",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-3",
+			"libelle": "Lignes de 3",
+			"unite": "une tuile de 3",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 3, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes descendantes",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-4",
+			"libelle": "Lignes de 4",
+			"unite": "une tuile de 4",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 4, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes descendantes",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "lignes-8",
+			"libelle": "Lignes de 8",
+			"unite": "une tuile de 8",
+			"aide": "Nombre de tuiles dans vos lignes complètes de 8, additionnées si vous en avez deux. 0 si vous n'en avez aucune",
+			"section": "Lignes descendantes",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			]
+		},
+		{
+			"id": "bonus",
+			"libelle": "Bonus des Rayons",
+			"aide": "Avec une variante de décompte. Rayons : 7 points par tuile d'une ligne toute en Soleil, 6 toute en Lune. Meilleur Rayon : 60 points pour chaque astre, à partager en cas d'égalité",
+			"section": "Variante de l'édition IELLO",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 399
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-verticales",
+			"libelle": "Points des verticales",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"lignes-1",
+							1
+						]
+					},
+					{
+						"produit": [
+							"lignes-5",
+							5
+						]
+					},
+					{
+						"produit": [
+							"lignes-9",
+							9
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-montantes",
+			"libelle": "Points des montantes",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"lignes-2",
+							2
+						]
+					},
+					{
+						"produit": [
+							"lignes-6",
+							6
+						]
+					},
+					{
+						"produit": [
+							"lignes-7",
+							7
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-descendantes",
+			"libelle": "Points des descendantes",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"lignes-3",
+							3
+						]
+					},
+					{
+						"produit": [
+							"lignes-4",
+							4
+						]
+					},
+					{
+						"produit": [
+							"lignes-8",
+							8
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-verticales",
+			"points-montantes",
+			"points-descendantes",
+			{
+				"siVide": [
+					"bonus",
+					0
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Règles du jeu Take it Easy!, IELLO, livret français",
+		"url": "https://www.LeTempleDuJeu.fr/IMG/pdf/take_it_easy_regles.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 4 et 5, variantes pages 7 et 8. Copie du livret hébergée par une boutique. Les quatre manches viennent du livret Ravensburger de 2015 (n° 26676-0), même décompte. Aucun des deux livrets ne prévoit de départage."
+	},
+	"remarques": [
+		"Une ligne compte seulement si elle porte le même nombre d'un bord à l'autre du plateau. Elle rapporte ce nombre multiplié par ses tuiles.",
+		"Le livret IELLO se joue en une seule manche. Le livret Ravensburger de 2015 en prévoit quatre, dont les scores s'ajoutent. Terminez la partie après la manche de votre choix.",
+		"Meilleur Rayon : il doit être d'un seul nombre. Le plus long l'emporte, puis celui dont la ligne rapporte le plus.",
+		"Le score maximal d'une manche est de 307 points avec les règles de base.",
+		"Égalité : les livrets ne prévoient pas de départage, la victoire est partagée."
+	]
+}

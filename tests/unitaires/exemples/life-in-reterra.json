@@ -1,0 +1,119 @@
+[
+	{
+		"nom": "livret page 12 : OD marque 41 points (les scores de JB sont inventés)",
+		"manches": 1,
+		"saisies": {
+			"OD": {
+				"0": {
+					"segments": 4,
+					"energie": 1,
+					"reliques": 9,
+					"habitants": 4,
+					"batiments": 10,
+					"bric": 2,
+					"nb-batiments": 3
+				}
+			},
+			"JB": {
+				"0": {
+					"segments": 3,
+					"energie": 1,
+					"reliques": 7,
+					"habitants": 3,
+					"batiments": 8,
+					"bric": 0,
+					"nb-batiments": 2
+				}
+			}
+		},
+		"totaux": {
+			"OD": 41,
+			"JB": 35
+		},
+		"gagnants": [
+			"OD"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 30 points, départagée par le nombre de bâtiments",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"segments": 3,
+					"energie": 1,
+					"reliques": 6,
+					"habitants": 3,
+					"batiments": 5,
+					"bric": 1,
+					"nb-batiments": 2
+				}
+			},
+			"B": {
+				"0": {
+					"segments": 2,
+					"energie": 0,
+					"reliques": 8,
+					"habitants": 5,
+					"batiments": 12,
+					"bric": 1,
+					"nb-batiments": 4
+				}
+			},
+			"C": {
+				"0": {
+					"segments": 2,
+					"energie": 1,
+					"reliques": 5,
+					"habitants": 2,
+					"batiments": 6,
+					"bric": 3,
+					"nb-batiments": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30,
+			"C": 24
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucun segment ni source entourée, le bric-à-brac rend le total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"segments": 0,
+					"energie": 0,
+					"reliques": 1,
+					"habitants": 1,
+					"batiments": 0,
+					"bric": 4,
+					"nb-batiments": 0
+				}
+			},
+			"B": {
+				"0": {
+					"segments": 1,
+					"energie": 2,
+					"reliques": 10,
+					"habitants": 6,
+					"batiments": 15,
+					"bric": 0,
+					"nb-batiments": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": -2,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

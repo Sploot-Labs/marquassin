@@ -1,0 +1,113 @@
+[
+	{
+		"nom": "inventé : trois maisons, chaque ligne utilisée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"sites": 18,
+					"controle-total": 3,
+					"trophees": 9,
+					"deck": 14,
+					"cercle": 16,
+					"jetons": 7
+				}
+			},
+			"B": {
+				"0": {
+					"sites": 12,
+					"controle-total": 1,
+					"trophees": 15,
+					"deck": 11,
+					"cercle": 22,
+					"jetons": 5
+				}
+			},
+			"C": {
+				"0": {
+					"sites": 9,
+					"controle-total": 0,
+					"trophees": 6,
+					"deck": 19,
+					"cercle": 8,
+					"jetons": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 67,
+			"C": 56
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité au total, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"sites": 14,
+					"controle-total": 2,
+					"trophees": 8,
+					"deck": 10,
+					"cercle": 9,
+					"jetons": 5
+				}
+			},
+			"B": {
+				"0": {
+					"sites": 10,
+					"controle-total": 1,
+					"trophees": 12,
+					"deck": 8,
+					"cercle": 15,
+					"jetons": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : valeur de deck négative et lignes à zéro",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"sites": 6,
+					"controle-total": 0,
+					"trophees": 4,
+					"deck": -3,
+					"cercle": 0,
+					"jetons": 4
+				}
+			},
+			"B": {
+				"0": {
+					"sites": 5,
+					"controle-total": 1,
+					"trophees": 0,
+					"deck": 2,
+					"cercle": 7,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

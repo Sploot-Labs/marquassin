@@ -1,0 +1,203 @@
+{
+	"format": 1,
+	"id": "shipwrights-of-the-north-sea",
+	"version": 1,
+	"nom": "Charpentiers de la Mer du Nord",
+	"motsCles": [
+		"shipwrights of the north sea",
+		"shipwrights",
+		"charpentiers",
+		"mer du nord",
+		"north sea",
+		"vikings",
+		"viking",
+		"drakkar",
+		"bateaux",
+		"shem phillips",
+		"garphill",
+		"pixie games",
+		"renegade"
+	],
+	"symbole": "ancre",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Or restant",
+			"valeur": "or",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "bateaux",
+			"libelle": "Bateaux",
+			"aide": "Total des points, drapeau jaune de vos bateaux construits. Ceux restés en atelier ne comptent pas",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "militaires",
+			"libelle": "Points militaires",
+			"aide": "Total des drapeaux rouges de vos bateaux. Le plus haut total gagne 3 points, même à égalité",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments à points fixes",
+			"aide": "Total du Langhús, du Camp de Mineurs, de l'Église et de la Forteresse, soit 1, 2 ou 3 points chacun",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "or",
+			"libelle": "Or restant",
+			"unite": "une pièce d'or",
+			"aide": "Position de votre Bateau d'Or. Sert à la Salle du Trésor et aux égalités",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "tresor",
+			"libelle": "Salle du Trésor",
+			"aide": "Cochez si vous l'avez construite : 1 point par lot de 4 Or",
+			"section": "Bâtiments spéciaux",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "hangar",
+			"libelle": "Hangar à Bateaux",
+			"unite": "un bateau non militaire",
+			"aide": "Seulement si vous l'avez construit : nombre de vos bateaux à drapeau bleu, 2 points chacun",
+			"section": "Bâtiments spéciaux",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "marche",
+			"libelle": "Marché Couvert",
+			"unite": "une place au Moulin",
+			"aide": "Seulement si vous l'avez construit : capacité de votre Moulin au-dessus de 8, 1 point chacune. Laissez 0 si elle est de 8 ou moins",
+			"section": "Bâtiments spéciaux",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		}
+	],
+	"calculs": [
+		{
+			"id": "bonus-militaire",
+			"libelle": "Bonus militaire",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"militaires",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"militaires",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "militaires"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 3,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-tresor",
+			"libelle": "Points de la Salle du Trésor",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"siVide": [
+								"tresor",
+								0
+							]
+						},
+						">=",
+						1
+					]
+				},
+				"alors": {
+					"quotient": [
+						{
+							"siVide": [
+								"or",
+								0
+							]
+						},
+						4
+					]
+				},
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-hangar",
+			"libelle": "Points du Hangar à Bateaux",
+			"valeur": {
+				"produit": [
+					2,
+					"hangar"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"bateaux",
+			"batiments",
+			"bonus-militaire",
+			"interne-tresor",
+			"points-hangar",
+			"marche"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Charpentiers de la Mer du Nord, Garphill Games et Pixie Games, français, 12 pages",
+		"url": "https://cdn.1j1ju.com/medias/30/3b/9f-charpentiers-de-la-mer-du-nord-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Bâtiments page 10, décompte et exemple page 12, limite de 12 Or lue sur l'image du plateau page 3. Les maximums des bateaux, des points militaires, du Hangar et du Marché sont choisis larges, le livret n'en donne pas."
+	},
+	"remarques": [
+		"Égalité : le plus d'or l'emporte. Le livret ne dit rien ensuite, l'application partage alors la victoire.",
+		"Sans aucun point militaire à la table, l'application ne donne pas le bonus de 3 points. Le livret ne prévoit pas ce cas.",
+		"Un seul bâtiment de chaque type par personne.",
+		"Shipwrights of the North Sea: Redux est un autre jeu, avec un autre décompte. L'extension The Townsfolk n'est pas prise en compte."
+	]
+}

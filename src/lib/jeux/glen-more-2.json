@@ -1,0 +1,412 @@
+{
+	"format": 1,
+	"id": "glen-more-2",
+	"version": 1,
+	"nom": "Glen More II : Chronicles",
+	"motsCles": [
+		"glen more",
+		"glen more 2",
+		"glen more ii chronicles",
+		"écosse",
+		"clan",
+		"whisky",
+		"highlands",
+		"cramer",
+		"funtails",
+		"super meeple",
+		"tuiles"
+	],
+	"symbole": "montagne",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 4,
+	"nomManche": "Décompte",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Plus de ressources restantes",
+			"valeur": "ressources",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "ecossais",
+			"libelle": "Écossais au Château Initial",
+			"unite": "un Écossais",
+			"aide": "Seulement ceux de cette tuile. Avec Castle Moil, comptez-les double",
+			"section": "Décompte",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "lieux",
+			"libelle": "Cartes Lieu Emblématique",
+			"unite": "une carte Lieu",
+			"aide": "Nombre de cartes que vous possédez",
+			"section": "Décompte",
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "tonneaux",
+			"libelle": "Tonneaux de Whisky",
+			"unite": "un tonneau",
+			"aide": "Ceux de votre réserve de whisky",
+			"section": "Décompte",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "personnages",
+			"libelle": "Tuiles Personnage",
+			"unite": "un personnage",
+			"aide": "David Hume compte pour 2",
+			"section": "Décompte",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Points de Victoire",
+			"aide": "Points gagnés pendant les tours. N'y mettez pas les points des quatre décomptes, déjà comptés ici",
+			"section": "Fin de partie",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "tuiles",
+			"libelle": "Tuiles du Territoire",
+			"aide": "Sans les Personnages ni les tuiles recouvertes. Comptez tous le Village et le Château de départ pour 2 tuiles",
+			"section": "Fin de partie",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces",
+			"aide": "1 point par pièce",
+			"section": "Fin de partie",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "armadale",
+			"libelle": "Carte Armadale Castle",
+			"aide": "Vos 8 premières pièces valent 2 points au lieu de 1",
+			"section": "Fin de partie",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"aide": "Pour départager une égalité. Les tonneaux n'en sont pas",
+			"section": "Fin de partie",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 90
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-ecossais",
+			"libelle": "Points, Écossais au Château Initial",
+			"valeur": {
+				"paliers": {
+					"valeur": {
+						"difference": [
+							"ecossais",
+							{
+								"min": [
+									"ecossais",
+									{
+										"autres": {
+											"operation": "min",
+											"valeur": "ecossais"
+										}
+									}
+								]
+							}
+						]
+					},
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							8
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-lieux",
+			"libelle": "Points, Cartes Lieu Emblématique",
+			"valeur": {
+				"paliers": {
+					"valeur": {
+						"difference": [
+							"lieux",
+							{
+								"min": [
+									"lieux",
+									{
+										"autres": {
+											"operation": "min",
+											"valeur": "lieux"
+										}
+									}
+								]
+							}
+						]
+					},
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							8
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-tonneaux",
+			"libelle": "Points, Tonneaux de Whisky",
+			"valeur": {
+				"paliers": {
+					"valeur": {
+						"difference": [
+							"tonneaux",
+							{
+								"min": [
+									"tonneaux",
+									{
+										"autres": {
+											"operation": "min",
+											"valeur": "tonneaux"
+										}
+									}
+								]
+							}
+						]
+					},
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							8
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-personnages",
+			"libelle": "Points, Tuiles Personnage",
+			"valeur": {
+				"paliers": {
+					"valeur": {
+						"difference": [
+							"personnages",
+							{
+								"min": [
+									"personnages",
+									{
+										"autres": {
+											"operation": "min",
+											"valeur": "personnages"
+										}
+									}
+								]
+							}
+						]
+					},
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							2
+						],
+						[
+							3,
+							3
+						],
+						[
+							4,
+							5
+						],
+						[
+							5,
+							8
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "penalite",
+			"libelle": "Points perdus, Territoire",
+			"valeur": {
+				"produit": [
+					-3,
+					{
+						"difference": [
+							"tuiles",
+							{
+								"min": [
+									"tuiles",
+									{
+										"autres": {
+											"operation": "min",
+											"valeur": "tuiles"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "points-pieces",
+			"libelle": "Points des pièces",
+			"valeur": {
+				"si": {
+					"compare": [
+						"armadale",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"somme": [
+						"pieces",
+						{
+							"min": [
+								"pieces",
+								8
+							]
+						}
+					]
+				},
+				"sinon": "pieces"
+			},
+			"portee": "partie"
+		}
+	],
+	"score": {
+		"somme": [
+			"points-ecossais",
+			"points-lieux",
+			"points-tonneaux",
+			"points-personnages"
+		]
+	},
+	"final": {
+		"somme": [
+			"jetons",
+			"penalite",
+			"points-pieces"
+		]
+	},
+	"source": {
+		"titre": "Glen More II : Chronicles, règle française, « Décompte » et « Terminer la Partie », page 16",
+		"url": "https://cdn.1j1ju.com/medias/48/d3/01-glen-more-ii-chronicles-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Égalité : le livret français donne la victoire à qui a le moins de ressources, les livrets anglais, néerlandais, polonais et hongrois à qui en a le plus. La feuille suit ces derniers. Un écart de plus de 5 rapporte 8 points, comme l'écrit le livret polonais (« 5+ »). Plusieurs maximums ne viennent pas du livret."
+	},
+	"remarques": [
+		"Jeu de base seulement : les Chroniques ajoutent d'autres points, non comptés ici.",
+		"Ne prenez pas de jetons pour les quatre décomptes : l'application les compte. Les jetons servent aux points gagnés pendant les tours.",
+		"Un écart de 1, 2, 3, 4 ou 5 avec la personne qui en a le moins rapporte 1, 2, 3, 5 ou 8 points. Au-delà de 5, c'est toujours 8.",
+		"Le Dé, joueur virtuel, ne compte pas de points.",
+		"Égalité : le plus de ressources restantes l'emporte, puis la victoire est partagée. Le livret français écrit « le moins », à l'inverse des quatre autres langues consultées."
+	]
+}

@@ -1,0 +1,152 @@
+[
+	{
+		"nom": "fiche de score du livret après deux courses",
+		"manches": 2,
+		"saisies": {
+			"Jaune": {
+				"0": {
+					"place": 2
+				},
+				"1": {
+					"place": 3
+				}
+			},
+			"Bleu": {
+				"0": {
+					"place": 4
+				},
+				"1": {
+					"place": 4
+				}
+			},
+			"Vert": {
+				"0": {
+					"place": 3
+				},
+				"1": {
+					"place": 1
+				}
+			},
+			"Rouge": {
+				"0": {
+					"place": 1
+				},
+				"1": {
+					"place": 2
+				}
+			}
+		},
+		"totaux": {
+			"Jaune": 10,
+			"Bleu": 6,
+			"Vert": 13,
+			"Rouge": 15
+		},
+		"gagnants": [
+			"Rouge"
+		]
+	},
+	{
+		"nom": "course seule à six",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"place": 6
+				}
+			},
+			"B": {
+				"0": {
+					"place": 5
+				}
+			},
+			"C": {
+				"0": {
+					"place": 4
+				}
+			},
+			"D": {
+				"0": {
+					"place": 3
+				}
+			},
+			"E": {
+				"0": {
+					"place": 2
+				}
+			},
+			"F": {
+				"0": {
+					"place": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 1,
+			"B": 2,
+			"C": 3,
+			"D": 4,
+			"E": 6,
+			"F": 9
+		},
+		"gagnants": [
+			"F"
+		]
+	},
+	{
+		"nom": "championnat à égalité, départagé à la dernière course",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"place": 1
+				},
+				"1": {
+					"place": 2
+				},
+				"2": {
+					"place": 3
+				},
+				"F": {
+					"derniere": 3
+				}
+			},
+			"B": {
+				"0": {
+					"place": 2
+				},
+				"1": {
+					"place": 3
+				},
+				"2": {
+					"place": 1
+				},
+				"F": {
+					"derniere": 1
+				}
+			},
+			"C": {
+				"0": {
+					"place": 3
+				},
+				"1": {
+					"place": 1
+				},
+				"2": {
+					"place": 2
+				},
+				"F": {
+					"derniere": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 19,
+			"B": 19,
+			"C": 19
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

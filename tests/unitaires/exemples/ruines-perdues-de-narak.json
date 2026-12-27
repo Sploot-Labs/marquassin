@@ -1,0 +1,182 @@
+[
+	{
+		"nom": "feuille de score du livret",
+		"manches": 1,
+		"saisies": {
+			"Mín": {
+				"0": {
+					"recherche": 24,
+					"temple": 11,
+					"idoles": 11,
+					"gardiens": 0,
+					"cartes": 13,
+					"peur": 4
+				}
+			},
+			"Elwen": {
+				"0": {
+					"recherche": 14,
+					"temple": 0,
+					"idoles": 13,
+					"gardiens": 4,
+					"cartes": 7,
+					"peur": 0
+				}
+			}
+		},
+		"totaux": {
+			"Mín": 55,
+			"Elwen": 54
+		},
+		"gagnants": [
+			"Mín"
+		]
+	},
+	{
+		"nom": "une tuile Peur coûte 2 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"recherche": 10,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 1,
+					"tuiles-peur": 2
+				}
+			},
+			"B": {
+				"0": {
+					"recherche": 6,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 6
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité, première loupe au Temple perdu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"recherche": 20,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 0,
+					"arrivee": 2
+				}
+			},
+			"B": {
+				"0": {
+					"recherche": 15,
+					"temple": 5,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 0,
+					"arrivee": 1
+				}
+			},
+			"C": {
+				"0": {
+					"recherche": 19,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20,
+			"C": 19
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité sans loupe au Temple perdu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"recherche": 12,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 0
+				}
+			},
+			"B": {
+				"0": {
+					"recherche": 7,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 1,
+					"cartes": 0,
+					"peur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"recherche": 12,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 0
+				}
+			},
+			"B": {
+				"0": {
+					"recherche": 12,
+					"temple": 0,
+					"idoles": 0,
+					"gardiens": 0,
+					"cartes": 0,
+					"peur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

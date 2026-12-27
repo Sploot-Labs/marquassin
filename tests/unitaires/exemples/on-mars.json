@@ -1,0 +1,239 @@
+[
+	{
+		"nom": "livret, page 21 : les cinq catégories chiffrées de Vert, additionnées par nos soins ; reste à 0 et adversaire B inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"progres": 0,
+					"vaisseaux": 0,
+					"colons": 10,
+					"technologies": 18,
+					"plans-1": 2,
+					"plans-3": 1,
+					"rates-1": 1,
+					"rates-3": 0,
+					"scientifiques": 2,
+					"contrats": -4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"progres": 3,
+					"vaisseaux": 1,
+					"colons": 3,
+					"technologies": 9,
+					"plans-1": 1,
+					"plans-3": 0,
+					"rates-1": 0,
+					"rates-3": 1,
+					"scientifiques": 0,
+					"contrats": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : partie à trois, contrats remplis et manqués",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 34,
+					"progres": 5,
+					"vaisseaux": 2,
+					"colons": 21,
+					"technologies": 22,
+					"plans-1": 3,
+					"plans-3": 2,
+					"rates-1": 0,
+					"rates-3": 0,
+					"scientifiques": 4,
+					"contrats": 21
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 41,
+					"progres": 4,
+					"vaisseaux": 0,
+					"colons": 15,
+					"technologies": 17,
+					"plans-1": 2,
+					"plans-3": 1,
+					"rates-1": 1,
+					"rates-3": 1,
+					"scientifiques": 3,
+					"contrats": -10
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 28,
+					"progres": 0,
+					"vaisseaux": 5,
+					"colons": 6,
+					"technologies": 8,
+					"plans-1": 0,
+					"plans-3": 0,
+					"rates-1": 2,
+					"rates-3": 0,
+					"scientifiques": 0,
+					"contrats": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 146,
+			"B": 82,
+			"C": 51
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux Cristaux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"progres": 2,
+					"vaisseaux": 0,
+					"colons": 3,
+					"technologies": 5,
+					"plans-1": 1,
+					"plans-3": 0,
+					"rates-1": 0,
+					"rates-3": 0,
+					"scientifiques": 0,
+					"contrats": 0,
+					"cristaux": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 37,
+					"progres": 0,
+					"vaisseaux": 1,
+					"colons": 3,
+					"technologies": 0,
+					"plans-1": 0,
+					"plans-3": 0,
+					"rates-1": 0,
+					"rates-3": 0,
+					"scientifiques": 0,
+					"contrats": 0,
+					"cristaux": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité de Cristaux, puis départage aux Bâtiments Avancés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"progres": 0,
+					"vaisseaux": 0,
+					"colons": 3,
+					"technologies": 5,
+					"plans-1": 2,
+					"plans-3": 0,
+					"rates-1": 0,
+					"rates-3": 0,
+					"scientifiques": 0,
+					"contrats": 0,
+					"cristaux": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"progres": 0,
+					"vaisseaux": 0,
+					"colons": 3,
+					"technologies": 6,
+					"plans-1": 0,
+					"plans-3": 1,
+					"rates-1": 0,
+					"rates-3": 0,
+					"scientifiques": 0,
+					"contrats": 0,
+					"cristaux": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : mêmes Cristaux et mêmes Bâtiments Avancés, départage aux cubes Progrès",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"progres": 2,
+					"vaisseaux": 0,
+					"colons": 3,
+					"technologies": 5,
+					"plans-1": 1,
+					"plans-3": 0,
+					"rates-1": 0,
+					"rates-3": 0,
+					"scientifiques": 0,
+					"contrats": 0,
+					"cristaux": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 21,
+					"progres": 1,
+					"vaisseaux": 0,
+					"colons": 3,
+					"technologies": 5,
+					"plans-1": 1,
+					"plans-3": 0,
+					"rates-1": 0,
+					"rates-3": 0,
+					"scientifiques": 0,
+					"contrats": 0,
+					"cristaux": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

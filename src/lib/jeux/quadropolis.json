@@ -1,0 +1,256 @@
+{
+	"format": 1,
+	"id": "quadropolis",
+	"version": 1,
+	"nom": "Quadropolis",
+	"motsCles": [
+		"ville",
+		"maire",
+		"architectes",
+		"urbaniste",
+		"bâtiments",
+		"tuiles",
+		"days of wonder",
+		"expert"
+	],
+	"symbole": "immeuble",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Habitants placés",
+			"valeur": "habitants-places",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cases vides",
+			"valeur": "cases-vides",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "habitations",
+			"libelle": "Habitations",
+			"aide": "Par immeuble activé, de 1 à 5 étages : 1, 3, 6, 10 ou 15 points",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "commerces",
+			"libelle": "Commerces",
+			"aide": "Par commerce activé, de 1 à 5 clients : 1, 2, 4, 7 ou 11 points",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "parcs",
+			"libelle": "Parcs",
+			"aide": "Par parc, de 1 à 4 immeubles d'habitations ou de bureaux adjacents : 2, 4, 7 ou 11 points",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "usines",
+			"libelle": "Usines",
+			"aide": "Par usine activée : 2 points par commerce adjacent, 3 par port, 4 par immeuble de bureaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "quartiers",
+			"libelle": "Quartiers avec service public",
+			"unite": "un quartier",
+			"aide": "Quartiers ayant au moins un service public activé : 2, 5, 9, 14 ou 20 points",
+			"section": "Services publics et ports",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "ligne-ports",
+			"libelle": "Plus longue ligne de ports",
+			"unite": "un port",
+			"aide": "Ports activés qui se suivent dans une même ligne : 0, 3, 7, 12 ou 18 points",
+			"section": "Services publics et ports",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "colonne-ports",
+			"libelle": "Plus longue colonne de ports",
+			"unite": "un port",
+			"aide": "Ports activés qui se suivent dans une même colonne, même barème",
+			"section": "Services publics et ports",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "imprimes",
+			"libelle": "Points imprimés sur les tuiles",
+			"aide": "Étoiles des services publics et des ports activés",
+			"section": "Services publics et ports",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "bureaux",
+			"libelle": "Bureaux",
+			"aide": "Par immeuble activé, selon ses étages et le nombre de bureaux adjacents : voir l'aide de jeu",
+			"section": "Mode Expert",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "monuments",
+			"libelle": "Monuments",
+			"aide": "Par bâtiment adjacent : parc 5, commerce 3, service public 2, usine ou port -5",
+			"section": "Mode Expert",
+			"facultatif": true,
+			"type": "nombre",
+			"min": -80,
+			"max": 80
+		},
+		{
+			"id": "habitants-perdus",
+			"libelle": "Habitants non placés",
+			"unite": "un habitant",
+			"aide": "1 point de moins chacun",
+			"section": "Malus",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "barils-perdus",
+			"libelle": "Barils d'énergie non placés",
+			"unite": "un baril",
+			"aide": "1 point de moins chacun, après en avoir mis un dans chaque parc",
+			"section": "Malus",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "habitants-places",
+			"libelle": "Habitants placés dans la ville",
+			"unite": "un habitant",
+			"aide": "Ne rapporte rien : sert seulement à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "cases-vides",
+			"libelle": "Cases vides dans la ville",
+			"unite": "une case",
+			"aide": "Ne rapporte rien : second départage, le moins l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-services",
+			"libelle": "Points des services publics",
+			"valeur": {
+				"table": {
+					"valeur": "quartiers",
+					"points": [
+						0,
+						2,
+						5,
+						9,
+						14,
+						20
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ligne",
+			"libelle": "Points de la ligne de ports",
+			"valeur": {
+				"table": {
+					"valeur": "ligne-ports",
+					"points": [
+						0,
+						0,
+						3,
+						7,
+						12,
+						18
+					]
+				}
+			}
+		},
+		{
+			"id": "points-colonne",
+			"libelle": "Points de la colonne de ports",
+			"valeur": {
+				"table": {
+					"valeur": "colonne-ports",
+					"points": [
+						0,
+						0,
+						3,
+						7,
+						12,
+						18
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"habitations",
+			"commerces",
+			"parcs",
+			"usines",
+			"points-services",
+			"points-ligne",
+			"points-colonne",
+			"imprimes",
+			"bureaux",
+			"monuments",
+			{
+				"oppose": "habitants-perdus"
+			},
+			{
+				"oppose": "barils-perdus"
+			}
+		]
+	},
+	"source": {
+		"titre": "Quadropolis, règles du jeu, Days of Wonder, version française",
+		"url": "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/11/qp_rules_fr-1.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret de 2016, modes Classic et Expert. L'extension Services publics n'est pas suivie."
+	},
+	"remarques": [
+		"Un bâtiment non activé est retiré de la ville avant le décompte.",
+		"En mode Classic, laissez vides les bureaux et les monuments.",
+		"Égalité : le plus d'habitants placés dans la ville, puis le moins de cases vides."
+	]
+}

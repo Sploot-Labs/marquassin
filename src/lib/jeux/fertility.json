@@ -1,0 +1,248 @@
+{
+	"format": 1,
+	"id": "fertility",
+	"version": 1,
+	"nom": "Fertility",
+	"motsCles": [
+		"égypte",
+		"nil",
+		"nomarque",
+		"métropole",
+		"debens",
+		"tuiles",
+		"cyrille leroy",
+		"jérémie fleury",
+		"catch up games",
+		"blackrock",
+		"min-amun"
+	],
+	"symbole": "ble",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Moins de ressources",
+			"valeur": "ressources",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "generalistes",
+			"libelle": "Boutiques généralistes",
+			"aide": "Total des Debens inscrits sur vos boutiques entièrement approvisionnées. Une boutique incomplète ne rapporte rien",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "specialisees",
+			"libelle": "Boutiques spécialisées",
+			"aide": "Pour chaque boutique spécialisée complète : 1 ou 3 Debens par jeton de sa ressource, où qu'il soit dans votre métropole",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "statues",
+			"libelle": "Statues des Dieux",
+			"unite": "une statue différente",
+			"aide": "Nombre de statues différentes dans vos boutiques complètes : 0, 4, 10, 18, 28 ou 40 Debens pour 1 à 6 statues",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "monuments",
+			"libelle": "Monuments",
+			"unite": "un monument",
+			"aide": "Nombre de vos monuments sur le plateau central, 0 compris. Le plus : 15 Debens, le deuxième : 7",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "ble",
+			"libelle": "Grenier à blé",
+			"unite": "un blé",
+			"aide": "Position de votre marqueur, de 0 à 10. L'application convertit en Debens",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources sur la métropole",
+			"aide": "Seulement en cas d'égalité : nombre de jetons sur votre plateau, le moins l'emporte. Ne rapporte rien",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-statues",
+			"libelle": "Points des statues",
+			"valeur": {
+				"table": {
+					"valeur": "statues",
+					"points": [
+						0,
+						0,
+						4,
+						10,
+						18,
+						28,
+						40
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-premier",
+			"libelle": "Premier aux monuments",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"monuments",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"monuments",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "monuments"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-reste",
+			"libelle": "Monuments hors première place",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": "monuments"
+			}
+		},
+		{
+			"id": "points-monuments",
+			"libelle": "Points des monuments",
+			"valeur": {
+				"si": {
+					"compare": [
+						"monuments",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-premier",
+							"=",
+							1
+						]
+					},
+					"alors": 15,
+					"sinon": {
+						"si": {
+							"compare": [
+								"interne-reste",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "interne-reste"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						"alors": 7,
+						"sinon": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "points-ble",
+			"libelle": "Points du grenier",
+			"valeur": {
+				"table": {
+					"valeur": "ble",
+					"points": [
+						0,
+						2,
+						4,
+						7,
+						10,
+						14,
+						18,
+						23,
+						28,
+						34,
+						40
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"generalistes",
+			"specialisees",
+			"points-statues",
+			"points-monuments",
+			"points-ble"
+		]
+	},
+	"source": {
+		"titre": "Règle Fertility, Catch Up Games, septembre 2018, livret français",
+		"url": "https://catchupgames.com/media/fertility/fertility_regles_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 6, départage page 5. Barèmes des statues et du grenier lus sur l'image du plateau, page 6. Les plafonds des boutiques ne sont pas donnés par le livret : ils sont choisis larges."
+	},
+	"remarques": [
+		"Monuments : les ex aequo reçoivent tous la valeur entière, et la personne suivante reste deuxième. Sans monument, pas de Debens.",
+		"Les points des monuments ne sont définitifs qu'une fois la case remplie pour tout le monde.",
+		"Égalité : le moins de ressources sur le plateau Métropole l'emporte, puis la victoire est partagée."
+	]
+}

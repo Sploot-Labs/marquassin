@@ -1,0 +1,133 @@
+{
+	"format": 1,
+	"id": "les-seigneurs-d-eauprofonde",
+	"version": 1,
+	"nom": "Les Seigneurs d'Eauprofonde",
+	"motsCles": [
+		"lords of waterdeep",
+		"waterdeep",
+		"eauprofonde",
+		"donjons et dragons",
+		"dungeons & dragons",
+		"placement d'ouvriers",
+		"wizards of the coast",
+		"renegade"
+	],
+	"symbole": "masque",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Or restant",
+			"valeur": "or",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Position du marqueur à la fin de la 8e manche, avec 100 points par jeton 100",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "aventuriers",
+			"libelle": "Aventuriers restants",
+			"unite": "un aventurier",
+			"aide": "Cubes encore dans votre taverne : 1 point chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "or",
+			"libelle": "Or restant",
+			"aide": "Pièces encore dans votre taverne : 1 point pour 2, arrondi vers le bas",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "quetes",
+			"libelle": "Quêtes de votre Seigneur",
+			"unite": "une quête",
+			"aide": "Quêtes terminées des deux types indiqués sur votre carte : 4 points chacune",
+			"section": "Carte Seigneur",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments de Larissa Neathal",
+			"unite": "un bâtiment",
+			"aide": "Seulement si vous avez cette carte : 6 points par bâtiment que vous contrôlez",
+			"section": "Carte Seigneur",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-or",
+			"libelle": "Points de l'or",
+			"valeur": {
+				"quotient": [
+					"or",
+					2
+				]
+			}
+		},
+		{
+			"id": "interne-seigneur",
+			"libelle": "Points de la carte Seigneur",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							4,
+							"quetes"
+						]
+					},
+					{
+						"produit": [
+							6,
+							"batiments"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"aventuriers",
+			"points-or",
+			"interne-seigneur"
+		]
+	},
+	"source": {
+		"titre": "Lords of Waterdeep, Rulebook, Wizards of the Coast, 2012 (en anglais)",
+		"url": "https://cdn.shopify.com/s/files/1/2546/6116/files/rules-lords-of-waterdeep.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret d'origine hébergée par une boutique. Le livret de l'édition française n'a pas été trouvé : les termes français sont traduits par nos soins."
+	},
+	"remarques": [
+		"Relevez la piste avant d'y ajouter les points de fin de partie.",
+		"Chaque personne n'a qu'une carte Seigneur : remplissez les quêtes ou les bâtiments, pas les deux.",
+		"Égalité : la personne qui a le plus d'or l'emporte. Si l'or est égal aussi, le livret ne dit rien et la victoire est partagée.",
+		"Jeu de base seul, sans l'extension Scoundrels of Skullport."
+	]
+}

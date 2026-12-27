@@ -1,0 +1,150 @@
+[
+	{
+		"nom": "livret page 17 : bloc de scores, joueurs A et B",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pics": 8,
+					"rainettes": 0,
+					"tamarins": 12,
+					"toucans": 8,
+					"aras": 10,
+					"caimans": 0,
+					"loutres": 18,
+					"jaguars": 24,
+					"paysages": 22,
+					"piste-terrain": 0,
+					"piste-arbres": 6,
+					"piste-fleurs": 2,
+					"graines": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pics": 4,
+					"rainettes": 16,
+					"tamarins": 6,
+					"toucans": 4,
+					"aras": 0,
+					"caimans": 18,
+					"loutres": 11,
+					"jaguars": 9,
+					"paysages": 9,
+					"piste-terrain": 0,
+					"piste-arbres": 3,
+					"piste-fleurs": 13,
+					"graines": 1,
+					"fin": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 112,
+			"B": 99
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au nombre d'animaux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pics": 8,
+					"rainettes": 4,
+					"tamarins": 6,
+					"toucans": 4,
+					"aras": 5,
+					"caimans": 7,
+					"loutres": 9,
+					"jaguars": 9,
+					"paysages": 10,
+					"piste-terrain": 4,
+					"piste-arbres": 8,
+					"piste-fleurs": 6,
+					"graines": 0,
+					"fin": true,
+					"nombre-animaux": 14
+				}
+			},
+			"B": {
+				"0": {
+					"pics": 4,
+					"rainettes": 8,
+					"tamarins": 6,
+					"toucans": 8,
+					"aras": 5,
+					"caimans": 7,
+					"loutres": 9,
+					"jaguars": 9,
+					"paysages": 10,
+					"piste-terrain": 9,
+					"piste-arbres": 4,
+					"piste-fleurs": 6,
+					"graines": 0,
+					"nombre-animaux": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": 85,
+			"B": 85
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité qui persiste, victoire partagée, bouts de piste et maximum de graines",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pics": 0,
+					"rainettes": 0,
+					"tamarins": 0,
+					"toucans": 0,
+					"aras": 0,
+					"caimans": 0,
+					"loutres": 0,
+					"jaguars": 0,
+					"paysages": 0,
+					"piste-terrain": 15,
+					"piste-arbres": 20,
+					"piste-fleurs": 20,
+					"graines": 4,
+					"nombre-animaux": 10
+				}
+			},
+			"B": {
+				"0": {
+					"pics": 0,
+					"rainettes": 0,
+					"tamarins": 0,
+					"toucans": 0,
+					"aras": 0,
+					"caimans": 0,
+					"loutres": 0,
+					"jaguars": 39,
+					"paysages": 0,
+					"piste-terrain": 0,
+					"piste-arbres": 0,
+					"piste-fleurs": 20,
+					"graines": 0,
+					"nombre-animaux": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 59,
+			"B": 59
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

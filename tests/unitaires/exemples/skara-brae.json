@@ -1,0 +1,157 @@
+[
+	{
+		"nom": "exemple du livret, page 18 (A), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rivage": 1,
+					"collines": 3,
+					"fourres": 3,
+					"champs": 2,
+					"amenagement": 5,
+					"commerce": 8,
+					"tuiles": 4,
+					"cartes": 9,
+					"nourriture": 2,
+					"couteaux": 1,
+					"detritus": 3,
+					"curseur": 2
+				}
+			},
+			"B": {
+				"0": {
+					"rivage": 2,
+					"collines": 2,
+					"fourres": 1,
+					"champs": 1,
+					"amenagement": 2,
+					"commerce": 5,
+					"tuiles": 3,
+					"cartes": 6,
+					"nourriture": 1,
+					"couteaux": 0,
+					"detritus": 2,
+					"curseur": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 45,
+			"B": 25
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la pile d'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rivage": 1,
+					"collines": 1,
+					"fourres": 1,
+					"champs": 1,
+					"amenagement": 0,
+					"commerce": 3,
+					"tuiles": 2,
+					"cartes": 2,
+					"nourriture": 0,
+					"couteaux": 0,
+					"detritus": 1,
+					"curseur": 0,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"rivage": 2,
+					"collines": 0,
+					"fourres": 2,
+					"champs": 0,
+					"amenagement": 3,
+					"commerce": 1,
+					"tuiles": 2,
+					"cartes": 3,
+					"nourriture": 1,
+					"couteaux": 0,
+					"detritus": 1,
+					"curseur": 0,
+					"ordre": 1
+				}
+			},
+			"C": {
+				"0": {
+					"rivage": 0,
+					"collines": 1,
+					"fourres": 0,
+					"champs": 0,
+					"amenagement": 0,
+					"commerce": 0,
+					"tuiles": 0,
+					"cartes": 0,
+					"nourriture": 0,
+					"couteaux": 0,
+					"detritus": 0,
+					"curseur": 0,
+					"ordre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12,
+			"C": 1
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : pistes au bout, et total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rivage": 3,
+					"collines": 3,
+					"fourres": 3,
+					"champs": 3,
+					"amenagement": 6,
+					"commerce": 20,
+					"tuiles": 10,
+					"cartes": 20,
+					"nourriture": 4,
+					"couteaux": 3,
+					"detritus": 0,
+					"curseur": 0
+				}
+			},
+			"B": {
+				"0": {
+					"rivage": 0,
+					"collines": 1,
+					"fourres": 0,
+					"champs": 0,
+					"amenagement": 1,
+					"commerce": 0,
+					"tuiles": 0,
+					"cartes": 0,
+					"nourriture": 0,
+					"couteaux": 0,
+					"detritus": 5,
+					"curseur": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 109,
+			"B": -10
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

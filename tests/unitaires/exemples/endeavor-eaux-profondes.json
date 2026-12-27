@@ -1,0 +1,148 @@
+[
+	{
+		"nom": "livret, page 15 (A, violet) ; objectifs de B, jaune, et de C, rouge, déduits du livret, leurs autres cases inventées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 7,
+					"inspiration": 10,
+					"coordination": 4,
+					"ingeniosite": 7,
+					"impact": 9,
+					"revues": 7,
+					"objectif-1": 11,
+					"objectif-2": 3,
+					"objectif-3": 9,
+					"recherche": 5,
+					"disques": 2
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 7,
+					"inspiration": 4,
+					"coordination": 4,
+					"ingeniosite": 7,
+					"impact": 8,
+					"revues": 2,
+					"objectif-1": 3,
+					"objectif-2": 8,
+					"objectif-3": 13,
+					"recherche": 1,
+					"disques": 1
+				}
+			},
+			"C": {
+				"0": {
+					"reputation": 10,
+					"inspiration": 4,
+					"coordination": 2,
+					"ingeniosite": 4,
+					"impact": 9,
+					"revues": 5,
+					"objectif-1": 8,
+					"objectif-2": 8,
+					"objectif-3": 4,
+					"recherche": 4,
+					"disques": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 69,
+			"B": 56,
+			"C": 56
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 4,
+					"inspiration": 4,
+					"coordination": 7,
+					"ingeniosite": 2,
+					"impact": 6,
+					"revues": 3,
+					"objectif-1": 8,
+					"objectif-2": 5,
+					"objectif-3": 0,
+					"recherche": 2,
+					"disques": 1
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 7,
+					"inspiration": 7,
+					"coordination": 2,
+					"ingeniosite": 2,
+					"impact": 4,
+					"revues": 0,
+					"objectif-1": 5,
+					"objectif-2": 8,
+					"objectif-3": 4,
+					"recherche": 3,
+					"disques": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : pistes à 0 et restes insuffisants pour un point",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 0,
+					"inspiration": 0,
+					"coordination": 0,
+					"ingeniosite": 0,
+					"impact": 0,
+					"revues": 0,
+					"objectif-1": 0,
+					"objectif-2": 0,
+					"objectif-3": 0,
+					"recherche": 1,
+					"disques": 1
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 2,
+					"inspiration": 0,
+					"coordination": 0,
+					"ingeniosite": 0,
+					"impact": 1,
+					"revues": 0,
+					"objectif-1": 0,
+					"objectif-2": 0,
+					"objectif-3": 0,
+					"recherche": 0,
+					"disques": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 4
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

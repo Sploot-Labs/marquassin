@@ -108,5 +108,110 @@
 		"gagnants": [
 			"B"
 		]
+	},
+	{
+		"nom": "Panthéon : 2 Grands Temples contre 1, valeurs du livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 10,
+					"violettes": 0,
+					"pieces": 3,
+					"grands-temples": 2
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 10,
+					"violettes": 0,
+					"pieces": 2,
+					"grands-temples": 1,
+					"divinites": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 23,
+			"B": 22
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "Panthéon : trois Grands Temples et Aphrodite",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 5,
+					"grands-temples": 3,
+					"divinites": 9
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 30,
+					"grands-temples": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "Agora : Chambres contrôlées, égalité départagée aux cartes bleues",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 14,
+					"chambres": 6
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 17,
+					"chambres": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "Agora : suprématie politique malgré un retard aux points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 30
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 3,
+					"politique-immediate": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 3
+		},
+		"gagnants": [
+			"B"
+		]
 	}
 ]

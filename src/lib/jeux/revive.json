@@ -1,0 +1,302 @@
+{
+	"format": 1,
+	"id": "revive",
+	"version": 1,
+	"nom": "Revive",
+	"motsCles": [
+		"aporta games",
+		"matagot",
+		"artefacts",
+		"tribus",
+		"post-apocalyptique",
+		"machines",
+		"svensson",
+		"ostby"
+	],
+	"symbole": "plante",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ressources restantes non comptées",
+			"valeur": "interne-reste",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Avancée sur les pistes de machines",
+			"valeur": "machines",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points bleus sur la piste",
+			"aide": "Relevés avant le décompte final. Ajoutez 50 par tour de piste complet",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "progression",
+			"libelle": "Piste de progression",
+			"aide": "Points visibles sur la case libre la plus basse. Si tout est couvert, ceux après la dernière case",
+			"section": "Tableau de tribu et plateau",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "technologies",
+			"libelle": "Technologies débloquées",
+			"aide": "Total des points violets visibles sur votre tableau de tribu, 0 sinon",
+			"section": "Tableau de tribu et plateau",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "lieux",
+			"libelle": "Grands lieux peuplés",
+			"aide": "Total des points de chaque grand lieu où vous avez une figurine",
+			"section": "Tableau de tribu et plateau",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes du bonus de fin de partie",
+			"unite": "une carte",
+			"aide": "2 points par carte de la couleur montrée par un bonus débloqué, sans les cartes de départ",
+			"section": "Tableau de tribu et plateau",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "tuile",
+			"libelle": "Tuile de fin de partie",
+			"aide": "4 points pour qui a pris le dernier artefact majeur",
+			"section": "Fin de partie",
+			"facultatif": true,
+			"type": "case",
+			"points": 4,
+			"exclusive": true
+		},
+		{
+			"id": "mineurs",
+			"libelle": "Artefacts mineurs",
+			"unite": "un artefact mineur",
+			"aide": "2 points chacun, pris après le dernier artefact majeur",
+			"section": "Fin de partie",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"unite": "une ressource",
+			"aide": "1 point par lot de 5, cristaux compris. Le reste départage les égalités",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "carte-violet",
+			"libelle": "Catégorie violette",
+			"aide": "Points de cette catégorie comptée une seule fois",
+			"section": "Carte Artefact",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "artefacts-violet",
+			"libelle": "Artefacts majeurs violets",
+			"unite": "un artefact",
+			"aide": "Chacun fait compter la catégorie violette une fois de plus",
+			"section": "Carte Artefact",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "carte-orange",
+			"libelle": "Catégorie orange",
+			"aide": "Points de cette catégorie comptée une seule fois",
+			"section": "Carte Artefact",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "artefacts-orange",
+			"libelle": "Artefacts majeurs orange",
+			"unite": "un artefact",
+			"aide": "Chacun fait compter la catégorie orange une fois de plus",
+			"section": "Carte Artefact",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "carte-blanc",
+			"libelle": "Catégorie blanche",
+			"aide": "Points de cette catégorie comptée une seule fois",
+			"section": "Carte Artefact",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "artefacts-blanc",
+			"libelle": "Artefacts majeurs blancs",
+			"unite": "un artefact",
+			"aide": "Chacun fait compter la catégorie blanche une fois de plus",
+			"section": "Carte Artefact",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "machines",
+			"libelle": "Avancée sur les trois pistes de machines",
+			"aide": "Somme des trois numéros atteints, si l'égalité persiste après les ressources",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 36
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-cartes",
+			"libelle": "Points du bonus de cartes",
+			"valeur": {
+				"produit": [
+					2,
+					"cartes"
+				]
+			}
+		},
+		{
+			"id": "interne-mineurs",
+			"libelle": "Points des artefacts mineurs",
+			"valeur": {
+				"produit": [
+					2,
+					"mineurs"
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					"ressources",
+					5
+				]
+			}
+		},
+		{
+			"id": "interne-reste",
+			"libelle": "Ressources non comptées",
+			"valeur": {
+				"difference": [
+					"ressources",
+					{
+						"produit": [
+							5,
+							"points-ressources"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-violet",
+			"libelle": "Points de la catégorie violette",
+			"valeur": {
+				"produit": [
+					"carte-violet",
+					{
+						"somme": [
+							1,
+							"artefacts-violet"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-orange",
+			"libelle": "Points de la catégorie orange",
+			"valeur": {
+				"produit": [
+					"carte-orange",
+					{
+						"somme": [
+							1,
+							"artefacts-orange"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-blanc",
+			"libelle": "Points de la catégorie blanche",
+			"valeur": {
+				"produit": [
+					"carte-blanc",
+					{
+						"somme": [
+							1,
+							"artefacts-blanc"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"progression",
+			"technologies",
+			"lieux",
+			"points-cartes",
+			"tuile",
+			"interne-mineurs",
+			"points-ressources",
+			"points-violet",
+			"points-orange",
+			"points-blanc"
+		]
+	},
+	"source": {
+		"titre": "Revive, livret anglais, Aporta Games, jeu de base",
+		"url": "https://www.rulespal.com/rulebooks/revive.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par RulesPal, décompte pages 17 et 18, recoupé avec le livret allemand. Livret français introuvable : les termes français sont les nôtres. Aucun décompte complet n'est chiffré, les exemples sont inventés."
+	},
+	"remarques": [
+		"Pendant le décompte final, les cases bonus de la piste de score ne rapportent plus rien.",
+		"Chacune des trois catégories de la carte Artefact compte toujours une fois, même sans artefact de sa couleur.",
+		"Si l'égalité persiste après les pistes de machines, la victoire est partagée.",
+		"En solo : 50 points pour survivre, puis des paliers à 75, 100, 130, 160 et 180 points."
+	]
+}

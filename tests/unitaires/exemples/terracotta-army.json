@@ -1,0 +1,136 @@
+[
+	{
+		"nom": "livret pages 20 et 21 : 23, 22, 8 et 6 points. Piste et réserve à 0, le livret ne les compte pas",
+		"manches": 1,
+		"saisies": {
+			"Violet": {
+				"0": {
+					"piste": 0,
+					"serviteurs": 2,
+					"groupes": 17,
+					"archers": 2,
+					"argiles": 0,
+					"pieces": 0
+				}
+			},
+			"Jaune": {
+				"0": {
+					"piste": 0,
+					"serviteurs": 8,
+					"groupes": 12,
+					"archers": 1,
+					"argiles": 0,
+					"pieces": 0
+				}
+			},
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"serviteurs": 0,
+					"groupes": 6,
+					"archers": 1,
+					"argiles": 0,
+					"pieces": 0
+				}
+			},
+			"Vert": {
+				"0": {
+					"piste": 0,
+					"serviteurs": 0,
+					"groupes": 6,
+					"archers": 0,
+					"argiles": 0,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"Violet": 23,
+			"Jaune": 22,
+			"Bleu": 8,
+			"Vert": 6
+		},
+		"gagnants": [
+			"Violet"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, réserve impaire arrondie vers le bas, piste au-delà de 100",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 104,
+					"serviteurs": 10,
+					"groupes": 31,
+					"archers": 2,
+					"argiles": 3,
+					"pieces": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 97,
+					"serviteurs": 2,
+					"groupes": 42,
+					"archers": 0,
+					"argiles": 1,
+					"pieces": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 88,
+					"serviteurs": 8,
+					"groupes": 26,
+					"archers": 3,
+					"argiles": 0,
+					"pieces": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 152,
+			"B": 141,
+			"C": 129
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, l'Ordre du Tour tranche",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"serviteurs": 8,
+					"groupes": 20,
+					"archers": 1,
+					"argiles": 2,
+					"pieces": 3,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 85,
+					"serviteurs": 2,
+					"groupes": 24,
+					"archers": 0,
+					"argiles": 0,
+					"pieces": 2,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 112,
+			"B": 112
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

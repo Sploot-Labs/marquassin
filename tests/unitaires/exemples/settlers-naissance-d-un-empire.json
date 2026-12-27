@@ -1,0 +1,140 @@
+[
+	{
+		"nom": "exemple inventé : partie à trois, avec la faction japonaise",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 31,
+					"communs": 7,
+					"faction": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 26,
+					"communs": 5,
+					"faction": 8,
+					"japonais": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 38,
+					"communs": 9,
+					"faction": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 53,
+			"C": 51
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux ouvriers et ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"communs": 6,
+					"faction": 5,
+					"reserve": 3,
+					"main": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 32,
+					"communs": 8,
+					"faction": 3,
+					"reserve": 5,
+					"main": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 46
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux cartes en main",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"communs": 6,
+					"faction": 5,
+					"reserve": 3,
+					"main": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 32,
+					"communs": 8,
+					"faction": 3,
+					"reserve": 3,
+					"main": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 46
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"communs": 4,
+					"faction": 4,
+					"reserve": 2,
+					"main": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 24,
+					"communs": 6,
+					"faction": 1,
+					"reserve": 2,
+					"main": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 10,
+					"communs": 0,
+					"faction": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32,
+			"C": 10
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

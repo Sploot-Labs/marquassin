@@ -1,0 +1,159 @@
+[
+	{
+		"nom": "livret, cartes Objectif de Vert seules (4 et 6 points) ; les autres cases à 0 et l'adversaire Bleu sont inventés",
+		"manches": 1,
+		"saisies": {
+			"Vert": {
+				"0": {
+					"piste": 0,
+					"objectifs": 4,
+					"destinations": 3,
+					"pieces": 0,
+					"beijing": 0,
+					"marchandises": 0,
+					"contrats": 0
+				}
+			},
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"objectifs": 0,
+					"destinations": 0,
+					"pieces": 0,
+					"beijing": 0,
+					"marchandises": 0,
+					"contrats": 1
+				}
+			}
+		},
+		"totaux": {
+			"Vert": 10,
+			"Bleu": 7
+		},
+		"gagnants": [
+			"Vert"
+		]
+	},
+	{
+		"nom": "inventé : partie complète, égalité aux contrats, marchandises sans comptoir à Beijing",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 42,
+					"objectifs": 12,
+					"destinations": 4,
+					"pieces": 27,
+					"beijing": 10,
+					"marchandises": 5,
+					"contrats": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 51,
+					"objectifs": 5,
+					"destinations": 2,
+					"pieces": 9,
+					"beijing": 0,
+					"marchandises": 8,
+					"contrats": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 38,
+					"objectifs": 0,
+					"destinations": 1,
+					"pieces": 40,
+					"beijing": 7,
+					"marchandises": 1,
+					"contrats": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 85,
+			"B": 66,
+			"C": 50
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux chameaux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"objectifs": 0,
+					"destinations": 0,
+					"pieces": 10,
+					"beijing": 1,
+					"marchandises": 3,
+					"contrats": 3,
+					"chameaux": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"objectifs": 0,
+					"destinations": 0,
+					"pieces": 0,
+					"beijing": 0,
+					"marchandises": 0,
+					"contrats": 2,
+					"chameaux": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"objectifs": 0,
+					"destinations": 0,
+					"pieces": 0,
+					"beijing": 4,
+					"marchandises": 0,
+					"contrats": 2,
+					"chameaux": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 33,
+					"objectifs": 0,
+					"destinations": 1,
+					"pieces": 0,
+					"beijing": 0,
+					"marchandises": 0,
+					"contrats": 2,
+					"chameaux": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 41,
+			"B": 41
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

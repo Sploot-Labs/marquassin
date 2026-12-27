@@ -1,0 +1,208 @@
+{
+	"format": 1,
+	"id": "glass-road",
+	"version": 1,
+	"nom": "La Route du Verre",
+	"motsCles": [
+		"glass road",
+		"glasstrasse",
+		"la route du verre",
+		"rosenberg",
+		"filosofia",
+		"feuerland",
+		"bavière",
+		"verrerie",
+		"verre"
+	],
+	"symbole": "vase",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "conversion",
+			"libelle": "Bâtiments de conversion",
+			"aide": "Encadré bleu : total des points imprimés, 0 sans bâtiment",
+			"section": "Bâtiments construits",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "immediats",
+			"libelle": "Bâtiments immédiats",
+			"aide": "Encadré en parchemin : total des points imprimés. Le Plateau de Lœss retire 1 point",
+			"section": "Bâtiments construits",
+			"type": "nombre",
+			"min": -1,
+			"max": 100
+		},
+		{
+			"id": "bonus",
+			"libelle": "Bâtiments à points",
+			"aide": "Signalés par une bourse. Sans les bâtiments de base, le Village de verriers, la Guilde des maçons ni la Verrerie, comptés plus bas",
+			"section": "Bâtiments construits",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "sable",
+			"libelle": "Sables restants",
+			"unite": "un sable",
+			"aide": "0,5 point par sable avec le Campement de verriers. Ne pas arrondir",
+			"section": "Ressources et bâtiments de base",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "campement",
+			"libelle": "Campement de verriers amélioré",
+			"aide": "Seulement si une tuile le recouvre. Village : 1 point par sable. Artistes : points à compter avec les immédiats",
+			"section": "Ressources et bâtiments de base",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "Village de verriers"
+				},
+				{
+					"valeur": 0,
+					"libelle": "Campement d'artistes"
+				}
+			]
+		},
+		{
+			"id": "brique",
+			"libelle": "Briques restantes",
+			"unite": "une brique",
+			"aide": "1 point par brique avec la Confrérie des maçons",
+			"section": "Ressources et bâtiments de base",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "confrerie",
+			"libelle": "Confrérie des maçons améliorée",
+			"aide": "Seulement si une tuile la recouvre. Guilde : 3 points par brique. Maison : points à compter avec les immédiats",
+			"section": "Ressources et bâtiments de base",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 3,
+					"libelle": "Guilde des maçons"
+				},
+				{
+					"valeur": 0,
+					"libelle": "Maison de la confrérie"
+				}
+			]
+		},
+		{
+			"id": "verre",
+			"libelle": "Verres restants",
+			"unite": "un verre",
+			"aide": "1 point par verre avec la Verrerie sylvestre",
+			"section": "Ressources et bâtiments de base",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "sylvestre",
+			"libelle": "Verrerie sylvestre améliorée",
+			"aide": "Seulement si une tuile la recouvre. Verrerie : 3 points par verre. Cabane : points à compter avec les immédiats",
+			"section": "Ressources et bâtiments de base",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 3,
+					"libelle": "Verrerie"
+				},
+				{
+					"valeur": 0,
+					"libelle": "Cabane sylvestre"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-sable",
+			"libelle": "Points du sable",
+			"valeur": {
+				"produit": [
+					"sable",
+					{
+						"siVide": [
+							"campement",
+							0.5
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-brique",
+			"libelle": "Points des briques",
+			"valeur": {
+				"produit": [
+					"brique",
+					{
+						"siVide": [
+							"confrerie",
+							1
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-verre",
+			"libelle": "Points du verre",
+			"valeur": {
+				"produit": [
+					"verre",
+					{
+						"siVide": [
+							"sylvestre",
+							1
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"conversion",
+			"immediats",
+			"bonus",
+			"points-sable",
+			"points-brique",
+			"points-verre"
+		]
+	},
+	"source": {
+		"titre": "Règle La Route du Verre, Filosofia, jeu de base",
+		"url": "https://cdn.1j1ju.com/medias/ee/00/04-la-route-du-verre-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 10, bâtiments pages 15 à 20. Le livret ne chiffre que des bâtiments isolés, pas de score complet. Les extensions ne sont pas couvertes."
+	},
+	"remarques": [
+		"Avant le décompte, chacun peut encore utiliser ses bâtiments de conversion autant de fois que voulu : relevez les ressources ensuite.",
+		"Une même ressource peut rapporter des points avec plusieurs bâtiments : le décompte ne la dépense pas.",
+		"Égalité : la victoire est partagée.",
+		"En solo, le livret considère 30 points comme un score remarquable."
+	]
+}

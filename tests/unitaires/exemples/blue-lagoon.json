@@ -1,0 +1,216 @@
+[
+	{
+		"nom": "livret, page 7 : fin de la phase d'Exploration",
+		"manches": 1,
+		"saisies": {
+			"Julia": {
+				"0": {
+					"iles": 8,
+					"liaisons": 4,
+					"majorites": 14,
+					"coco": 2,
+					"bambou": 2,
+					"eau": 2,
+					"pierres": 2,
+					"statuettes": 2
+				}
+			},
+			"Sacha": {
+				"0": {
+					"iles": 7,
+					"liaisons": 3,
+					"majorites": 20,
+					"coco": 4,
+					"bambou": 1,
+					"eau": 0,
+					"pierres": 3,
+					"statuettes": 4
+				}
+			},
+			"Paul": {
+				"0": {
+					"iles": 6,
+					"liaisons": 5,
+					"majorites": 28,
+					"coco": 0,
+					"bambou": 3,
+					"eau": 4,
+					"pierres": 1,
+					"statuettes": 1
+				}
+			}
+		},
+		"totaux": {
+			"Julia": 92,
+			"Sacha": 91,
+			"Paul": 87
+		},
+		"gagnants": [
+			"Julia"
+		]
+	},
+	{
+		"nom": "inventé : deux phases, plus de quatre pions identiques",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"iles": 8,
+					"liaisons": 6,
+					"majorites": 10,
+					"coco": 5,
+					"bambou": 1,
+					"eau": 1,
+					"pierres": 1,
+					"statuettes": 0
+				},
+				"1": {
+					"iles": 7,
+					"liaisons": 7,
+					"majorites": 16,
+					"coco": 0,
+					"bambou": 2,
+					"eau": 3,
+					"pierres": 0,
+					"statuettes": 3
+				}
+			},
+			"B": {
+				"0": {
+					"iles": 5,
+					"liaisons": 2,
+					"majorites": 23,
+					"coco": 1,
+					"bambou": 4,
+					"eau": 0,
+					"pierres": 2,
+					"statuettes": 5
+				},
+				"1": {
+					"iles": 8,
+					"liaisons": 8,
+					"majorites": 30,
+					"coco": 6,
+					"bambou": 1,
+					"eau": 1,
+					"pierres": 4,
+					"statuettes": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 178,
+			"B": 226
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux pions de la dernière phase",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"iles": 7,
+					"liaisons": 3,
+					"majorites": 20,
+					"coco": 2,
+					"bambou": 0,
+					"eau": 0,
+					"pierres": 0,
+					"statuettes": 1
+				},
+				"1": {
+					"iles": 7,
+					"liaisons": 3,
+					"majorites": 20,
+					"coco": 2,
+					"bambou": 0,
+					"eau": 0,
+					"pierres": 0,
+					"statuettes": 1
+				},
+				"F": {
+					"pions": 3
+				}
+			},
+			"B": {
+				"0": {
+					"iles": 6,
+					"liaisons": 4,
+					"majorites": 26,
+					"coco": 0,
+					"bambou": 2,
+					"eau": 1,
+					"pierres": 0,
+					"statuettes": 2
+				},
+				"1": {
+					"iles": 7,
+					"liaisons": 3,
+					"majorites": 16,
+					"coco": 0,
+					"bambou": 0,
+					"eau": 0,
+					"pierres": 0,
+					"statuettes": 2
+				},
+				"F": {
+					"pions": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 108,
+			"B": 108
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : même nombre de pions, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"iles": 7,
+					"liaisons": 2,
+					"majorites": 3,
+					"coco": 1,
+					"bambou": 1,
+					"eau": 1,
+					"pierres": 1,
+					"statuettes": 0
+				},
+				"F": {
+					"pions": 4
+				}
+			},
+			"B": {
+				"0": {
+					"iles": 7,
+					"liaisons": 2,
+					"majorites": 3,
+					"coco": 3,
+					"bambou": 1,
+					"eau": 0,
+					"pierres": 0,
+					"statuettes": 0
+				},
+				"F": {
+					"pions": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

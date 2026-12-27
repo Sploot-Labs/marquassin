@@ -1,0 +1,210 @@
+[
+	{
+		"nom": "exemple du livret, page 11 (A), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"soleils": 11,
+					"planetes": 24,
+					"lunes": 7,
+					"recherche": 3,
+					"jetons-fusee": 4,
+					"asteroides": 2,
+					"symboles-fusee": 13
+				}
+			},
+			"B": {
+				"0": {
+					"soleils": 4,
+					"planetes": 20,
+					"lunes": 5,
+					"recherche": 5,
+					"jetons-fusee": 2,
+					"asteroides": 3,
+					"symboles-fusee": 11
+				}
+			}
+		},
+		"totaux": {
+			"A": 55,
+			"B": 48
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : deux premiers ex aequo aux astéroïdes, égalité au total départagée aux symboles fusée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"soleils": 10,
+					"planetes": 20,
+					"lunes": 4,
+					"recherche": 4,
+					"jetons-fusee": 3,
+					"asteroides": 3,
+					"symboles-fusee": 12
+				}
+			},
+			"B": {
+				"0": {
+					"soleils": 12,
+					"planetes": 18,
+					"lunes": 4,
+					"recherche": 4,
+					"jetons-fusee": 3,
+					"asteroides": 3,
+					"symboles-fusee": 15
+				}
+			},
+			"C": {
+				"0": {
+					"soleils": 8,
+					"planetes": 15,
+					"lunes": 6,
+					"recherche": 7,
+					"jetons-fusee": 2,
+					"asteroides": 1,
+					"symboles-fusee": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50,
+			"C": 45
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois deuxièmes ex aequo et personne sans astéroïde",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"soleils": 0,
+					"planetes": 10,
+					"lunes": 0,
+					"recherche": 0,
+					"jetons-fusee": 0,
+					"asteroides": 5
+				}
+			},
+			"B": {
+				"0": {
+					"soleils": 0,
+					"planetes": 0,
+					"lunes": 0,
+					"recherche": 0,
+					"jetons-fusee": 0,
+					"asteroides": 2
+				}
+			},
+			"C": {
+				"0": {
+					"soleils": 0,
+					"planetes": 0,
+					"lunes": 0,
+					"recherche": 0,
+					"jetons-fusee": 0,
+					"asteroides": 2
+				}
+			},
+			"D": {
+				"0": {
+					"soleils": 0,
+					"planetes": 0,
+					"lunes": 0,
+					"recherche": 0,
+					"jetons-fusee": 0,
+					"asteroides": 2
+				}
+			},
+			"E": {
+				"0": {
+					"soleils": 0,
+					"planetes": 9,
+					"lunes": 0,
+					"recherche": 6,
+					"jetons-fusee": 0,
+					"asteroides": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 2.67,
+			"C": 2.67,
+			"D": 2.67,
+			"E": 18
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre rangs distincts, puis victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"soleils": 0,
+					"planetes": 10,
+					"lunes": 0,
+					"recherche": 1,
+					"jetons-fusee": 0,
+					"asteroides": 4,
+					"symboles-fusee": 8
+				}
+			},
+			"B": {
+				"0": {
+					"soleils": 0,
+					"planetes": 15,
+					"lunes": 0,
+					"recherche": 0,
+					"jetons-fusee": 0,
+					"asteroides": 3,
+					"symboles-fusee": 8
+				}
+			},
+			"C": {
+				"0": {
+					"soleils": 0,
+					"planetes": 10,
+					"lunes": 0,
+					"recherche": 2,
+					"jetons-fusee": 0,
+					"asteroides": 2,
+					"symboles-fusee": 5
+				}
+			},
+			"D": {
+				"0": {
+					"soleils": 0,
+					"planetes": 10,
+					"lunes": 0,
+					"recherche": 0,
+					"jetons-fusee": 0,
+					"asteroides": 1,
+					"symboles-fusee": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 21,
+			"B": 21,
+			"C": 14,
+			"D": 10
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

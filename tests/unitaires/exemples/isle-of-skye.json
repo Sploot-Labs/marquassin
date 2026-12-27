@@ -1,0 +1,191 @@
+[
+	{
+		"nom": "exemple inventé : six tours à deux",
+		"manches": 6,
+		"saisies": {
+			"A": {
+				"0": {
+					"tuiles": 4
+				},
+				"1": {
+					"tuiles": 5
+				},
+				"2": {
+					"tuiles": 8
+				},
+				"3": {
+					"tuiles": 6
+				},
+				"4": {
+					"tuiles": 12
+				},
+				"5": {
+					"tuiles": 15
+				},
+				"F": {
+					"parchemins-ouverts": 3,
+					"parchemins-fermes": 4,
+					"pieces": 13
+				}
+			},
+			"B": {
+				"0": {
+					"tuiles": 2
+				},
+				"1": {
+					"tuiles": 6
+				},
+				"2": {
+					"tuiles": 7
+				},
+				"3": {
+					"tuiles": 9
+				},
+				"4": {
+					"tuiles": 10
+				},
+				"5": {
+					"tuiles": 14
+				},
+				"F": {
+					"parchemins-ouverts": 5,
+					"parchemins-fermes": 3,
+					"pieces": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 63,
+			"B": 59
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : cinq tours à cinq, égalité départagée à l'or",
+		"manches": 5,
+		"saisies": {
+			"A": {
+				"0": {
+					"tuiles": 3
+				},
+				"1": {
+					"tuiles": 4
+				},
+				"2": {
+					"tuiles": 5
+				},
+				"3": {
+					"tuiles": 6
+				},
+				"4": {
+					"tuiles": 7
+				},
+				"F": {
+					"parchemins-ouverts": 2,
+					"parchemins-fermes": 1,
+					"pieces": 9
+				}
+			},
+			"B": {
+				"0": {
+					"tuiles": 5
+				},
+				"1": {
+					"tuiles": 5
+				},
+				"2": {
+					"tuiles": 5
+				},
+				"3": {
+					"tuiles": 5
+				},
+				"4": {
+					"tuiles": 5
+				},
+				"F": {
+					"parchemins-ouverts": 4,
+					"parchemins-fermes": 0,
+					"pieces": 7
+				}
+			},
+			"C": {
+				"0": {
+					"tuiles": 0
+				},
+				"1": {
+					"tuiles": 0
+				},
+				"2": {
+					"tuiles": 0
+				},
+				"3": {
+					"tuiles": 0
+				},
+				"4": {
+					"tuiles": 0
+				},
+				"F": {
+					"parchemins-ouverts": 0,
+					"parchemins-fermes": 0,
+					"pieces": 4
+				}
+			},
+			"D": {
+				"0": {
+					"tuiles": 1
+				},
+				"1": {
+					"tuiles": 2
+				},
+				"2": {
+					"tuiles": 3
+				},
+				"3": {
+					"tuiles": 4
+				},
+				"4": {
+					"tuiles": 5
+				},
+				"F": {
+					"parchemins-ouverts": 1,
+					"parchemins-fermes": 2,
+					"pieces": 25
+				}
+			},
+			"E": {
+				"0": {
+					"tuiles": 10
+				},
+				"1": {
+					"tuiles": 0
+				},
+				"2": {
+					"tuiles": 0
+				},
+				"3": {
+					"tuiles": 0
+				},
+				"4": {
+					"tuiles": 8
+				},
+				"F": {
+					"parchemins-ouverts": 0,
+					"parchemins-fermes": 3,
+					"pieces": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30,
+			"C": 0,
+			"D": 25,
+			"E": 25
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

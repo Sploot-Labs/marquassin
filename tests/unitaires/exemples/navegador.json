@@ -1,0 +1,117 @@
+[
+	{
+		"nom": "livret page 8 : 97 points. L'argent, environ 570, est lu sur l'image. Adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"navires": 3,
+					"ouvriers": 5,
+					"argent": 570,
+					"colonies": 4,
+					"privileges-colonies": 0,
+					"fabriques": 7,
+					"privileges-fabriques": 3,
+					"explorateurs": 5,
+					"privileges-explorateurs": 3,
+					"chantiers": 1,
+					"privileges-chantiers": 0,
+					"eglises": 2,
+					"privileges-eglises": 1
+				}
+			},
+			"B": {
+				"0": {
+					"navires": 4,
+					"ouvriers": 3,
+					"argent": 399,
+					"colonies": 6,
+					"privileges-colonies": 2,
+					"fabriques": 2,
+					"privileges-fabriques": 0,
+					"explorateurs": 2,
+					"privileges-explorateurs": 1,
+					"chantiers": 2,
+					"privileges-chantiers": 1,
+					"eglises": 3,
+					"privileges-eglises": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 97,
+			"B": 77
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à trois personnes, la plus proche à droite de la carte Navegador gagne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"navires": 2,
+					"ouvriers": 2,
+					"argent": 0,
+					"colonies": 3,
+					"privileges-colonies": 0,
+					"fabriques": 1,
+					"privileges-fabriques": 0,
+					"explorateurs": 1,
+					"privileges-explorateurs": 0,
+					"chantiers": 1,
+					"privileges-chantiers": 0,
+					"eglises": 1,
+					"privileges-eglises": 1,
+					"navegador": 2
+				}
+			},
+			"B": {
+				"0": {
+					"navires": 1,
+					"ouvriers": 3,
+					"argent": 200,
+					"colonies": 2,
+					"privileges-colonies": 1,
+					"fabriques": 1,
+					"privileges-fabriques": 0,
+					"explorateurs": 0,
+					"privileges-explorateurs": 0,
+					"chantiers": 1,
+					"privileges-chantiers": 0,
+					"eglises": 1,
+					"privileges-eglises": 2,
+					"navegador": 1
+				}
+			},
+			"C": {
+				"0": {
+					"navires": 0,
+					"ouvriers": 2,
+					"argent": 199,
+					"colonies": 0,
+					"privileges-colonies": 0,
+					"fabriques": 1,
+					"privileges-fabriques": 0,
+					"explorateurs": 0,
+					"privileges-explorateurs": 0,
+					"chantiers": 1,
+					"privileges-chantiers": 0,
+					"eglises": 1,
+					"privileges-eglises": 0,
+					"navegador": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 21,
+			"B": 21,
+			"C": 10
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

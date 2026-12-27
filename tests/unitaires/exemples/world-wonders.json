@@ -1,0 +1,163 @@
+[
+	{
+		"nom": "exemple du livret pour la ressource la moins produite (8, 9 et 11), autres cases à 0 et adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"population": 0,
+					"nourriture": 8,
+					"poterie": 9,
+					"engrenages": 11,
+					"monuments": 0,
+					"naturelles": 0,
+					"quartiers": 0
+				}
+			},
+			"B": {
+				"0": {
+					"population": 0,
+					"nourriture": 7,
+					"poterie": 12,
+					"engrenages": 10,
+					"monuments": 0,
+					"naturelles": 0,
+					"quartiers": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 7
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : décompte complet, emprunt et mode avancé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"population": 2,
+					"nourriture": 10,
+					"poterie": 7,
+					"engrenages": 9,
+					"monuments": 8,
+					"naturelles": 5,
+					"quartiers": 9,
+					"objectifs": 4
+				}
+			},
+			"B": {
+				"0": {
+					"population": 3,
+					"nourriture": 12,
+					"poterie": 11,
+					"engrenages": 8,
+					"monuments": 6,
+					"naturelles": 4,
+					"quartiers": 10,
+					"emprunt": true,
+					"objectifs": 3
+				}
+			},
+			"C": {
+				"0": {
+					"population": 0,
+					"nourriture": 6,
+					"poterie": 6,
+					"engrenages": 9,
+					"monuments": 11,
+					"naturelles": 3,
+					"quartiers": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 32,
+			"C": 27
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au nombre de monuments",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"population": 1,
+					"nourriture": 8,
+					"poterie": 8,
+					"engrenages": 8,
+					"monuments": 6,
+					"naturelles": 4,
+					"quartiers": 6,
+					"nombre-monuments": 2
+				}
+			},
+			"B": {
+				"0": {
+					"population": 1,
+					"nourriture": 9,
+					"poterie": 7,
+					"engrenages": 9,
+					"monuments": 7,
+					"naturelles": 4,
+					"quartiers": 6,
+					"nombre-monuments": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 25
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : victoire partagée et ressource à zéro",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"population": 0,
+					"nourriture": 0,
+					"poterie": 5,
+					"engrenages": 9,
+					"monuments": 5,
+					"naturelles": 3,
+					"quartiers": 4,
+					"nombre-monuments": 2
+				}
+			},
+			"B": {
+				"0": {
+					"population": 0,
+					"nourriture": 2,
+					"poterie": 5,
+					"engrenages": 3,
+					"monuments": 4,
+					"naturelles": 3,
+					"quartiers": 5,
+					"emprunt": true,
+					"nombre-monuments": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

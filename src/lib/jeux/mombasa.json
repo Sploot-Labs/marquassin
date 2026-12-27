@@ -1,0 +1,189 @@
+{
+	"format": 1,
+	"id": "mombasa",
+	"version": 1,
+	"nom": "Mombasa",
+	"motsCles": [
+		"gigamic",
+		"eggertspiele",
+		"pfister",
+		"compagnies",
+		"comptoirs",
+		"parts",
+		"diamants",
+		"livres de comptes"
+	],
+	"symbole": "livre",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "argent",
+			"libelle": "Livres sterling",
+			"aide": "Valeur totale de vos pièces, 1 point par livre",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "valeur-mombasa",
+			"libelle": "Valeur d'une part, Mombasa",
+			"aide": "La même pour tout le monde : pièces visibles dans la ville de départ. Une case à deux pièces compte pour 2",
+			"section": "Mombasa",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-mombasa",
+			"libelle": "Vos parts, Mombasa",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Mombasa",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "valeur-cape-town",
+			"libelle": "Valeur d'une part, Cape Town",
+			"aide": "La même pour tout le monde : pièces visibles dans la ville de départ. Une case à deux pièces compte pour 2",
+			"section": "Cape Town",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-cape-town",
+			"libelle": "Vos parts, Cape Town",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Cape Town",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "valeur-saint-louis",
+			"libelle": "Valeur d'une part, Saint-Louis",
+			"aide": "La même pour tout le monde : pièces visibles dans la ville de départ. Une case à deux pièces compte pour 2",
+			"section": "Saint-Louis",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-saint-louis",
+			"libelle": "Vos parts, Saint-Louis",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Saint-Louis",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "valeur-caire",
+			"libelle": "Valeur d'une part, Le Caire",
+			"aide": "La même pour tout le monde : pièces visibles dans la ville de départ. Une case à deux pièces compte pour 2",
+			"section": "Le Caire",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "parts-caire",
+			"libelle": "Vos parts, Le Caire",
+			"aide": "Dernière icône de part atteinte ou dépassée sur la piste, plus une par carte qui montre une part de cette compagnie",
+			"section": "Le Caire",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "diamants",
+			"libelle": "Piste Diamant",
+			"aide": "Dernière valeur dépassée par votre diamant, 0 s'il n'en a dépassé aucune",
+			"section": "Plateau individuel",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "comptes",
+			"libelle": "Piste de Comptes",
+			"aide": "Dernière valeur dépassée par votre encrier, 0 s'il n'en a dépassé aucune. Les livres ne rapportent rien",
+			"section": "Plateau individuel",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-mombasa",
+			"libelle": "Points, Mombasa",
+			"valeur": {
+				"produit": [
+					"valeur-mombasa",
+					"parts-mombasa"
+				]
+			}
+		},
+		{
+			"id": "points-cape-town",
+			"libelle": "Points, Cape Town",
+			"valeur": {
+				"produit": [
+					"valeur-cape-town",
+					"parts-cape-town"
+				]
+			}
+		},
+		{
+			"id": "points-saint-louis",
+			"libelle": "Points, Saint-Louis",
+			"valeur": {
+				"produit": [
+					"valeur-saint-louis",
+					"parts-saint-louis"
+				]
+			}
+		},
+		{
+			"id": "points-caire",
+			"libelle": "Points, Le Caire",
+			"valeur": {
+				"produit": [
+					"valeur-caire",
+					"parts-caire"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"argent",
+			"points-mombasa",
+			"points-cape-town",
+			"points-saint-louis",
+			"points-caire",
+			"diamants",
+			"comptes"
+		]
+	},
+	"source": {
+		"titre": "Règle Mombasa, édition française Gigamic",
+		"url": "https://cdn.1j1ju.com/medias/17/ff/57-mombasa-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte final page 10, valeur des parts page 3. Le livret ne chiffre aucune partie complète, seulement les points de deux compagnies. Les maximums des pistes et des parts sont choisis larges."
+	},
+	"remarques": [
+		"Valeur d'une part : comptez les pièces visibles dans la ville de départ de la compagnie. Tout le monde inscrit la même valeur.",
+		"Avant de compter vos parts, reprenez en main toutes vos piles de cartes utilisées.",
+		"En cas d'égalité au total, la victoire est partagée."
+	]
+}

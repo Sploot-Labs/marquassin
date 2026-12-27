@@ -1,0 +1,167 @@
+[
+	{
+		"nom": "livret, page 5 : 54 points de fin de partie, avec une piste à 0, des Routes et un adversaire inventés",
+		"manches": 1,
+		"saisies": {
+			"Livret": {
+				"0": {
+					"piste": 0,
+					"villes": 22,
+					"rangee-1": 4,
+					"rangee-2": 3,
+					"rangee-3": 1,
+					"rangee-4": 0,
+					"pieces": 2,
+					"routes": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"villes": 8,
+					"rangee-1": 2,
+					"rangee-2": 1,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"pieces": 1,
+					"routes": 5
+				}
+			}
+		},
+		"totaux": {
+			"Livret": 54,
+			"B": 22
+		},
+		"gagnants": [
+			"Livret"
+		]
+	},
+	{
+		"nom": "inventé : quatre rangées et deux ex aequo au bonus de Routes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"villes": 20,
+					"rangee-1": 8,
+					"rangee-2": 5,
+					"rangee-3": 2,
+					"rangee-4": 1,
+					"pieces": 0,
+					"routes": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 41,
+					"villes": 25,
+					"rangee-1": 6,
+					"rangee-2": 3,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"pieces": 5,
+					"routes": 4
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 25,
+					"villes": 12,
+					"rangee-1": 7,
+					"rangee-2": 0,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"pieces": 1,
+					"routes": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 158,
+			"B": 132,
+			"C": 69
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux couleurs de Villes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"villes": 15,
+					"rangee-1": 5,
+					"rangee-2": 1,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"pieces": 3,
+					"routes": 2,
+					"couleurs": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 24,
+					"villes": 17,
+					"rangee-1": 4,
+					"rangee-2": 2,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"pieces": 2,
+					"routes": 2,
+					"couleurs": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux Routes, après les couleurs et les pièces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"villes": 10,
+					"rangee-1": 3,
+					"rangee-2": 0,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"pieces": 2,
+					"routes": 1,
+					"couleurs": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 14,
+					"villes": 9,
+					"rangee-1": 2,
+					"rangee-2": 0,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"pieces": 2,
+					"routes": 3,
+					"couleurs": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 39
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

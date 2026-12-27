@@ -1,0 +1,170 @@
+{
+	"format": 1,
+	"id": "dorfromantik",
+	"version": 1,
+	"nom": "Dorfromantik",
+	"motsCles": [
+		"dorf romantik",
+		"le jeu de société",
+		"le jeu de plateau",
+		"coopératif",
+		"tuiles",
+		"campagne",
+		"gigamic",
+		"pegasus",
+		"palm",
+		"zach"
+	],
+	"symbole": "maison",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 1,
+		"max": 6
+	},
+	"mode": "cooperatif",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "obj-foret",
+			"libelle": "Objectifs forêt",
+			"aide": "Somme des jetons validés, 0 si aucun",
+			"section": "Objectifs validés",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "obj-champ",
+			"libelle": "Objectifs champ",
+			"aide": "Somme des jetons validés, 0 si aucun",
+			"section": "Objectifs validés",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "obj-village",
+			"libelle": "Objectifs village",
+			"aide": "Somme des jetons validés, 0 si aucun",
+			"section": "Objectifs validés",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "obj-voie",
+			"libelle": "Objectifs voie ferrée",
+			"aide": "Somme des jetons validés, 0 si aucun",
+			"section": "Objectifs validés",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "obj-riviere",
+			"libelle": "Objectifs rivière",
+			"aide": "Somme des jetons validés, 0 si aucun",
+			"section": "Objectifs validés",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "drapeau-vert",
+			"libelle": "Drapeaux verts",
+			"aide": "Pour chaque drapeau en territoire fermé, comptez les tuiles du territoire. Laissez vide si aucun",
+			"section": "Drapeaux",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "drapeau-jaune",
+			"libelle": "Drapeaux jaunes",
+			"aide": "Pour chaque drapeau en territoire fermé, comptez les tuiles du territoire",
+			"section": "Drapeaux",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "drapeau-rouge",
+			"libelle": "Drapeaux rouges",
+			"aide": "Pour chaque drapeau en territoire fermé, comptez les tuiles du territoire",
+			"section": "Drapeaux",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "voie",
+			"libelle": "Voie ferrée la plus longue",
+			"aide": "Nombre de tuiles reliées sans coupure",
+			"section": "Les plus longues",
+			"type": "nombre",
+			"min": 0,
+			"max": 104
+		},
+		{
+			"id": "riviere",
+			"libelle": "Rivière la plus longue",
+			"aide": "Nombre de tuiles reliées sans coupure",
+			"section": "Les plus longues",
+			"type": "nombre",
+			"min": 0,
+			"max": 104
+		},
+		{
+			"id": "deverrouille",
+			"libelle": "Éléments déverrouillés",
+			"aide": "Total de la partie « Déverrouillé » du carnet. Laissez vide au début de la campagne",
+			"section": "Campagne",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		}
+	],
+	"calculs": [
+		{
+			"id": "total-objectifs",
+			"libelle": "Total des objectifs",
+			"valeur": {
+				"somme": [
+					"obj-foret",
+					"obj-champ",
+					"obj-village",
+					"obj-voie",
+					"obj-riviere"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"total-objectifs",
+			"drapeau-vert",
+			"drapeau-jaune",
+			"drapeau-rouge",
+			"voie",
+			"riviere",
+			"deverrouille"
+		]
+	},
+	"source": {
+		"titre": "Dorfromantik, règle française, Gigamic et Pegasus Spiele, 2023, « Fin de la partie », pages 5 et 6",
+		"url": "https://www.lesjouetsenbois.com/files/catalog/products/documents/gigamic-dorf-romantik-rules-fr-1.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret hébergée par une boutique. Les maximums des cases ne viennent pas du livret."
+	},
+	"remarques": [
+		"Le groupe marque un seul score commun. Il n'y a ni victoire ni défaite : le score fait avancer la campagne.",
+		"Un drapeau dans un territoire encore ouvert ne rapporte rien.",
+		"Pour la fiche de campagne, arrondissez votre score à la rangée inférieure : 128 points se lisent sur la rangée 120.",
+		"Les éléments déverrouillés tiennent en une seule case, pour ne rien dévoiler des boîtes scellées. Leur détail est sur votre carnet."
+	]
+}

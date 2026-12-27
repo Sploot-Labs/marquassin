@@ -1,0 +1,112 @@
+[
+	{
+		"nom": "livret pages 22 et 23 : 72 points en tout. Piste à 0, déduite du total",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"or": 4,
+					"conseillers": 6,
+					"foret": 31,
+					"montagne": 16,
+					"mer": 70,
+					"sieges": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 72
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, deux Temples à égalité en tête, un Temple au départ, aucun Conseiller",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 112,
+					"or": 3,
+					"conseillers": 6,
+					"foret": 40,
+					"montagne": 40,
+					"mer": 11,
+					"sieges": 34,
+					"batiments": 12
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 138,
+					"or": 0,
+					"conseillers": 0,
+					"foret": 70,
+					"montagne": 0,
+					"mer": 7,
+					"sieges": 20,
+					"batiments": 10
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 95,
+					"or": 8,
+					"conseillers": 6,
+					"foret": 23,
+					"montagne": 23,
+					"mer": 23,
+					"sieges": 41,
+					"batiments": 13
+				}
+			}
+		},
+		"totaux": {
+			"A": 206,
+			"B": 165,
+			"C": 196
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, les tuiles Bâtiment tranchent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"or": 2,
+					"conseillers": 6,
+					"foret": 16,
+					"montagne": 31,
+					"mer": 50,
+					"sieges": 18,
+					"batiments": 11
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 120,
+					"or": 5,
+					"conseillers": 0,
+					"foret": 60,
+					"montagne": 3,
+					"mer": 40,
+					"sieges": 5,
+					"batiments": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 173,
+			"B": 173
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

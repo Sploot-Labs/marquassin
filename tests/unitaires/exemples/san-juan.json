@@ -1,0 +1,135 @@
+[
+	{
+		"nom": "livret page 23 : Jean, 34 points hors Palais, saisis ici en une fois (A). Adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 34,
+					"palais": true
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 25,
+					"chapelle": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 29
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "livret pages 22, 27 et 28 : Hôtel de ville (A), Guilde (B), Résidence (C), Cathédrale (D), exemples séparés réunis ici",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 0,
+					"hotel": 9
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 0,
+					"guilde": 5,
+					"types": 3
+				}
+			},
+			"C": {
+				"0": {
+					"batiments": 0,
+					"residence": 2
+				}
+			},
+			"D": {
+				"0": {
+					"batiments": 0,
+					"cathedrale": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": 8,
+			"C": 7,
+			"D": 10
+		},
+		"gagnants": [
+			"D"
+		]
+	},
+	{
+		"nom": "inventé : Arc de Triomphe et Palais, égalité tranchée par les cartes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 20,
+					"chapelle": 3,
+					"arc": 3,
+					"palais": true,
+					"cartes": 2
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 24,
+					"hotel": 8,
+					"reserve": 6,
+					"cartes": 5
+				}
+			},
+			"C": {
+				"0": {
+					"batiments": 18,
+					"arc": 1,
+					"cartes": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 38,
+			"C": 22
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : l'extension compte dans le Palais, arrondi vers le bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 17,
+					"reserve": 5,
+					"residence": 3,
+					"cathedrale": 2,
+					"palais": true
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 21,
+					"guilde": 6,
+					"types": 4,
+					"residence": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 35
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

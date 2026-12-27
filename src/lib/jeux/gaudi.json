@@ -1,0 +1,216 @@
+{
+	"format": 1,
+	"id": "gaudi",
+	"version": 1,
+	"nom": "Gaudí",
+	"motsCles": [
+		"gaudi",
+		"gaudí",
+		"trencadís",
+		"mosaïque",
+		"barcelone",
+		"architecte",
+		"sagrada familia",
+		"dani garcia",
+		"edu valls",
+		"devir",
+		"iello"
+	],
+	"symbole": "losange",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pilier le plus avancé",
+			"valeur": {
+				"max": [
+					"nature",
+					"catalogne",
+					"religion"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "nature",
+			"libelle": "Nature",
+			"aide": "Position finale de votre marqueur Nature",
+			"section": "Piliers",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "catalogne",
+			"libelle": "Catalogne",
+			"aide": "Position finale de votre marqueur Catalogne, effets de Cheminée appliqués",
+			"section": "Piliers",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "religion",
+			"libelle": "Religion",
+			"aide": "Position finale de votre marqueur Religion, après avoir compté toute votre colonne Religion",
+			"section": "Piliers",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "groupe2",
+			"libelle": "Deuxième plus grand groupe",
+			"aide": "Nombre de tuiles de votre deuxième plus grand groupe d'une seule couleur. À égalité de taille, un groupe est premier et l'autre deuxième",
+			"section": "Trencadís",
+			"type": "nombre",
+			"min": 0,
+			"max": 48
+		},
+		{
+			"id": "groupe3",
+			"libelle": "Troisième plus grand groupe",
+			"aide": "Nombre de tuiles de votre troisième plus grand groupe d'une seule couleur, 0 si vous n'en avez pas",
+			"section": "Trencadís",
+			"type": "nombre",
+			"min": 0,
+			"max": 32
+		},
+		{
+			"id": "expert",
+			"libelle": "Règles de la partie",
+			"aide": "Laissez vide pour les règles standard. « Expert » choisi par une seule personne vaut pour toute la table",
+			"section": "Variante",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Standard"
+				},
+				{
+					"valeur": 1,
+					"libelle": "Expert"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-choix",
+			"libelle": "Choix Expert",
+			"valeur": {
+				"siVide": [
+					"expert",
+					0
+				]
+			}
+		},
+		{
+			"id": "interne-expert",
+			"libelle": "Règles Expert à la table",
+			"valeur": {
+				"max": [
+					"interne-choix",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "interne-choix"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-piliers",
+			"libelle": "Points des deux Piliers les plus bas",
+			"valeur": {
+				"somme": [
+					{
+						"difference": [
+							{
+								"somme": [
+									"nature",
+									"catalogne",
+									"religion"
+								]
+							},
+							{
+								"max": [
+									"nature",
+									"catalogne",
+									"religion"
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							"interne-expert",
+							{
+								"min": [
+									"nature",
+									"catalogne",
+									"religion"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-trencadis",
+			"libelle": "Points des groupes de Trencadís",
+			"valeur": {
+				"somme": [
+					"groupe2",
+					"groupe3",
+					{
+						"produit": [
+							"interne-expert",
+							{
+								"min": [
+									"groupe2",
+									"groupe3"
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-piliers",
+			"points-trencadis"
+		]
+	},
+	"source": {
+		"titre": "Règle Gaudí, Devir, 2026, livret anglais",
+		"url": "https://devirinvestments.s3.eu-west-1.amazonaws.com/media/8436625614421-Rules-EN-1.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 15 et 16, règles Expert page 18. Livret français d'IELLO non trouvé : les termes français sont à vérifier. Plafonds choisis larges."
+	},
+	"remarques": [
+		"Votre Pilier le plus avancé ne rapporte rien : seuls les deux autres comptent.",
+		"Avant de saisir, comptez votre colonne Religion, puis appliquez si vous le voulez l'effet de fin de partie de votre Cheminée Catalogne (deuxième étape) : 3 points passent d'un Pilier à un autre.",
+		"Règles Expert : le Pilier le plus bas et le troisième groupe comptent double.",
+		"Égalité : le Pilier le plus avancé départage, puis la victoire est partagée.",
+		"En solo, le score de Gaudí n'est pas calculé."
+	]
+}

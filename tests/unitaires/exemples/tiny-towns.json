@@ -1,0 +1,120 @@
+[
+	{
+		"nom": "exemple du livret, une seule ville, sans monument",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chaumieres-nourries": 4,
+					"gris": 5,
+					"orange": 4,
+					"vert": 9,
+					"jaune": 3,
+					"noir": -3,
+					"monument": 0,
+					"vides": 2,
+					"chaumieres-total": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 28
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité tranchée par les tours de maître bâtisseur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chaumieres-nourries": 5,
+					"gris": 0,
+					"orange": 0,
+					"vert": 5,
+					"jaune": 0,
+					"noir": 0,
+					"monument": 0,
+					"vides": 0,
+					"tours-batisseur": 6
+				}
+			},
+			"B": {
+				"0": {
+					"chaumieres-nourries": 5,
+					"gris": 0,
+					"orange": 0,
+					"vert": 9,
+					"jaune": 0,
+					"noir": 0,
+					"monument": 0,
+					"vides": 4,
+					"tours-batisseur": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité tranchée par les chaumières et score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chaumieres-nourries": 3,
+					"gris": 0,
+					"orange": 0,
+					"vert": 0,
+					"jaune": 0,
+					"noir": 0,
+					"monument": 4,
+					"vides": 2,
+					"tours-batisseur": 4,
+					"chaumieres-total": 3
+				}
+			},
+			"B": {
+				"0": {
+					"chaumieres-nourries": 2,
+					"gris": 7,
+					"orange": 0,
+					"vert": 0,
+					"jaune": 0,
+					"noir": 0,
+					"monument": 0,
+					"vides": 2,
+					"tours-batisseur": 4,
+					"chaumieres-total": 4
+				}
+			},
+			"C": {
+				"0": {
+					"chaumieres-nourries": 0,
+					"gris": 0,
+					"orange": 0,
+					"vert": -3,
+					"jaune": 0,
+					"noir": -2,
+					"monument": 0,
+					"vides": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 11,
+			"C": -11
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

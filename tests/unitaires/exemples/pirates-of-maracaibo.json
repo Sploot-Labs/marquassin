@@ -1,0 +1,151 @@
+[
+	{
+		"nom": "inventé : partie complète, avec 6 quêtes réussies",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 96,
+					"rivieres": 4,
+					"doublons": 23,
+					"cartes": 28,
+					"parchemins": 9,
+					"residences": 44,
+					"or": 5,
+					"ile-or": 3,
+					"emeraudes": 2,
+					"ile-emeraudes": 4,
+					"perles": 3,
+					"ile-perles": 2,
+					"enterres": 6,
+					"quetes": 31,
+					"six-quetes": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 110,
+					"rivieres": 2,
+					"doublons": 9,
+					"cartes": 22,
+					"parchemins": 0,
+					"residences": 24,
+					"or": 1,
+					"ile-or": 3,
+					"emeraudes": 4,
+					"ile-emeraudes": 4,
+					"perles": 0,
+					"ile-perles": 2,
+					"enterres": 3,
+					"quetes": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 279,
+			"B": 204
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux trésors enterrés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"rivieres": 1,
+					"doublons": 4,
+					"cartes": 10,
+					"parchemins": 0,
+					"residences": 0,
+					"or": 2,
+					"ile-or": 2,
+					"emeraudes": 0,
+					"ile-emeraudes": 5,
+					"perles": 0,
+					"ile-perles": 5,
+					"enterres": 1,
+					"quetes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 96,
+					"rivieres": 1,
+					"doublons": 5,
+					"cartes": 10,
+					"parchemins": 1,
+					"residences": 0,
+					"or": 2,
+					"ile-or": 2,
+					"emeraudes": 0,
+					"ile-emeraudes": 5,
+					"perles": 0,
+					"ile-perles": 5,
+					"enterres": 2,
+					"quetes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 120,
+			"B": 120
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : quêtes négatives du module Chasseurs de quêtes, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"rivieres": 0,
+					"doublons": 0,
+					"cartes": 0,
+					"parchemins": 0,
+					"residences": 0,
+					"or": 1,
+					"ile-or": 5,
+					"emeraudes": 0,
+					"ile-emeraudes": 5,
+					"perles": 0,
+					"ile-perles": 5,
+					"enterres": 0,
+					"quetes": -5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 75,
+					"rivieres": 0,
+					"doublons": 25,
+					"cartes": 0,
+					"parchemins": 0,
+					"residences": 0,
+					"or": 0,
+					"ile-or": 5,
+					"emeraudes": 0,
+					"ile-emeraudes": 5,
+					"perles": 0,
+					"ile-perles": 5,
+					"enterres": 0,
+					"quetes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

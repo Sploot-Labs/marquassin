@@ -1,0 +1,116 @@
+{
+	"format": 1,
+	"id": "canvas",
+	"version": 1,
+	"nom": "Canvas",
+	"motsCles": [
+		"peinture",
+		"tableau",
+		"cartes transparentes",
+		"rubans",
+		"road to infamy",
+		"r2i"
+	],
+	"symbole": "pinceau",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Jetons inspiration",
+			"valeur": "jetons",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "rouges",
+			"libelle": "Rubans rouges",
+			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans rouges. Sans ruban : 0",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "verts",
+			"libelle": "Rubans verts",
+			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans verts. Sans ruban : 0",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "bleus",
+			"libelle": "Rubans bleus",
+			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans bleus. Sans ruban : 0",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "violets",
+			"libelle": "Rubans violets",
+			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans violets. Sans ruban : 0",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "bonus",
+			"libelle": "Rubans bonus",
+			"unite": "un ruban bonus",
+			"aide": "Nombre de rubans gris : 2 points chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons inspiration restants",
+			"unite": "un jeton inspiration",
+			"aide": "Ne rapportent rien, servent seulement à départager une égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-bonus",
+			"libelle": "Points des rubans bonus",
+			"valeur": {
+				"produit": [
+					"bonus",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"rouges",
+			"verts",
+			"bleus",
+			"violets",
+			"points-bonus"
+		]
+	},
+	"source": {
+		"titre": "Règle française de Canvas, Road To Infamy Games",
+		"url": "https://cdn.1j1ju.com/medias/39/a6/23-canvas-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Traduction française sans mise en page d'éditeur, comparée au livret anglais de 2020 : même décompte, même exemple. Les barèmes des douze cartes de score n'y figurent pas tous, les points se lisent donc sur les cartes."
+	},
+	"remarques": [
+		"Les quatre cartes de score changent à chaque partie : lisez sur chacune les points de votre nombre de rubans.",
+		"Avec deux ou trois cartes de score seulement, mettez 0 pour chaque couleur absente.",
+		"Égalité : le plus de jetons inspiration l'emporte, puis une personne neutre juge les tableaux.",
+		"En solo, le livret anglais classe le score par paliers : 25, 30, 35 et 40 points."
+	]
+}

@@ -1,0 +1,179 @@
+[
+	{
+		"nom": "inventé : partie complète, sans les cases de départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 58,
+					"action": 42,
+					"empereur": 30,
+					"fleuve": 8,
+					"centre": 1,
+					"cercle": 4,
+					"raccords": 5,
+					"restes": 3,
+					"sommet": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 64,
+					"action": 35,
+					"empereur": 12,
+					"fleuve": 10,
+					"centre": 2,
+					"cercle": 0,
+					"raccords": 2,
+					"restes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 176,
+			"B": 144
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux feuilles de thé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"action": 20,
+					"empereur": 12,
+					"fleuve": 5,
+					"centre": 1,
+					"cercle": 2,
+					"raccords": 3,
+					"restes": 2,
+					"feuilles": 7,
+					"fermentees": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 62,
+					"action": 20,
+					"empereur": 12,
+					"fleuve": 5,
+					"centre": 1,
+					"cercle": 0,
+					"raccords": 3,
+					"restes": 2,
+					"feuilles": 5,
+					"fermentees": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"action": 18,
+					"empereur": 0,
+					"fleuve": 2,
+					"centre": 0,
+					"cercle": 3,
+					"raccords": 1,
+					"restes": 0,
+					"feuilles": 9,
+					"fermentees": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 115,
+			"B": 115,
+			"C": 64
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux feuilles fermentées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"action": 20,
+					"empereur": 12,
+					"fleuve": 5,
+					"centre": 1,
+					"cercle": 2,
+					"raccords": 3,
+					"restes": 2,
+					"feuilles": 5,
+					"fermentees": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 62,
+					"action": 20,
+					"empereur": 12,
+					"fleuve": 5,
+					"centre": 1,
+					"cercle": 0,
+					"raccords": 3,
+					"restes": 2,
+					"feuilles": 5,
+					"fermentees": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 115,
+			"B": 115
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : plus de 7 raccords, égalité complète et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"action": 0,
+					"empereur": 0,
+					"fleuve": 0,
+					"centre": 0,
+					"cercle": 0,
+					"raccords": 9,
+					"restes": 0,
+					"feuilles": 4,
+					"fermentees": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 46,
+					"action": 0,
+					"empereur": 0,
+					"fleuve": 0,
+					"centre": 0,
+					"cercle": 0,
+					"raccords": 6,
+					"restes": 0,
+					"feuilles": 4,
+					"fermentees": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 62
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

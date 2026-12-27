@@ -1,0 +1,226 @@
+{
+	"format": 1,
+	"id": "puerto-rico-1897",
+	"version": 1,
+	"nom": "Puerto Rico 1897",
+	"motsCles": [
+		"alea",
+		"ravensburger",
+		"andreas seyfarth",
+		"porto rico",
+		"plantations",
+		"bâtiments",
+		"marchandises"
+	],
+	"symbole": "tonneau",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces et marchandises",
+			"valeur": "reserve",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "jetons",
+			"libelle": "Jetons de victoire",
+			"aide": "Valeur totale des jetons, avec les points notés sur papier quand la réserve est vide",
+			"type": "nombre",
+			"min": 0,
+			"max": 250
+		},
+		{
+			"id": "batiments",
+			"libelle": "Points des bâtiments",
+			"aide": "Le nombre en haut à droite de chaque bâtiment, occupé ou non. Un grand bâtiment vaut 4, sans son bonus",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "petites-productions",
+			"libelle": "Caserne : petits bâtiments de production",
+			"unite": "un petit bâtiment de production",
+			"aide": "Seulement si votre caserne de pompiers est occupée : 1 point chacun (petit entrepôt à fruits, petite sucrerie)",
+			"section": "Grands bâtiments occupés",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "grandes-productions",
+			"libelle": "Caserne : grands bâtiments de production",
+			"unite": "un grand bâtiment de production",
+			"aide": "Seulement si votre caserne de pompiers est occupée : 2 points chacun (grand entrepôt à fruits, grande sucrerie, tabac, café)",
+			"section": "Grands bâtiments occupés",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "terrains",
+			"libelle": "Résidence : cases de campagne remplies",
+			"unite": "une case remplie",
+			"aide": "Seulement si votre résidence est occupée. 4 points jusqu'à 9 cases, puis 5, 6 et 7 points pour 10, 11 et 12 cases",
+			"section": "Grands bâtiments occupés",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "ouvriers",
+			"libelle": "Forteresse : ouvriers",
+			"aide": "Seulement si votre forteresse est occupée : tous vos ouvriers, portrait compris. 1 point par lot de 3",
+			"section": "Grands bâtiments occupés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "douane",
+			"libelle": "Douane occupée",
+			"aide": "1 point par lot de 4 points en jetons, calculé d'après la première case",
+			"section": "Grands bâtiments occupés",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Non"
+				},
+				{
+					"valeur": 1,
+					"libelle": "Oui"
+				}
+			]
+		},
+		{
+			"id": "commerces",
+			"libelle": "Hôtel de ville : bâtiments commerciaux",
+			"unite": "un bâtiment commercial",
+			"aide": "Seulement si votre hôtel de ville est occupé : 1 point chacun, petits et grands, occupés ou non, hôtel de ville compris",
+			"section": "Grands bâtiments occupés",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "reserve",
+			"libelle": "Pièces et marchandises",
+			"aide": "Pièces et tonneaux restants, 1 chacun. Ne rapporte pas de points, sert à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-caserne",
+			"libelle": "Bonus de la caserne",
+			"valeur": {
+				"somme": [
+					"petites-productions",
+					{
+						"produit": [
+							2,
+							"grandes-productions"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-residence",
+			"libelle": "Bonus de la résidence",
+			"valeur": {
+				"paliers": {
+					"valeur": "terrains",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							4
+						],
+						[
+							10,
+							5
+						],
+						[
+							11,
+							6
+						],
+						[
+							12,
+							7
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-forteresse",
+			"libelle": "Bonus de la forteresse",
+			"valeur": {
+				"quotient": [
+					"ouvriers",
+					3
+				]
+			}
+		},
+		{
+			"id": "interne-douane",
+			"libelle": "Bonus de la douane",
+			"valeur": {
+				"produit": [
+					"douane",
+					{
+						"quotient": [
+							"jetons",
+							4
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"jetons",
+			"batiments",
+			"interne-caserne",
+			"interne-residence",
+			"interne-forteresse",
+			"interne-douane",
+			"commerces"
+		]
+	},
+	"source": {
+		"titre": "Puerto Rico 1897, livret anglais, alea / Ravensburger",
+		"url": "https://funmill.ru/images/rules/02602.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret anglais hébergée par une boutique. Le livret français n'a pas pu être ouvert : les noms français des bâtiments sont traduits par nos soins. Jeu de base seulement, sans les extensions de la boîte."
+	},
+	"remarques": [
+		"Un grand bâtiment inoccupé garde ses 4 points mais ne donne pas de bonus : laissez sa case vide.",
+		"Égalité : le plus de pièces et de marchandises l'emporte, chacune comptant pour 1.",
+		"Les extensions fournies dans la boîte ne sont pas comptées."
+	]
+}

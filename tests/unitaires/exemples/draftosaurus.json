@@ -1,0 +1,97 @@
+[
+	{
+		"nom": "zoo dessiné dans le livret pour A (total imprimé 30, somme réelle 31), zoo inventé pour B",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"foret": 3,
+					"plaine": 4,
+					"prairie": 1,
+					"trio": true,
+					"riviere": 0,
+					"enclos-trex": 1
+				}
+			},
+			"B": {
+				"0": {
+					"foret": 2,
+					"plaine": 3,
+					"roi": true,
+					"solitaire": true,
+					"riviere": 3,
+					"enclos-trex": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 31,
+			"B": 27
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "face hiver, pyramide pleine et partielle",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bois": 3,
+					"pont": 1,
+					"pyramide": 6,
+					"vue": 2,
+					"riviere": 0,
+					"enclos-trex": 2
+				}
+			},
+			"B": {
+				"0": {
+					"bois": 6,
+					"pont": 0,
+					"pyramide": 4,
+					"vue": 0,
+					"riviere": 2,
+					"enclos-trex": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 41,
+			"B": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée au nombre de T. rex",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"plaine": 4,
+					"riviere": 2,
+					"enclos-trex": 1,
+					"trex": 2
+				}
+			},
+			"B": {
+				"0": {
+					"foret": 4,
+					"riviere": 0,
+					"enclos-trex": 1,
+					"trex": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 13
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

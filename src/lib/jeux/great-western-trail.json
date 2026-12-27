@@ -1,0 +1,164 @@
+{
+	"format": 1,
+	"id": "great-western-trail",
+	"version": 1,
+	"nom": "Great Western Trail (première édition)",
+	"motsCles": [
+		"great western",
+		"gwt",
+		"vaches",
+		"bétail",
+		"kansas city",
+		"cowboy",
+		"pfister",
+		"gigamic"
+	],
+	"symbole": "boeuf",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "dollars",
+			"libelle": "Argent restant",
+			"aide": "Nombre de dollars : 1 point par tranche complète de 5",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments",
+			"aide": "Points inscrits sur vos tuiles Bâtiment posées sur le plateau de jeu",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "villes",
+			"libelle": "Villes",
+			"aide": "Points débloqués par vos disques sur les villes, moins les points négatifs",
+			"type": "nombre",
+			"min": -60,
+			"max": 150
+		},
+		{
+			"id": "gares",
+			"libelle": "Gares",
+			"aide": "Points inscrits à côté des gares où vous avez un disque",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "dangers",
+			"libelle": "Tuiles Danger",
+			"aide": "Somme des points de vos tuiles Danger",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "betail",
+			"libelle": "Cartes Bétail",
+			"aide": "Points de toutes vos cartes : main, pioche et défausse",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Cartes Objectif",
+			"aide": "Points des cartes remplies, moins les points négatifs des autres cartes de votre zone",
+			"type": "nombre",
+			"min": -60,
+			"max": 100
+		},
+		{
+			"id": "chefs",
+			"libelle": "Chefs de gare",
+			"aide": "Points de vos tuiles Chef de gare : 1 par travailleur, ou 3 par paire indiquée sur la tuile",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "travailleurs",
+			"libelle": "Travailleurs des colonnes 5 et 6",
+			"unite": "un travailleur",
+			"aide": "Nombre de travailleurs dans ces deux colonnes de votre plateau : 4 points chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "disque",
+			"libelle": "Emplacement à 3 points libéré",
+			"aide": "À cocher si vous avez retiré le disque placé sous le 3, sur votre plateau individuel",
+			"facultatif": true,
+			"type": "case",
+			"points": 3
+		},
+		{
+			"id": "jeton",
+			"libelle": "Jeton Marché de l'emploi",
+			"aide": "Pour la personne qui a déclenché la fin de la partie : 2 points",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"dollars",
+					5
+				]
+			}
+		},
+		{
+			"id": "points-travailleurs",
+			"libelle": "Points des travailleurs",
+			"valeur": {
+				"produit": [
+					"travailleurs",
+					4
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-argent",
+			"batiments",
+			"villes",
+			"gares",
+			"dangers",
+			"betail",
+			"objectifs",
+			"chefs",
+			"points-travailleurs",
+			"disque",
+			"jeton"
+		]
+	},
+	"source": {
+		"titre": "Great Western, livret de règles français, Gigamic et eggertspiele (12-2016)",
+		"url": "https://cdn.1j1ju.com/medias/59/0b/4d-great-western-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu. Jeu de base de la première édition, vendu en français sous le titre Great Western. Les extensions ne sont pas comptées. Le livret ne chiffre aucun décompte complet."
+	},
+	"remarques": [
+		"Avant de compter, sortez les cartes Objectif encore dans votre troupeau : pour chacune, choisissez de la retirer du jeu ou de l'ajouter à votre zone.",
+		"Égalité : la victoire est partagée."
+	]
+}

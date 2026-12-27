@@ -1,0 +1,96 @@
+{
+	"format": 1,
+	"id": "kanagawa",
+	"version": 1,
+	"nom": "Kanagawa",
+	"motsCles": [
+		"iello",
+		"estampe",
+		"peinture",
+		"japon",
+		"hokusai",
+		"cathala",
+		"chevallier",
+		"cartes"
+	],
+	"symbole": "pinceau",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "estampe",
+			"libelle": "Cartes de l'Estampe",
+			"aide": "1 point par carte, tuile Départ comprise",
+			"type": "nombre",
+			"min": 1,
+			"max": 40
+		},
+		{
+			"id": "saisons",
+			"libelle": "Plus grande suite de Saisons",
+			"aide": "1 point par carte de la suite, tuile Départ comprise. Placez d'abord vos jetons Orage.",
+			"type": "nombre",
+			"min": 1,
+			"max": 40
+		},
+		{
+			"id": "harmonie-estampe",
+			"libelle": "Harmonie sur l'Estampe",
+			"aide": "1 point par symbole, moins 1 par symbole barré",
+			"type": "nombre",
+			"min": -40,
+			"max": 40
+		},
+		{
+			"id": "harmonie-atelier",
+			"libelle": "Harmonie dans l'Atelier",
+			"aide": "1 point par symbole, moins 1 par symbole barré",
+			"type": "nombre",
+			"min": -40,
+			"max": 40
+		},
+		{
+			"id": "diplomes",
+			"libelle": "Diplômes",
+			"aide": "Total des points indiqués sur vos tuiles Diplôme",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "grand-maitre",
+			"libelle": "Pion Grand Maître",
+			"aide": "2 points pour qui détient le pion à la fin",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		}
+	],
+	"score": {
+		"somme": [
+			"estampe",
+			"saisons",
+			"harmonie-estampe",
+			"harmonie-atelier",
+			"diplomes",
+			"grand-maitre"
+		]
+	},
+	"source": {
+		"titre": "Règle de Kanagawa, IELLO, 2016",
+		"url": "https://cdn.1j1ju.com/medias/2b/80/c9-kanagawa-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français, copie hébergée par 1jour-1jeu. Les valeurs maximales des cases sont larges : le livret n'en donne pas. L'extension Yokai n'est pas prise en compte."
+	},
+	"remarques": [
+		"Égalité : la victoire est partagée.",
+		"Avant le décompte, chaque jeton Orage se pose sur une carte de l'Estampe et lui donne la Saison de votre choix."
+	]
+}

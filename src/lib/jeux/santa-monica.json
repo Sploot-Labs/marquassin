@@ -1,0 +1,148 @@
+{
+	"format": 1,
+	"id": "santa-monica",
+	"version": 1,
+	"nom": "Santa Monica",
+	"motsCles": [
+		"plage",
+		"rue",
+		"bord de mer",
+		"californie",
+		"cartes",
+		"touristes",
+		"vip",
+		"josh wood",
+		"aeg",
+		"alderac"
+	],
+	"symbole": "vague",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Dollars de sable restants",
+			"valeur": "dollars",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Plus longue chaîne",
+			"valeur": "chaine",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "cercles",
+			"libelle": "Cercles d'activité",
+			"aide": "Points des cercles qui contiennent exactement les personnes demandées",
+			"section": "Ville",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "vip",
+			"libelle": "Empreintes des VIP",
+			"aide": "Selon votre tuile de départ : points pour chaque symbole demandé sur les cartes visitées",
+			"section": "Ville",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "plage",
+			"libelle": "Cartes Plage",
+			"aide": "Rangée du haut : voisinages, chaînes et dollars de sable, sans les cercles",
+			"section": "Ville",
+			"type": "nombre",
+			"min": -50,
+			"max": 150
+		},
+		{
+			"id": "rue",
+			"libelle": "Cartes Rue",
+			"aide": "Rangée du bas : voisinages, chaînes et dollars de sable, sans les cercles",
+			"section": "Ville",
+			"type": "nombre",
+			"min": -50,
+			"max": 150
+		},
+		{
+			"id": "objectif-1",
+			"libelle": "Objectif 1 : vagues",
+			"aide": "Première ligne de la tuile : points de vos groupes de vagues",
+			"section": "Tuile Objectif",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "objectif-2",
+			"libelle": "Objectif 2 : chaînes ou paires",
+			"aide": "Deuxième ligne de la tuile : chaînes de symboles, ou paires plage et rue",
+			"section": "Tuile Objectif",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "objectif-3",
+			"libelle": "Objectif 3 : personnes non placées",
+			"aide": "Troisième ligne de la tuile, souvent négative. Tuile orange : cercles remplis moins le malus",
+			"section": "Tuile Objectif",
+			"type": "nombre",
+			"min": -50,
+			"max": 50
+		},
+		{
+			"id": "dollars",
+			"libelle": "Dollars de sable restants",
+			"aide": "Leur nombre, pour départager. Ne rapporte pas de points ici",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "chaine",
+			"libelle": "Plus longue chaîne",
+			"aide": "Nombre de symboles, si l'égalité persiste après les dollars de sable",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"score": {
+		"somme": [
+			"cercles",
+			"vip",
+			"plage",
+			"rue",
+			"objectif-1",
+			"objectif-2",
+			"objectif-3"
+		]
+	},
+	"source": {
+		"titre": "Santa Monica, livret anglais, Alderac Entertainment Group, 2020",
+		"url": "https://www.yucata.de/game-plugins/santamonica/0.8.9/Santa-Monica-Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret hébergée par Yucata. Décompte pages 8 à 11, carnet page 2. Aucune édition française trouvée : les termes sont traduits par nos soins. Les plafonds sont choisis larges."
+	},
+	"remarques": [
+		"Avant de compter, chacun peut déplacer ses touristes et VIP d'une case, et ses habitants de trois cases au plus.",
+		"Tuile bleue : la personne qui a le plus de personnes non placées perd 4 points, la deuxième 2 points. En cas d'égalité pour la première place, chacune perd 4 points et il n'y a pas de deuxième.",
+		"Tuile verte : 1 point de moins par carte qui porte au moins une personne non placée.",
+		"Tuile orange : 1 point par cercle rempli, 1 point de moins par paire de personnes non placées.",
+		"Égalité : le plus de dollars de sable restants, puis la plus longue chaîne de symboles. Ensuite, le livret propose une course : écrire « I WIN » dans le sable."
+	]
+}

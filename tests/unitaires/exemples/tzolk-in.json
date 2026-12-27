@@ -1,0 +1,156 @@
+[
+	{
+		"nom": "exemple du livret, points des temples du dernier Jour de Festin seulement, le reste à zéro",
+		"manches": 1,
+		"saisies": {
+			"Rouge": {
+				"0": {
+					"piste": 18,
+					"mais": 0,
+					"bois": 0,
+					"pierre": 0,
+					"or": 0,
+					"cranes": 0,
+					"monuments": 0
+				}
+			},
+			"Bleu": {
+				"0": {
+					"piste": 15,
+					"mais": 0,
+					"bois": 0,
+					"pierre": 0,
+					"or": 0,
+					"cranes": 0,
+					"monuments": 0
+				}
+			},
+			"Jaune": {
+				"0": {
+					"piste": 7,
+					"mais": 0,
+					"bois": 0,
+					"pierre": 0,
+					"or": 0,
+					"cranes": 0,
+					"monuments": 0
+				}
+			}
+		},
+		"totaux": {
+			"Rouge": 18,
+			"Bleu": 15,
+			"Jaune": 7
+		},
+		"gagnants": [
+			"Rouge"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet avec quarts de point",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 48,
+					"mais": 5,
+					"bois": 2,
+					"pierre": 1,
+					"or": 3,
+					"cranes": 2,
+					"monuments": 21
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 61,
+					"mais": 3,
+					"bois": 0,
+					"pierre": 0,
+					"or": 0,
+					"cranes": 0,
+					"monuments": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 81,
+			"B": 61.75
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : score négatif sur la piste",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": -6,
+					"mais": 2,
+					"bois": 1,
+					"pierre": 0,
+					"or": 0,
+					"cranes": 1,
+					"monuments": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 4,
+					"mais": 0,
+					"bois": 0,
+					"pierre": 2,
+					"or": 0,
+					"cranes": 0,
+					"monuments": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -2,
+			"B": 5.5
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par les ouvriers sur les rouages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"mais": 4,
+					"bois": 0,
+					"pierre": 0,
+					"or": 0,
+					"cranes": 0,
+					"monuments": 12,
+					"ouvriers": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"mais": 0,
+					"bois": 0,
+					"pierre": 0,
+					"or": 0,
+					"cranes": 1,
+					"monuments": 0,
+					"ouvriers": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 53
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

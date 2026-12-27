@@ -1,0 +1,196 @@
+{
+	"format": 1,
+	"id": "pillards-de-scythie",
+	"version": 1,
+	"nom": "Pillards de Scythie",
+	"motsCles": [
+		"raiders of scythia",
+		"scythes",
+		"garphill",
+		"pixie games",
+		"shem phillips",
+		"raid",
+		"aigle",
+		"cheval"
+	],
+	"symbole": "epee",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Quêtes, équipage et animaux",
+			"valeur": "interne-cartes",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Argent, provisions et kumis",
+			"valeur": "interne-reserve",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de victoire",
+			"aide": "Points marqués pendant la partie, avant le décompte final. Ajoutez 50 si votre marqueur est redressé, 100 s'il a fait deux tours",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "equipage",
+			"libelle": "Équipage",
+			"aide": "Points indiqués en bas à gauche de certaines cartes recrutées",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "animaux",
+			"libelle": "Animaux",
+			"aide": "Points indiqués en haut de certaines cartes, chevaux et aigles",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "quetes",
+			"libelle": "Quêtes",
+			"aide": "Total des points de vos quêtes accomplies",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "or",
+			"libelle": "Or",
+			"unite": "un or",
+			"aide": "2 points chacun",
+			"section": "Butin restant",
+			"type": "compteur",
+			"min": 0,
+			"max": 14
+		},
+		{
+			"id": "equipement",
+			"libelle": "Équipement",
+			"unite": "un équipement",
+			"aide": "1 point chacun",
+			"section": "Butin restant",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "chariots",
+			"libelle": "Chariots",
+			"unite": "un chariot",
+			"aide": "1 point chacun",
+			"section": "Butin restant",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "betail",
+			"libelle": "Bétail",
+			"unite": "un bétail",
+			"aide": "1 point pour 2, un bétail seul ne rapporte rien",
+			"section": "Butin restant",
+			"type": "compteur",
+			"min": 0,
+			"max": 26
+		},
+		{
+			"id": "cartes",
+			"libelle": "Nombre de quêtes, d'équipiers et d'animaux",
+			"aide": "Comptez les cartes, pas leurs points. À remplir seulement en cas d'égalité",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 41
+		},
+		{
+			"id": "reserve",
+			"libelle": "Argent, provisions et kumis",
+			"aide": "Total des trois. À remplir seulement si l'égalité persiste",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-or",
+			"libelle": "Points de l'or",
+			"valeur": {
+				"produit": [
+					2,
+					"or"
+				]
+			}
+		},
+		{
+			"id": "interne-betail",
+			"libelle": "Points du bétail",
+			"valeur": {
+				"quotient": [
+					"betail",
+					2
+				]
+			}
+		},
+		{
+			"id": "interne-cartes",
+			"libelle": "Départage aux cartes",
+			"valeur": {
+				"siVide": [
+					"cartes",
+					0
+				]
+			}
+		},
+		{
+			"id": "interne-reserve",
+			"libelle": "Départage à la réserve",
+			"valeur": {
+				"siVide": [
+					"reserve",
+					0
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"equipage",
+			"animaux",
+			"quetes",
+			"interne-or",
+			"equipement",
+			"chariots",
+			"interne-betail"
+		]
+	},
+	"source": {
+		"titre": "Livret anglais Raiders of Scythia, Garphill Games (2020)",
+		"url": "https://www.garphill.com/cdn/shop/files/RaidersofScythiaRulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret français de Pixie Games n'a pas été trouvé : les termes sont traduits de l'anglais et peuvent différer de votre boîte."
+	},
+	"remarques": [
+		"Égalité : le plus de quêtes, d'équipiers et d'animaux réunis, puis le plus d'argent, de provisions et de kumis réunis. Ensuite, la victoire est partagée.",
+		"En solo, ajoutez le chef adverse comme deuxième participant. À la fin, il ne marque que ses quêtes et ses chevaux restants : mettez 0 ailleurs, sauf sur la piste.",
+		"Les extensions ne sont pas prises en compte."
+	]
+}

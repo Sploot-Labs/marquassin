@@ -1,0 +1,133 @@
+{
+	"format": 1,
+	"id": "tres-fute-a-la-puissance-trois",
+	"version": 1,
+	"nom": "Très futé à la puissance trois",
+	"motsCles": [
+		"dés",
+		"hyper futé",
+		"clever cubed",
+		"clever hoch drei",
+		"très futé 3",
+		"schmidt",
+		"wolfgang warsch",
+		"roll and write",
+		"renard"
+	],
+	"symbole": "de",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Meilleure zone de couleur",
+			"valeur": {
+				"max": [
+					"jaune",
+					"turquoise",
+					"bleu",
+					"brun",
+					"rose"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "jaune",
+			"libelle": "Zone jaune",
+			"aide": "Pour chacune des 3 lignes, étoile qui correspond au nombre de croix, puis faites la somme",
+			"type": "nombre",
+			"min": 0,
+			"max": 126
+		},
+		{
+			"id": "turquoise",
+			"libelle": "Zone turquoise",
+			"aide": "Pour chacune des 5 lignes, étoile qui correspond au nombre de croix, puis faites la somme",
+			"type": "nombre",
+			"min": 0,
+			"max": 105
+		},
+		{
+			"id": "bleu",
+			"libelle": "Zone bleue",
+			"aide": "Étoiles au-dessus de vos deux cases extrêmes, plus 4 points par nombre inscrit de 4 ou moins, ou de 10 ou plus",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "brun",
+			"libelle": "Zone brune",
+			"aide": "Étoile qui correspond à votre nombre de croix",
+			"type": "nombre",
+			"min": 0,
+			"max": 90
+		},
+		{
+			"id": "rose",
+			"libelle": "Zone rose",
+			"aide": "Somme des nombres inscrits",
+			"type": "nombre",
+			"min": 0,
+			"max": 129
+		},
+		{
+			"id": "renards",
+			"libelle": "Renards",
+			"unite": "un renard",
+			"aide": "Chacun rapporte autant que votre zone la plus faible, c'est calculé pour vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-renards",
+			"libelle": "Points des renards",
+			"valeur": {
+				"produit": [
+					"renards",
+					{
+						"min": [
+							"jaune",
+							"turquoise",
+							"bleu",
+							"brun",
+							"rose"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"jaune",
+			"turquoise",
+			"bleu",
+			"brun",
+			"rose",
+			"points-renards"
+		]
+	},
+	"source": {
+		"titre": "Hyper futé (Très futé à la puissance trois), règle du jeu, Schmidt Spiele, réf. 88308",
+		"url": "https://www.schmidtspiele.de/files/Retail/300dpi_JPG/88308_Hyper_Fute_FR.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français de l'éditeur. Son exemple donne les cinq zones et les renards, sans total général. Maximums déduits de la feuille de jeu."
+	},
+	"remarques": [
+		"Une zone à 0 point ramène tous les renards à 0.",
+		"La partie dure 4 tours à quatre, 5 à trois, 6 à un ou deux.",
+		"Égalité : la meilleure zone de couleur l'emporte, puis la victoire est partagée."
+	]
+}

@@ -1,0 +1,141 @@
+{
+	"format": 1,
+	"id": "faraway",
+	"version": 1,
+	"nom": "Faraway",
+	"motsCles": [
+		"cartes",
+		"alula",
+		"régions",
+		"sanctuaires",
+		"renommée",
+		"catch up games"
+	],
+	"symbole": "soleil",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Plus petit temps d'exploration",
+			"valeur": "plus-petit-temps",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "region-1",
+			"libelle": "1re Région révélée",
+			"aide": "La dernière posée, tout à droite. Seules comptent les Régions déjà révélées, elle comprise, et vos Sanctuaires",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "region-2",
+			"libelle": "2e Région révélée",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "region-3",
+			"libelle": "3e Région révélée",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "region-4",
+			"libelle": "4e Région révélée",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "region-5",
+			"libelle": "5e Région révélée",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "region-6",
+			"libelle": "6e Région révélée",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "region-7",
+			"libelle": "7e Région révélée",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "region-8",
+			"libelle": "8e Région révélée",
+			"aide": "La première posée, tout à gauche",
+			"section": "Régions, de droite à gauche",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "sanctuaires",
+			"libelle": "Sanctuaires",
+			"aide": "Renommée de tous vos Sanctuaires, une fois les 8 Régions visibles",
+			"section": "Sanctuaires",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "plus-petit-temps",
+			"libelle": "Plus petit temps d'exploration",
+			"aide": "Le plus petit numéro parmi vos 8 Régions. Sert seulement à départager une égalité",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 1,
+			"max": 68
+		}
+	],
+	"score": {
+		"somme": [
+			"region-1",
+			"region-2",
+			"region-3",
+			"region-4",
+			"region-5",
+			"region-6",
+			"region-7",
+			"region-8",
+			"sanctuaires"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Faraway, Catch Up Games, 2023",
+		"url": "https://www.play-in.com/pdf/rules_games/faraway_-_regles_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret hébergée par la boutique Play-in. Le détail des quêtes est sur l'aide de jeu, non consultée. Le nombre de joueurs vient de la fiche d'Esprit Jeu."
+	},
+	"remarques": [
+		"Retournez vos 8 Régions face cachée, puis révélez-les une par une de droite à gauche en comptant chaque quête.",
+		"Une même ressource peut servir à plusieurs quêtes.",
+		"Égalité : la carte au plus petit temps d'exploration l'emporte."
+	]
+}

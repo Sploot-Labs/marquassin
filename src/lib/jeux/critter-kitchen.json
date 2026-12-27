@@ -1,0 +1,168 @@
+{
+	"format": 1,
+	"id": "critter-kitchen",
+	"version": 1,
+	"nom": "Critter Kitchen : Bistrots & Bestiaux",
+	"motsCles": [
+		"critter kitchen",
+		"bistrots et bestiaux",
+		"cuisine",
+		"restaurant",
+		"critique",
+		"étoiles",
+		"chefs",
+		"alex cutler",
+		"peter c. hayward",
+		"cardboard alchemy",
+		"lucky duck games"
+	],
+	"symbole": "pot",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Qualité du menu",
+			"valeur": "qualite",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Piste de priorité",
+			"valeur": "priorite",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "concours",
+			"libelle": "Étoiles de la partie",
+			"aide": "Total de vos jetons Étoile avant le menu du critique : concours culinaires et pouvoirs de cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "soupe",
+			"libelle": "Plus de soupe",
+			"aide": "1 étoile pour la plus grande valeur en soupe et bisque. En cas d'égalité, cochez pour chaque ex aequo",
+			"section": "Menu du critique",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "services",
+			"libelle": "Les 7 services",
+			"aide": "1 étoile si vous servez au moins un ingrédient dans chacun des 7 plats",
+			"section": "Menu du critique",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "plats",
+			"libelle": "Meilleurs plats",
+			"unite": "un plat",
+			"aide": "Nombre de plats où votre qualité est la plus haute, ex aequo compris. Comptez avant l'effet des rumeurs Fanatique",
+			"section": "Menu du critique",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "rumeurs",
+			"libelle": "Rumeurs",
+			"unite": "une étoile",
+			"aide": "Étoiles des cartes Rumeur, même celles que vous ne connaissiez pas. Les rumeurs Fanatique comptent dans la qualité",
+			"section": "Menu du critique",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "bonus",
+			"libelle": "Bonus des cartes",
+			"unite": "une étoile",
+			"aide": "Étoiles des cartes Critique ou Restaurateur qui portent le symbole de bonus",
+			"section": "Menu du critique",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "qualite",
+			"libelle": "Qualité du menu",
+			"aide": "Somme de la qualité des 7 plats, avec les épices, le critique et les rumeurs Fanatique. Notez le total entier, même au-delà de 70",
+			"section": "Menu du critique",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "priorite",
+			"libelle": "Place sur la piste de priorité",
+			"aide": "Seulement si les étoiles et la qualité sont à égalité : 1 pour la toque la plus en avant. Ne rapporte rien",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 5
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-qualite",
+			"libelle": "Étoiles de la qualité",
+			"valeur": {
+				"difference": [
+					{
+						"somme": [
+							{
+								"quotient": [
+									{
+										"somme": [
+											"qualite",
+											6
+										]
+									},
+									7
+								]
+							},
+							"qualite"
+						]
+					},
+					"qualite"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"concours",
+			"soupe",
+			"services",
+			"plats",
+			"rumeurs",
+			"bonus",
+			"points-qualite"
+		]
+	},
+	"source": {
+		"titre": "Critter Kitchen, Rules of Play, Cardboard Alchemy, 2024, livret anglais",
+		"url": "https://cardboardalchemy.com/downloads/CritterKitchen_Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français non trouvé : les termes français viennent du dos de la boîte ou sont traduits par nos soins. Piste de qualité lue sur l'image de la page 18. Les plafonds des cases sont choisis larges."
+	},
+	"remarques": [
+		"Qualité : 1 étoile par ligne de 7 cases entamée, soit 10 étoiles à 70, puis on repart en haut de la piste. À 76, cela fait 11 étoiles.",
+		"Les égalités sont amicales : tous les ex aequo reçoivent les étoiles en entier.",
+		"Égalité au total : la plus haute qualité du menu, puis la toque la plus en avant sur la piste de priorité.",
+		"En solo, ajoutez l'enseigne adverse comme deuxième participant. Il vous faut plus d'étoiles qu'elle : à égalité, vous perdez, quel que soit le départage affiché."
+	]
+}

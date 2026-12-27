@@ -1,0 +1,148 @@
+{
+	"format": 1,
+	"id": "fields-of-green",
+	"version": 1,
+	"nom": "Le temps des moissons",
+	"motsCles": [
+		"fields of green",
+		"temps des moissons",
+		"ferme",
+		"agriculture",
+		"champs",
+		"bétail",
+		"silo",
+		"bagiartakis",
+		"artipia",
+		"matagot"
+	],
+	"symbole": "ble",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cartes Lieu dans la ferme",
+			"valeur": "lieux",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Sous restants",
+			"valeur": "sous",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "cartes",
+			"libelle": "Cartes et jetons PV",
+			"aide": "PV imprimés en bas à droite des cartes de votre ferme, plus vos jetons PV",
+			"section": "Ferme",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "outillages",
+			"libelle": "Outillages",
+			"aide": "PV de vos Outillages de fin de partie, plus 1 par Outillage mis de côté et jamais placé",
+			"section": "Ferme",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "capacites",
+			"libelle": "Capacités de fin de partie",
+			"aide": "Total des PV donnés par les capacités de fin de partie de vos cartes Lieu",
+			"section": "Ferme",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "sous",
+			"libelle": "Sous",
+			"aide": "Nombre de sous qu'il vous reste : 1 point pour 3",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "nourriture",
+			"libelle": "Nourriture",
+			"aide": "Nombre de jetons Nourriture dans vos Silos, comptés ensemble : 1 point pour 2",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "chateaux",
+			"libelle": "Châteaux d'eau vides",
+			"unite": "un Château d'eau vide",
+			"aide": "1 point pour chaque Château d'eau sans aucun jeton Eau",
+			"section": "Ressources restantes",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "lieux",
+			"libelle": "Cartes Lieu",
+			"aide": "Seulement en cas d'égalité : nombre de cartes Lieu dans votre ferme",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-sous",
+			"libelle": "Points des sous",
+			"valeur": {
+				"quotient": [
+					"sous",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-nourriture",
+			"libelle": "Points de la Nourriture",
+			"valeur": {
+				"quotient": [
+					"nourriture",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"cartes",
+			"outillages",
+			"points-sous",
+			"points-nourriture",
+			"chateaux",
+			"capacites"
+		]
+	},
+	"source": {
+		"titre": "Règle Le temps des moissons, Matagot, livret français",
+		"url": "https://cdn.1j1ju.com/medias/17/b9/a1-le-temps-des-moissons-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et exemple page 10. Copie du livret hébergée par 1jour-1jeu. Plafonds choisis larges. Le livret ne dit pas si une Friche compte comme carte Lieu pour le départage."
+	},
+	"remarques": [
+		"La partie se termine après la récolte de la 4e année.",
+		"Égalité : le plus de cartes Lieu dans la ferme, puis le plus de sous. Si l'égalité persiste, la victoire est partagée."
+	]
+}

@@ -1,0 +1,257 @@
+{
+	"format": 1,
+	"id": "biblios",
+	"version": 1,
+	"nom": "Biblios",
+	"motsCles": [
+		"steve finn",
+		"iello",
+		"doctor finn",
+		"moines",
+		"abbé",
+		"monastère",
+		"enchères",
+		"bibliothèque",
+		"manuscrits",
+		"moyen âge"
+	],
+	"symbole": "livre",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Or restant",
+			"valeur": "or",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Catégorie Moines",
+			"valeur": "moines",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "pigments",
+			"libelle": "Pigments",
+			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"section": "Dés remportés",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Non"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				}
+			]
+		},
+		{
+			"id": "livres",
+			"libelle": "Livres sacrés",
+			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"section": "Dés remportés",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Non"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				}
+			]
+		},
+		{
+			"id": "moines",
+			"libelle": "Moines",
+			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"section": "Dés remportés",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Non"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				}
+			]
+		},
+		{
+			"id": "manuscrits",
+			"libelle": "Manuscrits",
+			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"section": "Dés remportés",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Non"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				}
+			]
+		},
+		{
+			"id": "grimoires",
+			"libelle": "Grimoires interdits",
+			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"section": "Dés remportés",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Non"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				}
+			]
+		},
+		{
+			"id": "or",
+			"libelle": "Or restant",
+			"aide": "La valeur totale de vos cartes Or. Ne rapporte rien : elle départage les égalités",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"score": {
+		"somme": [
+			"pigments",
+			"livres",
+			"moines",
+			"manuscrits",
+			"grimoires"
+		]
+	},
+	"source": {
+		"titre": "Biblios, règle du jeu, IELLO, livret français, 2010",
+		"url": "https://www.letempledujeu.fr/IMG/pdf/biblios.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 7. Copie du livret hébergée par une boutique. Le partage de la victoire en dernier recours n'est pas dans le livret."
+	},
+	"remarques": [
+		"Pour chaque catégorie, additionnez les valeurs de vos cartes : le plus haut total remporte le dé. Les chiffres des cartes ne sont pas des points de victoire.",
+		"Égalité dans une catégorie : la carte de cette catégorie dont la lettre est la plus proche de A l'emporte.",
+		"Un dé ne va qu'à une seule personne : vérifiez que chaque catégorie n'est remportée qu'une fois.",
+		"Égalité au total : le plus d'or l'emporte, puis la personne qui a remporté les Moines. Sinon, la victoire est partagée."
+	]
+}

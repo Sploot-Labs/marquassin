@@ -1,0 +1,216 @@
+[
+	{
+		"nom": "livret pages 14 et 15 : A est le joueur orange, B le joueur turquoise. Faveur non précisée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 116,
+					"terreur": 3,
+					"artefacts": 11,
+					"tresor": 1,
+					"art": 1,
+					"armure": 0,
+					"gorm": 0,
+					"buigh": 0,
+					"dearg": 0,
+					"ferme": 0,
+					"mur": 5,
+					"bastion": 0,
+					"propheties": 16
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 101,
+					"terreur": 2,
+					"artefacts": 4,
+					"tresor": 1,
+					"art": 4,
+					"armure": 0,
+					"gorm": 1,
+					"buigh": 1,
+					"dearg": 1,
+					"ferme": 4,
+					"mur": 0,
+					"bastion": 2,
+					"propheties": 26
+				}
+			}
+		},
+		"totaux": {
+			"A": 161,
+			"B": 180
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : plusieurs séries, Terreur au-delà de 6, majorités partagées, score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"terreur": 8,
+					"artefacts": 0,
+					"tresor": 5,
+					"art": 7,
+					"armure": 8,
+					"gorm": 3,
+					"buigh": 2,
+					"dearg": 1,
+					"ferme": 6,
+					"mur": 3,
+					"bastion": 6,
+					"propheties": 0,
+					"faveur": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"terreur": 0,
+					"artefacts": 5,
+					"tresor": 3,
+					"art": 2,
+					"armure": 5,
+					"gorm": 0,
+					"buigh": 2,
+					"dearg": 2,
+					"ferme": 6,
+					"mur": 4,
+					"bastion": 1,
+					"propheties": 10,
+					"faveur": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"terreur": 1,
+					"artefacts": 0,
+					"tresor": 0,
+					"art": 0,
+					"armure": 0,
+					"gorm": 0,
+					"buigh": 0,
+					"dearg": 0,
+					"ferme": 0,
+					"mur": 0,
+					"bastion": 0,
+					"propheties": 0,
+					"faveur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 173,
+			"B": 158,
+			"C": -1
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à la Faveur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"terreur": 0,
+					"artefacts": 0,
+					"tresor": 0,
+					"art": 0,
+					"armure": 0,
+					"gorm": 0,
+					"buigh": 0,
+					"dearg": 0,
+					"ferme": 0,
+					"mur": 0,
+					"bastion": 0,
+					"propheties": 0,
+					"faveur": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"terreur": 0,
+					"artefacts": 10,
+					"tresor": 0,
+					"art": 0,
+					"armure": 0,
+					"gorm": 0,
+					"buigh": 0,
+					"dearg": 0,
+					"ferme": 0,
+					"mur": 0,
+					"bastion": 0,
+					"propheties": 0,
+					"faveur": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité qui persiste, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"terreur": 0,
+					"artefacts": 0,
+					"tresor": 0,
+					"art": 0,
+					"armure": 0,
+					"gorm": 0,
+					"buigh": 0,
+					"dearg": 0,
+					"ferme": 1,
+					"mur": 0,
+					"bastion": 0,
+					"propheties": 0,
+					"faveur": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"terreur": 0,
+					"artefacts": 0,
+					"tresor": 0,
+					"art": 0,
+					"armure": 0,
+					"gorm": 0,
+					"buigh": 0,
+					"dearg": 0,
+					"ferme": 1,
+					"mur": 0,
+					"bastion": 0,
+					"propheties": 0,
+					"faveur": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

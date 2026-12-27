@@ -1,0 +1,372 @@
+{
+	"format": 1,
+	"id": "funfair",
+	"version": 1,
+	"nom": "Funfair",
+	"motsCles": [
+		"funfair",
+		"unfair",
+		"fete foraine",
+		"parc d'attractions",
+		"manege",
+		"grand huit",
+		"joel finch",
+		"mr cuddington",
+		"good games publishing",
+		"lucky duck games"
+	],
+	"symbole": "ticket",
+	"ambiance": "fete",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Étoiles du parc",
+			"valeur": "etoiles",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Objectifs réussis",
+			"valeur": "nombre-objectifs",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Pièces",
+			"valeur": "pieces",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "attraction-1",
+			"libelle": "Première attraction",
+			"unite": "une icône",
+			"aide": "Nombre d'icônes de son ruban : l'attraction et toutes ses améliorations, intégrées ou non. 1 icône vaut 5 points, 4 en valent 16, 10 en valent 55",
+			"section": "Attractions",
+			"type": "compteur",
+			"min": 0,
+			"max": 17
+		},
+		{
+			"id": "attraction-2",
+			"libelle": "Deuxième attraction",
+			"unite": "une icône",
+			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"section": "Attractions",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 17
+		},
+		{
+			"id": "attraction-3",
+			"libelle": "Troisième attraction",
+			"unite": "une icône",
+			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"section": "Attractions",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 17
+		},
+		{
+			"id": "attraction-4",
+			"libelle": "Quatrième attraction",
+			"unite": "une icône",
+			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"section": "Attractions",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 17
+		},
+		{
+			"id": "attraction-5",
+			"libelle": "Cinquième attraction",
+			"unite": "une icône",
+			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"section": "Attractions",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 17
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs réussis",
+			"aide": "Total des points de vos cartes Objectif réussies, avec leur section bonus si elle est remplie aussi",
+			"section": "Objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "objectifs-rates",
+			"libelle": "Objectifs ratés",
+			"unite": "un objectif raté",
+			"aide": "Nombre de cartes dont les éléments requis manquent : 10 points perdus chacune. Un bonus raté ne coûte rien",
+			"section": "Objectifs",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces",
+			"aide": "Nombre de pièces : 1 point pour 2. Celles posées sur une attraction phare non construite ne comptent pas",
+			"section": "Reste du parc",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "personnel",
+			"libelle": "Personnel",
+			"aide": "Total des points de vos cartes Personnel. Une carte Animateur ou Animatrice rapporte 3 points par icône de son thème dans votre parc",
+			"section": "Reste du parc",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "recompense",
+			"libelle": "Récompense",
+			"aide": "Points de la carte Récompense si vous la remplissez. À égalité, tout le monde les marque",
+			"section": "Reste du parc",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 50,
+			"raccourcis": [
+				15
+			]
+		},
+		{
+			"id": "etoiles",
+			"libelle": "Étoiles du parc",
+			"aide": "Ne rapporte rien : premier départage. Comptez aussi l'étoile de la porte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "nombre-objectifs",
+			"libelle": "Nombre d'objectifs réussis",
+			"unite": "un objectif réussi",
+			"aide": "Ne rapporte rien : deuxième départage",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-attraction-1",
+			"libelle": "Points de l'attraction 1",
+			"valeur": {
+				"table": {
+					"valeur": "attraction-1",
+					"points": [
+						0,
+						5,
+						8,
+						12,
+						16,
+						20,
+						25,
+						31,
+						38,
+						46,
+						55,
+						65,
+						76,
+						88,
+						101,
+						115,
+						130,
+						146
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-attraction-2",
+			"libelle": "Points de l'attraction 2",
+			"valeur": {
+				"table": {
+					"valeur": "attraction-2",
+					"points": [
+						0,
+						5,
+						8,
+						12,
+						16,
+						20,
+						25,
+						31,
+						38,
+						46,
+						55,
+						65,
+						76,
+						88,
+						101,
+						115,
+						130,
+						146
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-attraction-3",
+			"libelle": "Points de l'attraction 3",
+			"valeur": {
+				"table": {
+					"valeur": "attraction-3",
+					"points": [
+						0,
+						5,
+						8,
+						12,
+						16,
+						20,
+						25,
+						31,
+						38,
+						46,
+						55,
+						65,
+						76,
+						88,
+						101,
+						115,
+						130,
+						146
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-attraction-4",
+			"libelle": "Points de l'attraction 4",
+			"valeur": {
+				"table": {
+					"valeur": "attraction-4",
+					"points": [
+						0,
+						5,
+						8,
+						12,
+						16,
+						20,
+						25,
+						31,
+						38,
+						46,
+						55,
+						65,
+						76,
+						88,
+						101,
+						115,
+						130,
+						146
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-attraction-5",
+			"libelle": "Points de l'attraction 5",
+			"valeur": {
+				"table": {
+					"valeur": "attraction-5",
+					"points": [
+						0,
+						5,
+						8,
+						12,
+						16,
+						20,
+						25,
+						31,
+						38,
+						46,
+						55,
+						65,
+						76,
+						88,
+						101,
+						115,
+						130,
+						146
+					]
+				}
+			}
+		},
+		{
+			"id": "points-attractions",
+			"libelle": "Points des attractions",
+			"valeur": {
+				"somme": [
+					"interne-attraction-1",
+					"interne-attraction-2",
+					"interne-attraction-3",
+					"interne-attraction-4",
+					"interne-attraction-5"
+				]
+			}
+		},
+		{
+			"id": "penalite",
+			"libelle": "Pénalité des objectifs ratés",
+			"valeur": {
+				"produit": [
+					"objectifs-rates",
+					-10
+				]
+			}
+		},
+		{
+			"id": "points-pieces",
+			"libelle": "Points des pièces",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-attractions",
+			"objectifs",
+			"penalite",
+			"points-pieces",
+			"personnel",
+			"recompense"
+		]
+	},
+	"source": {
+		"titre": "Funfair, livret français, Lucky Duck Games et Good Games Publishing",
+		"url": "https://cdn.1j1ju.com/medias/b2/c7/47-funfair-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 11, objectifs et récompense page 7. Le tableau des tailles imprimé s'arrête à 17 icônes. Bloc de score de la boîte non vu. Plafonds des points choisis larges."
+	},
+	"remarques": [
+		"Comptez chaque attraction séparément. La porte et le personnel n'ajoutent aucune icône.",
+		"Un même élément du parc peut servir à plusieurs objectifs.",
+		"Égalité : le plus d'étoiles, puis le plus d'objectifs réussis, puis le plus de pièces. Ensuite, la victoire est partagée."
+	]
+}

@@ -1,0 +1,224 @@
+{
+	"format": 1,
+	"id": "men-nefer",
+	"version": 1,
+	"nom": "Men-Nefer",
+	"motsCles": [
+		"men nefer",
+		"mennefer",
+		"memphis",
+		"égypte",
+		"pyramide",
+		"nil",
+		"ludonova",
+		"germán millán",
+		"millan",
+		"pharaons"
+	],
+	"symbole": "pyramide",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 3,
+	"nomManche": "Ère",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pureté du cœur",
+			"valeur": {
+				"siVide": [
+					"purete",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "immediats",
+			"libelle": "Points immédiats",
+			"aide": "Sceaux violets marqués pendant l'ère : hiéroglyphes, artisanat, sphinx taillés sans réserve. Sans les 10 points de départ",
+			"section": "Pendant l'ère",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "duat",
+			"libelle": "Douât",
+			"aide": "Comptez les sceaux ±1 entre votre cœur et votre plume : en moins s'ils ne se sont pas croisés, en plus s'ils se sont croisés",
+			"section": "Récolte, fin d'ère",
+			"type": "nombre",
+			"min": -10,
+			"max": 10
+		},
+		{
+			"id": "contrats",
+			"libelle": "Contrats commerciaux",
+			"aide": "Valeur au dos de tous vos contrats retournés, ceux des ères passées compris",
+			"section": "Récolte, fin d'ère",
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "necropole",
+			"libelle": "Nécropole",
+			"aide": "Pour chaque sarcophage placé, la somme des 2 tuiles Mastaba de sa ligne et de sa colonne",
+			"section": "Récolte, fin d'ère",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "obelisque",
+			"libelle": "Obélisque",
+			"aide": "Dernier sceau atteint ou dépassé par votre orbe",
+			"section": "Récolte, fin d'ère",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 14,
+					"libelle": "14"
+				},
+				{
+					"valeur": 18,
+					"libelle": "18"
+				}
+			]
+		},
+		{
+			"id": "grande-pyramide",
+			"libelle": "Grande pyramide",
+			"aide": "Dernier sceau atteint ou dépassé par votre bloc de calcaire",
+			"section": "Récolte, fin d'ère",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 12,
+					"libelle": "12"
+				},
+				{
+					"valeur": 14,
+					"libelle": "14"
+				},
+				{
+					"valeur": 16,
+					"libelle": "16"
+				},
+				{
+					"valeur": 18,
+					"libelle": "18"
+				}
+			]
+		},
+		{
+			"id": "reines",
+			"libelle": "Pyramides des reines",
+			"aide": "Pour chaque pyramide, vos permissions posées multipliées par vos éléments de sa tuile. Notez la somme des trois",
+			"section": "Récolte, fin d'ère",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "purete",
+			"libelle": "Pureté du cœur",
+			"aide": "Seulement en cas d'égalité : valeur de la case du cœur plus valeur de la case de la plume",
+			"section": "Égalité",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 48
+		}
+	],
+	"score": {
+		"somme": [
+			{
+				"si": {
+					"compare": [
+						{
+							"numeroManche": true
+						},
+						"=",
+						1
+					]
+				},
+				"alors": 10,
+				"sinon": 0
+			},
+			"immediats",
+			"duat",
+			"contrats",
+			"necropole",
+			"obelisque",
+			"grande-pyramide",
+			"reines"
+		]
+	},
+	"source": {
+		"titre": "Règle Men-Nefer, Ludonova, 2024, livret anglais",
+		"url": "https://ludonova.com/wp-content/uploads/2024/07/Men-Nefer_EN_Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 17 à 19, tuiles page 20, départ à 10 points page 6. Livret français introuvable en ligne : les termes sont traduits par nos soins. Les valeurs de l'obélisque et de la grande pyramide sont lues sur l'image du plateau, page 4. Les plafonds des points immédiats, de la nécropole et des pyramides des reines sont larges."
+	},
+	"remarques": [
+		"Tout le monde commence à 10 points : la feuille les ajoute à la première ère.",
+		"Le score ne descend jamais sous 0. Si la Douât vous y ramène, notez seulement les points réellement perdus.",
+		"Égalité : la plus grande pureté du cœur l'emporte, puis la victoire est partagée.",
+		"Mode solo : ajoutez Imhotep comme second joueur. Ses permissions valent 4 points chacune, quelles que soient les tuiles des pyramides des reines."
+	]
+}

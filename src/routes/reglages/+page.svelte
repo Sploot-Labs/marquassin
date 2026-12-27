@@ -13,7 +13,7 @@
 	let bilan = $state<Bilan | null>(null);
 	let erreur = $state('');
 	let occupe = $state(false);
-	/** Un fichier choisi avant cela serait ignoré. */
+	/** Un fichier choisi ou une case cochée avant cela serait ignoré. */
 	let pret = $state(false);
 	$effect(() => void (pret = true));
 	onMount(async () => {
@@ -66,11 +66,11 @@
 			</div>
 		</fieldset>
 		<label class="coche">
-			<input type="checkbox" checked={app.ecranAllume && veille} disabled={!veille} onchange={(e) => app.regler('ecranAllume', e.currentTarget.checked)} />
+			<input type="checkbox" checked={app.ecranAllume && veille} disabled={!veille || !pret} onchange={(e) => app.regler('ecranAllume', e.currentTarget.checked)} />
 			<span>Garder l'écran allumé pendant une partie{#if !veille}. Ce navigateur ne le permet pas : allongez la mise en veille dans les réglages du téléphone.{/if}</span>
 		</label>
 		<label class="coche">
-			<input type="checkbox" checked={app.daltonien} onchange={(e) => app.regler('daltonien', e.currentTarget.checked)} />
+			<input type="checkbox" checked={app.daltonien} disabled={!pret} onchange={(e) => app.regler('daltonien', e.currentTarget.checked)} />
 			<span>Mode daltonien : un symbole s'ajoute à la couleur de chaque joueur</span>
 		</label>
 		{#if app.daltonien}<div class="rang" aria-hidden="true">{#each ['rouge', 'bleu', 'vert', 'orange', 'violet'] as c, i (c)}<Jeton couleur={c} symbole={RANGS_AVATARS[i]!} grand />{/each}</div>{/if}

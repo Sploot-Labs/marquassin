@@ -1,0 +1,1304 @@
+{
+	"format": 1,
+	"id": "lisboa",
+	"version": 1,
+	"nom": "Lisboa",
+	"motsCles": [
+		"lisbonne",
+		"lacerda",
+		"vital lacerda",
+		"eagle-gryphon",
+		"o'toole",
+		"perruques",
+		"marquis de pombal",
+		"tremblement de terre"
+	],
+	"symbole": "ancre",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Séries de Débris",
+			"valeur": "series",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Magasins",
+			"valeur": {
+				"somme": [
+					"or",
+					"outils",
+					"livres",
+					"etoffes"
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Plans terminés",
+			"valeur": "plans",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Argent",
+			"valeur": "interne-reais",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Perruques sur la piste de score",
+			"aide": "Relevées avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "bateaux",
+			"libelle": "Taille totale des Bateaux",
+			"aide": "Additionnez la taille des Bateaux de votre Portfolio",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "series",
+			"libelle": "Séries de Débris terminées",
+			"unite": "une série",
+			"aide": "3 Perruques par série",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "or",
+			"libelle": "Magasins d'or",
+			"unite": "un magasin",
+			"aide": "3, 2 ou 1 Perruques selon le rang",
+			"section": "Magasins",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "outils",
+			"libelle": "Magasins d'outils",
+			"unite": "un magasin",
+			"aide": "6, 4 ou 2 Perruques selon le rang",
+			"section": "Magasins",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "livres",
+			"libelle": "Magasins de livres",
+			"unite": "un magasin",
+			"aide": "9, 6 ou 3 Perruques selon le rang",
+			"section": "Magasins",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "etoffes",
+			"libelle": "Magasins d'étoffes",
+			"unite": "un magasin",
+			"aide": "9, 6 ou 3 Perruques selon le rang",
+			"section": "Magasins",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "argent",
+			"libelle": "Reais en main",
+			"aide": "1 Perruque pour 5 Reais, Influence comprise",
+			"section": "Argent et Influence",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "influence",
+			"libelle": "Reais de la piste d'Influence",
+			"aide": "1 Real par pièce dessinée sous les cases à gauche de votre marqueur. Ne le déplacez pas",
+			"section": "Argent et Influence",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "decrets",
+			"libelle": "Perruques des Décrets",
+			"aide": "Total de vos cartes Décret, 0 sinon",
+			"section": "Décrets, Plans et Faveurs",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "officiels",
+			"libelle": "Officiels d'État des Plans terminés",
+			"aide": "Total des Officiels représentés. 15, 10 ou 5 Perruques selon le rang, 15 ou 5 à deux",
+			"section": "Décrets, Plans et Faveurs",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "faveurs",
+			"libelle": "Tuiles Faveur royale",
+			"unite": "une tuile",
+			"aide": "2 Perruques par tuile",
+			"section": "Décrets, Plans et Faveurs",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "clerge",
+			"libelle": "Perruques des tuiles Clergé",
+			"aide": "Seulement si une tuile gardée rapporte à la fin : 1 par série de Débris (tuile 6), 2 par Bateau (tuile 18)",
+			"section": "Décrets, Plans et Faveurs",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "plans",
+			"libelle": "Plans terminés",
+			"unite": "un Plan",
+			"aide": "Après les séries de Débris et les magasins",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-series",
+			"libelle": "Perruques des séries de Débris",
+			"valeur": {
+				"produit": [
+					3,
+					"series"
+				]
+			}
+		},
+		{
+			"id": "interne-or-bords",
+			"libelle": "magasins d'or : plus haut et plus bas des autres",
+			"valeur": {
+				"somme": [
+					{
+						"autres": {
+							"operation": "max",
+							"valeur": {
+								"siVide": [
+									"or",
+									0
+								]
+							}
+						}
+					},
+					{
+						"autres": {
+							"operation": "min",
+							"valeur": {
+								"siVide": [
+									"or",
+									0
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-or-rang",
+			"libelle": "magasins d'or : rang",
+			"valeur": {
+				"somme": [
+					{
+						"paliers": {
+							"valeur": {
+								"difference": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": {
+												"siVide": [
+													"or",
+													0
+												]
+											}
+										}
+									},
+									"or"
+								]
+							},
+							"seuils": [
+								[
+									0,
+									1
+								],
+								[
+									1,
+									4
+								]
+							]
+						}
+					},
+					{
+						"si": {
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								">=",
+								3
+							]
+						},
+						"alors": {
+							"paliers": {
+								"valeur": {
+									"difference": [
+										{
+											"autres": {
+												"operation": "min",
+												"valeur": {
+													"siVide": [
+														"or",
+														0
+													]
+												}
+											}
+										},
+										"or"
+									]
+								},
+								"seuils": [
+									[
+										0,
+										1
+									],
+									[
+										1,
+										4
+									]
+								]
+							}
+						},
+						"sinon": 16
+					}
+				]
+			}
+		},
+		{
+			"id": "points-or",
+			"libelle": "Perruques, magasins d'or",
+			"valeur": {
+				"si": {
+					"compare": [
+						"or",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": {
+							"somme": [
+								"interne-or-rang",
+								{
+									"si": {
+										"compare": [
+											{
+												"nombreJoueurs": true
+											},
+											"=",
+											4
+										]
+									},
+									"alors": {
+										"paliers": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															{
+																"autres": {
+																	"operation": "somme",
+																	"valeur": "or"
+																}
+															},
+															"interne-or-bords"
+														]
+													},
+													"or"
+												]
+											},
+											"seuils": [
+												[
+													0,
+													1
+												],
+												[
+													1,
+													4
+												]
+											]
+										}
+									},
+									"sinon": 0
+								}
+							]
+						},
+						"points": [
+							3,
+							2,
+							2,
+							1,
+							2,
+							1,
+							1,
+							0,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							3,
+							2,
+							1,
+							1,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-outils-bords",
+			"libelle": "magasins d'outils : plus haut et plus bas des autres",
+			"valeur": {
+				"somme": [
+					{
+						"autres": {
+							"operation": "max",
+							"valeur": {
+								"siVide": [
+									"outils",
+									0
+								]
+							}
+						}
+					},
+					{
+						"autres": {
+							"operation": "min",
+							"valeur": {
+								"siVide": [
+									"outils",
+									0
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-outils-rang",
+			"libelle": "magasins d'outils : rang",
+			"valeur": {
+				"somme": [
+					{
+						"paliers": {
+							"valeur": {
+								"difference": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": {
+												"siVide": [
+													"outils",
+													0
+												]
+											}
+										}
+									},
+									"outils"
+								]
+							},
+							"seuils": [
+								[
+									0,
+									1
+								],
+								[
+									1,
+									4
+								]
+							]
+						}
+					},
+					{
+						"si": {
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								">=",
+								3
+							]
+						},
+						"alors": {
+							"paliers": {
+								"valeur": {
+									"difference": [
+										{
+											"autres": {
+												"operation": "min",
+												"valeur": {
+													"siVide": [
+														"outils",
+														0
+													]
+												}
+											}
+										},
+										"outils"
+									]
+								},
+								"seuils": [
+									[
+										0,
+										1
+									],
+									[
+										1,
+										4
+									]
+								]
+							}
+						},
+						"sinon": 16
+					}
+				]
+			}
+		},
+		{
+			"id": "points-outils",
+			"libelle": "Perruques, magasins d'outils",
+			"valeur": {
+				"si": {
+					"compare": [
+						"outils",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": {
+							"somme": [
+								"interne-outils-rang",
+								{
+									"si": {
+										"compare": [
+											{
+												"nombreJoueurs": true
+											},
+											"=",
+											4
+										]
+									},
+									"alors": {
+										"paliers": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															{
+																"autres": {
+																	"operation": "somme",
+																	"valeur": "outils"
+																}
+															},
+															"interne-outils-bords"
+														]
+													},
+													"outils"
+												]
+											},
+											"seuils": [
+												[
+													0,
+													1
+												],
+												[
+													1,
+													4
+												]
+											]
+										}
+									},
+									"sinon": 0
+								}
+							]
+						},
+						"points": [
+							6,
+							5,
+							4,
+							3,
+							4,
+							3,
+							2,
+							1,
+							2,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							6,
+							4,
+							2,
+							2,
+							2,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-livres-bords",
+			"libelle": "magasins de livres : plus haut et plus bas des autres",
+			"valeur": {
+				"somme": [
+					{
+						"autres": {
+							"operation": "max",
+							"valeur": {
+								"siVide": [
+									"livres",
+									0
+								]
+							}
+						}
+					},
+					{
+						"autres": {
+							"operation": "min",
+							"valeur": {
+								"siVide": [
+									"livres",
+									0
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-livres-rang",
+			"libelle": "magasins de livres : rang",
+			"valeur": {
+				"somme": [
+					{
+						"paliers": {
+							"valeur": {
+								"difference": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": {
+												"siVide": [
+													"livres",
+													0
+												]
+											}
+										}
+									},
+									"livres"
+								]
+							},
+							"seuils": [
+								[
+									0,
+									1
+								],
+								[
+									1,
+									4
+								]
+							]
+						}
+					},
+					{
+						"si": {
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								">=",
+								3
+							]
+						},
+						"alors": {
+							"paliers": {
+								"valeur": {
+									"difference": [
+										{
+											"autres": {
+												"operation": "min",
+												"valeur": {
+													"siVide": [
+														"livres",
+														0
+													]
+												}
+											}
+										},
+										"livres"
+									]
+								},
+								"seuils": [
+									[
+										0,
+										1
+									],
+									[
+										1,
+										4
+									]
+								]
+							}
+						},
+						"sinon": 16
+					}
+				]
+			}
+		},
+		{
+			"id": "points-livres",
+			"libelle": "Perruques, magasins de livres",
+			"valeur": {
+				"si": {
+					"compare": [
+						"livres",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": {
+							"somme": [
+								"interne-livres-rang",
+								{
+									"si": {
+										"compare": [
+											{
+												"nombreJoueurs": true
+											},
+											"=",
+											4
+										]
+									},
+									"alors": {
+										"paliers": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															{
+																"autres": {
+																	"operation": "somme",
+																	"valeur": "livres"
+																}
+															},
+															"interne-livres-bords"
+														]
+													},
+													"livres"
+												]
+											},
+											"seuils": [
+												[
+													0,
+													1
+												],
+												[
+													1,
+													4
+												]
+											]
+										}
+									},
+									"sinon": 0
+								}
+							]
+						},
+						"points": [
+							9,
+							7,
+							6,
+							4,
+							6,
+							4,
+							3,
+							2,
+							3,
+							1,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							9,
+							6,
+							4,
+							3,
+							3,
+							1,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-etoffes-bords",
+			"libelle": "magasins d'étoffes : plus haut et plus bas des autres",
+			"valeur": {
+				"somme": [
+					{
+						"autres": {
+							"operation": "max",
+							"valeur": {
+								"siVide": [
+									"etoffes",
+									0
+								]
+							}
+						}
+					},
+					{
+						"autres": {
+							"operation": "min",
+							"valeur": {
+								"siVide": [
+									"etoffes",
+									0
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-etoffes-rang",
+			"libelle": "magasins d'étoffes : rang",
+			"valeur": {
+				"somme": [
+					{
+						"paliers": {
+							"valeur": {
+								"difference": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": {
+												"siVide": [
+													"etoffes",
+													0
+												]
+											}
+										}
+									},
+									"etoffes"
+								]
+							},
+							"seuils": [
+								[
+									0,
+									1
+								],
+								[
+									1,
+									4
+								]
+							]
+						}
+					},
+					{
+						"si": {
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								">=",
+								3
+							]
+						},
+						"alors": {
+							"paliers": {
+								"valeur": {
+									"difference": [
+										{
+											"autres": {
+												"operation": "min",
+												"valeur": {
+													"siVide": [
+														"etoffes",
+														0
+													]
+												}
+											}
+										},
+										"etoffes"
+									]
+								},
+								"seuils": [
+									[
+										0,
+										1
+									],
+									[
+										1,
+										4
+									]
+								]
+							}
+						},
+						"sinon": 16
+					}
+				]
+			}
+		},
+		{
+			"id": "points-etoffes",
+			"libelle": "Perruques, magasins d'étoffes",
+			"valeur": {
+				"si": {
+					"compare": [
+						"etoffes",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": {
+							"somme": [
+								"interne-etoffes-rang",
+								{
+									"si": {
+										"compare": [
+											{
+												"nombreJoueurs": true
+											},
+											"=",
+											4
+										]
+									},
+									"alors": {
+										"paliers": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															{
+																"autres": {
+																	"operation": "somme",
+																	"valeur": "etoffes"
+																}
+															},
+															"interne-etoffes-bords"
+														]
+													},
+													"etoffes"
+												]
+											},
+											"seuils": [
+												[
+													0,
+													1
+												],
+												[
+													1,
+													4
+												]
+											]
+										}
+									},
+									"sinon": 0
+								}
+							]
+						},
+						"points": [
+							9,
+							7,
+							6,
+							4,
+							6,
+							4,
+							3,
+							2,
+							3,
+							1,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							9,
+							6,
+							4,
+							3,
+							3,
+							1,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-reais",
+			"libelle": "Reais, Influence comprise",
+			"valeur": {
+				"somme": [
+					"argent",
+					"influence"
+				]
+			}
+		},
+		{
+			"id": "points-reais",
+			"libelle": "Perruques de l'argent",
+			"valeur": {
+				"quotient": [
+					"interne-reais",
+					5
+				]
+			}
+		},
+		{
+			"id": "interne-officiels-bords",
+			"libelle": "Officiels d'État : plus haut et plus bas des autres",
+			"valeur": {
+				"somme": [
+					{
+						"autres": {
+							"operation": "max",
+							"valeur": {
+								"siVide": [
+									"officiels",
+									0
+								]
+							}
+						}
+					},
+					{
+						"autres": {
+							"operation": "min",
+							"valeur": {
+								"siVide": [
+									"officiels",
+									0
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-officiels-rang",
+			"libelle": "Officiels d'État : rang",
+			"valeur": {
+				"somme": [
+					{
+						"paliers": {
+							"valeur": {
+								"difference": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": {
+												"siVide": [
+													"officiels",
+													0
+												]
+											}
+										}
+									},
+									"officiels"
+								]
+							},
+							"seuils": [
+								[
+									0,
+									1
+								],
+								[
+									1,
+									4
+								]
+							]
+						}
+					},
+					{
+						"si": {
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								">=",
+								3
+							]
+						},
+						"alors": {
+							"paliers": {
+								"valeur": {
+									"difference": [
+										{
+											"autres": {
+												"operation": "min",
+												"valeur": {
+													"siVide": [
+														"officiels",
+														0
+													]
+												}
+											}
+										},
+										"officiels"
+									]
+								},
+								"seuils": [
+									[
+										0,
+										1
+									],
+									[
+										1,
+										4
+									]
+								]
+							}
+						},
+						"sinon": 16
+					}
+				]
+			}
+		},
+		{
+			"id": "points-officiels",
+			"libelle": "Perruques, Officiels d'État",
+			"valeur": {
+				"si": {
+					"compare": [
+						"officiels",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": {
+							"somme": [
+								"interne-officiels-rang",
+								{
+									"si": {
+										"compare": [
+											{
+												"nombreJoueurs": true
+											},
+											"=",
+											4
+										]
+									},
+									"alors": {
+										"paliers": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															{
+																"autres": {
+																	"operation": "somme",
+																	"valeur": "officiels"
+																}
+															},
+															"interne-officiels-bords"
+														]
+													},
+													"officiels"
+												]
+											},
+											"seuils": [
+												[
+													0,
+													1
+												],
+												[
+													1,
+													4
+												]
+											]
+										}
+									},
+									"sinon": 0
+								}
+							]
+						},
+						"points": [
+							15,
+							12,
+							10,
+							7,
+							10,
+							7,
+							5,
+							3,
+							5,
+							2,
+							1,
+							1,
+							0,
+							0,
+							0,
+							0,
+							15,
+							10,
+							6,
+							5,
+							5,
+							2,
+							1,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "points-faveurs",
+			"libelle": "Perruques des Faveurs royales",
+			"valeur": {
+				"produit": [
+					2,
+					"faveurs"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"bateaux",
+			"points-series",
+			"points-or",
+			"points-outils",
+			"points-livres",
+			"points-etoffes",
+			"points-reais",
+			"decrets",
+			"points-officiels",
+			"points-faveurs",
+			"clerge"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Lisboa en français, version 54, Eagle-Gryphon Games",
+		"url": "https://c.tabletopia.com/games/lisboa/rules/french-lisboa-rulebook-v54/fr",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par Tabletopia, décompte page 23. Un livret anglais du même site donne 6, 3 et 1 Perruques aux magasins d'outils, au lieu de 6, 4 et 2 ici. Tuiles Clergé lues dans le livret d'aide anglais. Le mode solo n'est pas couvert."
+	},
+	"remarques": [
+		"Les magasins et les Officiels se comparent entre toutes les personnes : le décompte est juste quand tout le monde a rempli ses cases.",
+		"À égalité de rang, les Perruques des places concernées sont additionnées puis partagées, en arrondissant vers le bas. Sans magasin d'une sorte ou sans Plan terminé, on ne marque rien.",
+		"La tuile Clergé 5 ajoute 1 Officiel par Plan terminé. Les tuiles 14 et 15 comptent chacune comme un Plan terminé : ajoutez leurs Officiels et leur Plan."
+	]
+}

@@ -1,0 +1,76 @@
+[
+	{
+		"nom": "exemple du livret, page 6",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"obj-foret": 4,
+					"obj-champ": 9,
+					"obj-village": 4,
+					"obj-voie": 20,
+					"obj-riviere": 5,
+					"drapeau-jaune": 5,
+					"voie": 8,
+					"riviere": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 60
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : une partie de campagne avec des éléments déverrouillés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"obj-foret": 15,
+					"obj-champ": 14,
+					"obj-village": 10,
+					"obj-voie": 20,
+					"obj-riviere": 16,
+					"drapeau-vert": 7,
+					"drapeau-jaune": 6,
+					"drapeau-rouge": 9,
+					"voie": 14,
+					"riviere": 11,
+					"deverrouille": 38
+				}
+			}
+		},
+		"totaux": {
+			"A": 160
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : aucun objectif village validé, aucun drapeau",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"obj-foret": 9,
+					"obj-champ": 5,
+					"obj-village": 0,
+					"obj-voie": 10,
+					"obj-riviere": 6,
+					"voie": 6,
+					"riviere": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 40
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

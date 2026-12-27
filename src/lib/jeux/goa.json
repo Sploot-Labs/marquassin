@@ -1,0 +1,480 @@
+{
+	"format": 1,
+	"id": "goa",
+	"version": 1,
+	"nom": "Goa, une nouvelle expédition",
+	"motsCles": [
+		"goa",
+		"a new expedition",
+		"dorn",
+		"filosofia",
+		"z-man",
+		"hans im glück",
+		"épices",
+		"inde",
+		"portugal",
+		"comptoir",
+		"enchères",
+		"colonies"
+	],
+	"symbole": "epice",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ducats",
+			"valeur": "ducats",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "navires",
+			"libelle": "Navires",
+			"aide": "Rangée de votre cube dans cette colonne, en partant du haut : 0, 1, 3, 6 ou 10 points",
+			"section": "Tableau de développement",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "1re rangée"
+				},
+				{
+					"valeur": 1,
+					"libelle": "2e rangée"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e rangée"
+				},
+				{
+					"valeur": 6,
+					"libelle": "4e rangée"
+				},
+				{
+					"valeur": 10,
+					"libelle": "5e rangée"
+				}
+			]
+		},
+		{
+			"id": "recolte",
+			"libelle": "Récolte",
+			"aide": "Rangée de votre cube dans cette colonne, en partant du haut : 0, 1, 3, 6 ou 10 points",
+			"section": "Tableau de développement",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "1re rangée"
+				},
+				{
+					"valeur": 1,
+					"libelle": "2e rangée"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e rangée"
+				},
+				{
+					"valeur": 6,
+					"libelle": "4e rangée"
+				},
+				{
+					"valeur": 10,
+					"libelle": "5e rangée"
+				}
+			]
+		},
+		{
+			"id": "taxes",
+			"libelle": "Taxes",
+			"aide": "Rangée de votre cube dans cette colonne, en partant du haut : 0, 1, 3, 6 ou 10 points",
+			"section": "Tableau de développement",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "1re rangée"
+				},
+				{
+					"valeur": 1,
+					"libelle": "2e rangée"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e rangée"
+				},
+				{
+					"valeur": 6,
+					"libelle": "4e rangée"
+				},
+				{
+					"valeur": 10,
+					"libelle": "5e rangée"
+				}
+			]
+		},
+		{
+			"id": "expedition",
+			"libelle": "Expédition",
+			"aide": "Rangée de votre cube dans cette colonne, en partant du haut : 0, 1, 3, 6 ou 10 points",
+			"section": "Tableau de développement",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "1re rangée"
+				},
+				{
+					"valeur": 1,
+					"libelle": "2e rangée"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e rangée"
+				},
+				{
+					"valeur": 6,
+					"libelle": "4e rangée"
+				},
+				{
+					"valeur": 10,
+					"libelle": "5e rangée"
+				}
+			]
+		},
+		{
+			"id": "fondation",
+			"libelle": "Fonder une colonie",
+			"aide": "Rangée de votre cube dans cette colonne, en partant du haut : 0, 1, 3, 6 ou 10 points",
+			"section": "Tableau de développement",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "1re rangée"
+				},
+				{
+					"valeur": 1,
+					"libelle": "2e rangée"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e rangée"
+				},
+				{
+					"valeur": 6,
+					"libelle": "4e rangée"
+				},
+				{
+					"valeur": 10,
+					"libelle": "5e rangée"
+				}
+			]
+		},
+		{
+			"id": "colonies",
+			"libelle": "Colonies fondées",
+			"unite": "une colonie",
+			"aide": "1, 3, 6 ou 10 points pour 1, 2, 3 ou 4 colonies",
+			"section": "Colonies",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "elephant",
+			"libelle": "Éléphant",
+			"unite": "un éléphant",
+			"aide": "Cartes encore en main avec ce symbole : 1, 3, 6, 10 ou 15 points pour 1 à 5 cartes",
+			"section": "Cartes Expédition en main",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "tigre",
+			"libelle": "Tigre",
+			"unite": "un tigre",
+			"aide": "Cartes encore en main avec ce symbole : 1, 3, 6, 10 ou 15 points pour 1 à 5 cartes",
+			"section": "Cartes Expédition en main",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "poisson",
+			"libelle": "Poisson",
+			"unite": "un poisson",
+			"aide": "Cartes encore en main avec ce symbole : 1, 3, 6, 10 ou 15 points pour 1 à 5 cartes",
+			"section": "Cartes Expédition en main",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "palmier",
+			"libelle": "Palmier",
+			"unite": "un palmier",
+			"aide": "Cartes encore en main avec ce symbole : 1, 3, 6, 10 ou 15 points pour 1 à 5 cartes",
+			"section": "Cartes Expédition en main",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "coquillage",
+			"libelle": "Coquillage",
+			"unite": "un coquillage",
+			"aide": "Cartes encore en main avec ce symbole : 1, 3, 6, 10 ou 15 points pour 1 à 5 cartes",
+			"section": "Cartes Expédition en main",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "statue",
+			"libelle": "Statue",
+			"unite": "une statue",
+			"aide": "Cartes encore en main avec ce symbole : 1, 3, 6, 10 ou 15 points pour 1 à 5 cartes",
+			"section": "Cartes Expédition en main",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "ducats",
+			"libelle": "Ducats",
+			"aide": "Tout votre argent. 3 points pour la personne la plus riche, ou pour chacune en cas d'égalité",
+			"section": "Argent",
+			"type": "nombre",
+			"min": 0,
+			"max": 169
+		},
+		{
+			"id": "plantations",
+			"libelle": "Plantations simples",
+			"unite": "une plantation simple",
+			"aide": "Tuiles à une seule épice marquées 1, avec celles gardées face cachée. 1 point chacune. Pas la tuile Rotation des cultures",
+			"section": "Tuiles",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "contremaitre",
+			"libelle": "Tuile Contremaître",
+			"aide": "Vos plantations simples valent 3 points au lieu de 1. La case elle-même ne rapporte rien",
+			"section": "Tuiles",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "devoirs",
+			"libelle": "Tuiles Devoir accomplies",
+			"unite": "une tuile Devoir",
+			"aide": "5 points par tuile dont vous avez rendu les 6 épices",
+			"section": "Tuiles",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "missions",
+			"libelle": "Tuiles Mission",
+			"aide": "Total des points écrits sur vos tuiles, 2 ou 3 chacune",
+			"section": "Tuiles",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-colonies",
+			"libelle": "Points des colonies",
+			"valeur": {
+				"table": {
+					"valeur": "colonies",
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10
+					]
+				}
+			}
+		},
+		{
+			"id": "points-cartes",
+			"libelle": "Points des cartes Expédition",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "elephant",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "tigre",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "poisson",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "palmier",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "coquillage",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "statue",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-ducats",
+			"libelle": "Points de la plus grande richesse",
+			"valeur": {
+				"si": {
+					"compare": [
+						"ducats",
+						">=",
+						{
+							"autres": {
+								"operation": "max",
+								"valeur": "ducats"
+							}
+						}
+					]
+				},
+				"alors": 3,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-plantations",
+			"libelle": "Points des plantations",
+			"valeur": {
+				"produit": [
+					"plantations",
+					{
+						"somme": [
+							1,
+							{
+								"produit": [
+									2,
+									"contremaitre"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-devoirs",
+			"libelle": "Points des tuiles Devoir",
+			"valeur": {
+				"produit": [
+					"devoirs",
+					5
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"navires",
+			"recolte",
+			"taxes",
+			"expedition",
+			"fondation",
+			"points-colonies",
+			"points-cartes",
+			"points-ducats",
+			"points-plantations",
+			"points-devoirs",
+			"missions"
+		]
+	},
+	"source": {
+		"titre": "Règle Goa, A New Expedition, Z-Man Games, 2012, livret anglais",
+		"url": "https://cdn.1j1ju.com/medias/ff/95/04-goa-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 7, tuiles pages 9 et 10. Livret français de cette édition introuvable : les noms des tuiles et des colonnes sont traduits par nos soins. Le nombre maximal de plantations, de tuiles Devoir et de tuiles Mission n'est pas donné, nos plafonds sont larges."
+	},
+	"remarques": [
+		"Égalité : la personne qui a le plus de ducats l'emporte. Le livret ne prévoit rien au-delà.",
+		"Première édition, de 2004 : une règle en français donne 4 points par tuile Devoir (Vente) au lieu de 5, 20 points pour 6 symboles identiques, et ne cite pas de tuile Contremaître. Cette feuille suit l'édition de 2012.",
+		"Les cartes Expédition jouées pendant la partie ne comptent pas."
+	]
+}

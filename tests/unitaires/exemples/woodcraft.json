@@ -1,0 +1,109 @@
+[
+	{
+		"nom": "livret page 18, deux exemples réunis : restes 1 point, commandes 20. Le reste vaut 0, total 21 déduit",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"contrats": 0,
+					"des": 8,
+					"myrtilles": 6,
+					"jetons": 3,
+					"commandes": 4,
+					"reputation": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 21
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, restes à 20, 19 et 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 78,
+					"contrats": 18,
+					"des": 9,
+					"myrtilles": 4,
+					"jetons": 7,
+					"commandes": 7,
+					"reputation": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 85,
+					"contrats": 0,
+					"des": 12,
+					"myrtilles": 3,
+					"jetons": 4,
+					"commandes": 6,
+					"reputation": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 64,
+					"contrats": 25,
+					"des": 0,
+					"myrtilles": 0,
+					"jetons": 0,
+					"commandes": 9,
+					"reputation": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 133,
+			"B": 122,
+			"C": 125
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, la personne qui joue le plus tard gagne, restes à 10 et 9",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"contrats": 12,
+					"des": 5,
+					"myrtilles": 5,
+					"jetons": 0,
+					"commandes": 5,
+					"reputation": 3,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 80,
+					"contrats": 0,
+					"des": 0,
+					"myrtilles": 9,
+					"jetons": 0,
+					"commandes": 3,
+					"reputation": 6,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 98,
+			"B": 98
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

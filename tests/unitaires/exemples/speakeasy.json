@@ -1,0 +1,131 @@
+[
+	{
+		"nom": "livret page 20, A est Bleu : 405 $. B est un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"liquide": 50,
+					"coffre": 220,
+					"speakeasies": 2,
+					"distillerie": 1,
+					"boites": 2,
+					"casinos": 1,
+					"aides": 45
+				}
+			},
+			"B": {
+				"0": {
+					"liquide": 35,
+					"coffre": 180,
+					"speakeasies": 4,
+					"distillerie": 0,
+					"boites": 1,
+					"casinos": 1,
+					"aides": 30
+				}
+			}
+		},
+		"totaux": {
+			"A": 405,
+			"B": 320
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 210 $ et en bâtiments protégés, le nombre de bâtiments départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"liquide": 30,
+					"coffre": 100,
+					"speakeasies": 2,
+					"distillerie": 1,
+					"boites": 1,
+					"casinos": 0,
+					"aides": 25,
+					"proteges": 3,
+					"batiments": 4,
+					"livres": 7,
+					"famille": 9
+				}
+			},
+			"B": {
+				"0": {
+					"liquide": 45,
+					"coffre": 90,
+					"speakeasies": 1,
+					"distillerie": 0,
+					"boites": 2,
+					"casinos": 1,
+					"aides": 15,
+					"proteges": 3,
+					"batiments": 5,
+					"livres": 4,
+					"famille": 6
+				}
+			},
+			"C": {
+				"0": {
+					"liquide": 0,
+					"coffre": 60,
+					"speakeasies": 0,
+					"distillerie": 0,
+					"boites": 0,
+					"casinos": 0,
+					"aides": 0,
+					"proteges": 0,
+					"batiments": 1,
+					"livres": 2,
+					"famille": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 210,
+			"B": 210,
+			"C": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, B est Jo, avec 80 $ en liquide et 4 tuiles Ville",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"liquide": 20,
+					"coffre": 150,
+					"speakeasies": 3,
+					"distillerie": 1,
+					"boites": 1,
+					"casinos": 1,
+					"aides": 35
+				}
+			},
+			"B": {
+				"0": {
+					"liquide": 84,
+					"coffre": 120,
+					"speakeasies": 4,
+					"distillerie": 0,
+					"boites": 0,
+					"casinos": 0,
+					"aides": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 290,
+			"B": 254
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

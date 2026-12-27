@@ -1,0 +1,1038 @@
+{
+	"format": 1,
+	"id": "ecosystem",
+	"version": 1,
+	"nom": "Écosystème : Forêt",
+	"motsCles": [
+		"ecosystem",
+		"écosystème",
+		"forêt",
+		"biodiversité",
+		"animaux",
+		"draft",
+		"cartes",
+		"matt simpson",
+		"genius games",
+		"origames"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "abeilles",
+			"libelle": "Abeilles",
+			"aide": "3 points par clairière adjacente à chaque abeille",
+			"section": "Points des animaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 93
+		},
+		{
+			"id": "ours",
+			"libelle": "Ours",
+			"aide": "2 points par abeille et par truite adjacentes à chaque ours",
+			"section": "Points des animaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 62
+		},
+		{
+			"id": "truites",
+			"libelle": "Truites",
+			"aide": "2 points par ruisseau et par libellule adjacents à chaque truite",
+			"section": "Points des animaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 62
+		},
+		{
+			"id": "renards",
+			"libelle": "Renards",
+			"aide": "3 points par renard qui n'est adjacent à aucun loup ni aucun ours",
+			"section": "Points des animaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "aigles",
+			"libelle": "Aigles",
+			"aide": "2 points par lapin et par truite à 2 cartes ou moins de chaque aigle, diagonale proche comprise",
+			"section": "Points des animaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 192
+		},
+		{
+			"id": "libellules",
+			"libelle": "Libellules",
+			"aide": "Pour chaque libellule, la longueur de chaque ruisseau adjacent",
+			"section": "Points des animaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 96
+		},
+		{
+			"id": "cerfs",
+			"libelle": "Cerfs",
+			"aide": "2 points par ligne et par colonne qui contient au moins un cerf",
+			"section": "Points des animaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 18
+		},
+		{
+			"id": "lapins",
+			"libelle": "Lapins",
+			"unite": "un lapin",
+			"aide": "1 point par lapin",
+			"section": "Points des animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "clairieres",
+			"libelle": "Points des clairières",
+			"aide": "Par zone de 1, 2, 3, 4 ou 5 clairières et plus : 0, 3, 6, 10 ou 15 points",
+			"section": "Habitats et loups",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "ruisseau",
+			"libelle": "Plus grand ruisseau",
+			"unite": "une carte au ruisseau",
+			"aide": "Nombre de cartes connectées. 8 points pour le plus grand, 5 pour le deuxième",
+			"section": "Habitats et loups",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "loups",
+			"libelle": "Loups",
+			"unite": "un loup",
+			"aide": "Nombre de loups, adjacents ou non. 12 points pour la plus grande meute, 8 pour la deuxième, 4 pour la troisième",
+			"section": "Habitats et loups",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "neutre-ruisseau",
+			"libelle": "Ruisseaux du joueur neutre",
+			"unite": "un ruisseau neutre",
+			"aide": "À deux seulement : toutes ses cartes ruisseau, à saisir une seule fois",
+			"section": "Partie à deux",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "neutre-loups",
+			"libelle": "Loups du joueur neutre",
+			"unite": "un loup neutre",
+			"aide": "À deux seulement : tous ses loups, à saisir une seule fois",
+			"section": "Partie à deux",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-ruisseau-neutre",
+			"libelle": "Ruisseau : neutre",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": {
+					"max": [
+						{
+							"siVide": [
+								"neutre-ruisseau",
+								0
+							]
+						},
+						{
+							"siVide": [
+								{
+									"autres": {
+										"operation": "max",
+										"valeur": {
+											"siVide": [
+												"neutre-ruisseau",
+												0
+											]
+										}
+									}
+								},
+								0
+							]
+						}
+					]
+				},
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-ruisseau-premier",
+			"libelle": "Ruisseau : premier rang",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"ruisseau",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"ruisseau",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "ruisseau"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						{
+							"compare": [
+								"ruisseau",
+								">=",
+								"interne-ruisseau-neutre"
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-ruisseau-neutre-premier",
+			"libelle": "Ruisseau : neutre au premier rang",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-ruisseau-neutre",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"interne-ruisseau-neutre",
+								">=",
+								"ruisseau"
+							]
+						},
+						{
+							"compare": [
+								"interne-ruisseau-neutre",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "ruisseau"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-ruisseau-reste",
+			"libelle": "Ruisseau : hors premier rang",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-ruisseau-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": "ruisseau"
+			}
+		},
+		{
+			"id": "interne-ruisseau-neutre-reste",
+			"libelle": "Ruisseau : neutre hors premier rang",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-ruisseau-neutre-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": "interne-ruisseau-neutre"
+			}
+		},
+		{
+			"id": "interne-ruisseau-deuxieme",
+			"libelle": "Ruisseau : deuxième valeur",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-ruisseau-reste",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"interne-ruisseau-reste",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "interne-ruisseau-reste"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						{
+							"compare": [
+								"interne-ruisseau-reste",
+								">=",
+								"interne-ruisseau-neutre-reste"
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-ruisseau",
+			"libelle": "Points du ruisseau",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-ruisseau-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 8,
+				"sinon": {
+					"si": {
+						"et": [
+							{
+								"compare": [
+									"interne-ruisseau-deuxieme",
+									"=",
+									1
+								]
+							},
+							{
+								"compare": [
+									{
+										"somme": [
+											"interne-ruisseau-premier",
+											{
+												"siVide": [
+													{
+														"autres": {
+															"operation": "somme",
+															"valeur": "interne-ruisseau-premier"
+														}
+													},
+													0
+												]
+											},
+											"interne-ruisseau-neutre-premier"
+										]
+									},
+									"=",
+									1
+								]
+							}
+						]
+					},
+					"alors": 5,
+					"sinon": 0
+				}
+			}
+		},
+		{
+			"id": "interne-loups-neutre",
+			"libelle": "Loups : neutre",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": {
+					"max": [
+						{
+							"siVide": [
+								"neutre-loups",
+								0
+							]
+						},
+						{
+							"siVide": [
+								{
+									"autres": {
+										"operation": "max",
+										"valeur": {
+											"siVide": [
+												"neutre-loups",
+												0
+											]
+										}
+									}
+								},
+								0
+							]
+						}
+					]
+				},
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-loups-premier",
+			"libelle": "Loups : premier rang",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"loups",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"loups",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "loups"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						{
+							"compare": [
+								"loups",
+								">=",
+								"interne-loups-neutre"
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-loups-neutre-premier",
+			"libelle": "Loups : neutre au premier rang",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-loups-neutre",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-neutre",
+								">=",
+								"loups"
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-neutre",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "loups"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-loups-nombre-premiers",
+			"libelle": "Loups : nombre de premiers",
+			"valeur": {
+				"somme": [
+					"interne-loups-premier",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": "interne-loups-premier"
+								}
+							},
+							0
+						]
+					},
+					"interne-loups-neutre-premier"
+				]
+			}
+		},
+		{
+			"id": "interne-loups-reste",
+			"libelle": "Loups : hors premier rang",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-loups-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": "loups"
+			}
+		},
+		{
+			"id": "interne-loups-neutre-reste",
+			"libelle": "Loups : neutre hors premier rang",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-loups-neutre-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": "interne-loups-neutre"
+			}
+		},
+		{
+			"id": "interne-loups-deuxieme",
+			"libelle": "Loups : deuxième valeur",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-loups-reste",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-reste",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "interne-loups-reste"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-reste",
+								">=",
+								"interne-loups-neutre-reste"
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-loups-neutre-deuxieme",
+			"libelle": "Loups : neutre deuxième valeur",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-loups-neutre-reste",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-neutre-reste",
+								">=",
+								"interne-loups-reste"
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-neutre-reste",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "interne-loups-reste"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-loups-reste-2",
+			"libelle": "Loups : hors deux premières valeurs",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-loups-deuxieme",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": "interne-loups-reste"
+			}
+		},
+		{
+			"id": "interne-loups-troisieme",
+			"libelle": "Loups : troisième valeur",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-loups-reste-2",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-reste-2",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "interne-loups-reste-2"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						{
+							"compare": [
+								"interne-loups-reste-2",
+								">=",
+								{
+									"si": {
+										"compare": [
+											"interne-loups-neutre-deuxieme",
+											"=",
+											1
+										]
+									},
+									"alors": 0,
+									"sinon": "interne-loups-neutre-reste"
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-loups",
+			"libelle": "Points des loups",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-loups-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 12,
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-loups-deuxieme",
+							"=",
+							1
+						]
+					},
+					"alors": {
+						"si": {
+							"compare": [
+								"interne-loups-nombre-premiers",
+								"=",
+								1
+							]
+						},
+						"alors": 8,
+						"sinon": {
+							"si": {
+								"compare": [
+									"interne-loups-nombre-premiers",
+									"=",
+									2
+								]
+							},
+							"alors": 4,
+							"sinon": 0
+						}
+					},
+					"sinon": {
+						"si": {
+							"et": [
+								{
+									"compare": [
+										"interne-loups-troisieme",
+										"=",
+										1
+									]
+								},
+								{
+									"compare": [
+										{
+											"somme": [
+												"interne-loups-nombre-premiers",
+												{
+													"somme": [
+														"interne-loups-deuxieme",
+														{
+															"siVide": [
+																{
+																	"autres": {
+																		"operation": "somme",
+																		"valeur": "interne-loups-deuxieme"
+																	}
+																},
+																0
+															]
+														},
+														"interne-loups-neutre-deuxieme"
+													]
+												}
+											]
+										},
+										"=",
+										2
+									]
+								}
+							]
+						},
+						"alors": 4,
+						"sinon": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "lacunes",
+			"libelle": "Lacunes",
+			"valeur": {
+				"difference": [
+					{
+						"somme": [
+							{
+								"si": {
+									"compare": [
+										"abeilles",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"ours",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"truites",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"renards",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"aigles",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"libellules",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"cerfs",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"lapins",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"clairieres",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"points-ruisseau",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							},
+							{
+								"si": {
+									"compare": [
+										"points-loups",
+										">",
+										0
+									]
+								},
+								"alors": 0,
+								"sinon": 1
+							}
+						]
+					},
+					{
+						"produit": [
+							0,
+							{
+								"produit": [
+									"abeilles",
+									"ours",
+									"truites",
+									"renards",
+									"aigles",
+									"libellules"
+								]
+							},
+							{
+								"produit": [
+									"cerfs",
+									"lapins",
+									"clairieres",
+									"points-ruisseau",
+									"points-loups"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "biodiversite",
+			"libelle": "Biodiversité",
+			"valeur": {
+				"table": {
+					"valeur": "lacunes",
+					"points": [
+						12,
+						12,
+						12,
+						7,
+						3,
+						0,
+						-5,
+						-5,
+						-5,
+						-5,
+						-5,
+						-5
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"abeilles",
+			"ours",
+			"truites",
+			"renards",
+			"aigles",
+			"libellules",
+			"cerfs",
+			"lapins",
+			"clairieres",
+			"points-ruisseau",
+			"points-loups",
+			"biodiversite"
+		]
+	},
+	"source": {
+		"titre": "Écosystème : Forêt, livret de règles, Origames, version du 5 août 2024",
+		"url": "https://www.origames.fr/wp-content/uploads/2023/06/Ecosysteme-Foret_Regles_20240805.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 4 à 7. Les plafonds sont déduits de la grille de 20 cartes et du nombre de cartes de chaque type, ils ne sont pas donnés par le livret."
+	},
+	"remarques": [
+		"Ruisseaux, loups et biodiversité : les points ne sont définitifs qu'une fois les cases remplies pour tout le monde.",
+		"Ruisseaux et loups : à égalité, chaque personne marque les points de sa place, et les rangs suivants pris par l'égalité ne rapportent rien.",
+		"Biodiversité : les types de cartes qui n'ont rapporté aucun point sont des lacunes. 2 ou moins : 12 points. 3 : 7 points. 4 : 3 points. 5 : 0 point. 6 ou plus : 5 points perdus.",
+		"À deux : saisissez les ruisseaux et les loups du joueur neutre chez une seule personne. Ses ruisseaux comptent comme tous connectés.",
+		"Le mode solo n'est pas couvert.",
+		"Égalité au total : le livret ne prévoit pas de départage, la victoire est partagée."
+	]
+}

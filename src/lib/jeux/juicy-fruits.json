@@ -1,0 +1,129 @@
+{
+	"format": 1,
+	"id": "juicy-fruits",
+	"version": 1,
+	"nom": "Frutopia",
+	"motsCles": [
+		"juicy fruits",
+		"fruits",
+		"île",
+		"bateaux",
+		"glaces",
+		"jus de fruits",
+		"stöhr",
+		"heller",
+		"gigamic",
+		"deep print games",
+		"capstone"
+	],
+	"symbole": "soleil",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Dernier à jouer",
+			"valeur": "ordre",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de score",
+			"aide": "Votre position avant de compter les boutiques. Ajoutez 100 par tour complet de piste",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "plages",
+			"libelle": "Location de transats",
+			"unite": "une plage sans bateau",
+			"aide": "Si vous avez cette boutique : nombre de vos plages sans bateau, 4 points chacune",
+			"section": "Boutiques",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "mobiles",
+			"libelle": "Service de restauration",
+			"unite": "un aménagement mobile",
+			"aide": "Si vous avez cette boutique : nombre de vos aménagements marqués de couverts, 4 points chacun",
+			"section": "Boutiques",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 11
+		},
+		{
+			"id": "etoiles",
+			"libelle": "Office du tourisme",
+			"aide": "Si vous avez cette boutique : nombre d'étoiles sur vos bâtiments, 1 point chacune",
+			"section": "Boutiques",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 27
+		},
+		{
+			"id": "bouteilles",
+			"libelle": "Vendeur de limonade",
+			"aide": "Avec l'usine de jus, si vous avez cette boutique : total des bouteilles sous vos deux pions Usine",
+			"section": "Boutiques",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "ordre",
+			"libelle": "Ordre du tour",
+			"aide": "Seulement en cas d'égalité : 1 pour qui a commencé la partie, 2 pour la personne suivante, etc. Ne rapporte rien",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 4
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			{
+				"produit": [
+					"plages",
+					4
+				]
+			},
+			{
+				"produit": [
+					"mobiles",
+					4
+				]
+			},
+			"etoiles",
+			"bouteilles"
+		]
+	},
+	"source": {
+		"titre": "Règle Frutopia, Gigamic, 2021, livret français",
+		"url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=279",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 6, boutiques page 8, usine page 7. Mode solo lu dans le feuillet anglais. Le plafond de la piste n'est pas donné par le livret : il est choisi large."
+	},
+	"remarques": [
+		"Les points des bateaux, des aménagements, des glaces et de l'usine se marquent sur la piste pendant la partie. Seules les boutiques se comptent à la fin.",
+		"Chaque boutique n'existe qu'en un exemplaire : laissez vide celle que vous n'avez pas.",
+		"Les fruits restants ne rapportent rien.",
+		"Égalité : parmi les ex aequo, la personne qui a joué en dernier l'emporte.",
+		"En solo, ajoutez l'adversaire Ananas comme deuxième participant, avec 2 pour l'ordre du tour et 1 pour vous : l'égalité lui revient."
+	]
+}

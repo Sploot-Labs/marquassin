@@ -1,0 +1,162 @@
+[
+	{
+		"nom": "exemple du livret, page 25 (Rouge), avec un adversaire inventé (Bleu)",
+		"manches": 1,
+		"saisies": {
+			"Rouge": {
+				"0": {
+					"ateliers": 3,
+					"comptoirs": 1,
+					"maisons": 2,
+					"niveau-1": 5,
+					"niveau-2": 4,
+					"niveau-3": 2,
+					"rubans-gris": 2,
+					"rubans-noirs": 3,
+					"rubans-jaunes": 2,
+					"rubans-bleus": 1,
+					"manuscrits": 18,
+					"clerge": 1,
+					"dettes": 1,
+					"actes-acquis": 4,
+					"actes-approuves": 2,
+					"pauvrete": 4,
+					"maitre": true
+				}
+			},
+			"Bleu": {
+				"0": {
+					"ateliers": 1,
+					"comptoirs": 0,
+					"maisons": 0,
+					"niveau-1": 3,
+					"niveau-2": 2,
+					"niveau-3": 1,
+					"rubans-gris": 0,
+					"rubans-noirs": 0,
+					"rubans-jaunes": 0,
+					"rubans-bleus": 2,
+					"manuscrits": 0,
+					"clerge": 0,
+					"dettes": 0,
+					"actes-acquis": 0,
+					"actes-approuves": 3,
+					"pauvrete": 8
+				}
+			}
+		},
+		"totaux": {
+			"Rouge": 109,
+			"Bleu": 31
+		},
+		"gagnants": [
+			"Rouge"
+		]
+	},
+	{
+		"nom": "exemple inventé : total négatif et royaume divisé à 2 joueurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ateliers": 0,
+					"comptoirs": 0,
+					"maisons": 0,
+					"niveau-1": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"rubans-gris": 0,
+					"rubans-noirs": 0,
+					"rubans-jaunes": 0,
+					"rubans-bleus": 0,
+					"manuscrits": 0,
+					"clerge": 0,
+					"dettes": 4,
+					"actes-acquis": 1,
+					"actes-approuves": 0
+				}
+			},
+			"B": {
+				"0": {
+					"ateliers": 0,
+					"comptoirs": 3,
+					"maisons": 3,
+					"niveau-1": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"rubans-gris": 1,
+					"rubans-noirs": 1,
+					"rubans-jaunes": 1,
+					"rubans-bleus": 1,
+					"manuscrits": 0,
+					"clerge": 2,
+					"dettes": 0,
+					"actes-acquis": 0,
+					"actes-approuves": 1,
+					"pauvrete": 12,
+					"prosperite": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": -7,
+			"B": 85
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux pièces et ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ateliers": 2,
+					"comptoirs": 0,
+					"maisons": 0,
+					"niveau-1": 0,
+					"niveau-2": 0,
+					"niveau-3": 1,
+					"rubans-gris": 0,
+					"rubans-noirs": 0,
+					"rubans-jaunes": 0,
+					"rubans-bleus": 0,
+					"manuscrits": 0,
+					"clerge": 0,
+					"dettes": 0,
+					"actes-acquis": 0,
+					"actes-approuves": 0,
+					"reste": 4
+				}
+			},
+			"B": {
+				"0": {
+					"ateliers": 0,
+					"comptoirs": 1,
+					"maisons": 0,
+					"niveau-1": 0,
+					"niveau-2": 2,
+					"niveau-3": 0,
+					"rubans-gris": 0,
+					"rubans-noirs": 0,
+					"rubans-jaunes": 0,
+					"rubans-bleus": 0,
+					"manuscrits": 0,
+					"clerge": 0,
+					"dettes": 0,
+					"actes-acquis": 0,
+					"actes-approuves": 0,
+					"reste": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 8
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

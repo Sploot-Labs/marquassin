@@ -1,0 +1,150 @@
+[
+	{
+		"nom": "décompte du livret, page 10 (A), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"colonies": 26,
+					"statues": 30,
+					"argent-1": 27,
+					"or": 1,
+					"series": 3,
+					"cartes": 47,
+					"pieces": 11,
+					"argent-2": 18
+				}
+			},
+			"B": {
+				"0": {
+					"colonies": 15,
+					"statues": 12,
+					"argent-1": 0,
+					"or": 0,
+					"series": 2,
+					"cartes": 40,
+					"pieces": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 149,
+			"B": 67
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : les trois cartes violettes et deux médailles d'or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"colonies": 10,
+					"statues": 20,
+					"argent-1": 15,
+					"or": 2,
+					"series": 2,
+					"cartes": 30,
+					"pieces": 9,
+					"argent-2": 21,
+					"argent-entier": true,
+					"series-plus": true,
+					"joker": true
+				}
+			},
+			"B": {
+				"0": {
+					"colonies": 26,
+					"statues": 30,
+					"argent-1": 25,
+					"or": 0,
+					"series": 3,
+					"cartes": 40,
+					"pieces": 0,
+					"argent-entier": true,
+					"series-plus": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 140,
+			"B": 133
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux pièces restantes, pas au total des pièces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"colonies": 10,
+					"statues": 12,
+					"argent-1": 0,
+					"or": 0,
+					"series": 0,
+					"cartes": 20,
+					"pieces": 10
+				}
+			},
+			"B": {
+				"0": {
+					"colonies": 10,
+					"statues": 12,
+					"argent-1": 0,
+					"or": 0,
+					"series": 0,
+					"cartes": 21,
+					"pieces": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"colonies": 5,
+					"statues": 4,
+					"argent-1": 0,
+					"or": 0,
+					"series": 1,
+					"cartes": 20,
+					"pieces": 3
+				}
+			},
+			"B": {
+				"0": {
+					"colonies": 2,
+					"statues": 4,
+					"argent-1": 0,
+					"or": 0,
+					"series": 2,
+					"cartes": 23,
+					"pieces": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 29,
+			"B": 29
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,141 @@
+[
+	{
+		"nom": "inventé : partie à trois, mission manquée pour une personne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"planetes": 16,
+					"empire": 5,
+					"mission": 0
+				}
+			},
+			"B": {
+				"0": {
+					"planetes": 17,
+					"empire": 5,
+					"mission": 3
+				}
+			},
+			"C": {
+				"0": {
+					"planetes": 9,
+					"empire": 8,
+					"mission": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 21,
+			"B": 25,
+			"C": 19
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par le nombre de planètes, avant le niveau",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"planetes": 13,
+					"empire": 8,
+					"mission": 2,
+					"nombre-planetes": 3,
+					"ressources": 9
+				}
+			},
+			"B": {
+				"0": {
+					"planetes": 18,
+					"empire": 3,
+					"mission": 2,
+					"nombre-planetes": 5,
+					"ressources": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 23,
+			"B": 23
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même nombre de planètes, le niveau d'empire départage avant les ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"planetes": 14,
+					"empire": 8,
+					"mission": 0,
+					"nombre-planetes": 4,
+					"ressources": 2
+				}
+			},
+			"B": {
+				"0": {
+					"planetes": 17,
+					"empire": 5,
+					"mission": 0,
+					"nombre-planetes": 4,
+					"ressources": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 22
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : les ressources départagent, puis victoire partagée entre deux personnes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"planetes": 16,
+					"empire": 5,
+					"mission": 2,
+					"nombre-planetes": 4,
+					"ressources": 5
+				}
+			},
+			"B": {
+				"0": {
+					"planetes": 16,
+					"empire": 5,
+					"mission": 2,
+					"nombre-planetes": 4,
+					"ressources": 8
+				}
+			},
+			"C": {
+				"0": {
+					"planetes": 16,
+					"empire": 5,
+					"mission": 2,
+					"nombre-planetes": 4,
+					"ressources": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 23,
+			"B": 23,
+			"C": 23
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	}
+]

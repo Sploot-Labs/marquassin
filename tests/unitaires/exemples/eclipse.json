@@ -1,0 +1,129 @@
+[
+	{
+		"nom": "livret page 25 : décompte de Jérôme (A), adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 6,
+					"secteurs": 12,
+					"monolithes": 1,
+					"decouvertes": 2,
+					"militaire": 1,
+					"avancee": 4,
+					"nano": 5,
+					"ambassadeurs": 1,
+					"peuple": 2,
+					"traitre": true
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 5,
+					"secteurs": 10,
+					"monolithes": 0,
+					"decouvertes": 1,
+					"militaire": 3,
+					"avancee": 2,
+					"nano": 4,
+					"ambassadeurs": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 29,
+			"B": 19
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : pistes de 6 et 7 technologies, portails et bonus de Planta",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 0,
+					"secteurs": 14,
+					"monolithes": 2,
+					"decouvertes": 0,
+					"militaire": 7,
+					"avancee": 6,
+					"nano": 3,
+					"peuple": 7,
+					"portails": 3
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 9,
+					"secteurs": 11,
+					"monolithes": 0,
+					"decouvertes": 3,
+					"militaire": 4,
+					"avancee": 4,
+					"nano": 4,
+					"portails": 0
+				}
+			},
+			"C": {
+				"0": {
+					"reputation": 0,
+					"secteurs": 0,
+					"monolithes": 0,
+					"decouvertes": 0,
+					"militaire": 0,
+					"avancee": 0,
+					"nano": 0,
+					"traitre": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 29,
+			"C": -2
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux ressources en stock",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 4,
+					"secteurs": 10,
+					"monolithes": 0,
+					"decouvertes": 1,
+					"militaire": 4,
+					"avancee": 0,
+					"nano": 0,
+					"ressources": 12
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 3,
+					"secteurs": 8,
+					"monolithes": 1,
+					"decouvertes": 0,
+					"militaire": 3,
+					"avancee": 5,
+					"nano": 4,
+					"ressources": 17
+				}
+			}
+		},
+		"totaux": {
+			"A": 17,
+			"B": 17
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,95 @@
+[
+	{
+		"nom": "l'Empereur fait la différence",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parcelles": 9,
+					"jardinier": 12,
+					"panda": 10,
+					"empereur": true
+				}
+			},
+			"B": {
+				"0": {
+					"parcelles": 11,
+					"jardinier": 7,
+					"panda": 14
+				}
+			},
+			"C": {
+				"0": {
+					"parcelles": 4,
+					"jardinier": 0,
+					"panda": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 32,
+			"C": 19
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée par les objectifs Panda",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parcelles": 10,
+					"jardinier": 8,
+					"panda": 9,
+					"empereur": true
+				}
+			},
+			"B": {
+				"0": {
+					"parcelles": 6,
+					"jardinier": 11,
+					"panda": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 29,
+			"B": 29
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parcelles": 8,
+					"jardinier": 5,
+					"panda": 9,
+					"empereur": true
+				}
+			},
+			"B": {
+				"0": {
+					"parcelles": 5,
+					"jardinier": 10,
+					"panda": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

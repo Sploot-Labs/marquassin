@@ -1,0 +1,144 @@
+[
+	{
+		"nom": "inventé : à trois, repère resté au milieu, cartes impaires",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"extensions": 5,
+					"repere": 4,
+					"digue": 12,
+					"moutons": 11,
+					"tuiles": 9,
+					"pieces": 4,
+					"cartes": 5
+				}
+			},
+			"B": {
+				"0": {
+					"extensions": 0,
+					"repere": 4,
+					"digue": 8,
+					"moutons": 14,
+					"tuiles": 6,
+					"pieces": 7,
+					"cartes": 3
+				}
+			},
+			"C": {
+				"0": {
+					"extensions": 3,
+					"repere": 4,
+					"digue": 21,
+					"moutons": 5,
+					"tuiles": 12,
+					"pieces": 0,
+					"cartes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 65,
+			"B": 64,
+			"C": 51
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à deux, digue rompue, pièces négatives, égalité départagée par la digue",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"extensions": 0,
+					"repere": 1,
+					"digue": 10,
+					"moutons": 4,
+					"tuiles": 5,
+					"pieces": -3,
+					"cartes": 1
+				}
+			},
+			"B": {
+				"0": {
+					"extensions": 2,
+					"repere": 1,
+					"digue": 9,
+					"moutons": 3,
+					"tuiles": 4,
+					"pieces": 1,
+					"cartes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à quatre, digue solide, égalité départagée par la place du marqueur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"extensions": 0,
+					"repere": 7,
+					"digue": 6,
+					"moutons": 10,
+					"tuiles": 3,
+					"pieces": 2,
+					"cartes": 4
+				}
+			},
+			"B": {
+				"0": {
+					"extensions": 0,
+					"repere": 7,
+					"digue": 6,
+					"moutons": 9,
+					"tuiles": 8,
+					"pieces": 4,
+					"cartes": 0,
+					"devant": true
+				}
+			},
+			"C": {
+				"0": {
+					"extensions": 0,
+					"repere": 7,
+					"digue": 26,
+					"moutons": 8,
+					"tuiles": 0,
+					"pieces": 0,
+					"cartes": 1
+				}
+			},
+			"D": {
+				"0": {
+					"extensions": 4,
+					"repere": 7,
+					"digue": 0,
+					"moutons": 0,
+					"tuiles": 10,
+					"pieces": 1,
+					"cartes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 57,
+			"C": 40,
+			"D": 15
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

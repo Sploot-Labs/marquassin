@@ -1,0 +1,103 @@
+{
+	"format": 1,
+	"id": "tyrants-of-the-underdark",
+	"version": 1,
+	"nom": "Les Tyrans de l'Ombreterre",
+	"motsCles": [
+		"tyrants of the underdark",
+		"outreterre",
+		"drow",
+		"elfes noirs",
+		"donjons et dragons",
+		"dungeons and dragons",
+		"deckbuilding",
+		"majorité",
+		"gale force nine"
+	],
+	"symbole": "couronne",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "sites",
+			"libelle": "Sites contrôlés",
+			"aide": "Additionnez la valeur imprimée de chaque site que vous contrôlez, contrôle total compris",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "controle-total",
+			"libelle": "Sites sous contrôle total",
+			"unite": "un site sous contrôle total",
+			"aide": "2 points de plus par site : toutes les places sont à vos troupes et aucun espion ennemi n'y est",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "trophees",
+			"libelle": "Troupes dans la salle des trophées",
+			"aide": "1 point par troupe, blanches comprises",
+			"type": "nombre",
+			"min": 0,
+			"max": 160
+		},
+		{
+			"id": "deck",
+			"libelle": "Cartes du deck",
+			"aide": "Additionnez la valeur de deck des cartes de votre pioche, de votre main et de votre défausse",
+			"type": "nombre",
+			"min": -60,
+			"max": 300
+		},
+		{
+			"id": "cercle",
+			"libelle": "Cartes du cercle intérieur",
+			"aide": "Additionnez la valeur de cercle intérieur des cartes promues, pas leur valeur de deck",
+			"type": "nombre",
+			"min": -60,
+			"max": 300
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons de points",
+			"aide": "Total des jetons gagnés pendant la partie, en valeurs de 1 et de 5",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		}
+	],
+	"score": {
+		"somme": [
+			"sites",
+			{
+				"produit": [
+					"controle-total",
+					2
+				]
+			},
+			"trophees",
+			"deck",
+			"cercle",
+			"jetons"
+		]
+	},
+	"source": {
+		"titre": "Tyrants of the Underdark, livret de règles anglais, Gale Force Nine, 2016",
+		"url": "https://cdn.1j1ju.com/medias/6c/f4/36-tyrants-of-the-underdark-board-game-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 14. Livret anglais de la première édition : le livret français de 2021 n'a pas été trouvé, les termes français sont les nôtres. Le livret ne donne ni exemple chiffré ni maximum."
+	},
+	"remarques": [
+		"Égalité : la victoire est partagée, le livret ne prévoit pas de départage.",
+		"Un site sous contrôle total rapporte sa valeur imprimée, puis 2 points de plus.",
+		"Une carte promue ne compte que dans le cercle intérieur. Une carte dévorée ne compte plus."
+	]
+}

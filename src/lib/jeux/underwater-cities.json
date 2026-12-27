@@ -1,0 +1,219 @@
+{
+	"format": 1,
+	"id": "underwater-cities",
+	"version": 1,
+	"nom": "Underwater Cities",
+	"motsCles": [
+		"cités sous-marines",
+		"villes sous-marines",
+		"suchy",
+		"delicious games",
+		"rio grande games",
+		"intrafin",
+		"mer",
+		"dômes",
+		"tunnels",
+		"réseau"
+	],
+	"symbole": "vague",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ordre du tour",
+			"valeur": "ordre",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après la dernière production et une fois les villes nourries",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "metropole",
+			"libelle": "Métropole marron",
+			"aide": "Celle en haut à gauche du plateau, si deux tunnels la connectent à votre réseau. 0 sinon",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes de fin de partie",
+			"aide": "Total de vos cartes de score de fin de partie. Payez d'abord les ressources qu'elles demandent",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "cites-0",
+			"libelle": "Villes sans bâtiment",
+			"unite": "une ville",
+			"aide": "2 points par ville. Une ville non connectée ne compte pas",
+			"section": "Villes connectées au réseau",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "cites-1",
+			"libelle": "Villes à 1 type de bâtiment",
+			"unite": "une ville",
+			"aide": "3 points par ville, même avec plusieurs bâtiments du même type",
+			"section": "Villes connectées au réseau",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "cites-2",
+			"libelle": "Villes à 2 types de bâtiments",
+			"unite": "une ville",
+			"aide": "4 points par ville",
+			"section": "Villes connectées au réseau",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "cites-3",
+			"libelle": "Villes à 3 types de bâtiments",
+			"unite": "une ville",
+			"aide": "6 points par ville : ferme, usine de dessalement et laboratoire",
+			"section": "Villes connectées au réseau",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "biomateriaux",
+			"libelle": "Biomatériaux",
+			"unite": "un biomatériau",
+			"aide": "Chacun se vend 2 crédits",
+			"section": "Ressources restantes",
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "ressources",
+			"libelle": "Crédits, varechs, sciences et plastaciers",
+			"aide": "Total des quatre sortes, sans les biomatériaux. Comptez la valeur des jetons",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "Ordre refait à la fin de la dernière manche, selon la piste Fédération. La première place l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1re"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-cites",
+			"libelle": "Points des villes",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"cites-0"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"cites-1"
+						]
+					},
+					{
+						"produit": [
+							4,
+							"cites-2"
+						]
+					},
+					{
+						"produit": [
+							6,
+							"cites-3"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					{
+						"somme": [
+							{
+								"produit": [
+									2,
+									"biomateriaux"
+								]
+							},
+							"ressources"
+						]
+					},
+					4
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"metropole",
+			"cartes",
+			"points-cites",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Règle Underwater Cities, Delicious Games, jeu de base, version française",
+		"url": "https://assets.deliciousgames.org/rules/UnderwaterCities-rules-FR-web.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 17, métropoles page 20. L'exemple du livret donne chaque partie du décompte, sans la piste de score ni le total général. Les extensions ne sont pas couvertes."
+	},
+	"remarques": [
+		"Seules les villes reliées à votre ville de départ par des tunnels comptent. La ville de départ compte toujours.",
+		"Les points des productions, des contrats et des effets immédiats sont déjà sur la piste de score.",
+		"En solo, la partie est gagnée avec au moins 7 villes connectées et au moins 100 points : à vérifier vous-même."
+	]
+}

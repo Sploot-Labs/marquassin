@@ -1,0 +1,217 @@
+[
+	{
+		"nom": "exemples du décompte final du livret, un par joueur",
+		"manches": 1,
+		"saisies": {
+			"Vertes": {
+				"0": {
+					"piste": 0,
+					"serie1": 5,
+					"serie2": 1,
+					"paysans": 0,
+					"agriculture": 0,
+					"fabricants": 0,
+					"outils": 0,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 5,
+					"ressources": 0
+				}
+			},
+			"Paysans": {
+				"0": {
+					"piste": 0,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 5,
+					"agriculture": 7,
+					"fabricants": 0,
+					"outils": 0,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 5,
+					"ressources": 0
+				}
+			},
+			"Fabricants": {
+				"0": {
+					"piste": 0,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 0,
+					"fabricants": 3,
+					"outils": 7,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 5,
+					"ressources": 0
+				}
+			},
+			"Constructeurs": {
+				"0": {
+					"piste": 0,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 0,
+					"fabricants": 0,
+					"outils": 0,
+					"constructeurs": 7,
+					"batiments": 6,
+					"chamanes": 0,
+					"figurines": 5,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"Vertes": 26,
+			"Paysans": 35,
+			"Fabricants": 21,
+			"Constructeurs": 42
+		},
+		"gagnants": [
+			"Constructeurs"
+		]
+	},
+	{
+		"nom": "exemple des chamanes du livret, et piste négative",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 0,
+					"fabricants": 0,
+					"outils": 0,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 3,
+					"figurines": 8,
+					"ressources": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": -10,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 0,
+					"fabricants": 0,
+					"outils": 0,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 5,
+					"ressources": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": -6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée à la somme des trois niveaux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 90,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 6,
+					"fabricants": 0,
+					"outils": 2,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 6,
+					"ressources": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 3,
+					"fabricants": 0,
+					"outils": 6,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 7,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 90
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 90,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 3,
+					"fabricants": 0,
+					"outils": 4,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 5,
+					"ressources": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"serie1": 0,
+					"serie2": 0,
+					"paysans": 0,
+					"agriculture": 4,
+					"fabricants": 0,
+					"outils": 3,
+					"constructeurs": 0,
+					"batiments": 0,
+					"chamanes": 0,
+					"figurines": 5,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 90
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

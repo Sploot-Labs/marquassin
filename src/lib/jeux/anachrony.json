@@ -1,0 +1,244 @@
+{
+	"format": 1,
+	"id": "anachrony",
+	"version": 1,
+	"nom": "Anachrony",
+	"motsCles": [
+		"mindclash games",
+		"mindclash",
+		"turczi",
+		"voyage dans le temps",
+		"vortex",
+		"exosquelettes",
+		"ouvriers",
+		"science-fiction"
+	],
+	"symbole": "spirale",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Eau restante",
+			"valeur": "eau",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Ressources restantes",
+			"valeur": "ressources",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "batiments",
+			"libelle": "Points des Bâtiments",
+			"aide": "Points inscrits sur vos Bâtiments. Avec le Laboratoire 406, ajoutez 2 points par Anomalie",
+			"section": "Points des plateaux et tuiles",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "superprojets",
+			"libelle": "Points des Superprojets",
+			"aide": "Valeur en haut à gauche de chaque tuile, plus 3 par Superprojet avec The Ultimate Plan",
+			"section": "Points des plateaux et tuiles",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "voyage",
+			"libelle": "Points de Voyage Temporel",
+			"aide": "Points sous votre marqueur, plus 1 par étape avec Archive of the Eras",
+			"section": "Points des plateaux et tuiles",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "moral",
+			"libelle": "Points de Moral",
+			"aide": "Points sous votre marqueur, parfois négatifs. Avec Synthetic Endorphins, pas moins de 0",
+			"section": "Points des plateaux et tuiles",
+			"type": "nombre",
+			"min": -20,
+			"max": 20
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Point de Victoire",
+			"aide": "Total des jetons de 1 et de 5 points, Évacuation comprise",
+			"section": "Points des plateaux et tuiles",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "cercles",
+			"libelle": "Découvertes rondes",
+			"unite": "une Découverte ronde",
+			"aide": "1 point par Découverte",
+			"section": "Découvertes",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "triangles",
+			"libelle": "Découvertes triangulaires",
+			"unite": "une Découverte triangulaire",
+			"aide": "1 point par Découverte",
+			"section": "Découvertes",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "carres",
+			"libelle": "Découvertes carrées",
+			"unite": "une Découverte carrée",
+			"aide": "2 points de plus par série des trois formes",
+			"section": "Découvertes",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "anomalies",
+			"libelle": "Anomalies restantes",
+			"unite": "une Anomalie",
+			"aide": "3 points perdus par Anomalie sur votre plateau",
+			"section": "Pénalités et conditions",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "vortex",
+			"libelle": "Jetons Vortex non retirés",
+			"unite": "un jeton Vortex",
+			"aide": "2 points perdus par jeton resté sur la Chronologie, après avoir payé ce que vous pouvez",
+			"section": "Pénalités et conditions",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "conditions",
+			"libelle": "Conditions de Fin de Partie",
+			"unite": "une condition",
+			"aide": "3 points par carte remplie. À égalité, chaque personne concernée la marque",
+			"section": "Pénalités et conditions",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "eau",
+			"libelle": "Eau restante",
+			"aide": "Après le retrait des jetons Vortex ; le plus grand nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"aide": "Si l'égalité persiste : Titanium, Uranium, Or et Neutronium",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-decouvertes",
+			"libelle": "Points des Découvertes",
+			"valeur": {
+				"somme": [
+					"cercles",
+					"triangles",
+					"carres",
+					{
+						"produit": [
+							2,
+							{
+								"min": [
+									"cercles",
+									"triangles",
+									"carres"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-conditions",
+			"libelle": "Points des conditions",
+			"valeur": {
+				"produit": [
+					3,
+					"conditions"
+				]
+			}
+		},
+		{
+			"id": "penalites",
+			"libelle": "Points perdus",
+			"valeur": {
+				"oppose": {
+					"somme": [
+						{
+							"produit": [
+								3,
+								"anomalies"
+							]
+						},
+						{
+							"produit": [
+								2,
+								"vortex"
+							]
+						}
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"batiments",
+			"superprojets",
+			"voyage",
+			"moral",
+			"jetons",
+			"points-decouvertes",
+			"points-conditions",
+			"penalites"
+		]
+	},
+	"source": {
+		"titre": "Règles du jeu Anachrony, Mindclash Games, jeu de base, en français",
+		"url": "https://cdn.1j1ju.com/medias/6d/db/18-anachrony-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 19 du livret. Le livret ne chiffre aucun score complet : les exemples sont inventés. Le carnet de scores de la boîte n'a pas été vu. Le mode solo contre le Chronobot n'est pas couvert."
+	},
+	"remarques": [
+		"Avant de compter, retirez vos jetons Vortex de la Chronologie en payant ce qu'ils demandent. Ces retraits ne font pas avancer le marqueur Voyage Temporel.",
+		"Une série réunit une Découverte ronde, une triangulaire et une carrée. Les icônes peuvent être différentes.",
+		"Si l'égalité persiste après l'Eau et les Ressources, la victoire est partagée."
+	]
+}

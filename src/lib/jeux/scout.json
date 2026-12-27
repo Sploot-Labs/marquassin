@@ -1,0 +1,96 @@
+{
+	"format": 1,
+	"id": "scout",
+	"version": 1,
+	"nom": "Scout",
+	"motsCles": [
+		"cartes",
+		"cirque",
+		"oink games",
+		"kei kajino",
+		"spectacle"
+	],
+	"symbole": "cartes",
+	"ambiance": "fete",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": null,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "cartes",
+			"libelle": "Cartes récupérées",
+			"unite": "une carte récupérée",
+			"aide": "Cartes retournées devant vous : 1 point chacune",
+			"type": "compteur",
+			"min": 0,
+			"max": 45
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Scout",
+			"unite": "un jeton Scout",
+			"aide": "1 point chacun ; à 2, ceux que vous n'avez pas dépensés",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "main",
+			"libelle": "Cartes restées en main",
+			"unite": "une carte en main",
+			"aide": "1 point perdu par carte",
+			"type": "compteur",
+			"min": 0,
+			"max": 45
+		},
+		{
+			"id": "imbattu",
+			"libelle": "Série restée imbattue",
+			"aide": "La manche s'arrête car personne n'a pu battre votre série : vos cartes en main ne coûtent rien",
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "perte",
+			"libelle": "Points perdus en main",
+			"valeur": {
+				"si": {
+					"compare": [
+						"imbattu",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"oppose": "main"
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"cartes",
+			"jetons",
+			"perte"
+		]
+	},
+	"source": {
+		"titre": "Scout, Game Instructions, Oink Games, version 1.1, 2021",
+		"url": "https://www.boardgamesbot.com/assets/games-library/scout/manual_eng.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Numérisation du livret anglais de l'éditeur, hébergée par un site tiers. Le livret français n'a pas été trouvé en ligne."
+	},
+	"remarques": [
+		"Jouez autant de manches qu'il y a de joueurs, donc 2 manches à deux.",
+		"Le jeton Scout & Show et la série encore en jeu ne rapportent rien.",
+		"En cas d'égalité, la victoire est partagée."
+	]
+}

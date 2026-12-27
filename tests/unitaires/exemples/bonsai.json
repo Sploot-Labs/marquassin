@@ -1,0 +1,109 @@
+[
+	{
+		"nom": "livret page 6 ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Livret": {
+				"0": {
+					"feuilles": 13,
+					"fleurs": 19,
+					"fruits": 2,
+					"parchemins": 23,
+					"objectifs": 5
+				}
+			},
+			"Adversaire": {
+				"0": {
+					"feuilles": 11,
+					"fleurs": 14,
+					"fruits": 3,
+					"parchemins": 8,
+					"objectifs": 9
+				}
+			}
+		},
+		"totaux": {
+			"Livret": 100,
+			"Adversaire": 85
+		},
+		"gagnants": [
+			"Livret"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'ordre du tour, à quatre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"feuilles": 10,
+					"fleurs": 12,
+					"fruits": 2,
+					"parchemins": 10,
+					"objectifs": 15,
+					"position": 1
+				}
+			},
+			"B": {
+				"0": {
+					"feuilles": 12,
+					"fleurs": 10,
+					"fruits": 1,
+					"parchemins": 16,
+					"objectifs": 12,
+					"position": 3
+				}
+			},
+			"C": {
+				"0": {
+					"feuilles": 9,
+					"fleurs": 8,
+					"fruits": 4,
+					"parchemins": 0,
+					"objectifs": 16,
+					"position": 2
+				}
+			},
+			"D": {
+				"0": {
+					"feuilles": 8,
+					"fleurs": 20,
+					"fruits": 0,
+					"parchemins": 14,
+					"objectifs": 0,
+					"position": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 81,
+			"B": 81,
+			"C": 79,
+			"D": 58
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, sans carte Parchemin",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"feuilles": 12,
+					"fleurs": 15,
+					"fruits": 3,
+					"parchemins": 0,
+					"objectifs": 28
+				}
+			}
+		},
+		"totaux": {
+			"A": 100
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,137 @@
+[
+	{
+		"nom": "livret page 11 : le chien Nico rapporte 24 $ à Ross (un seul chien, pas une partie entière), adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chiens": 16,
+					"pourboires": 8,
+					"objectifs": 0,
+					"avis": 2,
+					"publicites": 0
+				}
+			},
+			"B": {
+				"0": {
+					"chiens": 12,
+					"pourboires": 4,
+					"objectifs": 0,
+					"avis": 1,
+					"publicites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 16
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : 5e étoile et publicités",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chiens": 92,
+					"pourboires": 18,
+					"objectifs": 20,
+					"avis": 4,
+					"publicites": 2
+				}
+			},
+			"B": {
+				"0": {
+					"chiens": 84,
+					"pourboires": 22,
+					"objectifs": 16,
+					"avis": 5,
+					"publicites": 3
+				}
+			},
+			"C": {
+				"0": {
+					"chiens": 0,
+					"pourboires": 0,
+					"objectifs": 0,
+					"avis": 0,
+					"publicites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 138,
+			"B": 144,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux avis",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chiens": 80,
+					"pourboires": 20,
+					"objectifs": 12,
+					"avis": 3,
+					"publicites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"chiens": 70,
+					"pourboires": 20,
+					"objectifs": 12,
+					"avis": 5,
+					"publicites": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 116,
+			"B": 116
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chiens": 75,
+					"pourboires": 14,
+					"objectifs": 15,
+					"avis": 4,
+					"publicites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"chiens": 80,
+					"pourboires": 12,
+					"objectifs": 8,
+					"avis": 4,
+					"publicites": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 108,
+			"B": 108
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

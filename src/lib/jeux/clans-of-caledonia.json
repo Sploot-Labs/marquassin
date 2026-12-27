@@ -1,0 +1,1409 @@
+{
+	"format": 1,
+	"id": "clans-of-caledonia",
+	"version": 1,
+	"nom": "Clans of Caledonia",
+	"motsCles": [
+		"karma games",
+		"pixie games",
+		"juma al-joujou",
+		"écosse",
+		"whisky",
+		"highlands",
+		"économie"
+	],
+	"symbole": "tonneau",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Argent restant",
+			"valeur": {
+				"difference": [
+					"argent",
+					{
+						"produit": [
+							"points-argent",
+							10
+						]
+					}
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "gloire",
+			"libelle": "Points de Gloire",
+			"aide": "Cases parcourues sur la piste de Gloire, tours complets compris : 1 point chacune",
+			"type": "nombre",
+			"min": 0,
+			"max": 200,
+			"raccourcis": [
+				1,
+				5,
+				10
+			]
+		},
+		{
+			"id": "base",
+			"libelle": "Marchandises de base",
+			"aide": "Lait, laine et céréales en stock : 1 point chacune",
+			"section": "Stock et argent",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "transformes",
+			"libelle": "Produits transformés",
+			"aide": "Fromage, pain et whisky en stock : 2 points chacun",
+			"section": "Stock et argent",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent",
+			"aide": "Vos livres en fin de partie : 1 point par lot de 10. Le reste départage les égalités.",
+			"section": "Stock et argent",
+			"type": "nombre",
+			"min": 0,
+			"max": 1000
+		},
+		{
+			"id": "houblon",
+			"libelle": "Houblon",
+			"aide": "Houblon importé sur vos contrats remplis : 1 point chacun",
+			"section": "Contrats remplis",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "coton",
+			"libelle": "Coton",
+			"aide": "Coton importé sur vos contrats remplis : 3, 4 ou 5 points chacun selon la rareté. Écrivez 0 si vous n'en avez pas.",
+			"section": "Contrats remplis",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "tabac",
+			"libelle": "Tabac",
+			"aide": "Tabac importé sur vos contrats remplis. Écrivez 0 si vous n'en avez pas.",
+			"section": "Contrats remplis",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "canne",
+			"libelle": "Canne à sucre",
+			"aide": "Canne à sucre importée sur vos contrats remplis. Écrivez 0 si vous n'en avez pas.",
+			"section": "Contrats remplis",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "fixes",
+			"libelle": "Marchandises importées fixes",
+			"aide": "Variante conseillée pour une première partie : coton, tabac et canne à sucre valent 4 points chacun. Chaque personne la coche.",
+			"section": "Contrats remplis",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "contrats",
+			"libelle": "Contrats d'exportation remplis",
+			"aide": "Leur nombre. L'application attribue les points du classement.",
+			"section": "Contrats remplis",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "villages",
+			"libelle": "Villages reliés",
+			"aide": "Le plus grand groupe de vos villages à portée d'Expédition les uns des autres. Une unité isolée est un village.",
+			"section": "Territoire",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "enchere",
+			"libelle": "Enchère du clan",
+			"aide": "Seulement si vous avez joué la variante des enchères : les points misés, retirés du total",
+			"section": "Variante",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-transformes",
+			"libelle": "Points des produits transformés",
+			"valeur": {
+				"produit": [
+					"transformes",
+					2
+				]
+			}
+		},
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"argent",
+					10
+				]
+			}
+		},
+		{
+			"id": "interne-total-coton",
+			"libelle": "Total importé, coton",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						1
+					]
+				},
+				"alors": "coton",
+				"sinon": {
+					"somme": [
+						"coton",
+						{
+							"autres": {
+								"operation": "somme",
+								"valeur": "coton"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-total-tabac",
+			"libelle": "Total importé, tabac",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						1
+					]
+				},
+				"alors": "tabac",
+				"sinon": {
+					"somme": [
+						"tabac",
+						{
+							"autres": {
+								"operation": "somme",
+								"valeur": "tabac"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-total-canne",
+			"libelle": "Total importé, canne",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						1
+					]
+				},
+				"alors": "canne",
+				"sinon": {
+					"somme": [
+						"canne",
+						{
+							"autres": {
+								"operation": "somme",
+								"valeur": "canne"
+							}
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "points-coton",
+			"libelle": "Points du coton",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"coton",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								"tabac",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								"canne",
+								">=",
+								0
+							]
+						},
+						{
+							"ou": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										"=",
+										1
+									]
+								},
+								{
+									"compare": [
+										{
+											"autres": {
+												"operation": "somme",
+												"valeur": {
+													"si": {
+														"et": [
+															{
+																"compare": [
+																	"coton",
+																	">=",
+																	0
+																]
+															},
+															{
+																"compare": [
+																	"tabac",
+																	">=",
+																	0
+																]
+															},
+															{
+																"compare": [
+																	"canne",
+																	">=",
+																	0
+																]
+															}
+														]
+													},
+													"alors": 1,
+													"sinon": 0
+												}
+											}
+										},
+										"=",
+										{
+											"difference": [
+												{
+													"nombreJoueurs": true
+												},
+												1
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": {
+					"produit": [
+						"coton",
+						{
+							"si": {
+								"compare": [
+									{
+										"siVide": [
+											"fixes",
+											0
+										]
+									},
+									"=",
+									1
+								]
+							},
+							"alors": 4,
+							"sinon": {
+								"somme": [
+									3,
+									{
+										"si": {
+											"compare": [
+												"interne-total-coton",
+												"<=",
+												"interne-total-tabac"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"interne-total-coton",
+												"<=",
+												"interne-total-canne"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							}
+						}
+					]
+				},
+				"sinon": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "points-tabac",
+			"libelle": "Points du tabac",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"coton",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								"tabac",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								"canne",
+								">=",
+								0
+							]
+						},
+						{
+							"ou": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										"=",
+										1
+									]
+								},
+								{
+									"compare": [
+										{
+											"autres": {
+												"operation": "somme",
+												"valeur": {
+													"si": {
+														"et": [
+															{
+																"compare": [
+																	"coton",
+																	">=",
+																	0
+																]
+															},
+															{
+																"compare": [
+																	"tabac",
+																	">=",
+																	0
+																]
+															},
+															{
+																"compare": [
+																	"canne",
+																	">=",
+																	0
+																]
+															}
+														]
+													},
+													"alors": 1,
+													"sinon": 0
+												}
+											}
+										},
+										"=",
+										{
+											"difference": [
+												{
+													"nombreJoueurs": true
+												},
+												1
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": {
+					"produit": [
+						"tabac",
+						{
+							"si": {
+								"compare": [
+									{
+										"siVide": [
+											"fixes",
+											0
+										]
+									},
+									"=",
+									1
+								]
+							},
+							"alors": 4,
+							"sinon": {
+								"somme": [
+									3,
+									{
+										"si": {
+											"compare": [
+												"interne-total-tabac",
+												"<",
+												"interne-total-coton"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"interne-total-tabac",
+												"<=",
+												"interne-total-canne"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							}
+						}
+					]
+				},
+				"sinon": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "points-canne",
+			"libelle": "Points de la canne à sucre",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"coton",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								"tabac",
+								">=",
+								0
+							]
+						},
+						{
+							"compare": [
+								"canne",
+								">=",
+								0
+							]
+						},
+						{
+							"ou": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										"=",
+										1
+									]
+								},
+								{
+									"compare": [
+										{
+											"autres": {
+												"operation": "somme",
+												"valeur": {
+													"si": {
+														"et": [
+															{
+																"compare": [
+																	"coton",
+																	">=",
+																	0
+																]
+															},
+															{
+																"compare": [
+																	"tabac",
+																	">=",
+																	0
+																]
+															},
+															{
+																"compare": [
+																	"canne",
+																	">=",
+																	0
+																]
+															}
+														]
+													},
+													"alors": 1,
+													"sinon": 0
+												}
+											}
+										},
+										"=",
+										{
+											"difference": [
+												{
+													"nombreJoueurs": true
+												},
+												1
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": {
+					"produit": [
+						"canne",
+						{
+							"si": {
+								"compare": [
+									{
+										"siVide": [
+											"fixes",
+											0
+										]
+									},
+									"=",
+									1
+								]
+							},
+							"alors": 4,
+							"sinon": {
+								"somme": [
+									3,
+									{
+										"si": {
+											"compare": [
+												"interne-total-canne",
+												"<",
+												"interne-total-coton"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"interne-total-canne",
+												"<",
+												"interne-total-tabac"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							}
+						}
+					]
+				},
+				"sinon": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-contrats-haut",
+			"libelle": "Meilleur compte des autres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						">=",
+						2
+					]
+				},
+				"alors": {
+					"autres": {
+						"operation": "max",
+						"valeur": "contrats"
+					}
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-contrats-bas",
+			"libelle": "Plus petit compte des autres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						">=",
+						3
+					]
+				},
+				"alors": {
+					"autres": {
+						"operation": "min",
+						"valeur": "contrats"
+					}
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-contrats-tiers",
+			"libelle": "Troisième compte à comparer",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						4
+					]
+				},
+				"alors": {
+					"difference": [
+						{
+							"autres": {
+								"operation": "somme",
+								"valeur": "contrats"
+							}
+						},
+						{
+							"somme": [
+								"interne-contrats-haut",
+								"interne-contrats-bas"
+							]
+						}
+					]
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-contrats-devant",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-contrats-haut",
+								">",
+								"contrats"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-contrats-bas",
+								">",
+								"contrats"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-contrats-tiers",
+								">",
+								"contrats"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-contrats-egaux",
+			"libelle": "Joueurs à égalité, vous compris",
+			"valeur": {
+				"somme": [
+					1,
+					{
+						"si": {
+							"compare": [
+								"interne-contrats-haut",
+								"=",
+								"contrats"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-contrats-bas",
+								"=",
+								"contrats"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-contrats-tiers",
+								"=",
+								"contrats"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-contrats",
+			"libelle": "Points des exportations",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"contrats",
+								">=",
+								0
+							]
+						},
+						{
+							"ou": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										"=",
+										1
+									]
+								},
+								{
+									"compare": [
+										{
+											"autres": {
+												"operation": "somme",
+												"valeur": {
+													"si": {
+														"compare": [
+															"contrats",
+															">=",
+															0
+														]
+													},
+													"alors": 1,
+													"sinon": 0
+												}
+											}
+										},
+										"=",
+										{
+											"difference": [
+												{
+													"nombreJoueurs": true
+												},
+												1
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": {
+					"si": {
+						"compare": [
+							{
+								"nombreJoueurs": true
+							},
+							"=",
+							1
+						]
+					},
+					"alors": {
+						"paliers": {
+							"valeur": "contrats",
+							"seuils": [
+								[
+									0,
+									0
+								],
+								[
+									5,
+									4
+								],
+								[
+									6,
+									8
+								],
+								[
+									7,
+									12
+								]
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								"=",
+								2
+							]
+						},
+						"alors": {
+							"quotient": [
+								{
+									"difference": [
+										{
+											"table": {
+												"valeur": {
+													"somme": [
+														"interne-contrats-devant",
+														"interne-contrats-egaux"
+													]
+												},
+												"points": [
+													0,
+													8,
+													8
+												]
+											}
+										},
+										{
+											"table": {
+												"valeur": "interne-contrats-devant",
+												"points": [
+													0,
+													8,
+													8
+												]
+											}
+										}
+									]
+								},
+								"interne-contrats-egaux"
+							]
+						},
+						"sinon": {
+							"quotient": [
+								{
+									"difference": [
+										{
+											"table": {
+												"valeur": {
+													"somme": [
+														"interne-contrats-devant",
+														"interne-contrats-egaux"
+													]
+												},
+												"points": [
+													0,
+													12,
+													18,
+													18,
+													18
+												]
+											}
+										},
+										{
+											"table": {
+												"valeur": "interne-contrats-devant",
+												"points": [
+													0,
+													12,
+													18,
+													18,
+													18
+												]
+											}
+										}
+									]
+								},
+								"interne-contrats-egaux"
+							]
+						}
+					}
+				},
+				"sinon": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-villages-haut",
+			"libelle": "Meilleur compte des autres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						">=",
+						2
+					]
+				},
+				"alors": {
+					"autres": {
+						"operation": "max",
+						"valeur": "villages"
+					}
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-villages-bas",
+			"libelle": "Plus petit compte des autres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						">=",
+						3
+					]
+				},
+				"alors": {
+					"autres": {
+						"operation": "min",
+						"valeur": "villages"
+					}
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-villages-tiers",
+			"libelle": "Troisième compte à comparer",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						4
+					]
+				},
+				"alors": {
+					"difference": [
+						{
+							"autres": {
+								"operation": "somme",
+								"valeur": "villages"
+							}
+						},
+						{
+							"somme": [
+								"interne-villages-haut",
+								"interne-villages-bas"
+							]
+						}
+					]
+				},
+				"sinon": -1
+			}
+		},
+		{
+			"id": "interne-villages-devant",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-villages-haut",
+								">",
+								"villages"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-villages-bas",
+								">",
+								"villages"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-villages-tiers",
+								">",
+								"villages"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-villages-egaux",
+			"libelle": "Joueurs à égalité, vous compris",
+			"valeur": {
+				"somme": [
+					1,
+					{
+						"si": {
+							"compare": [
+								"interne-villages-haut",
+								"=",
+								"villages"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-villages-bas",
+								"=",
+								"villages"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-villages-tiers",
+								"=",
+								"villages"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-villages",
+			"libelle": "Points des villages",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"villages",
+								">=",
+								0
+							]
+						},
+						{
+							"ou": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										"=",
+										1
+									]
+								},
+								{
+									"compare": [
+										{
+											"autres": {
+												"operation": "somme",
+												"valeur": {
+													"si": {
+														"compare": [
+															"villages",
+															">=",
+															0
+														]
+													},
+													"alors": 1,
+													"sinon": 0
+												}
+											}
+										},
+										"=",
+										{
+											"difference": [
+												{
+													"nombreJoueurs": true
+												},
+												1
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": {
+					"si": {
+						"compare": [
+							{
+								"nombreJoueurs": true
+							},
+							"=",
+							1
+						]
+					},
+					"alors": {
+						"paliers": {
+							"valeur": "villages",
+							"seuils": [
+								[
+									0,
+									0
+								],
+								[
+									8,
+									6
+								],
+								[
+									11,
+									12
+								],
+								[
+									14,
+									18
+								]
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								"=",
+								2
+							]
+						},
+						"alors": {
+							"quotient": [
+								{
+									"difference": [
+										{
+											"table": {
+												"valeur": {
+													"somme": [
+														"interne-villages-devant",
+														"interne-villages-egaux"
+													]
+												},
+												"points": [
+													0,
+													12,
+													12
+												]
+											}
+										},
+										{
+											"table": {
+												"valeur": "interne-villages-devant",
+												"points": [
+													0,
+													12,
+													12
+												]
+											}
+										}
+									]
+								},
+								"interne-villages-egaux"
+							]
+						},
+						"sinon": {
+							"quotient": [
+								{
+									"difference": [
+										{
+											"table": {
+												"valeur": {
+													"somme": [
+														"interne-villages-devant",
+														"interne-villages-egaux"
+													]
+												},
+												"points": [
+													0,
+													18,
+													30,
+													36,
+													36
+												]
+											}
+										},
+										{
+											"table": {
+												"valeur": "interne-villages-devant",
+												"points": [
+													0,
+													18,
+													30,
+													36,
+													36
+												]
+											}
+										}
+									]
+								},
+								"interne-villages-egaux"
+							]
+						}
+					}
+				},
+				"sinon": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"gloire",
+			"base",
+			"points-transformes",
+			"points-argent",
+			"houblon",
+			"points-coton",
+			"points-tabac",
+			"points-canne",
+			"points-contrats",
+			"points-villages",
+			{
+				"oppose": {
+					"siVide": [
+						"enchere",
+						0
+					]
+				}
+			}
+		]
+	},
+	"source": {
+		"titre": "Règles de Clans of Caledonia, version française, Karma Games et Pixie Games",
+		"url": "https://karma-games.com/wp-content/uploads/2019/08/PIXIEGAMES_Caledonia_Rules_FR_CC15_5_FINAL_HD-min.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte lu pages 7 et 8, partie en solitaire et variantes page 9. Extension non comprise."
+	},
+	"remarques": [
+		"Coton, tabac et canne à sucre : la marchandise la moins importée par toute la table vaut 5 points, la suivante 4, la plus importée 3. À égalité, le coton est le plus rare, puis le tabac.",
+		"Contrats remplis : 12 et 6 points aux deux premiers, ou 8 au premier à deux joueurs. Villages : 18, 12 et 6 points, ou 12 au premier à deux joueurs.",
+		"À égalité, les points des places concernées sont partagés et arrondis à l'inférieur. Ces points n'apparaissent qu'une fois les cases de tout le monde remplies.",
+		"Seul, les contrats et les villages rapportent des points par paliers.",
+		"Variante des marchandises importées fixes : chaque personne coche la case, et tout vaut 4 points.",
+		"Égalité au total : l'argent qui reste après les lots de 10 départage."
+	]
+}

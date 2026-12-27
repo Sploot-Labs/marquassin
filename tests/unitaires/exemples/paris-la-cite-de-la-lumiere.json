@@ -1,0 +1,131 @@
+[
+	{
+		"nom": "livret, page 6 : Orange utilise le Sacré-Coeur, ses 2 bâtiments non posés sont donc saisis 0",
+		"manches": 1,
+		"saisies": {
+			"Orange": {
+				"0": {
+					"eclaires": 33,
+					"groupe": 15,
+					"non-construits": 0,
+					"cartes": 0
+				}
+			},
+			"Bleu": {
+				"0": {
+					"eclaires": 43,
+					"groupe": 13,
+					"non-construits": 1,
+					"cartes": 4
+				}
+			}
+		},
+		"totaux": {
+			"Orange": 48,
+			"Bleu": 57
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "inventé : malus supérieur aux points, total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"eclaires": 0,
+					"groupe": 4,
+					"non-construits": 3,
+					"cartes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"eclaires": 24,
+					"groupe": 11,
+					"non-construits": 2,
+					"cartes": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": -5,
+			"B": 38
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cases visibles",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"eclaires": 30,
+					"groupe": 12,
+					"non-construits": 1,
+					"cartes": 5
+				},
+				"F": {
+					"visibles": 5
+				}
+			},
+			"B": {
+				"0": {
+					"eclaires": 28,
+					"groupe": 14,
+					"non-construits": 0,
+					"cartes": 2
+				},
+				"F": {
+					"visibles": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"eclaires": 20,
+					"groupe": 10,
+					"non-construits": 0,
+					"cartes": 0
+				},
+				"F": {
+					"visibles": 6
+				}
+			},
+			"B": {
+				"0": {
+					"eclaires": 18,
+					"groupe": 12,
+					"non-construits": 1,
+					"cartes": 3
+				},
+				"F": {
+					"visibles": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,70 @@
+[
+	{
+		"nom": "exemple du livret face à une personne inventée",
+		"manches": 1,
+		"saisies": {
+			"Livret": {
+				"0": {
+					"arbres": 23,
+					"haut-bas": 26,
+					"gauche-droite": 36,
+					"grotte": 0
+				}
+			},
+			"Invente": {
+				"0": {
+					"arbres": 20,
+					"haut-bas": 15,
+					"gauche-droite": 10,
+					"grotte": 12
+				}
+			}
+		},
+		"totaux": {
+			"Livret": 85,
+			"Invente": 57
+		},
+		"gagnants": [
+			"Livret"
+		]
+	},
+	{
+		"nom": "égalité, victoire partagée, grotte comprise",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"arbres": 40,
+					"haut-bas": 30,
+					"gauche-droite": 50,
+					"grotte": 20
+				}
+			},
+			"B": {
+				"0": {
+					"arbres": 60,
+					"haut-bas": 45,
+					"gauche-droite": 35,
+					"grotte": 0
+				}
+			},
+			"C": {
+				"0": {
+					"arbres": 0,
+					"haut-bas": 0,
+					"gauche-droite": 0,
+					"grotte": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 140,
+			"B": 140,
+			"C": 7
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

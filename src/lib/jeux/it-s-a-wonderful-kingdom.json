@@ -1,0 +1,195 @@
+{
+	"format": 1,
+	"id": "it-s-a-wonderful-kingdom",
+	"version": 1,
+	"nom": "It's a Wonderful Kingdom",
+	"motsCles": [
+		"cartes",
+		"duel",
+		"royaume",
+		"duche",
+		"ressources",
+		"la boite de jeu",
+		"origames",
+		"iwk",
+		"frederic guerard",
+		"anthony wolff"
+	],
+	"symbole": "couronne",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 1,
+		"max": 2
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"victoires": [
+		{
+			"libelle": "Seul à avoir fini la quête",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								{
+									"siVide": [
+										"quete",
+										0
+									]
+								},
+								"=",
+								1
+							]
+						},
+						{
+							"compare": [
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "quete"
+											}
+										},
+										1
+									]
+								},
+								"=",
+								0
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		}
+	],
+	"departage": [
+		{
+			"libelle": "Cartes dans le Duché",
+			"valeur": "cartes",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Soldats",
+			"valeur": "soldats",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "bruts",
+			"libelle": "Points bruts",
+			"aide": "Points inscrits sans multiplicateur sur les cartes de votre Duché",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "combos",
+			"libelle": "Points combos",
+			"aide": "Pour chaque carte qui multiplie un type de carte, carte Duché comprise : multiplicateur x nombre de cartes de ce type dans votre Duché",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "calamites",
+			"libelle": "Calamités",
+			"unite": "une Calamité",
+			"aide": "Nombre de cartes Calamité dans votre Duché : 4 points perdus chacune. 0 avec le module Menace",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "menaces",
+			"libelle": "Points perdus en Menaces",
+			"aide": "Seulement avec ce module, sans le signe moins : total des valeurs négatives des Menaces non vaincues de votre zone de Construction",
+			"section": "Module Menace",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100,
+			"raccourcis": [
+				2,
+				4,
+				5
+			]
+		},
+		{
+			"id": "quete",
+			"libelle": "Dernière étape de la quête",
+			"aide": "Seulement avec le module Quête : qui ne l'a pas remplie perd la partie",
+			"section": "Module Quête",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Non remplie"
+				},
+				{
+					"valeur": 1,
+					"libelle": "Remplie"
+				}
+			]
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes dans le Duché",
+			"unite": "une carte",
+			"aide": "Ne rapportent aucun point : elles départagent une égalité",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "soldats",
+			"libelle": "Soldats",
+			"unite": "un Soldat",
+			"aide": "Ne rapportent aucun point : ils départagent si le nombre de cartes est égal",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		}
+	],
+	"score": {
+		"somme": [
+			"bruts",
+			"combos",
+			{
+				"produit": [
+					-4,
+					"calamites"
+				]
+			},
+			{
+				"oppose": {
+					"siVide": [
+						"menaces",
+						0
+					]
+				}
+			}
+		]
+	},
+	"source": {
+		"titre": "Règles du jeu It's a Wonderful Kingdom, La Boîte de Jeu et Origames, livret français",
+		"url": "https://www.laboitedejeu.fr/wp-content/uploads/2021/11/IWK-FR-STD-rules.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 6, exemple page 7, modules à partir de la page 8. Le livret cite une ardoise de score sans la montrer : les lignes suivent les trois étapes de son décompte. Les plafonds sont choisis larges."
+	},
+	"remarques": [
+		"Les Krystalliums, les Soldats, les conseillers et les cartes encore en construction ne rapportent rien. Seules les Menaces non vaincues, avec leur module, coûtent des points depuis la zone de Construction.",
+		"Égalité : le plus de cartes dans le Duché, puis le plus de Soldats, sinon la victoire est partagée.",
+		"Module Quête : si personne n'a rempli la dernière étape, personne ne gagne. L'application désigne quand même le plus haut total.",
+		"En solo, si vous jouez la face A de votre Duché, retirez 15 points du total affiché. Médaille de bronze dès 70 points, d'argent dès 95, d'or dès 115. Les scénarios ont leurs propres conditions."
+	]
+}

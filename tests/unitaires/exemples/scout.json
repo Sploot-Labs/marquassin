@@ -1,0 +1,77 @@
+[
+	{
+		"nom": "les trois exemples du livret, réunis dans une manche",
+		"manches": 1,
+		"saisies": {
+			"Main pleine": {
+				"0": {
+					"cartes": 2,
+					"jetons": 1,
+					"main": 5
+				}
+			},
+			"Main vide": {
+				"0": {
+					"cartes": 3,
+					"jetons": 2,
+					"main": 0
+				}
+			},
+			"Imbattu": {
+				"0": {
+					"cartes": 2,
+					"jetons": 5,
+					"main": 3,
+					"imbattu": true
+				}
+			}
+		},
+		"totaux": {
+			"Main pleine": -2,
+			"Main vide": 5,
+			"Imbattu": 7
+		},
+		"gagnants": [
+			"Imbattu"
+		]
+	},
+	{
+		"nom": "deux joueurs, deux manches, victoire partagée",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 6,
+					"jetons": 3,
+					"main": 0
+				},
+				"1": {
+					"cartes": 1,
+					"jetons": 0,
+					"main": 8
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 2,
+					"jetons": 0,
+					"main": 7
+				},
+				"1": {
+					"cartes": 5,
+					"jetons": 2,
+					"main": 4,
+					"imbattu": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 2,
+			"B": 2
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

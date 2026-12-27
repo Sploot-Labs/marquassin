@@ -1,0 +1,100 @@
+[
+	{
+		"nom": "exemple du livret : Charles marque 19 points (points de B et C inventés)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chene": 9,
+					"jacaranda": 7,
+					"flamboyant": 3,
+					"lilas": 0
+				}
+			},
+			"B": {
+				"0": {
+					"jacaranda": 5,
+					"cassia": 4,
+					"lilas": 0
+				}
+			},
+			"C": {
+				"0": {
+					"saule": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 19,
+			"B": 9,
+			"C": 3
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au nombre d'espèces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cassia": 9,
+					"erable": 4,
+					"lilas": 0,
+					"couleurs": 5
+				}
+			},
+			"B": {
+				"0": {
+					"chene": 7,
+					"lilas": 6,
+					"erable": 0,
+					"couleurs": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 13
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : sentier parfait de 8 cartes et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"magnolia": 19,
+					"olivier": 0,
+					"couleurs": 6
+				}
+			},
+			"B": {
+				"0": {
+					"cornouiller": 11,
+					"olivier": 8,
+					"couleurs": 6
+				}
+			},
+			"C": {
+				"0": {
+					"saule": 5,
+					"couleurs": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 19,
+			"B": 19,
+			"C": 5
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

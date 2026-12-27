@@ -1,0 +1,136 @@
+[
+	{
+		"nom": "inventé : points inventés, artefacts de l'illustration du livret (1 violet, 2 blancs) pour A",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 48,
+					"progression": 22,
+					"technologies": 2,
+					"lieux": 12,
+					"ressources": 7,
+					"carte-violet": 5,
+					"artefacts-violet": 1,
+					"carte-orange": 3,
+					"artefacts-orange": 0,
+					"carte-blanc": 7,
+					"artefacts-blanc": 2,
+					"cartes": 4,
+					"tuile": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"progression": 15,
+					"technologies": 6,
+					"lieux": 20,
+					"ressources": 12,
+					"carte-violet": 4,
+					"artefacts-violet": 0,
+					"carte-orange": 5,
+					"artefacts-orange": 2,
+					"carte-blanc": 6,
+					"artefacts-blanc": 1,
+					"mineurs": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 131,
+			"B": 126
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux ressources non comptées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"progression": 0,
+					"technologies": 0,
+					"lieux": 0,
+					"ressources": 9,
+					"carte-violet": 0,
+					"artefacts-violet": 0,
+					"carte-orange": 0,
+					"artefacts-orange": 0,
+					"carte-blanc": 0,
+					"artefacts-blanc": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"progression": 0,
+					"technologies": 0,
+					"lieux": 0,
+					"ressources": 5,
+					"carte-violet": 0,
+					"artefacts-violet": 0,
+					"carte-orange": 0,
+					"artefacts-orange": 0,
+					"carte-blanc": 0,
+					"artefacts-blanc": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 61,
+			"B": 61
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux pistes de machines",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"progression": 0,
+					"technologies": 0,
+					"lieux": 0,
+					"ressources": 3,
+					"carte-violet": 0,
+					"artefacts-violet": 0,
+					"carte-orange": 0,
+					"artefacts-orange": 0,
+					"carte-blanc": 0,
+					"artefacts-blanc": 0,
+					"machines": 20
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"progression": 0,
+					"technologies": 0,
+					"lieux": 0,
+					"ressources": 3,
+					"carte-violet": 0,
+					"artefacts-violet": 0,
+					"carte-orange": 0,
+					"artefacts-orange": 0,
+					"carte-blanc": 0,
+					"artefacts-blanc": 0,
+					"machines": 22
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

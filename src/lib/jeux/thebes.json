@@ -1,0 +1,471 @@
+{
+	"format": 1,
+	"id": "thebes",
+	"version": 1,
+	"nom": "Au-delà de Thèbes",
+	"motsCles": [
+		"thebes",
+		"thèbes",
+		"jenseits von theben",
+		"archéologie",
+		"fouilles",
+		"expositions",
+		"congrès",
+		"peter prinz",
+		"michael menzel",
+		"queen games"
+	],
+	"symbole": "pyramide",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "objets",
+			"libelle": "Objets",
+			"aide": "Total des valeurs inscrites sur vos objets de fouille",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "petites",
+			"libelle": "Petites expositions",
+			"unite": "une petite exposition",
+			"aide": "Nombre de cartes de valeur 4",
+			"section": "Expositions",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "grandes",
+			"libelle": "Grandes expositions",
+			"unite": "une grande exposition",
+			"aide": "Nombre de cartes de valeur 5",
+			"section": "Expositions",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "congres",
+			"libelle": "Congrès",
+			"unite": "un congrès",
+			"aide": "Nombre de cartes : 1, 3, 6, 10, 15, 21 ou 28 points pour 1 à 7 cartes, jamais plus de 28",
+			"section": "Congrès",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "grece",
+			"libelle": "Grèce",
+			"unite": "un livre",
+			"aide": "Livres fermés orange sur vos cartes et vos jetons. Sans les personnages, les assistants ni les livres ouverts",
+			"section": "Livres fermés",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "crete",
+			"libelle": "Crète",
+			"unite": "un livre",
+			"aide": "Livres fermés lilas sur vos cartes et vos jetons. Sans les personnages, les assistants ni les livres ouverts",
+			"section": "Livres fermés",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "egypte",
+			"libelle": "Égypte",
+			"unite": "un livre",
+			"aide": "Livres fermés jaunes sur vos cartes et vos jetons. Sans les personnages, les assistants ni les livres ouverts",
+			"section": "Livres fermés",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "palestine",
+			"libelle": "Palestine",
+			"unite": "un livre",
+			"aide": "Livres fermés verts sur vos cartes et vos jetons. Sans les personnages, les assistants ni les livres ouverts",
+			"section": "Livres fermés",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "mesopotamie",
+			"libelle": "Mésopotamie",
+			"unite": "un livre",
+			"aide": "Livres fermés bleus sur vos cartes et vos jetons. Sans les personnages, les assistants ni les livres ouverts",
+			"section": "Livres fermés",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-expositions",
+			"libelle": "Points des expositions",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							4,
+							"petites"
+						]
+					},
+					{
+						"produit": [
+							5,
+							"grandes"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-congres",
+			"libelle": "Points des congrès",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							"congres",
+							7
+						]
+					},
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10,
+						15,
+						21,
+						28
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-grece",
+			"libelle": "Majorité, Grèce",
+			"valeur": {
+				"si": {
+					"compare": [
+						"grece",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"grece",
+							">",
+							{
+								"siVide": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "grece"
+										}
+									},
+									0
+								]
+							}
+						]
+					},
+					"alors": 5,
+					"sinon": {
+						"si": {
+							"compare": [
+								"grece",
+								"=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "grece"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						"alors": 3,
+						"sinon": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-crete",
+			"libelle": "Majorité, Crète",
+			"valeur": {
+				"si": {
+					"compare": [
+						"crete",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"crete",
+							">",
+							{
+								"siVide": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "crete"
+										}
+									},
+									0
+								]
+							}
+						]
+					},
+					"alors": 5,
+					"sinon": {
+						"si": {
+							"compare": [
+								"crete",
+								"=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "crete"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						"alors": 3,
+						"sinon": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-egypte",
+			"libelle": "Majorité, Égypte",
+			"valeur": {
+				"si": {
+					"compare": [
+						"egypte",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"egypte",
+							">",
+							{
+								"siVide": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "egypte"
+										}
+									},
+									0
+								]
+							}
+						]
+					},
+					"alors": 5,
+					"sinon": {
+						"si": {
+							"compare": [
+								"egypte",
+								"=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "egypte"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						"alors": 3,
+						"sinon": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-palestine",
+			"libelle": "Majorité, Palestine",
+			"valeur": {
+				"si": {
+					"compare": [
+						"palestine",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"palestine",
+							">",
+							{
+								"siVide": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "palestine"
+										}
+									},
+									0
+								]
+							}
+						]
+					},
+					"alors": 5,
+					"sinon": {
+						"si": {
+							"compare": [
+								"palestine",
+								"=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "palestine"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						"alors": 3,
+						"sinon": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-mesopotamie",
+			"libelle": "Majorité, Mésopotamie",
+			"valeur": {
+				"si": {
+					"compare": [
+						"mesopotamie",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"mesopotamie",
+							">",
+							{
+								"siVide": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "mesopotamie"
+										}
+									},
+									0
+								]
+							}
+						]
+					},
+					"alors": 5,
+					"sinon": {
+						"si": {
+							"compare": [
+								"mesopotamie",
+								"=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "mesopotamie"
+											}
+										},
+										0
+									]
+								}
+							]
+						},
+						"alors": 3,
+						"sinon": 0
+					}
+				}
+			}
+		},
+		{
+			"id": "points-connaissances",
+			"libelle": "Points des connaissances",
+			"valeur": {
+				"somme": [
+					"interne-grece",
+					"interne-crete",
+					"interne-egypte",
+					"interne-palestine",
+					"interne-mesopotamie"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"objets",
+			"points-expositions",
+			"points-congres",
+			"points-connaissances"
+		]
+	},
+	"source": {
+		"titre": "Règle Jenseits von Theben / Thebes, Queen Games, 2007, livret français",
+		"url": "https://cdn.1j1ju.com/medias/6b/b4/61-thebes-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 8, valeur des expositions page 1. Le livret ne prévoit aucun départage. Les plafonds des objets, des congrès et des livres n'y figurent pas : ils sont choisis larges."
+	},
+	"remarques": [
+		"Connaissances : dans chaque lieu de fouille, la personne qui a le plus de livres fermés reçoit 5 points. En cas d'égalité, chacune des personnes en tête en reçoit 3.",
+		"Sans livre fermé dans un lieu, l'application ne donne aucun point : le livret ne traite pas ce cas.",
+		"Les points des connaissances ne sont définitifs qu'une fois les livres comptés pour tout le monde.",
+		"Égalité au total : le livret ne prévoit pas de départage, la victoire est partagée."
+	]
+}

@@ -1,0 +1,342 @@
+{
+	"format": 1,
+	"id": "dinner-in-paris",
+	"version": 1,
+	"nom": "Dinner in Paris",
+	"motsCles": [
+		"dîner à paris",
+		"restaurant",
+		"terrasses",
+		"paris",
+		"pigeon",
+		"les trolls associés",
+		"the trolls",
+		"alain boyer",
+		"funnyfox",
+		"hachette"
+	],
+	"symbole": "cocktail",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Terrasses posées",
+			"valeur": {
+				"somme": [
+					"t-friteries",
+					"t-taille-3",
+					"t-taille-4",
+					"t-taille-5"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "friteries",
+			"libelle": "Friteries",
+			"unite": "une friterie",
+			"aide": "2 points chacune",
+			"section": "Restaurants ouverts",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "taille-3",
+			"libelle": "Fruits de mer, crêperies, pizzerias",
+			"unite": "un restaurant de taille 3",
+			"aide": "3 points chacun",
+			"section": "Restaurants ouverts",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "taille-4",
+			"libelle": "Grills et bars à vin",
+			"unite": "un restaurant de taille 4",
+			"aide": "5 points chacun",
+			"section": "Restaurants ouverts",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "brasseries",
+			"libelle": "Brasseries",
+			"unite": "une brasserie",
+			"aide": "8 points chacune",
+			"section": "Restaurants ouverts",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "gastronomique",
+			"libelle": "Restaurant gastronomique",
+			"aide": "Il n'y en a qu'un dans le jeu : 12 points",
+			"section": "Restaurants ouverts",
+			"facultatif": true,
+			"type": "case",
+			"points": 12,
+			"exclusive": true
+		},
+		{
+			"id": "t-friteries",
+			"libelle": "Terrasses de friterie",
+			"unite": "une terrasse de friterie",
+			"aide": "Cases vides sur la première ligne de votre plateau individuel",
+			"section": "Terrasses construites",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "t-taille-3",
+			"libelle": "Terrasses de fruits de mer, crêperie, pizzeria",
+			"unite": "une terrasse de deuxième ligne",
+			"aide": "Cases vides sur la deuxième ligne",
+			"section": "Terrasses construites",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "t-taille-4",
+			"libelle": "Terrasses de grill et de bar à vin",
+			"unite": "une terrasse de troisième ligne",
+			"aide": "Cases vides sur la troisième ligne",
+			"section": "Terrasses construites",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "t-taille-5",
+			"libelle": "Terrasses de brasserie et de gastronomique",
+			"unite": "une terrasse de quatrième ligne",
+			"aide": "Cases vides sur la quatrième ligne",
+			"section": "Terrasses construites",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "majorite-1",
+			"libelle": "Première majorité",
+			"aide": "Points de votre rang. À 2 : 10, 4. À 3 : 12, 6, 0. À 4 : 12, 8, 4, 0. À égalité, partagez la somme des rangs occupés",
+			"section": "Majorités",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "majorite-2",
+			"libelle": "Deuxième majorité",
+			"aide": "Même barème. Pour les terrasses, il en faut au moins une à l'endroit demandé",
+			"section": "Majorités",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "majorite-3",
+			"libelle": "Troisième majorité",
+			"aide": "Même barème",
+			"section": "Majorités",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs réalisés",
+			"aide": "Total des points de vos cartes réalisées, personnelles et communes",
+			"section": "Objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "objectifs-manques",
+			"libelle": "Objectifs non réalisés",
+			"aide": "Total des points des cartes gardées en main, sans le signe moins : la feuille les retire",
+			"section": "Objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-restaurants",
+			"libelle": "Points des restaurants",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"friteries"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"taille-3"
+						]
+					},
+					{
+						"produit": [
+							5,
+							"taille-4"
+						]
+					},
+					{
+						"produit": [
+							8,
+							"brasseries"
+						]
+					},
+					"gastronomique"
+				]
+			}
+		},
+		{
+			"id": "points-ligne-1",
+			"libelle": "Points des terrasses, ligne 1",
+			"valeur": {
+				"table": {
+					"valeur": "t-friteries",
+					"points": [
+						0,
+						1,
+						2,
+						3,
+						3,
+						4,
+						5,
+						6,
+						7,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ligne-2",
+			"libelle": "Points des terrasses, ligne 2",
+			"valeur": {
+				"table": {
+					"valeur": "t-taille-3",
+					"points": [
+						0,
+						2,
+						4,
+						4,
+						6,
+						8,
+						10,
+						10,
+						12,
+						14,
+						16,
+						18,
+						18,
+						20,
+						22,
+						24,
+						26
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ligne-3",
+			"libelle": "Points des terrasses, ligne 3",
+			"valeur": {
+				"table": {
+					"valeur": "t-taille-4",
+					"points": [
+						0,
+						3,
+						3,
+						6,
+						9,
+						9,
+						12,
+						15,
+						18,
+						18,
+						21,
+						24,
+						28
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ligne-4",
+			"libelle": "Points des terrasses, ligne 4",
+			"valeur": {
+				"table": {
+					"valeur": "t-taille-5",
+					"points": [
+						0,
+						0,
+						4,
+						8,
+						14,
+						14,
+						20,
+						26,
+						34
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"interne-restaurants",
+			"points-ligne-1",
+			"points-ligne-2",
+			"points-ligne-3",
+			"points-ligne-4",
+			"majorite-1",
+			"majorite-2",
+			"majorite-3",
+			"objectifs",
+			{
+				"oppose": "objectifs-manques"
+			}
+		]
+	},
+	"source": {
+		"titre": "Règle Dinner in Paris, Funnyfox, 2020, livret français",
+		"url": "https://cdn.1j1ju.com/medias/70/e7/19-dinner-in-paris-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 8, majorités pages 7 et 8, points des restaurants et des terrasses lus sur l'image du plateau individuel page 3. Le livret ne chiffre aucun score complet. Plafonds des objectifs choisis larges."
+	},
+	"remarques": [
+		"Terrasses : seule compte la dernière case découverte de chaque ligne. Si elle montre un bonus de revenu, ce sont les points de la case précédente qui valent. La feuille s'en charge.",
+		"Une terrasse recouverte grâce à une carte Pigeon ne revient pas sur le plateau individuel : elle ne compte plus pour les majorités, mais sa case reste vide.",
+		"Majorité à égalité : additionnez les points des rangs occupés et partagez. À 4, deux premiers à égalité marquent 10 points chacun.",
+		"Égalité au score : le plus de terrasses posées l'emporte. Le livret ne prévoit rien au-delà : la victoire est alors partagée.",
+		"L'extension Le Combat des Chefs n'est pas couverte."
+	]
+}

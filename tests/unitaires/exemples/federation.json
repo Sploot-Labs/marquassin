@@ -1,0 +1,149 @@
+[
+	{
+		"nom": "livret page 25, à quatre : égalité sur un Grand Projet, 12, 12 et 4. Extrait, reste à zéro, D et projet inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"medailles": 0,
+					"ressources": 0,
+					"diamants": 0,
+					"vaisseaux": 0,
+					"alterations": 0,
+					"projet-jaune": 12
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"medailles": 0,
+					"ressources": 0,
+					"diamants": 0,
+					"vaisseaux": 0,
+					"alterations": 0,
+					"projet-jaune": 12
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"medailles": 0,
+					"ressources": 0,
+					"diamants": 0,
+					"vaisseaux": 0,
+					"alterations": 0,
+					"projet-jaune": 4
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"medailles": 0,
+					"ressources": 0,
+					"diamants": 0,
+					"vaisseaux": 0,
+					"alterations": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12,
+			"C": 4,
+			"D": 0
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : deux personnes, trois Grands Projets financés dont un à égalité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"medailles": 3,
+					"ressources": 5,
+					"diamants": 2,
+					"vaisseaux": 1,
+					"alterations": 3,
+					"projet-jaune": 10,
+					"projet-mission": 4,
+					"projet-senat": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"medailles": 2,
+					"ressources": 0,
+					"diamants": 0,
+					"vaisseaux": 0,
+					"alterations": 1,
+					"projet-jaune": 4,
+					"projet-mission": 10,
+					"projet-senat": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 97,
+			"B": 95
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, sept médailles, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"medailles": 7,
+					"ressources": 9,
+					"diamants": 1,
+					"vaisseaux": 2,
+					"alterations": 0,
+					"projet-violet": 10
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"medailles": 4,
+					"ressources": 1,
+					"diamants": 0,
+					"vaisseaux": 0,
+					"alterations": 1,
+					"projet-violet": 10,
+					"projet-mission": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"medailles": 0,
+					"ressources": 0,
+					"diamants": 0,
+					"vaisseaux": 0,
+					"alterations": 0,
+					"projet-mission": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 127,
+			"B": 127,
+			"C": 54
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

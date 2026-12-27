@@ -1,0 +1,135 @@
+[
+	{
+		"nom": "livret, page 7, pour les 17 points des 3 sets de A et ses 16 cubes ; le reste et les deux adversaires sont inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"majorites": 12,
+					"regions": 4,
+					"jetons": 8,
+					"destinations": 40,
+					"sets": 17,
+					"cubes": 16
+				}
+			},
+			"B": {
+				"0": {
+					"majorites": 21,
+					"regions": 6,
+					"jetons": 3,
+					"destinations": 46,
+					"sets": 10,
+					"cubes": 12
+				}
+			},
+			"C": {
+				"0": {
+					"majorites": 9,
+					"regions": 0,
+					"jetons": 5,
+					"destinations": 22,
+					"sets": 5,
+					"cubes": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 81,
+			"B": 86,
+			"C": 41
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par les cubes Souvenir, à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"majorites": 12,
+					"regions": 5,
+					"jetons": 5,
+					"destinations": 30,
+					"sets": 10,
+					"cubes": 9
+				}
+			},
+			"B": {
+				"0": {
+					"majorites": 20,
+					"regions": 2,
+					"jetons": 0,
+					"destinations": 30,
+					"sets": 10,
+					"cubes": 11
+				}
+			},
+			"C": {
+				"0": {
+					"majorites": 10,
+					"regions": 0,
+					"jetons": 3,
+					"destinations": 28,
+					"sets": 5,
+					"cubes": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 62,
+			"C": 46
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité de points et de cubes, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"majorites": 21,
+					"regions": 6,
+					"jetons": 10,
+					"destinations": 29,
+					"sets": 25,
+					"cubes": 17
+				}
+			},
+			"B": {
+				"0": {
+					"majorites": 21,
+					"regions": 10,
+					"jetons": 8,
+					"destinations": 42,
+					"sets": 10,
+					"cubes": 17
+				}
+			},
+			"C": {
+				"0": {
+					"majorites": 0,
+					"regions": 0,
+					"jetons": 0,
+					"destinations": 0,
+					"sets": 0,
+					"cubes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 91,
+			"B": 91,
+			"C": 0
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

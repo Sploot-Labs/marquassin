@@ -1,0 +1,122 @@
+[
+	{
+		"nom": "exemple du livret, page 13 : liaisons de Marie (A) et de Thomas (B), seules lignes chiffrées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"liaison": 4,
+					"transport": 3
+				}
+			},
+			"B": {
+				"0": {
+					"liaison": 4,
+					"transport": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 18
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"immediats": 14,
+					"employes": 9,
+					"haut": 2,
+					"autres-rangees": 3,
+					"languettes": 15,
+					"projets": 11,
+					"donations": 31,
+					"liaison": 5,
+					"transport": 2,
+					"tuile": true
+				}
+			},
+			"B": {
+				"0": {
+					"immediats": 22,
+					"employes": 7,
+					"haut": 0,
+					"autres-rangees": 5,
+					"languettes": 24,
+					"projets": 8,
+					"donations": 36,
+					"liaison": 0,
+					"transport": 0
+				}
+			},
+			"C": {
+				"0": {
+					"immediats": 9,
+					"employes": 12,
+					"haut": 3,
+					"autres-rangees": 1,
+					"languettes": 6,
+					"projets": 13,
+					"donations": 20,
+					"liaison": 3,
+					"transport": 1,
+					"tuile": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 119,
+			"B": 107,
+			"C": 80
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"immediats": 10,
+					"employes": 5,
+					"haut": 1,
+					"autres-rangees": 2,
+					"languettes": 6,
+					"projets": 9,
+					"donations": 0,
+					"liaison": 2,
+					"transport": 1
+				}
+			},
+			"B": {
+				"0": {
+					"immediats": 10,
+					"employes": 4,
+					"haut": 0,
+					"autres-rangees": 3,
+					"languettes": 3,
+					"projets": 8,
+					"donations": 0,
+					"liaison": 2,
+					"transport": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

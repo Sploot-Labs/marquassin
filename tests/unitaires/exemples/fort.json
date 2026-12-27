@@ -1,0 +1,98 @@
+[
+	{
+		"nom": "livret page 11 : 48 partout, départage au niveau de Fort. Détail de A dans le livret, détail de B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 17,
+					"niveau": 5,
+					"regle": 4,
+					"macaronis": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 26,
+					"niveau": 4,
+					"regle": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 48
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois joueurs, égalité tranchée par le niveau de Fort",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 25,
+					"niveau": 2,
+					"regle": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 18,
+					"niveau": 4,
+					"regle": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 20,
+					"niveau": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 36,
+			"C": 21
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée, et un Fort resté au niveau 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 14,
+					"niveau": 3,
+					"regle": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 19,
+					"niveau": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 12,
+					"niveau": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 28,
+			"C": 12
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,196 @@
+{
+	"format": 1,
+	"id": "chimera-station",
+	"version": 1,
+	"nom": "Chimera Station",
+	"motsCles": [
+		"station",
+		"espace",
+		"extraterrestres",
+		"aliens",
+		"greffe",
+		"ouvriers",
+		"euro edition",
+		"mark major",
+		"tasty minstrel games",
+		"tmg",
+		"game brewer"
+	],
+	"symbole": "adn",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Composants possédés",
+			"valeur": "composants",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après la 5e manche, avant le décompte final. Votre marqueur part de 10. Ajoutez 100 par tour de piste complet",
+			"type": "nombre",
+			"min": 0,
+			"max": 600
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "3 pièces donnent 1 point",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "nourriture",
+			"libelle": "Nourriture restante",
+			"aide": "2 nourritures donnent 1 point",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "composants",
+			"libelle": "Composants",
+			"unite": "un composant",
+			"aide": "Cerveaux, pinces, feuilles et tentacules, sur vos ouvriers ou en réserve. Chacun donne 2 points",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "avantages",
+			"libelle": "Points des cartes Avantage",
+			"aide": "Additionnez le bonus de fin de partie inscrit sur chacune de vos cartes Avantage",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "plateau",
+			"libelle": "Votre faction",
+			"aide": "Seulement avec la face B des plateaux. Eco-Friendlies : 2 points pour 3 nourritures. Toughies : 1 point pour 2 pièces",
+			"section": "Plateaux face B",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucune ou autre"
+				},
+				{
+					"valeur": 1,
+					"libelle": "Eco-Friendlies"
+				},
+				{
+					"valeur": 2,
+					"libelle": "Toughies"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-pieces",
+			"libelle": "Points des pièces",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"siVide": [
+								"plateau",
+								0
+							]
+						},
+						"=",
+						2
+					]
+				},
+				"alors": {
+					"quotient": [
+						"pieces",
+						2
+					]
+				},
+				"sinon": {
+					"quotient": [
+						"pieces",
+						3
+					]
+				}
+			}
+		},
+		{
+			"id": "points-nourriture",
+			"libelle": "Points de la nourriture",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"siVide": [
+								"plateau",
+								0
+							]
+						},
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"produit": [
+						2,
+						{
+							"quotient": [
+								"nourriture",
+								3
+							]
+						}
+					]
+				},
+				"sinon": {
+					"quotient": [
+						"nourriture",
+						2
+					]
+				}
+			}
+		},
+		{
+			"id": "points-composants",
+			"libelle": "Points des composants",
+			"valeur": {
+				"produit": [
+					"composants",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-pieces",
+			"points-nourriture",
+			"points-composants",
+			"avantages"
+		]
+	},
+	"source": {
+		"titre": "Chimera Station Rulebook, Tasty Minstrel Games, livret anglais",
+		"url": "https://c.tabletopia.com/games/chimera-station/rules/chimera-station-rulebook-r5compressed/en",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 5, cartes Avantage pages 13 et 14, factions page 15. Livret français de l'Euro Edition (Game Brewer) introuvable : les termes français sont une traduction. Copie du livret hébergée par Tabletopia."
+	},
+	"remarques": [
+		"Égalité : le plus grand nombre de composants l'emporte, puis la victoire est partagée.",
+		"Les points des modules sont doublés aux manches 3 et 4, triplés à la manche 5. Ils se marquent sur la piste au moment de la construction."
+	]
+}

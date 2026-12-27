@@ -1,7 +1,7 @@
 {
 	"format": 1,
 	"id": "7-wonders-duel",
-	"version": 1,
+	"version": 2,
 	"nom": "7 Wonders Duel",
 	"symbole": "temple",
 	"ambiance": "antiquite",
@@ -11,7 +11,12 @@
 		"repos production",
 		"merveille",
 		"deux joueurs",
-		"seven"
+		"seven",
+		"panthéon",
+		"pantheon",
+		"agora",
+		"divinités",
+		"sénat"
 	],
 	"joueurs": {
 		"min": 2,
@@ -126,6 +131,47 @@
 					"valeur": 10
 				}
 			]
+		},
+		{
+			"id": "divinites",
+			"type": "nombre",
+			"libelle": "Divinités",
+			"min": 0,
+			"max": 16,
+			"aide": "Aphrodite 9 points, Astarté 1 point par pièce restée sur sa carte",
+			"section": "Extension Panthéon",
+			"facultatif": true
+		},
+		{
+			"id": "grands-temples",
+			"type": "compteur",
+			"libelle": "Grands Temples",
+			"unite": "un Grand Temple",
+			"min": 0,
+			"max": 3,
+			"aide": "5, 12 ou 21 points pour 1, 2 ou 3 temples",
+			"section": "Extension Panthéon",
+			"facultatif": true
+		},
+		{
+			"id": "politique-immediate",
+			"type": "case",
+			"libelle": "Suprématie politique",
+			"points": 1,
+			"exclusive": true,
+			"aide": "Contrôle des 6 Chambres : victoire immédiate",
+			"section": "Extension Agora",
+			"facultatif": true
+		},
+		{
+			"id": "chambres",
+			"type": "nombre",
+			"libelle": "Chambres du Sénat",
+			"min": 0,
+			"max": 15,
+			"aide": "1, 2 ou 3 points par Chambre contrôlée",
+			"section": "Extension Agora",
+			"facultatif": true
 		}
 	],
 	"calculs": [
@@ -138,6 +184,21 @@
 					3
 				]
 			}
+		},
+		{
+			"id": "points-temples",
+			"libelle": "Points des Grands Temples",
+			"valeur": {
+				"table": {
+					"valeur": "grands-temples",
+					"points": [
+						0,
+						5,
+						12,
+						21
+					]
+				}
+			}
 		}
 	],
 	"score": {
@@ -149,18 +210,24 @@
 			"merveilles",
 			"progres",
 			"tresor",
-			"militaire"
+			"militaire",
+			"divinites",
+			"points-temples",
+			"chambres"
 		]
 	},
 	"source": {
 		"titre": "Règle 7 Wonders Duel, Repos Production",
 		"url": "https://cdn.1j1ju.com/medias/bd/ad/a7-7-wonders-duel-regles.pdf",
-		"consulteLe": "2026-12-25",
-		"remarque": "Livret français de l'éditeur, copie hébergée par 1jour-1jeu. Extensions non prises en compte."
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français de l'éditeur, copie hébergée par 1jour-1jeu. Extensions lues dans leurs livrets français : Panthéon (cdn.1j1ju.com) et Agora (play-in.com)."
 	},
 	"remarques": [
 		"En cas de victoire immédiate, cochez la case : elle suffit, les points ne comptent plus.",
-		"Égalité aux points : le plus de points en cartes bleues l'emporte, puis la victoire est partagée."
+		"Égalité aux points : le plus de points en cartes bleues l'emporte, puis la victoire est partagée.",
+		"Avec Panthéon, les Grands Temples remplacent les Guildes : saisir 0 pour les Guildes.",
+		"Les pièces posées sur Astarté ne font pas partie du trésor : ne les comptez qu'avec les Divinités.",
+		"Le jeton Mysticisme de Panthéon se compte avec les jetons Progrès : 2 points par jeton Mythologie ou Offrande restant."
 	],
 	"victoires": [
 		{
@@ -170,6 +237,10 @@
 		{
 			"libelle": "Suprématie scientifique",
 			"valeur": "scientifique-immediate"
+		},
+		{
+			"libelle": "Suprématie politique",
+			"valeur": "politique-immediate"
 		}
 	]
 }

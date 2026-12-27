@@ -1,0 +1,99 @@
+[
+	{
+		"nom": "exemple inventé : or, cubes et deniers restants",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"or": 2,
+					"cubes": 7,
+					"deniers": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 68,
+					"or": 0,
+					"cubes": 2,
+					"deniers": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 55,
+					"or": 1,
+					"cubes": 3,
+					"deniers": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 72,
+			"B": 68,
+			"C": 60
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : lots incomplets",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"or": 0,
+					"cubes": 2,
+					"deniers": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 39,
+					"or": 0,
+					"cubes": 3,
+					"deniers": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 41
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"or": 1,
+					"cubes": 0,
+					"deniers": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 51,
+					"or": 0,
+					"cubes": 3,
+					"deniers": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 53
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

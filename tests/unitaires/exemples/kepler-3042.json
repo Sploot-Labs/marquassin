@@ -1,0 +1,164 @@
+[
+	{
+		"nom": "inventé : toutes les lignes du décompte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"proche": 4,
+					"intermediaire": 2,
+					"lointaine": 1,
+					"cinq-types": true,
+					"meme-type": true,
+					"terraformees": 9,
+					"objectif": 5,
+					"piste-coloniale": 4,
+					"piste-technologique": 3,
+					"medailles": 3,
+					"technologies": 2,
+					"mines": 1,
+					"antimatiere": 2
+				}
+			},
+			"B": {
+				"0": {
+					"proche": 4,
+					"intermediaire": 1,
+					"lointaine": 0,
+					"cinq-types": false,
+					"meme-type": true,
+					"terraformees": 7,
+					"objectif": 0,
+					"piste-coloniale": 2,
+					"piste-technologique": 6,
+					"medailles": 4,
+					"technologies": 3,
+					"mines": 2,
+					"antimatiere": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 38
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par le numéro de planète",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"proche": 3,
+					"intermediaire": 0,
+					"lointaine": 1,
+					"cinq-types": false,
+					"meme-type": true,
+					"terraformees": 5,
+					"objectif": 4,
+					"piste-coloniale": 2,
+					"piste-technologique": 2,
+					"medailles": 2,
+					"technologies": 1,
+					"mines": 0,
+					"antimatiere": 1,
+					"numero": 12
+				}
+			},
+			"B": {
+				"0": {
+					"proche": 2,
+					"intermediaire": 2,
+					"lointaine": 0,
+					"cinq-types": false,
+					"meme-type": false,
+					"terraformees": 6,
+					"objectif": 4,
+					"piste-coloniale": 3,
+					"piste-technologique": 1,
+					"medailles": 1,
+					"technologies": 2,
+					"mines": 1,
+					"antimatiere": 0,
+					"numero": 17
+				}
+			},
+			"C": {
+				"0": {
+					"proche": 1,
+					"intermediaire": 0,
+					"lointaine": 0,
+					"cinq-types": false,
+					"meme-type": false,
+					"terraformees": 0,
+					"objectif": 0,
+					"piste-coloniale": 0,
+					"piste-technologique": 0,
+					"medailles": 0,
+					"technologies": 0,
+					"mines": 0,
+					"antimatiere": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27,
+			"C": 1
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans planète terraformée, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"proche": 2,
+					"intermediaire": 0,
+					"lointaine": 0,
+					"cinq-types": false,
+					"meme-type": false,
+					"terraformees": 0,
+					"objectif": 0,
+					"piste-coloniale": 1,
+					"piste-technologique": 0,
+					"medailles": 0,
+					"technologies": 0,
+					"mines": 0,
+					"antimatiere": 0
+				}
+			},
+			"B": {
+				"0": {
+					"proche": 1,
+					"intermediaire": 0,
+					"lointaine": 0,
+					"cinq-types": false,
+					"meme-type": false,
+					"terraformees": 0,
+					"objectif": 0,
+					"piste-coloniale": 0,
+					"piste-technologique": 0,
+					"medailles": 0,
+					"technologies": 0,
+					"mines": 1,
+					"antimatiere": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 3
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

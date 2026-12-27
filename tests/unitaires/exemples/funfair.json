@@ -1,0 +1,166 @@
+[
+	{
+		"nom": "attractions de A et Animatrice Pirate tirées du livret page 11 (25, 16, 5 et 6 points), le reste et B inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"attraction-1": 6,
+					"attraction-2": 4,
+					"attraction-3": 1,
+					"objectifs": 37,
+					"objectifs-rates": 1,
+					"pieces": 11,
+					"personnel": 9
+				}
+			},
+			"B": {
+				"0": {
+					"attraction-1": 5,
+					"attraction-2": 3,
+					"attraction-3": 2,
+					"attraction-4": 1,
+					"objectifs": 19,
+					"objectifs-rates": 0,
+					"pieces": 8,
+					"personnel": 3,
+					"recompense": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 86
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux étoiles",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"attraction-1": 7,
+					"attraction-2": 2,
+					"objectifs": 15,
+					"objectifs-rates": 0,
+					"pieces": 6,
+					"personnel": 3,
+					"etoiles": 9,
+					"nombre-objectifs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"attraction-1": 6,
+					"attraction-2": 3,
+					"objectifs": 15,
+					"objectifs-rates": 0,
+					"pieces": 16,
+					"personnel": 0,
+					"etoiles": 11,
+					"nombre-objectifs": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : récompense partagée, égalité départagée aux pièces, score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"attraction-1": 4,
+					"attraction-2": 4,
+					"objectifs": 28,
+					"objectifs-rates": 0,
+					"pieces": 9,
+					"personnel": 0,
+					"recompense": 15,
+					"etoiles": 8,
+					"nombre-objectifs": 2
+				}
+			},
+			"B": {
+				"0": {
+					"attraction-1": 4,
+					"attraction-2": 4,
+					"objectifs": 28,
+					"objectifs-rates": 0,
+					"pieces": 8,
+					"personnel": 0,
+					"recompense": 15,
+					"etoiles": 8,
+					"nombre-objectifs": 2
+				}
+			},
+			"C": {
+				"0": {
+					"attraction-1": 1,
+					"objectifs": 0,
+					"objectifs-rates": 2,
+					"pieces": 1,
+					"personnel": 0,
+					"etoiles": 2,
+					"nombre-objectifs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 79,
+			"B": 79,
+			"C": -15
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : toutes les tailles restantes du tableau",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"attraction-1": 17,
+					"attraction-2": 10,
+					"attraction-3": 8,
+					"attraction-4": 9,
+					"attraction-5": 11,
+					"objectifs": 0,
+					"objectifs-rates": 0,
+					"pieces": 0,
+					"personnel": 0
+				}
+			},
+			"B": {
+				"0": {
+					"attraction-1": 12,
+					"attraction-2": 13,
+					"attraction-3": 14,
+					"attraction-4": 15,
+					"attraction-5": 16,
+					"objectifs": 0,
+					"objectifs-rates": 0,
+					"pieces": 0,
+					"personnel": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 350,
+			"B": 510
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

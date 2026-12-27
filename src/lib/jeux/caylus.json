@@ -1,0 +1,115 @@
+{
+	"format": 1,
+	"id": "caylus",
+	"version": 1,
+	"nom": "Caylus",
+	"motsCles": [
+		"château",
+		"ouvriers",
+		"philippe le bel",
+		"william attia",
+		"ystari",
+		"prévôt",
+		"bailli"
+	],
+	"symbole": "immeuble",
+	"ambiance": "table",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de score",
+			"aide": "Points de prestige marqués, lus sur le plateau après le décompte des Tours",
+			"section": "Pendant la partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "or",
+			"libelle": "Cubes d'or",
+			"unite": "un cube d'or",
+			"aide": "3 points par cube",
+			"section": "Ce qu'il vous reste",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "cubes",
+			"libelle": "Autres cubes",
+			"unite": "un cube",
+			"aide": "Nourriture, bois, pierre et tissu ensemble : 1 point par lot de 3",
+			"section": "Ce qu'il vous reste",
+			"type": "compteur",
+			"min": 0,
+			"max": 140
+		},
+		{
+			"id": "deniers",
+			"libelle": "Deniers",
+			"aide": "1 point par lot de 4",
+			"section": "Ce qu'il vous reste",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-or",
+			"libelle": "Points de l'or",
+			"valeur": {
+				"produit": [
+					3,
+					"or"
+				]
+			}
+		},
+		{
+			"id": "points-cubes",
+			"libelle": "Points des autres cubes",
+			"valeur": {
+				"quotient": [
+					"cubes",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-deniers",
+			"libelle": "Points des deniers",
+			"valeur": {
+				"quotient": [
+					"deniers",
+					4
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-or",
+			"points-cubes",
+			"points-deniers"
+		]
+	},
+	"source": {
+		"titre": "Caylus, règle française, Ystari, « Fin du Jeu », dernière page",
+		"url": "https://cdn.1j1ju.com/medias/8a/5f/57-caylus-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne chiffre aucun décompte final : les exemples sont inventés. Les maximums des cases ne viennent pas du livret."
+	},
+	"remarques": [
+		"En cas d'égalité, la victoire est partagée.",
+		"N'ajoutez pas à la piste les points de l'or, des cubes et des deniers : la feuille s'en charge.",
+		"Cette feuille ne convient pas à Caylus 1303, dont le décompte est différent."
+	]
+}

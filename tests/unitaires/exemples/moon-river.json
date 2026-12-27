@@ -1,0 +1,206 @@
+[
+	{
+		"nom": "livret page 9 : Charlie marque 89 points (les scores de B sont inventés)",
+		"manches": 1,
+		"saisies": {
+			"Charlie": {
+				"0": {
+					"deserts": 5,
+					"canyons": 21,
+					"prairies": 6,
+					"forets": 0,
+					"fermes": 16,
+					"pepites": 4,
+					"castors": 1,
+					"mais": 18,
+					"chercheuses": 0,
+					"trappeurs": 0,
+					"cultivateurs": 1,
+					"plus-grand": 7,
+					"vaches": 10
+				}
+			},
+			"B": {
+				"0": {
+					"deserts": 4,
+					"canyons": 12,
+					"prairies": 20,
+					"forets": 6,
+					"fermes": 0,
+					"pepites": 5,
+					"castors": 6,
+					"mais": 4,
+					"chercheuses": 1,
+					"trappeurs": 1,
+					"cultivateurs": 0,
+					"plus-grand": 5,
+					"vaches": 9
+				}
+			}
+		},
+		"totaux": {
+			"Charlie": 89,
+			"B": 68
+		},
+		"gagnants": [
+			"Charlie"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 61 points et même plus grand territoire, départagée par les vaches",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"deserts": 0,
+					"canyons": 12,
+					"prairies": 15,
+					"forets": 8,
+					"fermes": 9,
+					"pepites": 3,
+					"castors": 2,
+					"mais": 6,
+					"chercheuses": 0,
+					"trappeurs": 0,
+					"cultivateurs": 1,
+					"plus-grand": 6,
+					"vaches": 9
+				}
+			},
+			"B": {
+				"0": {
+					"deserts": 10,
+					"canyons": 6,
+					"prairies": 16,
+					"forets": 0,
+					"fermes": 12,
+					"pepites": 5,
+					"castors": 3,
+					"mais": 4,
+					"chercheuses": 1,
+					"trappeurs": 0,
+					"cultivateurs": 0,
+					"plus-grand": 6,
+					"vaches": 11
+				}
+			},
+			"C": {
+				"0": {
+					"deserts": 2,
+					"canyons": 0,
+					"prairies": 30,
+					"forets": 4,
+					"fermes": 4,
+					"pepites": 4,
+					"castors": 1,
+					"mais": 6,
+					"chercheuses": 2,
+					"trappeurs": 0,
+					"cultivateurs": 0,
+					"plus-grand": 8,
+					"vaches": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 61,
+			"B": 61,
+			"C": 59
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 12 points, le territoire le plus étendu passe avant les vaches",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"deserts": 10,
+					"canyons": 0,
+					"prairies": 0,
+					"forets": 0,
+					"fermes": 0,
+					"pepites": 2,
+					"castors": 0,
+					"mais": 0,
+					"chercheuses": 0,
+					"trappeurs": 0,
+					"cultivateurs": 0,
+					"plus-grand": 5,
+					"vaches": 8
+				}
+			},
+			"B": {
+				"0": {
+					"deserts": 0,
+					"canyons": 0,
+					"prairies": 12,
+					"forets": 0,
+					"fermes": 0,
+					"pepites": 0,
+					"castors": 0,
+					"mais": 0,
+					"chercheuses": 1,
+					"trappeurs": 0,
+					"cultivateurs": 0,
+					"plus-grand": 6,
+					"vaches": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : Légendes de l'Ouest, une coupe de bois de 6 forêts (40) contre une de 3 (10), et deux trappeurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"deserts": 0,
+					"canyons": 8,
+					"prairies": 6,
+					"forets": 12,
+					"fermes": 3,
+					"pepites": 2,
+					"castors": 5,
+					"mais": 3,
+					"chercheuses": 0,
+					"trappeurs": 2,
+					"cultivateurs": 0,
+					"scenario": 40
+				}
+			},
+			"B": {
+				"0": {
+					"deserts": 5,
+					"canyons": 9,
+					"prairies": 8,
+					"forets": 0,
+					"fermes": 16,
+					"pepites": 6,
+					"castors": 1,
+					"mais": 9,
+					"chercheuses": 0,
+					"trappeurs": 0,
+					"cultivateurs": 1,
+					"scenario": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 89,
+			"B": 73
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

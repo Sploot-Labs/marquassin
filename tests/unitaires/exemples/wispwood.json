@@ -1,0 +1,165 @@
+[
+	{
+		"nom": "livret page 11 : première manche de Mistigri et Pixie (Pixie mène, la partie continue)",
+		"manches": 1,
+		"saisies": {
+			"Mistigri": {
+				"0": {
+					"citrouilles": 0,
+					"sorcieres": 0,
+					"orbes": 6,
+					"coeurs": 6,
+					"arbres": 8,
+					"grille": 0
+				}
+			},
+			"Pixie": {
+				"0": {
+					"citrouilles": 4,
+					"sorcieres": 0,
+					"orbes": 2,
+					"coeurs": 8,
+					"arbres": 6,
+					"grille": 1
+				}
+			}
+		},
+		"totaux": {
+			"Mistigri": 20,
+			"Pixie": 22
+		},
+		"gagnants": [
+			"Pixie"
+		]
+	},
+	{
+		"nom": "inventé : trois manches, égalité départagée par les grilles remplies",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"citrouilles": 4,
+					"sorcieres": 0,
+					"orbes": 6,
+					"coeurs": 5,
+					"arbres": 7,
+					"grille": 1
+				},
+				"1": {
+					"citrouilles": 8,
+					"sorcieres": 18,
+					"orbes": 10,
+					"coeurs": 6,
+					"arbres": 9,
+					"grille": 1
+				},
+				"2": {
+					"citrouilles": 12,
+					"sorcieres": 22,
+					"orbes": 14,
+					"coeurs": 12,
+					"arbres": 11,
+					"grille": 0
+				}
+			},
+			"B": {
+				"0": {
+					"citrouilles": 6,
+					"sorcieres": 0,
+					"orbes": 4,
+					"coeurs": 8,
+					"arbres": 6,
+					"grille": 0
+				},
+				"1": {
+					"citrouilles": 10,
+					"sorcieres": 4,
+					"orbes": 12,
+					"coeurs": 12,
+					"arbres": 13,
+					"grille": 0
+				},
+				"2": {
+					"citrouilles": 15,
+					"sorcieres": 18,
+					"orbes": 16,
+					"coeurs": 10,
+					"arbres": 10,
+					"grille": 1
+				}
+			},
+			"C": {
+				"0": {
+					"citrouilles": 0,
+					"sorcieres": 0,
+					"orbes": 2,
+					"coeurs": 4,
+					"arbres": 8,
+					"grille": 0
+				},
+				"1": {
+					"citrouilles": 4,
+					"sorcieres": 4,
+					"orbes": 6,
+					"coeurs": 8,
+					"arbres": 10,
+					"grille": 1
+				},
+				"2": {
+					"citrouilles": 8,
+					"sorcieres": 18,
+					"orbes": 8,
+					"coeurs": 10,
+					"arbres": 12,
+					"grille": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 150,
+			"B": 150,
+			"C": 112
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : une personne, 40 points de Sorcières (7 Sorcières, page 14) à la troisième manche",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"citrouilles": 0,
+					"sorcieres": 4,
+					"orbes": 6,
+					"coeurs": 4,
+					"arbres": 8,
+					"grille": 1
+				},
+				"1": {
+					"citrouilles": 4,
+					"sorcieres": 18,
+					"orbes": 8,
+					"coeurs": 6,
+					"arbres": 9,
+					"grille": 0
+				},
+				"2": {
+					"citrouilles": 8,
+					"sorcieres": 40,
+					"orbes": 10,
+					"coeurs": 8,
+					"arbres": 10,
+					"grille": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 151
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

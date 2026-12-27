@@ -1,0 +1,161 @@
+[
+	{
+		"nom": "livret page 17 : scierie de Bleu et un étage de la mine (Bleu, Violette, Verte, Orange). Reste à 0, totaux déduits",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"ville": 6,
+					"mine": 3,
+					"revenus": 0,
+					"reputation": 0,
+					"permis": 0,
+					"parcelles": 0,
+					"pelicans": 0,
+					"pieces": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"ville": 0,
+					"mine": 3,
+					"revenus": 0,
+					"reputation": 0,
+					"permis": 0,
+					"parcelles": 0,
+					"pelicans": 0,
+					"pieces": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"ville": 0,
+					"mine": 1,
+					"revenus": 0,
+					"reputation": 0,
+					"permis": 0,
+					"parcelles": 0,
+					"pelicans": 0,
+					"pieces": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"ville": 0,
+					"mine": 0,
+					"revenus": 0,
+					"reputation": 0,
+					"permis": 0,
+					"parcelles": 0,
+					"pelicans": 0,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": 3,
+			"C": 1,
+			"D": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : revenus de 48 (4 points selon le livret), réputation au maximum, négative et neutre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 42,
+					"ville": 31,
+					"mine": 12,
+					"revenus": 48,
+					"reputation": 9,
+					"permis": 1,
+					"parcelles": 1,
+					"pelicans": 2,
+					"pieces": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 55,
+					"ville": 24,
+					"mine": 9,
+					"revenus": 60,
+					"reputation": -5,
+					"permis": 0,
+					"parcelles": 0,
+					"pelicans": 1,
+					"pieces": 30
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 38,
+					"ville": 28,
+					"mine": 14,
+					"revenus": 39,
+					"reputation": 2,
+					"permis": 2,
+					"parcelles": 3,
+					"pelicans": 0,
+					"pieces": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 106,
+			"B": 91,
+			"C": 88
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, les pièces tranchent, score de piste négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": -2,
+					"ville": 40,
+					"mine": 10,
+					"revenus": 55,
+					"reputation": 5,
+					"permis": 0,
+					"parcelles": 2,
+					"pelicans": 1,
+					"pieces": 14
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"ville": 25,
+					"mine": 8,
+					"revenus": 9,
+					"reputation": -3,
+					"permis": 3,
+					"parcelles": 1,
+					"pelicans": 4,
+					"pieces": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

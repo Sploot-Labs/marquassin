@@ -1,0 +1,126 @@
+[
+	{
+		"nom": "livret page 13 : A est Rémi, B est Vincent, C est Adrien",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"monuments": 40,
+					"effets": 4,
+					"connaissances": 11,
+					"frise": 3,
+					"savoir-perdu": 15
+				}
+			},
+			"B": {
+				"0": {
+					"monuments": 17,
+					"effets": 7,
+					"connaissances": 21,
+					"frise": 0,
+					"savoir-perdu": 5
+				}
+			},
+			"C": {
+				"0": {
+					"monuments": 21,
+					"effets": 0,
+					"connaissances": 14,
+					"frise": 2,
+					"savoir-perdu": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 40,
+			"C": 35
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par le savoir perdu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"monuments": 25,
+					"effets": 3,
+					"connaissances": 10,
+					"frise": 2,
+					"savoir-perdu": 8
+				}
+			},
+			"B": {
+				"0": {
+					"monuments": 22,
+					"effets": 0,
+					"connaissances": 12,
+					"frise": 1,
+					"savoir-perdu": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : total négatif et égalité complète, à trancher par l'âge",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"monuments": 4,
+					"effets": 0,
+					"connaissances": 0,
+					"frise": 1,
+					"savoir-perdu": 9
+				}
+			},
+			"B": {
+				"0": {
+					"monuments": 20,
+					"effets": 5,
+					"connaissances": 6,
+					"frise": 2,
+					"savoir-perdu": 4
+				}
+			},
+			"C": {
+				"0": {
+					"monuments": 18,
+					"effets": 2,
+					"connaissances": 10,
+					"frise": 3,
+					"savoir-perdu": 4
+				}
+			},
+			"D": {
+				"0": {
+					"monuments": 0,
+					"effets": 0,
+					"connaissances": 0,
+					"frise": 0,
+					"savoir-perdu": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -4,
+			"B": 29,
+			"C": 29,
+			"D": 0
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	}
+]

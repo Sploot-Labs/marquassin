@@ -1,0 +1,140 @@
+[
+	{
+		"nom": "inventé : les quatre boutiques, avec l'usine de jus",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"plages": 3,
+					"mobiles": 0,
+					"etoiles": 0,
+					"bouteilles": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 55,
+					"plages": 0,
+					"mobiles": 4,
+					"etoiles": 0,
+					"bouteilles": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 58,
+					"plages": 0,
+					"mobiles": 0,
+					"etoiles": 11,
+					"bouteilles": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 74,
+			"B": 71,
+			"C": 76
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le dernier à jouer l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"plages": 0,
+					"mobiles": 0,
+					"etoiles": 0,
+					"bouteilles": 0,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 62,
+					"plages": 2,
+					"mobiles": 0,
+					"etoiles": 0,
+					"bouteilles": 0,
+					"ordre": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 60,
+					"plages": 0,
+					"mobiles": 0,
+					"etoiles": 0,
+					"bouteilles": 0,
+					"ordre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70,
+			"C": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : boutiques laissées vides, piste au-delà de 100",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 104
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 88,
+					"mobiles": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 104,
+			"B": 100
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : solo, l'égalité revient à Ananas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 72,
+					"plages": 2,
+					"mobiles": 0,
+					"etoiles": 0,
+					"bouteilles": 0,
+					"ordre": 1
+				}
+			},
+			"Ananas": {
+				"0": {
+					"piste": 80,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"Ananas": 80
+		},
+		"gagnants": [
+			"Ananas"
+		]
+	}
+]

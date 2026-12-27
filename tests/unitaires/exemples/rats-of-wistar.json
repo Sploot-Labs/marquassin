@@ -1,0 +1,142 @@
+[
+	{
+		"nom": "livret page 17 pour A (Danilo) ; adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 22,
+					"capacites": 14,
+					"lits": 7,
+					"pieces": 10,
+					"souris": 4,
+					"inventions": 14,
+					"effets": 12,
+					"electricite": true,
+					"restes": 8,
+					"jokers": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"capacites": 5,
+					"lits": 4,
+					"pieces": 6,
+					"souris": 3,
+					"inventions": 9,
+					"effets": 0,
+					"electricite": false,
+					"restes": 4,
+					"jokers": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 86,
+			"B": 58
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : cartes négatives, toutes les capacités et paliers des restes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"capacites": 19,
+					"lits": 12,
+					"pieces": 6,
+					"souris": 9,
+					"inventions": -3,
+					"effets": 0,
+					"electricite": true,
+					"restes": 5,
+					"jokers": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 55,
+					"capacites": 0,
+					"lits": 0,
+					"pieces": 0,
+					"souris": 0,
+					"inventions": 0,
+					"effets": 0,
+					"electricite": false,
+					"restes": 9,
+					"jokers": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 35,
+					"capacites": 8,
+					"lits": 7,
+					"pieces": 10,
+					"souris": 2,
+					"inventions": 11,
+					"effets": 6,
+					"electricite": false,
+					"restes": 10,
+					"jokers": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 56,
+			"C": 83
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"capacites": 6,
+					"lits": 4,
+					"pieces": 6,
+					"souris": 5,
+					"inventions": 8,
+					"effets": 3,
+					"electricite": false,
+					"restes": 5,
+					"jokers": 0,
+					"ordre": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 38,
+					"capacites": 8,
+					"lits": 7,
+					"pieces": 3,
+					"souris": 6,
+					"inventions": 5,
+					"effets": 4,
+					"electricite": true,
+					"restes": 4,
+					"jokers": 1,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 73,
+			"B": 73
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

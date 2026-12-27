@@ -1,0 +1,143 @@
+[
+	{
+		"nom": "livret pages 17 et 19, deux exemples réunis : 7 rats font -13, 4 bateaux à 4 points font 16. Total 3 déduit",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"rats": 7,
+					"registres": 0,
+					"popularite": 2,
+					"quartiers": 0,
+					"points-quartiers": 0,
+					"batiments": 0,
+					"valeur-batiments": 0,
+					"bateaux": 4,
+					"valeur-bateaux": 4,
+					"valeur-quartiers": 0,
+					"restes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 3
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, plus de 6 bâtiments, plus de 10 rats",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"rats": 3,
+					"registres": 14,
+					"popularite": 1,
+					"quartiers": 3,
+					"points-quartiers": 17,
+					"batiments": 8,
+					"valeur-batiments": 3,
+					"bateaux": 5,
+					"valeur-bateaux": 4,
+					"valeur-quartiers": 5,
+					"restes": 11
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"rats": 12,
+					"registres": 9,
+					"popularite": 2,
+					"quartiers": 2,
+					"points-quartiers": 10,
+					"batiments": 5,
+					"valeur-batiments": 2,
+					"bateaux": 3,
+					"valeur-bateaux": 6,
+					"valeur-quartiers": 7,
+					"restes": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 48,
+					"rats": 1,
+					"registres": 5,
+					"popularite": 3,
+					"quartiers": 4,
+					"points-quartiers": 26,
+					"batiments": 6,
+					"valeur-batiments": 4,
+					"bateaux": 2,
+					"valeur-bateaux": 1,
+					"valeur-quartiers": 3,
+					"restes": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 157,
+			"B": 117,
+			"C": 123
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : variante avancée à deux, égalité de points et de quartiers, le meilleur quartier départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"rats": 0,
+					"registres": 10,
+					"popularite": 1,
+					"quartiers": 2,
+					"points-quartiers": 12,
+					"batiments": 3,
+					"valeur-batiments": 0,
+					"bateaux": 2,
+					"valeur-bateaux": 0,
+					"valeur-quartiers": 0,
+					"restes": 6,
+					"parchemin-b": 20,
+					"majorite": 7,
+					"meilleur-quartier": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 64,
+					"rats": 2,
+					"registres": 8,
+					"popularite": 2,
+					"quartiers": 2,
+					"points-quartiers": 11,
+					"batiments": 4,
+					"valeur-batiments": 0,
+					"bateaux": 1,
+					"valeur-bateaux": 0,
+					"valeur-quartiers": 0,
+					"restes": 5,
+					"parchemin-b": 33,
+					"majorite": 0,
+					"meilleur-quartier": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 116,
+			"B": 116
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

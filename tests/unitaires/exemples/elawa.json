@@ -1,0 +1,104 @@
+[
+	{
+		"nom": "livret page 9, tribu à 50 points ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Livret": {
+				"0": {
+					"personnages": 25,
+					"huttes": 8,
+					"outils": 9,
+					"reserves": 8
+				}
+			},
+			"Adversaire": {
+				"0": {
+					"personnages": 18,
+					"huttes": 6,
+					"outils": 10,
+					"reserves": 9
+				}
+			}
+		},
+		"totaux": {
+			"Livret": 50,
+			"Adversaire": 43
+		},
+		"gagnants": [
+			"Livret"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"personnages": 20,
+					"huttes": 12,
+					"outils": 6,
+					"reserves": 4,
+					"ressources": 1
+				}
+			},
+			"B": {
+				"0": {
+					"personnages": 15,
+					"huttes": 8,
+					"outils": 9,
+					"reserves": 10,
+					"ressources": 3
+				}
+			},
+			"C": {
+				"0": {
+					"personnages": 30,
+					"huttes": 0,
+					"outils": 0,
+					"reserves": 6,
+					"ressources": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 42,
+			"C": 36
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"personnages": 22,
+					"huttes": 4,
+					"outils": 0,
+					"reserves": 9,
+					"ressources": 2
+				}
+			},
+			"B": {
+				"0": {
+					"personnages": 10,
+					"huttes": 10,
+					"outils": 10,
+					"reserves": 5,
+					"ressources": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

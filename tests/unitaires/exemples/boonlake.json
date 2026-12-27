@@ -1,0 +1,113 @@
+[
+	{
+		"nom": "inventé : 4, 6 et 7 leviers, soit 8, 12 et 21 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 74,
+					"leviers": 4,
+					"cartes": 9,
+					"rangee-3": 3,
+					"rangee-4": 1,
+					"rangee-5": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 80,
+					"leviers": 6,
+					"cartes": 5,
+					"rangee-3": 4,
+					"rangee-4": 2,
+					"rangee-5": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 83,
+					"leviers": 7,
+					"cartes": 12,
+					"rangee-3": 2,
+					"rangee-4": 1,
+					"rangee-5": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 101,
+			"B": 119,
+			"C": 124
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : 3 leviers sans points, plateau vidé et 12 leviers",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 95,
+					"leviers": 3,
+					"cartes": 0,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"rangee-5": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"leviers": 12,
+					"cartes": 20,
+					"rangee-3": 4,
+					"rangee-4": 2,
+					"rangee-5": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 95,
+			"B": 144
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"leviers": 5,
+					"cartes": 4,
+					"rangee-3": 1,
+					"rangee-4": 0,
+					"rangee-5": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 82,
+					"leviers": 0,
+					"cartes": 0,
+					"rangee-3": 2,
+					"rangee-4": 0,
+					"rangee-5": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 86,
+			"B": 86
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

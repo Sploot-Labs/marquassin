@@ -1,0 +1,92 @@
+[
+	{
+		"nom": "partie à trois, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 17,
+					"defiles": 11,
+					"jetons": 6
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 14,
+					"defiles": 15,
+					"jetons": 4
+				}
+			},
+			"C": {
+				"0": {
+					"cartes": 20,
+					"defiles": 3,
+					"jetons": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 33,
+			"C": 31
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux points des cartes, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 15,
+					"defiles": 12,
+					"jetons": 5
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 18,
+					"defiles": 6,
+					"jetons": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "aucun jeton Parade et égalité parfaite, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 12,
+					"defiles": 0,
+					"jetons": 3
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 12,
+					"defiles": 0,
+					"jetons": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 15
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,117 @@
+[
+	{
+		"nom": "livret, page 3 : le carnet de Toni, Ted, Gage et Dakota",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parts-8": true,
+					"parts-11": true,
+					"speciaux": 12,
+					"pepperonis": 9
+				}
+			},
+			"B": {
+				"0": {
+					"parts-10": true,
+					"speciaux": 8,
+					"pepperonis": 12
+				}
+			},
+			"C": {
+				"0": {
+					"parts-4": true,
+					"parts-6": true,
+					"parts-9": true,
+					"speciaux": 0,
+					"pepperonis": 15
+				}
+			},
+			"D": {
+				"0": {
+					"parts-3": true,
+					"parts-7": true,
+					"speciaux": 14,
+					"pepperonis": 13
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 30,
+			"C": 34,
+			"D": 37
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux parts mangées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parts-11": true,
+					"speciaux": 0,
+					"pepperonis": 4,
+					"parts-mangees": 5
+				}
+			},
+			"B": {
+				"0": {
+					"parts-9": true,
+					"speciaux": -2,
+					"pepperonis": 8,
+					"parts-mangees": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 15
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : anchois, plat du jour négatif et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parts-7": true,
+					"speciaux": 5,
+					"pepperonis": -2,
+					"parts-mangees": 3
+				}
+			},
+			"B": {
+				"0": {
+					"parts-6": true,
+					"speciaux": 0,
+					"pepperonis": 4,
+					"parts-mangees": 3
+				}
+			},
+			"C": {
+				"0": {
+					"parts-3": true,
+					"speciaux": -3,
+					"pepperonis": -3,
+					"parts-mangees": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 10,
+			"C": -3
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,109 @@
+[
+	{
+		"nom": "livret page 6, Linda, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Linda": {
+				"0": {
+					"peche": 32,
+					"bateaux": 11,
+					"permis": 15,
+					"batiments": 10,
+					"bonus": 5
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"peche": 28,
+					"bateaux": 12,
+					"permis": 9,
+					"batiments": 13,
+					"bonus": 0
+				}
+			}
+		},
+		"totaux": {
+			"Linda": 73,
+			"Adversaire inventé": 62
+		},
+		"gagnants": [
+			"Linda"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux poissons",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"peche": 30,
+					"bateaux": 10,
+					"permis": 5,
+					"batiments": 12,
+					"bonus": 3
+				}
+			},
+			"B": {
+				"0": {
+					"peche": 34,
+					"bateaux": 9,
+					"permis": 5,
+					"batiments": 8,
+					"bonus": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : cartes Capitaine et trophées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"peche": 25,
+					"bateaux": 8,
+					"permis": 0,
+					"batiments": 6,
+					"bonus": 0,
+					"capitaine": 4,
+					"trophee-or": true
+				}
+			},
+			"B": {
+				"0": {
+					"peche": 20,
+					"bateaux": 9,
+					"permis": 12,
+					"batiments": 2,
+					"bonus": 10,
+					"capitaine": 0,
+					"trophee-argent": true
+				}
+			},
+			"C": {
+				"0": {
+					"peche": 0,
+					"bateaux": 0,
+					"permis": 0,
+					"batiments": 0,
+					"bonus": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 58,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,81 @@
+[
+	{
+		"nom": "exemple du livret, Karine et Céline",
+		"manches": 1,
+		"saisies": {
+			"Karine": {
+				"0": {
+					"boutons": 14,
+					"cases-vides": 5,
+					"tuile-speciale": true
+				}
+			},
+			"Céline": {
+				"0": {
+					"boutons": 18,
+					"cases-vides": 2
+				}
+			}
+		},
+		"totaux": {
+			"Karine": 11,
+			"Céline": 14
+		},
+		"gagnants": [
+			"Céline"
+		]
+	},
+	{
+		"nom": "égalité, le premier arrivé au bout gagne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"boutons": 20,
+					"cases-vides": 4
+				}
+			},
+			"B": {
+				"0": {
+					"boutons": 9,
+					"cases-vides": 2,
+					"tuile-speciale": true,
+					"premier": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "scores négatifs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"boutons": 5,
+					"cases-vides": 20,
+					"premier": true
+				}
+			},
+			"B": {
+				"0": {
+					"boutons": 3,
+					"cases-vides": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": -35,
+			"B": -27
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

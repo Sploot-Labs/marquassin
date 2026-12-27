@@ -1,0 +1,144 @@
+[
+	{
+		"nom": "livret, page 15 : Orlando et ses notables (total additionné par nous), avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Orlando": {
+				"0": {
+					"piste": 80,
+					"impayes": 1,
+					"batiments": 5,
+					"niveau": 8,
+					"materiaux": 3,
+					"pions": 7,
+					"pv-pions": 2,
+					"notables": 3,
+					"pv-notables": 1,
+					"oeuvres": 1,
+					"pv-oeuvres": 3,
+					"francs": 4,
+					"pv-francs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"batiments": 3,
+					"niveau": 5,
+					"materiaux": 2,
+					"premier": true,
+					"pions": 4,
+					"pv-pions": 1,
+					"notables": 2,
+					"pv-notables": 2,
+					"oeuvres": 0,
+					"pv-oeuvres": 1,
+					"francs": 7,
+					"pv-francs": 1
+				}
+			}
+		},
+		"totaux": {
+			"Orlando": 135,
+			"B": 99
+		},
+		"gagnants": [
+			"Orlando"
+		]
+	},
+	{
+		"nom": "inventé : tuiles Belle Époque, deux notables impayés, moins de 3 pions libres",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 91,
+					"belle-epoque": 21,
+					"batiments": 7,
+					"niveau": 10,
+					"materiaux": 0,
+					"pions": 1,
+					"pv-pions": 3,
+					"notables": 4,
+					"pv-notables": 3,
+					"oeuvres": 6,
+					"pv-oeuvres": 2,
+					"francs": 11,
+					"pv-francs": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"impayes": 2,
+					"batiments": 0,
+					"niveau": 3,
+					"materiaux": 4,
+					"premier": true,
+					"pions": 2,
+					"pv-pions": 1,
+					"notables": 0,
+					"pv-notables": 1,
+					"oeuvres": 0,
+					"pv-oeuvres": 1,
+					"francs": 3,
+					"pv-francs": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 210,
+			"B": 59
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"batiments": 2,
+					"niveau": 4,
+					"materiaux": 1,
+					"pions": 3,
+					"pv-pions": 1,
+					"notables": 0,
+					"pv-notables": 1,
+					"oeuvres": 0,
+					"pv-oeuvres": 1,
+					"francs": 0,
+					"pv-francs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 49,
+					"batiments": 1,
+					"niveau": 3,
+					"materiaux": 3,
+					"premier": true,
+					"pions": 2,
+					"pv-pions": 1,
+					"notables": 0,
+					"pv-notables": 1,
+					"oeuvres": 0,
+					"pv-oeuvres": 1,
+					"francs": 0,
+					"pv-francs": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,108 @@
+[
+	{
+		"nom": "accessoires du livret page 10 (5 accessoires, 1 point), le reste et l'adversaire inventés",
+		"manches": 1,
+		"saisies": {
+			"Jaune": {
+				"0": {
+					"piste": 74,
+					"pommes": 1,
+					"batons": 1,
+					"accessoires": 5
+				}
+			},
+			"Bleu": {
+				"0": {
+					"piste": 71,
+					"pommes": 0,
+					"batons": 2,
+					"accessoires": 2
+				}
+			}
+		},
+		"totaux": {
+			"Jaune": 78,
+			"Bleu": 75
+		},
+		"gagnants": [
+			"Jaune"
+		]
+	},
+	{
+		"nom": "inventé : à quatre, une tuile 100 points et un retournement en fin de partie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 104,
+					"pommes": 0,
+					"batons": 0,
+					"accessoires": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 97,
+					"pommes": 2,
+					"batons": 3,
+					"accessoires": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 88,
+					"pommes": 1,
+					"batons": 1,
+					"accessoires": 3
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 63,
+					"pommes": 0,
+					"batons": 0,
+					"accessoires": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 104,
+			"B": 107,
+			"C": 92,
+			"D": 63
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"pommes": 2,
+					"batons": 0,
+					"accessoires": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 78,
+					"pommes": 0,
+					"batons": 2,
+					"accessoires": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 83,
+			"B": 83
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

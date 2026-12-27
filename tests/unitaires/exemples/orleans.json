@@ -1,0 +1,163 @@
+[
+	{
+		"nom": "exemple du livret pour les comptoirs et citoyens de Yann, adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Yann": {
+				"0": {
+					"pieces": 0,
+					"brocart": 0,
+					"laine": 0,
+					"vin": 0,
+					"fromage": 0,
+					"cereales": 0,
+					"comptoirs": 5,
+					"citoyens": 2,
+					"niveau": 4
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"pieces": 0,
+					"brocart": 0,
+					"laine": 0,
+					"vin": 0,
+					"fromage": 0,
+					"cereales": 0,
+					"comptoirs": 3,
+					"citoyens": 1,
+					"niveau": 2
+				}
+			}
+		},
+		"totaux": {
+			"Yann": 28,
+			"Adversaire inventé": 8
+		},
+		"gagnants": [
+			"Yann"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 12,
+					"brocart": 2,
+					"laine": 3,
+					"vin": 1,
+					"fromage": 4,
+					"cereales": 5,
+					"comptoirs": 4,
+					"citoyens": 3,
+					"niveau": 5
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 20,
+					"brocart": 0,
+					"laine": 1,
+					"vin": 0,
+					"fromage": 0,
+					"cereales": 0,
+					"comptoirs": 6,
+					"citoyens": 1,
+					"niveau": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 85,
+			"B": 45
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée sur la piste de développement",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 10,
+					"brocart": 0,
+					"laine": 0,
+					"vin": 0,
+					"fromage": 0,
+					"cereales": 0,
+					"comptoirs": 2,
+					"citoyens": 0,
+					"niveau": 3,
+					"piste": 11
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 8,
+					"brocart": 0,
+					"laine": 0,
+					"vin": 0,
+					"fromage": 0,
+					"cereales": 0,
+					"comptoirs": 2,
+					"citoyens": 0,
+					"niveau": 4,
+					"piste": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 10,
+					"brocart": 0,
+					"laine": 0,
+					"vin": 0,
+					"fromage": 0,
+					"cereales": 0,
+					"comptoirs": 2,
+					"citoyens": 0,
+					"niveau": 3,
+					"piste": 11
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 7,
+					"brocart": 0,
+					"laine": 0,
+					"vin": 1,
+					"fromage": 0,
+					"cereales": 0,
+					"comptoirs": 2,
+					"citoyens": 0,
+					"niveau": 3,
+					"piste": 11
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

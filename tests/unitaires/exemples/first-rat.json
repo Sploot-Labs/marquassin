@@ -1,0 +1,160 @@
+[
+	{
+		"nom": "livret page 10 : Esra et Vero. Récompenses, moisis et ressources supposés. Gaby omise, son total imprimé est faux",
+		"manches": 1,
+		"saisies": {
+			"Esra": {
+				"0": {
+					"fusee": 5,
+					"cockpit": 12,
+					"soute": 6,
+					"propulseurs": 7,
+					"provisions": 0,
+					"rattronautes": 13,
+					"lumieres": 13,
+					"trognons": 0,
+					"capsules": 12,
+					"recompenses": 1,
+					"moisis": 2,
+					"ressources": 0
+				}
+			},
+			"Vero": {
+				"0": {
+					"fusee": 6,
+					"cockpit": 9,
+					"soute": 6,
+					"propulseurs": 9,
+					"provisions": 6,
+					"rattronautes": 10,
+					"lumieres": 0,
+					"trognons": 16,
+					"capsules": 8,
+					"recompenses": 1,
+					"moisis": 0,
+					"ressources": 8
+				}
+			}
+		},
+		"totaux": {
+			"Esra": 67,
+			"Vero": 75
+		},
+		"gagnants": [
+			"Vero"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux rats dans la fusée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fusee": 5,
+					"cockpit": 7,
+					"soute": 7,
+					"propulseurs": 0,
+					"provisions": 6,
+					"rattronautes": 15,
+					"lumieres": 7,
+					"trognons": 0,
+					"capsules": 5,
+					"recompenses": 1,
+					"moisis": 1,
+					"ressources": 7,
+					"equipage": 2
+				}
+			},
+			"B": {
+				"0": {
+					"fusee": 4,
+					"cockpit": 5,
+					"soute": 6,
+					"propulseurs": 8,
+					"provisions": 0,
+					"rattronautes": 8,
+					"lumieres": 5,
+					"trognons": 8,
+					"capsules": 4,
+					"recompenses": 2,
+					"moisis": 0,
+					"ressources": 3,
+					"equipage": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 54,
+			"B": 54
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : fromages moisis, total négatif et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fusee": 0,
+					"cockpit": 0,
+					"soute": 7,
+					"propulseurs": 0,
+					"provisions": 0,
+					"rattronautes": 0,
+					"lumieres": 0,
+					"trognons": 0,
+					"capsules": 0,
+					"recompenses": 0,
+					"moisis": 1,
+					"ressources": 4,
+					"equipage": 0
+				}
+			},
+			"B": {
+				"0": {
+					"fusee": 0,
+					"cockpit": 0,
+					"soute": 0,
+					"propulseurs": 0,
+					"provisions": 6,
+					"rattronautes": 0,
+					"lumieres": 0,
+					"trognons": 0,
+					"capsules": 0,
+					"recompenses": 0,
+					"moisis": 0,
+					"ressources": 3,
+					"equipage": 0
+				}
+			},
+			"C": {
+				"0": {
+					"fusee": 0,
+					"cockpit": 0,
+					"soute": 0,
+					"propulseurs": 0,
+					"provisions": 0,
+					"rattronautes": 0,
+					"lumieres": 0,
+					"trognons": 0,
+					"capsules": 0,
+					"recompenses": 0,
+					"moisis": 3,
+					"ressources": 0,
+					"equipage": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6,
+			"C": -6
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,247 @@
+[
+	{
+		"nom": "exemple du livret : cartes Lieu Emblématique, un seul décompte (A Matthias, B André, C Stéphane)",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 5
+				}
+			},
+			"B": {
+				"0": {
+					"lieux": 3
+				}
+			},
+			"C": {
+				"0": {
+					"lieux": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 2,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple du livret : taille des Territoires seule (A André, B Matthias, C Stéphane)",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"F": {
+					"tuiles": 15
+				}
+			},
+			"B": {
+				"F": {
+					"tuiles": 13
+				}
+			},
+			"C": {
+				"F": {
+					"tuiles": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": -6,
+			"B": 0,
+			"C": -9
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : partie complète à deux, écarts de plus de 5 et Armadale Castle",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"ecossais": 2,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"1": {
+					"ecossais": 4,
+					"lieux": 2,
+					"tonneaux": 3,
+					"personnages": 2
+				},
+				"2": {
+					"ecossais": 6,
+					"lieux": 3,
+					"tonneaux": 5,
+					"personnages": 3
+				},
+				"3": {
+					"ecossais": 8,
+					"lieux": 4,
+					"tonneaux": 8,
+					"personnages": 4
+				},
+				"F": {
+					"jetons": 30,
+					"tuiles": 22,
+					"pieces": 5
+				}
+			},
+			"B": {
+				"0": {
+					"ecossais": 1,
+					"lieux": 2,
+					"tonneaux": 1,
+					"personnages": 0
+				},
+				"1": {
+					"ecossais": 1,
+					"lieux": 3,
+					"tonneaux": 1,
+					"personnages": 2
+				},
+				"2": {
+					"ecossais": 1,
+					"lieux": 5,
+					"tonneaux": 1,
+					"personnages": 4
+				},
+				"3": {
+					"ecossais": 2,
+					"lieux": 7,
+					"tonneaux": 1,
+					"personnages": 6
+				},
+				"F": {
+					"jetons": 41,
+					"tuiles": 19,
+					"pieces": 11,
+					"armadale": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 70
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité à trois, ressources puis victoire partagée",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"1": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"2": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"3": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"F": {
+					"jetons": 20,
+					"tuiles": 18,
+					"pieces": 4,
+					"ressources": 3
+				}
+			},
+			"B": {
+				"0": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"1": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"2": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"3": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"F": {
+					"jetons": 20,
+					"tuiles": 19,
+					"pieces": 7,
+					"ressources": 1
+				}
+			},
+			"C": {
+				"0": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"1": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"2": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"3": {
+					"ecossais": 1,
+					"lieux": 1,
+					"tonneaux": 1,
+					"personnages": 1
+				},
+				"F": {
+					"jetons": 18,
+					"tuiles": 18,
+					"pieces": 6,
+					"ressources": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24,
+			"C": 24
+		},
+		"gagnants": [
+			"A",
+			"C"
+		]
+	}
+]

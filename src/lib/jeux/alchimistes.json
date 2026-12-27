@@ -1,0 +1,250 @@
+{
+	"format": 1,
+	"id": "alchimistes",
+	"version": 1,
+	"nom": "Alchimistes",
+	"motsCles": [
+		"alchemists",
+		"iello",
+		"czech games edition",
+		"cge",
+		"kotry",
+		"potions",
+		"théories",
+		"déduction",
+		"ingrédients"
+	],
+	"symbole": "pot",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces d'Or restantes",
+			"valeur": "interne-reste",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "reputation",
+			"libelle": "Points de Réputation",
+			"aide": "Lus sur la piste avant tout autre décompte. Elle ne descend jamais sous 1",
+			"type": "nombre",
+			"min": 1,
+			"max": 200
+		},
+		{
+			"id": "miroir",
+			"libelle": "Miroir Magique",
+			"aide": "Cochez si vous avez cet Artefact : 1 point par tranche de 5 points de Réputation",
+			"section": "Artefacts et Subventions",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "artefacts",
+			"libelle": "Points des autres Artefacts",
+			"aide": "Total inscrit sur vos cartes, sans le Miroir Magique ni l'Idole de Sagesse. Chapeau à Plumes : 1 point par type d'Ingrédient mis de côté",
+			"section": "Artefacts et Subventions",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "subventions",
+			"libelle": "Points des Subventions",
+			"aide": "1 ou 2 points par tuile",
+			"section": "Artefacts et Subventions",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "faveurs",
+			"libelle": "Cartes Faveur en main",
+			"unite": "une carte Faveur",
+			"aide": "Chacune s'échange contre 2 Pièces d'Or",
+			"section": "Laboratoire",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces d'Or",
+			"aide": "Sans compter celles des cartes Faveur. 1 point pour 3 pièces en tout",
+			"section": "Laboratoire",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "or",
+			"libelle": "Sceaux à étoile d'or justes",
+			"unite": "un Sceau d'or",
+			"aide": "Sur une Théorie correcte : 5 points chacun",
+			"section": "Grande Révélation",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "argent",
+			"libelle": "Sceaux à étoile d'argent justes",
+			"unite": "un Sceau d'argent",
+			"aide": "Sur une Théorie correcte : 3 points chacun",
+			"section": "Grande Révélation",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "faux",
+			"libelle": "Sceaux pénalisés",
+			"unite": "un Sceau pénalisé",
+			"aide": "Sur une Théorie erronée : 4 points perdus par Sceau à étoile, ou sans étoile et non protégé contre la seule erreur",
+			"section": "Grande Révélation",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "idole",
+			"libelle": "Idole de Sagesse : Sceaux justes",
+			"unite": "un Sceau juste",
+			"aide": "Seulement si vous avez cet Artefact : 1 point par Sceau sur une Théorie correcte, avec ou sans étoile",
+			"section": "Grande Révélation",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-miroir",
+			"libelle": "Points du Miroir Magique",
+			"valeur": {
+				"produit": [
+					{
+						"siVide": [
+							"miroir",
+							0
+						]
+					},
+					{
+						"quotient": [
+							"reputation",
+							5
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-or",
+			"libelle": "Pièces d'Or avec les cartes Faveur",
+			"valeur": {
+				"somme": [
+					"pieces",
+					{
+						"produit": [
+							2,
+							"faveurs"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-or",
+			"libelle": "Points des Pièces d'Or",
+			"valeur": {
+				"quotient": [
+					"interne-or",
+					3
+				]
+			}
+		},
+		{
+			"id": "interne-reste",
+			"libelle": "Pièces d'Or restantes",
+			"valeur": {
+				"difference": [
+					"interne-or",
+					{
+						"produit": [
+							3,
+							"points-or"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-sceaux",
+			"libelle": "Points des Sceaux",
+			"valeur": {
+				"difference": [
+					{
+						"somme": [
+							{
+								"produit": [
+									5,
+									"or"
+								]
+							},
+							{
+								"produit": [
+									3,
+									"argent"
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							4,
+							"faux"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"reputation",
+			"interne-miroir",
+			"artefacts",
+			"subventions",
+			"points-or",
+			"points-sceaux",
+			{
+				"siVide": [
+					"idole",
+					0
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Règle Alchimistes, IELLO, jeu de base",
+		"url": "https://cdn.1j1ju.com/medias/d1/d9/3d-alchimistes-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 17, notes sur les Artefacts page 20. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. L'extension Le Golem du roi n'est pas couverte."
+	},
+	"remarques": [
+		"Les points de Réputation gagnés ou perdus en cours de partie, Grande Exposition comprise, sont déjà sur la piste : relevez-la avant le décompte.",
+		"Un Sceau sans étoile ne rapporte rien sur une Théorie correcte. Sur une Théorie erronée, il ne coûte rien si un seul Élément est faux et que sa couleur est celle du Sceau.",
+		"Égalité : les Pièces d'Or qui restent après l'échange par tranches de 3 départagent, puis la victoire est partagée."
+	]
+}

@@ -1,0 +1,172 @@
+{
+	"format": 1,
+	"id": "ohanami",
+	"version": 1,
+	"nom": "Ohanami",
+	"motsCles": [
+		"jardin",
+		"japon",
+		"cerisier",
+		"cartes",
+		"draft",
+		"benndorf",
+		"nsv",
+		"nürnberger-spielkarten-verlag",
+		"oya",
+		"pandasaurus",
+		"il faut cultiver votre jardin"
+	],
+	"symbole": "feuille",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 3,
+	"nomManche": "Manche",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cartes roses",
+			"valeur": "roses",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "bleues",
+			"libelle": "Cartes bleues",
+			"unite": "une carte bleue",
+			"aide": "Toutes celles de vos jardins, même posées aux manches passées : 3 points chacune",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "vertes",
+			"libelle": "Cartes vertes",
+			"unite": "une carte verte",
+			"aide": "À partir de la manche 2, toutes celles de vos jardins : 4 points chacune. Rien à noter à la manche 1",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "grises",
+			"libelle": "Cartes grises",
+			"unite": "une carte grise",
+			"aide": "Comptées une seule fois, après la manche 3 : 7 points chacune",
+			"portee": "partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "roses",
+			"libelle": "Cartes roses",
+			"unite": "une carte rose",
+			"aide": "Comptées une seule fois, après la manche 3 : 1, 3, 6, 10, 15 points et ainsi de suite, 120 au plus",
+			"portee": "partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-bleues",
+			"libelle": "Points des bleues",
+			"valeur": {
+				"produit": [
+					"bleues",
+					3
+				]
+			}
+		},
+		{
+			"id": "interne-points-vertes",
+			"libelle": "Points des vertes",
+			"valeur": {
+				"produit": [
+					"vertes",
+					{
+						"parManche": [
+							0,
+							4,
+							4
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-grises",
+			"libelle": "Points des grises",
+			"valeur": {
+				"produit": [
+					"grises",
+					7
+				]
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "points-roses",
+			"libelle": "Points des roses",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							"roses",
+							15
+						]
+					},
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10,
+						15,
+						21,
+						28,
+						36,
+						45,
+						55,
+						66,
+						78,
+						91,
+						105,
+						120
+					]
+				}
+			},
+			"portee": "partie"
+		}
+	],
+	"score": {
+		"somme": [
+			"points-bleues",
+			"interne-points-vertes"
+		]
+	},
+	"final": {
+		"somme": [
+			"points-grises",
+			"points-roses"
+		]
+	},
+	"source": {
+		"titre": "Ohanami, règle française, Nürnberger-Spielkarten-Verlag",
+		"url": "https://www.philibertnet.com/fr/product/attachment/3145",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 3 et 4, lu sur l'image des pages. Livret français de l'éditeur d'origine, hébergé par une boutique : celui de la boîte Oya n'a pas été comparé. Plafond de 30 cartes par couleur : 10 cartes par manche sur 3 manches."
+	},
+	"remarques": [
+		"Les cartes restent sur la table d'une manche à l'autre et se comptent de nouveau : notez à chaque fois toutes celles de vos jardins.",
+		"Manche 1 : les bleues. Manche 2 : les bleues et les vertes. Manche 3 : toutes les couleurs.",
+		"Égalité au total : la personne qui a posé le plus de cartes roses l'emporte. Le livret ne prévoit rien de plus."
+	]
+}

@@ -1,0 +1,202 @@
+[
+	{
+		"nom": "livret, page 25 : le seul appareil Robotic Hourglass, le reste laissé vide",
+		"manches": 1,
+		"saisies": {
+			"Rouge": {
+				"0": {
+					"des-test": 0,
+					"publies-autre": 1,
+					"conditions-vertes": 1
+				}
+			},
+			"Bleu": {
+				"0": {
+					"des-test": 2,
+					"publies-autre": 0,
+					"conditions-bleues": 1
+				}
+			}
+		},
+		"totaux": {
+			"Rouge": 5,
+			"Bleu": 6
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "inventé : une partie complète à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"guilde-bleue": 4,
+					"guilde-orange": 2,
+					"guilde-grise": 0,
+					"royalties": 7,
+					"recherche": 6,
+					"artisans": 9,
+					"ateliers": 5,
+					"inventions": 2,
+					"des-test": 4,
+					"publies-autre": 1,
+					"publies-soi": 1,
+					"conditions-vertes": 2,
+					"conditions-bleues": 2,
+					"reste": 7,
+					"bateau": 2
+				}
+			},
+			"B": {
+				"0": {
+					"guilde-bleue": 1,
+					"guilde-orange": 0,
+					"guilde-grise": 6,
+					"royalties": 5,
+					"recherche": 4,
+					"artisans": 12,
+					"ateliers": 3,
+					"inventions": 1,
+					"des-test": 3,
+					"publies-autre": 2,
+					"publies-soi": 0,
+					"conditions-vertes": 3,
+					"conditions-bleues": 1,
+					"reste": 4,
+					"bateau": 1
+				}
+			},
+			"C": {
+				"0": {
+					"guilde-bleue": 0,
+					"guilde-orange": 5,
+					"guilde-grise": 3,
+					"royalties": 3,
+					"recherche": 8,
+					"artisans": 7,
+					"ateliers": 6,
+					"inventions": 0,
+					"des-test": 2,
+					"publies-autre": 0,
+					"publies-soi": 1,
+					"conditions-vertes": 1,
+					"conditions-bleues": 1,
+					"reste": 3,
+					"bateau": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 59,
+			"B": 51,
+			"C": 38
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : seuils des royalties et de l'argent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"guilde-bleue": 0,
+					"guilde-orange": 0,
+					"guilde-grise": 0,
+					"royalties": 3,
+					"recherche": 0,
+					"artisans": 0,
+					"ateliers": 0,
+					"inventions": 0,
+					"des-test": 0,
+					"publies-autre": 0,
+					"publies-soi": 0,
+					"conditions-vertes": 0,
+					"conditions-bleues": 0,
+					"reste": 3,
+					"bateau": 2
+				}
+			},
+			"B": {
+				"0": {
+					"guilde-bleue": 4,
+					"guilde-orange": 5,
+					"guilde-grise": 6,
+					"royalties": 4,
+					"recherche": 0,
+					"artisans": 0,
+					"ateliers": 0,
+					"inventions": 0,
+					"des-test": 0,
+					"publies-autre": 0,
+					"publies-soi": 0,
+					"conditions-vertes": 0,
+					"conditions-bleues": 0,
+					"reste": 4,
+					"bateau": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 17
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par le bateau",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"guilde-bleue": 4,
+					"guilde-orange": 5,
+					"guilde-grise": 6,
+					"royalties": 11,
+					"recherche": 0,
+					"artisans": 0,
+					"ateliers": 0,
+					"inventions": 0,
+					"des-test": 0,
+					"publies-autre": 0,
+					"publies-soi": 0,
+					"conditions-vertes": 0,
+					"conditions-bleues": 0,
+					"reste": 0,
+					"bateau": 2
+				}
+			},
+			"B": {
+				"0": {
+					"guilde-bleue": 0,
+					"guilde-orange": 0,
+					"guilde-grise": 0,
+					"royalties": 4,
+					"recherche": 10,
+					"artisans": 10,
+					"ateliers": 5,
+					"inventions": 1,
+					"des-test": 0,
+					"publies-autre": 0,
+					"publies-soi": 0,
+					"conditions-vertes": 0,
+					"conditions-bleues": 0,
+					"reste": 0,
+					"bateau": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 29,
+			"B": 29
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,260 @@
+[
+	{
+		"nom": "territoire chiffré du livret pour M, mode Découverte, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"M": {
+				"0": {
+					"desert": 2,
+					"steppe": 4,
+					"lac": 6,
+					"jungle": 12,
+					"carriere": 8
+				}
+			},
+			"B": {
+				"0": {
+					"desert": 6,
+					"steppe": 0,
+					"lac": 9,
+					"jungle": 4,
+					"carriere": 3
+				}
+			}
+		},
+		"totaux": {
+			"M": 32,
+			"B": 22
+		},
+		"gagnants": [
+			"M"
+		]
+	},
+	{
+		"nom": "exemple inventé, mode Totem",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"desert": 10,
+					"steppe": 6,
+					"lac": 0,
+					"jungle": 8,
+					"carriere": 2,
+					"totem-mammouth": true,
+					"totem-silex": true,
+					"ressources": 5
+				}
+			},
+			"B": {
+				"0": {
+					"desert": 4,
+					"steppe": 12,
+					"lac": 6,
+					"jungle": 0,
+					"carriere": 6,
+					"totem-poisson": true,
+					"ressources": 7
+				}
+			},
+			"C": {
+				"0": {
+					"desert": 0,
+					"steppe": 9,
+					"lac": 8,
+					"jungle": 10,
+					"carriere": 0,
+					"totem-champignon": true,
+					"ressources": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 39,
+			"C": 38
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé, mode Tribu, avec les cro-magnons chiffrés du livret pour A (12 + 6, 5 et 12 + 1)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"desert": 4,
+					"steppe": 6,
+					"lac": 0,
+					"jungle": 2,
+					"carriere": 3,
+					"chasseur": 6,
+					"dame-feu": 5,
+					"guerriers": 13
+				}
+			},
+			"B": {
+				"0": {
+					"desert": 8,
+					"steppe": 0,
+					"lac": 6,
+					"jungle": 4,
+					"carriere": 0,
+					"pecheuse": 3,
+					"cueilleuse": 2,
+					"sculptrice": 1,
+					"peintre": 4,
+					"shaman": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 54
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé, les deux bonus optionnels",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"desert": 10,
+					"steppe": 0,
+					"lac": 8,
+					"jungle": 0,
+					"carriere": 4,
+					"empire-feu": true,
+					"homo-habilis": true
+				}
+			},
+			"B": {
+				"0": {
+					"desert": 12,
+					"steppe": 6,
+					"lac": 0,
+					"jungle": 10,
+					"carriere": 3,
+					"homo-habilis": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité, la région la plus étendue passe avant les feux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"desert": 20,
+					"steppe": 0,
+					"lac": 10,
+					"jungle": 0,
+					"carriere": 0,
+					"plus-grand": 8,
+					"feux": 9
+				}
+			},
+			"B": {
+				"0": {
+					"desert": 0,
+					"steppe": 18,
+					"lac": 0,
+					"jungle": 12,
+					"carriere": 0,
+					"plus-grand": 9,
+					"feux": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé, seconde égalité, le plus de feux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"desert": 20,
+					"steppe": 0,
+					"lac": 10,
+					"jungle": 0,
+					"carriere": 0,
+					"plus-grand": 8,
+					"feux": 9
+				}
+			},
+			"B": {
+				"0": {
+					"desert": 0,
+					"steppe": 18,
+					"lac": 0,
+					"jungle": 12,
+					"carriere": 0,
+					"plus-grand": 8,
+					"feux": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé, égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"desert": 20,
+					"steppe": 0,
+					"lac": 10,
+					"jungle": 0,
+					"carriere": 0,
+					"plus-grand": 8,
+					"feux": 6
+				}
+			},
+			"B": {
+				"0": {
+					"desert": 0,
+					"steppe": 18,
+					"lac": 0,
+					"jungle": 12,
+					"carriere": 0,
+					"plus-grand": 8,
+					"feux": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,134 @@
+[
+	{
+		"nom": "exemple du livret, page 22",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"renommee": 6,
+					"piete": 23,
+					"bravoure": 12,
+					"discipline": 16,
+					"chemins": 11,
+					"dedain": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 63
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : pistes pleines, dédain au-delà de 9 et score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"renommee": 25,
+					"piete": 25,
+					"bravoure": 25,
+					"discipline": 25,
+					"chemins": 18,
+					"dedain": 0
+				}
+			},
+			"B": {
+				"0": {
+					"renommee": 1,
+					"piete": 2,
+					"bravoure": 0,
+					"discipline": 3,
+					"chemins": 0,
+					"dedain": 15
+				}
+			},
+			"C": {
+				"0": {
+					"renommee": 20,
+					"piete": 15,
+					"bravoure": 10,
+					"discipline": 12,
+					"chemins": 9,
+					"dedain": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 118,
+			"B": -16,
+			"C": 48
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au dédain",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"renommee": 10,
+					"piete": 10,
+					"bravoure": 10,
+					"discipline": 10,
+					"chemins": 8,
+					"dedain": 1
+				}
+			},
+			"B": {
+				"0": {
+					"renommee": 10,
+					"piete": 10,
+					"bravoure": 10,
+					"discipline": 12,
+					"chemins": 8,
+					"dedain": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 47
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : même dédain, égalité départagée aux cartes Chemin",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"renommee": 10,
+					"piete": 10,
+					"bravoure": 10,
+					"discipline": 10,
+					"chemins": 8,
+					"dedain": 1
+				}
+			},
+			"B": {
+				"0": {
+					"renommee": 10,
+					"piete": 10,
+					"bravoure": 10,
+					"discipline": 8,
+					"chemins": 10,
+					"dedain": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 47
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

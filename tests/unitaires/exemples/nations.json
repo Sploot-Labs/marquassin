@@ -1,0 +1,127 @@
+[
+	{
+		"nom": "exemple du livret : carnet de Toni, Rusti, Miki et Jere (ressources données en PV, saisies ici en dizaines)",
+		"manches": 1,
+		"saisies": {
+			"Toni": {
+				"0": {
+					"pv": 12,
+					"colonies": 3,
+					"merveilles": 2,
+					"batiments": 17,
+					"ressources": 90
+				}
+			},
+			"Rusti": {
+				"0": {
+					"pv": 15,
+					"colonies": 2,
+					"merveilles": 3,
+					"batiments": 15,
+					"ressources": 70
+				}
+			},
+			"Miki": {
+				"0": {
+					"pv": 17,
+					"colonies": 4,
+					"merveilles": 2,
+					"batiments": 19,
+					"ressources": 30
+				}
+			},
+			"Jere": {
+				"0": {
+					"pv": 13,
+					"colonies": 1,
+					"merveilles": 4,
+					"batiments": 13,
+					"ressources": 110
+				}
+			}
+		},
+		"totaux": {
+			"Toni": 43,
+			"Rusti": 42,
+			"Miki": 45,
+			"Jere": 42
+		},
+		"gagnants": [
+			"Miki"
+		]
+	},
+	{
+		"nom": "inventé : les 37 ressources du livret font 3 PV, dizaines incomplètes perdues",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pv": 10,
+					"colonies": 0,
+					"merveilles": 0,
+					"batiments": 5,
+					"ressources": 37
+				}
+			},
+			"B": {
+				"0": {
+					"pv": 10,
+					"colonies": 0,
+					"merveilles": 0,
+					"batiments": 5,
+					"ressources": 40
+				}
+			},
+			"C": {
+				"0": {
+					"pv": 10,
+					"colonies": 0,
+					"merveilles": 0,
+					"batiments": 5,
+					"ressources": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 19,
+			"C": 15
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pv": 20,
+					"colonies": 2,
+					"merveilles": 3,
+					"batiments": 10,
+					"ressources": 29,
+					"ordre": 3
+				}
+			},
+			"B": {
+				"0": {
+					"pv": 18,
+					"colonies": 4,
+					"merveilles": 3,
+					"batiments": 10,
+					"ressources": 20,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 37
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

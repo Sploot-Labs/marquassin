@@ -1,0 +1,85 @@
+[
+	{
+		"nom": "inventé : à trois, tuile 100 et or arrondi vers le bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"iles": 34,
+					"carte-1": 16,
+					"carte-2": 9,
+					"poissons": 3,
+					"mana": 4,
+					"or": 27
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 71,
+					"iles": 26,
+					"carte-1": 9,
+					"carte-2": 12,
+					"poissons": 0,
+					"mana": 1,
+					"or": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 104,
+					"iles": 20,
+					"carte-1": 4,
+					"carte-2": 0,
+					"poissons": 5,
+					"mana": 0,
+					"or": 30
+				}
+			}
+		},
+		"totaux": {
+			"A": 130,
+			"B": 119,
+			"C": 136
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : à deux, égalité et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"iles": 20,
+					"carte-1": 10,
+					"carte-2": 5,
+					"poissons": 2,
+					"mana": 3,
+					"or": 10
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"iles": 18,
+					"carte-1": 5,
+					"carte-2": 5,
+					"poissons": 0,
+					"mana": 3,
+					"or": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 121,
+			"B": 121
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

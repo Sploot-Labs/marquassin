@@ -1,0 +1,126 @@
+[
+	{
+		"nom": "inventé : partie à trois, la tuile Puits ne suffit pas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"terres": 42,
+					"influence": 4,
+					"violettes": 12,
+					"pieces": 5,
+					"puits": true
+				}
+			},
+			"B": {
+				"0": {
+					"terres": 36,
+					"influence": 5,
+					"violettes": 18,
+					"pieces": 9
+				}
+			},
+			"C": {
+				"0": {
+					"terres": 30,
+					"influence": 6,
+					"violettes": 6,
+					"pieces": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 63,
+			"B": 64,
+			"C": 54
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la piste d'influence",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"terres": 30,
+					"influence": 3,
+					"violettes": 10,
+					"pieces": 4,
+					"puits": true,
+					"ressources": 20
+				}
+			},
+			"B": {
+				"0": {
+					"terres": 30,
+					"influence": 4,
+					"violettes": 10,
+					"pieces": 8,
+					"ressources": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : extensions, départage par les ressources et les pièces, puis égalité parfaite",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"terres": 28,
+					"influence": 4,
+					"violettes": 8,
+					"pieces": 2,
+					"extensions": 8,
+					"ressources": 7
+				}
+			},
+			"B": {
+				"0": {
+					"terres": 36,
+					"influence": 4,
+					"violettes": 8,
+					"pieces": 6,
+					"ressources": 4
+				}
+			},
+			"C": {
+				"0": {
+					"terres": 40,
+					"influence": 4,
+					"violettes": 4,
+					"pieces": 3,
+					"ressources": 7
+				}
+			},
+			"D": {
+				"0": {
+					"terres": 0,
+					"influence": 0,
+					"violettes": 0,
+					"pieces": 0,
+					"puits": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 48,
+			"C": 48,
+			"D": 0
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	}
+]

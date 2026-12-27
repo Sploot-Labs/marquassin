@@ -1,0 +1,131 @@
+{
+	"format": 1,
+	"id": "tres-fute",
+	"version": 1,
+	"nom": "Très futé !",
+	"motsCles": [
+		"dés",
+		"that's pretty clever",
+		"ganz schön clever",
+		"schmidt",
+		"wolfgang warsch",
+		"roll and write",
+		"renard"
+	],
+	"symbole": "de",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Meilleure zone de couleur",
+			"valeur": {
+				"max": [
+					"jaune",
+					"bleu",
+					"vert",
+					"orange",
+					"violet"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "jaune",
+			"libelle": "Zone jaune",
+			"aide": "Somme des étoiles sous les colonnes entièrement cochées",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "bleu",
+			"libelle": "Zone bleue",
+			"aide": "Étoile qui correspond à votre nombre de croix",
+			"type": "nombre",
+			"min": 0,
+			"max": 56
+		},
+		{
+			"id": "vert",
+			"libelle": "Zone verte",
+			"aide": "Étoile au-dessus de votre dernière croix",
+			"type": "nombre",
+			"min": 0,
+			"max": 66
+		},
+		{
+			"id": "orange",
+			"libelle": "Zone orange",
+			"aide": "Somme des nombres inscrits",
+			"type": "nombre",
+			"min": 0,
+			"max": 96
+		},
+		{
+			"id": "violet",
+			"libelle": "Zone violette",
+			"aide": "Somme des nombres inscrits",
+			"type": "nombre",
+			"min": 0,
+			"max": 66
+		},
+		{
+			"id": "renards",
+			"libelle": "Renards",
+			"unite": "un renard",
+			"aide": "Chacun rapporte autant que votre zone la plus faible, c'est calculé pour vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-renards",
+			"libelle": "Points des renards",
+			"valeur": {
+				"produit": [
+					"renards",
+					{
+						"min": [
+							"jaune",
+							"bleu",
+							"vert",
+							"orange",
+							"violet"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"jaune",
+			"bleu",
+			"vert",
+			"orange",
+			"violet",
+			"points-renards"
+		]
+	},
+	"source": {
+		"titre": "Très futé !, règle du jeu, Schmidt Spiele, réf. 88190",
+		"url": "https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88190_Tres_Fute_FR.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français de l'éditeur. Son exemple donne les cinq zones sans total général. Maximums des zones déduits de la feuille de jeu."
+	},
+	"remarques": [
+		"Une zone à 0 point ramène tous les renards à 0.",
+		"La partie dure 4 tours à quatre, 5 à trois, 6 à un ou deux.",
+		"Égalité : la meilleure zone de couleur l'emporte, puis la victoire est partagée."
+	]
+}

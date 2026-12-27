@@ -1,0 +1,162 @@
+[
+	{
+		"nom": "livret, page 8 : 67 points, avec des livres et un adversaire inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objets": 39,
+					"petites": 2,
+					"grandes": 1,
+					"congres": 5,
+					"grece": 0,
+					"crete": 0,
+					"egypte": 1,
+					"palestine": 1,
+					"mesopotamie": 0
+				}
+			},
+			"B": {
+				"0": {
+					"objets": 20,
+					"petites": 1,
+					"grandes": 0,
+					"congres": 2,
+					"grece": 3,
+					"crete": 2,
+					"egypte": 4,
+					"palestine": 2,
+					"mesopotamie": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 67,
+			"B": 52
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalités à deux et à trois, plus de 7 congrès, lieu sans livre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objets": 10,
+					"petites": 0,
+					"grandes": 0,
+					"congres": 8,
+					"grece": 4,
+					"crete": 3,
+					"egypte": 2,
+					"palestine": 0,
+					"mesopotamie": 5
+				}
+			},
+			"B": {
+				"0": {
+					"objets": 25,
+					"petites": 3,
+					"grandes": 2,
+					"congres": 0,
+					"grece": 4,
+					"crete": 3,
+					"egypte": 1,
+					"palestine": 0,
+					"mesopotamie": 6
+				}
+			},
+			"C": {
+				"0": {
+					"objets": 30,
+					"petites": 0,
+					"grandes": 1,
+					"congres": 1,
+					"grece": 2,
+					"crete": 3,
+					"egypte": 0,
+					"palestine": 0,
+					"mesopotamie": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 56,
+			"C": 42
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité au total, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objets": 20,
+					"petites": 1,
+					"grandes": 0,
+					"congres": 3,
+					"grece": 3,
+					"crete": 0,
+					"egypte": 0,
+					"palestine": 0,
+					"mesopotamie": 0
+				}
+			},
+			"B": {
+				"0": {
+					"objets": 15,
+					"petites": 0,
+					"grandes": 2,
+					"congres": 4,
+					"grece": 2,
+					"crete": 0,
+					"egypte": 0,
+					"palestine": 0,
+					"mesopotamie": 0
+				}
+			},
+			"C": {
+				"0": {
+					"objets": 5,
+					"petites": 0,
+					"grandes": 0,
+					"congres": 7,
+					"grece": 1,
+					"crete": 0,
+					"egypte": 0,
+					"palestine": 0,
+					"mesopotamie": 0
+				}
+			},
+			"D": {
+				"0": {
+					"objets": 5,
+					"petites": 0,
+					"grandes": 0,
+					"congres": 0,
+					"grece": 0,
+					"crete": 0,
+					"egypte": 0,
+					"palestine": 0,
+					"mesopotamie": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35,
+			"C": 33,
+			"D": 5
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

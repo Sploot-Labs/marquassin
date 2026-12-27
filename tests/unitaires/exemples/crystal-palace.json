@@ -1,0 +1,133 @@
+[
+	{
+		"nom": "livret page 24 : Bleu, 3 + 4 - 5 - 8. Rouge, 3 au Black Market. Piste, Buzz et reste de Rouge inventés, totaux déduits",
+		"manches": 1,
+		"saisies": {
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"buzz": 0,
+					"objectif": 4,
+					"prets-rembourses": 1,
+					"prets-en-cours": 0,
+					"cases-vides": 4,
+					"marche-1": true
+				}
+			},
+			"Rouge": {
+				"0": {
+					"piste": 0,
+					"buzz": 0,
+					"objectif": 0,
+					"prets-rembourses": 0,
+					"prets-en-cours": 0,
+					"cases-vides": 0,
+					"marche-2": true,
+					"marche-3": true
+				}
+			}
+		},
+		"totaux": {
+			"Bleu": -6,
+			"Rouge": 3
+		},
+		"gagnants": [
+			"Rouge"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes, deux à égalité en tête du Buzz (5 chacune), prêts en cours",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 72,
+					"buzz": 5,
+					"objectif": 7,
+					"prets-rembourses": 2,
+					"prets-en-cours": 0,
+					"cases-vides": 1,
+					"marche-1": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 80,
+					"buzz": 5,
+					"objectif": 4,
+					"prets-rembourses": 0,
+					"prets-en-cours": 18,
+					"cases-vides": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 61,
+					"buzz": 2,
+					"objectif": 1,
+					"prets-rembourses": 1,
+					"prets-en-cours": 9,
+					"cases-vides": 0,
+					"marche-2": true,
+					"marche-3": true
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 55,
+					"buzz": 0,
+					"objectif": 0,
+					"prets-rembourses": 0,
+					"prets-en-cours": 0,
+					"cases-vides": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 75,
+			"B": 65,
+			"C": 53,
+			"D": 35
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"buzz": 6,
+					"objectif": 4,
+					"prets-rembourses": 1,
+					"prets-en-cours": 0,
+					"cases-vides": 2,
+					"marche-2": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 48,
+					"buzz": 4,
+					"objectif": 7,
+					"prets-rembourses": 0,
+					"prets-en-cours": 8,
+					"cases-vides": 1,
+					"marche-1": true,
+					"marche-3": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 53
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,176 @@
+[
+	{
+		"nom": "livret, page 20 : la quête complète de la Reine rouge vaut 9 points (A) ; reste à zéro et adversaire B inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"chateaux": 0,
+					"quetes-moitie": 0,
+					"quetes-entieres": 1,
+					"eclats": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"chateaux": 0,
+					"quetes-moitie": 1,
+					"quetes-entieres": 0,
+					"eclats": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": 3
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, châteaux à 3, 5 et 6 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 42,
+					"chateaux": 3,
+					"valeur-chateau": 5,
+					"quetes-moitie": 2,
+					"quetes-entieres": 1,
+					"eclats": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 51,
+					"chateaux": 2,
+					"quetes-moitie": 1,
+					"quetes-entieres": 0,
+					"eclats": 7
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 38,
+					"chateaux": 4,
+					"valeur-chateau": 6,
+					"quetes-moitie": 0,
+					"quetes-entieres": 2,
+					"eclats": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 68,
+			"B": 53,
+			"C": 78
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : à deux, châteaux à 7 points et total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"chateaux": 2,
+					"valeur-chateau": 7,
+					"quetes-moitie": 0,
+					"quetes-entieres": 1,
+					"eclats": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"chateaux": 0,
+					"quetes-moitie": 0,
+					"quetes-entieres": 0,
+					"eclats": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": -5
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le moins d'éclats l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"chateaux": 2,
+					"valeur-chateau": 3,
+					"quetes-moitie": 1,
+					"quetes-entieres": 0,
+					"eclats": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 33,
+					"chateaux": 2,
+					"valeur-chateau": 4,
+					"quetes-moitie": 1,
+					"quetes-entieres": 0,
+					"eclats": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité de points et d'éclats, les unités départagent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"chateaux": 1,
+					"valeur-chateau": 3,
+					"quetes-moitie": 0,
+					"quetes-entieres": 0,
+					"eclats": 3,
+					"unites": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 31,
+					"chateaux": 1,
+					"valeur-chateau": 3,
+					"quetes-moitie": 0,
+					"quetes-entieres": 1,
+					"eclats": 3,
+					"unites": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

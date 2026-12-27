@@ -1,0 +1,147 @@
+[
+	{
+		"nom": "livret page 4 : après 5 tours (A) et au départ (B), comme si la partie finissait",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"repos": 2,
+					"excedent": 1,
+					"logements": 0,
+					"ressources": 20,
+					"emprunts": 0,
+					"actions": 0
+				}
+			},
+			"B": {
+				"0": {
+					"repos": 0,
+					"excedent": 0,
+					"logements": 0,
+					"ressources": 18,
+					"emprunts": 0,
+					"actions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 1
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : logements négatifs, emprunts et actions non utilisées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"repos": 12,
+					"excedent": 3,
+					"logements": -4,
+					"ressources": 9,
+					"emprunts": 2,
+					"actions": 0
+				}
+			},
+			"B": {
+				"0": {
+					"repos": 10,
+					"excedent": 0,
+					"logements": 6,
+					"ressources": 27,
+					"emprunts": 0,
+					"actions": 2
+				}
+			},
+			"C": {
+				"0": {
+					"repos": 11,
+					"excedent": 2,
+					"logements": 0,
+					"ressources": 10,
+					"emprunts": 5,
+					"actions": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 64,
+			"C": 46
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"repos": 10,
+					"excedent": 2,
+					"logements": 3,
+					"ressources": 19,
+					"emprunts": 0,
+					"actions": 0
+				}
+			},
+			"B": {
+				"0": {
+					"repos": 9,
+					"excedent": 5,
+					"logements": 3,
+					"ressources": 0,
+					"emprunts": 1,
+					"actions": 2
+				}
+			},
+			"C": {
+				"0": {
+					"repos": 10,
+					"excedent": 0,
+					"logements": 0,
+					"ressources": 40,
+					"emprunts": 0,
+					"actions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 56,
+			"B": 56,
+			"C": 54
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo en 23 tours, actions sans valeur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"repos": 15,
+					"excedent": 4,
+					"logements": 8,
+					"ressources": 25,
+					"emprunts": 1,
+					"actions": 2,
+					"tours": 23
+				}
+			}
+		},
+		"totaux": {
+			"A": 137
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,316 @@
+{
+	"format": 1,
+	"id": "unconscious-mind",
+	"version": 1,
+	"nom": "Unconscious Mind, la Société du mercredi",
+	"motsCles": [
+		"unconscious mind",
+		"la société du mercredi",
+		"freud",
+		"psychanalyse",
+		"rêves",
+		"vienne",
+		"inconscient",
+		"fantasia games",
+		"lucky duck",
+		"laskas",
+		"jonny pac",
+		"yoma",
+		"zax",
+		"dutrait",
+		"bosley"
+	],
+	"symbole": "bulle",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Niveau de réputation",
+			"valeur": "reputation",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Première arrivée sur la case",
+			"valeur": "interne-departage",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points déjà marqués",
+			"aide": "Relevés sur la piste avant le décompte final. Ajoutez 100 si votre marqueur montre 100+",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "reputation",
+			"libelle": "Niveau de réputation",
+			"aide": "Le nombre sur la case de votre marqueur, soit autant de points",
+			"section": "Réputation",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "premier",
+			"libelle": "Réputation la plus haute",
+			"aide": "2 points par traité publié et par client soigné. Freud ne compte pas. Sur une même case, le marqueur du dessous passe devant",
+			"section": "Réputation",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		},
+		{
+			"id": "deuxieme",
+			"libelle": "Deuxième réputation",
+			"aide": "1 point par traité publié et par client soigné",
+			"section": "Réputation",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "traites",
+			"libelle": "Traités publiés",
+			"unite": "un traité",
+			"aide": "Comptent pour les deux premières places de réputation",
+			"section": "Réputation",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "soignes",
+			"libelle": "Clients soignés",
+			"unite": "un client soigné",
+			"aide": "De routine et Étude de cas. Comptent pour les deux premières places de réputation",
+			"section": "Réputation",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "quartiers",
+			"libelle": "Quartiers avec une intuition à votre couleur",
+			"unite": "un quartier",
+			"aide": "Chaque quartier compte une fois. 1, 2 ou 3 quartiers donnent 4, 10 ou 18 points",
+			"section": "Plateaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "lignes",
+			"libelle": "Lignes Carnet terminées",
+			"unite": "une ligne",
+			"aide": "1, 2 ou 3 lignes donnent 1, 5 ou 16 points",
+			"section": "Plateaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "icones",
+			"libelle": "Icônes de lieu différentes",
+			"unite": "un type d'icône",
+			"aide": "Une seule fois chaque type. De 1 à 6 types : 0, 1, 3, 6, 10 ou 15 points",
+			"section": "Plateaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "etudes",
+			"libelle": "Points des clients Étude de cas",
+			"aide": "Seulement ceux qui n'ont plus de couche de douleur, soignés ou non. Chaque carte indique son maximum",
+			"section": "Clients",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "piluliers",
+			"libelle": "Piluliers restants",
+			"unite": "un pilulier",
+			"aide": "Chacun donne 2 points",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "cafe",
+			"libelle": "Cafés restants",
+			"unite": "un café",
+			"aide": "3 cafés valent 1 idée brillante, l'application convertit",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "idees",
+			"libelle": "Idées brillantes",
+			"unite": "une idée brillante",
+			"aide": "Sans compter celles tirées du café. Chacune donne 1 point",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-rang",
+			"libelle": "Points du rang de réputation",
+			"valeur": {
+				"produit": [
+					{
+						"max": [
+							{
+								"siVide": [
+									"premier",
+									0
+								]
+							},
+							{
+								"siVide": [
+									"deuxieme",
+									0
+								]
+							}
+						]
+					},
+					{
+						"somme": [
+							"traites",
+							"soignes"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-quartiers",
+			"libelle": "Points des quartiers",
+			"valeur": {
+				"table": {
+					"valeur": "quartiers",
+					"points": [
+						0,
+						4,
+						10,
+						18
+					]
+				}
+			}
+		},
+		{
+			"id": "points-lignes",
+			"libelle": "Points des lignes Carnet",
+			"valeur": {
+				"table": {
+					"valeur": "lignes",
+					"points": [
+						0,
+						1,
+						5,
+						16
+					]
+				}
+			}
+		},
+		{
+			"id": "points-icones",
+			"libelle": "Points des icônes de lieu",
+			"valeur": {
+				"table": {
+					"valeur": "icones",
+					"points": [
+						0,
+						0,
+						1,
+						3,
+						6,
+						10,
+						15
+					]
+				}
+			}
+		},
+		{
+			"id": "points-reserve",
+			"libelle": "Points de la réserve",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"piluliers"
+						]
+					},
+					{
+						"quotient": [
+							"cafe",
+							3
+						]
+					},
+					"idees"
+				]
+			}
+		},
+		{
+			"id": "interne-departage",
+			"libelle": "Place sur la piste de réputation",
+			"valeur": {
+				"max": [
+					{
+						"siVide": [
+							"premier",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"deuxieme",
+							0
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"reputation",
+			"interne-rang",
+			"points-quartiers",
+			"points-lignes",
+			"points-icones",
+			"etudes",
+			"points-reserve"
+		]
+	},
+	"source": {
+		"titre": "Unconscious Mind, La Société du Mercredi, livret français, Lucky Duck Games, 2024",
+		"url": "https://website.cdn77.luckyduckgames.com/downloads/October2024/a295ff9875ada35c4e1decefbb358ede.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et exemple pages 22 et 23. Les barèmes des quartiers, des lignes Carnet et des icônes de lieu sont lus sur les images des plateaux du livret. Livret solo et extension Cauchemars non lus."
+	},
+	"remarques": [
+		"Cochez la première et la deuxième place de réputation : sans elles, traités et clients soignés ne rapportent rien au décompte.",
+		"Égalité au score : la meilleure réputation l'emporte. Sur une même case, le premier marqueur arrivé passe devant.",
+		"Le mode solo a son propre livret, qui n'a pas été vérifié."
+	]
+}

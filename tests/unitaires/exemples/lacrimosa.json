@@ -1,0 +1,273 @@
+[
+	{
+		"nom": "livret page 18 : mouvement Sequentia seul, joueuse bleue (A) et joueur jaune (B), autres cases à 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"cours": 0,
+					"kyrie-croche": 0,
+					"kyrie-double": 0,
+					"sequentia-croche": 2,
+					"sequentia-double": 0,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 0,
+					"agnus-double": 0,
+					"histoire": 0,
+					"ducats": 0,
+					"sequentia-neutre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"cours": 0,
+					"kyrie-croche": 0,
+					"kyrie-double": 0,
+					"sequentia-croche": 1,
+					"sequentia-double": 2,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 0,
+					"agnus-double": 0,
+					"histoire": 0,
+					"ducats": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 8
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : partie complète à trois, un neutre renverse Sequentia",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"cours": 12,
+					"kyrie-croche": 1,
+					"kyrie-double": 0,
+					"sequentia-croche": 2,
+					"sequentia-double": 0,
+					"offertorium-croche": 0,
+					"offertorium-double": 1,
+					"sanctus-croche": 1,
+					"sanctus-double": 1,
+					"agnus-croche": 0,
+					"agnus-double": 1,
+					"histoire": 7,
+					"ducats": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"cours": 5,
+					"kyrie-croche": 0,
+					"kyrie-double": 1,
+					"sequentia-croche": 1,
+					"sequentia-double": 1,
+					"offertorium-croche": 0,
+					"offertorium-double": 1,
+					"sanctus-croche": 2,
+					"sanctus-double": 0,
+					"agnus-croche": 1,
+					"agnus-double": 0,
+					"histoire": 4,
+					"ducats": 2,
+					"sequentia-neutre": -1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 55,
+					"cours": 18,
+					"kyrie-croche": 0,
+					"kyrie-double": 0,
+					"sequentia-croche": 0,
+					"sequentia-double": 2,
+					"offertorium-croche": 1,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 1,
+					"agnus-croche": 0,
+					"agnus-double": 1,
+					"histoire": 1,
+					"ducats": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 99,
+			"B": 100,
+			"C": 93
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : un neutre crée l'égalité entre compositeurs, petite valeur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"cours": 0,
+					"kyrie-croche": 0,
+					"kyrie-double": 0,
+					"sequentia-croche": 0,
+					"sequentia-double": 0,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 1,
+					"agnus-double": 0,
+					"histoire": 0,
+					"ducats": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"cours": 0,
+					"kyrie-croche": 0,
+					"kyrie-double": 0,
+					"sequentia-croche": 0,
+					"sequentia-double": 0,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 0,
+					"agnus-double": 0,
+					"histoire": 3,
+					"ducats": 5,
+					"agnus-neutre": -1
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 12
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cartes Opus",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"cours": 0,
+					"kyrie-croche": 1,
+					"kyrie-double": 0,
+					"sequentia-croche": 0,
+					"sequentia-double": 0,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 0,
+					"agnus-double": 0,
+					"histoire": 0,
+					"ducats": 0,
+					"opus": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"cours": 0,
+					"kyrie-croche": 1,
+					"kyrie-double": 0,
+					"sequentia-croche": 0,
+					"sequentia-double": 0,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 0,
+					"agnus-double": 0,
+					"histoire": 0,
+					"ducats": 0,
+					"opus": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé d'après le livret page 18 : l'écart des neutres saisi par les deux personnes ne compte qu'une fois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"cours": 0,
+					"kyrie-croche": 0,
+					"kyrie-double": 0,
+					"sequentia-croche": 2,
+					"sequentia-double": 0,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 0,
+					"agnus-double": 0,
+					"histoire": 0,
+					"ducats": 0,
+					"sequentia-neutre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"cours": 0,
+					"kyrie-croche": 0,
+					"kyrie-double": 0,
+					"sequentia-croche": 1,
+					"sequentia-double": 2,
+					"offertorium-croche": 0,
+					"offertorium-double": 0,
+					"sanctus-croche": 0,
+					"sanctus-double": 0,
+					"agnus-croche": 0,
+					"agnus-double": 0,
+					"histoire": 0,
+					"ducats": 0,
+					"sequentia-neutre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 8
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

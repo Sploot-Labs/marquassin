@@ -1,0 +1,162 @@
+[
+	{
+		"nom": "inventé, valeurs du vitrail page 16 (2, 2, 1, 0), nombres d'apôtres inventés, égalité tranchée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"innovation": 10,
+					"precision": 0,
+					"observation": 0,
+					"or": 3,
+					"rouages": 0,
+					"assistants": 6,
+					"objectifs": 0,
+					"apotres": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 72,
+					"innovation": 8,
+					"precision": 0,
+					"observation": 0,
+					"or": 1,
+					"rouages": 2,
+					"assistants": 0,
+					"objectifs": 0,
+					"apotres": 4
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 65,
+					"innovation": 6,
+					"precision": 0,
+					"observation": 0,
+					"or": 2,
+					"rouages": 0,
+					"assistants": 0,
+					"objectifs": 0,
+					"apotres": 6
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 70,
+					"innovation": 0,
+					"precision": 0,
+					"observation": 0,
+					"or": 0,
+					"rouages": 0,
+					"assistants": 0,
+					"objectifs": 8,
+					"apotres": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 79,
+			"B": 79,
+			"C": 73,
+			"D": 78
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : vitraux au maximum, tous les rouages cassés, score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 110,
+					"innovation": 15,
+					"precision": 15,
+					"observation": 0,
+					"or": 4,
+					"rouages": 5,
+					"assistants": 22,
+					"objectifs": 20,
+					"apotres": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 95,
+					"innovation": 6,
+					"precision": 0,
+					"observation": 12,
+					"or": 0,
+					"rouages": 0,
+					"assistants": 9,
+					"objectifs": 14,
+					"apotres": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": -3,
+					"innovation": 0,
+					"precision": 0,
+					"observation": 0,
+					"or": 0,
+					"rouages": 5,
+					"assistants": 0,
+					"objectifs": 0,
+					"apotres": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 181,
+			"B": 136,
+			"C": -8
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"innovation": 8,
+					"precision": 0,
+					"observation": 4,
+					"or": 2,
+					"rouages": 1,
+					"assistants": 6,
+					"objectifs": 8,
+					"apotres": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"innovation": 0,
+					"precision": 9,
+					"observation": 0,
+					"or": 3,
+					"rouages": 0,
+					"assistants": 5,
+					"objectifs": 0,
+					"apotres": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 107,
+			"B": 107
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

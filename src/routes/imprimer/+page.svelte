@@ -7,7 +7,7 @@
 	import { consigne, contenuDe, planifier } from '#lib/impression.ts';
 	import { chargerFeuille, ecrireDate } from '#lib/etat/outils.ts';
 	import { catalogue } from '#lib/jeux/index.ts';
-	import { aUneFinale, calculer, champsDe, type Manche } from '#lib/moteur/calcul.ts';
+	import { aUneFinale, calculer, calculVisible, champsDe, type Manche } from '#lib/moteur/calcul.ts';
 	import { lireSaisie, nomManche } from '#lib/moteur/partie.ts';
 	import { ecrireNombre, ecrireValeur, phraseResultat } from '#lib/moteur/textes.ts';
 	import type { Feuille, Partie } from '#lib/moteur/types.ts';
@@ -202,7 +202,7 @@
 									{/each}
 								</tr>
 							{/each}
-							{#each (f.calculs ?? []).filter((c) => (c.portee ?? 'manche') === (m === 'F' ? 'partie' : 'manche')) as c (c.id)}
+							{#each (f.calculs ?? []).filter((c) => calculVisible(c) && (c.portee ?? 'manche') === (m === 'F' ? 'partie' : 'manche')) as c (c.id)}
 								<tr class="calcul">
 									<th scope="row">{c.libelle}</th>
 									{#each noms as _, k (k)}<td>{nb(m === 'F' ? r?.participants[k]?.finale?.calculs[c.id] : r?.participants[k]?.manches[m]?.calculs[c.id])}</td>{/each}

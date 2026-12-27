@@ -1,0 +1,151 @@
+[
+	{
+		"nom": "livret page 16, exemples réunis : productions 8, 10 et 12, visages à égalité à trois. Totaux déduits",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"production": 8,
+					"objectif1": 0,
+					"objectif2": 0,
+					"objectif3": 0,
+					"sites": 0,
+					"population": 0,
+					"jetons": 0,
+					"stades": 3,
+					"visages": 3
+				}
+			},
+			"B": {
+				"0": {
+					"production": 10,
+					"objectif1": 0,
+					"objectif2": 0,
+					"objectif3": 0,
+					"sites": 0,
+					"population": 0,
+					"jetons": 0,
+					"stades": 3,
+					"visages": 3
+				}
+			},
+			"C": {
+				"0": {
+					"production": 12,
+					"objectif1": 0,
+					"objectif2": 0,
+					"objectif3": 0,
+					"sites": 0,
+					"population": 0,
+					"jetons": 0,
+					"stades": 3,
+					"visages": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 22,
+			"C": 28
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : pénalités, stade manquant qui annule les visages, modules, paliers 9, 6 et 4",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"production": 9,
+					"objectif1": 8,
+					"objectif2": 6,
+					"objectif3": 5,
+					"sites": 2,
+					"population": 2,
+					"jetons": 1,
+					"stades": 3,
+					"visages": 6,
+					"publics": 5,
+					"lignes": 10
+				}
+			},
+			"B": {
+				"0": {
+					"production": 6,
+					"objectif1": 7,
+					"objectif2": 0,
+					"objectif3": 4,
+					"sites": 3,
+					"population": 4,
+					"jetons": 0,
+					"stades": 2,
+					"visages": 4
+				}
+			},
+			"C": {
+				"0": {
+					"production": 4,
+					"objectif1": 0,
+					"objectif2": 0,
+					"objectif3": 0,
+					"sites": 5,
+					"population": 4,
+					"jetons": 3,
+					"stades": 0,
+					"visages": 0,
+					"lignes": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 45,
+			"B": 3,
+			"C": -28
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à deux, égalité, la victoire est partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"production": 7,
+					"objectif1": 5,
+					"objectif2": 5,
+					"objectif3": 5,
+					"sites": 1,
+					"population": 0,
+					"jetons": 0,
+					"stades": 3,
+					"visages": 4
+				}
+			},
+			"B": {
+				"0": {
+					"production": 8,
+					"objectif1": 6,
+					"objectif2": 4,
+					"objectif3": 4,
+					"sites": 0,
+					"population": 0,
+					"jetons": 0,
+					"stades": 3,
+					"visages": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,139 @@
+[
+	{
+		"nom": "livret page 12, A est le joueur rouge : 64 points. B est inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bistro": 13,
+					"festival": 6,
+					"fromagerie": 15,
+					"villes": 8,
+					"batiments": 5,
+					"fruites": 3,
+					"confitures": 2,
+					"commandes": 10,
+					"ressources": 3
+				}
+			},
+			"B": {
+				"0": {
+					"bistro": 6,
+					"festival": 12,
+					"fromagerie": 8,
+					"villes": 9,
+					"batiments": 0,
+					"fruites": 1,
+					"confitures": 3,
+					"commandes": 5,
+					"ressources": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 64,
+			"B": 45
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à trois, égalité départagée aux fromages fabriqués",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bistro": 10,
+					"festival": 9,
+					"fromagerie": 7,
+					"villes": 12,
+					"batiments": 0,
+					"fruites": 2,
+					"confitures": 2,
+					"commandes": 3,
+					"ressources": 4,
+					"fromages": 13
+				}
+			},
+			"B": {
+				"0": {
+					"bistro": 20,
+					"festival": 6,
+					"fromagerie": 5,
+					"villes": 7,
+					"batiments": 4,
+					"fruites": 0,
+					"confitures": 4,
+					"commandes": 5,
+					"ressources": 1,
+					"fromages": 15
+				}
+			},
+			"C": {
+				"0": {
+					"bistro": 4,
+					"festival": 6,
+					"fromagerie": 14,
+					"villes": 0,
+					"batiments": 3,
+					"fruites": 4,
+					"confitures": 1,
+					"commandes": 1,
+					"ressources": 7,
+					"fromages": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 47,
+			"B": 47,
+			"C": 35
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à deux, égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bistro": 12,
+					"festival": 8,
+					"fromagerie": 7,
+					"villes": 15,
+					"batiments": 0,
+					"fruites": 1,
+					"confitures": 3,
+					"commandes": 5,
+					"ressources": 0,
+					"fromages": 14
+				}
+			},
+			"B": {
+				"0": {
+					"bistro": 21,
+					"festival": 6,
+					"fromagerie": 2,
+					"villes": 8,
+					"batiments": 6,
+					"fruites": 2,
+					"confitures": 2,
+					"commandes": 2,
+					"ressources": 2,
+					"fromages": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

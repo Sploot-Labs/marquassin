@@ -1,0 +1,207 @@
+{
+	"format": 1,
+	"id": "undergrove",
+	"version": 1,
+	"nom": "Undergrove",
+	"motsCles": [
+		"undergrove",
+		"champignons",
+		"foret",
+		"racines",
+		"arbres",
+		"sapin",
+		"carbone",
+		"hargrave",
+		"wootton",
+		"alderac",
+		"aeg"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Arbres",
+			"valeur": "arbres",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Carbone sur les pousses",
+			"valeur": "carbone",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "objectif-1",
+			"libelle": "Objectif 1",
+			"aide": "Points de la première carte Objectif, 0 si elle ne rapporte rien",
+			"section": "Objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "objectif-2",
+			"libelle": "Objectif 2",
+			"aide": "Points de la deuxième carte",
+			"section": "Objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "objectif-3",
+			"libelle": "Objectif 3",
+			"aide": "Points de la troisième carte",
+			"section": "Objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "plant-1",
+			"libelle": "Pousse ou arbre 1",
+			"aide": "Un arbre marque toutes ses racines, une pousse une racine par carbone posé dessus",
+			"section": "Pousses et arbres",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "plant-2",
+			"libelle": "Pousse ou arbre 2",
+			"aide": "Laissez vide si vous ne l'avez pas placé",
+			"section": "Pousses et arbres",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "plant-3",
+			"libelle": "Pousse ou arbre 3",
+			"aide": "Laissez vide si vous ne l'avez pas placé",
+			"section": "Pousses et arbres",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "plant-4",
+			"libelle": "Pousse ou arbre 4",
+			"aide": "Laissez vide si vous ne l'avez pas placé",
+			"section": "Pousses et arbres",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "plant-5",
+			"libelle": "Pousse ou arbre 5",
+			"aide": "Laissez vide si vous ne l'avez pas placé",
+			"section": "Pousses et arbres",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "plant-6",
+			"libelle": "Pousse ou arbre 6",
+			"aide": "Laissez vide si vous ne l'avez pas placé",
+			"section": "Pousses et arbres",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "bonus",
+			"libelle": "Tuiles Bonus et jeton 2 points",
+			"aide": "Pommes de pin de vos tuiles Bonus, plus 2 pour le jeton de la piste Carbone",
+			"section": "Bonus et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"aide": "Nombre de carbones, azotes, phosphores et potassiums sur votre plateau : 1 point pour 2",
+			"section": "Bonus et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "arbres",
+			"libelle": "Arbres",
+			"unite": "un arbre",
+			"aide": "Ne rapportent rien ici, ne servent qu'en cas d'égalité",
+			"section": "Égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "carbone",
+			"libelle": "Carbone sur les pousses",
+			"aide": "Second départage, si le nombre d'arbres est le même",
+			"section": "Égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					"ressources",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"objectif-1",
+			"objectif-2",
+			"objectif-3",
+			"plant-1",
+			"plant-2",
+			"plant-3",
+			"plant-4",
+			"plant-5",
+			"plant-6",
+			"bonus",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Undergrove Rulebook, Alderac Entertainment Group, 2024, livret anglais",
+		"url": "https://alderac.com/wp-content/uploads/2025/03/Undergrove_Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 13 à 15. Aucune édition française trouvée, termes traduits par nos soins. Le détail des cartes Objectif n'est pas calculé. Plafonds choisis larges."
+	},
+	"remarques": [
+		"Une racine vaut le nombre de pommes de pin du champignon où elle se trouve. Sans carbone, une pousse ne marque rien.",
+		"Une pousse qui a plus de racines que de carbone : vous choisissez les racines qui comptent.",
+		"Objectifs comparatifs à égalité : additionnez les points des places partagées, divisez par le nombre d'ex aequo, arrondissez vers le bas.",
+		"Égalité : le plus d'arbres l'emporte, puis le plus de carbone sur les pousses. Ensuite le livret ne dit rien et la feuille partage la victoire.",
+		"En solo, il faut dépasser les deux adversaires automatiques, dont le décompte particulier est page 21 du livret."
+	]
+}

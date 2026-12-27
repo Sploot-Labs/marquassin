@@ -1,0 +1,139 @@
+[
+	{
+		"nom": "livret, pages 15 et 16 : Tess, 55 points, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 17,
+					"voleurs": 16,
+					"materiel": 8,
+					"diamants": 2,
+					"peintures": 2,
+					"antiquites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"lieux": 0,
+					"voleurs": 12,
+					"materiel": 6,
+					"diamants": 1,
+					"peintures": 0,
+					"antiquites": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 55,
+			"B": 27
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux pièces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 10,
+					"voleurs": 8,
+					"materiel": 5,
+					"diamants": 3,
+					"peintures": 1,
+					"antiquites": 0,
+					"pieces": 2
+				}
+			},
+			"B": {
+				"0": {
+					"lieux": 12,
+					"voleurs": 9,
+					"materiel": 2,
+					"diamants": 1,
+					"peintures": 1,
+					"antiquites": 1,
+					"pieces": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité de points et de pièces, départagée aux biens volés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 10,
+					"voleurs": 8,
+					"materiel": 5,
+					"diamants": 3,
+					"peintures": 1,
+					"antiquites": 0,
+					"pieces": 4
+				}
+			},
+			"B": {
+				"0": {
+					"lieux": 12,
+					"voleurs": 9,
+					"materiel": 2,
+					"diamants": 1,
+					"peintures": 1,
+					"antiquites": 1,
+					"pieces": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète sans aucun bien volé, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lieux": 10,
+					"voleurs": 5,
+					"materiel": 5,
+					"diamants": 0,
+					"peintures": 0,
+					"antiquites": 0
+				}
+			},
+			"B": {
+				"0": {
+					"lieux": 8,
+					"voleurs": 7,
+					"materiel": 5,
+					"diamants": 0,
+					"peintures": 0,
+					"antiquites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

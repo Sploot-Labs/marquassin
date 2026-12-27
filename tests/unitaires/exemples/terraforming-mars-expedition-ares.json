@@ -1,0 +1,97 @@
+[
+	{
+		"nom": "exemple du livret, page 16 : A est Bob, B est un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nt": 25,
+					"forets": 6,
+					"cartes": 12
+				}
+			},
+			"B": {
+				"0": {
+					"nt": 22,
+					"forets": 4,
+					"cartes": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux ressources restantes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nt": 24,
+					"forets": 5,
+					"cartes": 8,
+					"ressources": 11
+				}
+			},
+			"B": {
+				"0": {
+					"nt": 20,
+					"forets": 7,
+					"cartes": 10,
+					"ressources": 14
+				}
+			},
+			"C": {
+				"0": {
+					"nt": 18,
+					"forets": 3,
+					"cartes": 9,
+					"ressources": 30
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 37,
+			"C": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"nt": 21,
+					"forets": 0,
+					"cartes": 14,
+					"ressources": 9
+				}
+			},
+			"B": {
+				"0": {
+					"nt": 26,
+					"forets": 9,
+					"cartes": 0,
+					"ressources": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

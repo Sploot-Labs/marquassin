@@ -1,0 +1,147 @@
+[
+	{
+		"nom": "inventé : trois personnes, un secteur de 13 points partagé en deux (6 chacun, comme au livret)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 31,
+					"graines": 12,
+					"fermes": 4,
+					"recrues": 3,
+					"innovations": 2,
+					"sculptures": 10,
+					"faveur": 9,
+					"ruche": true,
+					"cadres": 1,
+					"faction": 6,
+					"hibernation": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 35,
+					"graines": 8,
+					"fermes": 3,
+					"recrues": 2,
+					"innovations": 4,
+					"sculptures": 0,
+					"faveur": 14,
+					"cadres": 0,
+					"faction": 8,
+					"hibernation": 7
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 28,
+					"graines": 6,
+					"fermes": 5,
+					"recrues": 1,
+					"innovations": 3,
+					"sculptures": 4,
+					"faveur": 3,
+					"cadres": 1,
+					"faction": 0,
+					"hibernation": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 94,
+			"B": 74,
+			"C": 61
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : bout de la piste Faveur de la Reine et case 1 sans point, égalité départagée aux ouvriers",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"graines": 0,
+					"fermes": 0,
+					"recrues": 0,
+					"innovations": 0,
+					"sculptures": 0,
+					"faveur": 18,
+					"cadres": 0,
+					"faction": 0,
+					"hibernation": 0,
+					"ouvriers": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 43,
+					"graines": 0,
+					"fermes": 0,
+					"recrues": 0,
+					"innovations": 0,
+					"sculptures": 0,
+					"faveur": 1,
+					"ruche": true,
+					"cadres": 0,
+					"faction": 0,
+					"hibernation": 0,
+					"ouvriers": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 51
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"graines": 0,
+					"fermes": 0,
+					"recrues": 0,
+					"innovations": 0,
+					"sculptures": 0,
+					"faveur": 0,
+					"cadres": 1,
+					"faction": 0,
+					"hibernation": 0,
+					"ouvriers": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"graines": 0,
+					"fermes": 1,
+					"recrues": 0,
+					"innovations": 0,
+					"sculptures": 0,
+					"faveur": 14,
+					"cadres": 0,
+					"faction": 0,
+					"hibernation": 0,
+					"ouvriers": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 28
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,111 @@
+{
+	"format": 1,
+	"id": "honey-buzz",
+	"version": 1,
+	"nom": "Honey Buzz",
+	"motsCles": [
+		"honey buzz",
+		"abeille",
+		"miel",
+		"ruche",
+		"nectar",
+		"pollen",
+		"reine",
+		"beeple",
+		"salomon",
+		"heidsieck",
+		"elf creek",
+		"lucky duck"
+	],
+	"symbole": "hexagone",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ressources restantes",
+			"valeur": "excedent",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Commandes exécutées",
+			"valeur": "nombre-commandes",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "pieces",
+			"libelle": "Pièces",
+			"aide": "Valeur totale de vos pièces, avec celles gagnées aux concours de vitesse",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "excedent",
+			"libelle": "Miel et pollen restants",
+			"aide": "Nombre de jetons encore dans votre ruche : 1 point chacun",
+			"type": "nombre",
+			"min": 0,
+			"max": 43
+		},
+		{
+			"id": "concours",
+			"libelle": "Concours finaux",
+			"aide": "Total des points de vos places. Les concours de vitesse paient en pièces : ne les comptez pas ici",
+			"type": "nombre",
+			"min": -15,
+			"max": 60,
+			"raccourcis": [
+				5,
+				10,
+				20
+			]
+		},
+		{
+			"id": "commandes",
+			"libelle": "Commandes",
+			"aide": "Total des points inscrits sur vos cartes Commande exécutées",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "nombre-commandes",
+			"libelle": "Commandes exécutées",
+			"unite": "une commande exécutée",
+			"aide": "Nombre de cartes, seulement en cas d'égalité : ne rapporte rien ici",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		}
+	],
+	"score": {
+		"somme": [
+			"pieces",
+			"excedent",
+			"concours",
+			"commandes"
+		]
+	},
+	"source": {
+		"titre": "Règle Honey Buzz, Lucky Duck Games, 2021, livret français",
+		"url": "https://cdn.1j1ju.com/medias/ee/65/1a-honey-buzz-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 12, concours page 11, solo pages 14 et 15. Les plafonds des pièces et des commandes ne sont pas donnés par le livret : ils sont choisis larges."
+	},
+	"remarques": [
+		"Concours final : 20, 10 et 5 points pour les trois premières places. La dernière place ne rapporte rien, sauf si elle est partagée.",
+		"Deux ex aequo à un concours reçoivent chacun les points de la place, et la personne suivante descend d'une place. À trois ex aequo ou plus, personne d'autre n'est payé.",
+		"Égalité au score : le plus de miel et de pollen restants, puis le plus de commandes exécutées, puis la victoire est partagée.",
+		"En solo, un concours peut retirer des points. Vos trois concours réunis doivent atteindre le minimum du niveau choisi (de 25 à 45), sinon la partie est perdue. L'application ne le vérifie pas."
+	]
+}

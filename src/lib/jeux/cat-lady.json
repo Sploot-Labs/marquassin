@@ -1,0 +1,382 @@
+{
+	"format": 1,
+	"id": "cat-lady",
+	"version": 1,
+	"nom": "Cat Lady",
+	"motsCles": [
+		"chats",
+		"chat",
+		"dame aux chats",
+		"jouets",
+		"costumes",
+		"herbe à chat",
+		"cartes",
+		"josh wood",
+		"aeg",
+		"alderac",
+		"edge"
+	],
+	"symbole": "patte",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Chats nourris",
+			"valeur": "nourris",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "nourris",
+			"libelle": "Chats nourris",
+			"unite": "un chat nourri",
+			"aide": "Chats dont tous les besoins sont couverts, chats errants compris. Sert à l'herbe à chat et au départage",
+			"section": "Chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "points-chats",
+			"libelle": "Points des chats nourris",
+			"aide": "Total des nombres à gauche des cartes, effets des chats compris",
+			"section": "Chats",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "affames",
+			"libelle": "Chats affamés",
+			"unite": "un chat affamé",
+			"aide": "Chats mal ou pas nourris, chats errants compris : 2 points perdus chacun",
+			"section": "Chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "restes",
+			"libelle": "Nourriture en trop",
+			"unite": "un cube de nourriture",
+			"aide": "Cubes qui restent une fois vos chats nourris : 2 points perdus pour qui en a le plus",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "costumes",
+			"libelle": "Costumes",
+			"unite": "un costume",
+			"aide": "6 points pour qui en a le plus, à partager en cas d'égalité. 2 points perdus sans aucun costume",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "herbe",
+			"libelle": "Herbe à chat",
+			"unite": "une herbe à chat",
+			"aide": "1 carte : 2 points perdus. 2 ou 3 : 1 point par chat nourri. 4 ou plus : 2 points par chat nourri. Macak nourri compte pour une carte de plus",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "serie-5",
+			"libelle": "Séries de 5 jouets",
+			"unite": "une série de 5 jouets",
+			"aide": "12 points par série de 5 jouets tous différents",
+			"section": "Séries de jouets différents",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-4",
+			"libelle": "Séries de 4 jouets",
+			"unite": "une série de 4 jouets",
+			"aide": "8 points par série de 4 jouets tous différents",
+			"section": "Séries de jouets différents",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-3",
+			"libelle": "Séries de 3 jouets",
+			"unite": "une série de 3 jouets",
+			"aide": "5 points par série de 3 jouets tous différents",
+			"section": "Séries de jouets différents",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-2",
+			"libelle": "Séries de 2 jouets",
+			"unite": "une série de 2 jouets",
+			"aide": "3 points par série de 2 jouets tous différents",
+			"section": "Séries de jouets différents",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-1",
+			"libelle": "Jouets seuls",
+			"unite": "un jouet seul",
+			"aide": "1 point par jouet qui n'entre dans aucune série",
+			"section": "Séries de jouets différents",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons de victoire",
+			"unite": "un jeton de victoire",
+			"aide": "2 points par jeton",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-affames",
+			"libelle": "Chats affamés",
+			"valeur": {
+				"produit": [
+					-2,
+					"affames"
+				]
+			}
+		},
+		{
+			"id": "interne-restes",
+			"libelle": "Nourriture en trop",
+			"valeur": {
+				"si": {
+					"compare": [
+						"restes",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"restes",
+							">=",
+							{
+								"siVide": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "restes"
+										}
+									},
+									0
+								]
+							}
+						]
+					},
+					"alors": -2,
+					"sinon": 0
+				}
+			}
+		},
+		{
+			"id": "interne-tete",
+			"libelle": "En tête des costumes",
+			"valeur": {
+				"si": {
+					"compare": [
+						"costumes",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"costumes",
+							">=",
+							{
+								"siVide": [
+									{
+										"autres": {
+											"operation": "max",
+											"valeur": "costumes"
+										}
+									},
+									0
+								]
+							}
+						]
+					},
+					"alors": 1,
+					"sinon": 0
+				}
+			}
+		},
+		{
+			"id": "interne-costumes",
+			"libelle": "Points des costumes",
+			"valeur": {
+				"si": {
+					"compare": [
+						"costumes",
+						"=",
+						0
+					]
+				},
+				"alors": -2,
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-tete",
+							"=",
+							1
+						]
+					},
+					"alors": {
+						"table": {
+							"valeur": {
+								"siVide": [
+									{
+										"autres": {
+											"operation": "somme",
+											"valeur": "interne-tete"
+										}
+									},
+									0
+								]
+							},
+							"points": [
+								6,
+								3,
+								2,
+								1.5
+							]
+						}
+					},
+					"sinon": 0
+				}
+			}
+		},
+		{
+			"id": "points-herbe",
+			"libelle": "Points de l'herbe à chat",
+			"valeur": {
+				"si": {
+					"compare": [
+						"herbe",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"herbe",
+							"=",
+							1
+						]
+					},
+					"alors": -2,
+					"sinon": {
+						"si": {
+							"compare": [
+								"herbe",
+								"<=",
+								3
+							]
+						},
+						"alors": "nourris",
+						"sinon": {
+							"produit": [
+								2,
+								"nourris"
+							]
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "points-jouets",
+			"libelle": "Points des jouets",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							12,
+							"serie-5"
+						]
+					},
+					{
+						"produit": [
+							8,
+							"serie-4"
+						]
+					},
+					{
+						"produit": [
+							5,
+							"serie-3"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"serie-2"
+						]
+					},
+					"serie-1"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-chats",
+			"interne-affames",
+			"interne-restes",
+			"interne-costumes",
+			"points-herbe",
+			"points-jouets",
+			{
+				"produit": [
+					2,
+					"jetons"
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Cat Lady Rulebook, Alderac Entertainment Group, 2017, livret anglais",
+		"url": "https://alderac.com/wp-content/uploads/2025/02/CatLady_Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 5 à 7. Livret français non trouvé : les noms français des cartes sont traduits par nos soins. Les plafonds, sauf celui des 6 jetons et des 60 cubes, sont choisis larges."
+	},
+	"remarques": [
+		"Nourriture en trop et costumes : les points ne sont définitifs qu'une fois les cases remplies pour tout le monde.",
+		"Nourriture en trop : en cas d'égalité, chaque personne en tête perd 2 points. Si personne n'a de reste, l'application ne retire rien : le livret ne traite pas ce cas.",
+		"Costumes : les 6 points se partagent à parts égales, soit 3, 2 ou 1,5 points chacun à deux, trois ou quatre.",
+		"Hemingway vaut moins si vous êtes à égalité pour le plus de chats nourris : 3 points. Comptez-le dans les points des chats.",
+		"Les cartes chat perdu et vaporisateur encore en main ne valent rien.",
+		"Égalité : le plus de chats nourris l'emporte. Ensuite, le livret donne la victoire à qui gagnera la prochaine partie ; ici, elle est partagée."
+	]
+}

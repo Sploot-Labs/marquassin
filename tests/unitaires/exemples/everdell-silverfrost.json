@@ -1,0 +1,233 @@
+[
+	{
+		"nom": "inventé : 1 point par neige, majorité partagée à 5 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 30,
+					"prosperite": 10,
+					"quetes": 14,
+					"jetons": 5,
+					"voyage": 6,
+					"neiges": 8
+				}
+			},
+			"B": {
+				"0": {
+					"base": 28,
+					"prosperite": 8,
+					"quetes": 11,
+					"jetons": 8,
+					"voyage": 2,
+					"neiges": 8
+				}
+			},
+			"C": {
+				"0": {
+					"base": 26,
+					"prosperite": 9,
+					"quetes": 8,
+					"jetons": 6,
+					"voyage": 4,
+					"neiges": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 78,
+			"B": 70,
+			"C": 57
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : tuile à 12 points, indiquée par une seule personne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 32,
+					"prosperite": 12,
+					"quetes": 10,
+					"jetons": 4,
+					"voyage": 4,
+					"neiges": 7
+				}
+			},
+			"B": {
+				"0": {
+					"base": 27,
+					"prosperite": 9,
+					"quetes": 12,
+					"jetons": 4,
+					"voyage": 2,
+					"neiges": 9,
+					"recompense": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 66
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : tuile à 12 points, égalité en tête des neiges",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 30,
+					"prosperite": 8,
+					"quetes": 8,
+					"jetons": 4,
+					"voyage": 0,
+					"neiges": 6,
+					"recompense": 1
+				}
+			},
+			"B": {
+				"0": {
+					"base": 25,
+					"prosperite": 8,
+					"quetes": 8,
+					"jetons": 4,
+					"voyage": 0,
+					"neiges": 6
+				}
+			},
+			"C": {
+				"0": {
+					"base": 35,
+					"prosperite": 12,
+					"quetes": 10,
+					"jetons": 4,
+					"voyage": 4,
+					"neiges": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 57,
+			"C": 65
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité de points départagée aux neiges",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 35,
+					"prosperite": 8,
+					"quetes": 8,
+					"jetons": 2,
+					"voyage": 2,
+					"neiges": 5,
+					"nb-quetes": 4
+				}
+			},
+			"B": {
+				"0": {
+					"base": 30,
+					"prosperite": 8,
+					"quetes": 7,
+					"jetons": 2,
+					"voyage": 2,
+					"neiges": 6,
+					"nb-quetes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : mêmes neiges et mêmes quêtes, départage aux feux restants",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 30,
+					"prosperite": 8,
+					"quetes": 8,
+					"jetons": 2,
+					"voyage": 2,
+					"neiges": 6,
+					"nb-quetes": 2,
+					"feux": 3,
+					"ressources": 0
+				}
+			},
+			"B": {
+				"0": {
+					"base": 32,
+					"prosperite": 6,
+					"quetes": 8,
+					"jetons": 2,
+					"voyage": 2,
+					"neiges": 6,
+					"nb-quetes": 2,
+					"feux": 1,
+					"ressources": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 61,
+			"B": 61
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète et aucune neige, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 25,
+					"prosperite": 5,
+					"quetes": 6,
+					"jetons": 2,
+					"voyage": 2,
+					"neiges": 0
+				}
+			},
+			"B": {
+				"0": {
+					"base": 20,
+					"prosperite": 8,
+					"quetes": 6,
+					"jetons": 4,
+					"voyage": 2,
+					"neiges": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

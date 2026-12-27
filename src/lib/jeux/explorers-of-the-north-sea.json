@@ -1,0 +1,599 @@
+{
+	"format": 1,
+	"id": "explorers-of-the-north-sea",
+	"version": 1,
+	"nom": "Explorateurs de la Mer du Nord",
+	"motsCles": [
+		"explorers of the north sea",
+		"explorers",
+		"explorateurs",
+		"mer du nord",
+		"north sea",
+		"vikings",
+		"viking",
+		"drakkar",
+		"tuiles",
+		"îles",
+		"shem phillips",
+		"garphill",
+		"pixie games"
+	],
+	"symbole": "ile",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Vikings morts",
+			"valeur": "vikings",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Nombre de colonies",
+			"valeur": "nombre-colonies",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "cochon",
+			"libelle": "Cochons",
+			"unite": "un cochon",
+			"aide": "Bêtes livrées sur le continent. L'application forme les lots de types différents",
+			"section": "Bétail livré",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "poule",
+			"libelle": "Poules",
+			"unite": "une poule",
+			"section": "Bétail livré",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "chevre",
+			"libelle": "Chèvres",
+			"unite": "une chèvre",
+			"section": "Bétail livré",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "mouton",
+			"libelle": "Moutons",
+			"unite": "un mouton",
+			"section": "Bétail livré",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "vache",
+			"libelle": "Vaches",
+			"unite": "une vache",
+			"section": "Bétail livré",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "cheval",
+			"libelle": "Chevaux",
+			"unite": "un cheval",
+			"section": "Bétail livré",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "avant-postes",
+			"libelle": "Avant-postes",
+			"unite": "un avant-poste",
+			"aide": "1 à 5 avant-postes valent 2, 5, 9, 14 ou 20 points",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "bateaux",
+			"libelle": "Bateaux ennemis",
+			"unite": "un bateau ennemi",
+			"aide": "1 point par bateau détruit",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "colonies",
+			"libelle": "Colonies",
+			"aide": "Total des forces militaires de vos jetons Colonie",
+			"type": "nombre",
+			"min": 0,
+			"max": 70
+		},
+		{
+			"id": "vikings",
+			"libelle": "Vikings morts",
+			"unite": "un Viking mort",
+			"aide": "Leur nombre multiplié par lui-même : 1, 4, 9, 16. Départage aussi une égalité",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "iles",
+			"libelle": "Îles contrôlées",
+			"aide": "1 point par tuile de chaque île complétée où vous avez le plus d'influence, même à égalité. Un Viking à terre compte 1, un avant-poste 2",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "capitaine",
+			"libelle": "Carte Capitaine",
+			"aide": "Points de bonus donnés par votre capitaine",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "nombre-colonies",
+			"libelle": "Nombre de colonies",
+			"unite": "une colonie",
+			"aide": "Ne rapporte rien, sert si l'égalité persiste après les Vikings morts",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 14
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-betail",
+			"libelle": "Points du bétail",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": {
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"cochon",
+												">=",
+												1
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"poule",
+												">=",
+												1
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"chevre",
+												">=",
+												1
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"mouton",
+												">=",
+												1
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"vache",
+												">=",
+												1
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"cheval",
+												">=",
+												1
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							},
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15,
+								21
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": {
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"cochon",
+												">=",
+												2
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"poule",
+												">=",
+												2
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"chevre",
+												">=",
+												2
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"mouton",
+												">=",
+												2
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"vache",
+												">=",
+												2
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"cheval",
+												">=",
+												2
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							},
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15,
+								21
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": {
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"cochon",
+												">=",
+												3
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"poule",
+												">=",
+												3
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"chevre",
+												">=",
+												3
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"mouton",
+												">=",
+												3
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"vache",
+												">=",
+												3
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"cheval",
+												">=",
+												3
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							},
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15,
+								21
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": {
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"cochon",
+												">=",
+												4
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"poule",
+												">=",
+												4
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"chevre",
+												">=",
+												4
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"mouton",
+												">=",
+												4
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							},
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": {
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"cochon",
+												">=",
+												5
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"poule",
+												">=",
+												5
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									},
+									{
+										"si": {
+											"compare": [
+												"chevre",
+												">=",
+												5
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							},
+							"points": [
+								0,
+								1,
+								3,
+								6
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": {
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"cochon",
+												">=",
+												6
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								]
+							},
+							"points": [
+								0,
+								1
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-avant-postes",
+			"libelle": "Points des avant-postes",
+			"valeur": {
+				"table": {
+					"valeur": "avant-postes",
+					"points": [
+						0,
+						2,
+						5,
+						9,
+						14,
+						20
+					]
+				}
+			}
+		},
+		{
+			"id": "points-vikings",
+			"libelle": "Points des Vikings morts",
+			"valeur": {
+				"produit": [
+					"vikings",
+					"vikings"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-betail",
+			"points-avant-postes",
+			"bateaux",
+			"colonies",
+			"points-vikings",
+			"iles",
+			"capitaine"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Explorateurs de la Mer du Nord, Garphill Games et Pixie Games, français, 16 pages",
+		"url": "https://www.play-in.com/pdf/rules_games/explorateurs_de_la_mer_du_nord_regles_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 10 à 14, quantités de bétail page 5, solo page 15. Bloc de scores rempli page 10, lu sur l'image. Les maximums des îles et de la carte Capitaine sont choisis larges, le livret n'en donne pas."
+	},
+	"remarques": [
+		"Égalité : le plus de Vikings morts l'emporte, puis le plus de colonies conquises. Le livret ne dit rien ensuite, l'application partage alors la victoire.",
+		"Une île ne compte que si elle est complètement entourée de mer. Les Vikings à bord des drakkars n'y ont aucune influence.",
+		"En solo, vous avez deux cartes Capitaine : notez seulement le plus petit des deux résultats. Le but est de battre votre meilleur score.",
+		"L'extension Écueils de la perdition n'est pas prise en compte."
+	]
+}

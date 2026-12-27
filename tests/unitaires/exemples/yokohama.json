@@ -1,0 +1,215 @@
+[
+	{
+		"nom": "livret pages 9 et 10 : exemples partiels réunis, cases non données mises à 0, totaux calculés par nous",
+		"manches": 1,
+		"saisies": {
+			"Hisashi": {
+				"0": {
+					"piste": 0,
+					"eglise": 2,
+					"douane": 1,
+					"industrie": 12,
+					"ordre": 1,
+					"angleterre": 3,
+					"etats-unis": 2,
+					"france": 2,
+					"allemagne": 1,
+					"pays-bas": 1,
+					"negociants": 0,
+					"importees": 1,
+					"yens": 3,
+					"marchandises": 7,
+					"eglise-case": 4,
+					"douane-case": 2
+				}
+			},
+			"Daryl": {
+				"0": {
+					"piste": 0,
+					"eglise": 2,
+					"douane": 0,
+					"industrie": 20,
+					"ordre": 2,
+					"angleterre": 0,
+					"etats-unis": 0,
+					"france": 0,
+					"allemagne": 0,
+					"pays-bas": 0,
+					"negociants": 0,
+					"importees": 0,
+					"yens": 0,
+					"marchandises": 0,
+					"eglise-case": 6
+				}
+			},
+			"Seiji": {
+				"0": {
+					"piste": 0,
+					"eglise": 0,
+					"douane": 3,
+					"industrie": 12,
+					"ordre": 3,
+					"angleterre": 0,
+					"etats-unis": 0,
+					"france": 0,
+					"allemagne": 0,
+					"pays-bas": 0,
+					"negociants": 0,
+					"importees": 0,
+					"yens": 0,
+					"marchandises": 0,
+					"douane-case": 7
+				}
+			},
+			"Nobuaki": {
+				"0": {
+					"piste": 0,
+					"eglise": 1,
+					"douane": 1,
+					"industrie": 10,
+					"ordre": 4,
+					"angleterre": 0,
+					"etats-unis": 0,
+					"france": 0,
+					"allemagne": 0,
+					"pays-bas": 0,
+					"negociants": 0,
+					"importees": 0,
+					"yens": 0,
+					"marchandises": 0,
+					"eglise-case": 5,
+					"douane-case": 5
+				}
+			}
+		},
+		"totaux": {
+			"Hisashi": 28,
+			"Daryl": 16,
+			"Seiji": 8,
+			"Nobuaki": 4
+		},
+		"gagnants": [
+			"Hisashi"
+		]
+	},
+	{
+		"nom": "inventé : partie à deux, égalité au total départagée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"eglise": 1,
+					"douane": 2,
+					"industrie": 15,
+					"ordre": 2,
+					"angleterre": 1,
+					"etats-unis": 1,
+					"france": 1,
+					"allemagne": 1,
+					"pays-bas": 0,
+					"negociants": 1,
+					"importees": 2,
+					"yens": 11,
+					"marchandises": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"eglise": 3,
+					"douane": 0,
+					"industrie": 14,
+					"ordre": 1,
+					"angleterre": 0,
+					"etats-unis": 0,
+					"france": 2,
+					"allemagne": 0,
+					"pays-bas": 1,
+					"negociants": 0,
+					"importees": 0,
+					"yens": 9,
+					"marchandises": 11
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à trois, triple égalité à l'Église, une seule personne à la Douane",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"eglise": 1,
+					"douane": 1,
+					"industrie": 0,
+					"ordre": 1,
+					"angleterre": 0,
+					"etats-unis": 0,
+					"france": 0,
+					"allemagne": 0,
+					"pays-bas": 0,
+					"negociants": 0,
+					"importees": 0,
+					"yens": 0,
+					"marchandises": 0,
+					"eglise-case": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"eglise": 1,
+					"douane": 0,
+					"industrie": 9,
+					"ordre": 2,
+					"angleterre": 2,
+					"etats-unis": 0,
+					"france": 2,
+					"allemagne": 0,
+					"pays-bas": 2,
+					"negociants": 0,
+					"importees": 0,
+					"yens": 0,
+					"marchandises": 0,
+					"eglise-case": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 30,
+					"eglise": 1,
+					"douane": 0,
+					"industrie": 9,
+					"ordre": 3,
+					"angleterre": 0,
+					"etats-unis": 0,
+					"france": 0,
+					"allemagne": 0,
+					"pays-bas": 0,
+					"negociants": 0,
+					"importees": 0,
+					"yens": 0,
+					"marchandises": 0,
+					"eglise-case": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 51,
+			"C": 35
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

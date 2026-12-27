@@ -1,0 +1,151 @@
+{
+	"format": 1,
+	"id": "tiletum",
+	"version": 1,
+	"nom": "Tiletum",
+	"motsCles": [
+		"board & dice",
+		"pixie games",
+		"simone luciani",
+		"daniele tascini",
+		"marchands",
+		"renaissance",
+		"foires",
+		"dés",
+		"tielt"
+	],
+	"symbole": "de4",
+	"ambiance": "fete",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ordre du tour",
+			"valeur": "ordre",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après la quatrième manche, foire comprise, avec le marqueur +100 ou +200",
+			"type": "nombre",
+			"min": 0,
+			"max": 600
+		},
+		{
+			"id": "maisons",
+			"libelle": "Maisons sur la carte",
+			"unite": "une maison",
+			"aide": "Celles du plateau principal seulement. Elles se multiplient par vos piliers",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "piliers",
+			"libelle": "Piliers sur la carte",
+			"unite": "un pilier",
+			"aide": "Ceux du plateau principal seulement",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments achevés",
+			"unite": "un bâtiment",
+			"aide": "Toutes les pièces occupées et un blason posé dessous. De 1 à 6 : 0, 0, 5, 10, 20 ou 30 points",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"aide": "Or, nourriture, laine, pierre et fer additionnés : 1 point par lot de 4",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "1 pour la première place. À points égaux, la première dans l'ordre du tour l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 1,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-carte",
+			"libelle": "Points des maisons et piliers",
+			"valeur": {
+				"produit": [
+					"maisons",
+					"piliers"
+				]
+			}
+		},
+		{
+			"id": "points-batiments",
+			"libelle": "Points des bâtiments",
+			"valeur": {
+				"table": {
+					"valeur": "batiments",
+					"points": [
+						0,
+						0,
+						0,
+						5,
+						10,
+						20,
+						30
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					"ressources",
+					4
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-carte",
+			"points-batiments",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Tiletum Rulebook, Board&Dice, 2022, jeu de base (en anglais)",
+		"url": "https://cdn.1j1ju.com/medias/3e/c1/92-tiletum-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 22. Livret français de Pixie Games introuvable : les termes français sont traduits. Le mode solo et l'extension ne sont pas couverts."
+	},
+	"remarques": [
+		"Les foires, la piste du roi, les contrats et les cathédrales se marquent en cours de partie : leurs points sont déjà sur la piste de score.",
+		"Les ressources se comptent toutes ensemble, sans distinguer les sortes.",
+		"L'ordre du tour est celui établi à la dernière phase du roi."
+	]
+}

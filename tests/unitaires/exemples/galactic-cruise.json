@@ -1,0 +1,125 @@
+[
+	{
+		"nom": "livret page 32, Vert : 115 points avant le décompte, 183 à la fin",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 115,
+					"possessions": 11,
+					"reputation": 16,
+					"cubes": 2,
+					"ailes": 3,
+					"segments": 16,
+					"cockpits": 25,
+					"non-lances": 1,
+					"developpements": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 183
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "livret page 43, B est Rachel : 184 points (réputation de 15 et 3 cubes déduits). A est un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 110,
+					"possessions": 10,
+					"reputation": 18,
+					"cubes": 2,
+					"ailes": 3,
+					"segments": 18,
+					"cockpits": 14,
+					"non-lances": 0,
+					"developpements": 30
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 97,
+					"possessions": 0,
+					"reputation": 15,
+					"cubes": 3,
+					"ailes": 4,
+					"segments": 20,
+					"cockpits": 30,
+					"non-lances": 1,
+					"developpements": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 199,
+			"B": 184
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, réputation à égalité, l'ordre du tour départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"possessions": 7,
+					"reputation": 11,
+					"cubes": 2,
+					"ailes": 2,
+					"segments": 10,
+					"cockpits": 12,
+					"non-lances": 0,
+					"developpements": 15,
+					"cubes-total": 6,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"possessions": 2,
+					"reputation": 11,
+					"cubes": 1,
+					"ailes": 3,
+					"segments": 12,
+					"cockpits": 22,
+					"non-lances": 2,
+					"developpements": 5,
+					"cubes-total": 6,
+					"ordre": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"possessions": 3,
+					"reputation": 6,
+					"cubes": 0,
+					"ailes": 1,
+					"segments": 0,
+					"cockpits": 0,
+					"non-lances": 1,
+					"developpements": 0,
+					"cubes-total": 2,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 133,
+			"B": 133,
+			"C": 36
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

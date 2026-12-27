@@ -1,0 +1,163 @@
+[
+	{
+		"nom": "exemple inventé : toutes les lignes, bétail impair",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 38,
+					"equipage": 4,
+					"animaux": 6,
+					"quetes": 17,
+					"or": 3,
+					"equipement": 2,
+					"chariots": 1,
+					"betail": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"equipage": 0,
+					"animaux": 3,
+					"quetes": 12,
+					"or": 0,
+					"equipement": 4,
+					"chariots": 2,
+					"betail": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 76,
+			"B": 66
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au nombre de cartes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"equipage": 2,
+					"animaux": 3,
+					"quetes": 10,
+					"or": 1,
+					"equipement": 0,
+					"chariots": 0,
+					"betail": 0,
+					"cartes": 11,
+					"reserve": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 44,
+					"equipage": 0,
+					"animaux": 2,
+					"quetes": 8,
+					"or": 0,
+					"equipement": 1,
+					"chariots": 1,
+					"betail": 3,
+					"cartes": 9,
+					"reserve": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 57
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée à la réserve",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"equipage": 2,
+					"animaux": 3,
+					"quetes": 10,
+					"or": 1,
+					"equipement": 0,
+					"chariots": 0,
+					"betail": 0,
+					"cartes": 10,
+					"reserve": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 44,
+					"equipage": 0,
+					"animaux": 2,
+					"quetes": 8,
+					"or": 0,
+					"equipement": 1,
+					"chariots": 1,
+					"betail": 3,
+					"cartes": 10,
+					"reserve": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 57
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"equipage": 2,
+					"animaux": 3,
+					"quetes": 10,
+					"or": 1,
+					"equipement": 0,
+					"chariots": 0,
+					"betail": 0,
+					"cartes": 10,
+					"reserve": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 44,
+					"equipage": 0,
+					"animaux": 2,
+					"quetes": 8,
+					"or": 0,
+					"equipement": 1,
+					"chariots": 1,
+					"betail": 3,
+					"cartes": 10,
+					"reserve": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 57
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

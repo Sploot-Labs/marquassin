@@ -1,0 +1,89 @@
+[
+	{
+		"nom": "exemple du livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rouges": 8,
+					"verts": 11,
+					"bleus": 1,
+					"violets": 3,
+					"bonus": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 29
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux jetons inspiration",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rouges": 8,
+					"verts": 7,
+					"bleus": 4,
+					"violets": 1,
+					"bonus": 2,
+					"jetons": 1
+				}
+			},
+			"B": {
+				"0": {
+					"rouges": 4,
+					"verts": 11,
+					"bleus": 1,
+					"violets": 0,
+					"bonus": 4,
+					"jetons": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : rubans bonus seuls",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"rouges": 0,
+					"verts": 0,
+					"bleus": 0,
+					"violets": 0,
+					"bonus": 4,
+					"jetons": 0
+				}
+			},
+			"B": {
+				"0": {
+					"rouges": 4,
+					"verts": 3,
+					"bleus": 0,
+					"violets": 0,
+					"bonus": 0,
+					"jetons": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 7
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

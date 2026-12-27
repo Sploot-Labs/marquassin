@@ -1,0 +1,157 @@
+[
+	{
+		"nom": "tuiles Carte, exemple 3 du livret (seul ce poste y est chiffré)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 0,
+					"prosperite": 0,
+					"jetons": 0,
+					"navire": 0,
+					"tresors": 0,
+					"nb-tuiles": 3,
+					"valeur-tuiles": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 9
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "tuiles Carte, conseil de décompte du livret (seul ce poste y est chiffré)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 0,
+					"prosperite": 0,
+					"jetons": 0,
+					"navire": 0,
+					"tresors": 0,
+					"nb-tuiles": 6,
+					"valeur-tuiles": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 42
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : décompte complet",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 24,
+					"prosperite": 11,
+					"jetons": 6,
+					"navire": 26,
+					"tresors": 3,
+					"nb-tuiles": 3,
+					"valeur-tuiles": 4
+				}
+			},
+			"B": {
+				"0": {
+					"base": 30,
+					"prosperite": 4,
+					"jetons": 9,
+					"navire": 20,
+					"tresors": 0,
+					"nb-tuiles": 1,
+					"valeur-tuiles": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 85,
+			"B": 65
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au navire",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 20,
+					"prosperite": 0,
+					"jetons": 0,
+					"navire": 24,
+					"tresors": 0,
+					"nb-tuiles": 2,
+					"valeur-tuiles": 3,
+					"ressources": 0
+				}
+			},
+			"B": {
+				"0": {
+					"base": 26,
+					"prosperite": 0,
+					"jetons": 0,
+					"navire": 20,
+					"tresors": 2,
+					"nb-tuiles": 0,
+					"valeur-tuiles": 0,
+					"ressources": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 20,
+					"prosperite": 5,
+					"jetons": 0,
+					"navire": 18,
+					"tresors": 1,
+					"nb-tuiles": 2,
+					"valeur-tuiles": 2,
+					"ressources": 1
+				}
+			},
+			"B": {
+				"0": {
+					"base": 25,
+					"prosperite": 0,
+					"jetons": 0,
+					"navire": 18,
+					"tresors": 1,
+					"nb-tuiles": 2,
+					"valeur-tuiles": 2,
+					"ressources": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 49
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

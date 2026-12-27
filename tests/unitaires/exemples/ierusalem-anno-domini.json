@@ -1,0 +1,157 @@
+[
+	{
+		"nom": "livret page 21 : places de la Cène seulement, tout le reste mis à zéro (totaux additionnés d'après l'image)",
+		"manches": 1,
+		"saisies": {
+			"Rouge": {
+				"0": {
+					"piste": 0,
+					"paraboles": 0,
+					"jesus": 10,
+					"apotres": 14,
+					"offrandes": 0
+				}
+			},
+			"Jaune": {
+				"0": {
+					"piste": 0,
+					"paraboles": 0,
+					"jesus": 7,
+					"apotres": 9,
+					"offrandes": 0,
+					"judas": 4
+				}
+			},
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"paraboles": 0,
+					"jesus": 5,
+					"apotres": 9,
+					"offrandes": 0,
+					"judas": 5
+				}
+			}
+		},
+		"totaux": {
+			"Rouge": 24,
+			"Jaune": 12,
+			"Bleu": 9
+		},
+		"gagnants": [
+			"Rouge"
+		]
+	},
+	{
+		"nom": "inventé : partie complète, 7 Paraboles",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 72,
+					"paraboles": 7,
+					"jesus": 18,
+					"apotres": 15,
+					"offrandes": 6,
+					"illumination": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 80,
+					"paraboles": 4,
+					"jesus": 11,
+					"apotres": 20,
+					"offrandes": 9,
+					"judas": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 134,
+			"B": 125
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à la tuile Illumination",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"paraboles": 3,
+					"jesus": 7,
+					"apotres": 10,
+					"offrandes": 7,
+					"faveurs": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 58,
+					"paraboles": 3,
+					"jesus": 7,
+					"apotres": 10,
+					"offrandes": 4,
+					"illumination": true,
+					"faveurs": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 90
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux faveurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"paraboles": 1,
+					"jesus": 0,
+					"apotres": 9,
+					"offrandes": 3,
+					"judas": 3,
+					"faveurs": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"paraboles": 2,
+					"jesus": 6,
+					"apotres": 4,
+					"offrandes": 2,
+					"faveurs": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 45,
+					"paraboles": 5,
+					"jesus": 0,
+					"apotres": 0,
+					"offrandes": 2,
+					"faveurs": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 55,
+			"C": 60
+		},
+		"gagnants": [
+			"C"
+		]
+	}
+]

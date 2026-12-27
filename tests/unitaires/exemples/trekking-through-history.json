@@ -1,0 +1,181 @@
+[
+	{
+		"nom": "livret page 8 : le score de Gabe, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Gabe": {
+				"0": {
+					"piste": 32,
+					"cristaux": 1,
+					"trek-1": 5,
+					"trek-2": 3,
+					"trek-3": 7,
+					"trek-4": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"cristaux": 2,
+					"trek-1": 8,
+					"trek-2": 2
+				}
+			}
+		},
+		"totaux": {
+			"Gabe": 57,
+			"B": 50
+		},
+		"gagnants": [
+			"Gabe"
+		]
+	},
+	{
+		"nom": "inventé : Trek d'une carte, Treks de 10 et de 12 cartes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"cristaux": 0,
+					"trek-1": 10,
+					"trek-2": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 28,
+					"cristaux": 2,
+					"trek-1": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 66
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au Trek le plus long",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 36,
+					"cristaux": 0,
+					"trek-1": 5,
+					"trek-2": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 35,
+					"cristaux": 0,
+					"trek-1": 2,
+					"trek-2": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même plus long Trek, départage au deuxième, cases dans le désordre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 29,
+					"cristaux": 2,
+					"trek-1": 7,
+					"trek-2": 3,
+					"trek-3": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"cristaux": 1,
+					"trek-1": 2,
+					"trek-2": 4,
+					"trek-3": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : départage au troisième Trek",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 26,
+					"cristaux": 0,
+					"trek-1": 5,
+					"trek-2": 5,
+					"trek-3": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 26,
+					"cristaux": 0,
+					"trek-1": 5,
+					"trek-2": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 24,
+					"cristaux": 1,
+					"trek-1": 7,
+					"trek-2": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 23,
+					"cristaux": 2,
+					"trek-1": 2,
+					"trek-2": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

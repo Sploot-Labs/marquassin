@@ -1,0 +1,210 @@
+{
+	"format": 1,
+	"id": "crystal-palace",
+	"version": 1,
+	"nom": "Crystal Palace",
+	"motsCles": [
+		"lauber",
+		"feuerland",
+		"super meeple",
+		"capstone",
+		"exposition universelle",
+		"londres",
+		"1851",
+		"dés",
+		"inventions",
+		"prototypes",
+		"buzz"
+	],
+	"symbole": "ticket",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après la phase 6 du 5e tour, avant le décompte final. Ajoutez 50 ou 100 si votre tuile y est",
+			"type": "nombre",
+			"min": -50,
+			"max": 400
+		},
+		{
+			"id": "buzz",
+			"libelle": "Points de la piste Buzz",
+			"aide": "1re place 6, 2e 4, 3e 2, ensuite 0. À égalité, partagez les points des places concernées, arrondis vers le bas",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 6,
+					"libelle": "6"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 0,
+					"libelle": "0"
+				}
+			]
+		},
+		{
+			"id": "marche-1",
+			"libelle": "Assistant le plus haut",
+			"aide": "Une même personne peut cocher plusieurs lignes si elle a plusieurs Assistants bien placés",
+			"section": "Black Market",
+			"facultatif": true,
+			"type": "case",
+			"points": 3,
+			"exclusive": true
+		},
+		{
+			"id": "marche-2",
+			"libelle": "Deuxième Assistant",
+			"section": "Black Market",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		},
+		{
+			"id": "marche-3",
+			"libelle": "Troisième Assistant",
+			"section": "Black Market",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "objectif",
+			"libelle": "Niveau de votre objectif",
+			"aide": "Seul le niveau atteint compte, pas ceux du dessous",
+			"section": "Plateau joueur",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Départ : 0"
+				},
+				{
+					"valeur": 1,
+					"libelle": "Niveau 1 : 1"
+				},
+				{
+					"valeur": 4,
+					"libelle": "Niveau 2 : 4"
+				},
+				{
+					"valeur": 7,
+					"libelle": "Niveau 3 : 7"
+				}
+			]
+		},
+		{
+			"id": "prets-rembourses",
+			"libelle": "Prêts remboursés",
+			"unite": "un prêt remboursé",
+			"aide": "Tuiles retournées, 5 points perdus chacune. Rembourser coûte 10 livres, encore possible à la fin",
+			"section": "Plateau joueur",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "prets-en-cours",
+			"libelle": "Points perdus des prêts en cours",
+			"aide": "Additionnez les points inscrits sur vos prêts non remboursés, 8 à 10 chacun. Entrez un nombre positif, 0 si vous n'en avez pas",
+			"section": "Plateau joueur",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "cases-vides",
+			"libelle": "Cases Recherche vides",
+			"unite": "une case vide",
+			"aide": "Sans tuile, ni prêt, ni billet de 10 livres : 2 points perdus chacune. Changez d'abord vos restes en livres et couvrez une case par tranche de 10 livres",
+			"section": "Plateau joueur",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"calculs": [
+		{
+			"id": "perte-prets",
+			"libelle": "Pénalité des prêts",
+			"valeur": {
+				"oppose": {
+					"somme": [
+						{
+							"produit": [
+								"prets-rembourses",
+								5
+							]
+						},
+						"prets-en-cours"
+					]
+				}
+			}
+		},
+		{
+			"id": "perte-cases",
+			"libelle": "Pénalité des cases vides",
+			"valeur": {
+				"oppose": {
+					"produit": [
+						"cases-vides",
+						2
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"buzz",
+			"marche-1",
+			"marche-2",
+			"marche-3",
+			"objectif",
+			"perte-prets",
+			"perte-cases"
+		]
+	},
+	"source": {
+		"titre": "Règle Crystal Palace, Super Meeple, livret français",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/01/CrystalPalace-Regle_FR.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 24, prêts page 22, piste Buzz page 23. Les points des objectifs (1, 4 et 7) sont lus sur les images des plateaux France et Allemagne, les autres nations n'ont pas été vues."
+	},
+	"remarques": [
+		"En cas d'égalité, toutes les personnes concernées gagnent.",
+		"Avant le décompte, remboursez vos prêts si vous le pouvez, puis échangez énergies, engrenages et journaux restants contre 1 livre chacun.",
+		"Piste Buzz : seul l'ordre compte, il n'est pas nécessaire d'avoir atteint la dernière case."
+	]
+}

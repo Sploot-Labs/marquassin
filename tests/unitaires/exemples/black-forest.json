@@ -1,0 +1,150 @@
+[
+	{
+		"nom": "livret page 10 : 36 points (A), adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"verre": 2,
+					"four": 7,
+					"parcelles": 1,
+					"animaux": 3,
+					"batiments": 16,
+					"effets": 6
+				}
+			},
+			"B": {
+				"0": {
+					"verre": 1,
+					"four": 6,
+					"parcelles": 2,
+					"animaux": 4,
+					"batiments": 12,
+					"effets": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : effet de fin de partie à -5",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"verre": 0,
+					"four": 5,
+					"parcelles": 0,
+					"animaux": 0,
+					"batiments": 6,
+					"effets": -5
+				}
+			},
+			"B": {
+				"0": {
+					"verre": 3,
+					"four": 4,
+					"parcelles": 0,
+					"animaux": 1,
+					"batiments": 0,
+					"effets": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 8
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, la personne qui a déclenché la fin gagne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"verre": 2,
+					"four": 8,
+					"parcelles": 1,
+					"animaux": 5,
+					"batiments": 20,
+					"effets": 4,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"verre": 4,
+					"four": 9,
+					"parcelles": 2,
+					"animaux": 3,
+					"batiments": 18,
+					"effets": 3,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 41,
+			"B": 41
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans la personne qui a déclenché la fin, le prochain tour décide",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"verre": 1,
+					"four": 7,
+					"parcelles": 1,
+					"animaux": 3,
+					"batiments": 15,
+					"effets": 2,
+					"ordre": 3
+				}
+			},
+			"B": {
+				"0": {
+					"verre": 2,
+					"four": 6,
+					"parcelles": 1,
+					"animaux": 4,
+					"batiments": 14,
+					"effets": 2,
+					"ordre": 2
+				}
+			},
+			"C": {
+				"0": {
+					"verre": 0,
+					"four": 9,
+					"parcelles": 0,
+					"animaux": 2,
+					"batiments": 10,
+					"effets": 1,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30,
+			"C": 22
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

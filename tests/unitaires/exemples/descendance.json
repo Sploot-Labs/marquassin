@@ -1,0 +1,145 @@
+[
+	{
+		"nom": "exemple du livret pour Bleu, qui ne chiffre que le décompte final (piste laissée à 0), adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"cites": 3,
+					"niveau2": 1,
+					"niveau3": 0,
+					"niveau4": 0,
+					"fenetre1": 0,
+					"fenetre2": 0,
+					"fenetre3": 0,
+					"fenetre4": 1,
+					"archives": 4,
+					"clients": 16,
+					"pieces": 2
+				}
+			},
+			"Rouge": {
+				"0": {
+					"piste": 12,
+					"cites": 1,
+					"niveau2": 0,
+					"niveau3": 0,
+					"niveau4": 1,
+					"fenetre1": 0,
+					"fenetre2": 0,
+					"fenetre3": 1,
+					"fenetre4": 0,
+					"archives": 3,
+					"clients": 5,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"Bleu": 39,
+			"Rouge": 32
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux clients servis",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"cites": 2,
+					"niveau2": 1,
+					"niveau3": 1,
+					"niveau4": 0,
+					"fenetre1": 1,
+					"fenetre2": 1,
+					"fenetre3": 0,
+					"fenetre4": 0,
+					"archives": 2,
+					"clients": 12,
+					"pieces": 3,
+					"servis": 3,
+					"vivants": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"cites": 0,
+					"niveau2": 0,
+					"niveau3": 0,
+					"niveau4": 0,
+					"fenetre1": 0,
+					"fenetre2": 0,
+					"fenetre3": 0,
+					"fenetre4": 0,
+					"archives": 5,
+					"clients": 7,
+					"pieces": 0,
+					"servis": 2,
+					"vivants": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 39
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : même nombre de clients, puis membres vivants, six cités et plus de cinq membres aux Archives",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 5,
+					"cites": 6,
+					"niveau2": 0,
+					"niveau3": 0,
+					"niveau4": 1,
+					"fenetre1": 0,
+					"fenetre2": 0,
+					"fenetre3": 0,
+					"fenetre4": 0,
+					"archives": 6,
+					"clients": 9,
+					"pieces": 1,
+					"servis": 3,
+					"vivants": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"cites": 4,
+					"niveau2": 0,
+					"niveau3": 0,
+					"niveau4": 0,
+					"fenetre1": 0,
+					"fenetre2": 0,
+					"fenetre3": 0,
+					"fenetre4": 0,
+					"archives": 2,
+					"clients": 9,
+					"pieces": 2,
+					"servis": 3,
+					"vivants": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 51
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,194 @@
+[
+	{
+		"nom": "royaume chiffré du livret pour B, avec un second joueur ajouté",
+		"manches": 1,
+		"saisies": {
+			"B": {
+				"0": {
+					"ble": 3,
+					"foret": 2,
+					"lac": 12,
+					"prairie": 10,
+					"marais": 0,
+					"mine": 2
+				}
+			},
+			"C": {
+				"0": {
+					"ble": 4,
+					"foret": 0,
+					"lac": 9,
+					"prairie": 0,
+					"marais": 6,
+					"mine": 0
+				}
+			}
+		},
+		"totaux": {
+			"B": 29,
+			"C": 19
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "les deux bonus optionnels font la différence",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ble": 10,
+					"foret": 6,
+					"lac": 8,
+					"prairie": 0,
+					"marais": 0,
+					"mine": 9,
+					"milieu": true,
+					"harmonie": true
+				}
+			},
+			"B": {
+				"0": {
+					"ble": 12,
+					"foret": 0,
+					"lac": 20,
+					"prairie": 4,
+					"marais": 2,
+					"mine": 6,
+					"harmonie": true
+				}
+			},
+			"C": {
+				"0": {
+					"ble": 20,
+					"foret": 10,
+					"lac": 0,
+					"prairie": 0,
+					"marais": 4,
+					"mine": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 49,
+			"C": 46
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité, le domaine le plus étendu passe avant les couronnes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ble": 20,
+					"foret": 0,
+					"lac": 10,
+					"prairie": 0,
+					"marais": 0,
+					"mine": 0,
+					"plus-grand": 8,
+					"couronnes": 9
+				}
+			},
+			"B": {
+				"0": {
+					"ble": 0,
+					"foret": 18,
+					"lac": 0,
+					"prairie": 12,
+					"marais": 0,
+					"mine": 0,
+					"plus-grand": 9,
+					"couronnes": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "seconde égalité, le plus de couronnes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ble": 20,
+					"foret": 0,
+					"lac": 10,
+					"prairie": 0,
+					"marais": 0,
+					"mine": 0,
+					"plus-grand": 8,
+					"couronnes": 9
+				}
+			},
+			"B": {
+				"0": {
+					"ble": 0,
+					"foret": 18,
+					"lac": 0,
+					"prairie": 12,
+					"marais": 0,
+					"mine": 0,
+					"plus-grand": 8,
+					"couronnes": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ble": 20,
+					"foret": 0,
+					"lac": 10,
+					"prairie": 0,
+					"marais": 0,
+					"mine": 0,
+					"plus-grand": 8,
+					"couronnes": 6
+				}
+			},
+			"B": {
+				"0": {
+					"ble": 0,
+					"foret": 18,
+					"lac": 0,
+					"prairie": 12,
+					"marais": 0,
+					"mine": 0,
+					"plus-grand": 8,
+					"couronnes": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Champ, ChampCompteur, Participant, Partie, Valeur } from '#lib/moteur/types.ts';
-	import { champsDe, type ResultatCase } from '#lib/moteur/calcul.ts';
+	import { calculVisible, champsDe, type ResultatCase } from '#lib/moteur/calcul.ts';
 	import { lireSaisie, nomManche, nouvelId } from '#lib/moteur/partie.ts';
 	import { avisLimites, ecrireNombre } from '#lib/moteur/textes.ts';
 	import { champPresente, presentationDe } from '#lib/presentation.ts';
@@ -62,7 +62,7 @@
 
 	const calculs = $derived(
 		(partie.feuille.calculs ?? []).filter(
-			(c) => (c.portee ?? 'manche') === (manche === 'F' ? 'partie' : 'manche')
+			(c) => calculVisible(c) && (c.portee ?? 'manche') === (manche === 'F' ? 'partie' : 'manche')
 		)
 	);
 	const de = $derived(`de ${participant.nom}`);

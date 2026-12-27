@@ -1,0 +1,137 @@
+[
+	{
+		"nom": "livret page 10 (62 points), adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"montagnes": 1,
+					"naishi": 8,
+					"conseillers": 7,
+					"fortins": 2,
+					"sentinelles": 7,
+					"torii": 0,
+					"moines": 0,
+					"rizieres": 20,
+					"etendards": 1,
+					"cavaliers": 0,
+					"ronins": 0,
+					"types": 6
+				}
+			},
+			"B": {
+				"0": {
+					"montagnes": 2,
+					"naishi": 0,
+					"conseillers": 4,
+					"fortins": 1,
+					"sentinelles": 0,
+					"torii": 3,
+					"moines": 11,
+					"rizieres": 0,
+					"etendards": 0,
+					"cavaliers": 3,
+					"ronins": 0,
+					"types": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : dix types avec un ronin, contre huit types et un ninja qui copie le ronin",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"montagnes": 0,
+					"naishi": 12,
+					"conseillers": 8,
+					"fortins": 1,
+					"sentinelles": 7,
+					"torii": 1,
+					"moines": 5,
+					"rizieres": 0,
+					"etendards": 1,
+					"cavaliers": 13,
+					"ronins": 1,
+					"types": 10
+				}
+			},
+			"B": {
+				"0": {
+					"montagnes": 1,
+					"naishi": 12,
+					"conseillers": 2,
+					"fortins": 1,
+					"sentinelles": 3,
+					"torii": 1,
+					"moines": 5,
+					"rizieres": 0,
+					"etendards": 1,
+					"cavaliers": 0,
+					"ronins": 2,
+					"types": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 94,
+			"B": 47
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux couleurs, le blanc de la montagne compris",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"montagnes": 1,
+					"naishi": 0,
+					"conseillers": 4,
+					"fortins": 0,
+					"sentinelles": 0,
+					"torii": 2,
+					"moines": 12,
+					"rizieres": 10,
+					"etendards": 0,
+					"cavaliers": 3,
+					"ronins": 0,
+					"types": 5
+				}
+			},
+			"B": {
+				"0": {
+					"montagnes": 0,
+					"naishi": 8,
+					"conseillers": 0,
+					"fortins": 2,
+					"sentinelles": 6,
+					"torii": 2,
+					"moines": 0,
+					"rizieres": 0,
+					"etendards": 2,
+					"cavaliers": 0,
+					"ronins": 0,
+					"types": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

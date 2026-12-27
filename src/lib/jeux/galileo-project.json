@@ -1,0 +1,124 @@
+{
+	"format": 1,
+	"id": "galileo-project",
+	"version": 1,
+	"nom": "Galileo Project",
+	"motsCles": [
+		"jupiter",
+		"espace",
+		"robots",
+		"satellites",
+		"io",
+		"europe",
+		"ganymède",
+		"callisto",
+		"ganymede",
+		"sorry we are french",
+		"hesling",
+		"moteur"
+	],
+	"symbole": "robot",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Plus d'Influence restante",
+			"valeur": "influence",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "io",
+			"libelle": "Io",
+			"aide": "Points indiqués par votre marqueur Aménagement sur Io",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "europe",
+			"libelle": "Europe",
+			"aide": "Points indiqués par votre marqueur Aménagement sur Europe",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "ganymede",
+			"libelle": "Ganymède",
+			"aide": "Points indiqués par votre marqueur Aménagement sur Ganymède",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "callisto",
+			"libelle": "Callisto",
+			"aide": "Votre type de Robot le plus nombreux : 1, 2, 3 ou 4 points par Robot de ce type, selon la case de votre marqueur",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "personnages",
+			"libelle": "Personnages",
+			"aide": "Points des Personnages glissés sous votre plateau. Payez d'abord 1 Mégacrédit pour chacun, sinon défaussez-le",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "technologies",
+			"libelle": "Technologies",
+			"aide": "Points de vos Technologies développées",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs",
+			"aide": "Points des Objectifs que vous avez validés",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "influence",
+			"libelle": "Influence restante",
+			"aide": "Case de votre marqueur d'Influence. Ne rapporte rien, sert seulement en cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"score": {
+		"somme": [
+			"io",
+			"europe",
+			"ganymede",
+			"callisto",
+			"personnages",
+			"technologies",
+			"objectifs"
+		]
+	},
+	"source": {
+		"titre": "Règle Galileo Project, Sorry We Are French, livret français",
+		"url": "https://cdn.1j1ju.com/medias/21/c2/1c-galileo-project-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte, égalités et exemple page 10, carnet de score page 11, points de Callisto page 13. Copie du livret hébergée par 1jour-1jeu. Les maximums de saisie sont choisis larges, sauf l'Influence, le livret n'en donne pas."
+	},
+	"remarques": [
+		"Avant de compter, payez 1 Mégacrédit par Personnage glissé sous votre plateau. Défaussez ceux que vous ne pouvez pas payer.",
+		"Égalité : le plus d'Influence restante l'emporte. Si l'égalité persiste, la victoire est partagée."
+	]
+}

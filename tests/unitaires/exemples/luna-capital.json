@@ -1,0 +1,247 @@
+[
+	{
+		"nom": "livret page 11 (Astro Burger), avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Astro Burger": {
+				"0": {
+					"oxygene": 9,
+					"hydrogene": 5,
+					"eau": 4,
+					"serres": 4,
+					"fruits": 1,
+					"meteorites": 0,
+					"bureaux": 4,
+					"constructions": 28,
+					"cartes": 1,
+					"concessions": 6
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"oxygene": 3,
+					"hydrogene": 3,
+					"eau": 2,
+					"serres": 2,
+					"fruits": 0,
+					"meteorites": 2,
+					"bureaux": 1,
+					"constructions": 10,
+					"cartes": 0,
+					"concessions": 8
+				}
+			}
+		},
+		"totaux": {
+			"Astro Burger": 120,
+			"Adversaire inventé": 48
+		},
+		"gagnants": [
+			"Astro Burger"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, égalité aux météorites (6 points chacune) et au total",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"oxygene": 1,
+					"hydrogene": 2,
+					"eau": 3,
+					"serres": 4,
+					"fruits": 2,
+					"meteorites": 3,
+					"bureaux": 1,
+					"constructions": 5,
+					"cartes": 0,
+					"concessions": 0,
+					"echafaudages": 4
+				}
+			},
+			"B": {
+				"0": {
+					"oxygene": 4,
+					"hydrogene": 3,
+					"eau": 2,
+					"serres": 1,
+					"fruits": 2,
+					"meteorites": 3,
+					"bureaux": 1,
+					"constructions": 5,
+					"cartes": 0,
+					"concessions": 0,
+					"echafaudages": 2
+				}
+			},
+			"C": {
+				"0": {
+					"oxygene": 12,
+					"hydrogene": 10,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 3,
+					"meteorites": 1,
+					"bureaux": 0,
+					"constructions": 0,
+					"cartes": 0,
+					"concessions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 45,
+			"B": 45,
+			"C": 102
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes, deuxième place partagée aux météorites",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"oxygene": 0,
+					"hydrogene": 0,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 0,
+					"meteorites": 5,
+					"bureaux": 0,
+					"constructions": 0,
+					"cartes": 0,
+					"concessions": 0,
+					"echafaudages": 6
+				}
+			},
+			"B": {
+				"0": {
+					"oxygene": 0,
+					"hydrogene": 0,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 0,
+					"meteorites": 3,
+					"bureaux": 0,
+					"constructions": 7,
+					"cartes": 0,
+					"concessions": 0,
+					"echafaudages": 5
+				}
+			},
+			"C": {
+				"0": {
+					"oxygene": 0,
+					"hydrogene": 0,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 0,
+					"meteorites": 3,
+					"bureaux": 1,
+					"constructions": 0,
+					"cartes": 1,
+					"concessions": 0
+				}
+			},
+			"D": {
+				"0": {
+					"oxygene": 6,
+					"hydrogene": 7,
+					"eau": 8,
+					"serres": 9,
+					"fruits": 0,
+					"meteorites": 1,
+					"bureaux": 0,
+					"constructions": 0,
+					"cartes": 0,
+					"concessions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 10,
+			"C": 8,
+			"D": 110
+		},
+		"gagnants": [
+			"D"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes, quatre rangs de météorites distincts, victoire aux échafaudages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"oxygene": 0,
+					"hydrogene": 0,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 0,
+					"meteorites": 5,
+					"bureaux": 0,
+					"constructions": 0,
+					"cartes": 0,
+					"concessions": 0,
+					"echafaudages": 6
+				}
+			},
+			"B": {
+				"0": {
+					"oxygene": 0,
+					"hydrogene": 0,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 0,
+					"meteorites": 4,
+					"bureaux": 0,
+					"constructions": 5,
+					"cartes": 0,
+					"concessions": 0,
+					"echafaudages": 3
+				}
+			},
+			"C": {
+				"0": {
+					"oxygene": 0,
+					"hydrogene": 0,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 0,
+					"meteorites": 3,
+					"bureaux": 0,
+					"constructions": 0,
+					"cartes": 0,
+					"concessions": 0
+				}
+			},
+			"D": {
+				"0": {
+					"oxygene": 0,
+					"hydrogene": 0,
+					"eau": 0,
+					"serres": 0,
+					"fruits": 0,
+					"meteorites": 2,
+					"bureaux": 0,
+					"constructions": 0,
+					"cartes": 0,
+					"concessions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 10,
+			"C": 2,
+			"D": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

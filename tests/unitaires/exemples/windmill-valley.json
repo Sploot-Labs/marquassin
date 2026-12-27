@@ -1,0 +1,230 @@
+[
+	{
+		"nom": "inventé : partie complète, sans les cases de départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"contrats": 24,
+					"moulins": 15,
+					"rangee1": 8,
+					"rangee2": 5,
+					"rangee3": 0,
+					"rangee4": 3,
+					"colonne1": 1,
+					"colonne2": 2,
+					"colonne3": -4,
+					"colonne4": 4,
+					"colonne5": 0,
+					"colonne6": -2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"contrats": 18,
+					"moulins": 8,
+					"rangee1": 0,
+					"rangee2": 5,
+					"rangee3": 3,
+					"rangee4": 0,
+					"colonne1": -5,
+					"colonne2": 2,
+					"colonne3": 0,
+					"colonne4": -4,
+					"colonne5": 0,
+					"colonne6": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 118,
+			"B": 97
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux tulipes plantées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"contrats": 10,
+					"moulins": 4,
+					"rangee1": 0,
+					"rangee2": 5,
+					"rangee3": 0,
+					"rangee4": 0,
+					"colonne1": 1,
+					"colonne2": 0,
+					"colonne3": 0,
+					"colonne4": 0,
+					"colonne5": 0,
+					"colonne6": 0,
+					"plantees": 15,
+					"reserve": 3,
+					"batis": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 63,
+					"contrats": 12,
+					"moulins": 0,
+					"rangee1": 8,
+					"rangee2": 0,
+					"rangee3": 0,
+					"rangee4": 0,
+					"colonne1": -5,
+					"colonne2": 2,
+					"colonne3": 0,
+					"colonne4": 0,
+					"colonne5": 0,
+					"colonne6": 0,
+					"plantees": 17,
+					"reserve": 0,
+					"batis": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 50,
+					"contrats": 0,
+					"moulins": 0,
+					"rangee1": 0,
+					"rangee2": 0,
+					"rangee3": 0,
+					"rangee4": 0,
+					"colonne1": 0,
+					"colonne2": 0,
+					"colonne3": 0,
+					"colonne4": 0,
+					"colonne5": 0,
+					"colonne6": 0,
+					"plantees": 6,
+					"reserve": 7,
+					"batis": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80,
+			"C": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux moulins construits",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 55,
+					"contrats": 9,
+					"moulins": 3,
+					"rangee1": 0,
+					"rangee2": 0,
+					"rangee3": 0,
+					"rangee4": 0,
+					"colonne1": -5,
+					"colonne2": 0,
+					"colonne3": 0,
+					"colonne4": 0,
+					"colonne5": 0,
+					"colonne6": 0,
+					"plantees": 9,
+					"reserve": 2,
+					"batis": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"contrats": 12,
+					"moulins": 0,
+					"rangee1": 0,
+					"rangee2": 0,
+					"rangee3": 0,
+					"rangee4": 0,
+					"colonne1": 0,
+					"colonne2": 0,
+					"colonne3": 0,
+					"colonne4": 0,
+					"colonne5": 0,
+					"colonne6": 0,
+					"plantees": 9,
+					"reserve": 2,
+					"batis": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 62
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 48,
+					"contrats": 6,
+					"moulins": 0,
+					"rangee1": 0,
+					"rangee2": 0,
+					"rangee3": 0,
+					"rangee4": 0,
+					"colonne1": 0,
+					"colonne2": 0,
+					"colonne3": 0,
+					"colonne4": 0,
+					"colonne5": 0,
+					"colonne6": 0,
+					"plantees": 8,
+					"reserve": 1,
+					"batis": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"contrats": 4,
+					"moulins": 0,
+					"rangee1": 0,
+					"rangee2": 0,
+					"rangee3": 0,
+					"rangee4": 0,
+					"colonne1": 0,
+					"colonne2": 0,
+					"colonne3": 0,
+					"colonne4": 0,
+					"colonne5": 0,
+					"colonne6": 0,
+					"plantees": 8,
+					"reserve": 1,
+					"batis": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 54,
+			"B": 54
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

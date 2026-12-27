@@ -1,0 +1,383 @@
+{
+	"format": 1,
+	"id": "looot",
+	"version": 1,
+	"nom": "Looot",
+	"motsCles": [
+		"vikings",
+		"fjord",
+		"drakkars",
+		"gigamic",
+		"jarl"
+	],
+	"symbole": "epee",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Trophée le plus puissant",
+			"valeur": {
+				"siVide": [
+					"trophee",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "chateaux",
+			"libelle": "Châteaux",
+			"unite": "un château",
+			"aide": "Valeur de départ : 4 points pièce",
+			"section": "Bâtiments",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "bonus-chateaux",
+			"libelle": "Bonus château",
+			"unite": "un bonus château",
+			"aide": "Somme des bonus de ce type sur vos drakkars validés",
+			"section": "Bâtiments",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 13
+		},
+		{
+			"id": "tours",
+			"libelle": "Tours",
+			"unite": "une tour",
+			"aide": "Valeur de départ : 2 points pièce",
+			"section": "Bâtiments",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "bonus-tours",
+			"libelle": "Bonus tour",
+			"unite": "un bonus tour",
+			"aide": "Somme des bonus de ce type sur vos drakkars validés",
+			"section": "Bâtiments",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "maisons",
+			"libelle": "Maisons",
+			"unite": "une maison",
+			"aide": "Valeur de départ : 1 point pièce",
+			"section": "Bâtiments",
+			"type": "compteur",
+			"min": 0,
+			"max": 18
+		},
+		{
+			"id": "bonus-maisons",
+			"libelle": "Bonus maison",
+			"unite": "un bonus maison",
+			"aide": "Somme des bonus de ce type sur vos drakkars validés",
+			"section": "Bâtiments",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "or",
+			"libelle": "Or",
+			"unite": "un or",
+			"aide": "Valeur de départ : 2 points pièce",
+			"section": "Ressources",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "bonus-or",
+			"libelle": "Bonus or",
+			"unite": "un bonus or",
+			"aide": "Somme des bonus de ce type sur vos drakkars validés",
+			"section": "Ressources",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "moutons",
+			"libelle": "Moutons",
+			"unite": "un mouton",
+			"aide": "Valeur de départ : 1 point pièce",
+			"section": "Ressources",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "bonus-moutons",
+			"libelle": "Bonus mouton",
+			"unite": "un bonus mouton",
+			"aide": "Somme des bonus de ce type sur vos drakkars validés",
+			"section": "Ressources",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "bois",
+			"libelle": "Bois",
+			"unite": "un bois",
+			"aide": "Valeur de départ : 1 point pièce",
+			"section": "Ressources",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "bonus-bois",
+			"libelle": "Bonus bois",
+			"unite": "un bonus bois",
+			"aide": "Somme des bonus de ce type sur vos drakkars validés",
+			"section": "Ressources",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "port",
+			"libelle": "Port maritime terminé",
+			"section": "Chantiers",
+			"facultatif": true,
+			"type": "case",
+			"points": 5
+		},
+		{
+			"id": "autel",
+			"libelle": "Autel des divinités terminé",
+			"section": "Chantiers",
+			"facultatif": true,
+			"type": "case",
+			"points": 7
+		},
+		{
+			"id": "palais",
+			"libelle": "Palais du Jarl terminé",
+			"section": "Chantiers",
+			"facultatif": true,
+			"type": "case",
+			"points": 9
+		},
+		{
+			"id": "trophee",
+			"libelle": "Trophée",
+			"aide": "Un seul par personne, et chaque trophée est unique",
+			"section": "Trophée et drakkars",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucun"
+				},
+				{
+					"valeur": 3,
+					"libelle": "2 haches : 3 points"
+				},
+				{
+					"valeur": 6,
+					"libelle": "3 haches : 6 points"
+				},
+				{
+					"valeur": 10,
+					"libelle": "4 haches : 10 points"
+				},
+				{
+					"valeur": 15,
+					"libelle": "5 haches : 15 points"
+				},
+				{
+					"valeur": 21,
+					"libelle": "6 haches : 21 points"
+				}
+			]
+		},
+		{
+			"id": "drakkars-rates",
+			"libelle": "Drakkars non validés",
+			"unite": "un drakkar non validé",
+			"aide": "Chacun fait perdre 5 points",
+			"section": "Trophée et drakkars",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-chateaux",
+			"libelle": "Points : châteaux",
+			"valeur": {
+				"produit": [
+					"chateaux",
+					{
+						"somme": [
+							4,
+							{
+								"siVide": [
+									"bonus-chateaux",
+									0
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-tours",
+			"libelle": "Points : tours",
+			"valeur": {
+				"produit": [
+					"tours",
+					{
+						"somme": [
+							2,
+							{
+								"siVide": [
+									"bonus-tours",
+									0
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-maisons",
+			"libelle": "Points : maisons",
+			"valeur": {
+				"produit": [
+					"maisons",
+					{
+						"somme": [
+							1,
+							{
+								"siVide": [
+									"bonus-maisons",
+									0
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-or",
+			"libelle": "Points : or",
+			"valeur": {
+				"produit": [
+					"or",
+					{
+						"somme": [
+							2,
+							{
+								"siVide": [
+									"bonus-or",
+									0
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-moutons",
+			"libelle": "Points : moutons",
+			"valeur": {
+				"produit": [
+					"moutons",
+					{
+						"somme": [
+							1,
+							{
+								"siVide": [
+									"bonus-moutons",
+									0
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-bois",
+			"libelle": "Points : bois",
+			"valeur": {
+				"produit": [
+					"bois",
+					{
+						"somme": [
+							1,
+							{
+								"siVide": [
+									"bonus-bois",
+									0
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-chateaux",
+			"points-tours",
+			"points-maisons",
+			"points-or",
+			"points-moutons",
+			"points-bois",
+			"port",
+			"autel",
+			"palais",
+			"trophee",
+			{
+				"produit": [
+					-5,
+					"drakkars-rates"
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Règle du jeu Looot, Gigamic, 2023",
+		"url": "https://www.play-in.com/pdf/rules_games/looot_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français de l'éditeur, copie hébergée par une boutique. Le livret ne donne pas de maximum pour l'or, les moutons et le bois : la limite de 40 est une marge."
+	},
+	"remarques": [
+		"Les haches ne rapportent rien par elles-mêmes : elles servent à prendre un trophée.",
+		"Égalité : le trophée le plus puissant l'emporte, sinon la victoire est partagée."
+	]
+}
