@@ -1,0 +1,237 @@
+{
+	"format": 1,
+	"id": "les-voyages-de-marco-polo",
+	"version": 1,
+	"nom": "Les Voyages de Marco Polo",
+	"motsCles": [
+		"the voyages of marco polo",
+		"auf den spuren von marco polo",
+		"marco polo",
+		"filosofia",
+		"hans im glück",
+		"z-man",
+		"tascini",
+		"luciani",
+		"route de la soie",
+		"dés",
+		"chameaux"
+	],
+	"symbole": "boussole",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Chameaux restants",
+			"valeur": "chameaux",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final. Les points des 8e, 9e et 11e comptoirs y sont déjà",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Cartes Objectif réussies",
+			"aide": "Total des points des cartes dont vous occupez les deux destinations, 0 sinon",
+			"section": "Cartes Objectif",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "destinations",
+			"libelle": "Destinations différentes occupées",
+			"unite": "une destination",
+			"aide": "Sur vos deux cartes, réussies ou non : 1, 3, 6 ou 10 points. Une ville présente deux fois compte une fois",
+			"section": "Cartes Objectif",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Nombre de pièces : 1 point par lot de 10",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "beijing",
+			"libelle": "Comptoir à Beijing",
+			"aide": "Points de la case où se trouve votre comptoir",
+			"section": "Décompte final",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucun"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 7,
+					"libelle": "7"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				}
+			]
+		},
+		{
+			"id": "marchandises",
+			"libelle": "Marchandises restantes",
+			"unite": "une marchandise",
+			"aide": "Or, soie et poivre : 1 point par lot de 2, seulement avec un comptoir à Beijing. Pas les chameaux",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "contrats",
+			"libelle": "Contrats remplis",
+			"unite": "un contrat",
+			"aide": "7 points pour le plus grand nombre, même à égalité",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "chameaux",
+			"libelle": "Chameaux restants",
+			"aide": "Le plus grand nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-destinations",
+			"libelle": "Points des destinations",
+			"valeur": {
+				"table": {
+					"valeur": "destinations",
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10
+					]
+				}
+			}
+		},
+		{
+			"id": "points-pieces",
+			"libelle": "Points des pièces",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					10
+				]
+			}
+		},
+		{
+			"id": "points-marchandises",
+			"libelle": "Points des marchandises",
+			"valeur": {
+				"si": {
+					"compare": [
+						"beijing",
+						">",
+						0
+					]
+				},
+				"alors": {
+					"quotient": [
+						"marchandises",
+						2
+					]
+				},
+				"sinon": {
+					"produit": [
+						0,
+						"marchandises"
+					]
+				}
+			}
+		},
+		{
+			"id": "points-contrats",
+			"libelle": "Points des contrats",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"contrats",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"contrats",
+								">=",
+								{
+									"autres": {
+										"operation": "max",
+										"valeur": "contrats"
+									}
+								}
+							]
+						}
+					]
+				},
+				"alors": 7,
+				"sinon": 0
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"objectifs",
+			"points-destinations",
+			"points-pieces",
+			"beijing",
+			"points-marchandises",
+			"points-contrats"
+		]
+	},
+	"source": {
+		"titre": "Règle Les Voyages de Marco Polo, Filosofia, première édition (2015)",
+		"url": "https://cdn.1j1ju.com/medias/ca/9c/c9-les-voyages-de-marco-polo-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 14, cartes Objectif pages 2 et 3 du supplément. Le livret chiffre les cartes Objectif, mais aucun décompte complet. Les extensions ne sont pas couvertes."
+	},
+	"remarques": [
+		"Les points gagnés pendant la partie sont déjà sur la piste de score : relevez-la avant le décompte final.",
+		"Si l'égalité persiste après les chameaux, la victoire est partagée."
+	]
+}

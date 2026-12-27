@@ -5417,5 +5417,415 @@
 				"teinte": "turquoise"
 			}
 		}
+	},
+	"les-voyages-de-marco-polo": {
+		"titre": "Qui revient de Chine en gloire ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"objectifs": {
+				"icone": "carte",
+				"teinte": "orange"
+			},
+			"destinations": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"beijing": {
+				"icone": "temple",
+				"teinte": "rouge"
+			},
+			"marchandises": {
+				"icone": "epice",
+				"teinte": "violet"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"chameaux": {
+				"icone": "patte",
+				"teinte": "orange"
+			}
+		}
+	},
+	"underwater-cities": {
+		"titre": "Quelle nation règne sous la mer ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"metropole": {
+				"icone": "immeuble",
+				"teinte": "brun"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"cites-0": {
+				"icone": "rond",
+				"teinte": "gris"
+			},
+			"cites-1": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"cites-2": {
+				"icone": "maison",
+				"teinte": "turquoise"
+			},
+			"cites-3": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"biomateriaux": {
+				"icone": "adn",
+				"teinte": "rose"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "orange"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"keyflower": {
+		"titre": "Quel village a le mieux grandi ?",
+		"champs": {
+			"village": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"depots": {
+				"icone": "tonneau",
+				"teinte": "orange"
+			},
+			"tour": {
+				"icone": "hexagone",
+				"teinte": "violet"
+			},
+			"hiver": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"bateau": {
+				"icone": "ancre",
+				"teinte": "turquoise"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"targui": {
+		"titre": "Quelle tribu règne sur le désert ?",
+		"champs": {
+			"jetons": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"avantages": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"identiques": {
+				"icone": "carre",
+				"teinte": "vert"
+			},
+			"differentes": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"marchandises": {
+				"icone": "epice",
+				"teinte": "orange"
+			}
+		}
+	},
+	"arboretum": {
+		"titre": "Quel arborétum charme les promeneurs ?",
+		"champs": {
+			"cassia": {
+				"icone": "arbre",
+				"teinte": "jaune"
+			},
+			"cornouiller": {
+				"icone": "arbre",
+				"teinte": "blanc"
+			},
+			"jacaranda": {
+				"icone": "arbre",
+				"teinte": "violet"
+			},
+			"olivier": {
+				"icone": "arbre",
+				"teinte": "gris"
+			},
+			"lilas": {
+				"icone": "arbre",
+				"teinte": "bleu"
+			},
+			"magnolia": {
+				"icone": "arbre",
+				"teinte": "rose"
+			},
+			"erable": {
+				"icone": "arbre",
+				"teinte": "rouge"
+			},
+			"flamboyant": {
+				"icone": "arbre",
+				"teinte": "orange"
+			},
+			"chene": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"saule": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"couleurs": {
+				"icone": "feuille",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"dorfromantik": {
+		"titre": "Quel paysage avez-vous composé ?",
+		"champs": {
+			"obj-foret": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"obj-champ": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"obj-village": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"obj-voie": {
+				"icone": "rails",
+				"teinte": "brun"
+			},
+			"obj-riviere": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"drapeau-vert": {
+				"icone": "drapeau",
+				"teinte": "vert"
+			},
+			"drapeau-jaune": {
+				"icone": "drapeau",
+				"teinte": "jaune"
+			},
+			"drapeau-rouge": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"voie": {
+				"icone": "train",
+				"teinte": "brun"
+			},
+			"riviere": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"deverrouille": {
+				"icone": "cle",
+				"teinte": "violet"
+			}
+		}
+	},
+	"grand-austria-hotel": {
+		"titre": "Qui tient le plus bel hôtel de Vienne ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"personnel": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"couronnes": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"plats": {
+				"icone": "cocktail",
+				"teinte": "rouge"
+			},
+			"hotes": {
+				"icone": "fauteuil",
+				"teinte": "brun"
+			},
+			"rangee-1": {
+				"icone": "cle",
+				"teinte": "jaune"
+			},
+			"rangee-2": {
+				"icone": "cle",
+				"teinte": "orange"
+			},
+			"rangee-3": {
+				"icone": "cle",
+				"teinte": "rouge"
+			},
+			"rangee-4": {
+				"icone": "cle",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"trajan": {
+		"titre": "Qui gagne la faveur de l'empereur ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"ouvriers": {
+				"icone": "pelle",
+				"teinte": "orange"
+			},
+			"legionnaires": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"sets-3": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"sets-4": {
+				"icone": "immeuble",
+				"teinte": "brun"
+			},
+			"bonus": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"senat": {
+				"icone": "colonne",
+				"teinte": "violet"
+			}
+		}
+	},
+	"alchimistes": {
+		"titre": "Qui percera les secrets de l'alchimie ?",
+		"champs": {
+			"reputation": {
+				"icone": "pouce",
+				"teinte": "vert"
+			},
+			"miroir": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			},
+			"artefacts": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"subventions": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"faveurs": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"argent": {
+				"icone": "etoile",
+				"teinte": "gris"
+			},
+			"faux": {
+				"icone": "croix",
+				"teinte": "rouge"
+			},
+			"idole": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"or": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"maracaibo": {
+		"titre": "Qui régnera sur les Caraïbes ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"projets": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"revenu-points": {
+				"icone": "medaille",
+				"teinte": "vert"
+			},
+			"revenu-doublons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"influence-france": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"multiplicateur-france": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"influence-espagne": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"multiplicateur-espagne": {
+				"icone": "cube",
+				"teinte": "rouge"
+			},
+			"influence-angleterre": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			},
+			"multiplicateur-angleterre": {
+				"icone": "cube",
+				"teinte": "gris"
+			}
+		}
 	}
 }

@@ -1,0 +1,141 @@
+[
+	{
+		"nom": "exemple du livret, page 11 (A), face à un adversaire inventé (B) en tête des trois nations",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"projets": 34,
+					"revenu-points": 9,
+					"revenu-doublons": 4,
+					"influence-france": 4,
+					"influence-espagne": 6,
+					"influence-angleterre": 1,
+					"multiplicateur-france": 6,
+					"multiplicateur-espagne": 5,
+					"multiplicateur-angleterre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"projets": 20,
+					"revenu-points": 5,
+					"revenu-doublons": 0,
+					"influence-france": 5,
+					"influence-espagne": 7,
+					"influence-angleterre": 2,
+					"multiplicateur-france": 6,
+					"multiplicateur-espagne": 5,
+					"multiplicateur-angleterre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 76,
+			"B": 73
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité en tête d'une nation, nation restée à 0, rang maximal",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 110,
+					"projets": 40,
+					"revenu-points": 12,
+					"revenu-doublons": 3,
+					"influence-france": 3,
+					"influence-espagne": 0,
+					"influence-angleterre": 12,
+					"multiplicateur-france": 3,
+					"multiplicateur-espagne": 0,
+					"multiplicateur-angleterre": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 95,
+					"projets": 52,
+					"revenu-points": 20,
+					"revenu-doublons": 6,
+					"influence-france": 3,
+					"influence-espagne": 0,
+					"influence-angleterre": 10,
+					"multiplicateur-france": 3,
+					"multiplicateur-espagne": 0,
+					"multiplicateur-angleterre": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 130,
+					"projets": 30,
+					"revenu-points": 8,
+					"revenu-doublons": 0,
+					"influence-france": 2,
+					"influence-espagne": 0,
+					"influence-angleterre": 9,
+					"multiplicateur-france": 3,
+					"multiplicateur-espagne": 0,
+					"multiplicateur-angleterre": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 231,
+			"B": 227,
+			"C": 207
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité au total, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"projets": 20,
+					"revenu-points": 5,
+					"revenu-doublons": 0,
+					"influence-france": 1,
+					"influence-espagne": 0,
+					"influence-angleterre": 0,
+					"multiplicateur-france": 2,
+					"multiplicateur-espagne": 2,
+					"multiplicateur-angleterre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"projets": 20,
+					"revenu-points": 5,
+					"revenu-doublons": 0,
+					"influence-france": 0,
+					"influence-espagne": 1,
+					"influence-angleterre": 0,
+					"multiplicateur-france": 2,
+					"multiplicateur-espagne": 2,
+					"multiplicateur-angleterre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 90
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

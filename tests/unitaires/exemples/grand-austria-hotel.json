@@ -1,0 +1,133 @@
+[
+	{
+		"nom": "inventé : décompte complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 98,
+					"personnel": 12,
+					"rangee-1": 4,
+					"rangee-2": 3,
+					"rangee-3": 2,
+					"rangee-4": 1,
+					"couronnes": 5,
+					"plats": 3,
+					"hotes": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 110,
+					"personnel": 0,
+					"rangee-1": 5,
+					"rangee-2": 2,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"couronnes": 2,
+					"plats": 0,
+					"hotes": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 85,
+					"personnel": 27,
+					"rangee-1": 3,
+					"rangee-2": 3,
+					"rangee-3": 3,
+					"rangee-4": 2,
+					"couronnes": 0,
+					"plats": 4,
+					"hotes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 133,
+			"B": 106,
+			"C": 142
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux plats, boissons et couronnes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"personnel": 0,
+					"rangee-1": 3,
+					"rangee-2": 0,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"couronnes": 2,
+					"plats": 1,
+					"hotes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 79,
+					"personnel": 0,
+					"rangee-1": 2,
+					"rangee-2": 0,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"couronnes": 1,
+					"plats": 4,
+					"hotes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 86,
+			"B": 86
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : hôtel complet contre hôtel vide avec trois hôtes au Café",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 150,
+					"personnel": 0,
+					"rangee-1": 5,
+					"rangee-2": 5,
+					"rangee-3": 5,
+					"rangee-4": 5,
+					"couronnes": 20,
+					"plats": 0,
+					"hotes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 4,
+					"personnel": 0,
+					"rangee-1": 0,
+					"rangee-2": 0,
+					"rangee-3": 0,
+					"rangee-4": 0,
+					"couronnes": 0,
+					"plats": 0,
+					"hotes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 220,
+			"B": -11
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

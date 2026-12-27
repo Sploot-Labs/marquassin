@@ -229,6 +229,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "alchimistes",
+		"nom": "Alchimistes",
+		"symbole": "pot",
+		"ambiance": "salon",
+		"motsCles": [
+			"alchemists",
+			"iello",
+			"czech games edition",
+			"cge",
+			"kotry",
+			"potions",
+			"théories",
+			"déduction",
+			"ingrédients"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "andor",
 		"nom": "Andor",
 		"symbole": "tour",
@@ -249,6 +273,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "arboretum",
+		"nom": "Arboretum",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"arbre",
+			"jardin",
+			"sentier",
+			"cartes",
+			"dan cassar",
+			"filosofia",
+			"renegade",
+			"z-man"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "architectes-du-royaume-de-l-ouest",
@@ -1006,6 +1053,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "dorfromantik",
+		"nom": "Dorfromantik",
+		"symbole": "maison",
+		"ambiance": "prairie",
+		"motsCles": [
+			"dorf romantik",
+			"le jeu de société",
+			"le jeu de plateau",
+			"coopératif",
+			"tuiles",
+			"campagne",
+			"gigamic",
+			"pegasus",
+			"palm",
+			"zach"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "cooperatif",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "draftosaurus",
 		"nom": "Draftosaurus",
 		"symbole": "dino",
@@ -1462,6 +1534,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "grand-austria-hotel",
+		"nom": "Grand Austria Hotel",
+		"symbole": "cle",
+		"ambiance": "salon",
+		"motsCles": [
+			"gran hotel austria",
+			"lookout",
+			"mayfair",
+			"luciani",
+			"gigli",
+			"vienne",
+			"hôtel",
+			"dés",
+			"empereur"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "great-western-trail",
 		"nom": "Great Western Trail (première édition)",
 		"symbole": "boeuf",
@@ -1696,6 +1792,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "keyflower",
+		"nom": "Keyflower",
+		"symbole": "maison",
+		"ambiance": "prairie",
+		"motsCles": [
+			"key flower",
+			"breese",
+			"bleasdale",
+			"r&d games",
+			"huch",
+			"hutter",
+			"gigamic",
+			"village",
+			"enchères",
+			"ouvriers",
+			"saisons",
+			"bateau"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2124,6 +2247,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "les-voyages-de-marco-polo",
+		"nom": "Les Voyages de Marco Polo",
+		"symbole": "boussole",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"the voyages of marco polo",
+			"auf den spuren von marco polo",
+			"marco polo",
+			"filosofia",
+			"hans im glück",
+			"z-man",
+			"tascini",
+			"luciani",
+			"route de la soie",
+			"dés",
+			"chameaux"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "looot",
 		"nom": "Looot",
 		"symbole": "epee",
@@ -2208,6 +2357,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "maracaibo",
+		"nom": "Maracaibo",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"super meeple",
+			"game's up",
+			"pfister",
+			"caraïbes",
+			"navire",
+			"doublons",
+			"explorateur",
+			"influence"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "mito",
@@ -3417,6 +3589,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "targui",
+		"nom": "Targui",
+		"symbole": "soleil",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"targi",
+			"touareg",
+			"desert",
+			"sahara",
+			"caravane",
+			"tribu",
+			"steiger",
+			"iello",
+			"kosmos",
+			"filosofia",
+			"deux joueurs"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "teotihuacan",
 		"nom": "Teotihuacan : la cité des dieux",
 		"symbole": "pyramide",
@@ -3591,6 +3789,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "trajan",
+		"nom": "Trajan",
+		"symbole": "colonne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"feld",
+			"stefan feld",
+			"ammonit",
+			"huch",
+			"renegade",
+			"gigamic",
+			"rome",
+			"sénat",
+			"forum",
+			"arc de trajan",
+			"mancala",
+			"empereur"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "tres-fute",
 		"nom": "Très futé !",
 		"symbole": "de",
@@ -3675,6 +3900,31 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "underwater-cities",
+		"nom": "Underwater Cities",
+		"symbole": "vague",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"cités sous-marines",
+			"villes sous-marines",
+			"suchy",
+			"delicious games",
+			"rio grande games",
+			"intrafin",
+			"mer",
+			"dômes",
+			"tunnels",
+			"réseau"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
