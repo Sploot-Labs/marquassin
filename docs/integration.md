@@ -54,7 +54,7 @@ L'inscription est ouverte à tous ceux qui atteignent le site. Si vous activez l
 
 Pour servir Marquassin sous `https://exemple.fr/scores/`, donnez `SOUS_DOSSIER=/scores` et `ORIGINE=https://exemple.fr`. Votre mandataire doit transmettre le chemin complet, sans retirer `/scores`.
 
-Jusqu'à la version 0.8.0, la sonde de l'image Docker ignore le sous-dossier et déclare le conteneur en panne, et `compose.yaml` ne transmet pas `SOUS_DOSSIER`. Prenez une version plus récente.
+Jusqu'à la version 0.11.0, la sonde de l'image Docker ignore le sous-dossier et déclare le conteneur en panne, et `compose.yaml` ne transmet pas `SOUS_DOSSIER`. Prenez une version plus récente.
 
 ### Sauvegarder et mettre à jour
 
