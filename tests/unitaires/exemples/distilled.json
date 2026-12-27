@@ -1,0 +1,173 @@
+[
+	{
+		"nom": "livret p. 16 : exemples de l'entrepôt (A) et des bouteilles (B), réunis ici, autres cases à 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"entrepot": 13,
+					"saveurs": 1,
+					"ameriques": 0,
+					"asie": 0,
+					"europe": 0,
+					"ameliorations": 0,
+					"objectifs": 0,
+					"argent": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"entrepot": 0,
+					"saveurs": 0,
+					"ameriques": 1,
+					"asie": 1,
+					"europe": 3,
+					"ameliorations": 0,
+					"objectifs": 0,
+					"argent": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 14,
+			"B": 9
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 61,
+					"entrepot": 9,
+					"saveurs": 2,
+					"ameriques": 4,
+					"asie": 0,
+					"europe": 2,
+					"ameliorations": 8,
+					"objectifs": 10,
+					"argent": 13
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"entrepot": 0,
+					"saveurs": 0,
+					"ameriques": 1,
+					"asie": 0,
+					"europe": 7,
+					"ameliorations": 0,
+					"objectifs": 5,
+					"argent": 24
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 55,
+					"entrepot": 22,
+					"saveurs": 3,
+					"ameriques": 2,
+					"asie": 3,
+					"europe": 5,
+					"ameliorations": 4,
+					"objectifs": 0,
+					"argent": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 101,
+			"B": 94,
+			"C": 105
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'argent restant après l'échange",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"entrepot": 0,
+					"saveurs": 0,
+					"ameriques": 0,
+					"asie": 0,
+					"europe": 0,
+					"ameliorations": 0,
+					"objectifs": 0,
+					"argent": 13
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 51,
+					"entrepot": 0,
+					"saveurs": 0,
+					"ameriques": 0,
+					"asie": 0,
+					"europe": 0,
+					"ameliorations": 0,
+					"objectifs": 0,
+					"argent": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 52,
+			"B": 52
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"entrepot": 0,
+					"saveurs": 0,
+					"ameriques": 0,
+					"asie": 0,
+					"europe": 0,
+					"ameliorations": 0,
+					"objectifs": 0,
+					"argent": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 41,
+					"entrepot": 0,
+					"saveurs": 0,
+					"ameriques": 1,
+					"asie": 1,
+					"europe": 0,
+					"ameliorations": 0,
+					"objectifs": 0,
+					"argent": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 41,
+			"B": 41
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

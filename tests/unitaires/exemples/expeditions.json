@@ -1,0 +1,141 @@
+[
+	{
+		"nom": "livret : décompte de Jakub (67 $), adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 11,
+					"quetes": 3,
+					"gloire": 3,
+					"objets": 6,
+					"corruption": 10
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 20,
+					"quetes": 1,
+					"gloire": 2,
+					"objets": 4,
+					"corruption": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 67,
+			"B": 46
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "livret : Jakub sans aucune quête (15 $ de gloire), adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 11,
+					"quetes": 0,
+					"gloire": 3,
+					"objets": 6,
+					"corruption": 10
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 20,
+					"quetes": 2,
+					"gloire": 4,
+					"objets": 0,
+					"corruption": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 52,
+			"B": 54
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par le total des catégories Gloire",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 10,
+					"quetes": 5,
+					"gloire": 4,
+					"objets": 0,
+					"corruption": 3,
+					"categories": 24
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 24,
+					"quetes": 2,
+					"gloire": 2,
+					"objets": 8,
+					"corruption": 4,
+					"categories": 27
+				}
+			},
+			"C": {
+				"0": {
+					"pieces": 0,
+					"quetes": 0,
+					"gloire": 0,
+					"objets": 0,
+					"corruption": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 56,
+			"B": 56,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 12,
+					"quetes": 1,
+					"gloire": 1,
+					"objets": 0,
+					"corruption": 1,
+					"categories": 15
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 5,
+					"quetes": 0,
+					"gloire": 1,
+					"objets": 6,
+					"corruption": 2,
+					"categories": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

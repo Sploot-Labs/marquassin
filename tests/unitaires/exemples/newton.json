@@ -1,0 +1,114 @@
+[
+	{
+		"nom": "livret, page 11 : Alice",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 34,
+					"cartes-maitre": 11,
+					"universites": 4,
+					"bonus": 5,
+					"maitres": 3,
+					"terres": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 84
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : six objectifs, tous plafonnés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"cartes-maitre": 5,
+					"pieces": 20,
+					"potions": 9,
+					"bonus": 8,
+					"universites": 6,
+					"volumes": 4,
+					"actions": 11
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"cartes-maitre": 0,
+					"pieces": 3,
+					"actions": 5,
+					"volumes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 132,
+			"B": 114
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : objectifs sans plafond, tuiles incomplètes et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"cartes-maitre": 12,
+					"terres": 3,
+					"etudiants": 4,
+					"maitres": 4,
+					"tuiles": 11
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 105,
+					"cartes-maitre": 0,
+					"tuiles": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 121,
+			"B": 121
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucun objectif activé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"cartes-maitre": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 28,
+					"cartes-maitre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 31
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

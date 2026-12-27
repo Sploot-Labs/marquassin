@@ -1,0 +1,187 @@
+[
+	{
+		"nom": "composé : chiffres illustrés du livret (influence à trois, diplômes, réserve), réunis en une partie inventée",
+		"manches": 1,
+		"saisies": {
+			"Bleu": {
+				"0": {
+					"piste": 0,
+					"voyages": 0,
+					"grise": 0,
+					"orange": 0,
+					"violette": 7,
+					"verte": 11,
+					"serie-5": 1,
+					"personnages": 0,
+					"gardes": 7,
+					"pieces": 12,
+					"couronnes": 4
+				}
+			},
+			"Noir": {
+				"0": {
+					"piste": 0,
+					"voyages": 0,
+					"grise": 4,
+					"orange": 13,
+					"violette": 0,
+					"verte": 5,
+					"serie-5": 0,
+					"personnages": 0,
+					"gardes": 0,
+					"pieces": 0,
+					"couronnes": 0,
+					"serie-2": 1
+				}
+			},
+			"Rouge": {
+				"0": {
+					"piste": 0,
+					"voyages": 0,
+					"grise": 9,
+					"orange": 6,
+					"violette": 3,
+					"verte": 0,
+					"serie-5": 0,
+					"personnages": 0,
+					"gardes": 0,
+					"pieces": 0,
+					"couronnes": 0
+				}
+			}
+		},
+		"totaux": {
+			"Bleu": 41,
+			"Noir": 24,
+			"Rouge": 18
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet à quatre, piste de score négative",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 64,
+					"voyages": 21,
+					"grise": 14,
+					"orange": 0,
+					"violette": 0,
+					"verte": 9,
+					"serie-5": 1,
+					"personnages": 12,
+					"gardes": 3,
+					"pieces": 5,
+					"couronnes": 1,
+					"serie-3": 1,
+					"serie-1": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 80,
+					"voyages": 9,
+					"grise": 9,
+					"orange": 0,
+					"violette": 0,
+					"verte": 0,
+					"serie-5": 0,
+					"personnages": 5,
+					"gardes": 20,
+					"pieces": 0,
+					"couronnes": 3,
+					"serie-4": 2,
+					"serie-2": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": -2,
+					"voyages": 0,
+					"grise": 5,
+					"orange": 0,
+					"violette": 0,
+					"verte": 0,
+					"serie-5": 0,
+					"personnages": 0,
+					"gardes": 0,
+					"pieces": 1,
+					"couronnes": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 40,
+					"voyages": 16,
+					"grise": 0,
+					"orange": 0,
+					"violette": 0,
+					"verte": 0,
+					"serie-5": 0,
+					"personnages": 0,
+					"gardes": 0,
+					"pieces": 0,
+					"couronnes": 0,
+					"serie-1": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 142,
+			"B": 132,
+			"C": 3,
+			"D": 59
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"voyages": 0,
+					"grise": 0,
+					"orange": 0,
+					"violette": 0,
+					"verte": 0,
+					"serie-5": 0,
+					"personnages": 0,
+					"gardes": 0,
+					"pieces": 4,
+					"couronnes": 0,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 71,
+					"voyages": 0,
+					"grise": 0,
+					"orange": 0,
+					"violette": 0,
+					"verte": 0,
+					"serie-5": 0,
+					"personnages": 0,
+					"gardes": 2,
+					"pieces": 1,
+					"couronnes": 0,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 72,
+			"B": 72
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

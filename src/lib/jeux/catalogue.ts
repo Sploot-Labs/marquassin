@@ -476,6 +476,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "barcelona",
+		"nom": "Barcelona",
+		"symbole": "immeuble",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"barcelone",
+			"pixie games",
+			"board & dice",
+			"dani garcia",
+			"cerdà",
+			"eixample",
+			"sagrada família",
+			"modernisme",
+			"tram"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "barenpark",
 		"nom": "Bärenpark",
 		"symbole": "patte",
@@ -947,6 +971,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "coimbra",
+		"nom": "Coimbra",
+		"symbole": "livreouvert",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"eggertspiele",
+			"plan b games",
+			"brasini",
+			"gigli",
+			"portugal",
+			"université",
+			"dés",
+			"monastères",
+			"pèlerin"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "collect",
 		"nom": "Collect!",
 		"symbole": "couronne",
@@ -1198,6 +1246,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "distilled",
+		"nom": "Distilled",
+		"symbole": "tonneau",
+		"ambiance": "salon",
+		"motsCles": [
+			"matagot",
+			"paverson",
+			"distillerie",
+			"spiritueux",
+			"whisky",
+			"alambic",
+			"dave beck"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1541,6 +1611,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "expeditions",
+		"nom": "Expeditions",
+		"symbole": "boussole",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"expéditions",
+			"scythe",
+			"stonemaier",
+			"stegmaier",
+			"matagot",
+			"sibérie",
+			"mecha",
+			"météorite",
+			"1920"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2162,6 +2256,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "kanban-ev",
+		"nom": "Kanban EV",
+		"symbole": "usine",
+		"ambiance": "metropole",
+		"motsCles": [
+			"kanban",
+			"lacerda",
+			"eagle-gryphon",
+			"philibert",
+			"voiture électrique",
+			"usine",
+			"sandra",
+			"automobile"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "keyflower",
 		"nom": "Keyflower",
 		"symbole": "maison",
@@ -2407,6 +2524,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "lacrimosa",
+		"nom": "Lacrimosa",
+		"symbole": "plume",
+		"ambiance": "salon",
+		"motsCles": [
+			"mozart",
+			"requiem",
+			"iello",
+			"devir",
+			"ascensi",
+			"renalias",
+			"musique",
+			"mécènes",
+			"opus"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "the-white-castle",
@@ -2674,6 +2815,29 @@ export const catalogue: EntreeCatalogue[] = [
 			"route de la soie",
 			"dés",
 			"chameaux"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "lisboa",
+		"nom": "Lisboa",
+		"symbole": "ancre",
+		"ambiance": "salon",
+		"motsCles": [
+			"lisbonne",
+			"lacerda",
+			"vital lacerda",
+			"eagle-gryphon",
+			"o'toole",
+			"perruques",
+			"marquis de pombal",
+			"tremblement de terre"
 		],
 		"joueurs": {
 			"min": 2,
@@ -3020,6 +3184,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "newton",
+		"nom": "Newton",
+		"symbole": "livreouvert",
+		"ambiance": "salon",
+		"motsCles": [
+			"luciani",
+			"mangone",
+			"cranio creations",
+			"pixie games",
+			"science",
+			"savants",
+			"universités",
+			"bibliothèque",
+			"pomme"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "nidavellir",
 		"nom": "Nidavellir",
 		"symbole": "epee",
@@ -3084,6 +3272,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "on-mars",
+		"nom": "On Mars",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"mars",
+			"a mars",
+			"lacerda",
+			"eagle-gryphon",
+			"colonie",
+			"colonisation",
+			"espace",
+			"planète rouge"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -4400,6 +4611,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "the-gallerist",
+		"nom": "The Gallerist",
+		"symbole": "pinceau",
+		"ambiance": "salon",
+		"motsCles": [
+			"gallerist",
+			"galeriste",
+			"galerie",
+			"œuvre d'art",
+			"lacerda",
+			"eagle-gryphon",
+			"argent",
+			"enchères"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "the-mind",

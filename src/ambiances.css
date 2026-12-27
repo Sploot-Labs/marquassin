@@ -4401,3 +4401,63 @@
 	--cadre: #f29a52;
 	--vif: #f39e59;
 }
+[data-jeu='the-gallerist'][data-jeu='the-gallerist'][data-jeu='the-gallerist'] {
+	--ardoise: #15332f;
+	--ardoise-2: #2c4744;
+	--cadre: #f0cf2e;
+	--vif: #f0cf2e;
+}
+[data-jeu='kanban-ev'][data-jeu='kanban-ev'][data-jeu='kanban-ev'] {
+	--ardoise: #12343a;
+	--ardoise-2: #2a484e;
+	--cadre: #ee6a42;
+	--vif: #f49d82;
+}
+[data-jeu='newton'][data-jeu='newton'][data-jeu='newton'] {
+	--ardoise: #3a1a0a;
+	--ardoise-2: #4e3123;
+	--cadre: #b5cc3c;
+	--vif: #b5cc3c;
+}
+[data-jeu='coimbra'][data-jeu='coimbra'][data-jeu='coimbra'] {
+	--ardoise: #0f3532;
+	--ardoise-2: #274947;
+	--cadre: #e8b04a;
+	--vif: #e8b04a;
+}
+[data-jeu='on-mars'][data-jeu='on-mars'][data-jeu='on-mars'] {
+	--ardoise: #4a0f12;
+	--ardoise-2: #5c272a;
+	--cadre: #e8742c;
+	--vif: #ec8a4e;
+}
+[data-jeu='distilled'][data-jeu='distilled'][data-jeu='distilled'] {
+	--ardoise: #33211a;
+	--ardoise-2: #473731;
+	--cadre: #eda03c;
+	--vif: #eda03c;
+}
+[data-jeu='lacrimosa'][data-jeu='lacrimosa'][data-jeu='lacrimosa'] {
+	--ardoise: #3a1420;
+	--ardoise-2: #4e2c36;
+	--cadre: #e8483f;
+	--vif: #ef837c;
+}
+[data-jeu='barcelona'][data-jeu='barcelona'][data-jeu='barcelona'] {
+	--ardoise: #1c2a5c;
+	--ardoise-2: #333f6c;
+	--cadre: #f0a92e;
+	--vif: #f0a92e;
+}
+[data-jeu='lisboa'][data-jeu='lisboa'][data-jeu='lisboa'] {
+	--ardoise: #12294a;
+	--ardoise-2: #2a3e5c;
+	--cadre: #5cc4c4;
+	--vif: #5cc4c4;
+}
+[data-jeu='expeditions'][data-jeu='expeditions'][data-jeu='expeditions'] {
+	--ardoise: #1f2a3a;
+	--ardoise-2: #353f4e;
+	--cadre: #d9a441;
+	--vif: #d9a441;
+}

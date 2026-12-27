@@ -7057,5 +7057,591 @@
 				"teinte": "brun"
 			}
 		}
+	},
+	"the-gallerist": {
+		"titre": "Qui tient la plus riche galerie ?",
+		"champs": {
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"colonne-1": {
+				"icone": "pion",
+				"teinte": "vert"
+			},
+			"colonne-2": {
+				"icone": "pion",
+				"teinte": "vert"
+			},
+			"colonne-3": {
+				"icone": "pion",
+				"teinte": "vert"
+			},
+			"reputation": {
+				"icone": "laurier",
+				"teinte": "orange"
+			},
+			"oeuvres": {
+				"icone": "pinceau",
+				"teinte": "rose"
+			},
+			"enchere": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"conservateur": {
+				"icone": "grille",
+				"teinte": "bleu"
+			},
+			"marchand": {
+				"icone": "carte",
+				"teinte": "brun"
+			},
+			"influence": {
+				"icone": "etoile",
+				"teinte": "rose"
+			},
+			"acquises": {
+				"icone": "pinceau",
+				"teinte": "gris"
+			},
+			"visiteurs": {
+				"icone": "joueurs",
+				"teinte": "gris"
+			},
+			"assistants": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
+	},
+	"kanban-ev": {
+		"titre": "Qui fait tourner l'usine ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"objectif": {
+				"icone": "drapeaufin",
+				"teinte": "rouge"
+			},
+			"rotations": {
+				"icone": "retour",
+				"teinte": "orange"
+			},
+			"jetons": {
+				"icone": "bulle",
+				"teinte": "turquoise"
+			},
+			"citadines": {
+				"icone": "roue",
+				"teinte": "vert"
+			},
+			"suv": {
+				"icone": "roue",
+				"teinte": "bleu"
+			},
+			"pickups": {
+				"icone": "roue",
+				"teinte": "gris"
+			},
+			"sportives": {
+				"icone": "roue",
+				"teinte": "rouge"
+			},
+			"concepts": {
+				"icone": "roue",
+				"teinte": "noir"
+			},
+			"designs": {
+				"icone": "hexagone",
+				"teinte": "rose"
+			},
+			"nb-designs": {
+				"icone": "hexagone",
+				"teinte": "gris"
+			},
+			"formation-conception": {
+				"icone": "losange",
+				"teinte": "bleu"
+			},
+			"formation-logistique": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"formation-assemblage": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"formation-recherche": {
+				"icone": "eclair",
+				"teinte": "vert"
+			},
+			"formation-administration": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			}
+		}
+	},
+	"newton": {
+		"titre": "Qui fera avancer la science ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"cartes-maitre": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"potions": {
+				"icone": "goutte",
+				"teinte": "rose"
+			},
+			"bonus": {
+				"icone": "medaille",
+				"teinte": "gris"
+			},
+			"universites": {
+				"icone": "colonne",
+				"teinte": "bleu"
+			},
+			"terres": {
+				"icone": "temple",
+				"teinte": "noir"
+			},
+			"etudiants": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"maitres": {
+				"icone": "plume",
+				"teinte": "violet"
+			},
+			"tuiles": {
+				"icone": "livre",
+				"teinte": "orange"
+			},
+			"volumes": {
+				"icone": "livreouvert",
+				"teinte": "vert"
+			},
+			"actions": {
+				"icone": "cartes",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"coimbra": {
+		"titre": "Quelle maison brille à Coimbra ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "turquoise"
+			},
+			"voyages": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			},
+			"grise": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"orange": {
+				"icone": "tonneau",
+				"teinte": "orange"
+			},
+			"violette": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"verte": {
+				"icone": "livreouvert",
+				"teinte": "vert"
+			},
+			"serie-5": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"serie-4": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"serie-3": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"serie-2": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"serie-1": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"personnages": {
+				"icone": "masque",
+				"teinte": "vert"
+			},
+			"gardes": {
+				"icone": "bouclier",
+				"teinte": "rouge"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"couronnes": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
+	},
+	"on-mars": {
+		"titre": "Qui fera vivre la colonie ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "orange"
+			},
+			"progres": {
+				"icone": "cube",
+				"teinte": "turquoise"
+			},
+			"vaisseaux": {
+				"icone": "soucoupe",
+				"teinte": "gris"
+			},
+			"colons": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"technologies": {
+				"icone": "hexagone",
+				"teinte": "bleu"
+			},
+			"plans-1": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"plans-3": {
+				"icone": "immeuble",
+				"teinte": "vert"
+			},
+			"rates-1": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"rates-3": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"scientifiques": {
+				"icone": "adn",
+				"teinte": "violet"
+			},
+			"contrats": {
+				"icone": "planete",
+				"teinte": "bleu"
+			},
+			"cristaux": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"distilled": {
+		"titre": "Qui sera maître distillateur ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"entrepot": {
+				"icone": "tonneau",
+				"teinte": "brun"
+			},
+			"saveurs": {
+				"icone": "goutte",
+				"teinte": "orange"
+			},
+			"ameriques": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"asie": {
+				"icone": "vase",
+				"teinte": "rouge"
+			},
+			"europe": {
+				"icone": "vase",
+				"teinte": "bleu"
+			},
+			"ameliorations": {
+				"icone": "usine",
+				"teinte": "gris"
+			},
+			"objectifs": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"lacrimosa": {
+		"titre": "Qui achèvera le Requiem ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"cours": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"kyrie-croche": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"kyrie-double": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"kyrie-neutre": {
+				"icone": "rond",
+				"teinte": "gris"
+			},
+			"sequentia-croche": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"sequentia-double": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"sequentia-neutre": {
+				"icone": "rond",
+				"teinte": "gris"
+			},
+			"offertorium-croche": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"offertorium-double": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"offertorium-neutre": {
+				"icone": "rond",
+				"teinte": "gris"
+			},
+			"sanctus-croche": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"sanctus-double": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"sanctus-neutre": {
+				"icone": "rond",
+				"teinte": "gris"
+			},
+			"agnus-croche": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"agnus-double": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"agnus-neutre": {
+				"icone": "rond",
+				"teinte": "gris"
+			},
+			"histoire": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"ducats": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"opus": {
+				"icone": "cartes",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"barcelona": {
+		"titre": "Qui façonne la nouvelle Barcelone ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"paves": {
+				"icone": "grille",
+				"teinte": "gris"
+			},
+			"passagers": {
+				"icone": "train",
+				"teinte": "rouge"
+			},
+			"tuile-1": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"marqueur-1": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"tuile-2": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"marqueur-2": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"tuile-3": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"marqueur-3": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"tuile-4": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"marqueur-4": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"tuile-5": {
+				"icone": "vase",
+				"teinte": "orange"
+			},
+			"marqueur-5": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"cerda": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			},
+			"sagrada": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "brun"
+			}
+		}
+	},
+	"lisboa": {
+		"titre": "Qui relève Lisbonne ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"bateaux": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"series": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"outils": {
+				"icone": "cle",
+				"teinte": "gris"
+			},
+			"livres": {
+				"icone": "livre",
+				"teinte": "vert"
+			},
+			"etoffes": {
+				"icone": "losange",
+				"teinte": "violet"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"influence": {
+				"icone": "etoile",
+				"teinte": "turquoise"
+			},
+			"decrets": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"officiels": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"faveurs": {
+				"icone": "couronne",
+				"teinte": "rose"
+			},
+			"clerge": {
+				"icone": "temple",
+				"teinte": "gris"
+			},
+			"plans": {
+				"icone": "compas",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"expeditions": {
+		"titre": "Qui revient le plus riche de Sibérie ?",
+		"champs": {
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"quetes": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"gloire": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"objets": {
+				"icone": "cle",
+				"teinte": "vert"
+			},
+			"corruption": {
+				"icone": "goutte",
+				"teinte": "violet"
+			},
+			"categories": {
+				"icone": "laurier",
+				"teinte": "gris"
+			}
+		}
 	}
 }
