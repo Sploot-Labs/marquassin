@@ -21,6 +21,7 @@
 	let secours = $state('');
 	let locaux = $state(0);
 	let quitter = $state(false);
+	let partout = $state(false);
 	let effacer = $state(false);
 	/** Le site envoie des courriels : on entre avec un code. */
 	let parEmail = $state(false);
@@ -131,6 +132,15 @@
 			quitter = false;
 			await compter();
 		});
+	/** Cet appareil garde ses parties et attend une reconnexion, comme les autres. */
+	const deconnecterPartout = () =>
+		tenter(async () => {
+			await synchro.lancer();
+			await appeler('POST', '/deconnexion/partout', {});
+			synchro.etat = 'deconnecte';
+			partout = false;
+			messages.dire('Tous vos appareils sont déconnectés.');
+		});
 	const supprimer = () =>
 		tenter(async () => {
 			await appeler('DELETE', '/compte');
@@ -197,6 +207,7 @@
 			<div class="rang">
 				<button class="btn" type="button" disabled={occupe} onclick={exporter}>Exporter mon compte</button>
 				<button class="btn" type="button" onclick={() => (quitter = true)}>Se déconnecter</button>
+				<button class="btn" type="button" onclick={() => (partout = true)}>Déconnecter tous mes appareils</button>
 				<button class="btn danger" type="button" onclick={() => (effacer = true)}>Supprimer le compte</button>
 			</div>
 			{#if photos}
@@ -252,6 +263,12 @@
 	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
 	<button class="btn principal" type="button" disabled={occupe} onclick={() => partir(true)}>Garder une copie ici</button>
 	<button class="btn" type="button" disabled={occupe} onclick={() => partir(false)}>Retirer de cet appareil</button>
+</Dialogue>
+<Dialogue titre="Déconnecter tous mes appareils" bind:ouvert={partout}>
+	<p>Il faudra se reconnecter sur chaque appareil, celui-ci compris. Les parties déjà présentes sur un appareil y restent.</p>
+	{#if erreur}<p class="erreur" role="alert">{erreur}</p>{/if}
+	<button class="btn" type="button" onclick={() => (partout = false)}>Rester connecté</button>
+	<button class="btn principal" type="button" disabled={occupe} onclick={deconnecterPartout}>Tout déconnecter</button>
 </Dialogue>
 <Dialogue titre="Supprimer le compte" bind:ouvert={effacer}>
 	<p>Le compte, ses parties et ses clés seront effacés du serveur pour toujours. Les parties partagées dans un groupe y restent, et celles que voient vos proches passent à l'un d'eux. Une copie de tout reste sur cet appareil.</p>

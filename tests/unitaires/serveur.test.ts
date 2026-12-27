@@ -54,6 +54,14 @@ describe('accès', () => {
 		maintenant += 2e9;
 		expect((await appel(1, 'GET', '/moi')).statut).toBe(401);
 	});
+	it('déconnecte tous les appareils du compte, et eux seuls', async () => {
+		base.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update('s4').digest('hex'), id(1), maintenant + 1e9);
+		expect((await appel(4, 'GET', '/moi')).corps.compte.nom).toBe('Ana');
+		const r = await api({ methode: 'POST', chemin: '/deconnexion/partout', corps: {}, session: 's1', origine: ORIGINE, ip: '1' });
+		expect(r).toMatchObject({ statut: 200, session: null });
+		for (const n of [1, 4]) expect((await appel(n, 'GET', '/moi')).statut).toBe(401);
+		expect((await appel(2, 'GET', '/moi')).statut).toBe(200);
+	});
 	it('freine les essais de code de secours', async () => {
 		const statuts = [];
 		for (let i = 0; i < 12; i++) statuts.push((await appel(0, 'POST', '/connexion/secours', { code: 'FAUX' })).statut);

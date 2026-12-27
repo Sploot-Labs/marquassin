@@ -535,6 +535,14 @@ export function creerApi(base: DatabaseSync, config: Config, maintenant: () => n
 		],
 		[
 			'POST',
+			/^\/deconnexion\/partout$/,
+			(_, c) => {
+				faire('DELETE FROM sessions WHERE compte = ?', c);
+				return { session: null, corps: { ok: true } };
+			}
+		],
+		[
+			'POST',
 			/^\/cles$/,
 			async (_, c) => {
 				const { nom } = un<{ nom: string }>('SELECT nom FROM comptes WHERE id = ?', c)!;
