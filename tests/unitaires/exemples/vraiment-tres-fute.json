@@ -1,0 +1,90 @@
+[
+	{
+		"nom": "zones de Felix dans le livret, un renard et total ajoutés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 43,
+					"jaune": 36,
+					"bleu": 21,
+					"vert": 8,
+					"rose": 21,
+					"renards": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 137
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée à la meilleure zone",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 40,
+					"jaune": 36,
+					"bleu": 21,
+					"vert": 10,
+					"rose": 12,
+					"renards": 0
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 20,
+					"jaune": 55,
+					"bleu": 15,
+					"vert": 9,
+					"rose": 20,
+					"renards": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 119,
+			"B": 119
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : zone verte négative, et zone à 0 qui annule les renards",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 22,
+					"jaune": 21,
+					"bleu": 10,
+					"vert": -4,
+					"rose": 15,
+					"renards": 2
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 29,
+					"jaune": 36,
+					"bleu": 28,
+					"vert": 0,
+					"rose": 20,
+					"renards": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 56,
+			"B": 113
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

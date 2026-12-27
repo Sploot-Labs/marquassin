@@ -1,0 +1,142 @@
+[
+	{
+		"nom": "exemple du livret, page 19",
+		"manches": 1,
+		"saisies": {
+			"Rouge": {
+				"0": {
+					"batiments": 30,
+					"cathedrale": 3,
+					"vertu": 12,
+					"dettes": 2,
+					"or-marbre": 3,
+					"pieces": 6,
+					"prison": 3
+				}
+			},
+			"Bleu": {
+				"0": {
+					"batiments": 35,
+					"cathedrale": 2,
+					"vertu": 6,
+					"dettes": 0,
+					"or-marbre": 1,
+					"pieces": 22,
+					"prison": 4
+				}
+			}
+		},
+		"totaux": {
+			"Rouge": 38,
+			"Bleu": 40
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "exemple inventé : bouts des pistes et total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 8,
+					"cathedrale": 5,
+					"vertu": 14,
+					"dettes": 0,
+					"or-marbre": 0,
+					"pieces": 9,
+					"prison": 1
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 0,
+					"cathedrale": 0,
+					"vertu": 0,
+					"dettes": 3,
+					"or-marbre": 0,
+					"pieces": 0,
+					"prison": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": -16
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée à la vertu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 20,
+					"cathedrale": 0,
+					"vertu": 7,
+					"dettes": 0,
+					"or-marbre": 0,
+					"pieces": 9,
+					"prison": 0
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 20,
+					"cathedrale": 0,
+					"vertu": 9,
+					"dettes": 0,
+					"or-marbre": 0,
+					"pieces": 0,
+					"prison": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux pièces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 15,
+					"cathedrale": 0,
+					"vertu": 8,
+					"dettes": 0,
+					"or-marbre": 0,
+					"pieces": 5,
+					"prison": 0
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 15,
+					"cathedrale": 0,
+					"vertu": 8,
+					"dettes": 0,
+					"or-marbre": 0,
+					"pieces": 3,
+					"prison": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 15
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -17,3 +17,4 @@ it.each([
 it('sans recherche, garde tout dans l’ordre', () => expect(chercher(catalogue, '  ')).toEqual(catalogue));
 it('garde les autres jeux trouvés après le plus proche', () => expect(noms('wonders')).toHaveLength(4));
 it.each(['catan', 'azul', 'tarot', 'rami', 'scrabble'])('ne propose rien d’approchant pour un jeu absent : %s', (q) => expect(noms(q)).toEqual([]));
+it('un nom approchant écarte les éditeurs approchants', () => expect(noms('pixis')).toEqual(['Pixies']));

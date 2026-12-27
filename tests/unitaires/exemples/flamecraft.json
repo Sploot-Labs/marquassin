@@ -1,0 +1,99 @@
+[
+	{
+		"nom": "exemple inventé : les pièces et les dragons lunaires renversent la tête",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 62,
+					"pieces": 3,
+					"lunaires": 5
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 58,
+					"pieces": 6,
+					"lunaires": 11
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 75
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux Dragons Artisans en main",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 60,
+					"pieces": 4,
+					"lunaires": 6,
+					"artisans": 3,
+					"denrees": 9
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 65,
+					"pieces": 5,
+					"lunaires": 0,
+					"artisans": 4,
+					"denrees": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux denrées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 50,
+					"pieces": 2,
+					"lunaires": 8,
+					"artisans": 2,
+					"denrees": 5
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 55,
+					"pieces": 0,
+					"lunaires": 5,
+					"artisans": 2,
+					"denrees": 3
+				}
+			},
+			"C": {
+				"0": {
+					"reputation": 40,
+					"pieces": 1,
+					"lunaires": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60,
+			"C": 41
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

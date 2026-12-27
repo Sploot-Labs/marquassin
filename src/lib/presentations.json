@@ -3271,5 +3271,415 @@
 				"teinte": "brun"
 			}
 		}
+	},
+	"architectes-du-royaume-de-l-ouest": {
+		"titre": "Qui a bâti pour le roi ?",
+		"champs": {
+			"batiments": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"cathedrale": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"vertu": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"dettes": {
+				"icone": "parchemin",
+				"teinte": "noir"
+			},
+			"or-marbre": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "brun"
+			},
+			"prison": {
+				"icone": "tour",
+				"teinte": "gris"
+			}
+		}
+	},
+	"bunny-kingdom": {
+		"titre": "À qui les Grandes Oreilles ?",
+		"champs": {
+			"fiefs": {
+				"icone": "legume",
+				"teinte": "orange"
+			},
+			"tresors": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"missions": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			}
+		}
+	},
+	"flamecraft": {
+		"titre": "Qui sera le meilleur Gardien des Flammes ?",
+		"champs": {
+			"reputation": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"lunaires": {
+				"icone": "lune",
+				"teinte": "violet"
+			},
+			"artisans": {
+				"icone": "cartes",
+				"teinte": "rouge"
+			},
+			"denrees": {
+				"icone": "pot",
+				"teinte": "vert"
+			}
+		}
+	},
+	"great-western-trail": {
+		"titre": "Qui mène le meilleur troupeau ?",
+		"champs": {
+			"dollars": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"villes": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"gares": {
+				"icone": "train",
+				"teinte": "gris"
+			},
+			"dangers": {
+				"icone": "montagne",
+				"teinte": "orange"
+			},
+			"betail": {
+				"icone": "boeuf",
+				"teinte": "brun"
+			},
+			"objectifs": {
+				"icone": "parchemin",
+				"teinte": "turquoise"
+			},
+			"chefs": {
+				"icone": "ticket",
+				"teinte": "violet"
+			},
+			"travailleurs": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"disque": {
+				"icone": "rond",
+				"teinte": "vert"
+			},
+			"jeton": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"orleans": {
+		"titre": "Qui fait prospérer Orléans ?",
+		"champs": {
+			"pieces": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"brocart": {
+				"icone": "losange",
+				"teinte": "orange"
+			},
+			"laine": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"vin": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"fromage": {
+				"icone": "triangle",
+				"teinte": "jaune"
+			},
+			"cereales": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"comptoirs": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"citoyens": {
+				"icone": "pion",
+				"teinte": "brun"
+			},
+			"niveau": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"piste": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"caverna": {
+		"titre": "Quel clan a le plus prospéré ?",
+		"champs": {
+			"chiens": {
+				"icone": "chien",
+				"teinte": "brun"
+			},
+			"moutons": {
+				"icone": "mouton",
+				"teinte": "blanc"
+			},
+			"anes": {
+				"icone": "patte",
+				"teinte": "gris"
+			},
+			"sangliers": {
+				"icone": "sanglier",
+				"teinte": "noir"
+			},
+			"boeufs": {
+				"icone": "boeuf",
+				"teinte": "brun"
+			},
+			"cereales": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"legumes": {
+				"icone": "legume",
+				"teinte": "orange"
+			},
+			"rubis": {
+				"icone": "losange",
+				"teinte": "rouge"
+			},
+			"nains": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"cases-inutilisees": {
+				"icone": "grille",
+				"teinte": "gris"
+			},
+			"tuiles": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"bonus": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"mendicite": {
+				"icone": "main",
+				"teinte": "rouge"
+			},
+			"scriptorium": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			}
+		}
+	},
+	"vraiment-tres-fute": {
+		"titre": "Qui sera vraiment le plus futé ?",
+		"champs": {
+			"argent": {
+				"icone": "grille",
+				"teinte": "gris"
+			},
+			"jaune": {
+				"icone": "coche",
+				"teinte": "jaune"
+			},
+			"bleu": {
+				"icone": "de",
+				"teinte": "bleu"
+			},
+			"vert": {
+				"icone": "de2",
+				"teinte": "vert"
+			},
+			"rose": {
+				"icone": "de6",
+				"teinte": "rose"
+			},
+			"renards": {
+				"icone": "patte",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"concordia": {
+		"titre": "Quels dieux vous sourient ?",
+		"champs": {
+			"sesterces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"villas": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"cartes-jupiter": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"provinces": {
+				"icone": "zone",
+				"teinte": "brun"
+			},
+			"cartes-saturne": {
+				"icone": "carte",
+				"teinte": "brun"
+			},
+			"types": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"cartes-mercure": {
+				"icone": "carte",
+				"teinte": "vert"
+			},
+			"colons": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"cartes-mars": {
+				"icone": "carte",
+				"teinte": "rouge"
+			},
+			"minerve": {
+				"icone": "laurier",
+				"teinte": "violet"
+			},
+			"concordia": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"praefectus": {
+				"icone": "couronne",
+				"teinte": "gris"
+			}
+		}
+	},
+	"the-white-castle": {
+		"titre": "Quel clan gagne la faveur du daimyo ?",
+		"champs": {
+			"piste": {
+				"icone": "trophee",
+				"teinte": "turquoise"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"nourriture": {
+				"icone": "ble",
+				"teinte": "orange"
+			},
+			"fer": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"nacre": {
+				"icone": "perle",
+				"teinte": "blanc"
+			},
+			"temps": {
+				"icone": "lune",
+				"teinte": "bleu"
+			},
+			"portes": {
+				"icone": "barriere",
+				"teinte": "brun"
+			},
+			"intendants": {
+				"icone": "pion",
+				"teinte": "vert"
+			},
+			"diplomates": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"daimyo": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"guerriers": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"jardiniers": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "rose"
+			}
+		}
+	},
+	"terra-mystica": {
+		"titre": "Quelle faction façonne le monde ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "brun"
+			},
+			"feu": {
+				"icone": "feu",
+				"teinte": "rouge"
+			},
+			"eau": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"terre": {
+				"icone": "montagne",
+				"teinte": "brun"
+			},
+			"air": {
+				"icone": "plume",
+				"teinte": "gris"
+			},
+			"reseau": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"alchimistes": {
+				"icone": "pot",
+				"teinte": "noir"
+			}
+		}
 	}
 }

@@ -59,8 +59,11 @@ export function chercher<J extends EntreeCatalogue>(jeux: J[], recherche: string
 	});
 	if (trouves.length) return trouves.sort((a, b) => a.r - b.r).map((x) => x.j);
 	const colle = q.replaceAll(' ', '');
-	return jeux.filter((j) => {
-		const connus = normaliser([j.nom, ...j.motsCles].join(' ')).split(' ');
-		return proche(colle, normaliser(j.nom).replaceAll(' ', '')) || mots.every((m) => connus.some((c) => c === m || proche(m, c)));
-	});
+	const approche = (texte: string) => {
+		const connus = texte.split(' ');
+		return proche(colle, texte.replaceAll(' ', '')) || mots.every((m) => connus.some((c) => c === m || proche(m, c)));
+	};
+	const parNom = jeux.filter((j) => approche(normaliser(j.nom)));
+	/* Un nom proche écarte les mots-clés proches : « pixis » vise Pixies, pas un jeu de Pixie Games. */
+	return parNom.length ? parNom : jeux.filter((j) => approche(normaliser([j.nom, ...j.motsCles].join(' '))));
 }

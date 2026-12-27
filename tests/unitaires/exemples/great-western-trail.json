@@ -1,0 +1,94 @@
+[
+	{
+		"nom": "villes de Marie, exemple partiel du livret (adversaire inventé)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"villes": 10
+				}
+			},
+			"B": {
+				"0": {
+					"villes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "décompte complet, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dollars": 23,
+					"batiments": 17,
+					"villes": 12,
+					"gares": 9,
+					"dangers": 7,
+					"betail": 21,
+					"objectifs": 8,
+					"chefs": 6,
+					"travailleurs": 3,
+					"disque": true,
+					"jeton": true
+				}
+			},
+			"B": {
+				"0": {
+					"dollars": 4,
+					"batiments": 8,
+					"villes": -6,
+					"gares": 3,
+					"dangers": 0,
+					"betail": 15,
+					"objectifs": -4,
+					"chefs": 0,
+					"travailleurs": 0,
+					"disque": false,
+					"jeton": false
+				}
+			}
+		},
+		"totaux": {
+			"A": 101,
+			"B": 16
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité, victoire partagée, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dollars": 9,
+					"betail": 10
+				}
+			},
+			"B": {
+				"0": {
+					"travailleurs": 2,
+					"disque": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 11
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -227,6 +227,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "architectes-du-royaume-de-l-ouest",
+		"nom": "Architectes du Royaume de l'Ouest",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"architects of the west kingdom",
+			"garphill",
+			"pixie games",
+			"cathédrale",
+			"vertu",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "ark-nova",
 		"nom": "Ark Nova",
 		"symbole": "patte",
@@ -377,6 +398,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 2
 	},
 	{
+		"id": "bunny-kingdom",
+		"nom": "Bunny Kingdom",
+		"symbole": "couronne",
+		"ambiance": "prairie",
+		"motsCles": [
+			"lapins",
+			"carottes",
+			"draft",
+			"fiefs",
+			"iello",
+			"garfield"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 4
+	},
+	{
 		"id": "caesar",
 		"nom": "Caesar!",
 		"symbole": "couronne",
@@ -482,6 +524,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "caverna",
+		"nom": "Caverna",
+		"symbole": "montagne",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"nains",
+			"grotte",
+			"ouvriers",
+			"uwe rosenberg",
+			"lookout",
+			"funforge",
+			"filosofia",
+			"cave farmers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 7
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -608,6 +673,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 4,
 			"max": 12
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "concordia",
+		"nom": "Concordia",
+		"symbole": "colonne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"rome",
+			"empire romain",
+			"mac gerdts",
+			"commerce",
+			"dieux",
+			"villas",
+			"colons"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1037,6 +1124,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "flamecraft",
+		"nom": "Flamecraft",
+		"symbole": "feu",
+		"ambiance": "fete",
+		"motsCles": [
+			"dragons",
+			"boutiques",
+			"ville",
+			"enchantements",
+			"cardboard alchemy",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "flow",
 		"nom": "Flow",
 		"symbole": "goutte",
@@ -1100,6 +1208,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "great-western-trail",
+		"nom": "Great Western Trail (première édition)",
+		"symbole": "boeuf",
+		"ambiance": "prairie",
+		"motsCles": [
+			"great western",
+			"gwt",
+			"vaches",
+			"bétail",
+			"kansas city",
+			"cowboy",
+			"pfister",
+			"gigamic"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "hanabi",
@@ -1395,6 +1526,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "the-white-castle",
+		"nom": "Le Château Blanc",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"the white castle",
+			"white castle",
+			"devir",
+			"iello",
+			"himeji",
+			"japon",
+			"dés",
+			"daimyo",
+			"llama dice"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "la-main-du-roi",
@@ -1745,6 +1900,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "orleans",
+		"nom": "Orléans",
+		"symbole": "tonneau",
+		"ambiance": "table",
+		"motsCles": [
+			"orleans",
+			"reiner stockhausen",
+			"matagot",
+			"dlp games",
+			"bag building",
+			"sac",
+			"moyen âge"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "otys",
@@ -2487,6 +2664,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "terra-mystica",
+		"nom": "Terra Mystica",
+		"symbole": "hexagone",
+		"ambiance": "prairie",
+		"motsCles": [
+			"factions",
+			"cultes",
+			"terraformage",
+			"feuerland",
+			"filosofia",
+			"gestion"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "terraforming-mars",
 		"nom": "Terraforming Mars",
 		"symbole": "hexagone",
@@ -2673,6 +2871,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "vraiment-tres-fute",
+		"nom": "Vraiment très futé !",
+		"symbole": "de",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"dés",
+			"twice as clever",
+			"doppelt so clever",
+			"très futé 2",
+			"schmidt",
+			"wolfgang warsch",
+			"roll and write",
+			"renard"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
