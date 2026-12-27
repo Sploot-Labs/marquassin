@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { sansDebordement } from './aides.ts';
+import { demarrer, sansDebordement, suivant } from './aides.ts';
 
 /* Les doigts demandent un écran tactile, même en grand. */
 test.use({ hasTouch: true });
@@ -160,4 +160,55 @@ test('les deux tirages marchent sans réseau, et sans animation', async ({ page,
 	await expect(page.getByRole('heading', { name: / commence !$/ })).toBeVisible({ timeout: 3000 });
 	await page.goto('tirage/');
 	await expect(message(page)).toHaveText('Posez chacun un doigt');
+});
+
+test('une partie relancée propose « Qui commence ? » sous la main', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	const noms = ['Zoé', 'Max', 'Lou'];
+	await demarrer(page, 'skyjo', noms);
+	const bouton = page.getByRole('button', { name: 'Qui commence ?' });
+	const pave = page.locator('.pave');
+	await pave.getByRole('button', { name: '8', exact: true }).click();
+	/* Dès la première action, « Annuler » reprend sa place. */
+	await expect(bouton).toHaveCount(0);
+	await expect(page.getByRole('button', { name: 'Annuler', exact: true })).toBeVisible();
+	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
+	await page.getByRole('button', { name: 'Voir le résultat quand même' }).click();
+	await page.getByRole('button', { name: 'Rejouer avec les mêmes joueurs' }).click();
+
+	await expect(bouton).toBeInViewport({ ratio: 1 });
+	await axe(page);
+	await sansDebordement(page);
+	/* Jusqu'à ce que l'ordre change : une fois sur trois, le premier gagne. */
+	const titre = page.getByRole('heading', { name: / commence !$/ });
+	await bouton.click();
+	for (let k = 0; k < 25 && (await titre.textContent()) === 'Zoé commence !'; k++) {
+		await page.getByRole('button', { name: 'Refaire la course' }).click();
+		await expect(titre).toBeVisible();
+	}
+	const gagnant = (await titre.textContent())!.replace(' commence !', '');
+	expect(gagnant).not.toBe('Zoé');
+	await page.getByRole('button', { name: 'Garder cet ordre' }).click();
+	await expect(page.locator('#joueur-actif')).toContainText(gagnant);
+	await expect(page.locator('#joueur-actif')).toBeFocused();
+	const i = noms.indexOf(gagnant);
+	const attendu = [...noms.slice(i), ...noms.slice(0, i)];
+	await expect(page.locator('.ratelier .petit-nom')).toHaveText(attendu);
+	await expect(bouton).toHaveCount(0);
+	await page.reload();
+	await expect(page.locator('.ratelier .petit-nom')).toHaveText(attendu);
+	await suivant(page).click();
+	await expect(page.locator('#joueur-actif')).toContainText(attendu[1]!);
+});
+
+test('dans la feuille, les équipes courent ensemble', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await demarrer(page, 'feuille-libre-equipes', ['Ana', 'Bob', 'Cléo', 'Dan']);
+	await page.getByRole('button', { name: 'Qui commence ?' }).click();
+	const titre = page.getByRole('heading', { name: / commencent !$/ });
+	const gagnant = (await titre.textContent())!.replace(' commencent !', '');
+	expect(['Ana et Cléo', 'Bob et Dan']).toContain(gagnant);
+	await page.getByRole('button', { name: 'Garder cet ordre' }).click();
+	await expect(page.locator('#joueur-actif')).toContainText(gagnant);
+	await expect(page.locator('.ratelier .petit-nom').first()).toHaveText(gagnant);
 });

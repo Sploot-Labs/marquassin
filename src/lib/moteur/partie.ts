@@ -1,4 +1,5 @@
 import { aUneFinale, champsDe, cle, type Manche } from './calcul.ts';
+import { commencerPar } from './tirage.ts';
 import { FORMAT_PARTIE } from './types.ts';
 import type {
 	ActionJournal,
@@ -249,6 +250,16 @@ export function changerParticipants(
 		undefined,
 		maintenant
 	);
+}
+
+/** Met un participant en tête du tour. Les autres suivent dans l'ordre de la table, les retirés à la fin. */
+export function faireCommencer(partie: Partie, id: string, maintenant = Date.now()): Partie {
+	const actifs = partie.participants.filter((p) => !p.retire);
+	const i = actifs.findIndex((p) => p.id === id);
+	if (i < 0) return partie;
+	const ordre = i ? [...commencerPar(actifs, i), ...partie.participants.filter((p) => p.retire)] : partie.participants;
+	const suite = changerParticipants(partie, ordre, `${actifs[i]!.nom} en tête du tour`, maintenant);
+	return { ...suite, position: { ...suite.position, participant: id } };
 }
 
 export function changerNote(partie: Partie, note: string, fusion: string, t = Date.now()): Partie {
