@@ -8,6 +8,8 @@ const taper = async (page: Page, n: string) => {
 const finir = (page: Page) => page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 const boite = (page: Page) => page.getByRole('dialog');
 async function axe(page: Page) {
+	/* Une carte en plein fondu fausserait le contraste. */
+	await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).map((a) => a.finished)));
 	const { violations } = await new AxeBuilder({ page }).analyze();
 	expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
 }

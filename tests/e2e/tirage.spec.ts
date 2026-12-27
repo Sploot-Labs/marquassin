@@ -8,6 +8,8 @@ test.use({ hasTouch: true });
 const PLACES = [[80, 200], [270, 230], [90, 470], [260, 500], [180, 350]] as const;
 /** De vrais doigts, suivis un par un par le navigateur. */
 async function mains(page: Page) {
+	/* La page suit les doigts dès que son dessin a pris la taille de l'écran. */
+	await expect.poll(() => page.locator('canvas').first().evaluate((c: HTMLCanvasElement) => c.width)).not.toBe(300);
 	const cdp = await page.context().newCDPSession(page);
 	const envoyer = (type: 'touchStart' | 'touchEnd' | 'touchCancel', ids: number[]) =>
 		cdp.send('Input.dispatchTouchEvent', { type, touchPoints: ids.map((id) => ({ x: PLACES[id]![0], y: PLACES[id]![1], id })) });
@@ -28,6 +30,8 @@ async function preparer(page: Page, jeu: string, noms: string[]) {
 }
 const ordre = (page: Page) => page.locator('.ordre li .place > span:last-child').allTextContents();
 async function axe(page: Page) {
+	/* Une carte en plein fondu fausserait le contraste. */
+	await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).map((a) => a.finished)));
 	const { violations } = await new AxeBuilder({ page }).analyze();
 	expect(violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`)).toEqual([]);
 }
