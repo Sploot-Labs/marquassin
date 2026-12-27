@@ -1,0 +1,116 @@
+[
+	{
+		"nom": "livret pages 22 et 23, Rouge et Bleu",
+		"manches": 1,
+		"saisies": {
+			"Rouge": {
+				"0": {
+					"etudes": 24,
+					"mecenes": 14,
+					"ameliorations": 13,
+					"amicalite": 9,
+					"jetons-points": 3,
+					"jetons": 4
+				}
+			},
+			"Bleu": {
+				"0": {
+					"etudes": 25,
+					"mecenes": 12,
+					"ameliorations": 16,
+					"amicalite": 8,
+					"jetons-points": 2,
+					"jetons": 3
+				}
+			}
+		},
+		"totaux": {
+			"Rouge": 65,
+			"Bleu": 64
+		},
+		"gagnants": [
+			"Rouge"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée sur la piste des fournitures",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"etudes": 20,
+					"mecenes": 8,
+					"ameliorations": 10,
+					"amicalite": 5,
+					"jetons-points": 1,
+					"jetons": 5,
+					"place": 4
+				}
+			},
+			"B": {
+				"0": {
+					"etudes": 15,
+					"mecenes": 12,
+					"ameliorations": 11,
+					"amicalite": 7,
+					"jetons-points": 1,
+					"jetons": 0,
+					"place": 2
+				}
+			},
+			"C": {
+				"0": {
+					"etudes": 2,
+					"mecenes": 0,
+					"ameliorations": 3,
+					"amicalite": 0,
+					"jetons-points": 0,
+					"jetons": 1,
+					"place": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 46,
+			"C": 5
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans place notée, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"etudes": 10,
+					"mecenes": 0,
+					"ameliorations": 5,
+					"amicalite": 2,
+					"jetons-points": 0,
+					"jetons": 2
+				}
+			},
+			"B": {
+				"0": {
+					"etudes": 10,
+					"mecenes": 0,
+					"ameliorations": 5,
+					"amicalite": 2,
+					"jetons-points": 1,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 18
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

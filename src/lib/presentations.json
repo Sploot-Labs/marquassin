@@ -14447,5 +14447,435 @@
 				"teinte": "noir"
 			}
 		}
+	},
+	"critter-kitchen": {
+		"titre": "Quel menu séduira le critique ?",
+		"champs": {
+			"concours": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"soupe": {
+				"icone": "pot",
+				"teinte": "orange"
+			},
+			"services": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"plats": {
+				"icone": "medaille",
+				"teinte": "rouge"
+			},
+			"rumeurs": {
+				"icone": "bulle",
+				"teinte": "violet"
+			},
+			"bonus": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"qualite": {
+				"icone": "viande",
+				"teinte": "rose"
+			},
+			"priorite": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
+	},
+	"endeavor-age-of-sail": {
+		"titre": "Quel empire dominera les mers ?",
+		"champs": {
+			"exploit-1": {
+				"icone": "livreouvert",
+				"teinte": "brun"
+			},
+			"exploit-2": {
+				"icone": "livreouvert",
+				"teinte": "orange"
+			},
+			"exploit-3": {
+				"icone": "livreouvert",
+				"teinte": "jaune"
+			},
+			"industrie": {
+				"icone": "usine",
+				"teinte": "orange"
+			},
+			"culture": {
+				"icone": "vase",
+				"teinte": "vert"
+			},
+			"richesse": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"influence": {
+				"icone": "bouclier",
+				"teinte": "bleu"
+			},
+			"villes": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "turquoise"
+			},
+			"gouverneur": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"port": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"esclavage": {
+				"icone": "moins",
+				"teinte": "gris"
+			}
+		}
+	},
+	"it-s-a-wonderful-kingdom": {
+		"titre": "Qui montera sur le trône ?",
+		"champs": {
+			"bruts": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"combos": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"quete": {
+				"icone": "drapeau",
+				"teinte": "vert"
+			},
+			"cartes": {
+				"icone": "carte",
+				"teinte": "gris"
+			},
+			"soldats": {
+				"icone": "epee",
+				"teinte": "brun"
+			},
+			"calamites": {
+				"icone": "feu",
+				"teinte": "rouge"
+			},
+			"menaces": {
+				"icone": "crane",
+				"teinte": "noir"
+			}
+		}
+	},
+	"life-in-reterra": {
+		"titre": "Qui rebâtit la plus belle communauté ?",
+		"champs": {
+			"segments": {
+				"icone": "zone",
+				"teinte": "vert"
+			},
+			"energie": {
+				"icone": "eclair",
+				"teinte": "turquoise"
+			},
+			"reliques": {
+				"icone": "boussole",
+				"teinte": "violet"
+			},
+			"habitants": {
+				"icone": "joueurs",
+				"teinte": "brun"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "orange"
+			},
+			"bric": {
+				"icone": "pot",
+				"teinte": "rose"
+			},
+			"nb-batiments": {
+				"icone": "maison",
+				"teinte": "gris"
+			}
+		}
+	},
+	"pirates-of-maracaibo": {
+		"titre": "Quel pirate amasse le plus beau butin ?",
+		"champs": {
+			"piste": {
+				"icone": "trophee",
+				"teinte": "rouge"
+			},
+			"rivieres": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"doublons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"parchemins": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"residences": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"ile-or": {
+				"icone": "ile",
+				"teinte": "jaune"
+			},
+			"emeraudes": {
+				"icone": "losange",
+				"teinte": "vert"
+			},
+			"ile-emeraudes": {
+				"icone": "ile",
+				"teinte": "vert"
+			},
+			"perles": {
+				"icone": "perle",
+				"teinte": "blanc"
+			},
+			"ile-perles": {
+				"icone": "ile",
+				"teinte": "blanc"
+			},
+			"enterres": {
+				"icone": "pelle",
+				"teinte": "orange"
+			},
+			"quetes": {
+				"icone": "enveloppe",
+				"teinte": "rouge"
+			},
+			"six-quetes": {
+				"icone": "medaille",
+				"teinte": "orange"
+			}
+		}
+	},
+	"shallow-sea": {
+		"titre": "Quel récif est le plus vivant ?",
+		"champs": {
+			"carte-orange": {
+				"icone": "carte",
+				"teinte": "orange"
+			},
+			"carte-bleue": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"rangee-1": {
+				"icone": "de1",
+				"teinte": "turquoise"
+			},
+			"rangee-2": {
+				"icone": "de2",
+				"teinte": "turquoise"
+			},
+			"rangee-3": {
+				"icone": "de3",
+				"teinte": "turquoise"
+			},
+			"rangee-4": {
+				"icone": "de4",
+				"teinte": "turquoise"
+			},
+			"rangee-5": {
+				"icone": "de5",
+				"teinte": "turquoise"
+			},
+			"animaux": {
+				"icone": "tentacule",
+				"teinte": "violet"
+			},
+			"poissons": {
+				"icone": "poisson",
+				"teinte": "jaune"
+			},
+			"coquillages": {
+				"icone": "spirale",
+				"teinte": "rose"
+			},
+			"poisson-lion": {
+				"icone": "poisson",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"stonespine-architects": {
+		"titre": "Qui bâtit le donjon le plus redoutable ?",
+		"champs": {
+			"priorite": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"objectif": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"defi-1": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"defi-2": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"defi-3": {
+				"icone": "parchemin",
+				"teinte": "turquoise"
+			},
+			"reputation": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"plan": {
+				"icone": "compas",
+				"teinte": "bleu"
+			},
+			"entree": {
+				"icone": "cle",
+				"teinte": "vert"
+			},
+			"sortie": {
+				"icone": "drapeaufin",
+				"teinte": "violet"
+			}
+		}
+	},
+	"tea-garden": {
+		"titre": "Quel jardin plaira à l'Empereur ?",
+		"champs": {
+			"piste": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"action": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"empereur": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"fleuve": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"centre": {
+				"icone": "livreouvert",
+				"teinte": "orange"
+			},
+			"cercle": {
+				"icone": "rond",
+				"teinte": "orange"
+			},
+			"sommet": {
+				"icone": "haut",
+				"teinte": "rouge"
+			},
+			"raccords": {
+				"icone": "pot",
+				"teinte": "rose"
+			},
+			"restes": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"feuilles": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"fermentees": {
+				"icone": "feuille",
+				"teinte": "brun"
+			}
+		}
+	},
+	"the-fox-experiment": {
+		"titre": "Qui a élevé les renards les plus doux ?",
+		"champs": {
+			"etudes": {
+				"icone": "livreouvert",
+				"teinte": "orange"
+			},
+			"mecenes": {
+				"icone": "main",
+				"teinte": "rouge"
+			},
+			"ameliorations": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"amicalite": {
+				"icone": "patte",
+				"teinte": "turquoise"
+			},
+			"jetons-points": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"jetons": {
+				"icone": "rond",
+				"teinte": "vert"
+			},
+			"place": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
+	},
+	"western-legends": {
+		"titre": "Qui deviendra la légende de l'Ouest ?",
+		"champs": {
+			"piste": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"marshall": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"wanted": {
+				"icone": "parchemin",
+				"teinte": "rouge"
+			},
+			"equipement": {
+				"icone": "epee",
+				"teinte": "brun"
+			},
+			"argent": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"blessures": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"jetons": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"pepites": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			}
+		}
 	}
 }

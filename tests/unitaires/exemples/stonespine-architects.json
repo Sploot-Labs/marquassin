@@ -1,0 +1,163 @@
+[
+	{
+		"nom": "livret pages 10 et 11, décompte partiel de Chloe : plan (5 demandes, 7 points) et chemins (8 et 6) ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Chloe": {
+				"0": {
+					"plan": 5,
+					"entree": 8,
+					"sortie": 6
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"plan": 3,
+					"entree": 7,
+					"sortie": 5
+				}
+			}
+		},
+		"totaux": {
+			"Chloe": 21,
+			"Adversaire inventé": 12
+		},
+		"gagnants": [
+			"Chloe"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, égalité départagée par la priorité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"priorite": 2,
+					"objectif": 15,
+					"defi-1": 12,
+					"defi-2": 8,
+					"defi-3": 10,
+					"reputation": 4,
+					"plan": 6,
+					"entree": 10,
+					"sortie": 9
+				}
+			},
+			"B": {
+				"0": {
+					"priorite": 1,
+					"objectif": 9,
+					"defi-1": 15,
+					"defi-2": 10,
+					"defi-3": 9,
+					"reputation": -2,
+					"plan": 7,
+					"entree": 12,
+					"sortie": 8
+				}
+			},
+			"C": {
+				"0": {
+					"priorite": 3,
+					"objectif": 5,
+					"defi-1": 6,
+					"defi-2": 9,
+					"defi-3": 12,
+					"reputation": 3,
+					"plan": 4,
+					"entree": 16,
+					"sortie": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": 84,
+			"B": 84,
+			"C": 75
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : cinq personnes, réputation négative et égalité entre la 4e et la 5e priorité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"priorite": 1,
+					"objectif": 0,
+					"defi-1": 3,
+					"defi-2": 4,
+					"defi-3": 5,
+					"reputation": -6,
+					"plan": 0,
+					"entree": 4,
+					"sortie": 4
+				}
+			},
+			"B": {
+				"0": {
+					"priorite": 2,
+					"objectif": 0,
+					"defi-1": 6,
+					"defi-2": 5,
+					"defi-3": 4,
+					"reputation": 0,
+					"plan": 3,
+					"entree": 5,
+					"sortie": 6
+				}
+			},
+			"C": {
+				"0": {
+					"priorite": 3,
+					"objectif": 5,
+					"defi-1": 2,
+					"defi-2": 4,
+					"defi-3": 6,
+					"reputation": 1,
+					"plan": 4,
+					"entree": 6,
+					"sortie": 5
+				}
+			},
+			"D": {
+				"0": {
+					"priorite": 4,
+					"objectif": 15,
+					"defi-1": 10,
+					"defi-2": 8,
+					"defi-3": 6,
+					"reputation": 2,
+					"plan": 8,
+					"entree": 9,
+					"sortie": 10
+				}
+			},
+			"E": {
+				"0": {
+					"priorite": 5,
+					"objectif": 9,
+					"defi-1": 14,
+					"defi-2": 12,
+					"defi-3": 8,
+					"reputation": 3,
+					"plan": 7,
+					"entree": 10,
+					"sortie": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 23,
+			"B": 32,
+			"C": 37,
+			"D": 80,
+			"E": 80
+		},
+		"gagnants": [
+			"D"
+		]
+	}
+]

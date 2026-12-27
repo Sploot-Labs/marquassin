@@ -1,0 +1,145 @@
+{
+	"format": 1,
+	"id": "life-in-reterra",
+	"version": 1,
+	"nom": "Le Monde de Reterra",
+	"motsCles": [
+		"life in reterra",
+		"reterra",
+		"communauté",
+		"tuiles",
+		"terrain",
+		"reliques",
+		"bric-à-brac",
+		"habitants",
+		"avalon hill",
+		"hasbro"
+	],
+	"symbole": "immeuble",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Bâtiments construits",
+			"valeur": "nb-batiments",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "segments",
+			"libelle": "Segments de terrain",
+			"unite": "un segment",
+			"aide": "Nombre de segments d'au moins 7 cases du même terrain : 3 points chacun, même s'ils sont plus grands",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "energie",
+			"libelle": "Sources d'énergie",
+			"unite": "une source d'énergie",
+			"aide": "Seulement celles entourées de tuiles de terrain : 8 points chacune",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "reliques",
+			"libelle": "Reliques visibles",
+			"unite": "une relique",
+			"aide": "Symboles et jetons Relique non couverts : 1 point chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 64
+		},
+		{
+			"id": "habitants",
+			"libelle": "Habitants",
+			"unite": "un habitant",
+			"aide": "1 point par pion Habitant",
+			"type": "compteur",
+			"min": 0,
+			"max": 64
+		},
+		{
+			"id": "batiments",
+			"libelle": "Points des bâtiments",
+			"aide": "Additionnez la valeur indiquée sur la carte, pour chaque bâtiment construit",
+			"type": "nombre",
+			"min": 0,
+			"max": 250
+		},
+		{
+			"id": "bric",
+			"libelle": "Bric-à-brac",
+			"unite": "un jeton Bric-à-brac",
+			"aide": "Jetons Bric-à-brac dans votre communauté : 1 point de moins chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 64
+		},
+		{
+			"id": "nb-batiments",
+			"libelle": "Nombre de bâtiments",
+			"unite": "un bâtiment",
+			"aide": "Sert seulement à départager une égalité",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 64
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-segments",
+			"libelle": "Points des segments",
+			"valeur": {
+				"produit": [
+					"segments",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-energie",
+			"libelle": "Points d'énergie",
+			"valeur": {
+				"produit": [
+					"energie",
+					8
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-segments",
+			"points-energie",
+			"reliques",
+			"habitants",
+			"batiments",
+			{
+				"oppose": "bric"
+			}
+		]
+	},
+	"source": {
+		"titre": "Le Monde de Reterra, livret français, Hasbro et Avalon Hill, 2024",
+		"url": "https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/327c6181-4119-4e77-b45b-d46c58cbc8d2/F88471010_INST_LIFE_IN_RETERRA_RC_FAR.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Valeurs pages 10 et 11, exemple et égalité page 12. La valeur des bâtiments dépend des cartes choisies : elle se note déjà additionnée. Plafonds choisis larges. L'extension Nouvelle Lune n'est pas prise en compte."
+	},
+	"remarques": [
+		"Égalité au total : la personne qui a le plus de bâtiments l'emporte. Le livret ne prévoit rien si l'égalité persiste.",
+		"Les sources d'énergie comptent aussi comme de l'eau dans les segments de terrain.",
+		"Une relique couverte par un jeton Bric-à-brac ne rapporte rien, et le jeton retire 1 point."
+	]
+}

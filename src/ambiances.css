@@ -5421,3 +5421,63 @@
 	--cadre: #ffb03a;
 	--vif: #ffb03a;
 }
+[data-jeu='critter-kitchen'][data-jeu='critter-kitchen'][data-jeu='critter-kitchen'] {
+	--ardoise: #2b2a3f;
+	--ardoise-2: #403f52;
+	--cadre: #f58220;
+	--vif: #f79948;
+}
+[data-jeu='endeavor-age-of-sail'][data-jeu='endeavor-age-of-sail'][data-jeu='endeavor-age-of-sail'] {
+	--ardoise: #0b2e33;
+	--ardoise-2: #234347;
+	--cadre: #eda143;
+	--vif: #eda143;
+}
+[data-jeu='it-s-a-wonderful-kingdom'][data-jeu='it-s-a-wonderful-kingdom'][data-jeu='it-s-a-wonderful-kingdom'] {
+	--ardoise: #4a1c18;
+	--ardoise-2: #5c332f;
+	--cadre: #7fb2e0;
+	--vif: #7fb2e0;
+}
+[data-jeu='life-in-reterra'][data-jeu='life-in-reterra'][data-jeu='life-in-reterra'] {
+	--ardoise: #06382b;
+	--ardoise-2: #1f4c40;
+	--cadre: #ffa040;
+	--vif: #ffa040;
+}
+[data-jeu='pirates-of-maracaibo'][data-jeu='pirates-of-maracaibo'][data-jeu='pirates-of-maracaibo'] {
+	--ardoise: #0f2f33;
+	--ardoise-2: #274447;
+	--cadre: #f4b53a;
+	--vif: #f4b53a;
+}
+[data-jeu='shallow-sea'][data-jeu='shallow-sea'][data-jeu='shallow-sea'] {
+	--ardoise: #14285a;
+	--ardoise-2: #2c3e6b;
+	--cadre: #f58a3c;
+	--vif: #f69650;
+}
+[data-jeu='stonespine-architects'][data-jeu='stonespine-architects'][data-jeu='stonespine-architects'] {
+	--ardoise: #231c4d;
+	--ardoise-2: #39335f;
+	--cadre: #f2a24a;
+	--vif: #f2a24a;
+}
+[data-jeu='tea-garden'][data-jeu='tea-garden'][data-jeu='tea-garden'] {
+	--ardoise: #12343a;
+	--ardoise-2: #2a484e;
+	--cadre: #ff9f8a;
+	--vif: #ff9f8a;
+}
+[data-jeu='the-fox-experiment'][data-jeu='the-fox-experiment'][data-jeu='the-fox-experiment'] {
+	--ardoise: #1f3147;
+	--ardoise-2: #354659;
+	--cadre: #ee7d33;
+	--vif: #f3a16c;
+}
+[data-jeu='western-legends'][data-jeu='western-legends'][data-jeu='western-legends'] {
+	--ardoise: #462023;
+	--ardoise-2: #593639;
+	--cadre: #dd985e;
+	--vif: #e0a06b;
+}

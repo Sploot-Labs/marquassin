@@ -1,0 +1,143 @@
+[
+	{
+		"nom": "exemple du livret, page 11 (A), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"industrie": 10,
+					"culture": 8,
+					"richesse": 9,
+					"influence": 12,
+					"villes": 19,
+					"batiments": 8,
+					"gouverneur": true,
+					"port": 4,
+					"esclavage": 1
+				}
+			},
+			"B": {
+				"0": {
+					"industrie": 7,
+					"culture": 6,
+					"richesse": 3,
+					"influence": 5,
+					"villes": 14,
+					"batiments": 6,
+					"gouverneur": false,
+					"port": 2,
+					"esclavage": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 66,
+			"B": 37
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité partagée, avec trois Exploits",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"exploit-1": 4,
+					"exploit-2": 2,
+					"exploit-3": 0,
+					"industrie": 11,
+					"culture": 7,
+					"richesse": 5,
+					"influence": 2,
+					"villes": 12,
+					"batiments": 5,
+					"gouverneur": false,
+					"port": 6,
+					"esclavage": 0
+				}
+			},
+			"B": {
+				"0": {
+					"exploit-1": 0,
+					"exploit-2": 3,
+					"exploit-3": 5,
+					"industrie": 10,
+					"culture": 4,
+					"richesse": 8,
+					"influence": 1,
+					"villes": 15,
+					"batiments": 3,
+					"gouverneur": true,
+					"port": 0,
+					"esclavage": 1
+				}
+			},
+			"C": {
+				"0": {
+					"exploit-1": 1,
+					"exploit-2": 0,
+					"exploit-3": 0,
+					"industrie": 2,
+					"culture": 3,
+					"richesse": 4,
+					"influence": 0,
+					"villes": 5,
+					"batiments": 0,
+					"gouverneur": true,
+					"port": 3,
+					"esclavage": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 49,
+			"C": 16
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : pistes au-delà de 15, et total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"industrie": 18,
+					"culture": 16,
+					"richesse": 15,
+					"influence": 14,
+					"villes": 30,
+					"batiments": 12,
+					"gouverneur": false,
+					"port": 35,
+					"esclavage": 0
+				}
+			},
+			"B": {
+				"0": {
+					"industrie": 1,
+					"culture": 1,
+					"richesse": 0,
+					"influence": 1,
+					"villes": 0,
+					"batiments": 0,
+					"gouverneur": false,
+					"port": 2,
+					"esclavage": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 116,
+			"B": -6
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

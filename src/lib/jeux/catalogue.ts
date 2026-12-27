@@ -1932,6 +1932,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "critter-kitchen",
+		"nom": "Critter Kitchen : Bistrots & Bestiaux",
+		"symbole": "pot",
+		"ambiance": "metropole",
+		"motsCles": [
+			"critter kitchen",
+			"bistrots et bestiaux",
+			"cuisine",
+			"restaurant",
+			"critique",
+			"étoiles",
+			"chefs",
+			"alex cutler",
+			"peter c. hayward",
+			"cardboard alchemy",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "crystal-palace",
 		"nom": "Crystal Palace",
 		"symbole": "ticket",
@@ -2487,6 +2513,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "endeavor-age-of-sail",
+		"nom": "Endeavor : L'Âge de la Voile",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"endeavor",
+			"age of sail",
+			"âge de la voile",
+			"navigation",
+			"empire",
+			"exploits",
+			"gloire",
+			"super meeple",
+			"burnt island",
+			"grand gamers guild",
+			"carl de visser",
+			"jarratt gray"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -4158,6 +4211,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "it-s-a-wonderful-kingdom",
+		"nom": "It's a Wonderful Kingdom",
+		"symbole": "couronne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"cartes",
+			"duel",
+			"royaume",
+			"duche",
+			"ressources",
+			"la boite de jeu",
+			"origames",
+			"iwk",
+			"frederic guerard",
+			"anthony wolff"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "its-a-wonderful-world",
 		"nom": "It's a Wonderful World",
 		"symbole": "cube",
@@ -4813,6 +4891,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "life-in-reterra",
+		"nom": "Le Monde de Reterra",
+		"symbole": "immeuble",
+		"ambiance": "jungle",
+		"motsCles": [
+			"life in reterra",
+			"reterra",
+			"communauté",
+			"tuiles",
+			"terrain",
+			"reliques",
+			"bric-à-brac",
+			"habitants",
+			"avalon hill",
+			"hasbro"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -6554,6 +6657,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "pirates-of-maracaibo",
+		"nom": "Pirates de Maracaibo",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"pirates of maracaibo",
+			"maracaibo",
+			"pirates",
+			"caraïbes",
+			"trésor",
+			"alexander pfister",
+			"ralph bienert",
+			"ryan hendrickson",
+			"dlp games",
+			"capstone games",
+			"super meeple"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "pixies",
 		"nom": "Pixies",
 		"symbole": "feuille",
@@ -7410,6 +7539,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "shallow-sea",
+		"nom": "Shallow Sea",
+		"symbole": "poisson",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"récif",
+			"corail",
+			"poissons",
+			"grande barrière",
+			"tuiles",
+			"coquillages",
+			"océan",
+			"great barrier reef",
+			"yeom",
+			"bad comet"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "sheriff-de-nottingham",
 		"nom": "Sheriff of Nottingham (2e édition)",
 		"symbole": "piece",
@@ -7767,6 +7921,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "stonespine-architects",
+		"nom": "Stonespine Architects",
+		"symbole": "compas",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"donjon",
+			"labyrinthe",
+			"roll player",
+			"minotaure",
+			"salles",
+			"architecte",
+			"jordy adan",
+			"thunderworks",
+			"intrafin"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "stupor-mundi",
 		"nom": "Stupor Mundi",
 		"symbole": "couronne",
@@ -8072,6 +8250,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "tea-garden",
+		"nom": "Tea Garden",
+		"symbole": "feuille",
+		"ambiance": "prairie",
+		"motsCles": [
+			"tea garden",
+			"cajova zahrada",
+			"jardin de thé",
+			"thé",
+			"yunnan",
+			"chine",
+			"tomas holek",
+			"albi",
+			"grail games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "teotihuacan",
 		"nom": "Teotihuacan : la cité des dieux",
 		"symbole": "pyramide",
@@ -8259,6 +8461,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "the-fox-experiment",
+		"nom": "The Fox Experiment",
+		"symbole": "patte",
+		"ambiance": "prairie",
+		"motsCles": [
+			"fox",
+			"experiment",
+			"renards",
+			"elevage",
+			"domestication",
+			"genetique",
+			"siberie",
+			"des",
+			"hargrave",
+			"fraser",
+			"pandasaurus"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "the-gallerist",
@@ -8856,6 +9084,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "western-legends",
+		"nom": "Western Legends",
+		"symbole": "etoile",
+		"ambiance": "prairie",
+		"motsCles": [
+			"western",
+			"far west",
+			"hors-la-loi",
+			"marshall",
+			"wanted",
+			"légende",
+			"cowboy",
+			"lemaître",
+			"matagot",
+			"kolossal"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
