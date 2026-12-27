@@ -103,11 +103,11 @@
 	</section>
 
 	<section class="papier pile serre" aria-labelledby="plus">
-		<h2 id="plus">Compte et groupes</h2>
+		<h2 id="plus">Compte et proches</h2>
 		<p>{app.compte ? `Connecté en tant que ${app.compte.nom}.` : 'Un compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille.'}</p>
 		<div class="rang">
 			<a class="btn" href={resolve('/compte')}>{app.compte ? 'Mon compte' : 'Créer un compte ou se connecter'}</a>
-			{#if app.compte}<a class="btn" href={resolve('/groupes')}>Mes groupes</a>{/if}
+			{#if app.compte}<a class="btn" href={resolve('/joueurs')}>Mes joueurs</a>{/if}
 		</div>
 	</section>
 </div>

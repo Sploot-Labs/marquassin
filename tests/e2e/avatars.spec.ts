@@ -8,13 +8,15 @@ test("changer l'animal d'un joueur, il reste après un rechargement", async ({ p
 	await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
 	expect((await planche).ok()).toBe(true);
 	await page.goto('joueurs/');
-	const carte = page.getByRole('button', { name: /Modifier Zoé/ });
+	const carte = page.getByRole('button', { name: /Fiche de Zoé/ });
 	await expect(carte.locator('use')).toHaveAttribute('href', /#renard$/);
 	await carte.click();
+	await page.getByRole('button', { name: "Changer le nom ou l'avatar" }).click();
 	await expect(page.getByRole('radio', { name: 'renard', exact: true })).toBeChecked();
 	await page.getByRole('radio', { name: 'pieuvre', exact: true }).check();
 	await sansDebordement(page);
 	await page.getByRole('button', { name: 'Enregistrer' }).click();
+	await page.getByRole('button', { name: 'Fermer', exact: true }).click();
 	await expect(carte.locator('use')).toHaveAttribute('href', /#pieuvre$/);
 	await page.reload();
 	await expect(carte.locator('use')).toHaveAttribute('href', /#pieuvre$/);

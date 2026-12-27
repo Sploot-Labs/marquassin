@@ -30,7 +30,7 @@
 			<div><a class="btn principal" href={resolve('/joueurs')}>Voir mes joueurs</a></div>
 		{:else if !app.compte}
 			<p>Un proche veut relier son compte au vôtre, pour que chacun retrouve les parties jouées ensemble.</p>
-			<p>Il vous faut un compte. Vous reviendrez ensuite à cette invitation.</p>
+			<p>Il suffit d'une adresse e-mail. Vous reviendrez ensuite à cette invitation.</p>
 			<div><a class="btn principal" href={resolve('/compte')}>Ouvrir un compte</a></div>
 		{:else}
 			<section class="papier pile" aria-label="Accepter l'invitation"><Accepter demande={{ code }} {fini} /></section>

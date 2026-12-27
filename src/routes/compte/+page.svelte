@@ -183,13 +183,12 @@
 			{/if}
 			<div class="rang">
 				<button class="btn" type="button" onclick={() => synchro.lancer()}>Synchroniser maintenant</button>
-				<a class="btn" href={resolve('/groupes')}>Mes groupes</a>
 			</div>
 		</section>
 		<section class="papier pile serre" aria-labelledby="proches">
 			<h2 id="proches">Proches</h2>
 			{#if app.liens}<p>Votre identifiant : <strong class="identifiant">{app.liens.identifiant}</strong></p>{/if}
-			<p>{app.liens?.proches.length ? `Relié à ${enumerer(app.liens.proches.map((p) => p.nom))}.` : 'Reliez un joueur au compte de la vraie personne : chacun retrouve les parties jouées ensemble.'}</p>
+			<p>{app.liens?.proches.length ? `Relié à ${enumerer(app.liens.proches.map((p) => p.nom))}.` : 'Invitez un proche depuis sa carte de joueur : chacun retrouve les parties jouées ensemble.'}</p>
 			<div><a class="btn" href={resolve('/joueurs')}>Mes joueurs</a></div>
 		</section>
 		<section class="papier pile serre" aria-labelledby="acces">

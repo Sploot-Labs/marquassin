@@ -3,6 +3,7 @@ import { expect, type Page } from '@playwright/test';
 import { sansDebordement, suivant, total } from './aides.ts';
 import { adresse, appareil, demander, inscrire, recopier, test } from './aides-email.ts';
 
+const image = (p: Page, n: string) => (process.env.CAPTURES ? p.screenshot({ path: `${process.env.CAPTURES}/${n}-${test.info().project.name}.png`, fullPage: true }) : null);
 async function verifier(page: Page) {
 	await sansDebordement(page);
 	expect((await new AxeBuilder({ page }).analyze()).violations.flatMap((v) => v.nodes.map((n) => `${v.id} : ${n.html}`))).toEqual([]);
@@ -44,14 +45,25 @@ test('ma sœur, maman et moi : un lien, puis chaque partie arrive toute seule', 
 	await jouer(lea, { Léa: 4, Maman: 8 }, ['Léa']);
 
 	await lea.goto('joueurs/');
-	await lea.getByRole('button', { name: 'Modifier Julien' }).click();
-	await lea.getByRole('button', { name: 'Relier à son compte' }).click();
-	await expect(lea.getByLabel('Et vous, qui êtes-vous dans cette liste ?')).toHaveValue(/.{8,}/);
-	await lea.getByRole('checkbox', { name: 'Maman' }).check();
+	await lea.getByRole('button', { name: 'Fiche de Julien' }).click();
+	await expect(lea.getByRole('radio', { name: 'Un proche' })).toBeChecked();
+	await image(lea, 'fiche-proche');
 	await verifier(lea);
+	await lea.getByRole('button', { name: 'Inviter Julien' }).click();
+	/* Léa se reconnaît à son nom ; Maman n'a pas joué avec Julien, on ne la propose pas d'office. */
+	await expect(lea.getByLabel('Et vous, qui êtes-vous dans cette liste ?')).toHaveCount(0);
+	await expect(lea.getByRole('checkbox', { name: 'Maman' })).not.toBeChecked();
+	await lea.getByRole('checkbox', { name: 'Maman' }).check();
 	await lea.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
-	await lea.getByRole('button', { name: 'Envoyer plutôt un lien' }).click();
+	await lea.getByRole('button', { name: 'Envoyer par message' }).click();
 	const lien = (await lea.locator('.lien').textContent())!;
+	await expect(lea.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', `https://wa.me/?text=${encodeURIComponent(`Retrouvons nos parties sur Marquassin : ${lien}`)}`);
+	/* Le code à scanner porte le même lien. */
+	await lea.getByRole('button', { name: 'À côté de vous ? Montrer un code' }).click();
+	await expect(lea.getByRole('img', { name: 'Code à scanner pour Julien' })).toBeVisible();
+	expect(await lea.locator('.lien').textContent()).toBe(lien);
+	await image(lea, 'inviter');
+	await verifier(lea);
 
 	/* Julien n'a pas de compte : il en crée un et revient à l'invitation. */
 	const julien = await appareil(browser);
@@ -63,13 +75,15 @@ test('ma sœur, maman et moi : un lien, puis chaque partie arrive toute seule', 
 	await julien.getByLabel('Nom ou pseudonyme').fill('Julien');
 	await julien.getByRole('button', { name: 'Créer mon compte' }).click();
 	await expect(julien.getByRole('heading', { level: 1, name: 'Invitation' })).toBeVisible();
-	await expect(julien.getByLabel('Maman est')).toBeVisible();
+	await expect(julien.getByRole('heading', { name: 'Léa vous invite' })).toBeVisible();
+	await expect(julien.getByText('Vous êtes Julien. Vous suivrez Maman ensemble.')).toBeVisible();
+	await image(julien, 'accepter');
 	await verifier(julien);
-	await julien.getByRole('button', { name: 'Accepter' }).click();
+	await julien.getByRole('button', { name: "C'est bon" }).click();
 	await expect(julien).toHaveURL(/joueurs/);
-	await expect(julien.getByRole('button', { name: 'Modifier Julien' })).toContainText("1 victoire sur 1 partie C'est vous");
-	await expect(julien.getByRole('button', { name: 'Modifier Léa' })).toContainText('0 victoire sur 2 parties Relié à son compte');
-	await expect(julien.getByRole('button', { name: 'Modifier Maman' })).toContainText('1 victoire sur 1 partie Partagé avec Léa');
+	await expect(julien.getByRole('button', { name: 'Fiche de Julien' })).toContainText("1 victoire sur 1 partie C'est vous");
+	await expect(julien.getByRole('button', { name: 'Fiche de Léa' })).toContainText('0 victoire sur 2 parties Relié');
+	await expect(julien.getByRole('button', { name: 'Fiche de Maman' })).toContainText('1 victoire sur 1 partie Avec Léa');
 	await verifier(julien);
 	await julien.goto('historique/');
 	await expect(julien.getByText('1 partie', { exact: true })).toBeVisible();
@@ -113,14 +127,15 @@ test('un identifiant dicté, une demande, puis la fin du partage', async ({ page
 	await inscrire(ana, 'Ana');
 	const bob = await appareil(browser);
 	await inscrire(bob, 'Bob');
-	await bob.goto('joueurs/');
-	const identifiant = (await bob.locator('.identifiant').textContent())!;
+	await bob.goto('compte/');
+	const identifiant = (await bob.locator('#proches ~ p .identifiant').textContent())!;
 	expect(identifiant).toMatch(/^Bob#\d{4,}$/);
 
 	await jouer(ana, { Ana: 3, Bob: 5 });
 	await ana.goto('joueurs/');
-	await ana.getByRole('button', { name: 'Modifier Bob' }).click();
-	await ana.getByRole('button', { name: 'Relier à son compte' }).click();
+	await ana.getByRole('button', { name: 'Fiche de Bob' }).click();
+	await ana.getByRole('button', { name: 'Inviter Bob' }).click();
+	await ana.getByText("J'ai son identifiant").click();
 	await ana.getByLabel('Son identifiant').fill('bob');
 	await ana.getByRole('button', { name: 'Envoyer la demande' }).click();
 	await expect(ana.getByRole('alert')).toContainText('ressemble à Léa#2075');
@@ -131,15 +146,18 @@ test('un identifiant dicté, une demande, puis la fin du partage', async ({ page
 	await synchroniser(bob);
 	await bob.goto('joueurs/');
 	await bob.getByRole('button', { name: 'Répondre à Ana' }).click();
+	await expect(bob.getByText('Vous êtes Bob.')).toBeVisible();
+	await bob.getByRole('button', { name: "Ce n'est pas ça, corriger" }).click();
 	await expect(bob.getByLabel('Vous êtes')).toBeVisible();
 	await verifier(bob);
-	await bob.getByRole('button', { name: 'Accepter' }).click();
-	await expect(bob.getByRole('button', { name: 'Modifier Bob' })).toContainText('1 victoire sur 1 partie');
+	await bob.getByRole('button', { name: "C'est bon" }).click();
+	await expect(bob.getByRole('button', { name: 'Fiche de Bob' })).toContainText('1 victoire sur 1 partie');
 
-	await bob.getByRole('button', { name: 'Modifier Ana' }).click();
+	await bob.getByRole('button', { name: 'Fiche de Ana' }).click();
+	await bob.getByText('Plus', { exact: true }).click();
 	await bob.getByRole('button', { name: 'Ne plus partager' }).click();
 	await bob.getByRole('button', { name: 'Arrêter', exact: true }).click();
-	await expect(bob.getByRole('button', { name: 'Relier à son compte' })).toBeVisible();
+	await expect(bob.getByRole('heading', { name: 'Qui est-ce ?' })).toBeVisible();
 	await bob.goto('historique/');
 	await expect(bob.getByText('Victoire de Bob avec 5 points.')).toBeVisible();
 	await bob.context().close();
@@ -147,7 +165,6 @@ test('un identifiant dicté, une demande, puis la fin du partage', async ({ page
 
 test('une famille : je dis qui je suis, et chaque personne garde une seule carte', async ({ page: lea, browser }) => {
 	test.setTimeout(90_000);
-	const image = (p: Page, n: string) => (process.env.CAPTURES ? p.screenshot({ path: `${process.env.CAPTURES}/${n}-${test.info().project.name}.png`, fullPage: true }) : null);
 	await inscrire(lea, 'Léa');
 	await jouer(lea, { Léa: 5, Maman: 9 });
 	await lea.goto('groupes/');
@@ -156,7 +173,7 @@ test('une famille : je dis qui je suis, et chaque personne garde une seule carte
 	await expect(lea.getByRole('heading', { name: 'Qui êtes-vous dans ce groupe ?' })).toBeVisible();
 	await lea.getByRole('button', { name: "M'ajouter" }).click();
 	await expect(lea.getByRole('heading', { name: 'Qui êtes-vous dans ce groupe ?' })).toHaveCount(0);
-	await lea.getByRole('button', { name: 'Inviter un membre' }).click();
+	await lea.getByRole('button', { name: "Inviter quelqu'un" }).click();
 	const code = (await lea.locator('.code').textContent())!;
 
 	/* Maman vient de sa liste, Julien est nouveau : personne n'est recréé. */
@@ -177,9 +194,9 @@ test('une famille : je dis qui je suis, et chaque personne garde une seule carte
 	await image(lea, 'double');
 	await verifier(lea);
 	await lea.getByRole('button', { name: "C'est la même personne" }).click();
-	await expect(lea.getByRole('button', { name: /^Modifier/ })).toHaveCount(3);
-	await expect(lea.getByRole('button', { name: 'Modifier Léa' })).toContainText("0 victoire sur 1 partie C'est vous");
-	await expect(lea.getByRole('button', { name: 'Modifier Maman' })).toContainText('sur 2 parties');
+	await expect(lea.getByRole('button', { name: /^Fiche de/ })).toHaveCount(3);
+	await expect(lea.getByRole('button', { name: 'Fiche de Léa' })).toContainText("0 victoire sur 1 partie C'est vous");
+	await expect(lea.getByRole('button', { name: 'Fiche de Maman' })).toContainText('sur 2 parties');
 
 	const julien = await appareil(browser);
 	await inscrire(julien, 'Julien');
@@ -192,17 +209,21 @@ test('une famille : je dis qui je suis, et chaque personne garde une seule carte
 	await julien.getByRole('button', { name: 'Je suis Julien' }).click();
 	await expect(julien.getByRole('heading', { name: 'Qui êtes-vous dans ce groupe ?' })).toHaveCount(0);
 	await julien.goto('joueurs/');
-	await expect(julien.getByRole('button', { name: /^Modifier/ })).toHaveCount(3);
-	await expect(julien.getByRole('button', { name: 'Modifier Julien' })).toContainText("sur 1 partie C'est vous");
-	await expect(julien.getByRole('button', { name: 'Modifier Léa' })).toContainText('sur 1 partie Relié à son compte');
+	await expect(julien.getByRole('link', { name: 'Voir le classement de Durand' })).toBeVisible();
+	await image(julien, 'joueurs');
+	await verifier(julien);
+	await expect(julien.getByRole('button', { name: /^Fiche de/ })).toHaveCount(3);
+	await expect(julien.getByRole('button', { name: 'Fiche de Julien' })).toContainText("sur 1 partie C'est vous");
+	await expect(julien.getByRole('button', { name: 'Fiche de Léa' })).toContainText('sur 1 partie Relié');
 
 	/* « C'est moi » se défait, et se retrouve depuis la fiche. */
-	await julien.getByRole('button', { name: 'Modifier Julien' }).click();
+	await julien.getByRole('button', { name: 'Fiche de Julien' }).click();
+	await julien.getByText('Plus', { exact: true }).click();
 	await julien.getByRole('button', { name: "Ce n'est pas moi" }).click();
-	await julien.getByRole('button', { name: "C'est moi", exact: true }).click();
+	await julien.getByRole('radio', { name: "C'est moi" }).check();
 	await image(julien, 'fiche');
 	await verifier(julien);
 	await julien.getByRole('button', { name: "Oui, c'est moi" }).click();
-	await expect(julien.getByRole('button', { name: 'Modifier Julien' })).toContainText("C'est vous");
+	await expect(julien.getByRole('button', { name: 'Fiche de Julien' })).toContainText("C'est vous");
 	await julien.context().close();
 });

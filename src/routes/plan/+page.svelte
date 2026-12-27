@@ -11,7 +11,7 @@
 		['/imprimer', 'Imprimer', 'feuilles vierges à la taille de la boîte, en A4 ou en A5'],
 		['/reglages', 'Réglages', 'thème, export et import'],
 		['/compte', 'Compte', 'synchronisation facultative'],
-		['/groupes', 'Groupes', 'classements en famille'],
+		['/groupes', 'Famille et amis', 'groupes et classements'],
 		['/confidentialite', 'Confidentialité', 'ce qui est enregistré, et où'],
 		['/accessibilite', 'Accessibilité', 'déclaration et contact']
 	] as const;
