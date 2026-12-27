@@ -3681,3 +3681,123 @@
 	--vif: #e47c78;
 }
 }
+[data-jeu='kingdomino'][data-jeu='kingdomino'][data-jeu='kingdomino'] {
+	--ardoise: #1b3f63;
+	--ardoise-2: #325273;
+	--cadre: #ffcb3d;
+	--vif: #ffcb3d;
+}
+[data-jeu='faraway'][data-jeu='faraway'][data-jeu='faraway'] {
+	--ardoise: #4a2560;
+	--ardoise-2: #5c3b70;
+	--cadre: #ff9d4d;
+	--vif: #ffa55b;
+}
+[data-jeu='splendor'][data-jeu='splendor'][data-jeu='splendor'] {
+	--ardoise: #0f3d38;
+	--ardoise-2: #27504c;
+	--cadre: #f4b860;
+	--vif: #f4b860;
+}
+[data-jeu='patchwork'][data-jeu='patchwork'][data-jeu='patchwork'] {
+	--ardoise: #183d4d;
+	--ardoise-2: #2f505f;
+	--cadre: #f28f79;
+	--vif: #f5ac9c;
+}
+[data-jeu='chateaux-de-bourgogne'][data-jeu='chateaux-de-bourgogne'][data-jeu='chateaux-de-bourgogne'] {
+	--ardoise: #4a1f2c;
+	--ardoise-2: #5c3541;
+	--cadre: #e6b84a;
+	--vif: #e6b84a;
+}
+[data-jeu='ruines-perdues-de-narak'][data-jeu='ruines-perdues-de-narak'][data-jeu='ruines-perdues-de-narak'] {
+	--ardoise: #143f3c;
+	--ardoise-2: #2c5250;
+	--cadre: #f0a63a;
+	--vif: #f2b152;
+}
+[data-jeu='scythe'][data-jeu='scythe'][data-jeu='scythe'] {
+	--ardoise: #5a231c;
+	--ardoise-2: #6b3933;
+	--cadre: #f2bf45;
+	--vif: #f2bf45;
+}
+[data-jeu='age-de-pierre'][data-jeu='age-de-pierre'][data-jeu='age-de-pierre'] {
+	--ardoise: #3b2c20;
+	--ardoise-2: #4f4136;
+	--cadre: #e58a3c;
+	--vif: #eba467;
+}
+[data-jeu='scout'][data-jeu='scout'][data-jeu='scout'] {
+	--ardoise: #3a1f6b;
+	--ardoise-2: #4e357a;
+	--cadre: #f2c230;
+	--vif: #f2c230;
+}
+[data-jeu='tres-fute'][data-jeu='tres-fute'][data-jeu='tres-fute'] {
+	--ardoise: #1b1b2e;
+	--ardoise-2: #323243;
+	--cadre: #ff5a4a;
+	--vif: #ff7163;
+}
+[data-jeu='everdell'][data-jeu='everdell'][data-jeu='everdell'] {
+	--ardoise: #2b3b26;
+	--ardoise-2: #404f3c;
+	--cadre: #e8944a;
+	--vif: #eeb079;
+}
+[data-jeu='earth'][data-jeu='earth'][data-jeu='earth'] {
+	--ardoise: #17443f;
+	--ardoise-2: #2e5752;
+	--cadre: #e6b84c;
+	--vif: #e9bf5e;
+}
+[data-jeu='draftosaurus'][data-jeu='draftosaurus'][data-jeu='draftosaurus'] {
+	--ardoise: #1f4a2c;
+	--ardoise-2: #355c41;
+	--cadre: #ff9a3d;
+	--vif: #ffbc7f;
+}
+[data-jeu='sushi-go'][data-jeu='sushi-go'][data-jeu='sushi-go'] {
+	--ardoise: #1c3f4f;
+	--ardoise-2: #335261;
+	--cadre: #ff8a5c;
+	--vif: #ffad8d;
+}
+[data-jeu='takenoko'][data-jeu='takenoko'][data-jeu='takenoko'] {
+	--ardoise: #4a2440;
+	--ardoise-2: #5c3a53;
+	--cadre: #a8d84e;
+	--vif: #a8d84e;
+}
+[data-jeu='heat'][data-jeu='heat'][data-jeu='heat'] {
+	--ardoise: #5a1a1e;
+	--ardoise-2: #6b3135;
+	--cadre: #ffb52e;
+	--vif: #ffb52e;
+}
+[data-jeu='wingspan'][data-jeu='wingspan'][data-jeu='wingspan'] {
+	--ardoise: #1f3f5c;
+	--ardoise-2: #35526c;
+	--cadre: #f2b84b;
+	--vif: #f3bb52;
+}
+[data-jeu='cascadia'][data-jeu='cascadia'][data-jeu='cascadia'] {
+	--ardoise: #134a45;
+	--ardoise-2: #2b5c58;
+	--cadre: #ff9f6b;
+	--vif: #ffbc97;
+}
+[data-jeu='chateau-combo'][data-jeu='chateau-combo'][data-jeu='chateau-combo'] {
+	--ardoise: #4a1f5e;
+	--ardoise-2: #5c356e;
+	--cadre: #f0a53a;
+	--vif: #f0a53a;
+}
+[data-jeu='foret-mixte'][data-jeu='foret-mixte'][data-jeu='foret-mixte'] {
+	--ardoise: #2f3d1c;
+	--ardoise-2: #445033;
+	--cadre: #e39a45;
+	--vif: #eab475;
+}

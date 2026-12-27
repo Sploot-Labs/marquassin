@@ -1,0 +1,127 @@
+{
+	"format": 1,
+	"id": "wingspan",
+	"version": 1,
+	"nom": "Wingspan",
+	"motsCles": [
+		"oiseaux",
+		"matagot",
+		"stonemaier",
+		"elizabeth hargrave",
+		"à tire d'ailes",
+		"oeufs",
+		"volière"
+	],
+	"symbole": "plume",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Nourriture inutilisée",
+			"valeur": {
+				"siVide": [
+					"inutilisee",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "oiseaux",
+			"libelle": "Cartes Oiseau",
+			"aide": "Points imprimés sur vos oiseaux posés",
+			"section": "Points sur les cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bonus",
+			"libelle": "Cartes Bonus",
+			"aide": "Points de chaque carte Bonus gardée",
+			"section": "Points sur les cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs de manche",
+			"aide": "Total de vos quatre manches sur le plateau d'objectifs",
+			"section": "Points sur les cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "oeufs",
+			"libelle": "Œufs",
+			"unite": "un œuf",
+			"aide": "Œufs posés sur vos cartes Oiseau",
+			"section": "1 point pour chaque",
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "nourriture",
+			"libelle": "Nourriture stockée",
+			"unite": "un jeton stocké",
+			"aide": "Jetons posés sur vos cartes Oiseau, pas ceux de votre réserve",
+			"section": "1 point pour chaque",
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "glissees",
+			"libelle": "Cartes glissées",
+			"unite": "une carte glissée",
+			"aide": "Cartes placées sous vos cartes Oiseau",
+			"section": "1 point pour chaque",
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "inutilisee",
+			"libelle": "Nourriture inutilisée",
+			"unite": "un jeton restant",
+			"aide": "Jetons de votre réserve : aucun point, ils départagent",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"score": {
+		"somme": [
+			"oiseaux",
+			"bonus",
+			"objectifs",
+			"oeufs",
+			"nourriture",
+			"glissees"
+		]
+	},
+	"source": {
+		"titre": "Wingspan, livret de règles français, Matagot (2018)",
+		"url": "https://cdn.1j1ju.com/medias/70/bd/a0-wingspan-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu. Jeu de base seulement : le nectar et les autres ajouts des extensions ne sont pas comptés. Le livret ne donne pas d'exemple de décompte complet."
+	},
+	"remarques": [
+		"Objectifs, côté vert du plateau : à égalité, additionnez les points de la place partagée et des suivantes, puis divisez entre les ex aequo en arrondissant vers le bas.",
+		"Objectifs, côté bleu : 1 point par succès, 5 au plus par manche.",
+		"Égalité : la nourriture inutilisée départage, puis la victoire est partagée."
+	]
+}

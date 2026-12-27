@@ -1,0 +1,453 @@
+{
+	"format": 1,
+	"id": "sushi-go",
+	"version": 1,
+	"nom": "Sushi Go!",
+	"motsCles": [
+		"cocktail games",
+		"gamewright",
+		"cartes",
+		"draft",
+		"phil walker-harding",
+		"maki"
+	],
+	"symbole": "poisson",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 3,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cartes Dessert",
+			"valeur": "desserts",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "makis",
+			"libelle": "Symboles maki",
+			"unite": "un maki",
+			"aide": "Comptez les symboles, pas les cartes : 6 points au premier, 3 au deuxième",
+			"type": "compteur",
+			"min": 0,
+			"max": 28
+		},
+		{
+			"id": "tempuras",
+			"libelle": "Cartes Tempura",
+			"unite": "un tempura",
+			"aide": "5 points par paire",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "sashimis",
+			"libelle": "Cartes Sashimis",
+			"unite": "un sashimi",
+			"aide": "10 points par trio",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "raviolis",
+			"libelle": "Cartes Ravioli",
+			"unite": "un ravioli",
+			"aide": "1, 3, 6, 10 points, puis 15 à partir de 5 cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "sushis",
+			"libelle": "Points des sushis",
+			"aide": "Omelette 1, saumon 2, calamar 3 ; sur un wasabi : 3, 6 ou 9",
+			"type": "nombre",
+			"min": 0,
+			"max": 45,
+			"raccourcis": [
+				1,
+				2,
+				3,
+				6,
+				9
+			]
+		},
+		{
+			"id": "desserts",
+			"libelle": "Cartes Dessert",
+			"unite": "un dessert",
+			"aide": "Sur les trois manches : 6 points au premier, 6 de moins au dernier",
+			"portee": "partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-maki-premier",
+			"libelle": "Premier aux makis",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"makis",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"makis",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "makis"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-nombre-premiers",
+			"libelle": "Joueurs à la première place",
+			"valeur": {
+				"somme": [
+					"interne-maki-premier",
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": "interne-maki-premier"
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-maki-suite",
+			"libelle": "Makis hors première place",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-maki-premier",
+						"=",
+						1
+					]
+				},
+				"alors": 0,
+				"sinon": "makis"
+			}
+		},
+		{
+			"id": "interne-maki-second",
+			"libelle": "Deuxième aux makis",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-maki-suite",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"interne-nombre-premiers",
+								"=",
+								1
+							]
+						},
+						{
+							"compare": [
+								"interne-maki-suite",
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "interne-maki-suite"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-makis",
+			"libelle": "Points des makis",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-maki-premier",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"quotient": [
+						6,
+						"interne-nombre-premiers"
+					]
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-maki-second",
+							"=",
+							1
+						]
+					},
+					"alors": {
+						"quotient": [
+							3,
+							{
+								"somme": [
+									"interne-maki-second",
+									{
+										"autres": {
+											"operation": "somme",
+											"valeur": "interne-maki-second"
+										}
+									}
+								]
+							}
+						]
+					},
+					"sinon": 0
+				}
+			}
+		},
+		{
+			"id": "points-series",
+			"libelle": "Tempuras, sashimis et raviolis",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							5,
+							{
+								"quotient": [
+									"tempuras",
+									2
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							10,
+							{
+								"quotient": [
+									"sashimis",
+									3
+								]
+							}
+						]
+					},
+					{
+						"table": {
+							"valeur": "raviolis",
+							"points": [
+								0,
+								1,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-dessert-plus",
+			"libelle": "Le plus de desserts",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"desserts",
+								">=",
+								{
+									"autres": {
+										"operation": "max",
+										"valeur": "desserts"
+									}
+								}
+							]
+						},
+						{
+							"compare": [
+								"desserts",
+								">",
+								{
+									"autres": {
+										"operation": "min",
+										"valeur": "desserts"
+									}
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "interne-dessert-moins",
+			"libelle": "Le moins de desserts",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								{
+									"nombreJoueurs": true
+								},
+								">",
+								2
+							]
+						},
+						{
+							"compare": [
+								"desserts",
+								"<=",
+								{
+									"autres": {
+										"operation": "min",
+										"valeur": "desserts"
+									}
+								}
+							]
+						},
+						{
+							"compare": [
+								"desserts",
+								"<",
+								{
+									"autres": {
+										"operation": "max",
+										"valeur": "desserts"
+									}
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "points-desserts",
+			"libelle": "Points des desserts",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-dessert-plus",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"quotient": [
+						6,
+						{
+							"somme": [
+								"interne-dessert-plus",
+								{
+									"autres": {
+										"operation": "somme",
+										"valeur": "interne-dessert-plus"
+									}
+								}
+							]
+						}
+					]
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-dessert-moins",
+							"=",
+							1
+						]
+					},
+					"alors": {
+						"oppose": {
+							"quotient": [
+								6,
+								{
+									"somme": [
+										"interne-dessert-moins",
+										{
+											"autres": {
+												"operation": "somme",
+												"valeur": "interne-dessert-moins"
+											}
+										}
+									]
+								}
+							]
+						}
+					},
+					"sinon": 0
+				}
+			},
+			"portee": "partie"
+		}
+	],
+	"score": {
+		"somme": [
+			"points-makis",
+			"points-series",
+			"sushis"
+		]
+	},
+	"final": "points-desserts",
+	"source": {
+		"titre": "Règles du jeu Sushi Go!, Cocktail Games",
+		"url": "https://www.cocktailgames.com/wp-content/uploads/2016/03/Sushi_go_regles_BD.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne dit pas si un joueur sans aucun maki peut prendre la deuxième place : ici, il ne marque rien."
+	},
+	"remarques": [
+		"Makis : les ex aequo se partagent les points, arrondis vers le bas. Une égalité en tête supprime la deuxième place.",
+		"À 2 joueurs, personne ne perd de points pour les desserts. Si tout le monde en a autant, ils ne comptent pas.",
+		"Gardez vos cartes Dessert d'une manche à l'autre.",
+		"Égalité : le plus de cartes Dessert l'emporte, puis la victoire est partagée ici."
+	]
+}

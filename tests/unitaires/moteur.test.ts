@@ -28,14 +28,19 @@ describe('exemples de chaque jeu', () => {
 		const ids = readdirSync(join(import.meta.dirname, '../../src/lib/jeux'))
 			.filter((f) => f.endsWith('.json'))
 			.map((f) => f.slice(0, -5));
+		const tous = exemples();
 		for (const id of ids) {
 			expect(lireFeuille(jeu(id)), id).toMatchObject({ ok: true });
-			expect(exemples()[id]?.length, id).toBeGreaterThan(0);
+			expect(tous[id]?.length, id).toBeGreaterThan(0);
 		}
 	});
 });
 
 describe('cases vides', () => {
+	it('un bonus de majorité attend la saisie', () => {
+		const r = calculer(partie('cascadia', 'A', 'B', 'C'));
+		expect(r.participants[0]!.manches[0]!.calculs['bonus-montagnes']).toBeNull();
+	});
 	it('distingue vide et zéro', () => {
 		const p = partie('feuille-libre', 'A', 'B');
 		expect(calculer(p).participants[0]!.total).toBeNull();

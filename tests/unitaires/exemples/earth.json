@@ -1,0 +1,137 @@
+[
+	{
+		"nom": "fiche de score du livret, joueurs orange et bleu",
+		"manches": 1,
+		"saisies": {
+			"Orange": {
+				"0": {
+					"base": 29,
+					"evenements": -2,
+					"compost": 15,
+					"germes": 22,
+					"croissance": 12,
+					"terrains": 30,
+					"eco-perso": 18,
+					"eco-1": 20,
+					"eco-2": 13,
+					"faune": 34
+				}
+			},
+			"Bleu": {
+				"0": {
+					"base": 47,
+					"evenements": 0,
+					"compost": 28,
+					"germes": 19,
+					"croissance": 31,
+					"terrains": 6,
+					"eco-perso": 0,
+					"eco-1": 20,
+					"eco-2": 10,
+					"faune": 19
+				}
+			}
+		},
+		"totaux": {
+			"Orange": 191,
+			"Bleu": 180
+		},
+		"gagnants": [
+			"Orange"
+		]
+	},
+	{
+		"nom": "égalité départagée aux jetons Sol",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 30,
+					"evenements": 0,
+					"compost": 10,
+					"germes": 10,
+					"croissance": 10,
+					"terrains": 5,
+					"eco-perso": 0,
+					"eco-1": 0,
+					"eco-2": 0,
+					"faune": 15,
+					"sol": 4,
+					"main": 9,
+					"pions": 10
+				}
+			},
+			"B": {
+				"0": {
+					"base": 25,
+					"evenements": 5,
+					"compost": 10,
+					"germes": 10,
+					"croissance": 10,
+					"terrains": 5,
+					"eco-perso": 0,
+					"eco-1": 0,
+					"eco-2": 0,
+					"faune": 15,
+					"sol": 6,
+					"main": 2,
+					"pions": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité jusqu'aux germes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 30,
+					"evenements": 0,
+					"compost": 8,
+					"germes": 12,
+					"croissance": 10,
+					"terrains": 0,
+					"eco-perso": 0,
+					"eco-1": 0,
+					"eco-2": 0,
+					"faune": 10,
+					"sol": 3,
+					"main": 2,
+					"pions": 14
+				}
+			},
+			"B": {
+				"0": {
+					"base": 30,
+					"evenements": 0,
+					"compost": 10,
+					"germes": 10,
+					"croissance": 10,
+					"terrains": 0,
+					"eco-perso": 0,
+					"eco-1": 0,
+					"eco-2": 0,
+					"faune": 10,
+					"sol": 3,
+					"main": 2,
+					"pions": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

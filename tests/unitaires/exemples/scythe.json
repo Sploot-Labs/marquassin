@@ -1,0 +1,152 @@
+[
+	{
+		"nom": "exemple du livret, 13 ressources à 10 de popularité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 0,
+					"popularite": 10,
+					"etoiles": 0,
+					"territoires": 0,
+					"ressources": 13,
+					"batiments": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 12
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "les trois tranches de popularité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 10,
+					"popularite": 6,
+					"etoiles": 3,
+					"territoires": 5,
+					"ressources": 5,
+					"batiments": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 10,
+					"popularite": 7,
+					"etoiles": 3,
+					"territoires": 5,
+					"ressources": 5,
+					"batiments": 2
+				}
+			},
+			"C": {
+				"0": {
+					"pieces": 10,
+					"popularite": 13,
+					"etoiles": 3,
+					"territoires": 5,
+					"ressources": 5,
+					"batiments": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 43,
+			"C": 53
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "l'Usine vaut trois territoires",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 0,
+					"popularite": 18,
+					"etoiles": 6,
+					"territoires": 4,
+					"ressources": 0,
+					"batiments": 9,
+					"usine": true
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 60,
+					"popularite": 0,
+					"etoiles": 0,
+					"territoires": 0,
+					"ressources": 0,
+					"batiments": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 63,
+			"B": 60
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux unités, puis à la puissance",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 20,
+					"popularite": 0,
+					"etoiles": 0,
+					"territoires": 0,
+					"ressources": 0,
+					"batiments": 0,
+					"unites": 9,
+					"puissance": 3
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 20,
+					"popularite": 0,
+					"etoiles": 0,
+					"territoires": 0,
+					"ressources": 0,
+					"batiments": 0,
+					"unites": 9,
+					"puissance": 5
+				}
+			},
+			"C": {
+				"0": {
+					"pieces": 20,
+					"popularite": 0,
+					"etoiles": 0,
+					"territoires": 0,
+					"ressources": 0,
+					"batiments": 0,
+					"unites": 8,
+					"puissance": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20,
+			"C": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

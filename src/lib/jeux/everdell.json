@@ -1,0 +1,140 @@
+{
+	"format": 1,
+	"id": "everdell",
+	"version": 1,
+	"nom": "Everdell",
+	"motsCles": [
+		"starling games",
+		"matagot",
+		"james wilson",
+		"créatures",
+		"constructions",
+		"forêt",
+		"ouvriers"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Événements réalisés",
+			"valeur": {
+				"siVide": [
+					"nb-evenements",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Ressources restantes",
+			"valeur": {
+				"siVide": [
+					"ressources",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "base",
+			"libelle": "Valeur de base des cartes",
+			"aide": "Points imprimés sur les cartes de votre ville",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": -10,
+			"max": 150
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Point",
+			"aide": "Valeur totale, y compris ceux posés sur vos cartes",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "prosperite",
+			"libelle": "Bonus de prospérité",
+			"aide": "Points bonus des cartes violettes, sans leur valeur de base",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "voyage",
+			"libelle": "Voyage",
+			"aide": "Points des lieux Voyage où sont vos ouvriers",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 40,
+			"raccourcis": [
+				2,
+				3,
+				4,
+				5
+			]
+		},
+		{
+			"id": "evenements",
+			"libelle": "Événements",
+			"aide": "Points des événements de base et spéciaux",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "nb-evenements",
+			"libelle": "Nombre d'événements réalisés",
+			"unite": "un événement",
+			"aide": "Premier départage",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"unite": "une ressource",
+			"aide": "Second départage",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"score": {
+		"somme": [
+			"base",
+			"jetons",
+			"prosperite",
+			"voyage",
+			"evenements"
+		]
+	},
+	"source": {
+		"titre": "Everdell, livret de règles en français",
+		"url": "https://ilo307.fidelio.ca/Public/pdf/Everdell-FR-Rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret français hébergée par un tiers. Jeu de base seul, sans extension."
+	},
+	"remarques": [
+		"Égalité : le plus d'événements, puis le plus de ressources restantes, puis la victoire est partagée.",
+		"En solo, le score de Paillasson suit un décompte à part, non calculé ici."
+	]
+}

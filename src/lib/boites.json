@@ -954,5 +954,197 @@
 		"sur": true,
 		"source": "https://www.ludum.fr/jeux-de-strategie-inities/wyrmspan-6668",
 		"note": "Source unique, fiche de la version française Matagot."
+	},
+	"kingdomino": {
+		"mm": [
+			200,
+			200,
+			50
+		],
+		"sur": true,
+		"source": "https://www.espritjeu.com/jeux-de-strategie/kingdomino.html",
+		"note": "Esprit Jeu : 20 x 20 x 5 cm."
+	},
+	"faraway": {
+		"mm": [
+			180,
+			130,
+			40
+		],
+		"sur": false,
+		"source": "https://www.espritjeu.com/jeux-de-strategie/faraway.html",
+		"note": "Esprit Jeu : 18 x 13 x 4 cm ; Ludum : 19 x 14 x 5 cm. Les deux fiches divergent, minimum retenu."
+	},
+	"splendor": {
+		"mm": [
+			275,
+			215,
+			65
+		],
+		"sur": true,
+		"source": "https://www.espritjeu.com/jeu-de-societe/splendor.html",
+		"note": "Esprit Jeu, édition 2024 : 27,5 x 21,5 x 6,5 cm ; source unique. La boîte de 2014 n'a pas été mesurée."
+	},
+	"patchwork": {
+		"mm": [
+			200,
+			200,
+			45
+		],
+		"sur": true,
+		"source": "https://www.asmodee.co.uk/products/log0075-patchwork",
+		"note": "Asmodee Royaume-Uni, édition Lookout : 20 x 20 x 4,5 cm. Boîte française non vérifiée."
+	},
+	"chateaux-de-bourgogne": {
+		"mm": null,
+		"sur": false,
+		"source": "https://www.ludum.fr/gestion-optimisation/les-chateaux-de-bourgogne-975",
+		"note": "La fiche consultée ne donne pas les dimensions."
+	},
+	"ruines-perdues-de-narak": {
+		"mm": [
+			370,
+			255,
+			75
+		],
+		"sur": false,
+		"source": "https://www.ludum.fr/jeux-de-strategie-inities/les-ruines-perdues-de-narak-1336",
+		"note": "Ludum, qui cite Myludo : 37 x 25,5 x 7,5 cm ; source unique."
+	},
+	"scythe": {
+		"mm": [
+			362,
+			298,
+			98
+		],
+		"sur": true,
+		"source": "https://www.matagot.com/en/expert-games/121-scythe.html",
+		"note": "Matagot, éditeur : 362 x 298 x 98 mm."
+	},
+	"age-de-pierre": {
+		"mm": [
+			315,
+			230,
+			90
+		],
+		"sur": false,
+		"source": "https://www.ludum.fr/jeux-de-strategie-inities/l-age-de-pierre-278",
+		"note": "Ludum : 31,5 x 23 x 9 cm. Noble Knight, édition anglaise de 2013 : environ 318 x 229 x 95."
+	},
+	"scout": {
+		"mm": null,
+		"sur": false,
+		"source": "https://oinkgames.com/en/games/analog/scout/",
+		"note": "Dimensions absentes de la page de l'éditeur. Des extraits de fiches marchandes, non ouvertes, évoquent environ 110 x 65 x 36 à 40."
+	},
+	"tres-fute": {
+		"mm": [
+			180,
+			130,
+			40
+		],
+		"sur": true,
+		"source": "https://www.espritjeu.com/jeux-d-ambiance/tres-fute.html",
+		"note": "Esprit Jeu (VF, réf. 88190) : 13 x 18 x 4 cm ; source unique."
+	},
+	"everdell": {
+		"mm": [
+			297,
+			297,
+			71
+		],
+		"sur": true,
+		"source": "https://www.matagot.com/en/family-games/478-everdell.html",
+		"note": "Matagot : 297 x 297 x 71 ; édition essentielle 297 x 297 x 72."
+	},
+	"earth": {
+		"mm": [
+			300,
+			300,
+			75
+		],
+		"sur": true,
+		"source": "https://www.espritjeu.com/jeux-de-strategie/earth.html",
+		"note": "Esprit Jeu (VF Lucky Duck Games) : 30 x 30 x 7,5 cm ; source unique."
+	},
+	"draftosaurus": {
+		"mm": [
+			201,
+			201,
+			56
+		],
+		"sur": true,
+		"source": "https://ankama-shop.com/en/games-goodies/1997-draftosaurus.html",
+		"note": "Boutique d'Ankama : 20,1 x 20,1 x 5,6 cm ; Noble Knight : 8 x 8 x 2,25 pouces."
+	},
+	"sushi-go": {
+		"mm": [
+			146,
+			108,
+			38
+		],
+		"sur": false,
+		"source": "https://www.hobbyco.com.au/GWI249",
+		"note": "Boîte en métal de l'édition Gamewright : 4,25 x 5,75 x 1,5 pouces. John Lewis : 14 x 10,2 x 4 cm. Rien de publié pour l'édition Cocktail Games."
+	},
+	"takenoko": {
+		"mm": [
+			279,
+			279,
+			83
+		],
+		"sur": true,
+		"source": "https://www.matagot.com/en/family-games/248-takenoko.html",
+		"note": "Matagot : 279 x 279 x 83 mm ; la réédition « New Eco » est annoncée à 295 x 295 x 75 mm."
+	},
+	"heat": {
+		"mm": [
+			298,
+			298,
+			102
+		],
+		"sur": true,
+		"source": "https://www.nobleknight.com/P/2148016754/Heat---Pedal-to-the-Metal",
+		"note": "Noble Knight : 11,75 x 11,75 x 4 pouces ; BoardGameGeek, édition allemande : 11,70 x 11,70 x 4,09 pouces."
+	},
+	"wingspan": {
+		"mm": [
+			295,
+			295,
+			70
+		],
+		"sur": true,
+		"source": "https://www.matagot.com/en/family-games/571-wingspan.html",
+		"note": "Matagot, éditeur : 295 x 295 x 70 mm. Ludum donne 295 x 293 x 75."
+	},
+	"cascadia": {
+		"mm": [
+			249,
+			249,
+			77
+		],
+		"sur": false,
+		"source": "https://gamenerdz.com/box-insert-color-cascadia",
+		"note": "Boîte extérieure d'après un fabricant de rangements, édition non précisée. Un revendeur suisse donne environ 243 x 241 x 74 pour l'emballage français."
+	},
+	"chateau-combo": {
+		"mm": [
+			180,
+			130,
+			45
+		],
+		"sur": true,
+		"source": "https://www.ludum.fr/jeux-de-strategie-en-famille/chateau-combo-7905",
+		"note": "Ludum, version française : 13 x 4,5 x 18 cm ; source unique."
+	},
+	"foret-mixte": {
+		"mm": [
+			225,
+			165,
+			50
+		],
+		"sur": true,
+		"source": "https://www.ludum.fr/jeux-de-strategie-inities/foret-mixte-5959",
+		"note": "Ludum, réf. LKGFOM01FR : 16,5 x 5 x 22,5 cm ; Esprit Jeu : 16 x 23 x 5."
 	}
 }

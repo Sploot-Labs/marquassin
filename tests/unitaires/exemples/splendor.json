@@ -1,0 +1,89 @@
+[
+	{
+		"nom": "nobles décisifs, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 10,
+					"nobles": 2
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 15,
+					"nobles": 0
+				}
+			},
+			"C": {
+				"0": {
+					"cartes": 8,
+					"nobles": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 15,
+			"C": 11
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité, le moins de cartes achetées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 12,
+					"nobles": 1,
+					"achetees": 14
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 15,
+					"nobles": 0,
+					"achetees": 11
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 15
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 13,
+					"nobles": 1,
+					"achetees": 12
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 16,
+					"nobles": 0,
+					"achetees": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

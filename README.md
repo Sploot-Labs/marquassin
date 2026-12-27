@@ -40,7 +40,7 @@ Sous Windows, `npm run e2e` demande le `sh` fourni avec Git. Sans lui, `npx play
 
 Un jeu est un fichier JSON dans `src/lib/jeux`, jamais du code. Partez d'un jeu proche, puis ajoutez dans `tests/unitaires/exemples`, sous le même nom de fichier, au moins une partie dont le résultat est connu, si possible l'exemple du livret. La commande `npm run jeux` régénère le catalogue. Elle refuse un fichier invalide, sans source ou sans exemple.
 
-Une feuille décrit ses champs (`nombre`, `compteur`, `cases`, `case`, `choix`), des calculs intermédiaires, puis le score. Les formules sont des arbres d'opérations prises dans une liste fermée : somme, produit, minimum, maximum, division entière, condition, table de points, comparaison avec les autres joueurs. Rien n'est évalué comme du code. Une case vide n'est pas un zéro. Changer une feuille impose d'augmenter `version` : une partie commencée garde celle de son début.
+Une feuille décrit ses champs (`nombre`, `compteur`, `cases`, `case`, `choix`), des calculs intermédiaires, puis le score. Les formules sont des arbres d'opérations prises dans une liste fermée : somme, produit, minimum, maximum, division entière, condition, table de points, comparaison avec les autres joueurs. Rien n'est évalué comme du code. Une case vide n'est pas un zéro. Un calcul dont l'identifiant commence par `interne-` sert au score sans être affiché. Changer une feuille impose d'augmenter `version` : une partie commencée garde celle de son début.
 
 Quand une victoire ne dépend pas des points (finale gagnée, suprématie militaire), `victoires` la désigne : elle passe devant le total et clôt la partie. `node outils/verifier-jeu.ts <id>` contrôle un jeu seul.
 

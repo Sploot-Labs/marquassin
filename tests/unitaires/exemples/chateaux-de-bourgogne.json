@@ -1,0 +1,140 @@
+[
+	{
+		"nom": "exemples du livret pour les tuiles jaunes 15, 17, 22 et 24",
+		"manches": 1,
+		"saisies": {
+			"Dario": {
+				"0": {
+					"piste": 0,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 0,
+					"types-vendus": 4
+				}
+			},
+			"Benno": {
+				"0": {
+					"piste": 0,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 0,
+					"batiments": 6
+				}
+			},
+			"Anna": {
+				"0": {
+					"piste": 0,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 0,
+					"animaux": 3
+				}
+			}
+		},
+		"totaux": {
+			"Dario": 12,
+			"Benno": 24,
+			"Anna": 12
+		},
+		"gagnants": [
+			"Benno"
+		]
+	},
+	{
+		"nom": "décompte complet, une tuile ouvrier isolée ne rapporte rien",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 180,
+					"marchandises": 2,
+					"pepites": 3,
+					"ouvriers": 5,
+					"vendues": 11,
+					"bonus": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 195,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 204,
+			"B": 195
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux cases vides",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 150,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 0,
+					"vides": 4,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 150,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 0,
+					"vides": 2,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 150,
+			"B": 150
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité départagée à l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 150,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 0,
+					"vides": 2,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 150,
+					"marchandises": 0,
+					"pepites": 0,
+					"ouvriers": 0,
+					"vides": 2,
+					"ordre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 150,
+			"B": 150
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

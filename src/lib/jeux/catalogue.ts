@@ -55,7 +55,10 @@ export const catalogue: EntreeCatalogue[] = [
 			"repos production",
 			"merveille",
 			"seven",
-			"nouvelle édition"
+			"nouvelle édition",
+			"leaders",
+			"cities",
+			"armada"
 		],
 		"joueurs": {
 			"min": 3,
@@ -75,11 +78,14 @@ export const catalogue: EntreeCatalogue[] = [
 			"civilisation",
 			"repos production",
 			"merveille",
-			"seven"
+			"seven",
+			"leaders",
+			"cities",
+			"armada"
 		],
 		"joueurs": {
 			"min": 3,
-			"max": 7
+			"max": 8
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -117,7 +123,12 @@ export const catalogue: EntreeCatalogue[] = [
 			"repos production",
 			"merveille",
 			"deux joueurs",
-			"seven"
+			"seven",
+			"panthéon",
+			"pantheon",
+			"agora",
+			"divinités",
+			"sénat"
 		],
 		"joueurs": {
 			"min": 2,
@@ -159,7 +170,10 @@ export const catalogue: EntreeCatalogue[] = [
 			"uwe rosenberg",
 			"funforge",
 			"lookout",
-			"2016"
+			"2016",
+			"fermiers de la lande",
+			"farmers of the moor",
+			"chevaux"
 		],
 		"joueurs": {
 			"min": 1,
@@ -407,6 +421,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "cascadia",
+		"nom": "Cascadia",
+		"symbole": "montagne",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"tuiles",
+			"faune",
+			"habitats",
+			"flatout games",
+			"lucky duck games",
+			"randy flynn",
+			"nature"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "celestia",
 		"nom": "Celestia",
 		"symbole": "avion",
@@ -444,6 +480,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 8
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "chateau-combo",
+		"nom": "Château Combo",
+		"symbole": "cle",
+		"ambiance": "fete",
+		"motsCles": [
+			"castle combo",
+			"catch up games",
+			"cartes",
+			"personnages",
+			"clefs",
+			"grégory grard",
+			"mathieu roussel"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -658,6 +716,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "draftosaurus",
+		"nom": "Draftosaurus",
+		"symbole": "dino",
+		"ambiance": "jungle",
+		"motsCles": [
+			"ankama",
+			"dinosaures",
+			"zoo",
+			"draft",
+			"enclos",
+			"été",
+			"hiver"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "dune-imperium",
 		"nom": "Dune : Imperium",
 		"symbole": "goutte",
@@ -704,6 +784,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "earth",
+		"nom": "Earth",
+		"symbole": "plante",
+		"ambiance": "jungle",
+		"motsCles": [
+			"inside up games",
+			"lucky duck games",
+			"maxime tardif",
+			"nature",
+			"plantes",
+			"île",
+			"tableau"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "esquisse",
 		"nom": "Esquissé ?",
 		"symbole": "crayon",
@@ -722,6 +824,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 3
+	},
+	{
+		"id": "everdell",
+		"nom": "Everdell",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"starling games",
+			"matagot",
+			"james wilson",
+			"créatures",
+			"constructions",
+			"forêt",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "exploding-kittens",
@@ -744,6 +868,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "faraway",
+		"nom": "Faraway",
+		"symbole": "soleil",
+		"ambiance": "jungle",
+		"motsCles": [
+			"cartes",
+			"alula",
+			"régions",
+			"sanctuaires",
+			"renommée",
+			"catch up games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "feuille-libre",
@@ -826,6 +971,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "foret-mixte",
+		"nom": "Forêt Mixte",
+		"symbole": "arbre",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"forest shuffle",
+			"mischwald",
+			"lookout",
+			"kosch",
+			"arbres",
+			"animaux",
+			"champignons"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "gloomhaven",
 		"nom": "Gloomhaven",
 		"symbole": "epee",
@@ -886,6 +1053,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 1
+	},
+	{
+		"id": "heat",
+		"nom": "Heat",
+		"symbole": "drapeaufin",
+		"ambiance": "rails",
+		"motsCles": [
+			"pedal to the metal",
+			"days of wonder",
+			"course",
+			"voitures",
+			"championnat",
+			"formule 1"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
 	},
 	{
 		"id": "hitster",
@@ -950,6 +1138,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "kingdomino",
+		"nom": "Kingdomino",
+		"symbole": "couronne",
+		"ambiance": "prairie",
+		"motsCles": [
+			"dominos",
+			"royaume",
+			"blue orange",
+			"bruno cathala",
+			"couronnes",
+			"terrains"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "kronologic",
 		"nom": "Kronologic : Paris 1920",
 		"symbole": "loupe",
@@ -968,6 +1177,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "age-de-pierre",
+		"nom": "L'Âge de pierre",
+		"symbole": "feu",
+		"ambiance": "prairie",
+		"motsCles": [
+			"stone age",
+			"hans im glück",
+			"z-man",
+			"filosofia",
+			"bernd brunnhofer",
+			"michael tummelhofer",
+			"préhistoire"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "l-imposteur",
@@ -1100,6 +1331,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "chateaux-de-bourgogne",
+		"nom": "Les Châteaux de Bourgogne",
+		"symbole": "hexagone",
+		"ambiance": "prairie",
+		"motsCles": [
+			"the castles of burgundy",
+			"die burgen von burgund",
+			"stefan feld",
+			"alea",
+			"ravensburger",
+			"dés",
+			"tuiles"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "les-hauts-fourneaux",
 		"nom": "Les Hauts Fourneaux",
 		"symbole": "piece",
@@ -1143,6 +1396,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "ruines-perdues-de-narak",
+		"nom": "Les Ruines perdues de Narak",
+		"symbole": "loupe",
+		"ambiance": "jungle",
+		"motsCles": [
+			"lost ruins of arnak",
+			"arnak",
+			"cge",
+			"czech games edition",
+			"iello",
+			"exploration",
+			"mín et elwen"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "loup-garou-pour-une-nuit",
@@ -1382,6 +1657,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 12
 	},
 	{
+		"id": "patchwork",
+		"nom": "Patchwork",
+		"symbole": "grille",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"couverture",
+			"boutons",
+			"tissu",
+			"couture",
+			"uwe rosenberg",
+			"lookout",
+			"funforge"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "pina-coladice",
 		"nom": "Piña Coladice",
 		"symbole": "de",
@@ -1569,6 +1866,47 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "scout",
+		"nom": "Scout",
+		"symbole": "cartes",
+		"ambiance": "fete",
+		"motsCles": [
+			"cartes",
+			"cirque",
+			"oink games",
+			"kei kajino",
+			"spectacle"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
+		"id": "scythe",
+		"nom": "Scythe",
+		"symbole": "etoile",
+		"ambiance": "metropole",
+		"motsCles": [
+			"stonemaier",
+			"jamey stegmaier",
+			"matagot",
+			"mechs",
+			"europa",
+			"jakub rozalski"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "skull-king",
 		"nom": "Skull King",
 		"symbole": "ancre",
@@ -1714,6 +2052,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "splendor",
+		"nom": "Splendor",
+		"symbole": "losange",
+		"ambiance": "salon",
+		"motsCles": [
+			"pierres précieuses",
+			"gemmes",
+			"joyaux",
+			"nobles",
+			"space cowboys",
+			"marc andré",
+			"prestige"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "stacking-chairs",
 		"nom": "Stacking Chairs",
 		"symbole": "tour",
@@ -1843,6 +2203,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "sushi-go",
+		"nom": "Sushi Go!",
+		"symbole": "poisson",
+		"ambiance": "salon",
+		"motsCles": [
+			"cocktail games",
+			"gamewright",
+			"cartes",
+			"draft",
+			"phil walker-harding",
+			"maki"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 3
+	},
+	{
 		"id": "symbiose",
 		"nom": "Symbiose",
 		"symbole": "goutte",
@@ -1854,6 +2235,28 @@ export const catalogue: EntreeCatalogue[] = [
 			"grenouille",
 			"nénuphar",
 			"jérémy partinico"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "takenoko",
+		"nom": "Takenoko",
+		"symbole": "plante",
+		"ambiance": "jungle",
+		"motsCles": [
+			"matagot",
+			"bombyx",
+			"antoine bauza",
+			"panda",
+			"bambou",
+			"jardinier",
+			"empereur"
 		],
 		"joueurs": {
 			"min": 2,
@@ -1949,6 +2352,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "tres-fute",
+		"nom": "Très futé !",
+		"symbole": "de",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"dés",
+			"that's pretty clever",
+			"ganz schön clever",
+			"schmidt",
+			"wolfgang warsch",
+			"roll and write",
+			"renard"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "twilight-imperium-4",
 		"nom": "Twilight Imperium (quatrième édition)",
 		"symbole": "couronne",
@@ -2024,6 +2449,28 @@ export const catalogue: EntreeCatalogue[] = [
 			"lucky duck",
 			"aeg",
 			"cartes"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "wingspan",
+		"nom": "Wingspan",
+		"symbole": "plume",
+		"ambiance": "prairie",
+		"motsCles": [
+			"oiseaux",
+			"matagot",
+			"stonemaier",
+			"elizabeth hargrave",
+			"à tire d'ailes",
+			"oeufs",
+			"volière"
 		],
 		"joueurs": {
 			"min": 1,

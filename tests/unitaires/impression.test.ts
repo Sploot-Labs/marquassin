@@ -39,3 +39,11 @@ test('une boîte minuscule ne donne pas de feuille illisible', () => {
 	const f = jeux.find((f) => f.id === 'agricola')!;
 	expect(planifier(contenuDe(f, 20), [45, 45])).toBeNull();
 });
+
+test('un calcul interne compte sans être imprimé', () => {
+	const f = jeux.find((f) => f.id === 'cascadia')!;
+	const libelles = contenuDe(f, 3).lignes.map((l) => l.libelle);
+	expect(f.calculs!.some((c) => c.id.startsWith('interne-'))).toBe(true);
+	expect(libelles).toContain('Bonus des montagnes');
+	expect(libelles.filter((l) => l.startsWith('En tête'))).toEqual([]);
+});

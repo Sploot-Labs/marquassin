@@ -1,0 +1,157 @@
+{
+	"format": 1,
+	"id": "chateau-combo",
+	"version": 1,
+	"nom": "Château Combo",
+	"motsCles": [
+		"castle combo",
+		"catch up games",
+		"cartes",
+		"personnages",
+		"clefs",
+		"grégory grard",
+		"mathieu roussel"
+	],
+	"symbole": "cle",
+	"ambiance": "fete",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Or restant",
+			"valeur": {
+				"siVide": [
+					"or",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "haut-gauche",
+			"libelle": "En haut à gauche",
+			"aide": "Points du parchemin de la carte ; une carte face cachée vaut 0",
+			"section": "Rangée du haut",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "haut-centre",
+			"libelle": "En haut au centre",
+			"section": "Rangée du haut",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "haut-droite",
+			"libelle": "En haut à droite",
+			"section": "Rangée du haut",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "milieu-gauche",
+			"libelle": "Au milieu à gauche",
+			"section": "Rangée du milieu",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "milieu-centre",
+			"libelle": "Au centre",
+			"section": "Rangée du milieu",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "milieu-droite",
+			"libelle": "Au milieu à droite",
+			"section": "Rangée du milieu",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "bas-gauche",
+			"libelle": "En bas à gauche",
+			"section": "Rangée du bas",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "bas-centre",
+			"libelle": "En bas au centre",
+			"section": "Rangée du bas",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "bas-droite",
+			"libelle": "En bas à droite",
+			"section": "Rangée du bas",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "clefs",
+			"libelle": "Clefs",
+			"unite": "une clef",
+			"aide": "1 point par clef gardée",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "or",
+			"libelle": "Or restant",
+			"unite": "une pièce d'or",
+			"aide": "Or hors des bourses : aucun point, il départage",
+			"section": "Réserve",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"score": {
+		"somme": [
+			"haut-gauche",
+			"haut-centre",
+			"haut-droite",
+			"milieu-gauche",
+			"milieu-centre",
+			"milieu-droite",
+			"bas-gauche",
+			"bas-centre",
+			"bas-droite",
+			"clefs"
+		]
+	},
+	"source": {
+		"titre": "Castle Combo, livret de règles anglais, Catch Up Games (2024)",
+		"url": "https://nastol.io/storage/games/files/chateau_combo/930827/castle_combo_rules_en.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret anglais de l'éditeur, hébergé par un tiers ; le livret français n'a pas pu être ouvert. Le nombre de joueurs vient d'une fiche de Ludum. Pour l'égalité, nous comptons l'or hors des bourses, le livret pouvant se lire autrement."
+	},
+	"remarques": [
+		"Avant le décompte, placez votre or restant sur vos cartes à bourse, dans la limite indiquée sur chacune.",
+		"Chaque parchemin ne regarde que votre propre tableau.",
+		"Égalité : l'or restant départage, puis la victoire est partagée."
+	]
+}

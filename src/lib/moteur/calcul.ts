@@ -1,5 +1,8 @@
 import type { Champ, Condition, Expr, Feuille, Participant, Partie, Valeur } from './types.ts';
 
+/** Un calcul « interne-... » sert au score sans être montré : une feuille plus ancienne reste lisible. */
+export const calculVisible = (c: { id: string }): boolean => !c.id.startsWith('interne-');
+
 /** Manche visée : son indice, ou `F` pour les cases de fin de partie. */
 export type Manche = number | 'F';
 

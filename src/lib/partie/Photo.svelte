@@ -2,7 +2,7 @@
 	import { tick, untrack } from 'svelte';
 	import { appeler, direErreur } from '#lib/etat/api.ts';
 	import { chargerFiche, preparer } from '#lib/etat/photo.ts';
-	import { calculer, champsDe } from '#lib/moteur/calcul.ts';
+	import { calculer, calculVisible, champsDe } from '#lib/moteur/calcul.ts';
 	import { lireSaisie, nomManche, saisirPhoto } from '#lib/moteur/partie.ts';
 	import { aVerifier, erreurLigne, valeurLue, type ElementLu, type LecturePhoto, type LigneLue } from '#lib/moteur/photo.ts';
 	import { avisLimites, ecrireNombre } from '#lib/moteur/textes.ts';
@@ -50,7 +50,7 @@
 			? 'incomplet'
 			: `${ecrireNombre(resultat.score)} ${Math.abs(resultat.score) > 1 ? 'points' : 'point'}`
 	);
-	const calculs = $derived((partie.feuille.calculs ?? []).filter((c) => c.portee !== 'partie'));
+	const calculs = $derived((partie.feuille.calculs ?? []).filter((c) => calculVisible(c) && c.portee !== 'partie'));
 
 	function recommencer() {
 		envoi++;

@@ -56,6 +56,30 @@
 			"violettes": {
 				"icone": "couronne",
 				"teinte": "violet"
+			},
+			"leaders": {
+				"icone": "laurier",
+				"teinte": "blanc"
+			},
+			"noires": {
+				"icone": "masque",
+				"teinte": "noir"
+			},
+			"dettes": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"conflits-maritimes": {
+				"icone": "ancre",
+				"teinte": "turquoise"
+			},
+			"flotte": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"iles": {
+				"icone": "ile",
+				"teinte": "vert"
 			}
 		}
 	},
@@ -98,6 +122,30 @@
 			"violettes": {
 				"icone": "couronne",
 				"teinte": "violet"
+			},
+			"leaders": {
+				"icone": "laurier",
+				"teinte": "blanc"
+			},
+			"noires": {
+				"icone": "masque",
+				"teinte": "noir"
+			},
+			"dettes": {
+				"icone": "x",
+				"teinte": "rouge"
+			},
+			"conflits-maritimes": {
+				"icone": "ancre",
+				"teinte": "turquoise"
+			},
+			"flotte": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"iles": {
+				"icone": "ile",
+				"teinte": "vert"
 			}
 		}
 	},
@@ -173,6 +221,22 @@
 			"militaire": {
 				"icone": "bouclier",
 				"teinte": "rouge"
+			},
+			"divinites": {
+				"icone": "eclair",
+				"teinte": "orange"
+			},
+			"grands-temples": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"politique-immediate": {
+				"icone": "drapeau",
+				"teinte": "blanc"
+			},
+			"chambres": {
+				"icone": "fauteuil",
+				"teinte": "gris"
 			}
 		}
 	},
@@ -284,6 +348,14 @@
 			"ressources": {
 				"icone": "cube",
 				"teinte": "brun"
+			},
+			"chevaux": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"alites": {
+				"icone": "coeur",
+				"teinte": "rose"
 			}
 		}
 	},
@@ -2082,6 +2154,735 @@
 			"dragons-visibles": {
 				"icone": "dino",
 				"teinte": "vert"
+			}
+		}
+	},
+	"kingdomino": {
+		"titre": "Qui a bâti le plus beau royaume ?",
+		"champs": {
+			"ble": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"foret": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"lac": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"prairie": {
+				"icone": "mouton",
+				"teinte": "turquoise"
+			},
+			"marais": {
+				"icone": "goutte",
+				"teinte": "brun"
+			},
+			"mine": {
+				"icone": "pepite",
+				"teinte": "noir"
+			},
+			"milieu": {
+				"icone": "tour",
+				"teinte": "violet"
+			},
+			"harmonie": {
+				"icone": "grille",
+				"teinte": "orange"
+			},
+			"plus-grand": {
+				"icone": "zone",
+				"teinte": "gris"
+			},
+			"couronnes": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"faraway": {
+		"titre": "Qui revient couvert de renommée ?",
+		"champs": {
+			"region-1": {
+				"icone": "carte",
+				"teinte": "rouge",
+				"tableau": "1re Région"
+			},
+			"region-2": {
+				"icone": "carte",
+				"teinte": "orange",
+				"tableau": "2e Région"
+			},
+			"region-3": {
+				"icone": "carte",
+				"teinte": "jaune",
+				"tableau": "3e Région"
+			},
+			"region-4": {
+				"icone": "carte",
+				"teinte": "vert",
+				"tableau": "4e Région"
+			},
+			"region-5": {
+				"icone": "carte",
+				"teinte": "turquoise",
+				"tableau": "5e Région"
+			},
+			"region-6": {
+				"icone": "carte",
+				"teinte": "bleu",
+				"tableau": "6e Région"
+			},
+			"region-7": {
+				"icone": "carte",
+				"teinte": "violet",
+				"tableau": "7e Région"
+			},
+			"region-8": {
+				"icone": "carte",
+				"teinte": "rose",
+				"tableau": "8e Région"
+			},
+			"sanctuaires": {
+				"icone": "temple",
+				"teinte": "gris"
+			},
+			"plus-petit-temps": {
+				"icone": "boussole",
+				"teinte": "brun",
+				"tableau": "Plus petit temps"
+			}
+		}
+	},
+	"splendor": {
+		"titre": "Qui a le plus de prestige ?",
+		"champs": {
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"nobles": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"achetees": {
+				"icone": "compte",
+				"teinte": "gris"
+			}
+		}
+	},
+	"patchwork": {
+		"titre": "À qui la plus belle couverture ?",
+		"champs": {
+			"boutons": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"tuile-speciale": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"cases-vides": {
+				"icone": "grille",
+				"teinte": "rouge"
+			},
+			"premier": {
+				"icone": "drapeaufin",
+				"teinte": "vert"
+			}
+		}
+	},
+	"chateaux-de-bourgogne": {
+		"titre": "Quel domaine prospère le mieux ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeaufin",
+				"teinte": "rouge"
+			},
+			"marchandises": {
+				"icone": "tonneau",
+				"teinte": "brun"
+			},
+			"pepites": {
+				"icone": "pepite",
+				"teinte": "gris"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "orange"
+			},
+			"types-vendus": {
+				"icone": "losange",
+				"teinte": "jaune"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "jaune"
+			},
+			"animaux": {
+				"icone": "mouton",
+				"teinte": "vert"
+			},
+			"vendues": {
+				"icone": "coche",
+				"teinte": "jaune"
+			},
+			"bonus": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"vides": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			},
+			"ordre": {
+				"icone": "de",
+				"teinte": "blanc"
+			}
+		}
+	},
+	"ruines-perdues-de-narak": {
+		"titre": "Quelle expédition rentre couverte de gloire ?",
+		"champs": {
+			"recherche": {
+				"icone": "loupe",
+				"teinte": "bleu"
+			},
+			"temple": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"idoles": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"gardiens": {
+				"icone": "patte",
+				"teinte": "vert"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"peur": {
+				"icone": "crane",
+				"teinte": "noir"
+			},
+			"tuiles-peur": {
+				"icone": "eclair",
+				"teinte": "rouge"
+			},
+			"arrivee": {
+				"icone": "drapeaufin",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"scythe": {
+		"titre": "Quelle faction fera fortune ?",
+		"champs": {
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"popularite": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"etoiles": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"territoires": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			},
+			"usine": {
+				"icone": "usine",
+				"teinte": "violet"
+			},
+			"ressources": {
+				"icone": "ble",
+				"teinte": "brun"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"unites": {
+				"icone": "robot",
+				"teinte": "gris"
+			},
+			"puissance": {
+				"icone": "epee",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"age-de-pierre": {
+		"titre": "Quelle tribu a le mieux grandi ?",
+		"champs": {
+			"piste": {
+				"icone": "drapeaufin",
+				"teinte": "bleu"
+			},
+			"serie1": {
+				"icone": "pot",
+				"teinte": "vert"
+			},
+			"serie2": {
+				"icone": "pot",
+				"teinte": "turquoise"
+			},
+			"paysans": {
+				"icone": "pion",
+				"teinte": "jaune"
+			},
+			"agriculture": {
+				"icone": "ble",
+				"teinte": "jaune"
+			},
+			"fabricants": {
+				"icone": "pion",
+				"teinte": "gris"
+			},
+			"outils": {
+				"icone": "pelle",
+				"teinte": "gris"
+			},
+			"constructeurs": {
+				"icone": "pion",
+				"teinte": "brun"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"chamanes": {
+				"icone": "pion",
+				"teinte": "violet"
+			},
+			"figurines": {
+				"icone": "joueurs",
+				"teinte": "violet"
+			},
+			"ressources": {
+				"icone": "pepite",
+				"teinte": "orange"
+			}
+		}
+	},
+	"scout": {
+		"titre": "Qui monte le plus beau spectacle ?",
+		"champs": {
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"jetons": {
+				"icone": "ticket",
+				"teinte": "orange"
+			},
+			"main": {
+				"icone": "main",
+				"teinte": "rouge"
+			},
+			"imbattu": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"tres-fute": {
+		"titre": "Qui est le plus malin ?",
+		"champs": {
+			"jaune": {
+				"icone": "carre",
+				"teinte": "jaune"
+			},
+			"bleu": {
+				"icone": "carre",
+				"teinte": "bleu"
+			},
+			"vert": {
+				"icone": "carre",
+				"teinte": "vert"
+			},
+			"orange": {
+				"icone": "carre",
+				"teinte": "orange"
+			},
+			"violet": {
+				"icone": "carre",
+				"teinte": "violet"
+			},
+			"renards": {
+				"icone": "patte",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"everdell": {
+		"titre": "Quelle ville fait la fierté de la vallée ?",
+		"champs": {
+			"base": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"jetons": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"prosperite": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"voyage": {
+				"icone": "boussole",
+				"teinte": "bleu"
+			},
+			"evenements": {
+				"icone": "parchemin",
+				"teinte": "orange"
+			},
+			"nb-evenements": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "feuille",
+				"teinte": "vert"
+			}
+		}
+	},
+	"earth": {
+		"titre": "Quelle île est la plus florissante ?",
+		"champs": {
+			"base": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"evenements": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			},
+			"compost": {
+				"icone": "pelle",
+				"teinte": "gris"
+			},
+			"germes": {
+				"icone": "cube",
+				"teinte": "vert"
+			},
+			"croissance": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"terrains": {
+				"icone": "montagne",
+				"teinte": "orange"
+			},
+			"eco-perso": {
+				"icone": "ile",
+				"teinte": "turquoise"
+			},
+			"eco-1": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"eco-2": {
+				"icone": "vague",
+				"teinte": "violet"
+			},
+			"faune": {
+				"icone": "patte",
+				"teinte": "rouge"
+			},
+			"sol": {
+				"icone": "triangle",
+				"teinte": "brun"
+			},
+			"main": {
+				"icone": "main",
+				"teinte": "bleu"
+			},
+			"pions": {
+				"icone": "pion",
+				"teinte": "orange"
+			}
+		}
+	},
+	"draftosaurus": {
+		"titre": "Quel zoo attire les foules ?",
+		"champs": {
+			"foret": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"plaine": {
+				"icone": "carre",
+				"teinte": "jaune"
+			},
+			"prairie": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"trio": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"roi": {
+				"icone": "couronne",
+				"teinte": "orange"
+			},
+			"solitaire": {
+				"icone": "ile",
+				"teinte": "turquoise"
+			},
+			"bois": {
+				"icone": "arbre",
+				"teinte": "bleu"
+			},
+			"pont": {
+				"icone": "coeur",
+				"teinte": "violet"
+			},
+			"pyramide": {
+				"icone": "pyramide",
+				"teinte": "violet"
+			},
+			"vue": {
+				"icone": "longuevue",
+				"teinte": "brun"
+			},
+			"riviere": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"enclos-trex": {
+				"icone": "dino",
+				"teinte": "rouge"
+			},
+			"trex": {
+				"icone": "patte",
+				"teinte": "gris"
+			}
+		}
+	},
+	"sushi-go": {
+		"titre": "Qui a composé le meilleur menu ?",
+		"champs": {
+			"makis": {
+				"icone": "spirale",
+				"teinte": "rouge"
+			},
+			"tempuras": {
+				"icone": "epi",
+				"teinte": "orange"
+			},
+			"sashimis": {
+				"icone": "poisson",
+				"teinte": "rose"
+			},
+			"raviolis": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"sushis": {
+				"icone": "viande",
+				"teinte": "jaune"
+			},
+			"desserts": {
+				"icone": "coeur",
+				"teinte": "violet"
+			}
+		}
+	},
+	"takenoko": {
+		"titre": "Qui a su plaire à l'Empereur ?",
+		"champs": {
+			"parcelles": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			},
+			"jardinier": {
+				"icone": "pelle",
+				"teinte": "brun"
+			},
+			"panda": {
+				"icone": "patte",
+				"teinte": "noir"
+			},
+			"empereur": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"heat": {
+		"titre": "Qui monte sur la plus haute marche ?",
+		"champs": {
+			"place": {
+				"icone": "drapeaufin",
+				"teinte": "rouge"
+			},
+			"derniere": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"wingspan": {
+		"titre": "Quelle volière chante le plus fort ?",
+		"champs": {
+			"oiseaux": {
+				"icone": "plume",
+				"teinte": "bleu"
+			},
+			"bonus": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"objectifs": {
+				"icone": "drapeaufin",
+				"teinte": "vert"
+			},
+			"oeufs": {
+				"icone": "rond",
+				"teinte": "jaune"
+			},
+			"nourriture": {
+				"icone": "epi",
+				"teinte": "orange"
+			},
+			"glissees": {
+				"icone": "as",
+				"teinte": "turquoise"
+			},
+			"inutilisee": {
+				"icone": "ble",
+				"teinte": "gris"
+			}
+		}
+	},
+	"cascadia": {
+		"titre": "Quel coin de nature vit le mieux ?",
+		"champs": {
+			"ours": {
+				"icone": "patte",
+				"teinte": "brun"
+			},
+			"wapitis": {
+				"icone": "feuille",
+				"teinte": "jaune"
+			},
+			"saumons": {
+				"icone": "poisson",
+				"teinte": "rose"
+			},
+			"buses": {
+				"icone": "plume",
+				"teinte": "bleu"
+			},
+			"renards": {
+				"icone": "chien",
+				"teinte": "orange"
+			},
+			"montagnes": {
+				"icone": "montagne",
+				"teinte": "gris"
+			},
+			"forets": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"prairies": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"marais": {
+				"icone": "plante",
+				"teinte": "turquoise"
+			},
+			"rivieres": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"nature": {
+				"icone": "pepite",
+				"teinte": "vert"
+			}
+		}
+	},
+	"chateau-combo": {
+		"titre": "Quelle cour vaut le plus ?",
+		"champs": {
+			"haut-gauche": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"haut-centre": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"haut-droite": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"milieu-gauche": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"milieu-centre": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"milieu-droite": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"bas-gauche": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"bas-centre": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"bas-droite": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"clefs": {
+				"icone": "cle",
+				"teinte": "rouge"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"foret-mixte": {
+		"titre": "Quelle forêt abrite le plus de vie ?",
+		"champs": {
+			"arbres": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"haut-bas": {
+				"icone": "plume",
+				"teinte": "bleu"
+			},
+			"gauche-droite": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"grotte": {
+				"icone": "montagne",
+				"teinte": "gris"
 			}
 		}
 	}

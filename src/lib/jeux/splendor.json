@@ -1,0 +1,89 @@
+{
+	"format": 1,
+	"id": "splendor",
+	"version": 1,
+	"nom": "Splendor",
+	"motsCles": [
+		"pierres précieuses",
+		"gemmes",
+		"joyaux",
+		"nobles",
+		"space cowboys",
+		"marc andré",
+		"prestige"
+	],
+	"symbole": "losange",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Moins de cartes achetées",
+			"valeur": "achetees",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "cartes",
+			"libelle": "Prestige des cartes",
+			"aide": "Points des cartes développement achetées. Les cartes encore réservées ne comptent pas",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "nobles",
+			"libelle": "Tuiles noble",
+			"unite": "un noble",
+			"aide": "3 points par tuile",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "achetees",
+			"libelle": "Cartes achetées",
+			"unite": "une carte achetée",
+			"aide": "Sert seulement à départager une égalité : le moins de cartes gagne",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 90
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-nobles",
+			"libelle": "Points des nobles",
+			"valeur": {
+				"produit": [
+					3,
+					"nobles"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"cartes",
+			"points-nobles"
+		]
+	},
+	"source": {
+		"titre": "Règle du jeu Splendor, Space Cowboys, 2014",
+		"url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/splendor-regle-du-jeu.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret hébergée par une boutique. Le livret de l'édition 2024 n'a pas pu être ouvert chez l'éditeur : son décompte n'a pas été comparé."
+	},
+	"remarques": [
+		"Dès que quelqu'un a 15 points de prestige, terminez le tour de table pour que chacun ait joué autant de fois, puis comptez.",
+		"Égalité : le moins de cartes développement achetées l'emporte. Au-delà, le livret de 2014 ne dit rien et la victoire est partagée ici."
+	]
+}

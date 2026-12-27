@@ -1,0 +1,223 @@
+{
+	"format": 1,
+	"id": "earth",
+	"version": 1,
+	"nom": "Earth",
+	"motsCles": [
+		"inside up games",
+		"lucky duck games",
+		"maxime tardif",
+		"nature",
+		"plantes",
+		"île",
+		"tableau"
+	],
+	"symbole": "plante",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Jetons Sol",
+			"valeur": {
+				"siVide": [
+					"sol",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cartes en main",
+			"valeur": {
+				"siVide": [
+					"main",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Pions Croissance",
+			"valeur": {
+				"siVide": [
+					"pions",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Germes",
+			"valeur": {
+				"siVide": [
+					"germes",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cartes au compost",
+			"valeur": {
+				"siVide": [
+					"compost",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "base",
+			"libelle": "Valeur de base des cartes",
+			"aide": "Cartes du tableau, carte Île et carte Climat, sans les événements",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": -20,
+			"max": 200
+		},
+		{
+			"id": "evenements",
+			"libelle": "Cartes Événement",
+			"aide": "Total des cartes jouées, il peut être négatif",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": -100,
+			"max": 100
+		},
+		{
+			"id": "compost",
+			"libelle": "Compost",
+			"aide": "1 point par carte compostée",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "germes",
+			"libelle": "Germes",
+			"aide": "1 point par cube Germe sur votre tableau",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "croissance",
+			"libelle": "Troncs et canopées",
+			"aide": "1 point par tronc ; avec une canopée, comptez seulement les points de la canopée",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "terrains",
+			"libelle": "Terrains",
+			"aide": "Bonus de fin de partie des cartes Terrain",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "eco-perso",
+			"libelle": "Écosystème personnel",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "eco-1",
+			"libelle": "Premier écosystème partagé",
+			"aide": "0 en mode Débutant",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "eco-2",
+			"libelle": "Second écosystème partagé",
+			"aide": "0 en mode Débutant",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "faune",
+			"libelle": "Plateau Faune",
+			"aide": "Points de vos jetons Feuille, avec les 7 points du premier tableau terminé",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "sol",
+			"libelle": "Jetons Sol restants",
+			"aide": "Premier départage",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "main",
+			"libelle": "Cartes en main",
+			"aide": "Deuxième départage",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "pions",
+			"libelle": "Pions Croissance",
+			"aide": "Troisième départage : tous les pions sur votre tableau",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"score": {
+		"somme": [
+			"base",
+			"evenements",
+			"compost",
+			"germes",
+			"croissance",
+			"terrains",
+			"eco-perso",
+			"eco-1",
+			"eco-2",
+			"faune"
+		]
+	},
+	"source": {
+		"titre": "Earth, livret de règles en français, Lucky Duck Games, 2023",
+		"url": "https://cdn.1j1ju.com/medias/b3/d9/35-earth-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret français hébergée par 1jour-1jeu. Jeu de base seul, sans extension."
+	},
+	"remarques": [
+		"Égalité : jetons Sol, cartes en main, pions Croissance, germes, puis cartes compostées.",
+		"En mode Débutant, chaque objectif Faune vaut 10 points.",
+		"En équipes, à 2 contre 2, additionnez les scores des deux partenaires.",
+		"En solo, Gaïa a son propre décompte, non calculé ici."
+	]
+}

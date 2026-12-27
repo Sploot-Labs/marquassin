@@ -1,0 +1,96 @@
+{
+	"format": 1,
+	"id": "patchwork",
+	"version": 1,
+	"nom": "Patchwork",
+	"motsCles": [
+		"couverture",
+		"boutons",
+		"tissu",
+		"couture",
+		"uwe rosenberg",
+		"lookout",
+		"funforge"
+	],
+	"symbole": "grille",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 2,
+		"max": 2
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Arrivé le premier au bout",
+			"valeur": "premier",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "boutons",
+			"libelle": "Boutons restants",
+			"aide": "Valeur de toutes vos tuiles Bouton",
+			"type": "nombre",
+			"min": 0,
+			"max": 162
+		},
+		{
+			"id": "tuile-speciale",
+			"libelle": "Tuile spéciale 7 x 7",
+			"aide": "7 points pour qui a rempli en premier un carré de 7 x 7 cases",
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "cases-vides",
+			"libelle": "Cases vides",
+			"unite": "une case vide",
+			"aide": "Sur votre plateau Couverture. 2 points perdus par case",
+			"type": "compteur",
+			"min": 0,
+			"max": 81
+		},
+		{
+			"id": "premier",
+			"libelle": "Arrivé le premier au bout",
+			"aide": "Premier pion Chrono sur la dernière case. Ne donne aucun point, sert en cas d'égalité",
+			"section": "Départage",
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "malus",
+			"libelle": "Cases vides",
+			"valeur": {
+				"produit": [
+					-2,
+					"cases-vides"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"boutons",
+			"tuile-speciale",
+			"malus"
+		]
+	},
+	"source": {
+		"titre": "Règle de Patchwork, version française Funforge et Lookout, 2014/2015",
+		"url": "https://cdn.svc.asmodee.net/production-asmodeeca/uploads/2024/10/dd-patchwork-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret hébergé par Asmodee Canada. Les livrets de l'édition révisée et de l'édition anniversaire n'ont pas été comparés."
+	},
+	"remarques": [
+		"Un score peut être négatif.",
+		"Égalité : le premier arrivé sur la dernière case du plateau Chrono l'emporte."
+	]
+}

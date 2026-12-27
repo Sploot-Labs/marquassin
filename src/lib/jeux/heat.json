@@ -1,0 +1,126 @@
+{
+	"format": 1,
+	"id": "heat",
+	"version": 1,
+	"nom": "Heat",
+	"motsCles": [
+		"pedal to the metal",
+		"days of wonder",
+		"course",
+		"voitures",
+		"championnat",
+		"formule 1"
+	],
+	"symbole": "drapeaufin",
+	"ambiance": "rails",
+	"joueurs": {
+		"min": 1,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": null,
+	"nomManche": "Course",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place à la dernière course",
+			"valeur": "derniere",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "place",
+			"libelle": "Place à l'arrivée",
+			"aide": "9, 6, 4, 3, 2 ou 1 points ; les Légendes occupent aussi une place",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1er"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5e"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6e"
+				}
+			]
+		},
+		{
+			"id": "derniere",
+			"libelle": "Place à la dernière course",
+			"aide": "Ne rapporte rien : à remplir pour tous les ex aequo en cas d'égalité au championnat",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1er"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5e"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6e"
+				}
+			]
+		}
+	],
+	"score": {
+		"table": {
+			"valeur": "place",
+			"points": [
+				0,
+				9,
+				6,
+				4,
+				3,
+				2,
+				1
+			]
+		}
+	},
+	"source": {
+		"titre": "Heat, règles avancées et système de championnat, Days of Wonder",
+		"url": "https://cdn.1j1ju.com/medias/0f/9e/f1-heat-regle-avancee-et-championnat.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu. Les points sont lus sur les images du Hall of Fame ; celui de la 6e place, peu net, vient du plateau montré dans le livret de base. Les cartes Évènement n'ont pas pu être lues une à une."
+	},
+	"remarques": [
+		"Course seule : jouez une seule course, la première place l'emporte.",
+		"Championnat : 3 courses en 1961 et 1962, 4 en 1963 ou pour un championnat personnalisé.",
+		"Voitures arrivées dans la même manche : la plus avancée est devant, puis celle placée côté Ligne de course.",
+		"Égalité au championnat : la meilleure place à la dernière course l'emporte.",
+		"Les cartes Sponsor non utilisées ne valent rien à la fin."
+	]
+}

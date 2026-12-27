@@ -1,0 +1,107 @@
+[
+	{
+		"nom": "exemple inventé, égalité tranchée par la nourriture inutilisée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"oiseaux": 45,
+					"bonus": 7,
+					"objectifs": 10,
+					"oeufs": 15,
+					"nourriture": 4,
+					"glissees": 6,
+					"inutilisee": 2
+				}
+			},
+			"B": {
+				"0": {
+					"oiseaux": 50,
+					"bonus": 3,
+					"objectifs": 12,
+					"oeufs": 14,
+					"nourriture": 5,
+					"glissees": 3,
+					"inutilisee": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 87
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"oiseaux": 30,
+					"bonus": 0,
+					"objectifs": 5,
+					"oeufs": 10,
+					"nourriture": 0,
+					"glissees": 0,
+					"inutilisee": 1
+				}
+			},
+			"B": {
+				"0": {
+					"oiseaux": 20,
+					"bonus": 5,
+					"objectifs": 5,
+					"oeufs": 10,
+					"nourriture": 5,
+					"glissees": 0,
+					"inutilisee": 1
+				}
+			},
+			"C": {
+				"0": {
+					"oiseaux": 20,
+					"bonus": 0,
+					"objectifs": 0,
+					"oeufs": 0,
+					"nourriture": 0,
+					"glissees": 0,
+					"inutilisee": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 45,
+			"B": 45,
+			"C": 20
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "seul, sans nourriture restante saisie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"oiseaux": 40,
+					"bonus": 6,
+					"objectifs": 9,
+					"oeufs": 12,
+					"nourriture": 3,
+					"glissees": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 72
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

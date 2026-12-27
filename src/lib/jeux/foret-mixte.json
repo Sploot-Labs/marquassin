@@ -1,0 +1,82 @@
+{
+	"format": 1,
+	"id": "foret-mixte",
+	"version": 1,
+	"nom": "Forêt Mixte",
+	"motsCles": [
+		"forest shuffle",
+		"mischwald",
+		"lookout",
+		"kosch",
+		"arbres",
+		"animaux",
+		"champignons"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "arbres",
+			"libelle": "Arbres",
+			"aide": "Points de vos cartes Arbre visibles",
+			"section": "Votre forêt",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "haut-bas",
+			"libelle": "Cartes du haut et du bas",
+			"aide": "Oiseaux, papillons, champignons et autres habitants au-dessus et en dessous des arbres",
+			"section": "Votre forêt",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "gauche-droite",
+			"libelle": "Cartes de gauche et de droite",
+			"aide": "Habitants placés sur les côtés des arbres",
+			"section": "Votre forêt",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "grotte",
+			"libelle": "Cartes sous la grotte",
+			"unite": "une carte sous la grotte",
+			"aide": "1 point par carte",
+			"section": "Grotte",
+			"type": "compteur",
+			"min": 0,
+			"max": 150
+		}
+	],
+	"score": {
+		"somme": [
+			"arbres",
+			"haut-bas",
+			"gauche-droite",
+			"grotte"
+		]
+	},
+	"source": {
+		"titre": "Forest Shuffle, livret de règles anglais, Lookout Games (2023)",
+		"url": "https://www.rulespal.com/rulebooks/forest-shuffle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret anglais de l'éditeur, hébergé par un tiers ; le livret français n'a pas été trouvé. Les lignes reprennent les groupes de son exemple. Jeu de base seulement."
+	},
+	"remarques": [
+		"Seules les moitiés de cartes visibles comptent.",
+		"En cas de doute sur une carte, consultez les cartes de référence de la boîte.",
+		"Égalité : la victoire est partagée."
+	]
+}
