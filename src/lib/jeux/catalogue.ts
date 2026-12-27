@@ -573,6 +573,56 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "beyond-the-sun",
+		"nom": "Beyond the Sun",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"matagot",
+			"rio grande games",
+			"dennis k. chan",
+			"espace",
+			"technologies",
+			"colonisation",
+			"civilisation",
+			"soleil"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "bitoku",
+		"nom": "Bitoku",
+		"symbole": "feuille",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"bitoku",
+			"iello",
+			"devir",
+			"millan",
+			"forêt",
+			"esprits",
+			"yokai",
+			"kodama",
+			"mitama",
+			"japon",
+			"dés",
+			"cartes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "black-stories",
 		"nom": "Black Stories",
 		"symbole": "loupe",
@@ -627,6 +677,56 @@ export const catalogue: EntreeCatalogue[] = [
 			"gardiennes",
 			"gnomes",
 			"cité"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "boonlake",
+		"nom": "Boonlake",
+		"symbole": "vague",
+		"ambiance": "prairie",
+		"motsCles": [
+			"pfister",
+			"super meeple",
+			"dlp games",
+			"capstone games",
+			"lac",
+			"rivière",
+			"bovins",
+			"leviers",
+			"villages"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "bora-bora",
+		"nom": "Bora Bora",
+		"symbole": "ile",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"feld",
+			"stefan feld",
+			"alea",
+			"ravensburger",
+			"polynésie",
+			"îles",
+			"huttes",
+			"dés",
+			"dieux",
+			"coquillages",
+			"tatouages"
 		],
 		"joueurs": {
 			"min": 2,
@@ -788,6 +888,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "carnegie",
+		"nom": "Carnegie",
+		"symbole": "usine",
+		"ambiance": "metropole",
+		"motsCles": [
+			"xavier georges",
+			"quined games",
+			"pixie games",
+			"andrew carnegie",
+			"donations",
+			"industrie",
+			"employés",
+			"chemin de fer"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2067,6 +2190,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "hadara",
+		"nom": "Hadara",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"z-man",
+			"zman games",
+			"hans im glück",
+			"schwer",
+			"civilisation",
+			"colonies",
+			"statues",
+			"médailles"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "hallertau",
 		"nom": "Hallertau",
 		"symbole": "feuille",
@@ -3309,6 +3455,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "nations",
+		"nom": "Nations",
+		"symbole": "livreouvert",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"ystari",
+			"lautapelit",
+			"håkansson",
+			"hakansson",
+			"rosén",
+			"civilisation",
+			"histoire",
+			"livres",
+			"merveilles"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "near-and-far",
 		"nom": "Near and Far : les royaumes du lointain",
 		"symbole": "boussole",
@@ -3402,6 +3572,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "nucleum",
+		"nom": "Nucleum",
+		"symbole": "usine",
+		"ambiance": "metropole",
+		"motsCles": [
+			"board & dice",
+			"intrafin",
+			"simone luciani",
+			"dávid turczi",
+			"saxe",
+			"uranium",
+			"énergie",
+			"prague",
+			"industrie"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "nusfjord",
@@ -3621,6 +3815,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 2
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "pharaon",
+		"nom": "Pharaon",
+		"symbole": "vase",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"catch up games",
+			"sylas",
+			"henri pym",
+			"egypte",
+			"nil",
+			"dieux",
+			"nobles",
+			"artisans",
+			"roue des actions",
+			"offrandes"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -5326,6 +5545,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 10
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "yokohama",
+		"nom": "Yokohama",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"hisashi hayashi",
+			"okazu brand",
+			"synapses games",
+			"tasty minstrel",
+			"japon",
+			"meiji",
+			"marchands",
+			"yokohama deluxe"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

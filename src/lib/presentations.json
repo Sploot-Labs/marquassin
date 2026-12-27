@@ -8077,5 +8077,503 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"nations": {
+		"titre": "Quelle nation marquera l'Histoire ?",
+		"champs": {
+			"pv": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"colonies": {
+				"icone": "ile",
+				"teinte": "vert"
+			},
+			"merveilles": {
+				"icone": "pyramide",
+				"teinte": "brun"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "bleu"
+			},
+			"ressources": {
+				"icone": "epi",
+				"teinte": "orange"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
+	},
+	"boonlake": {
+		"titre": "Qui fait revivre les rives du lac ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"leviers": {
+				"icone": "reglages",
+				"teinte": "brun"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"rangee-3": {
+				"icone": "maison",
+				"teinte": "bleu"
+			},
+			"rangee-4": {
+				"icone": "boeuf",
+				"teinte": "turquoise"
+			},
+			"rangee-5": {
+				"icone": "immeuble",
+				"teinte": "vert"
+			}
+		}
+	},
+	"pharaon": {
+		"titre": "Qui gagnera la faveur des Dieux ?",
+		"champs": {
+			"dieux": {
+				"icone": "colonne",
+				"teinte": "orange"
+			},
+			"nobles": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"artisans": {
+				"icone": "pinceau",
+				"teinte": "bleu"
+			},
+			"chambre": {
+				"icone": "pyramide",
+				"teinte": "brun"
+			},
+			"nil-3": {
+				"icone": "vague",
+				"teinte": "turquoise"
+			},
+			"nil-7": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "vert"
+			},
+			"offrandes": {
+				"icone": "main",
+				"teinte": "noir"
+			},
+			"bonus-offrandes": {
+				"icone": "plus",
+				"teinte": "jaune"
+			},
+			"pharaon": {
+				"icone": "masque",
+				"teinte": "jaune"
+			},
+			"premier": {
+				"icone": "pion",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"beyond-the-sun": {
+		"titre": "Quelle faction mènera l'humanité vers les étoiles ?",
+		"champs": {
+			"tech-1": {
+				"icone": "livre",
+				"teinte": "bleu"
+			},
+			"tech-2": {
+				"icone": "livreouvert",
+				"teinte": "vert"
+			},
+			"tech-3": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"tech-4": {
+				"icone": "adn",
+				"teinte": "rose"
+			},
+			"automatisation": {
+				"icone": "robot",
+				"teinte": "turquoise"
+			},
+			"systemes": {
+				"icone": "planete",
+				"teinte": "orange"
+			},
+			"avant-postes": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"suprematie": {
+				"icone": "soucoupe",
+				"teinte": "gris"
+			},
+			"evenements": {
+				"icone": "eclair",
+				"teinte": "jaune"
+			},
+			"accomplissements": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"disques": {
+				"icone": "rond",
+				"teinte": "vert"
+			},
+			"population": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"minerai": {
+				"icone": "pepite",
+				"teinte": "noir"
+			}
+		}
+	},
+	"bora-bora": {
+		"titre": "Qui règne sur l'archipel ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"dieux": {
+				"icone": "masque",
+				"teinte": "violet"
+			},
+			"poissons": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"bijoux": {
+				"icone": "perle",
+				"teinte": "rose"
+			},
+			"b-taches": {
+				"icone": "coche",
+				"teinte": "vert"
+			},
+			"b-bijoux": {
+				"icone": "perle",
+				"teinte": "rose"
+			},
+			"b-ceremonie": {
+				"icone": "grille",
+				"teinte": "gris"
+			},
+			"b-batiments": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"b-huttes": {
+				"icone": "ile",
+				"teinte": "turquoise"
+			},
+			"b-personnages": {
+				"icone": "joueurs",
+				"teinte": "orange"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
+	},
+	"bitoku": {
+		"titre": "Qui veillera sur la forêt ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"premier": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"bitokus": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"lac": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"iwakura": {
+				"icone": "montagne",
+				"teinte": "gris"
+			},
+			"des": {
+				"icone": "de",
+				"teinte": "rouge"
+			},
+			"ressources": {
+				"icone": "cube",
+				"teinte": "vert"
+			},
+			"visions": {
+				"icone": "longuevue",
+				"teinte": "violet"
+			},
+			"destin": {
+				"icone": "maison",
+				"teinte": "turquoise"
+			},
+			"visions-nombre": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"ordre": {
+				"icone": "pion",
+				"teinte": "orange"
+			}
+		}
+	},
+	"hadara": {
+		"titre": "Quelle civilisation rayonne le plus ?",
+		"champs": {
+			"colonies": {
+				"icone": "ile",
+				"teinte": "rouge"
+			},
+			"statues": {
+				"icone": "colonne",
+				"teinte": "bleu"
+			},
+			"argent-1": {
+				"icone": "medaille",
+				"teinte": "gris"
+			},
+			"argent-2": {
+				"icone": "medaille",
+				"teinte": "gris"
+			},
+			"or": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"series": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"cartes": {
+				"icone": "carte",
+				"teinte": "brun"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"argent-entier": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"series-plus": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"joker": {
+				"icone": "as",
+				"teinte": "violet"
+			}
+		}
+	},
+	"nucleum": {
+		"titre": "Qui fait briller la Saxe ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"jalon-1": {
+				"icone": "etoile",
+				"teinte": "vert"
+			},
+			"jalon-2": {
+				"icone": "etoile",
+				"teinte": "vert"
+			},
+			"jalon-3": {
+				"icone": "etoile",
+				"teinte": "turquoise"
+			},
+			"jalon-4": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"jalon-5": {
+				"icone": "etoile",
+				"teinte": "violet"
+			},
+			"jalon-6": {
+				"icone": "etoile",
+				"teinte": "rouge"
+			},
+			"jalon-0": {
+				"icone": "x",
+				"teinte": "gris"
+			},
+			"objectif": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"batiments": {
+				"icone": "immeuble",
+				"teinte": "orange"
+			},
+			"prague": {
+				"icone": "temple",
+				"teinte": "rouge"
+			},
+			"uranium": {
+				"icone": "cube",
+				"teinte": "vert"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"thalers": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"revenu-thalers": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"revenu-ouvriers": {
+				"icone": "pion",
+				"teinte": "brun"
+			},
+			"revenu-points": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"carnegie": {
+		"titre": "Qui bâtira la plus belle fortune ?",
+		"champs": {
+			"immediats": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"tuile": {
+				"icone": "hexagone",
+				"teinte": "turquoise"
+			},
+			"employes": {
+				"icone": "pion",
+				"teinte": "orange"
+			},
+			"haut": {
+				"icone": "immeuble",
+				"teinte": "bleu"
+			},
+			"languettes": {
+				"icone": "roue",
+				"teinte": "violet"
+			},
+			"projets": {
+				"icone": "usine",
+				"teinte": "brun"
+			},
+			"donations": {
+				"icone": "coeur",
+				"teinte": "rouge"
+			},
+			"liaison": {
+				"icone": "rails",
+				"teinte": "gris"
+			},
+			"transport": {
+				"icone": "train",
+				"teinte": "vert"
+			},
+			"autres-rangees": {
+				"icone": "immeuble",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"yokohama": {
+		"titre": "Qui fait prospérer Yokohama ?",
+		"champs": {
+			"piste": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"ordre": {
+				"icone": "drapeaufin",
+				"teinte": "gris"
+			},
+			"eglise": {
+				"icone": "temple",
+				"teinte": "jaune"
+			},
+			"eglise-case": {
+				"icone": "grille",
+				"teinte": "jaune"
+			},
+			"douane": {
+				"icone": "maison",
+				"teinte": "turquoise"
+			},
+			"douane-case": {
+				"icone": "grille",
+				"teinte": "turquoise"
+			},
+			"industrie": {
+				"icone": "usine",
+				"teinte": "gris"
+			},
+			"angleterre": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"etats-unis": {
+				"icone": "drapeau",
+				"teinte": "violet"
+			},
+			"france": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"allemagne": {
+				"icone": "drapeau",
+				"teinte": "noir"
+			},
+			"pays-bas": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"negociants": {
+				"icone": "pion",
+				"teinte": "violet"
+			},
+			"importees": {
+				"icone": "cube",
+				"teinte": "brun"
+			},
+			"yens": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"marchandises": {
+				"icone": "tonneau",
+				"teinte": "vert"
+			}
+		}
 	}
 }

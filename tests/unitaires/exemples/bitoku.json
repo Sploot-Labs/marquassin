@@ -1,0 +1,179 @@
+[
+	{
+		"nom": "livret page 15 : Violet 103, Marron battu de 2 points avec 2 Visions (le détail de Marron est inventé)",
+		"manches": 1,
+		"saisies": {
+			"Violet": {
+				"0": {
+					"piste": 67,
+					"premier": true,
+					"bitokus": 3,
+					"lac": 8,
+					"iwakura": 7,
+					"des": 11,
+					"ressources": 3,
+					"visions": 5,
+					"destin": 6,
+					"visions-nombre": 1
+				}
+			},
+			"Marron": {
+				"0": {
+					"piste": 70,
+					"bitokus": 4,
+					"lac": 5,
+					"iwakura": 6,
+					"des": 12,
+					"ressources": 1,
+					"visions": 7,
+					"destin": 3,
+					"visions-nombre": 2
+				}
+			}
+		},
+		"totaux": {
+			"Violet": 103,
+			"Marron": 101
+		},
+		"gagnants": [
+			"Violet"
+		]
+	},
+	{
+		"nom": "inventé : les 7 types de Bitoku, égalité départagée aux Visions",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 77,
+					"premier": true,
+					"bitokus": 7,
+					"lac": 10,
+					"iwakura": 12,
+					"des": 18,
+					"ressources": 5,
+					"visions": 6,
+					"destin": 9,
+					"visions-nombre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"bitokus": 5,
+					"lac": 14,
+					"iwakura": 8,
+					"des": 14,
+					"ressources": 2,
+					"visions": 9,
+					"destin": 8,
+					"visions-nombre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 144,
+			"B": 144
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : Visions manquées, égalité départagée à la place dans l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"premier": true,
+					"bitokus": 0,
+					"lac": 0,
+					"iwakura": 0,
+					"des": 3,
+					"ressources": 0,
+					"visions": -4,
+					"destin": 2,
+					"visions-nombre": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"bitokus": 1,
+					"lac": 5,
+					"iwakura": 2,
+					"des": 8,
+					"ressources": 0,
+					"visions": 0,
+					"destin": 4,
+					"visions-nombre": 0,
+					"ordre": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 58,
+					"bitokus": 2,
+					"lac": 5,
+					"iwakura": 3,
+					"des": 7,
+					"ressources": 4,
+					"visions": 0,
+					"destin": 4,
+					"visions-nombre": 0,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 41,
+			"B": 74,
+			"C": 74
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la tête de l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 53,
+					"bitokus": 6,
+					"lac": 0,
+					"iwakura": 0,
+					"des": 3,
+					"ressources": 1,
+					"visions": 0,
+					"destin": 0,
+					"visions-nombre": 1,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"premier": true,
+					"bitokus": 6,
+					"lac": 0,
+					"iwakura": 0,
+					"des": 4,
+					"ressources": 0,
+					"visions": 0,
+					"destin": 0,
+					"visions-nombre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,209 @@
+[
+	{
+		"nom": "livret page 21 : bâtiments de A (bleu), reste à zéro, adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"batiments": 2,
+					"prague": 14,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 0,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"batiments": 0,
+					"prague": 0,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 0,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "livret page 21 : pistes de revenu de A (bleu), reste à zéro, adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"batiments": 0,
+					"prague": 0,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 0,
+					"revenu-thalers": 3,
+					"revenu-ouvriers": 10,
+					"revenu-points": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 12,
+					"batiments": 0,
+					"prague": 0,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 0,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 12
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet, jalons, objectif et arrondis des ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 72,
+					"batiments": 18,
+					"prague": 6,
+					"uranium": 3,
+					"ouvriers": 5,
+					"thalers": 14,
+					"revenu-thalers": 6,
+					"revenu-ouvriers": 0,
+					"revenu-points": 3,
+					"jalon-2": 3,
+					"jalon-4": 2,
+					"jalon-5": 4,
+					"objectif": 10
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 65,
+					"batiments": 25,
+					"prague": 0,
+					"uranium": 1,
+					"ouvriers": 1,
+					"thalers": 4,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 10,
+					"jalon-1": 5,
+					"jalon-3": 3,
+					"jalon-6": 2,
+					"jalon-0": 1,
+					"objectif": 21
+				}
+			}
+		},
+		"totaux": {
+			"A": 160,
+			"B": 144
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : marqueurs sur la case 0, total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"batiments": 0,
+					"prague": 0,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 0,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 0,
+					"jalon-0": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"batiments": 0,
+					"prague": 0,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 0,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 0,
+					"jalon-0": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": -6,
+			"B": -3
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"batiments": 0,
+					"prague": 0,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 9,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 95,
+					"batiments": 0,
+					"prague": 0,
+					"uranium": 0,
+					"ouvriers": 0,
+					"thalers": 0,
+					"revenu-thalers": 0,
+					"revenu-ouvriers": 0,
+					"revenu-points": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 101,
+			"B": 101
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,369 @@
+{
+	"format": 1,
+	"id": "nucleum",
+	"version": 1,
+	"nom": "Nucleum",
+	"motsCles": [
+		"board & dice",
+		"intrafin",
+		"simone luciani",
+		"dávid turczi",
+		"saxe",
+		"uranium",
+		"énergie",
+		"prague",
+		"industrie"
+	],
+	"symbole": "usine",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final. Comptez les tours complets de la piste",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "jalon-1",
+			"libelle": "Jalon x1, cases 1 à 2",
+			"aide": "Combien de fois vous remplissez la condition de la tuile Jalon placée à hauteur de votre marqueur. Vide sans marqueur ici",
+			"section": "Jalons",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jalon-2",
+			"libelle": "Jalon x2, cases 3 à 6",
+			"aide": "Combien de fois vous remplissez la condition de la tuile Jalon placée à hauteur de votre marqueur. Vide sans marqueur ici",
+			"section": "Jalons",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jalon-3",
+			"libelle": "Jalon x3, cases 7 à 9",
+			"aide": "Combien de fois vous remplissez la condition de la tuile Jalon placée à hauteur de votre marqueur. Vide sans marqueur ici",
+			"section": "Jalons",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jalon-4",
+			"libelle": "Jalon x4, cases 10 à 14",
+			"aide": "Combien de fois vous remplissez la condition de la tuile Jalon placée à hauteur de votre marqueur. Vide sans marqueur ici",
+			"section": "Jalons",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jalon-5",
+			"libelle": "Jalon x5, cases 16 à 26",
+			"aide": "Combien de fois vous remplissez la condition de la tuile Jalon placée à hauteur de votre marqueur. Vide sans marqueur ici",
+			"section": "Jalons",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jalon-6",
+			"libelle": "Jalon x6, cases 28 à 40",
+			"aide": "Combien de fois vous remplissez la condition de la tuile Jalon placée à hauteur de votre marqueur. Vide sans marqueur ici",
+			"section": "Jalons",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "jalon-0",
+			"libelle": "Marqueurs sur la case 0",
+			"unite": "un marqueur",
+			"aide": "Chaque marqueur sur la case 0 fait perdre 3 points",
+			"section": "Jalons",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "objectif",
+			"libelle": "Objectif ultime",
+			"aide": "Seulement si votre 8e technologie est débloquée. Seul le meilleur palier atteint compte",
+			"section": "Technologies",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucun palier"
+				},
+				{
+					"valeur": 4,
+					"libelle": "Premier palier, 4"
+				},
+				{
+					"valeur": 10,
+					"libelle": "Deuxième palier, 10"
+				},
+				{
+					"valeur": 21,
+					"libelle": "Troisième palier, 21"
+				}
+			]
+		},
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments hors de Prague",
+			"aide": "Points indiqués sur vos bâtiments alimentés. Un bâtiment gouvernemental rapporte ses points pour chaque bâtiment du type montré dans le même réseau à vous, alimenté ou non, y compris ceux des autres",
+			"section": "Bâtiments alimentés",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "prague",
+			"libelle": "Bâtiments à Prague",
+			"aide": "Points indiqués, sans les doubler : la feuille compte double",
+			"section": "Bâtiments alimentés",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "uranium",
+			"libelle": "Uranium",
+			"aide": "Cubes restés dans vos mines : 1 point pour 2. Avant de compter, vous pouvez convertir l'uranium en ouvriers, puis les ouvriers en thalers",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "ouvriers",
+			"libelle": "Ouvriers",
+			"aide": "Dans votre réserve personnelle : 1 point pour 2",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "thalers",
+			"libelle": "Thalers",
+			"aide": "Dans votre zone de jeu : 1 point pour 5",
+			"section": "Ressources restantes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "revenu-thalers",
+			"libelle": "Piste des thalers",
+			"aide": "Seules les trois dernières cases rapportent des points",
+			"section": "Pistes de revenu",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Plus bas, 0"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Avant-avant-dernière case, 3"
+				},
+				{
+					"valeur": 6,
+					"libelle": "Avant-dernière case, 6"
+				},
+				{
+					"valeur": 10,
+					"libelle": "Dernière case, 10"
+				}
+			]
+		},
+		{
+			"id": "revenu-ouvriers",
+			"libelle": "Piste des ouvriers",
+			"aide": "Seules les trois dernières cases rapportent des points",
+			"section": "Pistes de revenu",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Plus bas, 0"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Avant-avant-dernière case, 3"
+				},
+				{
+					"valeur": 6,
+					"libelle": "Avant-dernière case, 6"
+				},
+				{
+					"valeur": 10,
+					"libelle": "Dernière case, 10"
+				}
+			]
+		},
+		{
+			"id": "revenu-points",
+			"libelle": "Piste des points",
+			"aide": "Seules les trois dernières cases rapportent des points",
+			"section": "Pistes de revenu",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Plus bas, 0"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Avant-avant-dernière case, 3"
+				},
+				{
+					"valeur": 6,
+					"libelle": "Avant-dernière case, 6"
+				},
+				{
+					"valeur": 10,
+					"libelle": "Dernière case, 10"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-jalons",
+			"libelle": "Points des jalons",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"jalon-1",
+							1
+						]
+					},
+					{
+						"produit": [
+							"jalon-2",
+							2
+						]
+					},
+					{
+						"produit": [
+							"jalon-3",
+							3
+						]
+					},
+					{
+						"produit": [
+							"jalon-4",
+							4
+						]
+					},
+					{
+						"produit": [
+							"jalon-5",
+							5
+						]
+					},
+					{
+						"produit": [
+							"jalon-6",
+							6
+						]
+					},
+					{
+						"produit": [
+							"jalon-0",
+							-3
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-batiments",
+			"libelle": "Points des bâtiments",
+			"valeur": {
+				"somme": [
+					"batiments",
+					{
+						"produit": [
+							"prague",
+							2
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							"uranium",
+							2
+						]
+					},
+					{
+						"quotient": [
+							"ouvriers",
+							2
+						]
+					},
+					{
+						"quotient": [
+							"thalers",
+							5
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"interne-jalons",
+			"objectif",
+			"points-batiments",
+			"points-ressources",
+			"revenu-thalers",
+			"revenu-ouvriers",
+			"revenu-points"
+		]
+	},
+	"source": {
+		"titre": "Nucleum Rulebook, Board&Dice, 2023, jeu de base (en anglais)",
+		"url": "https://www.yucata.de/game-plugins/nucleum/1.0.1/images/rules/nucleum_rulebook_ENG.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret de l'éditeur hébergée par Yucata, décompte pages 20 et 21, objectifs ultimes page 26. Livret français d'Intrafin introuvable : les termes français sont traduits. Multiplicateurs des jalons lus sur l'image de la page 18. Le mode solo et les extensions ne sont pas couverts."
+	},
+	"remarques": [
+		"Les jours du roi, les contrats et les conditions de fin de partie se marquent en cours de partie : leurs points sont déjà sur la piste de score.",
+		"S'il vous reste des jetons Réussite à la fin, vous pouvez poser un dernier marqueur Jalon avant de compter, sans déclencher d'effet.",
+		"Le livret ne prévoit aucun départage : en cas d'égalité, la victoire est partagée."
+	]
+}

@@ -1,0 +1,156 @@
+{
+	"format": 1,
+	"id": "boonlake",
+	"version": 1,
+	"nom": "Boonlake",
+	"motsCles": [
+		"pfister",
+		"super meeple",
+		"dlp games",
+		"capstone games",
+		"lac",
+		"rivière",
+		"bovins",
+		"leviers",
+		"villages"
+	],
+	"symbole": "vague",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Relevés après le quatrième décompte intermédiaire, avant le décompte final. Pensez au marqueur 100/200",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "leviers",
+			"libelle": "Leviers sur votre plateau",
+			"unite": "un levier",
+			"aide": "2 points chacun de 4 à 6 leviers, 3 points chacun à partir de 7, rien en dessous de 4",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "cartes",
+			"libelle": "Points des cartes jouées",
+			"aide": "Total des effets de fin de partie de vos cartes, 0 sinon",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "rangee-3",
+			"libelle": "Troisième rangée",
+			"unite": "un élément",
+			"aide": "Éléments en bois retirés : 2 points chacun",
+			"section": "Rangées du plateau Joueur",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "rangee-4",
+			"libelle": "Quatrième rangée",
+			"unite": "un élément",
+			"aide": "Éléments en bois retirés : 4 points chacun",
+			"section": "Rangées du plateau Joueur",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "rangee-5",
+			"libelle": "Cinquième rangée",
+			"unite": "un élément",
+			"aide": "Éléments en bois retirés : 6 points chacun",
+			"section": "Rangées du plateau Joueur",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-leviers",
+			"libelle": "Points des leviers",
+			"valeur": {
+				"table": {
+					"valeur": "leviers",
+					"points": [
+						0,
+						0,
+						0,
+						0,
+						8,
+						10,
+						12,
+						21,
+						24,
+						27,
+						30,
+						33,
+						36
+					]
+				}
+			}
+		},
+		{
+			"id": "points-rangees",
+			"libelle": "Points des rangées",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"rangee-3",
+							2
+						]
+					},
+					{
+						"produit": [
+							"rangee-4",
+							4
+						]
+					},
+					{
+						"produit": [
+							"rangee-5",
+							6
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-leviers",
+			"cartes",
+			"points-rangees"
+		]
+	},
+	"source": {
+		"titre": "Règle Boonlake, Super Meeple, jeu de base",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/Boonlake_FR_compressed.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 13 et 14, effets de fin de partie page 20. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Le mode solo et les extensions ne sont pas couverts."
+	},
+	"remarques": [
+		"Les points des quatre décomptes intermédiaires sont déjà sur la piste : terminez le quatrième avant de la relever.",
+		"Les pièces et les cartes restantes ne rapportent rien.",
+		"En cas d'égalité, la victoire est partagée."
+	]
+}

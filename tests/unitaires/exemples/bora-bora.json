@@ -1,0 +1,114 @@
+[
+	{
+		"nom": "inventé : décompte final complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 112,
+					"dieux": 2,
+					"poissons": 11,
+					"bijoux": 24,
+					"b-taches": true,
+					"b-bijoux": true,
+					"b-batiments": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 125,
+					"dieux": 0,
+					"poissons": 16,
+					"bijoux": 13,
+					"b-huttes": true,
+					"b-personnages": true
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 98,
+					"dieux": 3,
+					"poissons": 6,
+					"bijoux": 30,
+					"b-bijoux": true,
+					"b-ceremonie": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 169,
+			"B": 166,
+			"C": 152
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : les six bonus contre aucun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"dieux": 1,
+					"poissons": 21,
+					"bijoux": 28,
+					"b-taches": true,
+					"b-bijoux": true,
+					"b-ceremonie": true,
+					"b-batiments": true,
+					"b-huttes": true,
+					"b-personnages": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"dieux": 0,
+					"poissons": 0,
+					"bijoux": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 187,
+			"B": 90
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 110,
+					"dieux": 1,
+					"poissons": 9,
+					"bijoux": 17,
+					"b-taches": true,
+					"ordre": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 120,
+					"dieux": 2,
+					"poissons": 4,
+					"bijoux": 16,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 144,
+			"B": 144
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,214 @@
+{
+	"format": 1,
+	"id": "beyond-the-sun",
+	"version": 1,
+	"nom": "Beyond the Sun",
+	"motsCles": [
+		"matagot",
+		"rio grande games",
+		"dennis k. chan",
+		"espace",
+		"technologies",
+		"colonisation",
+		"civilisation",
+		"soleil"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Disques de production restants",
+			"valeur": "disques",
+			"sens": "plus-bas"
+		},
+		{
+			"libelle": "Cubes Population restants",
+			"valeur": "population",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cristaux de minerai restants",
+			"valeur": "minerai",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "tech-1",
+			"libelle": "Technologies de niveau I",
+			"unite": "une technologie",
+			"aide": "1 point chacune",
+			"section": "Technologies",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "tech-2",
+			"libelle": "Technologies de niveau II",
+			"unite": "une technologie",
+			"aide": "2 points chacune, technologies privées de niveau II comprises",
+			"section": "Technologies",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "tech-3",
+			"libelle": "Technologies de niveau III",
+			"unite": "une technologie",
+			"aide": "3 points chacune, technologies privées de niveau III comprises",
+			"section": "Technologies",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "tech-4",
+			"libelle": "Points des technologies de niveau IIII",
+			"aide": "Additionnez les points inscrits sur vos cartes, 0 sans carte",
+			"section": "Technologies",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "automatisation",
+			"libelle": "Points de la piste d'automatisation",
+			"aide": "Additionnez tous les points visibles jusqu'au niveau atteint, puis 1 point par niveau après le septième",
+			"section": "Faction et espace",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "systemes",
+			"libelle": "Points des systèmes colonisés",
+			"aide": "Additionnez les points au bas de vos cartes Système colonisées",
+			"section": "Faction et espace",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "avant-postes",
+			"libelle": "Avant-postes",
+			"unite": "un avant-poste",
+			"aide": "1 point par disque sur un système non colonisé ou un système chantier spatial",
+			"section": "Faction et espace",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "suprematie",
+			"libelle": "Sol et l'Espace lointain",
+			"unite": "un lieu dominé",
+			"aide": "1 point pour chacun des deux lieux où votre puissance militaire est la plus haute, même à égalité",
+			"section": "Faction et espace",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "evenements",
+			"libelle": "Points des événements",
+			"aide": "Cartes Événement qui vous donnent des points, 0 sinon",
+			"section": "Événements et accomplissements",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "accomplissements",
+			"libelle": "Points des accomplissements",
+			"aide": "Additionnez les points inscrits au-dessus de vos disques",
+			"section": "Événements et accomplissements",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "disques",
+			"libelle": "Disques de production restants",
+			"aide": "Nourriture et minerai, sur votre plateau de faction ; le plus petit nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "population",
+			"libelle": "Cubes Population restants",
+			"aide": "Si l'égalité persiste, le plus grand nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "minerai",
+			"libelle": "Cristaux de minerai restants",
+			"aide": "Dernier départage, le plus grand nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-technologies",
+			"libelle": "Points des technologies",
+			"valeur": {
+				"somme": [
+					"tech-1",
+					{
+						"produit": [
+							2,
+							"tech-2"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"tech-3"
+						]
+					},
+					"tech-4"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-technologies",
+			"automatisation",
+			"systemes",
+			"avant-postes",
+			"suprematie",
+			"evenements",
+			"accomplissements"
+		]
+	},
+	"source": {
+		"titre": "Beyond the Sun Rulebook, Rio Grande Games, 2020, jeu de base (en anglais)",
+		"url": "https://cdn.1j1ju.com/medias/d8/5b/54-beyond-the-sun-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 11, automatisation page 17. Le livret français de Matagot n'a pas été trouvé : les termes sont traduits de l'anglais. Le livret ne chiffre aucun décompte complet, les exemples sont inventés. L'extension n'est pas couverte."
+	},
+	"remarques": [
+		"Un système colonisé rapporte les points de sa carte. Ses disques ne comptent pas en plus comme avant-postes.",
+		"Si l'égalité persiste après les trois départages, la victoire est partagée."
+	]
+}

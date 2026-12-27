@@ -1,0 +1,271 @@
+{
+	"format": 1,
+	"id": "carnegie",
+	"version": 1,
+	"nom": "Carnegie",
+	"motsCles": [
+		"xavier georges",
+		"quined games",
+		"pixie games",
+		"andrew carnegie",
+		"donations",
+		"industrie",
+		"employés",
+		"chemin de fer"
+	],
+	"symbole": "usine",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "immediats",
+			"libelle": "Points gagnés en cours de partie",
+			"aide": "Points immédiats reçus grâce aux revenus et à certains Départements",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "tuile",
+			"libelle": "Tuile Choix d'Action non utilisée",
+			"aide": "3 points si vous l'avez encore",
+			"section": "Société",
+			"facultatif": true,
+			"type": "case",
+			"points": 3
+		},
+		{
+			"id": "employes",
+			"libelle": "Employés actifs",
+			"unite": "un employé",
+			"aide": "1 point par employé debout. Ne comptez ni ceux en Mission, ni l'employé permanent des Ressources Humaines",
+			"section": "Société",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "haut",
+			"libelle": "Départements de la rangée du haut",
+			"unite": "un Département",
+			"aide": "3 points par Département construit pendant la partie",
+			"section": "Société",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "autres-rangees",
+			"libelle": "Départements des autres rangées",
+			"unite": "un Département",
+			"aide": "2 points par Département construit pendant la partie, sans ceux de départ",
+			"section": "Société",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "languettes",
+			"libelle": "Languettes Projet",
+			"aide": "Total des points révélés : au plus 6 pour les Logements, 9 pour les Commerces, 12 pour les Industries, 15 pour les Bâtiments Publics",
+			"section": "Projets et donations",
+			"type": "nombre",
+			"min": 0,
+			"max": 42
+		},
+		{
+			"id": "projets",
+			"libelle": "Projets construits",
+			"aide": "De 0 à 3 points par disque, selon la valeur inscrite sous la ville",
+			"section": "Projets et donations",
+			"type": "nombre",
+			"min": 0,
+			"max": 90
+		},
+		{
+			"id": "donations",
+			"libelle": "Donations",
+			"aide": "Total de vos donations, 12 points au plus pour chacune, davantage si vos languettes relèvent cette limite",
+			"section": "Projets et donations",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "liaison",
+			"libelle": "Points de liaison",
+			"aide": "Grandes villes reliées par une ligne continue de vos disques : San Francisco 2, New York, Chicago et La Nouvelle-Orléans 1 chacune. Deux villes au moins",
+			"section": "Grandes villes",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucun"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				}
+			]
+		},
+		{
+			"id": "transport",
+			"libelle": "Niveau de transport le plus bas",
+			"aide": "Le plus bas atteint parmi toutes les régions des villes reliées",
+			"section": "Grandes villes",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucune liaison"
+				},
+				{
+					"valeur": 1,
+					"libelle": "Chariot"
+				},
+				{
+					"valeur": 2,
+					"libelle": "Diligence"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Chemin de fer"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-departements",
+			"libelle": "Points des Départements",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							3,
+							"haut"
+						]
+					},
+					{
+						"produit": [
+							2,
+							"autres-rangees"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-villes",
+			"libelle": "Points des grandes villes",
+			"valeur": {
+				"si": {
+					"compare": [
+						"transport",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"table": {
+						"valeur": "liaison",
+						"points": [
+							0,
+							0,
+							3,
+							6,
+							12,
+							18
+						]
+					}
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"transport",
+							"=",
+							2
+						]
+					},
+					"alors": {
+						"table": {
+							"valeur": "liaison",
+							"points": [
+								0,
+								0,
+								6,
+								12,
+								18,
+								24
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								"transport",
+								"=",
+								3
+							]
+						},
+						"alors": {
+							"table": {
+								"valeur": "liaison",
+								"points": [
+									0,
+									0,
+									9,
+									18,
+									27,
+									36
+								]
+							}
+						},
+						"sinon": 0
+					}
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"immediats",
+			"tuile",
+			"employes",
+			"points-departements",
+			"languettes",
+			"projets",
+			"donations",
+			"points-villes"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Carnegie, version française Pixie Games, jeu de base",
+		"url": "https://cdn.1j1ju.com/medias/db/c3/3d-carnegie-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 13, donations pages 14 et 15. Le livret ne chiffre que les liaisons entre grandes villes : les décomptes complets sont inventés. Le mode solo et l'extension ne sont pas couverts."
+	},
+	"remarques": [
+		"Aucun départage : à égalité, la victoire est partagée.",
+		"Avec deux lignes séparées entre grandes villes, seule celle qui rapporte le plus compte.",
+		"Les donations qui demandent de payer des billets ou des cubes se règlent pendant le décompte, pas avant."
+	]
+}

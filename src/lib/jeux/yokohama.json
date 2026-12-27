@@ -1,0 +1,964 @@
+{
+	"format": 1,
+	"id": "yokohama",
+	"version": 1,
+	"nom": "Yokohama",
+	"motsCles": [
+		"hisashi hayashi",
+		"okazu brand",
+		"synapses games",
+		"tasty minstrel",
+		"japon",
+		"meiji",
+		"marchands",
+		"yokohama deluxe"
+	],
+	"symbole": "ancre",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place dans l'ordre du tour",
+			"valeur": "ordre",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "1er : qui a commencé la partie, puis dans le sens horaire. Sert aux égalités",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1er"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		},
+		{
+			"id": "eglise",
+			"libelle": "Assistants à l'Église",
+			"unite": "un Assistant",
+			"aide": "Sur le plateau de gestion : 6 points au 1er rang, 3 au 2e",
+			"section": "Gestion de l'Église et de la Douane",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "eglise-case",
+			"libelle": "Église : case la plus à droite",
+			"unite": "une case",
+			"aide": "Seulement en cas d'égalité : rang de la case de votre Assistant le plus à droite, 1 pour la case de gauche",
+			"section": "Gestion de l'Église et de la Douane",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 8
+		},
+		{
+			"id": "douane",
+			"libelle": "Assistants à la Douane",
+			"unite": "un Assistant",
+			"aide": "Sur le plateau de gestion : 8 points au 1er rang, 4 au 2e",
+			"section": "Gestion de l'Église et de la Douane",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "douane-case",
+			"libelle": "Douane : case la plus à droite",
+			"unite": "une case",
+			"aide": "Seulement en cas d'égalité : rang de la case de votre Assistant le plus à droite, 1 pour la case de gauche",
+			"section": "Gestion de l'Église et de la Douane",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 7
+		},
+		{
+			"id": "industrie",
+			"libelle": "Valeur de vos Technologies",
+			"aide": "Additionnez la valeur industrielle de vos cartes : 10 points au 1er rang, 5 au 2e",
+			"section": "Technologies",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "angleterre",
+			"libelle": "Angleterre",
+			"unite": "un drapeau",
+			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"section": "Drapeaux des pays",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "etats-unis",
+			"libelle": "États-Unis",
+			"unite": "un drapeau",
+			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"section": "Drapeaux des pays",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "france",
+			"libelle": "France",
+			"unite": "un drapeau",
+			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"section": "Drapeaux des pays",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "allemagne",
+			"libelle": "Allemagne",
+			"unite": "un drapeau",
+			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"section": "Drapeaux des pays",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "pays-bas",
+			"libelle": "Pays-Bas",
+			"unite": "un drapeau",
+			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"section": "Drapeaux des pays",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "negociants",
+			"libelle": "Négociants étrangers inutilisés",
+			"unite": "un Négociant",
+			"aide": "1 point par jeton",
+			"section": "Reste en réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "importees",
+			"libelle": "Marchandises importées",
+			"unite": "une Marchandise importée",
+			"aide": "1 point par jeton",
+			"section": "Reste en réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 23
+		},
+		{
+			"id": "yens",
+			"libelle": "Yens",
+			"aide": "1 point pour 2 yens",
+			"section": "Reste en réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "marchandises",
+			"libelle": "Marchandises",
+			"aide": "Cuivre, soie, thé et poisson réunis : 1 point pour 3",
+			"section": "Reste en réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 140
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-eglise-cle",
+			"libelle": "Église : ordre de comparaison",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							10,
+							"eglise"
+						]
+					},
+					{
+						"siVide": [
+							"eglise-case",
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-eglise-premier",
+			"libelle": "Église : meilleur des autres",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": {
+						"siVide": [
+							"interne-eglise-cle",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-eglise-dernier",
+			"libelle": "Église : dernier des autres",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": {
+						"siVide": [
+							"interne-eglise-cle",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-eglise-second",
+			"libelle": "Église : deuxième des autres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": -1000,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"nombreJoueurs": true
+							},
+							"=",
+							3
+						]
+					},
+					"alors": "interne-eglise-dernier",
+					"sinon": {
+						"difference": [
+							{
+								"difference": [
+									{
+										"autres": {
+											"operation": "somme",
+											"valeur": {
+												"siVide": [
+													"interne-eglise-cle",
+													0
+												]
+											}
+										}
+									},
+									"interne-eglise-premier"
+								]
+							},
+							"interne-eglise-dernier"
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "points-eglise",
+			"libelle": "Points, Église",
+			"valeur": {
+				"si": {
+					"compare": [
+						"eglise",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-eglise-cle",
+							">",
+							"interne-eglise-premier"
+						]
+					},
+					"alors": 6,
+					"sinon": {
+						"si": {
+							"ou": [
+								{
+									"compare": [
+										"interne-eglise-cle",
+										"=",
+										"interne-eglise-premier"
+									]
+								},
+								{
+									"compare": [
+										"interne-eglise-cle",
+										"=",
+										"interne-eglise-second"
+									]
+								}
+							]
+						},
+						"alors": {
+							"quotient": [
+								0,
+								0
+							]
+						},
+						"sinon": {
+							"si": {
+								"compare": [
+									"interne-eglise-cle",
+									">",
+									"interne-eglise-second"
+								]
+							},
+							"alors": 3,
+							"sinon": 0
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-douane-cle",
+			"libelle": "Douane : ordre de comparaison",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							10,
+							"douane"
+						]
+					},
+					{
+						"siVide": [
+							"douane-case",
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-douane-premier",
+			"libelle": "Douane : meilleur des autres",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": {
+						"siVide": [
+							"interne-douane-cle",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-douane-dernier",
+			"libelle": "Douane : dernier des autres",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": {
+						"siVide": [
+							"interne-douane-cle",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-douane-second",
+			"libelle": "Douane : deuxième des autres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": -1000,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"nombreJoueurs": true
+							},
+							"=",
+							3
+						]
+					},
+					"alors": "interne-douane-dernier",
+					"sinon": {
+						"difference": [
+							{
+								"difference": [
+									{
+										"autres": {
+											"operation": "somme",
+											"valeur": {
+												"siVide": [
+													"interne-douane-cle",
+													0
+												]
+											}
+										}
+									},
+									"interne-douane-premier"
+								]
+							},
+							"interne-douane-dernier"
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "points-douane",
+			"libelle": "Points, Douane",
+			"valeur": {
+				"si": {
+					"compare": [
+						"douane",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-douane-cle",
+							">",
+							"interne-douane-premier"
+						]
+					},
+					"alors": 8,
+					"sinon": {
+						"si": {
+							"ou": [
+								{
+									"compare": [
+										"interne-douane-cle",
+										"=",
+										"interne-douane-premier"
+									]
+								},
+								{
+									"compare": [
+										"interne-douane-cle",
+										"=",
+										"interne-douane-second"
+									]
+								}
+							]
+						},
+						"alors": {
+							"quotient": [
+								0,
+								0
+							]
+						},
+						"sinon": {
+							"si": {
+								"compare": [
+									"interne-douane-cle",
+									">",
+									"interne-douane-second"
+								]
+							},
+							"alors": 4,
+							"sinon": 0
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-technologies-cle",
+			"libelle": "Technologies : ordre de comparaison",
+			"valeur": {
+				"difference": [
+					{
+						"produit": [
+							10,
+							"industrie"
+						]
+					},
+					"ordre"
+				]
+			}
+		},
+		{
+			"id": "interne-technologies-premier",
+			"libelle": "Technologies : meilleur des autres",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": {
+						"siVide": [
+							"interne-technologies-cle",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-technologies-dernier",
+			"libelle": "Technologies : dernier des autres",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": {
+						"siVide": [
+							"interne-technologies-cle",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-technologies-second",
+			"libelle": "Technologies : deuxième des autres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": -1000,
+				"sinon": {
+					"si": {
+						"compare": [
+							{
+								"nombreJoueurs": true
+							},
+							"=",
+							3
+						]
+					},
+					"alors": "interne-technologies-dernier",
+					"sinon": {
+						"difference": [
+							{
+								"difference": [
+									{
+										"autres": {
+											"operation": "somme",
+											"valeur": {
+												"siVide": [
+													"interne-technologies-cle",
+													0
+												]
+											}
+										}
+									},
+									"interne-technologies-premier"
+								]
+							},
+							"interne-technologies-dernier"
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "points-technologies",
+			"libelle": "Points, Technologies",
+			"valeur": {
+				"si": {
+					"compare": [
+						"industrie",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"interne-technologies-cle",
+							">",
+							"interne-technologies-premier"
+						]
+					},
+					"alors": 10,
+					"sinon": {
+						"si": {
+							"ou": [
+								{
+									"compare": [
+										"interne-technologies-cle",
+										"=",
+										"interne-technologies-premier"
+									]
+								},
+								{
+									"compare": [
+										"interne-technologies-cle",
+										"=",
+										"interne-technologies-second"
+									]
+								}
+							]
+						},
+						"alors": {
+							"quotient": [
+								0,
+								0
+							]
+						},
+						"sinon": {
+							"si": {
+								"compare": [
+									"interne-technologies-cle",
+									">",
+									"interne-technologies-second"
+								]
+							},
+							"alors": 5,
+							"sinon": 0
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-series-2",
+			"libelle": "pays pris par deux",
+			"valeur": {
+				"somme": [
+					{
+						"min": [
+							"angleterre",
+							"etats-unis"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"france"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"allemagne"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"etats-unis",
+							"france"
+						]
+					},
+					{
+						"min": [
+							"etats-unis",
+							"allemagne"
+						]
+					},
+					{
+						"min": [
+							"etats-unis",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"france",
+							"allemagne"
+						]
+					},
+					{
+						"min": [
+							"france",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"allemagne",
+							"pays-bas"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-series-3",
+			"libelle": "pays pris par trois",
+			"valeur": {
+				"somme": [
+					{
+						"min": [
+							"angleterre",
+							"etats-unis",
+							"france"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"etats-unis",
+							"allemagne"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"etats-unis",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"france",
+							"allemagne"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"france",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"angleterre",
+							"allemagne",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"etats-unis",
+							"france",
+							"allemagne"
+						]
+					},
+					{
+						"min": [
+							"etats-unis",
+							"france",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"etats-unis",
+							"allemagne",
+							"pays-bas"
+						]
+					},
+					{
+						"min": [
+							"france",
+							"allemagne",
+							"pays-bas"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-pays",
+			"libelle": "Points des séries de pays",
+			"valeur": {
+				"difference": [
+					{
+						"somme": [
+							{
+								"produit": [
+									2,
+									"interne-series-2"
+								]
+							},
+							{
+								"produit": [
+									4,
+									{
+										"somme": [
+											{
+												"min": [
+													"angleterre",
+													"etats-unis",
+													"france",
+													"allemagne"
+												]
+											},
+											{
+												"min": [
+													"angleterre",
+													"etats-unis",
+													"france",
+													"pays-bas"
+												]
+											},
+											{
+												"min": [
+													"angleterre",
+													"etats-unis",
+													"allemagne",
+													"pays-bas"
+												]
+											},
+											{
+												"min": [
+													"angleterre",
+													"france",
+													"allemagne",
+													"pays-bas"
+												]
+											},
+											{
+												"min": [
+													"etats-unis",
+													"france",
+													"allemagne",
+													"pays-bas"
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"somme": [
+							{
+								"produit": [
+									2,
+									"interne-series-3"
+								]
+							},
+							{
+								"produit": [
+									8,
+									{
+										"min": [
+											"angleterre",
+											"etats-unis",
+											"france",
+											"allemagne",
+											"pays-bas"
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-yens",
+			"libelle": "Points des yens",
+			"valeur": {
+				"quotient": [
+					"yens",
+					2
+				]
+			}
+		},
+		{
+			"id": "points-marchandises",
+			"libelle": "Points des marchandises",
+			"valeur": {
+				"quotient": [
+					"marchandises",
+					3
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-eglise",
+			"points-douane",
+			"points-technologies",
+			"points-pays",
+			"negociants",
+			"importees",
+			"points-yens",
+			"points-marchandises"
+		]
+	},
+	"source": {
+		"titre": "Yokohama Rulebook, livret anglais de la première édition",
+		"url": "https://cdn.1j1ju.com/medias/00/9a/00-yokohama-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 9 et 10. Le livret français de Synapses Games, édition remaniée, n'a pas pu être lu : son barème et ses deux mini-extensions restent à vérifier."
+	},
+	"remarques": [
+		"Les rangs se comparent entre toutes les personnes : le décompte est juste quand tout le monde a rempli ses cases.",
+		"Égalité à l'Église ou à la Douane : l'Assistant le plus à droite l'emporte. Toutes les personnes à égalité remplissent alors la case prévue. Sans elle, les points de ce rang ne sont pas comptés.",
+		"Égalité aux Technologies ou au total : la place la plus proche de la première dans l'ordre du tour l'emporte.",
+		"Séries de pays différents : 12 points pour 5, 8 pour 4, 4 pour 3 et 2 pour 2. L'application forme les séries. Les Commandes non remplies ne comptent pas."
+	]
+}

@@ -4521,3 +4521,63 @@
 	--cadre: #c6d062;
 	--vif: #c6d062;
 }
+[data-jeu='nations'][data-jeu='nations'][data-jeu='nations'] {
+	--ardoise: #17323f;
+	--ardoise-2: #2e4752;
+	--cadre: #e8a24a;
+	--vif: #e8a44e;
+}
+[data-jeu='boonlake'][data-jeu='boonlake'][data-jeu='boonlake'] {
+	--ardoise: #0e2c38;
+	--ardoise-2: #26414c;
+	--cadre: #f2ae3c;
+	--vif: #f2ae3c;
+}
+[data-jeu='pharaon'][data-jeu='pharaon'][data-jeu='pharaon'] {
+	--ardoise: #12351f;
+	--ardoise-2: #2a4935;
+	--cadre: #e8b64a;
+	--vif: #e8b64a;
+}
+[data-jeu='beyond-the-sun'][data-jeu='beyond-the-sun'][data-jeu='beyond-the-sun'] {
+	--ardoise: #07273b;
+	--ardoise-2: #203d4f;
+	--cadre: #f8a838;
+	--vif: #f8a838;
+}
+[data-jeu='bora-bora'][data-jeu='bora-bora'][data-jeu='bora-bora'] {
+	--ardoise: #0b3a40;
+	--ardoise-2: #234e53;
+	--cadre: #f0b03c;
+	--vif: #f0b03c;
+}
+[data-jeu='bitoku'][data-jeu='bitoku'][data-jeu='bitoku'] {
+	--ardoise: #26301a;
+	--ardoise-2: #3c4531;
+	--cadre: #c79be0;
+	--vif: #caa1e2;
+}
+[data-jeu='hadara'][data-jeu='hadara'][data-jeu='hadara'] {
+	--ardoise: #2a1d4f;
+	--ardoise-2: #3f3461;
+	--cadre: #f0b840;
+	--vif: #f0b840;
+}
+[data-jeu='nucleum'][data-jeu='nucleum'][data-jeu='nucleum'] {
+	--ardoise: #14301f;
+	--ardoise-2: #2c4535;
+	--cadre: #8fd62f;
+	--vif: #8fd62f;
+}
+[data-jeu='carnegie'][data-jeu='carnegie'][data-jeu='carnegie'] {
+	--ardoise: #1d3540;
+	--ardoise-2: #344953;
+	--cadre: #f0a04b;
+	--vif: #f1a656;
+}
+[data-jeu='yokohama'][data-jeu='yokohama'][data-jeu='yokohama'] {
+	--ardoise: #17304a;
+	--ardoise-2: #2e455c;
+	--cadre: #f08fa0;
+	--vif: #f198a8;
+}

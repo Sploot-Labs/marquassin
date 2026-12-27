@@ -1,0 +1,284 @@
+{
+	"format": 1,
+	"id": "hadara",
+	"version": 1,
+	"nom": "Hadara",
+	"motsCles": [
+		"z-man",
+		"zman games",
+		"hans im glück",
+		"schwer",
+		"civilisation",
+		"colonies",
+		"statues",
+		"médailles"
+	],
+	"symbole": "temple",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces restantes après l'échange",
+			"valeur": "interne-reste",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "colonies",
+			"libelle": "Colonies",
+			"aide": "Total des points inscrits en bas à droite de vos colonies",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "statues",
+			"libelle": "Statues",
+			"aide": "Points des statues sculptées, plus ceux des tuiles bonus posées côté points",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "argent-1",
+			"libelle": "Première médaille d'argent",
+			"aide": "Valeur de la piste liée à sa tuile bonus : la moitié, arrondie au supérieur. 0 sans médaille",
+			"section": "Médailles",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "argent-2",
+			"libelle": "Deuxième médaille d'argent",
+			"aide": "Valeur de la piste liée à sa tuile bonus",
+			"section": "Médailles",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "or",
+			"libelle": "Médailles d'or",
+			"unite": "une médaille d'or",
+			"aide": "7 points par série, pour chaque médaille",
+			"section": "Médailles",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "series",
+			"libelle": "Séries de 5 couleurs",
+			"unite": "une série",
+			"aide": "Nombre de séries de 5 cartes de couleurs différentes",
+			"section": "Médailles",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes",
+			"aide": "Total des points inscrits sur vos cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Valeur totale de vos pièces : 1 point pour 5",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "argent-entier",
+			"libelle": "Médaille d'argent à valeur entière",
+			"aide": "Une de vos médailles d'argent rapporte toute la valeur de sa piste. La feuille retient la meilleure",
+			"section": "Cartes violettes de l'époque III",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "series-plus",
+			"libelle": "4 points par série",
+			"aide": "En plus des médailles d'or, même si vous n'en avez aucune",
+			"section": "Cartes violettes de l'époque III",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "joker",
+			"libelle": "Carte de couleur au choix",
+			"aide": "À cocher seulement si cette carte complète une série de plus, sans la compter plus haut. Ne vaut que pour les médailles d'or",
+			"section": "Cartes violettes de l'époque III",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-argent",
+			"libelle": "Points des médailles d'argent",
+			"valeur": {
+				"difference": [
+					{
+						"difference": [
+							"argent-1",
+							{
+								"quotient": [
+									"argent-1",
+									2
+								]
+							}
+						]
+					},
+					{
+						"oppose": {
+							"somme": [
+								{
+									"quotient": [
+										{
+											"somme": [
+												{
+													"siVide": [
+														"argent-2",
+														0
+													]
+												},
+												1
+											]
+										},
+										2
+									]
+								},
+								{
+									"produit": [
+										{
+											"siVide": [
+												"argent-entier",
+												0
+											]
+										},
+										{
+											"quotient": [
+												{
+													"max": [
+														"argent-1",
+														{
+															"siVide": [
+																"argent-2",
+																0
+															]
+														}
+													]
+												},
+												2
+											]
+										}
+									]
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-or",
+			"libelle": "Points des médailles d'or",
+			"valeur": {
+				"produit": [
+					7,
+					"or",
+					{
+						"somme": [
+							"series",
+							{
+								"siVide": [
+									"joker",
+									0
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-series",
+			"libelle": "Points de la carte violette des séries",
+			"valeur": {
+				"produit": [
+					4,
+					"series",
+					{
+						"siVide": [
+							"series-plus",
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-pieces",
+			"libelle": "Points des pièces",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					5
+				]
+			}
+		},
+		{
+			"id": "interne-reste",
+			"libelle": "Pièces restantes après l'échange",
+			"valeur": {
+				"difference": [
+					"pieces",
+					{
+						"produit": [
+							5,
+							"points-pieces"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"colonies",
+			"statues",
+			"points-argent",
+			"points-or",
+			"interne-series",
+			"cartes",
+			"points-pieces"
+		]
+	},
+	"source": {
+		"titre": "Livret Hadara, Z-Man Games, en anglais",
+		"url": "https://cdn.1j1ju.com/medias/a6/ee/4e-hadara-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 10, cartes violettes page 12. Livret français introuvable en ligne : les noms des lignes sont traduits. Le livret chiffre chaque ligne sans donner le total."
+	},
+	"remarques": [
+		"Avec la carte violette qui renforce les statues, chaque statue dont la tuile bonus est côté points rapporte 2 points de plus : comptez-les avec les statues.",
+		"Égalité : les pièces qui restent après l'échange par 5 départagent. Si l'égalité persiste, la victoire est partagée."
+	]
+}

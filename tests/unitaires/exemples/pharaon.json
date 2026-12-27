@@ -1,0 +1,206 @@
+[
+	{
+		"nom": "livret page 7, objectifs des Dieux seulement : deux Dieux satisfaits, ou un seul",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dieux": 16
+				}
+			},
+			"B": {
+				"0": {
+					"dieux": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dieux": 16,
+					"nobles": 22,
+					"artisans": 9,
+					"chambre": 16,
+					"nil-3": 2,
+					"nil-7": 1,
+					"ressources": 2,
+					"offrandes": 3,
+					"bonus-offrandes": 2,
+					"pharaon": true
+				}
+			},
+			"B": {
+				"0": {
+					"dieux": 6,
+					"nobles": 14,
+					"artisans": 12,
+					"chambre": 10,
+					"nil-3": 1,
+					"nil-7": 2,
+					"ressources": 1,
+					"offrandes": 0,
+					"premier": true
+				}
+			},
+			"C": {
+				"0": {
+					"dieux": 0,
+					"nobles": 4,
+					"artisans": 0,
+					"chambre": 0,
+					"nil-3": 0,
+					"nil-7": 0,
+					"ressources": 5,
+					"offrandes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 63,
+			"C": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le jeton Pharaon passe avant le nombre de jetons",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dieux": 10,
+					"nobles": 10,
+					"artisans": 5,
+					"chambre": 16,
+					"nil-3": 0,
+					"nil-7": 0,
+					"ressources": 1,
+					"offrandes": 0,
+					"pharaon": true
+				}
+			},
+			"B": {
+				"0": {
+					"dieux": 20,
+					"nobles": 10,
+					"artisans": 4,
+					"chambre": 5,
+					"nil-3": 1,
+					"nil-7": 0,
+					"ressources": 4,
+					"offrandes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans le jeton Pharaon, départagée au nombre de jetons",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dieux": 10,
+					"nobles": 8,
+					"artisans": 3,
+					"chambre": 5,
+					"nil-3": 1,
+					"nil-7": 0,
+					"ressources": 2,
+					"offrandes": 1,
+					"bonus-offrandes": 2
+				}
+			},
+			"B": {
+				"0": {
+					"dieux": 10,
+					"nobles": 8,
+					"artisans": 3,
+					"chambre": 5,
+					"nil-3": 1,
+					"nil-7": 0,
+					"ressources": 2,
+					"offrandes": 3
+				}
+			},
+			"C": {
+				"0": {
+					"dieux": 0,
+					"nobles": 8,
+					"artisans": 0,
+					"chambre": 16,
+					"nil-3": 0,
+					"nil-7": 0,
+					"ressources": 0,
+					"offrandes": 0,
+					"pharaon": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 34,
+			"C": 31
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dieux": 10,
+					"nobles": 8,
+					"artisans": 3,
+					"chambre": 5,
+					"nil-3": 1,
+					"nil-7": 0,
+					"ressources": 2,
+					"offrandes": 1
+				}
+			},
+			"B": {
+				"0": {
+					"dieux": 7,
+					"nobles": 8,
+					"artisans": 3,
+					"chambre": 5,
+					"nil-3": 2,
+					"nil-7": 0,
+					"ressources": 1,
+					"offrandes": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]
