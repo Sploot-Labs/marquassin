@@ -1,0 +1,93 @@
+{
+	"format": 1,
+	"id": "corrosion",
+	"version": 1,
+	"nom": "Corrosion",
+	"motsCles": [
+		"stefan bauer",
+		"deep print",
+		"pegasus",
+		"capstone",
+		"rouille",
+		"usine",
+		"vapeur",
+		"machines",
+		"engrenages",
+		"ingénieurs"
+	],
+	"symbole": "roue",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Jetons de points spéciaux",
+			"valeur": "speciaux",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "verts",
+			"libelle": "Points verts",
+			"aide": "Somme des valeurs de vos jetons verts. Avant de compter, vous pouvez rendre 2 engrenages chromés pour 1 point vert, autant de fois que possible",
+			"section": "Jetons de points",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "speciaux",
+			"libelle": "Jetons spéciaux",
+			"unite": "un jeton spécial",
+			"aide": "Les jetons blancs, 1 point chacun. Ils départagent les égalités",
+			"section": "Jetons de points",
+			"type": "compteur",
+			"min": 0,
+			"max": 36
+		},
+		{
+			"id": "machines",
+			"libelle": "Machines chromées",
+			"aide": "Somme des points imprimés en haut de vos machines chromées remises en état, même recouvertes. Les autres ne rapportent rien",
+			"section": "Machines",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "recompenses",
+			"libelle": "Récompenses",
+			"aide": "Somme des points de toutes vos récompenses. Chacune se compte séparément, même si deux sont identiques",
+			"section": "Récompenses",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		}
+	],
+	"score": {
+		"somme": [
+			"verts",
+			"speciaux",
+			"machines",
+			"recompenses"
+		]
+	},
+	"source": {
+		"titre": "Règle Corrosion, Deep Print Games et Pegasus Spiele, livret allemand",
+		"url": "https://www.deep-print-games.com/wp-content/uploads/2025/01/Corrosion_rulebook_DE.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et départage page 11, récompenses page 12, solo page 16. Aucune édition française trouvée, termes traduits par nos soins. La valeur de 1 point par jeton spécial est lue sur l'image de l'exemple."
+	},
+	"remarques": [
+		"Égalité : la personne qui a le plus de jetons spéciaux l'emporte, sinon la victoire est partagée.",
+		"Les points verts dépensés pendant la phase finale (1, puis 2, puis 3) ont déjà quitté votre réserve : ne les retirez pas une seconde fois.",
+		"Échangez vos engrenages chromés avant de compter les récompenses : certaines dépendent de vos jetons de points ou de vos engrenages.",
+		"En solo, le livret donne des paliers à 30, 50, 70, 90 et 100 points."
+	]
+}

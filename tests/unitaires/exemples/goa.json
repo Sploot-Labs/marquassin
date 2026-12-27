@@ -1,0 +1,130 @@
+[
+	{
+		"nom": "livret page 7 : Rouge, 42 points. Ses 20 ducats sont supposés. Adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"navires": 6,
+					"recolte": 10,
+					"taxes": 3,
+					"expedition": 6,
+					"fondation": 6,
+					"colonies": 2,
+					"elephant": 1,
+					"tigre": 0,
+					"poisson": 0,
+					"palmier": 2,
+					"coquillage": 0,
+					"statue": 0,
+					"ducats": 20,
+					"plantations": 1,
+					"devoirs": 0,
+					"missions": 0
+				}
+			},
+			"B": {
+				"0": {
+					"navires": 3,
+					"recolte": 3,
+					"taxes": 6,
+					"expedition": 1,
+					"fondation": 3,
+					"colonies": 3,
+					"elephant": 0,
+					"tigre": 2,
+					"poisson": 0,
+					"palmier": 0,
+					"coquillage": 0,
+					"statue": 1,
+					"ducats": 12,
+					"plantations": 2,
+					"devoirs": 1,
+					"missions": 2,
+					"contremaitre": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 39
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux ducats, deux personnes aussi riches",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"navires": 6,
+					"recolte": 6,
+					"taxes": 6,
+					"expedition": 3,
+					"fondation": 3,
+					"colonies": 2,
+					"elephant": 5,
+					"tigre": 0,
+					"poisson": 0,
+					"palmier": 0,
+					"coquillage": 0,
+					"statue": 0,
+					"ducats": 10,
+					"plantations": 0,
+					"devoirs": 0,
+					"missions": 0
+				}
+			},
+			"B": {
+				"0": {
+					"navires": 10,
+					"recolte": 3,
+					"taxes": 3,
+					"expedition": 3,
+					"fondation": 3,
+					"colonies": 4,
+					"elephant": 0,
+					"tigre": 0,
+					"poisson": 3,
+					"palmier": 0,
+					"coquillage": 0,
+					"statue": 0,
+					"ducats": 15,
+					"plantations": 1,
+					"devoirs": 0,
+					"missions": 0
+				}
+			},
+			"C": {
+				"0": {
+					"navires": 0,
+					"recolte": 0,
+					"taxes": 0,
+					"expedition": 0,
+					"fondation": 0,
+					"colonies": 0,
+					"elephant": 0,
+					"tigre": 0,
+					"poisson": 0,
+					"palmier": 0,
+					"coquillage": 0,
+					"statue": 0,
+					"ducats": 15,
+					"plantations": 0,
+					"devoirs": 0,
+					"missions": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 42,
+			"C": 3
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

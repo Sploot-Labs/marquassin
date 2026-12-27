@@ -1,0 +1,180 @@
+[
+	{
+		"nom": "inventé : trois personnes, piste d'investissement dépassée de deux cubes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs-premier": 1,
+					"objectifs-suivants": 1,
+					"techno-1": 3,
+					"techno-2": 3,
+					"techno-3": 2,
+					"techno-4": 1,
+					"bonus-techno-4": 6,
+					"villages": 8,
+					"villes": 7,
+					"batiments-premier": 1,
+					"batiments-bonus": 3,
+					"investissement": 11,
+					"leaders": 2,
+					"gouvernement": 4
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs-premier": 1,
+					"objectifs-suivants": 0,
+					"techno-1": 2,
+					"techno-2": 2,
+					"techno-3": 2,
+					"techno-4": 0,
+					"bonus-techno-4": 0,
+					"villages": 10,
+					"villes": 14,
+					"batiments-premier": 0,
+					"batiments-bonus": 1,
+					"investissement": 6,
+					"leaders": 0,
+					"gouvernement": 0
+				}
+			},
+			"C": {
+				"0": {
+					"objectifs-premier": 0,
+					"objectifs-suivants": 2,
+					"techno-1": 4,
+					"techno-2": 3,
+					"techno-3": 1,
+					"techno-4": 0,
+					"bonus-techno-4": 0,
+					"villages": 4,
+					"villes": 0,
+					"batiments-premier": 2,
+					"batiments-bonus": 0,
+					"investissement": 5,
+					"leaders": 3,
+					"gouvernement": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 68,
+			"B": 43,
+			"C": 28
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le moins de cubes restants l'emporte malgré moins de pièces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs-premier": 1,
+					"objectifs-suivants": 0,
+					"techno-1": 2,
+					"techno-2": 1,
+					"techno-3": 0,
+					"techno-4": 0,
+					"bonus-techno-4": 0,
+					"villages": 3,
+					"villes": 0,
+					"batiments-premier": 0,
+					"batiments-bonus": 0,
+					"investissement": 7,
+					"leaders": 0,
+					"gouvernement": 0,
+					"cubes-restants": 12,
+					"population": 3,
+					"pieces": 5
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs-premier": 0,
+					"objectifs-suivants": 1,
+					"techno-1": 3,
+					"techno-2": 1,
+					"techno-3": 0,
+					"techno-4": 0,
+					"bonus-techno-4": 0,
+					"villages": 4,
+					"villes": 0,
+					"batiments-premier": 0,
+					"batiments-bonus": 0,
+					"investissement": 7,
+					"leaders": 0,
+					"gouvernement": 0,
+					"cubes-restants": 10,
+					"population": 1,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 15
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité de points et de cubes, puis de population, les pièces décident",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs-premier": 0,
+					"objectifs-suivants": 0,
+					"techno-1": 2,
+					"techno-2": 1,
+					"techno-3": 0,
+					"techno-4": 0,
+					"bonus-techno-4": 0,
+					"villages": 0,
+					"villes": 7,
+					"batiments-premier": 0,
+					"batiments-bonus": 0,
+					"investissement": 8,
+					"leaders": 0,
+					"gouvernement": 0,
+					"cubes-restants": 9,
+					"population": 2,
+					"pieces": 1
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs-premier": 0,
+					"objectifs-suivants": 0,
+					"techno-1": 2,
+					"techno-2": 1,
+					"techno-3": 0,
+					"techno-4": 0,
+					"bonus-techno-4": 0,
+					"villages": 7,
+					"villes": 0,
+					"batiments-premier": 0,
+					"batiments-bonus": 0,
+					"investissement": 8,
+					"leaders": 0,
+					"gouvernement": 0,
+					"cubes-restants": 9,
+					"population": 2,
+					"pieces": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

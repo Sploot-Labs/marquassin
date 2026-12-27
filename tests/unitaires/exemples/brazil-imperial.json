@@ -1,0 +1,131 @@
+[
+	{
+		"nom": "inventé : partie à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"unites": 9,
+					"produits": 7,
+					"tableaux": 5,
+					"missions": 6,
+					"or": 2,
+					"exploration": 3,
+					"palais": 4,
+					"batiments": 17
+				}
+			},
+			"B": {
+				"0": {
+					"unites": 14,
+					"produits": 5,
+					"tableaux": 3,
+					"missions": 4,
+					"or": 0,
+					"exploration": 5,
+					"palais": 2,
+					"batiments": 14
+				}
+			},
+			"C": {
+				"0": {
+					"unites": 4,
+					"produits": 12,
+					"tableaux": 8,
+					"missions": 2,
+					"or": 1,
+					"exploration": 0,
+					"palais": 6,
+					"batiments": 11
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 47,
+			"C": 44
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le plus de pions Science l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"unites": 6,
+					"produits": 5,
+					"tableaux": 4,
+					"missions": 4,
+					"or": 0,
+					"exploration": 1,
+					"palais": 3,
+					"batiments": 12,
+					"science": 2
+				}
+			},
+			"B": {
+				"0": {
+					"unites": 4,
+					"produits": 9,
+					"tableaux": 2,
+					"missions": 5,
+					"or": 1,
+					"exploration": 2,
+					"palais": 0,
+					"batiments": 12,
+					"science": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"unites": 2,
+					"produits": 2,
+					"tableaux": 0,
+					"missions": 2,
+					"or": 0,
+					"exploration": 0,
+					"palais": 0,
+					"batiments": 10,
+					"science": 1
+				}
+			},
+			"B": {
+				"0": {
+					"unites": 4,
+					"produits": 0,
+					"tableaux": 3,
+					"missions": 0,
+					"or": 0,
+					"exploration": 1,
+					"palais": 0,
+					"batiments": 8,
+					"science": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

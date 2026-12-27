@@ -1,0 +1,220 @@
+{
+	"format": 1,
+	"id": "federation",
+	"version": 1,
+	"nom": "Federation",
+	"motsCles": [
+		"fédération",
+		"espace",
+		"sénat",
+		"ambassadeur",
+		"planètes",
+		"explor8",
+		"eagle-gryphon",
+		"perrier",
+		"verdier",
+		"coimbra",
+		"ouvriers"
+	],
+	"symbole": "soucoupe",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés à la fin de la 5e manche, avant le décompte final. Ajoutez les 50 ou 100 points notés par votre second marqueur",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "medailles",
+			"libelle": "Médailles d'honneur",
+			"unite": "une médaille",
+			"aide": "Rapportent 1, 3, 6, 10, 15, 22 ou 30 points selon leur nombre",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "ressources",
+			"libelle": "Cristaux dans le hangar",
+			"aide": "2 cristaux donnent 1 point. Les diamants d'or se comptent à part",
+			"section": "Reliquats",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "diamants",
+			"libelle": "Diamants d'or",
+			"unite": "un diamant d'or",
+			"aide": "1 point chacun",
+			"section": "Reliquats",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "vaisseaux",
+			"libelle": "Vaisseaux dans le hangar",
+			"unite": "un vaisseau",
+			"aide": "1 point chacun. Ni la réserve, ni les vaisseaux envoyés en mission",
+			"section": "Reliquats",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "alterations",
+			"libelle": "Jetons Altération non défaussés",
+			"unite": "un jeton Altération",
+			"aide": "1 point chacun",
+			"section": "Reliquats",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "projet-vert",
+			"libelle": "E81216, planète verte",
+			"aide": "Laissez vide si non financé. À 4 : 16, 8, 4. À 3 : 14, 6. À 2 : 10, puis 4 si l'écart est de 1 ou 2, sinon 0",
+			"section": "Grands Projets financés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "projet-violet",
+			"libelle": "Atalum, planète violette",
+			"aide": "Classement au niveau d'influence. Même barème, vide si non financé",
+			"section": "Grands Projets financés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "projet-orange",
+			"libelle": "Néo, planète orange",
+			"aide": "Classement au niveau d'influence. Même barème, vide si non financé",
+			"section": "Grands Projets financés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "projet-bleu",
+			"libelle": "6Moon, planète bleue",
+			"aide": "Classement au niveau d'influence. Même barème, vide si non financé",
+			"section": "Grands Projets financés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "projet-jaune",
+			"libelle": "Arratooine, planète jaune",
+			"aide": "Classement au niveau d'influence. Même barème, vide si non financé",
+			"section": "Grands Projets financés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "projet-mission",
+			"libelle": "Mission Spéciale",
+			"aide": "Classement au nombre de missions spéciales réalisées, tuiles Starter et Deep Space comprises",
+			"section": "Grands Projets financés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "projet-senat",
+			"libelle": "Projet Sénatorial",
+			"aide": "Classement au niveau de contribution",
+			"section": "Grands Projets financés",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-medailles",
+			"libelle": "Points des médailles",
+			"valeur": {
+				"table": {
+					"valeur": "medailles",
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10,
+						15,
+						22,
+						30
+					]
+				}
+			}
+		},
+		{
+			"id": "points-reliquats",
+			"libelle": "Points des reliquats",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							"ressources",
+							2
+						]
+					},
+					"diamants",
+					"vaisseaux",
+					"alterations"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-medailles",
+			"points-reliquats",
+			"projet-vert",
+			"projet-violet",
+			"projet-orange",
+			"projet-bleu",
+			"projet-jaune",
+			"projet-mission",
+			"projet-senat"
+		]
+	},
+	"source": {
+		"titre": "Règles du jeu Federation, Explor8, livret français",
+		"url": "https://cdn.1j1ju.com/medias/d7/e6/86-federation-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 24 et 25, partie à deux page 27. Les points des médailles et le barème des Grands Projets à trois et quatre sont lus sur les images du livret. L'extension Piracy et l'édition Deluxe n'ont pas été vérifiées."
+	},
+	"remarques": [
+		"Un Grand Projet compte seulement si son marqueur a atteint la dernière case de la piste de financement.",
+		"Sans aucune influence, mission ou contribution sur un Grand Projet, on n'y marque rien.",
+		"Égalité sur un Grand Projet, à trois ou quatre : additionnez les points des rangs concernés et divisez par le nombre de personnes à égalité. À deux, chaque personne marque 7 points. Le livret ne dit pas comment arrondir.",
+		"Égalité au total : la victoire est partagée."
+	]
+}

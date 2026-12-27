@@ -1,0 +1,134 @@
+[
+	{
+		"nom": "livret page 13, A est Noélie : 48 points. B est un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 34,
+					"orange-elements": 0,
+					"orange-cartes": 1,
+					"gris-elements": 4,
+					"gris-cartes": 3,
+					"vert-elements": 0,
+					"vert-cartes": 1,
+					"hors": 4,
+					"restes": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"orange-elements": 3,
+					"orange-cartes": 2,
+					"gris-elements": 0,
+					"gris-cartes": 0,
+					"vert-elements": 5,
+					"vert-cartes": 1,
+					"hors": 2,
+					"restes": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 46
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : le Black Angel n'a pas atteint Spes, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"orange-elements": 2,
+					"orange-cartes": 0,
+					"gris-elements": 0,
+					"gris-cartes": 4,
+					"vert-elements": 3,
+					"vert-cartes": 0,
+					"hors": 0,
+					"restes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 28,
+					"orange-elements": 6,
+					"orange-cartes": 3,
+					"gris-elements": 1,
+					"gris-cartes": 0,
+					"vert-elements": 2,
+					"vert-cartes": 1,
+					"hors": 4,
+					"restes": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 35,
+					"orange-elements": 0,
+					"orange-cartes": 0,
+					"gris-elements": 0,
+					"gris-cartes": 0,
+					"vert-elements": 0,
+					"vert-cartes": 0,
+					"hors": 0,
+					"restes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 48,
+			"C": 35
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, B est Hal, qui ne marque rien au décompte final",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 41,
+					"orange-elements": 5,
+					"orange-cartes": 2,
+					"gris-elements": 1,
+					"gris-cartes": 2,
+					"vert-elements": 0,
+					"vert-cartes": 0,
+					"hors": 8,
+					"restes": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 52,
+					"orange-elements": 0,
+					"orange-cartes": 0,
+					"gris-elements": 0,
+					"gris-cartes": 0,
+					"vert-elements": 0,
+					"vert-cartes": 0,
+					"hors": 0,
+					"restes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 52
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

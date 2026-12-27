@@ -641,6 +641,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "beyond-the-horizon",
+		"nom": "Beyond the Horizon",
+		"symbole": "hexagone",
+		"ambiance": "prairie",
+		"motsCles": [
+			"chan",
+			"cranio creations",
+			"super meeple",
+			"capstone",
+			"civilisation",
+			"technologies",
+			"leaders",
+			"beyond the sun"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "beyond-the-sun",
 		"nom": "Beyond the Sun",
 		"symbole": "planete",
@@ -684,6 +707,33 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "black-angel",
+		"nom": "Black Angel",
+		"symbole": "soucoupe",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"espace",
+			"vaisseau",
+			"ia",
+			"spes",
+			"ravageurs",
+			"robots",
+			"pearl games",
+			"dujardin",
+			"georges",
+			"orban",
+			"o'toole",
+			"dés"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -874,6 +924,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-haut",
 		"manches": 2
+	},
+	{
+		"id": "brazil-imperial",
+		"nom": "Brazil: Imperial",
+		"symbole": "couronne",
+		"ambiance": "jungle",
+		"motsCles": [
+			"bresil",
+			"brésil",
+			"super meeple",
+			"meeplebr",
+			"portal games",
+			"zé mendes",
+			"empire",
+			"monarque",
+			"4x",
+			"palais"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "bunny-kingdom",
@@ -1188,6 +1263,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "chimera-station",
+		"nom": "Chimera Station",
+		"symbole": "adn",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"station",
+			"espace",
+			"extraterrestres",
+			"aliens",
+			"greffe",
+			"ouvriers",
+			"euro edition",
+			"mark major",
+			"tasty minstrel games",
+			"tmg",
+			"game brewer"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "civolution",
 		"nom": "Civolution",
 		"symbole": "adn",
@@ -1277,6 +1378,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "coffee-traders",
+		"nom": "Coffee Traders",
+		"symbole": "feuille",
+		"ambiance": "jungle",
+		"motsCles": [
+			"café",
+			"cafe",
+			"commerce équitable",
+			"coopérative",
+			"plantation",
+			"spil",
+			"sagel",
+			"super meeple",
+			"capstone games"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1430,6 +1555,31 @@ export const catalogue: EntreeCatalogue[] = [
 		],
 		"joueurs": {
 			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "corrosion",
+		"nom": "Corrosion",
+		"symbole": "roue",
+		"ambiance": "metropole",
+		"motsCles": [
+			"stefan bauer",
+			"deep print",
+			"pegasus",
+			"capstone",
+			"rouille",
+			"usine",
+			"vapeur",
+			"machines",
+			"engrenages",
+			"ingénieurs"
+		],
+		"joueurs": {
+			"min": 1,
 			"max": 4
 		},
 		"mode": "individuel",
@@ -2146,6 +2296,54 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "federation",
+		"nom": "Federation",
+		"symbole": "soucoupe",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"fédération",
+			"espace",
+			"sénat",
+			"ambassadeur",
+			"planètes",
+			"explor8",
+			"eagle-gryphon",
+			"perrier",
+			"verdier",
+			"coimbra",
+			"ouvriers"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "feudum",
+		"nom": "Feudum",
+		"symbole": "couronne",
+		"ambiance": "prairie",
+		"motsCles": [
+			"mark swanson",
+			"odd bird games",
+			"fief",
+			"moyen age",
+			"guildes",
+			"justin schultz",
+			"behemoth"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "feuille-libre",
 		"nom": "Feuille libre",
 		"symbole": "crayon",
@@ -2387,6 +2585,33 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": null
+	},
+	{
+		"id": "goa",
+		"nom": "Goa, une nouvelle expédition",
+		"symbole": "epice",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"goa",
+			"a new expedition",
+			"dorn",
+			"filosofia",
+			"z-man",
+			"hans im glück",
+			"épices",
+			"inde",
+			"portugal",
+			"comptoir",
+			"enchères",
+			"colonies"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "grand-austria-hotel",
@@ -4185,6 +4410,33 @@ export const catalogue: EntreeCatalogue[] = [
 			"moines",
 			"france",
 			"irlande"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "origins-first-builders",
+		"nom": "Origins: First Builders",
+		"symbole": "tour",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"origins",
+			"first builders",
+			"premiers bâtisseurs",
+			"kwapinski",
+			"board and dice",
+			"pixie games",
+			"cité",
+			"archonte",
+			"zodiaque",
+			"temples",
+			"dés",
+			"district"
 		],
 		"joueurs": {
 			"min": 1,

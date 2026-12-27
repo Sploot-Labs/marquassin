@@ -1,0 +1,161 @@
+[
+	{
+		"nom": "inventé : trois personnes, trios avec et sans fief, chartes, voyage épique",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"voyage": 13,
+					"avant-postes": 2,
+					"fermes": 4,
+					"villes": 1,
+					"fiefs": 1,
+					"shillings": 10,
+					"chartes": 9,
+					"soufre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 71,
+					"voyage": 11,
+					"avant-postes": 3,
+					"fermes": 0,
+					"villes": 2,
+					"fiefs": 0,
+					"shillings": 2,
+					"chartes": 5,
+					"soufre": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 48,
+					"voyage": 17,
+					"avant-postes": 1,
+					"fermes": 1,
+					"villes": 0,
+					"fiefs": 3,
+					"shillings": 8,
+					"chartes": 11,
+					"soufre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 103,
+			"B": 95,
+			"C": 92
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, le soufre tranche, piste négative",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": -4,
+					"voyage": 3,
+					"avant-postes": 2,
+					"fermes": 2,
+					"villes": 2,
+					"fiefs": 2,
+					"shillings": 3,
+					"chartes": 0,
+					"soufre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 2,
+					"voyage": 5,
+					"avant-postes": 3,
+					"fermes": 0,
+					"villes": 1,
+					"fiefs": 0,
+					"shillings": 6,
+					"chartes": 2,
+					"soufre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 18
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : trios seulement avec des fiefs, tous les cas de partage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"voyage": 0,
+					"avant-postes": 2,
+					"fermes": 2,
+					"villes": 1,
+					"fiefs": 4,
+					"shillings": 0,
+					"chartes": 0,
+					"soufre": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"voyage": 0,
+					"avant-postes": 0,
+					"fermes": 0,
+					"villes": 0,
+					"fiefs": 5,
+					"shillings": 2,
+					"chartes": 0,
+					"soufre": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"voyage": 0,
+					"avant-postes": 1,
+					"fermes": 1,
+					"villes": 1,
+					"fiefs": 1,
+					"shillings": 0,
+					"chartes": 0,
+					"soufre": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"voyage": 0,
+					"avant-postes": 0,
+					"fermes": 0,
+					"villes": 0,
+					"fiefs": 0,
+					"shillings": 0,
+					"chartes": 0,
+					"soufre": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 18,
+			"C": 6,
+			"D": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

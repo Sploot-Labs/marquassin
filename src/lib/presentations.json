@@ -9965,5 +9965,503 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"goa": {
+		"titre": "Quel marchand règne sur les épices ?",
+		"champs": {
+			"navires": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"recolte": {
+				"icone": "epice",
+				"teinte": "vert"
+			},
+			"taxes": {
+				"icone": "parchemin",
+				"teinte": "jaune"
+			},
+			"expedition": {
+				"icone": "boussole",
+				"teinte": "violet"
+			},
+			"fondation": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"colonies": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"elephant": {
+				"icone": "patte",
+				"teinte": "gris"
+			},
+			"tigre": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"poisson": {
+				"icone": "poisson",
+				"teinte": "bleu"
+			},
+			"palmier": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"coquillage": {
+				"icone": "spirale",
+				"teinte": "rose"
+			},
+			"statue": {
+				"icone": "colonne",
+				"teinte": "brun"
+			},
+			"ducats": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"plantations": {
+				"icone": "plante",
+				"teinte": "vert"
+			},
+			"contremaitre": {
+				"icone": "pion",
+				"teinte": "orange"
+			},
+			"devoirs": {
+				"icone": "coche",
+				"teinte": "violet"
+			},
+			"missions": {
+				"icone": "croix",
+				"teinte": "violet"
+			}
+		}
+	},
+	"black-angel": {
+		"titre": "Quelle IA guidera l'humanité ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"orange-elements": {
+				"icone": "tablette",
+				"teinte": "orange"
+			},
+			"orange-cartes": {
+				"icone": "cartes",
+				"teinte": "orange"
+			},
+			"gris-elements": {
+				"icone": "tablette",
+				"teinte": "gris"
+			},
+			"gris-cartes": {
+				"icone": "cartes",
+				"teinte": "gris"
+			},
+			"vert-elements": {
+				"icone": "tablette",
+				"teinte": "vert"
+			},
+			"vert-cartes": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"hors": {
+				"icone": "grille",
+				"teinte": "violet"
+			},
+			"restes": {
+				"icone": "robot",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"beyond-the-horizon": {
+		"titre": "Quelle civilisation verra le plus loin ?",
+		"champs": {
+			"objectifs-premier": {
+				"icone": "drapeaufin",
+				"teinte": "jaune"
+			},
+			"objectifs-suivants": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"techno-1": {
+				"icone": "roue",
+				"teinte": "gris"
+			},
+			"techno-2": {
+				"icone": "parchemin",
+				"teinte": "vert"
+			},
+			"techno-3": {
+				"icone": "usine",
+				"teinte": "rouge"
+			},
+			"techno-4": {
+				"icone": "robot",
+				"teinte": "violet"
+			},
+			"bonus-techno-4": {
+				"icone": "etoile",
+				"teinte": "violet"
+			},
+			"villages": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"villes": {
+				"icone": "bouclier",
+				"teinte": "bleu"
+			},
+			"batiments-premier": {
+				"icone": "immeuble",
+				"teinte": "jaune"
+			},
+			"batiments-bonus": {
+				"icone": "immeuble",
+				"teinte": "vert"
+			},
+			"investissement": {
+				"icone": "cube",
+				"teinte": "turquoise"
+			},
+			"leaders": {
+				"icone": "couronne",
+				"teinte": "rose"
+			},
+			"gouvernement": {
+				"icone": "colonne",
+				"teinte": "bleu"
+			},
+			"cubes-restants": {
+				"icone": "cube",
+				"teinte": "gris"
+			},
+			"population": {
+				"icone": "pion",
+				"teinte": "gris"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "gris"
+			}
+		}
+	},
+	"brazil-imperial": {
+		"titre": "Qui régnera sur le Brésil ?",
+		"champs": {
+			"unites": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"produits": {
+				"icone": "cube",
+				"teinte": "orange"
+			},
+			"tableaux": {
+				"icone": "pinceau",
+				"teinte": "violet"
+			},
+			"missions": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"exploration": {
+				"icone": "boussole",
+				"teinte": "turquoise"
+			},
+			"palais": {
+				"icone": "couronne",
+				"teinte": "brun"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"science": {
+				"icone": "livre",
+				"teinte": "gris"
+			}
+		}
+	},
+	"chimera-station": {
+		"titre": "Qui prend les commandes de la station ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"nourriture": {
+				"icone": "viande",
+				"teinte": "vert"
+			},
+			"composants": {
+				"icone": "tentacule",
+				"teinte": "violet"
+			},
+			"avantages": {
+				"icone": "cartes",
+				"teinte": "bleu"
+			},
+			"plateau": {
+				"icone": "soucoupe",
+				"teinte": "turquoise"
+			}
+		}
+	},
+	"coffee-traders": {
+		"titre": "Qui réussit la meilleure récolte ?",
+		"champs": {
+			"livraisons": {
+				"icone": "goutte",
+				"teinte": "brun"
+			},
+			"bonus-bars": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			},
+			"objectifs": {
+				"icone": "drapeau",
+				"teinte": "rouge"
+			},
+			"guatemala": {
+				"icone": "losange",
+				"teinte": "rose"
+			},
+			"bresil": {
+				"icone": "triangle",
+				"teinte": "vert"
+			},
+			"indonesie": {
+				"icone": "carre",
+				"teinte": "violet"
+			},
+			"colombie": {
+				"icone": "croix",
+				"teinte": "bleu"
+			},
+			"ethiopie": {
+				"icone": "rond",
+				"teinte": "brun"
+			},
+			"arabica-palier": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"arabica-6": {
+				"icone": "plante",
+				"teinte": "turquoise"
+			},
+			"arabica-7": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"animaux": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"camions": {
+				"icone": "roue",
+				"teinte": "rouge"
+			},
+			"jetons": {
+				"icone": "moins",
+				"teinte": "noir"
+			},
+			"ouvriers": {
+				"icone": "pion",
+				"teinte": "orange"
+			},
+			"plantation-b": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "orange"
+			},
+			"contrats": {
+				"icone": "parchemin",
+				"teinte": "bleu"
+			},
+			"compteurs": {
+				"icone": "haut",
+				"teinte": "turquoise"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "gris"
+			}
+		}
+	},
+	"corrosion": {
+		"titre": "Quelle usine résiste à la rouille ?",
+		"champs": {
+			"verts": {
+				"icone": "hexagone",
+				"teinte": "vert"
+			},
+			"speciaux": {
+				"icone": "laurier",
+				"teinte": "blanc"
+			},
+			"machines": {
+				"icone": "usine",
+				"teinte": "gris"
+			},
+			"recompenses": {
+				"icone": "medaille",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"federation": {
+		"titre": "Quelle délégation rejoint la Fédération ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"medailles": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"ressources": {
+				"icone": "losange",
+				"teinte": "turquoise"
+			},
+			"diamants": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			},
+			"vaisseaux": {
+				"icone": "soucoupe",
+				"teinte": "gris"
+			},
+			"alterations": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"projet-vert": {
+				"icone": "planete",
+				"teinte": "vert"
+			},
+			"projet-violet": {
+				"icone": "planete",
+				"teinte": "violet"
+			},
+			"projet-orange": {
+				"icone": "planete",
+				"teinte": "orange"
+			},
+			"projet-bleu": {
+				"icone": "lune",
+				"teinte": "bleu"
+			},
+			"projet-jaune": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"projet-mission": {
+				"icone": "avion",
+				"teinte": "turquoise"
+			},
+			"projet-senat": {
+				"icone": "colonne",
+				"teinte": "rose"
+			}
+		}
+	},
+	"feudum": {
+		"titre": "Qui sera le plus vénéré du pays ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"voyage": {
+				"icone": "boussole",
+				"teinte": "turquoise"
+			},
+			"avant-postes": {
+				"icone": "drapeau",
+				"teinte": "bleu"
+			},
+			"fermes": {
+				"icone": "ble",
+				"teinte": "orange"
+			},
+			"villes": {
+				"icone": "maison",
+				"teinte": "rouge"
+			},
+			"fiefs": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"shillings": {
+				"icone": "piece",
+				"teinte": "gris"
+			},
+			"chartes": {
+				"icone": "parchemin",
+				"teinte": "brun"
+			},
+			"soufre": {
+				"icone": "tonneau",
+				"teinte": "vert"
+			}
+		}
+	},
+	"origins-first-builders": {
+		"titre": "Qui bâtit la plus grande cité ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "orange"
+			},
+			"conseillers": {
+				"icone": "couronne",
+				"teinte": "violet"
+			},
+			"foret": {
+				"icone": "feuille",
+				"teinte": "vert"
+			},
+			"montagne": {
+				"icone": "montagne",
+				"teinte": "brun"
+			},
+			"mer": {
+				"icone": "vague",
+				"teinte": "bleu"
+			},
+			"sieges": {
+				"icone": "de",
+				"teinte": "rouge"
+			},
+			"batiments": {
+				"icone": "maison",
+				"teinte": "gris"
+			}
+		}
 	}
 }
