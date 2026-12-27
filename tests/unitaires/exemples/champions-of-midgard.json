@@ -1,0 +1,223 @@
+[
+	{
+		"nom": "inventé : décompte complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"destinee": 9,
+					"rouges": 4,
+					"jaunes": 2,
+					"bleus": 3,
+					"trolls": 2,
+					"runes": 3,
+					"drakkars": 8,
+					"faveurs": 2,
+					"or": 7,
+					"deshonneur": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"destinee": 0,
+					"rouges": 1,
+					"jaunes": 3,
+					"bleus": 0,
+					"trolls": 1,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 2,
+					"deshonneur": 4
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 58,
+					"destinee": 4,
+					"rouges": 2,
+					"jaunes": 2,
+					"bleus": 2,
+					"trolls": 0,
+					"runes": 2,
+					"drakkars": 0,
+					"faveurs": 5,
+					"or": 12,
+					"deshonneur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 95,
+			"B": 60,
+			"C": 88
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : paliers du Déshonneur, total négatif possible",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"destinee": 0,
+					"rouges": 0,
+					"jaunes": 0,
+					"bleus": 0,
+					"trolls": 0,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 0,
+					"deshonneur": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"destinee": 0,
+					"rouges": 0,
+					"jaunes": 0,
+					"bleus": 0,
+					"trolls": 0,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 0,
+					"deshonneur": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"destinee": 0,
+					"rouges": 0,
+					"jaunes": 0,
+					"bleus": 0,
+					"trolls": 0,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 0,
+					"deshonneur": 5
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 40,
+					"destinee": 0,
+					"rouges": 0,
+					"jaunes": 0,
+					"bleus": 0,
+					"trolls": 0,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 0,
+					"deshonneur": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": -11,
+			"B": 19,
+			"C": 25,
+			"D": 34
+		},
+		"gagnants": [
+			"D"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux ennemis vaincus, Trolls compris",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"destinee": 0,
+					"rouges": 2,
+					"jaunes": 0,
+					"bleus": 0,
+					"trolls": 1,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 0,
+					"deshonneur": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"destinee": 0,
+					"rouges": 1,
+					"jaunes": 1,
+					"bleus": 1,
+					"trolls": 1,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 0,
+					"deshonneur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"destinee": 0,
+					"rouges": 1,
+					"jaunes": 0,
+					"bleus": 0,
+					"trolls": 1,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 0,
+					"or": 3,
+					"deshonneur": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 29,
+					"destinee": 0,
+					"rouges": 0,
+					"jaunes": 0,
+					"bleus": 2,
+					"trolls": 0,
+					"runes": 0,
+					"drakkars": 0,
+					"faveurs": 1,
+					"or": 2,
+					"deshonneur": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 31,
+			"B": 31
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

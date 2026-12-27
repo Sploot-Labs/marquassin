@@ -7643,5 +7643,439 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"russian-railroads": {
+		"titre": "Quel réseau traverse la Russie ?",
+		"champs": {
+			"transsiberien": {
+				"icone": "rails",
+				"teinte": "rouge"
+			},
+			"petersbourg": {
+				"icone": "train",
+				"teinte": "bleu"
+			},
+			"kiev": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"industrie": {
+				"icone": "usine",
+				"teinte": "violet"
+			},
+			"immediats": {
+				"icone": "eclair",
+				"teinte": "orange"
+			},
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"premier": {
+				"icone": "trophee",
+				"teinte": "jaune"
+			},
+			"second": {
+				"icone": "medaille",
+				"teinte": "gris"
+			}
+		}
+	},
+	"praga-caput-regni": {
+		"titre": "Qui bâtira la capitale du royaume ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"technologie": {
+				"icone": "livre",
+				"teinte": "brun"
+			},
+			"universite": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"capacites": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"murs": {
+				"icone": "barriere",
+				"teinte": "gris"
+			},
+			"oeufs": {
+				"icone": "goutte",
+				"teinte": "blanc"
+			},
+			"ordre": {
+				"icone": "drapeau",
+				"teinte": "vert"
+			},
+			"mur-rangee": {
+				"icone": "immeuble",
+				"teinte": "bleu"
+			},
+			"mur-jetons": {
+				"icone": "rond",
+				"teinte": "bleu"
+			},
+			"mur-colonne": {
+				"icone": "couronne",
+				"teinte": "bleu"
+			},
+			"cathedrale-rangee": {
+				"icone": "temple",
+				"teinte": "rouge"
+			},
+			"cathedrale-jetons": {
+				"icone": "rond",
+				"teinte": "rouge"
+			},
+			"cathedrale-colonne": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"luxor": {
+		"titre": "Qui atteindra la tombe du pharaon ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"aventuriers": {
+				"icone": "pion",
+				"teinte": "rouge"
+			},
+			"sarcophage-5": {
+				"icone": "masque",
+				"teinte": "jaune"
+			},
+			"sarcophage-3": {
+				"icone": "masque",
+				"teinte": "vert"
+			},
+			"cles": {
+				"icone": "cle",
+				"teinte": "gris"
+			},
+			"series": {
+				"icone": "vase",
+				"teinte": "turquoise"
+			},
+			"scarabees": {
+				"icone": "luciole",
+				"teinte": "bleu"
+			}
+		}
+	},
+	"bonfire": {
+		"titre": "Quelle cité retrouve la lumière ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"brasiers": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"valeur-brasiers": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"gardiennes": {
+				"icone": "couronne",
+				"teinte": "turquoise"
+			},
+			"expert": {
+				"icone": "masque",
+				"teinte": "bleu"
+			},
+			"portails": {
+				"icone": "colonne",
+				"teinte": "gris"
+			},
+			"chemins": {
+				"icone": "losange",
+				"teinte": "rose"
+			},
+			"conseil": {
+				"icone": "equipe",
+				"teinte": "violet"
+			},
+			"destin": {
+				"icone": "grille",
+				"teinte": "brun"
+			},
+			"reste": {
+				"icone": "cube",
+				"teinte": "vert"
+			}
+		}
+	},
+	"hansa-teutonica": {
+		"titre": "Qui domine la Hanse ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"capacites": {
+				"icone": "livre",
+				"teinte": "violet"
+			},
+			"jetons": {
+				"icone": "medaille",
+				"teinte": "orange"
+			},
+			"coellen": {
+				"icone": "couronne",
+				"teinte": "rouge"
+			},
+			"villes": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"comptoirs": {
+				"icone": "cube",
+				"teinte": "bleu"
+			},
+			"cles": {
+				"icone": "cle",
+				"teinte": "gris"
+			},
+			"actions": {
+				"icone": "main",
+				"teinte": "vert"
+			}
+		}
+	},
+	"red-rising": {
+		"titre": "Qui brisera les chaînes de la Société ?",
+		"champs": {
+			"cartes": {
+				"icone": "cartes",
+				"teinte": "turquoise"
+			},
+			"flotte": {
+				"icone": "soucoupe",
+				"teinte": "bleu"
+			},
+			"helium": {
+				"icone": "pepite",
+				"teinte": "rouge"
+			},
+			"souverain": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"influence": {
+				"icone": "cube",
+				"teinte": "vert"
+			},
+			"main": {
+				"icone": "main",
+				"teinte": "violet"
+			}
+		}
+	},
+	"altiplano": {
+		"titre": "Qui prospère sur les hauts plateaux ?",
+		"champs": {
+			"bois-pierre-cacao": {
+				"icone": "arbre",
+				"teinte": "brun"
+			},
+			"laine-minerai": {
+				"icone": "mouton",
+				"teinte": "orange"
+			},
+			"etoffe-argent": {
+				"icone": "anneau",
+				"teinte": "rouge"
+			},
+			"verre": {
+				"icone": "vase",
+				"teinte": "turquoise"
+			},
+			"bateaux": {
+				"icone": "ancre",
+				"teinte": "bleu"
+			},
+			"maisons": {
+				"icone": "maison",
+				"teinte": "vert"
+			},
+			"bonus-maisons": {
+				"icone": "plus",
+				"teinte": "vert"
+			},
+			"commandes": {
+				"icone": "parchemin",
+				"teinte": "violet"
+			},
+			"entrepot": {
+				"icone": "grille",
+				"teinte": "brun"
+			},
+			"missions": {
+				"icone": "drapeau",
+				"teinte": "rose"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"champions-of-midgard": {
+		"titre": "Qui sera le prochain Jarl ?",
+		"champs": {
+			"piste": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"destinee": {
+				"icone": "spirale",
+				"teinte": "turquoise"
+			},
+			"rouges": {
+				"icone": "crane",
+				"teinte": "rouge"
+			},
+			"jaunes": {
+				"icone": "crane",
+				"teinte": "jaune"
+			},
+			"bleus": {
+				"icone": "crane",
+				"teinte": "bleu"
+			},
+			"trolls": {
+				"icone": "masque",
+				"teinte": "vert"
+			},
+			"runes": {
+				"icone": "tablette",
+				"teinte": "gris"
+			},
+			"drakkars": {
+				"icone": "ancre",
+				"teinte": "brun"
+			},
+			"faveurs": {
+				"icone": "eclair",
+				"teinte": "orange"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"deshonneur": {
+				"icone": "pouce",
+				"teinte": "noir"
+			}
+		}
+	},
+	"near-and-far": {
+		"titre": "Qui revient le plus riche du lointain ?",
+		"champs": {
+			"tentes": {
+				"icone": "triangle",
+				"teinte": "vert"
+			},
+			"routes": {
+				"icone": "boussole",
+				"teinte": "brun"
+			},
+			"menaces": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"artefacts": {
+				"icone": "vase",
+				"teinte": "violet"
+			},
+			"main": {
+				"icone": "main",
+				"teinte": "gris"
+			},
+			"tresors": {
+				"icone": "cartes",
+				"teinte": "jaune"
+			},
+			"bonus": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"jetons": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"chefs": {
+				"icone": "couronne",
+				"teinte": "orange"
+			},
+			"reputation": {
+				"icone": "feu",
+				"teinte": "orange"
+			},
+			"jour": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"carte-egalite": {
+				"icone": "as",
+				"teinte": "rose"
+			}
+		}
+	},
+	"obsession": {
+		"titre": "Quelle famille retrouve son rang ?",
+		"champs": {
+			"ameliorations": {
+				"icone": "maison",
+				"teinte": "brun"
+			},
+			"aristocratie": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"objectifs": {
+				"icone": "parchemin",
+				"teinte": "gris"
+			},
+			"reputation": {
+				"icone": "couronne",
+				"teinte": "jaune"
+			},
+			"domestiques": {
+				"icone": "pion",
+				"teinte": "bleu"
+			},
+			"livres": {
+				"icone": "piece",
+				"teinte": "vert"
+			},
+			"cartes-pv": {
+				"icone": "laurier",
+				"teinte": "orange"
+			},
+			"fairchild": {
+				"icone": "coeur",
+				"teinte": "rose"
+			},
+			"position": {
+				"icone": "drapeau",
+				"teinte": "gris"
+			}
+		}
 	}
 }

@@ -1,0 +1,160 @@
+[
+	{
+		"nom": "livret page 16 : la cité à 61 points (A), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 5,
+					"brasiers": 5,
+					"valeur-brasiers": 20,
+					"gardiennes": 6,
+					"portails": 5,
+					"chemins": 4,
+					"conseil": 1,
+					"destin": 2,
+					"reste": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 12,
+					"brasiers": 3,
+					"valeur-brasiers": 12,
+					"gardiennes": 4,
+					"portails": 3,
+					"chemins": 2,
+					"conseil": 1,
+					"destin": 0,
+					"reste": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 61,
+			"B": 43
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : sept Brasiers, Expert 18 et réserve impaire",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"brasiers": 7,
+					"valeur-brasiers": 30,
+					"gardiennes": 9,
+					"portails": 7,
+					"chemins": 5,
+					"conseil": 3,
+					"destin": 1,
+					"reste": 5,
+					"expert": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 15,
+					"brasiers": 6,
+					"valeur-brasiers": 28,
+					"gardiennes": 0,
+					"portails": 7,
+					"chemins": 0,
+					"conseil": 2,
+					"destin": 0,
+					"reste": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 107,
+			"B": 65
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au nombre de Brasiers",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"brasiers": 2,
+					"valeur-brasiers": 10,
+					"gardiennes": 0,
+					"portails": 0,
+					"chemins": 0,
+					"conseil": 0,
+					"destin": 0,
+					"reste": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 12,
+					"brasiers": 3,
+					"valeur-brasiers": 8,
+					"gardiennes": 0,
+					"portails": 0,
+					"chemins": 0,
+					"conseil": 0,
+					"destin": 0,
+					"reste": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"brasiers": 2,
+					"valeur-brasiers": 10,
+					"gardiennes": 0,
+					"portails": 0,
+					"chemins": 0,
+					"conseil": 0,
+					"destin": 0,
+					"reste": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 12,
+					"brasiers": 2,
+					"valeur-brasiers": 8,
+					"gardiennes": 0,
+					"portails": 0,
+					"chemins": 0,
+					"conseil": 0,
+					"destin": 0,
+					"reste": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

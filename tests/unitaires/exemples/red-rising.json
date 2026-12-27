@@ -1,0 +1,175 @@
+[
+	{
+		"nom": "livret : Influence à l'Institut, page 7 (seule cette ligne est chiffrée)",
+		"manches": 1,
+		"saisies": {
+			"Jamey": {
+				"0": {
+					"influence": 10
+				}
+			},
+			"Megan": {
+				"0": {
+					"influence": 10
+				}
+			},
+			"Biddy": {
+				"0": {
+					"influence": 5
+				}
+			},
+			"Walter": {
+				"0": {
+					"influence": 2
+				}
+			}
+		},
+		"totaux": {
+			"Jamey": 40,
+			"Megan": 40,
+			"Biddy": 10,
+			"Walter": 2
+		},
+		"gagnants": [
+			"Jamey",
+			"Megan"
+		]
+	},
+	{
+		"nom": "inventé : partie complète à trois, dont une main de 9 cartes comme dans l'exemple du livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 180,
+					"flotte": 7,
+					"helium": 8,
+					"influence": 7,
+					"main": 6,
+					"souverain": true
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 205,
+					"flotte": 4,
+					"helium": 3,
+					"influence": 2,
+					"main": 9
+				}
+			},
+			"C": {
+				"0": {
+					"cartes": 150,
+					"flotte": 10,
+					"helium": 0,
+					"influence": 4,
+					"main": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 270,
+			"B": 206,
+			"C": 201
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à deux, les jetons neutres prennent la deuxième place",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 100,
+					"flotte": 0,
+					"helium": 0,
+					"influence": 5,
+					"main": 5
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 130,
+					"flotte": 1,
+					"helium": 1,
+					"influence": 2,
+					"main": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 120,
+			"B": 126
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à deux, les jetons neutres en tête, égalité départagée par le jeton Souverain",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 107,
+					"flotte": 0,
+					"helium": 0,
+					"influence": 2,
+					"main": 5
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 100,
+					"flotte": 0,
+					"helium": 0,
+					"influence": 1,
+					"main": 5,
+					"souverain": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 111,
+			"B": 111
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à deux, égalité avec les jetons neutres et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 90,
+					"flotte": 2,
+					"helium": 1,
+					"influence": 3,
+					"main": 7
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 90,
+					"flotte": 2,
+					"helium": 1,
+					"influence": 3,
+					"main": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 108,
+			"B": 108
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

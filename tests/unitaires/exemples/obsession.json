@@ -1,0 +1,181 @@
+[
+	{
+		"nom": "valeurs du livret par catégorie chez A ; mode standard, domestiques, total et adversaire inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ameliorations": 24,
+					"aristocratie": 21,
+					"objectifs": 19,
+					"reputation": 7,
+					"domestiques": 6,
+					"livres": 500,
+					"cartes-pv": 9,
+					"fairchild": true
+				}
+			},
+			"B": {
+				"0": {
+					"ameliorations": 20,
+					"aristocratie": 15,
+					"objectifs": 6,
+					"reputation": 5,
+					"domestiques": 5,
+					"livres": 300,
+					"cartes-pv": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 115,
+			"B": 71
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, la carte Fairchild passe avant la réputation",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ameliorations": 20,
+					"aristocratie": 10,
+					"objectifs": 0,
+					"reputation": 3,
+					"domestiques": 4,
+					"livres": 0,
+					"cartes-pv": 0,
+					"fairchild": true
+				}
+			},
+			"B": {
+				"0": {
+					"ameliorations": 16,
+					"aristocratie": 10,
+					"objectifs": 0,
+					"reputation": 4,
+					"domestiques": 4,
+					"livres": 199,
+					"cartes-pv": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans carte Fairchild, départagée au niveau de réputation",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ameliorations": 20,
+					"aristocratie": 10,
+					"objectifs": 0,
+					"reputation": 3,
+					"domestiques": 4,
+					"livres": 0,
+					"cartes-pv": 0
+				}
+			},
+			"B": {
+				"0": {
+					"ameliorations": 16,
+					"aristocratie": 10,
+					"objectifs": 0,
+					"reputation": 4,
+					"domestiques": 4,
+					"livres": 0,
+					"cartes-pv": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même niveau, départagé à la position du marqueur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ameliorations": 20,
+					"aristocratie": 10,
+					"objectifs": 0,
+					"reputation": 3,
+					"domestiques": 4,
+					"livres": 0,
+					"cartes-pv": 0,
+					"position": 2
+				}
+			},
+			"B": {
+				"0": {
+					"ameliorations": 20,
+					"aristocratie": 10,
+					"objectifs": 0,
+					"reputation": 3,
+					"domestiques": 4,
+					"livres": 0,
+					"cartes-pv": 0,
+					"position": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : mode long, invités aux points négatifs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ameliorations": 30,
+					"aristocratie": -2,
+					"objectifs": 0,
+					"reputation": 9,
+					"domestiques": 3,
+					"livres": 100,
+					"cartes-pv": 0
+				}
+			},
+			"B": {
+				"0": {
+					"ameliorations": 30,
+					"aristocratie": 5,
+					"objectifs": 0,
+					"reputation": 8,
+					"domestiques": 3,
+					"livres": 200,
+					"cartes-pv": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 79,
+			"B": 81
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

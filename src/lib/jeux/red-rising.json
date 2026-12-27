@@ -1,0 +1,297 @@
+{
+	"format": 1,
+	"id": "red-rising",
+	"version": 1,
+	"nom": "Red Rising",
+	"motsCles": [
+		"stonemaier",
+		"matagot",
+		"stegmaier",
+		"schmidt",
+		"pierce brown",
+		"cartes",
+		"castes",
+		"science-fiction",
+		"mars",
+		"hélium"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Jeton Souverain",
+			"valeur": "souverain",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "cartes",
+			"libelle": "Points des cartes en main",
+			"aide": "Valeur de base de chaque carte, plus ou moins ses points de fin de partie. Ne retirez rien pour les cartes en trop",
+			"type": "nombre",
+			"min": -300,
+			"max": 999
+		},
+		{
+			"id": "flotte",
+			"libelle": "Case sur la piste de flotte",
+			"aide": "De 0 à 10 : le numéro de la case, pas ses points",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "helium",
+			"libelle": "Jetons Hélium",
+			"unite": "un jeton Hélium",
+			"aide": "3 points par jeton",
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "souverain",
+			"libelle": "Jeton Souverain",
+			"aide": "10 points, et l'avantage en cas d'égalité",
+			"facultatif": true,
+			"type": "case",
+			"points": 10,
+			"exclusive": true
+		},
+		{
+			"id": "influence",
+			"libelle": "Influence à l'Institut",
+			"unite": "un jeton Influence",
+			"aide": "4 points par jeton pour la plus forte présence, 2 pour la deuxième, 1 pour les autres. Les égalités partagent le même rang",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "main",
+			"libelle": "Nombre de cartes en main",
+			"unite": "une carte",
+			"aide": "10 points perdus par carte au-delà de la septième",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-flotte",
+			"libelle": "Points de flotte",
+			"valeur": {
+				"table": {
+					"valeur": "flotte",
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10,
+						15,
+						21,
+						28,
+						34,
+						39,
+						43
+					]
+				}
+			}
+		},
+		{
+			"id": "points-helium",
+			"libelle": "Points d'Hélium",
+			"valeur": {
+				"produit": [
+					3,
+					"helium"
+				]
+			}
+		},
+		{
+			"id": "interne-neutre",
+			"libelle": "Influence neutre à deux",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						2
+					]
+				},
+				"alors": 3,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-tete",
+			"libelle": "Plus forte Influence",
+			"valeur": {
+				"max": [
+					"interne-neutre",
+					{
+						"siVide": [
+							"influence",
+							0
+						]
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "influence"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-sous-tete",
+			"libelle": "Influence hors première place",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"siVide": [
+								"influence",
+								0
+							]
+						},
+						"<",
+						"interne-tete"
+					]
+				},
+				"alors": {
+					"siVide": [
+						"influence",
+						0
+					]
+				},
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-seconde",
+			"libelle": "Deuxième Influence",
+			"valeur": {
+				"max": [
+					"interne-sous-tete",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "interne-sous-tete"
+								}
+							},
+							0
+						]
+					},
+					{
+						"si": {
+							"compare": [
+								"interne-neutre",
+								"<",
+								"interne-tete"
+							]
+						},
+						"alors": "interne-neutre",
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-influence",
+			"libelle": "Points d'Influence",
+			"valeur": {
+				"produit": [
+					"influence",
+					{
+						"si": {
+							"compare": [
+								"influence",
+								"=",
+								"interne-tete"
+							]
+						},
+						"alors": 4,
+						"sinon": {
+							"si": {
+								"compare": [
+									"influence",
+									"=",
+									"interne-seconde"
+								]
+							},
+							"alors": 2,
+							"sinon": 1
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "malus-main",
+			"libelle": "Cartes en trop",
+			"valeur": {
+				"si": {
+					"compare": [
+						"main",
+						">",
+						7
+					]
+				},
+				"alors": {
+					"produit": [
+						-10,
+						{
+							"difference": [
+								"main",
+								7
+							]
+						}
+					]
+				},
+				"sinon": 0
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"cartes",
+			"points-flotte",
+			"points-helium",
+			"souverain",
+			"points-influence",
+			"malus-main"
+		]
+	},
+	"source": {
+		"titre": "Red Rising Rulebook, Stonemaier Games, jeu de base (2021, en anglais)",
+		"url": "https://cdn.1j1ju.com/medias/f1/7a/36-red-rising-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 6 et 7, texte identique à celui de la version r17 de l'éditeur. Livret français de Matagot introuvable : les noms français des éléments sont traduits et restent à vérifier. Le mode solo n'est pas couvert."
+	},
+	"remarques": [
+		"Appliquez d'abord les capacités « en fin de partie » des cartes, en commençant par la personne qui a le jeton premier joueur, puis comptez.",
+		"À deux, les 3 jetons Influence neutres comptent comme ceux d'une troisième maison : l'application les prend en compte dans le classement.",
+		"Si aucune des personnes à égalité n'a le jeton Souverain, la victoire est partagée."
+	]
+}

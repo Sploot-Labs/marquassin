@@ -1,0 +1,171 @@
+{
+	"format": 1,
+	"id": "luxor",
+	"version": 1,
+	"nom": "Luxor",
+	"motsCles": [
+		"luxor",
+		"queen games",
+		"rüdiger dorn",
+		"égypte",
+		"pharaon",
+		"aventuriers",
+		"trésors",
+		"scarabées",
+		"sarcophage",
+		"temple",
+		"forgotten treasures"
+	],
+	"symbole": "colonne",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Sarcophage de plus grande valeur",
+			"valeur": "interne-sarcophages",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de scores",
+			"aide": "Relevés avant le décompte final : les points des tuiles Trésor prises pendant la partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "aventuriers",
+			"libelle": "Position des aventuriers",
+			"aide": "Total des nombres inscrits au mur près de vos 5 aventuriers. 0 sur l'escalier ou couché devant Anubis",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 65
+		},
+		{
+			"id": "sarcophage-5",
+			"libelle": "Sarcophage de valeur 5",
+			"aide": "Pour le premier aventurier entré dans la chambre funéraire",
+			"section": "Décompte final",
+			"facultatif": true,
+			"type": "case",
+			"points": 5,
+			"exclusive": true
+		},
+		{
+			"id": "sarcophage-3",
+			"libelle": "Sarcophage de valeur 3",
+			"aide": "Pour le deuxième aventurier entré. La même personne peut avoir les deux",
+			"section": "Décompte final",
+			"facultatif": true,
+			"type": "case",
+			"points": 3,
+			"exclusive": true
+		},
+		{
+			"id": "cles",
+			"libelle": "Clés restantes",
+			"unite": "une clé",
+			"aide": "1 point par clé non défaussée",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "series",
+			"libelle": "Séries de tuiles Trésor",
+			"unite": "une série",
+			"aide": "Un vase, une statue et un bijou, avec 2 jokers au plus : 3, 7, 12, 18, 25, 33, 42 points, puis 52 dès 8 séries",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "scarabees",
+			"libelle": "Points des scarabées",
+			"aide": "Total des nombres inscrits sur vos tuiles Scarabée, 0 sans tuile",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-series",
+			"libelle": "Points des séries",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							"series",
+							8
+						]
+					},
+					"points": [
+						0,
+						3,
+						7,
+						12,
+						18,
+						25,
+						33,
+						42,
+						52
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-sarcophages",
+			"libelle": "Points des sarcophages",
+			"valeur": {
+				"somme": [
+					{
+						"siVide": [
+							"sarcophage-5",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"sarcophage-3",
+							0
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"aventuriers",
+			"interne-sarcophages",
+			"cles",
+			"points-series",
+			"scarabees"
+		]
+	},
+	"source": {
+		"titre": "Luxor, règle du jeu, Queen Games, 2018",
+		"url": "https://cdn.1j1ju.com/medias/9f/01/6a-luxor-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret chiffre trois postes du décompte, pas de score complet. Les valeurs des sarcophages, des clés et des séries en viennent ; les maximums de saisie de la piste et des scarabées sont choisis larges."
+	},
+	"remarques": [
+		"Égalité : le sarcophage de plus grande valeur l'emporte. Si personne à égalité n'en a, la victoire est partagée.",
+		"Une tuile Trésor joker qui ne complète aucune série ne rapporte rien.",
+		"Les extensions ne sont pas prises en compte."
+	]
+}

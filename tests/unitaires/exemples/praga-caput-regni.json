@@ -1,0 +1,139 @@
+[
+	{
+		"nom": "livret page 16, Cathédrale seule : 13 et 9 points. Le reste n'est pas donné et vaut 0, total 22 déduit",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"technologie": 0,
+					"universite": 0,
+					"mur-rangee": 0,
+					"mur-jetons": 0,
+					"mur-colonne": 0,
+					"cathedrale-rangee": 13,
+					"cathedrale-jetons": 3,
+					"cathedrale-colonne": 3,
+					"murs": 0,
+					"capacites": 0,
+					"oeufs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 22
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, paliers des murs et des œufs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"technologie": 7,
+					"universite": 3,
+					"mur-rangee": 4,
+					"mur-jetons": 2,
+					"mur-colonne": 1,
+					"cathedrale-rangee": 8,
+					"cathedrale-jetons": 5,
+					"cathedrale-colonne": 2,
+					"murs": 6,
+					"capacites": 16,
+					"oeufs": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 75,
+					"technologie": 4,
+					"universite": 0,
+					"mur-rangee": 13,
+					"mur-jetons": 4,
+					"mur-colonne": 3,
+					"cathedrale-rangee": 0,
+					"cathedrale-jetons": 1,
+					"cathedrale-colonne": 0,
+					"murs": 5,
+					"capacites": 0,
+					"oeufs": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 58,
+					"technologie": 8,
+					"universite": 2,
+					"mur-rangee": 0,
+					"mur-jetons": 0,
+					"mur-colonne": 0,
+					"cathedrale-rangee": 13,
+					"cathedrale-jetons": 6,
+					"cathedrale-colonne": 4,
+					"murs": 3,
+					"capacites": 9,
+					"oeufs": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 151,
+			"B": 116,
+			"C": 125
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, la personne qui a commencé le plus tard gagne, moins de 3 murs et plus de 4 œufs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"technologie": 2,
+					"universite": 1,
+					"mur-rangee": 0,
+					"mur-jetons": 1,
+					"mur-colonne": 0,
+					"cathedrale-rangee": 4,
+					"cathedrale-jetons": 2,
+					"cathedrale-colonne": 1,
+					"murs": 2,
+					"capacites": 0,
+					"oeufs": 6,
+					"ordre": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"technologie": 3,
+					"universite": 2,
+					"mur-rangee": 4,
+					"mur-jetons": 0,
+					"mur-colonne": 2,
+					"cathedrale-rangee": 0,
+					"cathedrale-jetons": 3,
+					"cathedrale-colonne": 0,
+					"murs": 4,
+					"capacites": 5,
+					"oeufs": 2,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 98,
+			"B": 98
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

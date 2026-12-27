@@ -277,6 +277,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "altiplano",
+		"nom": "Altiplano",
+		"symbole": "montagne",
+		"ambiance": "prairie",
+		"motsCles": [
+			"stockhausen",
+			"dlp games",
+			"pixie games",
+			"renegade",
+			"alpaga",
+			"lama",
+			"andes",
+			"sac",
+			"marchandises",
+			"entrepôt"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "anachrony",
 		"nom": "Anachrony",
 		"symbole": "spirale",
@@ -588,6 +613,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "bonfire",
+		"nom": "Bonfire",
+		"symbole": "feu",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"matagot",
+			"hall games",
+			"pegasus",
+			"stefan feld",
+			"feld",
+			"brasier",
+			"gardiennes",
+			"gnomes",
+			"cité"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "brass-birmingham",
 		"nom": "Brass: Birmingham",
 		"symbole": "train",
@@ -872,6 +921,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 8
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "champions-of-midgard",
+		"nom": "Champions of Midgard",
+		"symbole": "epee",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"champions de midgard",
+			"grey fox games",
+			"don't panic games",
+			"ole steiness",
+			"viking",
+			"vikings",
+			"dés",
+			"ouvriers",
+			"jarl"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -2037,6 +2110,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "hansa-teutonica",
+		"nom": "Hansa Teutonica",
+		"symbole": "ancre",
+		"ambiance": "haute-mer",
+		"motsCles": [
+			"hansa teutonica big box",
+			"big box",
+			"matagot",
+			"argentum",
+			"pegasus",
+			"steding",
+			"hanse",
+			"ligue hanséatique",
+			"comptoirs",
+			"marchands",
+			"prestige"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "harmonies",
 		"nom": "Harmonies",
 		"symbole": "hexagone",
@@ -2934,6 +3033,32 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "luxor",
+		"nom": "Luxor",
+		"symbole": "colonne",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"luxor",
+			"queen games",
+			"rüdiger dorn",
+			"égypte",
+			"pharaon",
+			"aventuriers",
+			"trésors",
+			"scarabées",
+			"sarcophage",
+			"temple",
+			"forgotten treasures"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "maracaibo",
 		"nom": "Maracaibo",
 		"symbole": "ancre",
@@ -3184,6 +3309,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "near-and-far",
+		"nom": "Near and Far : les royaumes du lointain",
+		"symbole": "boussole",
+		"ambiance": "prairie",
+		"motsCles": [
+			"near and far",
+			"ryan laukat",
+			"red raven",
+			"lucky duck",
+			"arzium",
+			"exploration",
+			"campagne",
+			"artefact",
+			"atlas",
+			"above and below"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "newton",
 		"nom": "Newton",
 		"symbole": "livreouvert",
@@ -3272,6 +3422,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "obsession",
+		"nom": "Obsession",
+		"symbole": "maison",
+		"ambiance": "salon",
+		"motsCles": [
+			"super meeple",
+			"kayenta games",
+			"hallagan",
+			"angleterre victorienne",
+			"orgueil intrigues et préjugés",
+			"fairchild",
+			"derbyshire",
+			"domaine",
+			"domestiques"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -3607,6 +3781,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "praga-caput-regni",
+		"nom": "Praga Caput Regni",
+		"symbole": "couronne",
+		"ambiance": "metropole",
+		"motsCles": [
+			"prague",
+			"praga",
+			"suchy",
+			"delicious games",
+			"charles iv",
+			"cathédrale",
+			"pont charles",
+			"mur de la faim",
+			"université"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "projet-gaia",
 		"nom": "Projet Gaia",
 		"symbole": "planete",
@@ -3740,6 +3938,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 3
 	},
 	{
+		"id": "red-rising",
+		"nom": "Red Rising",
+		"symbole": "planete",
+		"ambiance": "galaxie",
+		"motsCles": [
+			"stonemaier",
+			"matagot",
+			"stegmaier",
+			"schmidt",
+			"pierce brown",
+			"cartes",
+			"castes",
+			"science-fiction",
+			"mars",
+			"hélium"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 6
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "res-arcana",
 		"nom": "Res Arcana",
 		"symbole": "livreouvert",
@@ -3861,6 +4084,31 @@ export const catalogue: EntreeCatalogue[] = [
 			"suites",
 			"groupes",
 			"rummy"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
+		"id": "russian-railroads",
+		"nom": "Russian Railroads",
+		"symbole": "train",
+		"ambiance": "rails",
+		"motsCles": [
+			"train",
+			"locomotive",
+			"rails",
+			"russie",
+			"transsibérien",
+			"ohley",
+			"orgler",
+			"hans im glück",
+			"filosofia",
+			"ouvriers"
 		],
 		"joueurs": {
 			"min": 2,

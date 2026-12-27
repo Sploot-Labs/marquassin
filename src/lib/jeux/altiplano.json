@@ -1,0 +1,221 @@
+{
+	"format": 1,
+	"id": "altiplano",
+	"version": 1,
+	"nom": "Altiplano",
+	"motsCles": [
+		"stockhausen",
+		"dlp games",
+		"pixie games",
+		"renegade",
+		"alpaga",
+		"lama",
+		"andes",
+		"sac",
+		"marchandises",
+		"entrepôt"
+	],
+	"symbole": "montagne",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces",
+			"valeur": "pieces",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "bois-pierre-cacao",
+			"libelle": "Bois, pierre et cacao",
+			"aide": "Nombre de tuiles, entrepôt compris : 1 point chacune",
+			"section": "Marchandises",
+			"type": "nombre",
+			"min": 0,
+			"max": 52
+		},
+		{
+			"id": "laine-minerai",
+			"libelle": "Laine et minerai",
+			"aide": "Nombre de tuiles, entrepôt compris : 2 points chacune",
+			"section": "Marchandises",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "etoffe-argent",
+			"libelle": "Étoffe et argent",
+			"aide": "Nombre de tuiles, entrepôt compris : 3 points chacune. L'argent est la marchandise, pas les pièces",
+			"section": "Marchandises",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "verre",
+			"libelle": "Verre",
+			"unite": "un verre",
+			"aide": "Nombre de tuiles, entrepôt compris : 4 points chacune",
+			"section": "Marchandises",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "bateaux",
+			"libelle": "Bateaux",
+			"unite": "un bateau",
+			"aide": "2 points par carte",
+			"section": "Cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "maisons",
+			"libelle": "Maisons",
+			"unite": "une maison",
+			"aide": "4 points par carte, sans le bonus",
+			"section": "Cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "bonus-maisons",
+			"libelle": "Points de bonus des maisons",
+			"aide": "Pour chaque maison, 1 point par tuile de la marchandise indiquée, entrepôt compris. 0 sans maison",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "commandes",
+			"libelle": "Points des commandes terminées",
+			"aide": "Total inscrit sur les cartes remplies ; une commande inachevée ne rapporte rien",
+			"section": "Cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "entrepot",
+			"libelle": "Points des rangées complètes",
+			"aide": "Total des nombres inscrits au bout des rangées remplies",
+			"section": "Entrepôt et missions",
+			"type": "nombre",
+			"min": 0,
+			"max": 120
+		},
+		{
+			"id": "missions",
+			"libelle": "Points des missions réussies",
+			"aide": "Seulement si vous jouez avec les cartes mission",
+			"section": "Entrepôt et missions",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "pieces",
+			"libelle": "Valeur de vos pièces",
+			"aide": "La plus grande somme l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-marchandises",
+			"libelle": "Points des marchandises",
+			"valeur": {
+				"somme": [
+					"bois-pierre-cacao",
+					{
+						"produit": [
+							2,
+							"laine-minerai"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"etoffe-argent"
+						]
+					},
+					{
+						"produit": [
+							4,
+							"verre"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-constructions",
+			"libelle": "Points des bateaux et des maisons",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"bateaux"
+						]
+					},
+					{
+						"produit": [
+							4,
+							"maisons"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-missions",
+			"libelle": "Points des missions",
+			"valeur": {
+				"siVide": [
+					"missions",
+					0
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-marchandises",
+			"points-constructions",
+			"bonus-maisons",
+			"commandes",
+			"entrepot",
+			"interne-missions"
+		]
+	},
+	"source": {
+		"titre": "Règle Altiplano, dlp games, version française, jeu de base",
+		"url": "https://cdn.1j1ju.com/medias/08/33/79-altiplano-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 10, missions page 11. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. L'extension Le Voyageur n'est pas couverte."
+	},
+	"remarques": [
+		"Avant de compter, réunissez les marchandises de votre conteneur, de votre sac, de votre plateau, de votre tuile rôle et de vos extensions. Celles de l'entrepôt restent en place et comptent aussi.",
+		"Les marchandises posées sur les commandes ne comptent jamais, que la commande soit terminée ou non.",
+		"La nourriture, le poisson, l'alpaga, le maïs et les pièces ne valent aucun point par eux-mêmes. Une maison peut toutefois donner un bonus pour une marchandise.",
+		"Si l'égalité persiste après les pièces, la victoire est partagée : le livret ne prévoit pas d'autre départage."
+	]
+}

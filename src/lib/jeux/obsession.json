@@ -1,0 +1,257 @@
+{
+	"format": 1,
+	"id": "obsession",
+	"version": 1,
+	"nom": "Obsession",
+	"motsCles": [
+		"super meeple",
+		"kayenta games",
+		"hallagan",
+		"angleterre victorienne",
+		"orgueil intrigues et préjugés",
+		"fairchild",
+		"derbyshire",
+		"domaine",
+		"domestiques"
+	],
+	"symbole": "maison",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Carte Fairchild",
+			"valeur": {
+				"siVide": [
+					"fairchild",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Niveau de réputation",
+			"valeur": "reputation",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Position du marqueur Réputation",
+			"valeur": {
+				"siVide": [
+					"position",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "ameliorations",
+			"libelle": "Tuiles Amélioration",
+			"aide": "Total des points en bas à droite des tuiles de votre organiseur, monuments compris",
+			"type": "nombre",
+			"min": -50,
+			"max": 300
+		},
+		{
+			"id": "aristocratie",
+			"libelle": "Cartes Aristocratie",
+			"aide": "Toutes vos cartes, main et défausse : famille, invités et Fairchild. Attention aux points négatifs",
+			"type": "nombre",
+			"min": -50,
+			"max": 300
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Cartes Objectif",
+			"aide": "Total des objectifs remplis seulement",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "reputation",
+			"libelle": "Niveau de réputation",
+			"aide": "Chiffre du compteur de votre plateau. Mode standard : 16 manches ; mode long : 20 manches",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				},
+				{
+					"valeur": 7,
+					"libelle": "Max (standard) ou 7 (long)"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8 (long)"
+				},
+				{
+					"valeur": 9,
+					"libelle": "Max (long)"
+				}
+			]
+		},
+		{
+			"id": "domestiques",
+			"libelle": "Domestiques",
+			"unite": "un domestique",
+			"aide": "2 points chacun, quel que soit leur type",
+			"type": "compteur",
+			"min": 0,
+			"max": 33
+		},
+		{
+			"id": "livres",
+			"libelle": "Livres restantes",
+			"aide": "Somme en £ : 1 point pour 200 £, le reste ne compte pas",
+			"type": "nombre",
+			"min": 0,
+			"max": 20000,
+			"raccourcis": [
+				100,
+				500
+			]
+		},
+		{
+			"id": "cartes-pv",
+			"libelle": "Cartes Points de victoire",
+			"aide": "Total des cartes gardées pour leurs points, sans celles jouées pour leur faveur",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "fairchild",
+			"libelle": "Carte Fairchild",
+			"aide": "Gagnée à la dernière cour. Ne rapporte rien ici, ses points sont déjà dans les cartes Aristocratie",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "position",
+			"libelle": "Position du marqueur Réputation",
+			"aide": "De 1 à 5 autour du compteur, si le niveau de réputation est le même",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-reputation",
+			"libelle": "Points de réputation",
+			"valeur": {
+				"table": {
+					"valeur": "reputation",
+					"points": [
+						0,
+						1,
+						3,
+						6,
+						10,
+						15,
+						21,
+						28,
+						36,
+						45
+					]
+				}
+			}
+		},
+		{
+			"id": "points-domestiques",
+			"libelle": "Points des domestiques",
+			"valeur": {
+				"produit": [
+					2,
+					"domestiques"
+				]
+			}
+		},
+		{
+			"id": "points-richesse",
+			"libelle": "Points de richesse",
+			"valeur": {
+				"quotient": [
+					"livres",
+					200
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"ameliorations",
+			"aristocratie",
+			"objectifs",
+			"points-reputation",
+			"points-domestiques",
+			"points-richesse",
+			"cartes-pv"
+		]
+	},
+	"source": {
+		"titre": "Règle Obsession, Super Meeple, édition 2.3, jeu de base",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/FR_Obsession_r%C3%A8gles.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 14, modes standard et long page 7. Le livret chiffre des exemples par catégorie, sans total général. Le mode solo et les extensions ne sont pas couverts."
+	},
+	"remarques": [
+		"Égalité : la carte Fairchild l'emporte, puis la réputation la plus élevée. Sinon, la victoire est partagée.",
+		"Les cartes de la famille valent 8 points en tout, 9 pour les Asquith. Ne les oubliez pas dans les cartes Aristocratie.",
+		"Une carte Points de victoire dont vous utilisez la faveur ne rapporte plus de points."
+	]
+}
