@@ -66,6 +66,10 @@ Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les 
 
 `src/lib/presentations.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/composants/Picto.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
 
+## Règles en vidéo
+
+L'écran de préparation d'un jeu et les options d'une partie proposent un lien vers YouTube, sans lecteur intégré. `src/lib/videos.json` associe l'identifiant d'un jeu à celui de la vidéo choisie, par exemple `"carcassonne": "<les 11 caractères après v=>"`. Sans vidéo choisie, le lien lance une recherche avec le nom du jeu. Avant d'en ajouter une, vérifiez la langue parlée (YouTube traduit les titres), l'édition du jeu et qu'elle explique bien les règles. Les feuilles libres ou créées par l'utilisateur n'ont pas de lien.
+
 ## Tirer au sort
 
 Deux tirages, sans compte et sans réseau. Depuis l'accueil, `/tirage` désigne un premier joueur ou forme des groupes avec les doigts posés sur l'écran, ou d'après le nombre de joueurs s'il n'est pas tactile. Dans « Qui joue ? », le bouton « Qui commence ? » lance une course de sangliers aux couleurs des joueurs, et le gagnant passe en tête du tour. Une partie relancée saute cet écran : le même bouton est dans la barre du bas de la feuille, jusqu'à la première action.

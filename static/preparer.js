@@ -11,6 +11,9 @@
 			var j = localStorage.getItem('jeu');
 			if (j) h.dataset.jeu = j;
 		}
+		/* Une feuille libre n'a pas de vidéo de règles : aucune place à garder. */
+		if (/\/nouvelle\/?$/.test(location.pathname) && /^(feuille-libre|$)/.test(new URLSearchParams(location.search).get('jeu') || ''))
+			h.dataset.sansVideo = '';
 		h.dataset.accueil = localStorage.getItem('accueil') || '';
 	} catch (e) {
 		/* Stockage bloqué : le thème du système s'applique. */
