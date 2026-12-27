@@ -1,0 +1,101 @@
+[
+	{
+		"nom": "exemple inventé : tous les postes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parcs": 19,
+					"photos": 5,
+					"annee": 2,
+					"premier-randonneur": true,
+					"nombre-parcs": 6
+				}
+			},
+			"B": {
+				"0": {
+					"parcs": 21,
+					"photos": 2,
+					"annee": 3,
+					"nombre-parcs": 7
+				}
+			},
+			"C": {
+				"0": {
+					"parcs": 16,
+					"photos": 0,
+					"annee": 0,
+					"nombre-parcs": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 26,
+			"C": 16
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au nombre de parcs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parcs": 18,
+					"photos": 6,
+					"annee": 0,
+					"nombre-parcs": 5
+				}
+			},
+			"B": {
+				"0": {
+					"parcs": 20,
+					"photos": 1,
+					"annee": 2,
+					"premier-randonneur": true,
+					"nombre-parcs": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"parcs": 20,
+					"photos": 3,
+					"annee": 0,
+					"nombre-parcs": 6
+				}
+			},
+			"B": {
+				"0": {
+					"parcs": 18,
+					"photos": 3,
+					"annee": 2,
+					"nombre-parcs": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 23,
+			"B": 23
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

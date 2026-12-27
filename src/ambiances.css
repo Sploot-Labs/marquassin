@@ -3801,3 +3801,63 @@
 	--cadre: #e39a45;
 	--vif: #eab475;
 }
+[data-jeu='calico'][data-jeu='calico'][data-jeu='calico'] {
+	--ardoise: #34164f;
+	--ardoise-2: #482d61;
+	--cadre: #f2a33a;
+	--vif: #f2a33a;
+}
+[data-jeu='nidavellir'][data-jeu='nidavellir'][data-jeu='nidavellir'] {
+	--ardoise: #2b2422;
+	--ardoise-2: #403a38;
+	--cadre: #e89a52;
+	--vif: #e89a52;
+}
+[data-jeu='sagrada'][data-jeu='sagrada'][data-jeu='sagrada'] {
+	--ardoise: #1f2f3a;
+	--ardoise-2: #35444e;
+	--cadre: #f2b632;
+	--vif: #f2b632;
+}
+[data-jeu='res-arcana'][data-jeu='res-arcana'][data-jeu='res-arcana'] {
+	--ardoise: #2a1a12;
+	--ardoise-2: #3f312a;
+	--cadre: #e8b04a;
+	--vif: #e8b04a;
+}
+[data-jeu='its-a-wonderful-world'][data-jeu='its-a-wonderful-world'][data-jeu='its-a-wonderful-world'] {
+	--ardoise: #1b3348;
+	--ardoise-2: #32475a;
+	--cadre: #f2913d;
+	--vif: #f4a35c;
+}
+[data-jeu='five-tribes'][data-jeu='five-tribes'][data-jeu='five-tribes'] {
+	--ardoise: #17305a;
+	--ardoise-2: #2e456b;
+	--cadre: #f0b04a;
+	--vif: #f0b04a;
+}
+[data-jeu='sheriff-de-nottingham'][data-jeu='sheriff-de-nottingham'][data-jeu='sheriff-de-nottingham'] {
+	--ardoise: #4a1f1a;
+	--ardoise-2: #5c3531;
+	--cadre: #f0b93a;
+	--vif: #f0b93a;
+}
+[data-jeu='fantasy-realms'][data-jeu='fantasy-realms'][data-jeu='fantasy-realms'] {
+	--ardoise: #4a1016;
+	--ardoise-2: #5c282d;
+	--cadre: #f59c26;
+	--vif: #f59c26;
+}
+[data-jeu='parks'][data-jeu='parks'][data-jeu='parks'] {
+	--ardoise: #17382f;
+	--ardoise-2: #2e4c44;
+	--cadre: #f08a4b;
+	--vif: #f3a473;
+}
+[data-jeu='canvas'][data-jeu='canvas'][data-jeu='canvas'] {
+	--ardoise: #3a2048;
+	--ardoise-2: #4e365a;
+	--cadre: #f79a4c;
+	--vif: #f79a4c;
+}

@@ -1,0 +1,189 @@
+[
+	{
+		"nom": "exemple du livret 2026 (A), face à un vitrail inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"public-1": 10,
+					"public-2": 4,
+					"public-3": 12,
+					"prive": 9,
+					"faveurs": 0,
+					"vides": 3
+				}
+			},
+			"B": {
+				"0": {
+					"public-1": 5,
+					"public-2": 4,
+					"public-3": 8,
+					"prive": 6,
+					"faveurs": 1,
+					"vides": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 22
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple du livret 2018 (A), face à un vitrail inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"public-1": 10,
+					"public-2": 4,
+					"public-3": 12,
+					"prive": 17,
+					"faveurs": 0,
+					"vides": 3
+				}
+			},
+			"B": {
+				"0": {
+					"public-1": 5,
+					"public-2": 4,
+					"public-3": 8,
+					"prive": 11,
+					"faveurs": 1,
+					"vides": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 27
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée à l'objectif privé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"public-1": 10,
+					"public-2": 6,
+					"public-3": 8,
+					"prive": 12,
+					"faveurs": 2,
+					"vides": 1
+				}
+			},
+			"B": {
+				"0": {
+					"public-1": 10,
+					"public-2": 6,
+					"public-3": 8,
+					"prive": 15,
+					"faveurs": 0,
+					"vides": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 37
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux jetons Faveur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"public-1": 10,
+					"public-2": 6,
+					"public-3": 8,
+					"prive": 12,
+					"faveurs": 2,
+					"vides": 1
+				}
+			},
+			"B": {
+				"0": {
+					"public-1": 10,
+					"public-2": 6,
+					"public-3": 8,
+					"prive": 12,
+					"faveurs": 1,
+					"vides": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 37
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"public-1": 0,
+					"public-2": 0,
+					"public-3": 0,
+					"prive": 3,
+					"faveurs": 0,
+					"vides": 12
+				}
+			},
+			"B": {
+				"0": {
+					"public-1": 5,
+					"public-2": 2,
+					"public-3": 0,
+					"prive": 6,
+					"faveurs": 1,
+					"vides": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": -9,
+			"B": 10
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : en solo, 3 points perdus par case vide",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"public-1": 10,
+					"public-2": 4,
+					"public-3": 12,
+					"prive": 9,
+					"faveurs": 1,
+					"vides": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

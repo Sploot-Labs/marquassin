@@ -1,0 +1,272 @@
+[
+	{
+		"nom": "exemple inventé : quatre joueurs, deux à égalité de Vizirs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"or": 23,
+					"vizirs": 5,
+					"sages": 4,
+					"djinns": 12,
+					"palmiers": 3,
+					"palais": 2,
+					"tuiles": 38,
+					"serie-1": 6,
+					"serie-2": 3
+				}
+			},
+			"B": {
+				"0": {
+					"or": 41,
+					"vizirs": 3,
+					"sages": 2,
+					"djinns": 6,
+					"palmiers": 1,
+					"palais": 3,
+					"tuiles": 45,
+					"serie-1": 5
+				}
+			},
+			"C": {
+				"0": {
+					"or": 17,
+					"vizirs": 3,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 4,
+					"palais": 0,
+					"tuiles": 52,
+					"serie-1": 9
+				}
+			},
+			"D": {
+				"0": {
+					"or": 30,
+					"vizirs": 0,
+					"sages": 7,
+					"djinns": 18,
+					"palmiers": 0,
+					"palais": 1,
+					"tuiles": 29,
+					"serie-1": 3,
+					"serie-2": 2,
+					"serie-3": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 172,
+			"B": 148,
+			"C": 154,
+			"D": 109
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : les trois Djinns qui changent le décompte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"or": 10,
+					"vizirs": 4,
+					"sages": 0,
+					"djinns": 6,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0,
+					"jafaar": true
+				}
+			},
+			"B": {
+				"0": {
+					"or": 10,
+					"vizirs": 4,
+					"sages": 3,
+					"djinns": 14,
+					"palmiers": 2,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0,
+					"shamhat": true,
+					"haurvatat": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"or": 31,
+					"vizirs": 1,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			},
+			"B": {
+				"0": {
+					"or": 20,
+					"vizirs": 2,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			},
+			"C": {
+				"0": {
+					"or": 0,
+					"vizirs": 0,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 42,
+			"C": 0
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois joueurs, le dernier sans Vizir",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"or": 0,
+					"vizirs": 2,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			},
+			"B": {
+				"0": {
+					"or": 0,
+					"vizirs": 6,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			},
+			"C": {
+				"0": {
+					"or": 0,
+					"vizirs": 0,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 26,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre joueurs, quatre nombres de Vizirs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"or": 0,
+					"vizirs": 2,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			},
+			"B": {
+				"0": {
+					"or": 0,
+					"vizirs": 6,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			},
+			"C": {
+				"0": {
+					"or": 0,
+					"vizirs": 4,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			},
+			"D": {
+				"0": {
+					"or": 0,
+					"vizirs": 1,
+					"sages": 0,
+					"djinns": 0,
+					"palmiers": 0,
+					"palais": 0,
+					"tuiles": 0,
+					"serie-1": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 36,
+			"C": 24,
+			"D": 1
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

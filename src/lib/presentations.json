@@ -2885,5 +2885,391 @@
 				"teinte": "gris"
 			}
 		}
+	},
+	"calico": {
+		"titre": "Qui a cousu la plus belle courtepointe ?",
+		"champs": {
+			"objectifs": {
+				"icone": "hexagone",
+				"teinte": "violet"
+			},
+			"chats": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"boutons": {
+				"icone": "rond",
+				"teinte": "turquoise"
+			},
+			"jetons-chat": {
+				"icone": "pion",
+				"teinte": "gris"
+			}
+		}
+	},
+	"nidavellir": {
+		"titre": "Quelle armée ira défier le dragon ?",
+		"champs": {
+			"guerriers": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"majorite": {
+				"icone": "medaille",
+				"teinte": "rouge"
+			},
+			"chasseurs": {
+				"icone": "sanglier",
+				"teinte": "vert"
+			},
+			"mineurs-points": {
+				"icone": "pepite",
+				"teinte": "orange"
+			},
+			"mineurs-grades": {
+				"icone": "pelle",
+				"teinte": "orange"
+			},
+			"forgerons": {
+				"icone": "feu",
+				"teinte": "violet"
+			},
+			"explorateurs": {
+				"icone": "longuevue",
+				"teinte": "bleu"
+			},
+			"heros": {
+				"icone": "bouclier",
+				"teinte": "noir"
+			},
+			"pieces": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"gemme": {
+				"icone": "losange",
+				"teinte": "orange"
+			}
+		}
+	},
+	"sagrada": {
+		"titre": "Quel vitrail capte la lumière ?",
+		"champs": {
+			"public-1": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"public-2": {
+				"icone": "carte",
+				"teinte": "vert"
+			},
+			"public-3": {
+				"icone": "carte",
+				"teinte": "jaune"
+			},
+			"prive": {
+				"icone": "enveloppe",
+				"teinte": "violet"
+			},
+			"faveurs": {
+				"icone": "goutte",
+				"teinte": "turquoise"
+			},
+			"vides": {
+				"icone": "grille",
+				"teinte": "rouge"
+			}
+		}
+	},
+	"res-arcana": {
+		"titre": "Quel mage sera roi des arcanes ?",
+		"champs": {
+			"artefacts": {
+				"icone": "cartes",
+				"teinte": "brun"
+			},
+			"monuments": {
+				"icone": "colonne",
+				"teinte": "jaune"
+			},
+			"lieux": {
+				"icone": "temple",
+				"teinte": "violet"
+			},
+			"premier-joueur": {
+				"icone": "medaille",
+				"teinte": "gris"
+			},
+			"statue": {
+				"icone": "trophee",
+				"teinte": "orange"
+			},
+			"essences": {
+				"icone": "goutte",
+				"teinte": "bleu"
+			},
+			"or": {
+				"icone": "pepite",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"its-a-wonderful-world": {
+		"titre": "Quel empire dominera le monde ?",
+		"champs": {
+			"bruts": {
+				"icone": "laurier",
+				"teinte": "jaune"
+			},
+			"combos": {
+				"icone": "cartes",
+				"teinte": "vert"
+			},
+			"generaux": {
+				"icone": "medaille",
+				"teinte": "rouge"
+			},
+			"bonus-generaux": {
+				"icone": "plus",
+				"teinte": "rouge"
+			},
+			"financiers": {
+				"icone": "piece",
+				"teinte": "bleu"
+			},
+			"bonus-financiers": {
+				"icone": "plus",
+				"teinte": "bleu"
+			},
+			"cartes": {
+				"icone": "carte",
+				"teinte": "gris"
+			}
+		}
+	},
+	"five-tribes": {
+		"titre": "Qui sera Grand Sultan ?",
+		"champs": {
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			},
+			"vizirs": {
+				"icone": "pion",
+				"teinte": "jaune"
+			},
+			"sages": {
+				"icone": "pion",
+				"teinte": "blanc"
+			},
+			"djinns": {
+				"icone": "cartes",
+				"teinte": "violet"
+			},
+			"palmiers": {
+				"icone": "arbre",
+				"teinte": "vert"
+			},
+			"palais": {
+				"icone": "temple",
+				"teinte": "orange"
+			},
+			"tuiles": {
+				"icone": "drapeau",
+				"teinte": "turquoise"
+			},
+			"serie-1": {
+				"icone": "vase",
+				"teinte": "brun"
+			},
+			"serie-2": {
+				"icone": "vase",
+				"teinte": "brun"
+			},
+			"serie-3": {
+				"icone": "vase",
+				"teinte": "brun"
+			},
+			"series-suivantes": {
+				"icone": "vase",
+				"teinte": "brun"
+			},
+			"jafaar": {
+				"icone": "etoile",
+				"teinte": "jaune"
+			},
+			"shamhat": {
+				"icone": "etoile",
+				"teinte": "gris"
+			},
+			"haurvatat": {
+				"icone": "etoile",
+				"teinte": "vert"
+			}
+		}
+	},
+	"sheriff-de-nottingham": {
+		"titre": "Qui a dupé le shérif ?",
+		"champs": {
+			"pommes": {
+				"icone": "legume",
+				"teinte": "vert"
+			},
+			"fromage": {
+				"icone": "triangle",
+				"teinte": "jaune"
+			},
+			"pain": {
+				"icone": "ble",
+				"teinte": "brun"
+			},
+			"poulets": {
+				"icone": "patte",
+				"teinte": "orange"
+			},
+			"poivre": {
+				"icone": "epice",
+				"teinte": "noir"
+			},
+			"hydromel": {
+				"icone": "tonneau",
+				"teinte": "jaune"
+			},
+			"soie": {
+				"icone": "vague",
+				"teinte": "violet"
+			},
+			"arbalete": {
+				"icone": "epee",
+				"teinte": "rouge"
+			},
+			"or": {
+				"icone": "piece",
+				"teinte": "jaune"
+			}
+		}
+	},
+	"fantasy-realms": {
+		"titre": "Quel royaume dominera les autres ?",
+		"champs": {
+			"base-1": {
+				"icone": "carte",
+				"teinte": "brun"
+			},
+			"bonus-1": {
+				"icone": "etoile",
+				"teinte": "brun"
+			},
+			"base-2": {
+				"icone": "carte",
+				"teinte": "rouge"
+			},
+			"bonus-2": {
+				"icone": "etoile",
+				"teinte": "rouge"
+			},
+			"base-3": {
+				"icone": "carte",
+				"teinte": "bleu"
+			},
+			"bonus-3": {
+				"icone": "etoile",
+				"teinte": "bleu"
+			},
+			"base-4": {
+				"icone": "carte",
+				"teinte": "turquoise"
+			},
+			"bonus-4": {
+				"icone": "etoile",
+				"teinte": "turquoise"
+			},
+			"base-5": {
+				"icone": "carte",
+				"teinte": "vert"
+			},
+			"bonus-5": {
+				"icone": "etoile",
+				"teinte": "vert"
+			},
+			"base-6": {
+				"icone": "carte",
+				"teinte": "violet"
+			},
+			"bonus-6": {
+				"icone": "etoile",
+				"teinte": "violet"
+			},
+			"base-7": {
+				"icone": "carte",
+				"teinte": "orange"
+			},
+			"bonus-7": {
+				"icone": "etoile",
+				"teinte": "orange"
+			},
+			"base-8": {
+				"icone": "carte",
+				"teinte": "gris"
+			},
+			"bonus-8": {
+				"icone": "etoile",
+				"teinte": "gris"
+			}
+		}
+	},
+	"parks": {
+		"titre": "Qui a fait la plus belle randonnée ?",
+		"champs": {
+			"parcs": {
+				"icone": "montagne",
+				"teinte": "vert"
+			},
+			"photos": {
+				"icone": "photo",
+				"teinte": "bleu"
+			},
+			"annee": {
+				"icone": "soleil",
+				"teinte": "jaune"
+			},
+			"premier-randonneur": {
+				"icone": "drapeau",
+				"teinte": "orange"
+			},
+			"nombre-parcs": {
+				"icone": "arbre",
+				"teinte": "brun"
+			}
+		}
+	},
+	"canvas": {
+		"titre": "Quel peintre remporte le festival ?",
+		"champs": {
+			"rouges": {
+				"icone": "medaille",
+				"teinte": "rouge"
+			},
+			"verts": {
+				"icone": "medaille",
+				"teinte": "vert"
+			},
+			"bleus": {
+				"icone": "medaille",
+				"teinte": "bleu"
+			},
+			"violets": {
+				"icone": "medaille",
+				"teinte": "violet"
+			},
+			"bonus": {
+				"icone": "etoile",
+				"teinte": "gris"
+			},
+			"jetons": {
+				"icone": "pinceau",
+				"teinte": "brun"
+			}
+		}
 	}
 }

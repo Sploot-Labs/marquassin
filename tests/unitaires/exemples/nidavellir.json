@@ -1,0 +1,112 @@
+[
+	{
+		"nom": "exemple du livret, page 13 : l'armée de Serge (A) ; B est inventé, le livret ne chiffre qu'une armée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"guerriers": 28,
+					"majorite": 24,
+					"chasseurs": 4,
+					"mineurs-points": 4,
+					"mineurs-grades": 5,
+					"forgerons": 3,
+					"explorateurs": 34,
+					"heros": 17,
+					"pieces": 53
+				}
+			},
+			"B": {
+				"0": {
+					"guerriers": 10,
+					"pieces": 30
+				}
+			}
+		},
+		"totaux": {
+			"A": 204,
+			"B": 40
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : majorité de guerriers à égalité et gemme spéciale",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"guerriers": 20,
+					"majorite": 15,
+					"chasseurs": 5,
+					"mineurs-points": 0,
+					"mineurs-grades": 3,
+					"forgerons": 5,
+					"explorateurs": 12,
+					"heros": 13,
+					"pieces": 40,
+					"gemme": true
+				}
+			},
+			"B": {
+				"0": {
+					"guerriers": 18,
+					"majorite": 20,
+					"chasseurs": 2,
+					"mineurs-points": 6,
+					"mineurs-grades": 4,
+					"forgerons": 1,
+					"explorateurs": 25,
+					"heros": 40,
+					"pieces": 45
+				}
+			}
+		},
+		"totaux": {
+			"A": 153,
+			"B": 179
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"guerriers": 0,
+					"chasseurs": 10,
+					"mineurs-points": 0,
+					"mineurs-grades": 0,
+					"forgerons": 0,
+					"explorateurs": 0,
+					"heros": 0,
+					"pieces": 25
+				}
+			},
+			"B": {
+				"0": {
+					"guerriers": 0,
+					"chasseurs": 0,
+					"mineurs-points": 0,
+					"mineurs-grades": 0,
+					"forgerons": 10,
+					"explorateurs": 0,
+					"heros": 0,
+					"pieces": 50
+				}
+			}
+		},
+		"totaux": {
+			"A": 125,
+			"B": 125
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

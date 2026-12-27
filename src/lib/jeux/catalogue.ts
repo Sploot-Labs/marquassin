@@ -398,6 +398,51 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "calico",
+		"nom": "Calico",
+		"symbole": "patte",
+		"ambiance": "salon",
+		"motsCles": [
+			"chat",
+			"chats",
+			"courtepointe",
+			"couture",
+			"tissu",
+			"boutons",
+			"tuiles",
+			"flatout games",
+			"lucky duck games"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "canvas",
+		"nom": "Canvas",
+		"symbole": "pinceau",
+		"ambiance": "salon",
+		"motsCles": [
+			"peinture",
+			"tableau",
+			"cartes transparentes",
+			"rubans",
+			"road to infamy",
+			"r2i"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "carcassonne",
 		"nom": "Carcassonne",
 		"symbole": "tour",
@@ -870,6 +915,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "fantasy-realms",
+		"nom": "Fantasy Realms",
+		"symbole": "couronne",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"cartes",
+			"royaume",
+			"combinaisons",
+			"wizkids",
+			"don't panic games",
+			"bruce glassco"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 7
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "faraway",
 		"nom": "Faraway",
 		"symbole": "soleil",
@@ -947,6 +1013,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "individuel",
 		"gagnant": "plus-bas",
 		"manches": null
+	},
+	{
+		"id": "five-tribes",
+		"nom": "Five Tribes, Les Djinns de Naqala",
+		"symbole": "temple",
+		"ambiance": "antiquite",
+		"motsCles": [
+			"five tribes",
+			"naqala",
+			"djinns",
+			"sultan",
+			"vizirs",
+			"days of wonder",
+			"bruno cathala"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "flow",
@@ -1112,6 +1200,28 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 2,
 			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "its-a-wonderful-world",
+		"nom": "It's a Wonderful World",
+		"symbole": "cube",
+		"ambiance": "metropole",
+		"motsCles": [
+			"cartes",
+			"draft",
+			"empire",
+			"ressources",
+			"la boite de jeu",
+			"origames",
+			"iww"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",
@@ -1591,6 +1701,30 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "nidavellir",
+		"nom": "Nidavellir",
+		"symbole": "epee",
+		"ambiance": "table",
+		"motsCles": [
+			"nains",
+			"enchères",
+			"tavernes",
+			"pièces",
+			"bravoure",
+			"grrre games",
+			"serge laget",
+			"dragon",
+			"fafnir"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "not-alone",
 		"nom": "Not Alone",
 		"symbole": "patte",
@@ -1655,6 +1789,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"mode": "cooperatif",
 		"gagnant": "plus-haut",
 		"manches": 12
+	},
+	{
+		"id": "parks",
+		"nom": "Parks",
+		"symbole": "montagne",
+		"ambiance": "sous-bois",
+		"motsCles": [
+			"parcs nationaux",
+			"randonnée",
+			"randonneurs",
+			"matagot",
+			"keymaster",
+			"première édition"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
 	},
 	{
 		"id": "patchwork",
@@ -1762,6 +1917,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": null
 	},
 	{
+		"id": "res-arcana",
+		"nom": "Res Arcana",
+		"symbole": "livreouvert",
+		"ambiance": "nuit-etoilee",
+		"motsCles": [
+			"magie",
+			"mage",
+			"artefacts",
+			"essences",
+			"lehmann",
+			"sand castle"
+		],
+		"joueurs": {
+			"min": 2,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "revolver-noir",
 		"nom": "Revolver Noir",
 		"symbole": "loupe",
@@ -1846,6 +2022,27 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "sagrada",
+		"nom": "Sagrada",
+		"symbole": "grille",
+		"ambiance": "mosaique",
+		"motsCles": [
+			"dés",
+			"vitrail",
+			"vitraux",
+			"matagot",
+			"floodgate",
+			"cathédrale"
+		],
+		"joueurs": {
+			"min": 1,
+			"max": 4
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
 		"id": "salade-2-points",
 		"nom": "Salade 2 points",
 		"symbole": "plante",
@@ -1901,6 +2098,29 @@ export const catalogue: EntreeCatalogue[] = [
 		"joueurs": {
 			"min": 1,
 			"max": 5
+		},
+		"mode": "individuel",
+		"gagnant": "plus-haut",
+		"manches": 1
+	},
+	{
+		"id": "sheriff-de-nottingham",
+		"nom": "Sheriff of Nottingham (2e édition)",
+		"symbole": "piece",
+		"ambiance": "table",
+		"motsCles": [
+			"shérif de nottingham",
+			"sheriff",
+			"bluff",
+			"contrebande",
+			"marchand",
+			"robin des bois",
+			"cmon",
+			"funforge"
+		],
+		"joueurs": {
+			"min": 3,
+			"max": 6
 		},
 		"mode": "individuel",
 		"gagnant": "plus-haut",

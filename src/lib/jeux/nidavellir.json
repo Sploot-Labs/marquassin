@@ -1,0 +1,208 @@
+{
+	"format": 1,
+	"id": "nidavellir",
+	"version": 1,
+	"nom": "Nidavellir",
+	"motsCles": [
+		"nains",
+		"enchères",
+		"tavernes",
+		"pièces",
+		"bravoure",
+		"grrre games",
+		"serge laget",
+		"dragon",
+		"fafnir"
+	],
+	"symbole": "epee",
+	"ambiance": "table",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "guerriers",
+			"libelle": "Points des guerriers",
+			"aide": "Somme des points de la colonne rouge, héros compris, sans la pièce de majorité",
+			"section": "Armée",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "majorite",
+			"libelle": "Pièce de majorité",
+			"aide": "Votre plus forte pièce si vous avez le plus de grades de guerriers, même à égalité. Sinon, 0",
+			"section": "Armée",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "chasseurs",
+			"libelle": "Grades de chasseurs",
+			"unite": "un grade",
+			"aide": "Nombre de grades de la colonne verte, mis au carré",
+			"section": "Armée",
+			"type": "compteur",
+			"min": 0,
+			"max": 21
+		},
+		{
+			"id": "mineurs-points",
+			"libelle": "Points des mineurs",
+			"aide": "Somme des points de la colonne orange, avant multiplication",
+			"section": "Armée",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "mineurs-grades",
+			"libelle": "Grades de mineurs",
+			"unite": "un grade",
+			"aide": "Nombre de grades de la colonne orange : il multiplie les points",
+			"section": "Armée",
+			"type": "compteur",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "forgerons",
+			"libelle": "Grades de forgerons",
+			"unite": "un grade",
+			"aide": "Nombre de grades de la colonne violette : 3, 7, 12, 18, 25 points, etc.",
+			"section": "Armée",
+			"type": "compteur",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "explorateurs",
+			"libelle": "Points des explorateurs",
+			"aide": "Somme des points de la colonne bleue, héros compris",
+			"section": "Armée",
+			"type": "nombre",
+			"min": 0,
+			"max": 250
+		},
+		{
+			"id": "heros",
+			"libelle": "Héros neutres",
+			"aide": "Points des héros de la zone de commandement. Frères Dwerg : 13, 40, 81, 108 ou 135 points pour 1 à 5 frères",
+			"section": "Commandement et trésor",
+			"type": "nombre",
+			"min": 0,
+			"max": 250
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces d'or",
+			"aide": "Valeur totale de vos cinq pièces",
+			"section": "Commandement et trésor",
+			"type": "nombre",
+			"min": 0,
+			"max": 125
+		},
+		{
+			"id": "gemme",
+			"libelle": "Gemme spéciale de valeur 6",
+			"aide": "3 points pour qui la possède",
+			"section": "Commandement et trésor",
+			"facultatif": true,
+			"type": "case",
+			"points": 3,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "valeur-chasseurs",
+			"libelle": "Bravoure des chasseurs",
+			"valeur": {
+				"produit": [
+					"chasseurs",
+					"chasseurs"
+				]
+			}
+		},
+		{
+			"id": "valeur-mineurs",
+			"libelle": "Bravoure des mineurs",
+			"valeur": {
+				"produit": [
+					"mineurs-points",
+					"mineurs-grades"
+				]
+			}
+		},
+		{
+			"id": "valeur-forgerons",
+			"libelle": "Bravoure des forgerons",
+			"valeur": {
+				"table": {
+					"valeur": "forgerons",
+					"points": [
+						0,
+						3,
+						7,
+						12,
+						18,
+						25,
+						33,
+						42,
+						52,
+						63,
+						75,
+						88,
+						102,
+						117,
+						133,
+						150,
+						168,
+						187,
+						207,
+						228,
+						250,
+						273,
+						297,
+						322,
+						348,
+						375
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"guerriers",
+			"majorite",
+			"valeur-chasseurs",
+			"valeur-mineurs",
+			"valeur-forgerons",
+			"explorateurs",
+			"heros",
+			"pieces",
+			"gemme"
+		]
+	},
+	"source": {
+		"titre": "Règle Nidavellir, version FR02, Grrre Games",
+		"url": "https://www.grrre-games.com/wp-content/uploads/2021/10/GG003_RULES_240x240_FR02.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Jeu de base seul : les extensions Thingvellir et Idavoll ne sont pas prises en compte."
+	},
+	"remarques": [
+		"Égalité au total : la victoire est partagée.",
+		"La majorité des guerriers se compte en grades, pas en points ni en cartes. En cas d'égalité, chaque personne à égalité ajoute sa plus forte pièce.",
+		"La pièce de majorité compte deux fois : chez les guerriers et dans le total des pièces.",
+		"Avant le décompte, Ylud se place dans la colonne de votre choix : 7 points chez les guerriers, 11 chez les explorateurs, 1 chez les mineurs, et un grade dans tous les cas. Thrud quitte l'armée et vaut 13 points avec les héros neutres.",
+		"Astrid rapporte la valeur de votre plus forte pièce : ajoutez-la aux héros neutres."
+	]
+}

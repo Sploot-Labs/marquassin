@@ -1,0 +1,443 @@
+{
+	"format": 1,
+	"id": "five-tribes",
+	"version": 1,
+	"nom": "Five Tribes, Les Djinns de Naqala",
+	"motsCles": [
+		"five tribes",
+		"naqala",
+		"djinns",
+		"sultan",
+		"vizirs",
+		"days of wonder",
+		"bruno cathala"
+	],
+	"symbole": "temple",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "or",
+			"libelle": "Pièces d'or",
+			"aide": "Valeur de vos pièces : 1 point par pièce d'or",
+			"type": "nombre",
+			"min": 0,
+			"max": 288,
+			"raccourcis": [
+				1,
+				5,
+				10
+			]
+		},
+		{
+			"id": "vizirs",
+			"libelle": "Vizirs (jaunes)",
+			"unite": "un Vizir",
+			"aide": "1 point chacun, plus 10 points par adversaire qui en a strictement moins. Mettez 0 si vous n'en avez pas.",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "sages",
+			"libelle": "Sages (blancs)",
+			"unite": "un Sage",
+			"aide": "2 points chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "djinns",
+			"libelle": "Cartes Djinn",
+			"aide": "Total des points inscrits sur vos cartes Djinn",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "palmiers",
+			"libelle": "Palmiers",
+			"unite": "un palmier",
+			"aide": "Sur les tuiles que vous contrôlez : 3 points chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "palais",
+			"libelle": "Palais",
+			"unite": "un palais",
+			"aide": "Sur les tuiles que vous contrôlez : 5 points chacun",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "tuiles",
+			"libelle": "Tuiles contrôlées",
+			"aide": "Total des points inscrits sur les tuiles qui portent un de vos chameaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 200,
+			"raccourcis": [
+				4,
+				5,
+				6,
+				8,
+				10,
+				12
+			]
+		},
+		{
+			"id": "serie-1",
+			"libelle": "Première série",
+			"unite": "une carte",
+			"aide": "Nombre de cartes différentes dans votre plus grande série, sans les Fakirs. De 1 à 9 cartes : 1, 3, 7, 13, 21, 30, 40, 50 ou 60 points.",
+			"section": "Marchandises",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "serie-2",
+			"libelle": "Deuxième série",
+			"unite": "une carte",
+			"aide": "Refaites une série avec les cartes en double",
+			"section": "Marchandises",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "serie-3",
+			"libelle": "Troisième série",
+			"unite": "une carte",
+			"aide": "Puis une autre avec celles qui restent",
+			"section": "Marchandises",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "series-suivantes",
+			"libelle": "Séries suivantes",
+			"aide": "Points de vos autres séries, si vous en avez plus de trois",
+			"section": "Marchandises",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "jafaar",
+			"libelle": "Djinn Jafaar",
+			"aide": "Vos Vizirs valent 3 points au lieu de 1",
+			"section": "Djinns qui changent le décompte",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		},
+		{
+			"id": "shamhat",
+			"libelle": "Djinn Shamhat",
+			"aide": "Vos Sages valent 4 points au lieu de 2",
+			"section": "Djinns qui changent le décompte",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		},
+		{
+			"id": "haurvatat",
+			"libelle": "Djinn Haurvatat",
+			"aide": "Vos palmiers valent 5 points au lieu de 3",
+			"section": "Djinns qui changent le décompte",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-bas",
+			"libelle": "Le moins de Vizirs en face",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": {
+						"siVide": [
+							"vizirs",
+							99
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-haut",
+			"libelle": "Le plus de Vizirs en face",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": {
+						"siVide": [
+							"vizirs",
+							99
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-milieu",
+			"libelle": "Le nombre du milieu, à quatre",
+			"valeur": {
+				"difference": [
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"siVide": [
+									"vizirs",
+									99
+								]
+							}
+						}
+					},
+					{
+						"somme": [
+							"interne-bas",
+							"interne-haut"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-devances",
+			"libelle": "Adversaires qui ont moins de Vizirs",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-bas",
+								"<",
+								"vizirs"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										3
+									]
+								},
+								{
+									"compare": [
+										"interne-haut",
+										"<",
+										"vizirs"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										4
+									]
+								},
+								{
+									"compare": [
+										"interne-milieu",
+										"<",
+										"vizirs"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-vizirs",
+			"libelle": "Points des Vizirs",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"vizirs",
+							{
+								"somme": [
+									1,
+									"jafaar"
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							10,
+							"interne-devances"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-sages",
+			"libelle": "Points des Sages",
+			"valeur": {
+				"produit": [
+					"sages",
+					{
+						"somme": [
+							2,
+							"shamhat"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-palmiers",
+			"libelle": "Points des palmiers",
+			"valeur": {
+				"produit": [
+					"palmiers",
+					{
+						"somme": [
+							3,
+							"haurvatat"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-palais",
+			"libelle": "Points des palais",
+			"valeur": {
+				"produit": [
+					"palais",
+					5
+				]
+			}
+		},
+		{
+			"id": "points-marchandises",
+			"libelle": "Points des marchandises",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "serie-1",
+							"points": [
+								0,
+								1,
+								3,
+								7,
+								13,
+								21,
+								30,
+								40,
+								50,
+								60
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "serie-2",
+							"points": [
+								0,
+								1,
+								3,
+								7,
+								13,
+								21,
+								30,
+								40,
+								50,
+								60
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "serie-3",
+							"points": [
+								0,
+								1,
+								3,
+								7,
+								13,
+								21,
+								30,
+								40,
+								50,
+								60
+							]
+						}
+					},
+					"series-suivantes"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"or",
+			"points-vizirs",
+			"points-sages",
+			"djinns",
+			"points-palmiers",
+			"points-palais",
+			"tuiles",
+			"points-marchandises"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Five Tribes, Days of Wonder, version française 8421",
+		"url": "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/8421-FT-Rules-FR.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret renvoie à l'aide de jeu pour les pouvoirs des Djinns. Ceux de Jafaar, Shamhat et Haurvatat viennent d'une copie multilingue de cette aide (spellenlab.be). Le livret ne donne pas d'exemple de décompte complet."
+	},
+	"remarques": [
+		"Égalité : la victoire est partagée.",
+		"Avec le Djinn Al-Amin, deux Fakirs comptent comme une marchandise de votre choix. Ajoutez-la à vos séries avant de compter.",
+		"La feuille couvre le jeu de base, sans extension."
+	]
+}
