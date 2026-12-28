@@ -11,6 +11,6 @@
 		"resolveJsonModule": true,
 		"types": ["$app/types", "node", "vite/client"]
 	},
-	"include": ["src", "tests", "serveur", "outils", "*.ts"],
+	"include": ["src", "tests", "server", "outils", "*.ts"],
 	"exclude": ["src/service-worker"]
 }

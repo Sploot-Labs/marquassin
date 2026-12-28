@@ -3,7 +3,7 @@
  * Écrit statut, id, nom, auto et raison dans GITHUB_OUTPUT, et le message à publier dans message.md.
  */
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
-import { bloc } from '../../serveur/demandes.ts';
+import { textBlock } from '../../server/domains/game-requests/github.ts';
 import { aRelire, ranger, verifier } from './verifier.ts';
 
 const d = JSON.parse(readFileSync(process.argv[2]!, 'utf8')) as { statut?: unknown; question?: unknown; proposition?: unknown };
@@ -15,7 +15,7 @@ const rendre = (o: Record<string, string>) => {
 	}
 };
 if (d.statut === 'question' && typeof d.question === 'string') {
-	writeFileSync('message.md', `Il manque une information pour écrire la feuille :\n\n${bloc(d.question.slice(0, 600))}\n\nRépondez ici. Une personne de l'équipe relancera la préparation en remettant l'étiquette \`jeu\`.\n`);
+	writeFileSync('message.md', `Il manque une information pour écrire la feuille :\n\n${textBlock(d.question.slice(0, 600))}\n\nRépondez ici. Une personne de l'équipe relancera la préparation en remettant l'étiquette \`jeu\`.\n`);
 	rendre({ statut: 'question' });
 } else {
 	const v = d.statut === 'pret' ? verifier(d.proposition) : null;

@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { demarrer } from '../tests/e2e/aides.ts';
 
 const dossier = process.argv[2]!;
-const s = spawn('node', ['serveur/index.ts'], {
+const s = spawn('node', ['server/index.ts'], {
 	env: { ...process.env, PORT: '4175', BASE_DONNEES: ':memory:' },
 	stdio: 'inherit'
 });

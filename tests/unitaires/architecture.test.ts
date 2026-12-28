@@ -11,9 +11,20 @@ const RULES: { from: RegExp; allow: RegExp[] }[] = [
 	{ from: /^src\/lib\/stockage\//, allow: [/^src\/lib\/(stockage|moteur)\//] },
 	{ from: /^src\/lib\/etat\//, allow: [/^(?!.*\.svelte$)/] },
 	{
-		from: /^serveur\//,
-		allow: [/^serveur\//, /^src\/lib\/moteur\//, /^node:/, /^@anthropic-ai\/sdk$/, /^@simplewebauthn\/server$/]
-	}
+		from: /^server\//,
+		allow: [/^server\//, /^src\/lib\/moteur\//, /^node:/, /^@anthropic-ai\/sdk$/, /^@simplewebauthn\/server$/]
+	},
+	/* Each domain of the server only knows those below it. */
+	{ from: /^server\/shared\//, allow: [/^server\/shared\//, /^src\/lib\/moteur\//, /^node:/] },
+	{ from: /^server\/domains\/players\//, allow: [/^server\/(shared|domains\/players)\//, /^(?!server\/)/] },
+	{ from: /^server\/domains\/groups\//, allow: [/^server\/(shared|domains\/(groups|players))\//, /^(?!server\/)/] },
+	{ from: /^server\/domains\/sync\//, allow: [/^server\/(shared|domains\/(sync|groups|players))\//, /^(?!server\/)/] },
+	{ from: /^server\/domains\/accounts\//, allow: [/^server\/(shared|domains\/(accounts|groups|players|photo))\//, /^(?!server\/)/] },
+	{ from: /^server\/domains\/photo\//, allow: [/^server\/(shared|domains\/photo)\//, /^(?!server\/)/] },
+	{ from: /^server\/domains\/game-requests\//, allow: [/^server\/(shared|domains\/game-requests)\//, /^(?!server\/)/] },
+	/* One file per outside service. */
+	{ from: /^server\/(?!config\.ts|domains\/photo\/reader\.ts)/, allow: [/^(?!@anthropic-ai\/)/] },
+	{ from: /^server\/(?!domains\/accounts\/passkeys\.ts)/, allow: [/^(?!@simplewebauthn\/)/] }
 ];
 
 /** Static, dynamic, type-only and re-exporting imports, in the order of the file. */
@@ -37,7 +48,7 @@ function violations(file: string, source: string): string[] {
 }
 
 function allSources(): string[] {
-	return ['src', 'serveur'].flatMap((folder) =>
+	return ['src', 'server'].flatMap((folder) =>
 		readdirSync(join(root, folder), { recursive: true, encoding: 'utf8' })
 			.filter((f) => /\.(ts|svelte)$/.test(f))
 			.map((f) => `${folder}/${f.replaceAll('\\', '/')}`)
@@ -56,9 +67,16 @@ it.each([
 	['src/lib/moteur/x.ts', 'svelte', 'svelte'],
 	['src/lib/stockage/x.ts', '#lib/etat/api.ts', 'src/lib/etat/api.ts'],
 	['src/lib/etat/x.ts', '../composants/Jeton.svelte', 'src/lib/composants/Jeton.svelte'],
-	['serveur/x.ts', '../src/lib/etat/api.ts', 'src/lib/etat/api.ts']
+	['server/x.ts', '../src/lib/etat/api.ts', 'src/lib/etat/api.ts'],
+	['server/shared/x.ts', '../domains/groups/groups.ts', 'server/domains/groups/groups.ts'],
+	['server/domains/players/x.ts', '../groups/groups.ts', 'server/domains/groups/groups.ts'],
+	['server/domains/photo/x.ts', '../accounts/sessions.ts', 'server/domains/accounts/sessions.ts'],
+	['server/domains/accounts/x.ts', '@anthropic-ai/sdk', '@anthropic-ai/sdk']
 ])('%s may not import %s', (file, target, resolved) => {
 	expect(violations(file, `import '${target}';`)).toEqual([`${file} -> ${resolved}`]);
+});
+it.each(readdirSync(join(root, 'server/domains')))('the domain %s has its own rule', (domain) => {
+	expect(violations(`server/domains/${domain}/x.ts`, `import '../another/x.ts';`)).not.toEqual([]);
 });
 it('the code follows the rules', () => {
 	const files = allSources();

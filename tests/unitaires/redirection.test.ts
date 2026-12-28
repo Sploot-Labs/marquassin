@@ -10,7 +10,7 @@ let serveur: ChildProcess;
 beforeAll(async () => {
 	mkdirSync(join(site, 'nouvelle'));
 	writeFileSync(join(site, 'nouvelle/index.html'), 'nouvelle');
-	serveur = spawn(process.execPath, ['serveur/index.ts'], { env: { ...process.env, PORT: '4196', BASE_DONNEES: ':memory:', SITE: site } });
+	serveur = spawn(process.execPath, ['server/index.ts'], { env: { ...process.env, PORT: '4196', BASE_DONNEES: ':memory:', SITE: site } });
 	while (!(await fetch(`${adresse}/api/etat`).then((r) => r.ok, () => false))) await new Promise((r) => setTimeout(r, 100));
 }, 20_000);
 afterAll(async () => {

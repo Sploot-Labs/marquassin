@@ -10,7 +10,7 @@ import { catalogue } from '../src/lib/jeux/catalogue.ts';
 const [dossier = 'feuilles-pdf', ...choix] = process.argv.slice(2);
 mkdirSync(dossier, { recursive: true });
 const jeux = catalogue.map((j) => j.id).filter((id) => (choix.length ? choix.includes(id) : !id.startsWith('feuille-libre')));
-const serveur = spawn('node', ['serveur/index.ts'], {
+const serveur = spawn('node', ['server/index.ts'], {
 	env: { ...process.env, PORT: '4176', BASE_DONNEES: ':memory:' },
 	stdio: 'inherit'
 });

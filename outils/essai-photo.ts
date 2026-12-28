@@ -7,13 +7,13 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
-import { chargerJeux, creerLecteur } from '../serveur/photo.ts';
+import { createPhotoReader, loadPhotoGames } from '../server/domains/photo/reader.ts';
 import { champsDe } from '../src/lib/moteur/calcul.ts';
 import { aVerifier, valeurLue } from '../src/lib/moteur/photo.ts';
 import type { Valeur } from '../src/lib/moteur/types.ts';
 
 const [id, dossier] = process.argv.slice(2);
-const jeu = chargerJeux().get(id ?? '');
+const jeu = loadPhotoGames().get(id ?? '');
 if (!jeu || !dossier) throw new Error('Usage : node outils/essai-photo.ts <jeu> <dossier>, pour un jeu qui a une fiche photo.');
 const attendu = JSON.parse(readFileSync(join(dossier, 'attendu.json'), 'utf8')) as Record<string, Record<string, Valeur>>;
 const champs = champsDe(jeu.feuille, 0);
@@ -29,7 +29,7 @@ const fausses: Record<string, number> = {};
 async function essayer(photo: string, lignes: Record<string, Valeur>) {
 	const debut = performance.now();
 	let prix = 0;
-	const lire = creerLecteur(client, (u) => (prix = (u.input_tokens * PRIX.entree + u.output_tokens * PRIX.sortie) / 1e6));
+	const lire = createPhotoReader(client, (u) => (prix = (u.input_tokens * PRIX.entree + u.output_tokens * PRIX.sortie) / 1e6));
 	const sortie: string[] = [];
 	total += champs.length;
 	try {

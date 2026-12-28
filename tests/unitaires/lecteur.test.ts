@@ -1,9 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { expect, test, vi } from 'vitest';
-import { chargerJeux, creerLecteur, EchecLecture } from '../../serveur/photo.ts';
+import { loadPhotoGames, createPhotoReader, ReadingFailure } from '../../server/domains/photo/reader.ts';
 import { schemaReponse } from '../../src/lib/moteur/fiche.ts';
 
-const jeu = chargerJeux().get('pixies')!;
+const jeu = loadPhotoGames().get('pixies')!;
 const vide = { lu: true, doute: '', elements: [] };
 const lecture = { lisible: true, probleme: '', champs: { cartes: vide, spirales: vide, croix: vide, zone: vide } };
 const usage = { input_tokens: 5000, output_tokens: 800 };
@@ -14,14 +14,14 @@ function monter(reponse: unknown) {
 		return reponse;
 	});
 	const surUsage = vi.fn();
-	const lire = creerLecteur({ beta: { messages: { create } } } as unknown as Anthropic, surUsage);
+	const lire = createPhotoReader({ beta: { messages: { create } } } as unknown as Anthropic, surUsage);
 	return { create, surUsage, lire: () => lire(jeu, '/9j/AAAA') };
 }
 const reponse = (texte: string, stop_reason = 'end_turn') => ({ stop_reason, usage, content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: texte }] });
-const echec = (r: unknown) => monter(r).lire().then(() => null, (e: unknown) => e as EchecLecture);
+const echec = (r: unknown) => monter(r).lire().then(() => null, (e: unknown) => e as ReadingFailure);
 
 test('seuls les jeux qui ont une fiche se lisent', () => {
-	expect([...chargerJeux().keys()]).toEqual(['pixies']);
+	expect([...loadPhotoGames().keys()]).toEqual(['pixies']);
 });
 test('envoie la photo, la fiche et le schéma', async () => {
 	const { create, lire } = monter(reponse(JSON.stringify(lecture)));
@@ -49,16 +49,16 @@ test("rend la lecture et ce qu'elle a consommé", async () => {
 });
 test.each(['refusal', 'max_tokens', 'schema_enforcement_failed'])('refuse une fin « %s »', async (fin) => {
 	const e = await echec(reponse(JSON.stringify(lecture), fin));
-	expect(e).toBeInstanceOf(EchecLecture);
-	expect(e).toMatchObject({ motif: 'reponse', message: `fin : ${fin}` });
+	expect(e).toBeInstanceOf(ReadingFailure);
+	expect(e).toMatchObject({ reason: 'reponse', message: `fin : ${fin}` });
 });
 test('refuse un JSON coupé ou hors schéma', async () => {
-	expect(await echec(reponse('{"lisible": tr'))).toMatchObject({ motif: 'reponse' });
-	expect(await echec(reponse('{"lisible": true}'))).toMatchObject({ motif: 'reponse' });
+	expect(await echec(reponse('{"lisible": tr'))).toMatchObject({ reason: 'reponse' });
+	expect(await echec(reponse('{"lisible": true}'))).toMatchObject({ reason: 'reponse' });
 });
 test('distingue une panne du service, sans en recopier le message', async () => {
 	const e = await echec(new Anthropic.APIConnectionError({ message: 'secret' }));
-	expect(e).toBeInstanceOf(EchecLecture);
-	expect(e).toMatchObject({ motif: 'service' });
+	expect(e).toBeInstanceOf(ReadingFailure);
+	expect(e).toMatchObject({ reason: 'service' });
 	expect(e!.message).not.toContain('secret');
 });

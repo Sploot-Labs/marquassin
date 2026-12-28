@@ -14,7 +14,7 @@ test("une mise à jour n'interrompt pas la partie", async ({ browser }, info) =>
 	const dossier = await mkdtemp(join(tmpdir(), 'marquassin-'));
 	await cp('build', dossier, { recursive: true });
 	const port = Number(process.env.PORT_E2E ?? 4174) + 100 + info.parallelIndex;
-	const serveur = spawn('node', ['serveur/index.ts'], {
+	const serveur = spawn('node', ['server/index.ts'], {
 		env: { ...process.env, PORT: String(port), SITE: dossier, BASE_DONNEES: ':memory:' }
 	});
 	try {

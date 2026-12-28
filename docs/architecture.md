@@ -15,12 +15,12 @@ flowchart TB
   end
   subgraph serveur["Serveur Node, facultatif"]
     site["Site construit<br/>build"]
-    api["API de comptes<br/>serveur/api.ts"]
-    base["Base SQLite<br/>serveur/base.ts"]
+    api["API de comptes<br/>server/api.ts"]
+    base["Base SQLite<br/>server/shared/database.ts"]
   end
-  anthropic["Anthropic, lecture des photos<br/>serveur/photo.ts"]
-  github["GitHub, demandes de jeux<br/>serveur/demandes.ts"]
-  brevo["Brevo, codes par e-mail<br/>serveur/courriel.ts"]
+  anthropic["Anthropic, lecture des photos<br/>server/domains/photo/reader.ts"]
+  github["GitHub, demandes de jeux<br/>server/domains/game-requests/github.ts"]
+  brevo["Brevo, codes par e-mail<br/>server/domains/accounts/mailer.ts"]
   ecrans --> etat
   etat --> moteur
   etat <--> stockage
@@ -46,7 +46,9 @@ Le service worker met tout le site en cache à la première visite. Une nouvelle
 
 ## Sur le serveur
 
-Le dossier `serveur` tient en un seul processus Node, sans framework web. Il sert le site et répond sous `/api/`. Les données sont dans SQLite, par le module intégré à Node. La base se met à niveau seule au démarrage.
+Le dossier `server` tient en un seul processus Node, sans framework web. Il sert le site et répond sous `/api/`. Les données sont dans SQLite, par le module intégré à Node. La base se met à niveau seule au démarrage.
+
+Le code est rangé par domaine dans `server/domains` : `accounts` (comptes et façons d'entrer), `groups`, `sync`, `players` (joueurs reliés entre comptes), `photo` et `game-requests`. Chaque domaine apporte ses routes, et `server/api.ts` les assemble. Ce qui sert à tous est dans `server/shared`, les réglages dans `server/config.ts`. Un domaine ne connaît que ceux dont il dépend : `tests/unitaires/architecture.test.ts` le vérifie. Une étape publiée de la base ne se modifie jamais, on en ajoute une.
 
 Anthropic, GitHub et Brevo sont facultatifs et éteints par défaut. Rien ne part vers eux sans la clé ou le jeton correspondant.
 
@@ -79,6 +81,6 @@ Deux copies d'une partie se réunissent case par case, et la saisie la plus réc
 
 ## Les comptes
 
-Un compte s'ouvre sans mot de passe : avec un code à 6 chiffres reçu par e-mail si Brevo est réglé, ou avec une clé d'accès (WebAuthn). Un code de secours à usage unique les remplace en cas de perte. Deux comptes peuvent aussi relier leurs joueurs, voir `serveur/liens.ts`. La session dure 180 jours, dans un cookie illisible par JavaScript.
+Un compte s'ouvre sans mot de passe : avec un code à 6 chiffres reçu par e-mail si Brevo est réglé, ou avec une clé d'accès (WebAuthn). Un code de secours à usage unique les remplace en cas de perte. Deux comptes peuvent aussi relier leurs joueurs, voir `server/domains/players`. La session dure 180 jours, dans un cookie illisible par JavaScript.
 
 Toute écriture dont l'en-tête `Origin` diffère de `ORIGINE` est refusée.

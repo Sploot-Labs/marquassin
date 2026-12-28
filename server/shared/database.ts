@@ -1,8 +1,8 @@
 import { renameSync, rmSync } from 'node:fs';
 import { backup, DatabaseSync } from 'node:sqlite';
 
-/** Une étape par version. Ne jamais modifier une étape publiée. */
-export const ETAPES = [
+/** One step per version. Never change a published step. */
+export const STEPS = [
 	`
 	CREATE TABLE comptes (id TEXT PRIMARY KEY, nom TEXT NOT NULL, cree_le INTEGER NOT NULL) STRICT;
 	CREATE TABLE cles (
@@ -51,20 +51,20 @@ export const ETAPES = [
 		PRIMARY KEY (portee, type, id)
 	) STRICT;
 	`,
-	/* Photos envoyées par jour et par compte, pour tenir la limite après un redémarrage. */
+	/* Photos sent per day and per account, so that the limit survives a restart. */
 	`
 	CREATE TABLE photos (
 		compte TEXT NOT NULL REFERENCES comptes ON DELETE CASCADE,
 		jour TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (compte, jour)
 	) STRICT;
 	`,
-	/* Jeux demandés : une demande par nom, et la limite du jour tient après un redémarrage. */
+	/* Requested games: one request per name, and the daily limit survives a restart. */
 	`
 	CREATE TABLE demandes (
 		cle TEXT PRIMARY KEY, le INTEGER NOT NULL, lien TEXT NOT NULL
 	) STRICT;
 	`,
-	/* Entrer avec son e-mail. `preuves` : une adresse prouvée, en attente d'un nom ou d'un compte. */
+	/* Signing in by e-mail. `preuves`: a proven address, waiting for a name or an account. */
 	`
 	CREATE TABLE adresses (
 		compte TEXT PRIMARY KEY REFERENCES comptes ON DELETE CASCADE,
@@ -78,9 +78,9 @@ export const ETAPES = [
 	CREATE TABLE compteurs (cle TEXT PRIMARY KEY, n INTEGER NOT NULL, fin INTEGER NOT NULL) STRICT;
 	`,
 	/*
-	 * Joueurs reliés entre comptes. Une fiche dit quelle personne désigne un joueur d'une liste.
-	 * `presences` : qui figure dans chaque partie d'un compte. `vues` : les parties d'autrui que voit un compte.
-	 * `souvenirs` : après une séparation, qui était qui sur les feuilles déjà reçues.
+	 * Players linked between accounts. A card (`fiches`) says which person a player of a list stands for.
+	 * `presences`: who plays in each match of an account. `vues`: the matches of others an account sees.
+	 * `souvenirs`: after a separation, who was who on the matches already received.
 	 */
 	`
 	CREATE TABLE identifiants (
@@ -126,7 +126,7 @@ export const ETAPES = [
 		PRIMARY KEY (compte, joueur)
 	) STRICT;
 	`,
-	/* Un joueur de groupe désigne aussi une personne : une fiche appartient à un compte ou à un groupe. */
+	/* A player of a group stands for a person too: a card belongs to an account or to a group. */
 	`
 	CREATE TABLE fiches_6 (
 		joueur TEXT PRIMARY KEY, compte TEXT REFERENCES comptes ON DELETE CASCADE,
@@ -146,35 +146,35 @@ export const ETAPES = [
 	`
 ];
 
-export function ouvrirBase(chemin: string): DatabaseSync {
-	const base = new DatabaseSync(chemin);
-	base.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
-	const version = (base.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
-	if (version > ETAPES.length) throw new Error('Base créée par une version plus récente du serveur.');
-	for (let v = version; v < ETAPES.length; v++)
-		transaction(base, () => {
-			base.exec(ETAPES[v]!);
-			base.exec(`PRAGMA user_version = ${v + 1}`);
+export function openDatabase(path: string): DatabaseSync {
+	const db = new DatabaseSync(path);
+	db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
+	const version = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
+	if (version > STEPS.length) throw new Error('Base créée par une version plus récente du serveur.');
+	for (let v = version; v < STEPS.length; v++)
+		transaction(db, () => {
+			db.exec(STEPS[v]!);
+			db.exec(`PRAGMA user_version = ${v + 1}`);
 		});
-	return base;
+	return db;
 }
 
-/** Copie cohérente pendant que le serveur tourne. Le fichier final est toujours une base complète. */
-export async function copierBase(base: DatabaseSync, destination: string): Promise<void> {
-	const encours = `${destination}.encours`;
-	rmSync(encours, { force: true });
-	await backup(base, encours);
-	renameSync(encours, destination);
+/** Consistent copy while the server runs. The final file is always a complete database. */
+export async function backupDatabase(db: DatabaseSync, destination: string): Promise<void> {
+	const partial = `${destination}.encours`;
+	rmSync(partial, { force: true });
+	await backup(db, partial);
+	renameSync(partial, destination);
 }
 
-export function transaction<T>(base: DatabaseSync, f: () => T): T {
-	base.exec('BEGIN IMMEDIATE');
+export function transaction<T>(db: DatabaseSync, f: () => T): T {
+	db.exec('BEGIN IMMEDIATE');
 	try {
-		const r = f();
-		base.exec('COMMIT');
-		return r;
+		const result = f();
+		db.exec('COMMIT');
+		return result;
 	} catch (e) {
-		base.exec('ROLLBACK');
+		db.exec('ROLLBACK');
 		throw e;
 	}
 }

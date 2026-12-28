@@ -4,8 +4,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { creerApi } from '../../serveur/api.ts';
-import { ETAPES, ouvrirBase } from '../../serveur/base.ts';
+import { createApi } from '../../server/api.ts';
+import { STEPS, openDatabase } from '../../server/shared/database.ts';
 import { creerPartie, saisir, terminer } from '../../src/lib/moteur/partie.ts';
 import type { Joueur, Partage, Partie } from '../../src/lib/moteur/types.ts';
 import { partie as modele } from './aides.ts';
@@ -14,13 +14,13 @@ const ORIGINE = 'https://scores.test';
 const id = (n: number) => n.toString(16).padStart(32, '0');
 const [JULIEN, LEA, PAUL, MAMAN, EVE] = [1, 2, 3, 4, 5];
 let base: DatabaseSync;
-let api: ReturnType<typeof creerApi>;
+let api: ReturnType<typeof createApi>;
 let t: number;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Libre = any;
 async function appel(n: number, methode: string, chemin: string, corps?: unknown) {
-	const r = await api({ methode, chemin, corps, session: `s${n}`, origine: ORIGINE, ip: String(n) });
-	return { statut: r.statut, corps: r.corps as Libre };
+	const r = await api({ method: methode, path: chemin, body: corps, session: `s${n}`, origin: ORIGINE, ip: String(n) });
+	return { statut: r.status, corps: r.body as Libre };
 }
 const synchro = async (n: number, documents: unknown[] = [], depuis = {}) => (await appel(n, 'POST', '/synchro', { documents, depuis, retraits: [] })).corps;
 const compte = (n: number): Partage => ({ type: 'compte', id: id(n) });
@@ -58,9 +58,9 @@ async function famille() {
 	return r.corps;
 }
 beforeEach(() => {
-	base = ouvrirBase(':memory:');
+	base = openDatabase(':memory:');
 	t = Date.now();
-	api = creerApi(base, { origine: ORIGINE }, () => t);
+	api = createApi(base, { origin: ORIGINE }, () => t);
 	for (const [n, nom] of [[JULIEN, 'Julien'], [LEA, 'Léa'], [PAUL, 'Paul'], [MAMAN, 'Maman'], [EVE, 'Ève']] as const) {
 		base.prepare('INSERT INTO comptes VALUES (?, ?, 1)').run(id(n), nom);
 		base.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update(`s${n}`).digest('hex'), id(n), t + 1e12);
@@ -292,12 +292,12 @@ it("la mise à jour d'une base en service retrouve qui a joué", async () => {
 	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
 	const chemin = join(dossier, 'a.db');
 	const avant = new DatabaseSync(chemin);
-	for (const e of ETAPES.slice(0, 3)) avant.exec(e);
+	for (const e of STEPS.slice(0, 3)) avant.exec(e);
 	avant.exec(`PRAGMA user_version = 3; INSERT INTO comptes VALUES ('${id(1)}', 'Ana', 1)`);
 	const p = jouee(1, { 'a-Ana': 1, 'a-Bob': 2 });
 	avant.prepare("INSERT INTO documents VALUES ('partie', ?, ?, ?, ?, 0, 1)").run(p.id, `compte:${id(1)}`, id(1), JSON.stringify(p));
 	avant.close();
-	const apres = ouvrirBase(chemin);
+	const apres = openDatabase(chemin);
 	expect(apres.prepare('SELECT joueur FROM presences ORDER BY joueur').all().map((x) => x.joueur)).toEqual(['a-Ana', 'a-Bob']);
 	apres.close();
 	rmSync(dossier, { recursive: true });
@@ -396,13 +396,13 @@ it("la base de la version 0.6 garde ses liens, et compte les parties de groupe",
 	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
 	const chemin = join(dossier, 'a.db');
 	const avant = new DatabaseSync(chemin);
-	for (const e of ETAPES.slice(0, 5)) avant.exec(e);
+	for (const e of STEPS.slice(0, 5)) avant.exec(e);
 	const p = { ...jouee(1, { 'g-Ana': 1, 'g-Bob': 2 }), partage: { type: 'groupe', id: id(9) } };
 	avant.exec(`PRAGMA user_version = 5; INSERT INTO comptes VALUES ('${id(1)}', 'Ana', 1); INSERT INTO groupes VALUES ('${id(9)}', 'G', 1);
 		INSERT INTO personnes VALUES ('p', '${id(1)}'); INSERT INTO fiches VALUES ('a-Ana', '${id(1)}', 'p')`);
 	avant.prepare("INSERT INTO documents VALUES ('partie', ?, ?, ?, ?, 0, 1)").run(p.id, `groupe:${id(9)}`, id(1), JSON.stringify(p));
 	avant.close();
-	const apres = ouvrirBase(chemin);
+	const apres = openDatabase(chemin);
 	expect(apres.prepare('SELECT * FROM fiches').all().map((x) => ({ ...x }))).toEqual([{ joueur: 'a-Ana', compte: id(1), groupe: null, personne: 'p' }]);
 	expect(apres.prepare('SELECT count(*) AS n FROM presences WHERE auteur = ?').get(`groupe:${id(9)}`)).toEqual({ n: 2 });
 	apres.close();

@@ -5,7 +5,7 @@ import { demarrer } from '../tests/e2e/aides.ts';
 
 const dossier = process.argv[2]!;
 const port = 4177;
-const s = spawn('node', ['serveur/index.ts'], { env: { ...process.env, PORT: String(port), BASE_DONNEES: ':memory:' }, stdio: 'ignore' });
+const s = spawn('node', ['server/index.ts'], { env: { ...process.env, PORT: String(port), BASE_DONNEES: ':memory:' }, stdio: 'ignore' });
 const limite = setTimeout(() => (s.kill(), process.exit(1)), 55_000);
 await new Promise((r) => setTimeout(r, 1000));
 const nav = await chromium.launch();

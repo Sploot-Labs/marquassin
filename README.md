@@ -164,7 +164,7 @@ Le dossier `build` peut aussi être déposé seul sur un hébergement statique. 
 
 [docs/architecture.md](./docs/architecture.md) décrit les composants et leurs échanges, [docs/integration.md](./docs/integration.md) explique comment héberger ou réutiliser Marquassin.
 
-`src/lib/moteur` contient des fonctions pures : calcul, partie, fusion, migrations, statistiques. `src/lib/stockage` est la seule partie qui connaît IndexedDB. `src/lib/etat` relie le tout à l'écran et à la synchronisation. `serveur` réutilise le moteur pour valider, fusionner et classer.
+`src/lib/moteur` contient des fonctions pures : calcul, partie, fusion, migrations, statistiques. `src/lib/stockage` est la seule partie qui connaît IndexedDB. `src/lib/etat` relie le tout à l'écran et à la synchronisation. `server` réutilise le moteur pour valider, fusionner et classer.
 
 Quelques choix à connaître. Chaque case porte sa date : quand deux appareils ont marqué hors ligne, les cases se réunissent, et la dernière saisie l'emporte si c'est la même. L'autre valeur reste dans le journal de la partie. Une nouvelle version du site attend que l'on quitte la partie. Un fichier importé est limité à 20 Mo, validé champ par champ et affiché comme du texte.
 
