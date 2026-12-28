@@ -3,7 +3,7 @@ import { fieldsOf, hasFinalRound, roundName } from '#lib/domains/games/model/fie
 import type { Round, Sheet, Value } from '#lib/domains/games/model/sheet.ts';
 import type { Share } from '#lib/shared/model/document.ts';
 import { newId } from '#lib/shared/model/id.ts';
-import { type Change, type LogEntry, type Match, MATCH_FORMAT, type Participant, type Property } from './match.ts';
+import { type Change, type LogEntry, type Match, MATCH_FORMAT, type Participant, type Position, type Property } from './match.ts';
 import { entryKey } from './scoring.ts';
 
 export const MAX_LOG = 300;
@@ -298,11 +298,6 @@ export function lastTable(matches: Match[], known: string[], places: { min: numb
 	return [];
 }
 
-/** Steps of entry, in the order of the table. */
-export function stepsOf(match: Match): Round[] {
-	const rounds: Round[] = Array.from({ length: match.manches }, (_, i) => i);
-	return hasFinalRound(match.feuille) ? [...rounds, 'F'] : rounds;
-}
 export type NextStep =
 	| { type: 'aller'; participant: string; round: Round }
 	| { type: 'nouvelle-manche'; participant: string }
@@ -340,4 +335,39 @@ export function renamePlayers(p: Match, alias: Record<string, string>, names: Re
 			return { ...x, joueurs: players, nom: single ? players[0]!.nom : x.nom };
 		})
 	};
+}
+
+/** The rounds shown as tabs. With a known number of rounds, all have theirs, even those to come. */
+export function allRounds(match: Match): Round[] {
+	const count = Math.max(match.manches, match.feuille.manches ?? 0);
+	const rounds: Round[] = Array.from({ length: count }, (_, i) => i);
+	return hasFinalRound(match.feuille) ? [...rounds, 'F'] : rounds;
+}
+
+/** Moving on the screen is neither an action to undo nor a change to date. */
+export function moveTo(match: Match, position: Partial<Position>): Match {
+	return { ...match, position: { ...match.position, ...position } };
+}
+
+/** Adds the missing rounds up to this one, without going there. */
+export function openRound(match: Match, round: Round): Match {
+	let next = match;
+	while (round !== 'F' && round >= next.manches && canAddRound(next)) next = addRound(next);
+	return next;
+}
+
+export function addAndOpenRound(match: Match, participant = match.position.participant): Match {
+	const next = addRound(match);
+	return moveTo(next, { participant, manche: next.manches - 1 });
+}
+
+/** Goes to the cell that was just undone or redone, otherwise the change would go unnoticed. */
+export function showChange(match: Match, action: LogEntry): Match {
+	const cell = action.changements.find((x) => x.c.startsWith('s:'))?.c.slice(2).split('|');
+	if (cell) {
+		const round: Round = cell[0] === 'F' ? 'F' : Number(cell[0]);
+		if (round === 'F' || round < match.manches) return moveTo(match, { participant: cell[1]!, manche: round });
+	}
+	const { manche: current } = match.position;
+	return typeof current === 'number' && current >= match.manches ? moveTo(match, { manche: match.manches - 1 }) : match;
 }

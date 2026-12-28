@@ -3,17 +3,22 @@ import { avec, jeu, partie } from './aides.ts';
 import type { Match } from '../../src/lib/domains/match/model/match.ts';
 import { mergeMatch } from '../../src/lib/domains/match/model/merge.ts';
 import {
+	addAndOpenRound,
 	addRound,
+	allRounds,
 	changeNote,
 	changeParticipants,
 	changeShare,
 	enterValue,
 	finishMatch,
+	moveTo,
+	openRound,
 	putFirst,
 	redo,
 	removeRound,
 	reopenMatch,
 	replayMatch,
+	showChange,
 	undo
 } from '../../src/lib/domains/match/model/play.ts';
 import { parseMatch } from '../../src/lib/domains/match/model/schema.ts';
@@ -225,6 +230,39 @@ describe('statistiques', () => {
 			{ groupe: 'g1', place: 100, jeux: 1, rang: 1 },
 			{ groupe: 'g2', place: 0, jeux: 1, rang: 2 }
 		]);
+	});
+});
+
+describe('rounds on screen', () => {
+	const libre = () => partie('feuille-libre', 'A', 'B');
+	it('shows every tab of a game with a known number of rounds, and the end', () => {
+		expect(allRounds(partie('7-wonders', 'A', 'B', 'C'))).toEqual([0]);
+		expect(allRounds(partie('pixies', 'A', 'B'))).toEqual([0, 1, 2]);
+		expect(allRounds(addRound(libre()))).toEqual([0, 1]);
+		expect(allRounds(partie('arcs', 'A', 'B')).at(-1)).toBe('F');
+	});
+	it('opens the rounds up to the one touched, never beyond the last', () => {
+		const p = openRound(partie('pixies', 'A', 'B'), 2);
+		expect(p.manches).toBe(3);
+		expect(openRound(p, 9).manches).toBe(3);
+		expect(openRound(p, 'F')).toBe(p);
+		expect(p.position.manche).toBe(0);
+	});
+	it('adds a round and goes there, for the same player or another', () => {
+		expect(addAndOpenRound(libre()).position).toEqual({ vue: 'saisie', participant: 'A', manche: 1 });
+		expect(addAndOpenRound(libre(), 'B').position).toEqual({ vue: 'saisie', participant: 'B', manche: 1 });
+	});
+	it('shows the cell that was undone', () => {
+		const p = moveTo(avec(openRound(libre(), 1), [1, 'B', 'points', 5]), { manche: 0 });
+		expect(showChange(undo(p), p.journal.at(-1)!).position).toMatchObject({ participant: 'B', manche: 1 });
+	});
+	it('leaves a round that no longer exists', () => {
+		const p = addAndOpenRound(libre());
+		expect(showChange(undo(p), p.journal.at(-1)!).position).toMatchObject({ participant: 'A', manche: 0 });
+	});
+	it('goes to the end of the match when its cell was undone', () => {
+		const action = { id: 'x', t: 1, libelle: '', changements: [{ c: 's:F|B|points', avant: null, apres: 1 }] };
+		expect(showChange(libre(), action).position).toMatchObject({ participant: 'B', manche: 'F' });
 	});
 });
 

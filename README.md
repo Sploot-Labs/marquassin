@@ -162,7 +162,7 @@ Le dossier `build` peut aussi être déposé seul sur un hébergement statique. 
 
 ## Organisation
 
-[docs/architecture.md](./docs/architecture.md) décrit les composants et leurs échanges, [docs/integration.md](./docs/integration.md) explique comment héberger ou réutiliser Marquassin.
+[docs/architecture.md](./docs/architecture.md) décrit les composants et leurs échanges, [docs/integration.md](./docs/integration.md) explique comment héberger ou réutiliser Marquassin. Le reste de la documentation technique (plan de développement, exigences, plan de test, données, API, sécurité, décisions) part de [docs/README.md](./docs/README.md).
 
 Le code du site est rangé par domaine dans `src/lib/domains` (jeux, parties, joueurs, statistiques, tirage, impression, comptes, groupes), et ce qui sert à tous est dans `src/lib/shared`. Dans chaque domaine, `model` contient des fonctions pures, que `server` réutilise pour valider, fusionner et classer. `src/lib/shared/storage` est la seule partie qui connaît IndexedDB.
 

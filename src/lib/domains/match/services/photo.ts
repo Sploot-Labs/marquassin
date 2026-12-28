@@ -1,3 +1,4 @@
+import { callApi } from '#lib/shared/api.ts';
 import type { PhotoSheet } from '../model/photo-reading.ts';
 
 /** Beyond this, the model shrinks the image itself: sending it would take longer for nothing. */
@@ -35,3 +36,13 @@ export async function prepareImage(file: Blob): Promise<string> {
 		throw new Error("Cette image ne s'ouvre pas ici. Essayez une photo au format JPEG.", { cause: e });
 	}
 }
+
+/**
+ * Games this account can read from a photo, with the version of their sheet. Without a network
+ * or an answer, there is none: entering by hand is enough.
+ */
+export const loadPhotoGames = (): Promise<Record<string, number>> =>
+	callApi<{ photos?: Record<string, number> | null }>('GET', '/moi').then(
+		(d) => d.photos ?? {},
+		() => ({})
+	);
