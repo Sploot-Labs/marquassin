@@ -1,0 +1,336 @@
+{
+	"format": 1,
+	"id": "naishi",
+	"version": 1,
+	"nom": "Naishi",
+	"motsCles": [
+		"duel",
+		"japon",
+		"cour impériale",
+		"shogun",
+		"territoire",
+		"ninja",
+		"ronin",
+		"torii",
+		"merle éditions",
+		"mathieu bieri",
+		"alex fortineau",
+		"marine losekoot"
+	],
+	"symbole": "temple",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 2
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Couleurs différentes",
+			"valeur": "interne-couleurs",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "montagnes",
+			"libelle": "Montagnes",
+			"unite": "une montagne",
+			"aide": "Nombre de montagnes du territoire. Une seule : 5 points. Deux ou plus : 5 points perdus",
+			"section": "Montagnes",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "naishi",
+			"libelle": "Naishi",
+			"aide": "Seule la colonne centrale compte : 12 points dans la Ligne, 8 points dans la Main",
+			"section": "Personnages",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucune au centre"
+				},
+				{
+					"valeur": 8,
+					"libelle": "Main"
+				},
+				{
+					"valeur": 12,
+					"libelle": "Ligne"
+				},
+				{
+					"valeur": 20,
+					"libelle": "Main et Ligne"
+				}
+			]
+		},
+		{
+			"id": "conseillers",
+			"libelle": "Points des conseillers",
+			"aide": "Pour chacun : 2 points en position 1 ou 5, 4 points en 2 ou 4, 3 points au centre, plus 4 points par naishi adjacente",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "fortins",
+			"libelle": "Fortins sur les bords",
+			"unite": "un fortin",
+			"aide": "Fortins des colonnes de gauche et de droite seulement, 4 au plus : 6 points chacun",
+			"section": "Provinces",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "sentinelles",
+			"libelle": "Points des sentinelles",
+			"aide": "Pour chacune : 3 points si aucune autre sentinelle n'est adjacente, plus 4 points par fortin adjacent",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "torii",
+			"libelle": "Torii",
+			"unite": "un torii",
+			"aide": "Nombre de torii du territoire. Un seul : 5 points perdus. Deux : rien. Trois ou plus : 30 points",
+			"section": "Provinces",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "moines",
+			"libelle": "Points des moines",
+			"aide": "Pour chacun : 5 points s'il est dans la Main, plus 2 points par torii adjacent",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "rizieres",
+			"libelle": "Rizières",
+			"aide": "Chaque groupe de rizières adjacentes : 10 points pour 2 cartes, 20 pour 3, 30 pour 4 ou plus",
+			"section": "Provinces",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucun groupe"
+				},
+				{
+					"valeur": 10,
+					"libelle": "2 cartes"
+				},
+				{
+					"valeur": 20,
+					"libelle": "3 cartes, ou 2 et 2"
+				},
+				{
+					"valeur": 30,
+					"libelle": "4 et plus, ou 3 et 2"
+				}
+			]
+		},
+		{
+			"id": "etendards",
+			"libelle": "Étendards dans la Ligne",
+			"unite": "un étendard",
+			"aide": "Étendards de la Ligne seulement. Un : 3 points. Deux : 8 points",
+			"section": "Provinces",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "cavaliers",
+			"libelle": "Points des cavaliers",
+			"aide": "Pour chaque cavalier de la Main : 3 points, plus 10 points si un étendard occupe la même position dans la Ligne",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "ronins",
+			"libelle": "Ronins",
+			"unite": "un ronin",
+			"aide": "Nombre de ronins, ninjas qui les copient compris",
+			"section": "Personnages",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "types",
+			"libelle": "Types de cartes différents",
+			"unite": "un type",
+			"aide": "Personnages et provinces, sans les montagnes ni les ninjas. Chaque ronin vaut 8 points pour 8 types, 15 pour 9, 45 pour 10. Sert aussi en cas d'égalité",
+			"section": "Diversité",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-montagnes",
+			"libelle": "Points des montagnes",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							"montagnes",
+							2
+						]
+					},
+					"points": [
+						0,
+						5,
+						-5
+					]
+				}
+			}
+		},
+		{
+			"id": "points-fortins",
+			"libelle": "Points des fortins",
+			"valeur": {
+				"produit": [
+					6,
+					"fortins"
+				]
+			}
+		},
+		{
+			"id": "points-torii",
+			"libelle": "Points des torii",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							"torii",
+							3
+						]
+					},
+					"points": [
+						0,
+						-5,
+						0,
+						30
+					]
+				}
+			}
+		},
+		{
+			"id": "points-etendards",
+			"libelle": "Points des étendards",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							"etendards",
+							2
+						]
+					},
+					"points": [
+						0,
+						3,
+						8
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ronins",
+			"libelle": "Points des ronins",
+			"valeur": {
+				"produit": [
+					"ronins",
+					{
+						"si": {
+							"compare": [
+								"types",
+								">=",
+								10
+							]
+						},
+						"alors": 45,
+						"sinon": {
+							"si": {
+								"compare": [
+									"types",
+									"=",
+									9
+								]
+							},
+							"alors": 15,
+							"sinon": {
+								"si": {
+									"compare": [
+										"types",
+										"=",
+										8
+									]
+								},
+								"alors": 8,
+								"sinon": 0
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-couleurs",
+			"libelle": "Couleurs différentes",
+			"valeur": {
+				"somme": [
+					"types",
+					{
+						"min": [
+							"montagnes",
+							1
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-montagnes",
+			"naishi",
+			"conseillers",
+			"points-fortins",
+			"sentinelles",
+			"points-torii",
+			"moines",
+			"rizieres",
+			"points-etendards",
+			"cavaliers",
+			"points-ronins"
+		]
+	},
+	"source": {
+		"titre": "Livret Naishi, Merle Éditions, français, 12 pages",
+		"url": "https://www.merle-editions.fr/download/naishi-regles-fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et départage page 10, cartes pages 11 et 12. L'ordre des lignes suit le bloc de score de l'éditeur. Le maximum de 100 points des conseillers, sentinelles, moines et cavaliers est choisi large. Pour l'égalité, la feuille compte le blanc des montagnes comme une couleur : le livret le nomme ainsi, sans autre précision."
+	},
+	"remarques": [
+		"Égalité : le plus grand nombre de couleurs différentes l'emporte. Si l'égalité persiste, le livret propose de rejouer.",
+		"Avant de compter, placez les 5 cartes de la Main sous celles de la Ligne, dans le même ordre. Deux cartes sont adjacentes par un côté, jamais en diagonale.",
+		"Ninja : il copie un personnage de votre territoire. Comptez-le avec les cartes qu'il copie, à la place qu'il occupe. Il n'ajoute aucun type de carte.",
+		"L'extension Légendes et voyageurs n'est pas prise en compte."
+	]
+}

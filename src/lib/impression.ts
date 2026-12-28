@@ -1,5 +1,5 @@
 /** Mise en page d'une feuille vierge qui se range dans la boîte du jeu. Toutes les longueurs sont en millimètres. */
-import { aUneFinale, champsDe } from './moteur/calcul.ts';
+import { aUneFinale, calculVisible, champsDe } from './moteur/calcul.ts';
 import { nomManche } from './moteur/partie.ts';
 import type { Calcul, Feuille } from './moteur/types.ts';
 
@@ -62,7 +62,7 @@ function calculsUtiles(f: Feuille): Calcul[] {
 	return (f.calculs ?? []).filter((c) => {
 		const utile = cite(c.valeur);
 		if (utile) connus.add(c.id);
-		return utile;
+		return utile && calculVisible(c);
 	});
 }
 

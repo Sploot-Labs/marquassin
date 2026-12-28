@@ -1,0 +1,118 @@
+[
+	{
+		"nom": "exemple du livret, Simon",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 12,
+					"combos": 30,
+					"generaux": 2,
+					"financiers": 6,
+					"bonus-financiers": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 62
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cartes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 10,
+					"generaux": 5,
+					"financiers": 0,
+					"cartes": 12
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 10,
+					"combos": 15,
+					"generaux": 5,
+					"bonus-generaux": 1,
+					"financiers": 0,
+					"cartes": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même nombre de cartes, départage aux Personnages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 0,
+					"generaux": 2,
+					"financiers": 3,
+					"cartes": 10
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 22,
+					"combos": 0,
+					"generaux": 1,
+					"financiers": 2,
+					"cartes": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 25
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 0,
+					"generaux": 2,
+					"financiers": 3,
+					"cartes": 10
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 10,
+					"combos": 10,
+					"generaux": 4,
+					"financiers": 1,
+					"cartes": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 25
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

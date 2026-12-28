@@ -1,0 +1,238 @@
+[
+	{
+		"nom": "livret, page 20 : trois personnes à égalité en tête de la somme des dés, à quatre (dés inventés, le reste vide)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"des-couleur": 9,
+					"des-blancs": 3
+				}
+			},
+			"B": {
+				"0": {
+					"des-couleur": 8,
+					"des-blancs": 2
+				}
+			},
+			"C": {
+				"0": {
+					"des-couleur": 10,
+					"des-blancs": 4
+				}
+			},
+			"D": {
+				"0": {
+					"des-couleur": 6,
+					"des-blancs": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 4,
+			"C": 4,
+			"D": 0
+		},
+		"gagnants": [
+			"A",
+			"B",
+			"C"
+		]
+	},
+	{
+		"nom": "livret, page 20 : égalité de la somme des dés à deux (nombres de dés inventés, le reste laissé vide)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"des-couleur": 9,
+					"des-blancs": 3
+				}
+			},
+			"B": {
+				"0": {
+					"des-couleur": 8,
+					"des-blancs": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 1,
+			"B": 1
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : une partie complète à trois, avec un malus de dés blancs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"des-couleur": 9,
+					"des-blancs": 2,
+					"traducteurs": 8,
+					"guilde-violette": true,
+					"calife-haut": 2,
+					"calife-milieu": 1,
+					"piste-violette": 7,
+					"piste-rouge": 3,
+					"piste-orange": 0,
+					"piste-jaune": 5,
+					"piste-verte": 2,
+					"piste-bleue": 4,
+					"parchemins": 11,
+					"or": 3,
+					"argent": 5,
+					"employes": 2,
+					"ouvriers": 1
+				}
+			},
+			"B": {
+				"0": {
+					"des-couleur": 7,
+					"des-blancs": 6,
+					"traducteurs": 12,
+					"guilde-verte": true,
+					"calife-haut": 1,
+					"calife-milieu": 2,
+					"piste-violette": 6,
+					"piste-rouge": 1,
+					"piste-orange": 1,
+					"piste-jaune": 3,
+					"piste-verte": 0,
+					"piste-bleue": 4,
+					"parchemins": 9,
+					"or": 1,
+					"argent": 2,
+					"employes": 1,
+					"ouvriers": 3
+				}
+			},
+			"C": {
+				"0": {
+					"des-couleur": 8,
+					"des-blancs": 3,
+					"traducteurs": 6,
+					"guilde-orange": true,
+					"calife-haut": 0,
+					"calife-milieu": 1,
+					"piste-violette": 2,
+					"piste-rouge": 5,
+					"piste-orange": 6,
+					"piste-jaune": 0,
+					"piste-verte": 7,
+					"piste-bleue": 1,
+					"parchemins": 14,
+					"or": 0,
+					"argent": 7,
+					"employes": 3,
+					"ouvriers": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 37,
+			"C": 40
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : quatre joueurs, égalité au milieu de la somme des dés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"des-couleur": 4,
+					"des-blancs": 2
+				}
+			},
+			"B": {
+				"0": {
+					"des-couleur": 7,
+					"des-blancs": 2
+				}
+			},
+			"C": {
+				"0": {
+					"des-couleur": 8,
+					"des-blancs": 3
+				}
+			},
+			"D": {
+				"0": {
+					"des-couleur": 9,
+					"des-blancs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 3,
+			"C": 3,
+			"D": 6
+		},
+		"gagnants": [
+			"D"
+		]
+	},
+	{
+		"nom": "inventé : seuil des dés blancs, puis égalité départagée par les ouvriers",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"des-couleur": 6,
+					"des-blancs": 5,
+					"traducteurs": 5,
+					"calife-haut": 0,
+					"calife-milieu": 0,
+					"piste-violette": 0,
+					"piste-rouge": 0,
+					"piste-orange": 0,
+					"piste-jaune": 0,
+					"piste-verte": 0,
+					"piste-bleue": 0,
+					"parchemins": 0,
+					"or": 0,
+					"argent": 3,
+					"employes": 2,
+					"ouvriers": 1
+				}
+			},
+			"B": {
+				"0": {
+					"des-couleur": 7,
+					"des-blancs": 6,
+					"traducteurs": 7,
+					"calife-haut": 0,
+					"calife-milieu": 0,
+					"piste-violette": 0,
+					"piste-rouge": 0,
+					"piste-orange": 0,
+					"piste-jaune": 0,
+					"piste-verte": 0,
+					"piste-bleue": 0,
+					"parchemins": 0,
+					"or": 0,
+					"argent": 4,
+					"employes": 2,
+					"ouvriers": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

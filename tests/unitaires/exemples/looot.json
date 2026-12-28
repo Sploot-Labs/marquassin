@@ -1,0 +1,122 @@
+[
+	{
+		"nom": "châteaux de Hilda, exemple du livret (page 8), avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chateaux": 3,
+					"bonus-chateaux": 7
+				}
+			},
+			"B": {
+				"0": {
+					"chateaux": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 4
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : décompte complet",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chateaux": 2,
+					"bonus-chateaux": 3,
+					"tours": 3,
+					"bonus-tours": 2,
+					"maisons": 4,
+					"or": 3,
+					"bonus-or": 2,
+					"moutons": 5,
+					"bonus-moutons": 2,
+					"bois": 4,
+					"port": true,
+					"palais": true,
+					"trophee": 10,
+					"drakkars-rates": 1
+				}
+			},
+			"B": {
+				"0": {
+					"chateaux": 0,
+					"tours": 2,
+					"maisons": 5,
+					"bonus-maisons": 2,
+					"or": 2,
+					"moutons": 6,
+					"bonus-moutons": 1,
+					"bois": 3,
+					"autel": true,
+					"trophee": 0,
+					"drakkars-rates": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 35
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au trophée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chateaux": 1,
+					"maisons": 2
+				}
+			},
+			"B": {
+				"0": {
+					"maisons": 3,
+					"trophee": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : total négatif et bonus sans tuile",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bonus-or": 3,
+					"bois": 2,
+					"drakkars-rates": 2
+				}
+			},
+			"B": {
+				"0": {
+					"port": true
+				}
+			}
+		},
+		"totaux": {
+			"A": -8,
+			"B": 5
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

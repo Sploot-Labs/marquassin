@@ -1,0 +1,110 @@
+[
+	{
+		"nom": "pièces et cubes décisifs, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 58,
+					"or": 3,
+					"argent": 1,
+					"cubes": 2
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 65,
+					"or": 0,
+					"argent": 2,
+					"cubes": 0
+				}
+			},
+			"C": {
+				"0": {
+					"cartes": 49,
+					"or": 1,
+					"argent": 3,
+					"cubes": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 67,
+			"C": 59
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité, la dernière personne à avoir joué l'emporte, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 60,
+					"or": 2,
+					"argent": 0,
+					"cubes": 1,
+					"place": 1
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 62,
+					"or": 0,
+					"argent": 4,
+					"cubes": 1,
+					"place": 3
+				}
+			},
+			"C": {
+				"0": {
+					"cartes": 50,
+					"or": 1,
+					"argent": 0,
+					"cubes": 0,
+					"place": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 67,
+			"B": 67,
+			"C": 53
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "aucune carte réclamée, exemple inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cartes": 0,
+					"or": 0,
+					"argent": 0,
+					"cubes": 10
+				}
+			},
+			"B": {
+				"0": {
+					"cartes": 72,
+					"or": 4,
+					"argent": 0,
+					"cubes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 84
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

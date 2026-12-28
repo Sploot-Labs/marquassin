@@ -1,0 +1,102 @@
+[
+	{
+		"nom": "exemple inventé : bonus et emprunts",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 84,
+					"bateaux": 30,
+					"bonus": 13,
+					"argent": 27,
+					"emprunts": 1
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 96,
+					"bateaux": 12,
+					"bonus": 0,
+					"argent": 41,
+					"emprunts": 0
+				}
+			},
+			"C": {
+				"0": {
+					"batiments": 40,
+					"bateaux": 0,
+					"argent": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 147,
+			"B": 149,
+			"C": 45
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 0,
+					"bateaux": 0,
+					"bonus": 0,
+					"argent": 3,
+					"emprunts": 2
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 6,
+					"bateaux": 2,
+					"bonus": 0,
+					"argent": 0,
+					"emprunts": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": -11,
+			"B": 1
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 60,
+					"bateaux": 20,
+					"argent": 20
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 70,
+					"bateaux": 10,
+					"bonus": 0,
+					"argent": 27,
+					"emprunts": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 100
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

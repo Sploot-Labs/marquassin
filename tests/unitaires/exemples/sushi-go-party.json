@@ -1,0 +1,154 @@
+[
+	{
+		"nom": "troisième manche d'Ozzie, exemple du livret, avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"Ozzie": {
+				"0": {
+					"sushis": 7,
+					"makis": 0,
+					"hors-d-oeuvre": 8
+				},
+				"F": {
+					"desserts": 12,
+					"cartes-dessert": 4
+				}
+			},
+			"Adversaire": {
+				"0": {
+					"sushis": 2,
+					"makis": 6,
+					"hors-d-oeuvre": 5
+				},
+				"F": {
+					"desserts": 0,
+					"cartes-dessert": 1
+				}
+			}
+		},
+		"totaux": {
+			"Ozzie": 27,
+			"Adversaire": 13
+		},
+		"gagnants": [
+			"Ozzie"
+		]
+	},
+	{
+		"nom": "inventé : les Temaki et les flans des exemples du livret réunis, totaux négatifs",
+		"manches": 1,
+		"saisies": {
+			"Ozzie": {
+				"0": {
+					"sushis": 0,
+					"makis": 4,
+					"hors-d-oeuvre": 0
+				},
+				"F": {
+					"desserts": 6,
+					"cartes-dessert": 4
+				}
+			},
+			"Jonas": {
+				"0": {
+					"sushis": 0,
+					"makis": 0,
+					"hors-d-oeuvre": 0
+				},
+				"F": {
+					"desserts": 0,
+					"cartes-dessert": 2
+				}
+			},
+			"Orphée": {
+				"0": {
+					"sushis": 0,
+					"makis": -4,
+					"hors-d-oeuvre": 0
+				},
+				"F": {
+					"desserts": -6,
+					"cartes-dessert": 0
+				}
+			},
+			"Faustine": {
+				"0": {
+					"sushis": 0,
+					"makis": -4,
+					"hors-d-oeuvre": 0
+				},
+				"F": {
+					"desserts": -6,
+					"cartes-dessert": 0
+				}
+			}
+		},
+		"totaux": {
+			"Ozzie": 10,
+			"Jonas": 0,
+			"Orphée": -10,
+			"Faustine": -10
+		},
+		"gagnants": [
+			"Ozzie"
+		]
+	},
+	{
+		"nom": "inventé : trois manches, égalité départagée aux desserts",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"sushis": 9,
+					"makis": 8,
+					"hors-d-oeuvre": 10,
+					"supplements": 4
+				},
+				"1": {
+					"sushis": 3,
+					"makis": 0,
+					"hors-d-oeuvre": -3,
+					"supplements": 6
+				},
+				"2": {
+					"sushis": 2,
+					"makis": 2,
+					"hors-d-oeuvre": 16
+				},
+				"F": {
+					"desserts": -6,
+					"cartes-dessert": 0
+				}
+			},
+			"B": {
+				"0": {
+					"sushis": 6,
+					"makis": 6,
+					"hors-d-oeuvre": 7
+				},
+				"1": {
+					"sushis": 0,
+					"makis": 8,
+					"hors-d-oeuvre": 5,
+					"supplements": 2
+				},
+				"2": {
+					"sushis": 1,
+					"makis": 0,
+					"hors-d-oeuvre": 9
+				},
+				"F": {
+					"desserts": 7,
+					"cartes-dessert": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 51
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,192 @@
+{
+	"format": 1,
+	"id": "ruines-perdues-de-narak",
+	"version": 1,
+	"nom": "Les Ruines perdues de Narak",
+	"motsCles": [
+		"lost ruins of arnak",
+		"arnak",
+		"cge",
+		"czech games edition",
+		"iello",
+		"exploration",
+		"mín et elwen"
+	],
+	"symbole": "loupe",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Arrivée au Temple perdu",
+			"valeur": {
+				"si": {
+					"compare": [
+						"arrivee",
+						">",
+						0
+					]
+				},
+				"alors": {
+					"difference": [
+						5,
+						"arrivee"
+					]
+				},
+				"sinon": 0
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Score de recherche",
+			"valeur": "recherche",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "recherche",
+			"libelle": "Jetons Recherche",
+			"aide": "Points de la loupe et du calepin selon leur place ; au Temple perdu, la loupe compte selon l'ordre d'arrivée",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "temple",
+			"libelle": "Tuiles Temple",
+			"aide": "Points indiqués sur vos tuiles",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "idoles",
+			"libelle": "Idoles et emplacements vides",
+			"aide": "3 points par idole, placée ou non, plus les points imprimés sur vos emplacements Idole vides",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "gardiens",
+			"libelle": "Gardiens maîtrisés",
+			"unite": "un gardien",
+			"aide": "5 points chacun, faveur utilisée ou non",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes Objet et Artéfact",
+			"aide": "Points en bas à droite de chaque carte",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "peur",
+			"libelle": "Cartes Peur",
+			"unite": "une carte Peur",
+			"aide": "1 point perdu par carte",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "tuiles-peur",
+			"libelle": "Tuiles Peur",
+			"unite": "une tuile Peur",
+			"aide": "2 points perdus par tuile",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "arrivee",
+			"libelle": "Arrivée au Temple perdu",
+			"aide": "Ordre d'arrivée de votre loupe ; il ne sert qu'à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Pas atteint"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1er"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-gardiens",
+			"libelle": "Points des gardiens",
+			"valeur": {
+				"produit": [
+					5,
+					"gardiens"
+				]
+			}
+		},
+		{
+			"id": "points-peur",
+			"libelle": "Points perdus par la Peur",
+			"valeur": {
+				"oppose": {
+					"somme": [
+						"peur",
+						{
+							"produit": [
+								2,
+								"tuiles-peur"
+							]
+						}
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"recherche",
+			"temple",
+			"idoles",
+			"points-gardiens",
+			"cartes",
+			"points-peur"
+		]
+	},
+	"source": {
+		"titre": "Règle Les Ruines perdues de Narak, IELLO et Czech Games Edition, 2021",
+		"url": "https://cdn.1j1ju.com/medias/36/8c/29-les-ruines-perdues-de-narak-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie du livret français hébergée par 1jour-1jeu. Jeu de base seul, extensions non vérifiées."
+	},
+	"remarques": [
+		"Égalité : la première loupe arrivée au Temple perdu l'emporte. Si personne ne l'a atteint, le meilleur score de recherche l'emporte, puis la victoire est partagée.",
+		"En solo, comptez vos points ici ; l'expédition rivale a son propre décompte, décrit dans le livret."
+	]
+}

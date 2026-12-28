@@ -1,0 +1,206 @@
+[
+	{
+		"nom": "exemple du livret, Jade, Eric et Alain",
+		"manches": 1,
+		"saisies": {
+			"Jade": {
+				"0": {
+					"ours": 11,
+					"wapitis": 14,
+					"saumons": 12,
+					"buses": 11,
+					"renards": 11,
+					"montagnes": 6,
+					"forets": 4,
+					"prairies": 7,
+					"marais": 8,
+					"rivieres": 5,
+					"nature": 2
+				}
+			},
+			"Eric": {
+				"0": {
+					"ours": 19,
+					"wapitis": 7,
+					"saumons": 20,
+					"buses": 8,
+					"renards": 13,
+					"montagnes": 5,
+					"forets": 4,
+					"prairies": 3,
+					"marais": 7,
+					"rivieres": 7,
+					"nature": 0
+				}
+			},
+			"Alain": {
+				"0": {
+					"ours": 4,
+					"wapitis": 11,
+					"saumons": 16,
+					"buses": 14,
+					"renards": 10,
+					"montagnes": 6,
+					"forets": 4,
+					"prairies": 8,
+					"marais": 6,
+					"rivieres": 7,
+					"nature": 1
+				}
+			}
+		},
+		"totaux": {
+			"Jade": 98,
+			"Eric": 97,
+			"Alain": 95
+		},
+		"gagnants": [
+			"Jade"
+		]
+	},
+	{
+		"nom": "à 4, égalités en tête et au deuxième rang",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ours": 0,
+					"wapitis": 0,
+					"saumons": 0,
+					"buses": 0,
+					"renards": 0,
+					"montagnes": 3,
+					"forets": 8,
+					"prairies": 6,
+					"marais": 1,
+					"rivieres": 5,
+					"nature": 0
+				}
+			},
+			"B": {
+				"0": {
+					"ours": 0,
+					"wapitis": 0,
+					"saumons": 0,
+					"buses": 0,
+					"renards": 0,
+					"montagnes": 3,
+					"forets": 5,
+					"prairies": 6,
+					"marais": 2,
+					"rivieres": 1,
+					"nature": 0
+				}
+			},
+			"C": {
+				"0": {
+					"ours": 0,
+					"wapitis": 0,
+					"saumons": 0,
+					"buses": 0,
+					"renards": 0,
+					"montagnes": 3,
+					"forets": 5,
+					"prairies": 4,
+					"marais": 3,
+					"rivieres": 1,
+					"nature": 0
+				}
+			},
+			"D": {
+				"0": {
+					"ours": 0,
+					"wapitis": 0,
+					"saumons": 0,
+					"buses": 0,
+					"renards": 0,
+					"montagnes": 3,
+					"forets": 2,
+					"prairies": 1,
+					"marais": 4,
+					"rivieres": 1,
+					"nature": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 20,
+			"C": 18,
+			"D": 15
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "à 2, égalité départagée aux jetons Nature",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ours": 0,
+					"wapitis": 0,
+					"saumons": 0,
+					"buses": 0,
+					"renards": 0,
+					"montagnes": 3,
+					"forets": 8,
+					"prairies": 3,
+					"marais": 2,
+					"rivieres": 2,
+					"nature": 1
+				}
+			},
+			"B": {
+				"0": {
+					"ours": 0,
+					"wapitis": 0,
+					"saumons": 0,
+					"buses": 0,
+					"renards": 0,
+					"montagnes": 3,
+					"forets": 5,
+					"prairies": 4,
+					"marais": 2,
+					"rivieres": 2,
+					"nature": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "seul, bonus à partir de 7 tuiles",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"ours": 10,
+					"wapitis": 0,
+					"saumons": 0,
+					"buses": 0,
+					"renards": 0,
+					"montagnes": 6,
+					"forets": 7,
+					"prairies": 10,
+					"marais": 1,
+					"rivieres": 1,
+					"nature": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 39
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

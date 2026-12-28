@@ -1,0 +1,218 @@
+[
+	{
+		"nom": "exemple du livret, page 7 : les bureaux d'Éloïse (décompte partiel, adversaire inventé)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"habitations": 0,
+					"commerces": 0,
+					"parcs": 0,
+					"usines": 0,
+					"quartiers": 0,
+					"ligne-ports": 0,
+					"colonne-ports": 0,
+					"imprimes": 0,
+					"habitants-perdus": 0,
+					"barils-perdus": 0,
+					"bureaux": 19
+				}
+			},
+			"B": {
+				"0": {
+					"habitations": 10,
+					"commerces": 0,
+					"parcs": 0,
+					"usines": 0,
+					"quartiers": 0,
+					"ligne-ports": 0,
+					"colonne-ports": 0,
+					"imprimes": 0,
+					"habitants-perdus": 0,
+					"barils-perdus": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 19,
+			"B": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : mode Classic",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"habitations": 16,
+					"commerces": 9,
+					"parcs": 11,
+					"usines": 5,
+					"quartiers": 3,
+					"ligne-ports": 3,
+					"colonne-ports": 2,
+					"imprimes": 5,
+					"habitants-perdus": 1,
+					"barils-perdus": 2
+				}
+			},
+			"B": {
+				"0": {
+					"habitations": 20,
+					"commerces": 4,
+					"parcs": 14,
+					"usines": 0,
+					"quartiers": 4,
+					"ligne-ports": 1,
+					"colonne-ports": 0,
+					"imprimes": 1,
+					"habitants-perdus": 0,
+					"barils-perdus": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 53
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : mode Expert, monument mal placé et total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"habitations": 15,
+					"commerces": 11,
+					"parcs": 4,
+					"usines": 8,
+					"quartiers": 5,
+					"ligne-ports": 5,
+					"colonne-ports": 1,
+					"imprimes": 5,
+					"habitants-perdus": 0,
+					"barils-perdus": 4,
+					"bureaux": 30,
+					"monuments": -10
+				}
+			},
+			"B": {
+				"0": {
+					"habitations": 0,
+					"commerces": 0,
+					"parcs": 0,
+					"usines": 0,
+					"quartiers": 0,
+					"ligne-ports": 0,
+					"colonne-ports": 0,
+					"imprimes": 0,
+					"habitants-perdus": 3,
+					"barils-perdus": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 97,
+			"B": -5
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux habitants placés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"habitations": 30,
+					"commerces": 0,
+					"parcs": 0,
+					"usines": 0,
+					"quartiers": 0,
+					"ligne-ports": 0,
+					"colonne-ports": 0,
+					"imprimes": 0,
+					"habitants-perdus": 0,
+					"barils-perdus": 0,
+					"habitants-places": 9,
+					"cases-vides": 0
+				}
+			},
+			"B": {
+				"0": {
+					"habitations": 30,
+					"commerces": 0,
+					"parcs": 0,
+					"usines": 0,
+					"quartiers": 0,
+					"ligne-ports": 0,
+					"colonne-ports": 0,
+					"imprimes": 0,
+					"habitants-perdus": 0,
+					"barils-perdus": 0,
+					"habitants-places": 12,
+					"cases-vides": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux cases vides",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"habitations": 30,
+					"commerces": 0,
+					"parcs": 0,
+					"usines": 0,
+					"quartiers": 0,
+					"ligne-ports": 0,
+					"colonne-ports": 0,
+					"imprimes": 0,
+					"habitants-perdus": 0,
+					"barils-perdus": 0,
+					"habitants-places": 9,
+					"cases-vides": 1
+				}
+			},
+			"B": {
+				"0": {
+					"habitations": 30,
+					"commerces": 0,
+					"parcs": 0,
+					"usines": 0,
+					"quartiers": 0,
+					"ligne-ports": 0,
+					"colonne-ports": 0,
+					"imprimes": 0,
+					"habitants-perdus": 0,
+					"barils-perdus": 0,
+					"habitants-places": 9,
+					"cases-vides": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

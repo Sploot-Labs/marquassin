@@ -1,0 +1,121 @@
+[
+	{
+		"nom": "livret page 17, piste de score non donnée et mise à 0, total 46 déduit",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"metropole": 8,
+					"cartes": 11,
+					"cites-0": 1,
+					"cites-1": 1,
+					"cites-2": 1,
+					"cites-3": 2,
+					"biomateriaux": 3,
+					"ressources": 19
+				}
+			}
+		},
+		"totaux": {
+			"A": 46
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, sans métropole, restes ignorés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"metropole": 12,
+					"cartes": 9,
+					"cites-0": 0,
+					"cites-1": 2,
+					"cites-2": 3,
+					"cites-3": 2,
+					"biomateriaux": 1,
+					"ressources": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 75,
+					"metropole": 0,
+					"cartes": 6,
+					"cites-0": 3,
+					"cites-1": 1,
+					"cites-2": 1,
+					"cites-3": 0,
+					"biomateriaux": 0,
+					"ressources": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 58,
+					"metropole": 9,
+					"cartes": 14,
+					"cites-0": 1,
+					"cites-1": 0,
+					"cites-2": 2,
+					"cites-3": 4,
+					"biomateriaux": 2,
+					"ressources": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 114,
+			"B": 94,
+			"C": 119
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"metropole": 0,
+					"cartes": 0,
+					"cites-0": 1,
+					"cites-1": 0,
+					"cites-2": 0,
+					"cites-3": 0,
+					"biomateriaux": 0,
+					"ressources": 0,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"metropole": 5,
+					"cartes": 3,
+					"cites-0": 2,
+					"cites-1": 0,
+					"cites-2": 0,
+					"cites-3": 0,
+					"biomateriaux": 0,
+					"ressources": 0,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 82,
+			"B": 82
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

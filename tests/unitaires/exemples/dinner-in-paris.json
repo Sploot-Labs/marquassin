@@ -1,0 +1,181 @@
+[
+	{
+		"nom": "inventé : quatre personnes, première majorité partagée comme dans l'exemple du livret (10, 10, 4, 0)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"friteries": 2,
+					"taille-3": 1,
+					"taille-4": 1,
+					"brasseries": 0,
+					"t-friteries": 5,
+					"t-taille-3": 4,
+					"t-taille-4": 3,
+					"t-taille-5": 0,
+					"majorite-1": 10,
+					"majorite-2": 12,
+					"majorite-3": 0,
+					"objectifs": 14,
+					"objectifs-manques": 0
+				}
+			},
+			"B": {
+				"0": {
+					"friteries": 1,
+					"taille-3": 2,
+					"taille-4": 0,
+					"brasseries": 1,
+					"t-friteries": 3,
+					"t-taille-3": 7,
+					"t-taille-4": 0,
+					"t-taille-5": 5,
+					"majorite-1": 10,
+					"majorite-2": 4,
+					"majorite-3": 8,
+					"objectifs": 9,
+					"objectifs-manques": 5
+				}
+			},
+			"C": {
+				"0": {
+					"friteries": 1,
+					"taille-3": 1,
+					"taille-4": 1,
+					"brasseries": 0,
+					"gastronomique": true,
+					"t-friteries": 2,
+					"t-taille-3": 3,
+					"t-taille-4": 1,
+					"t-taille-5": 8,
+					"majorite-1": 4,
+					"majorite-2": 8,
+					"majorite-3": 12,
+					"objectifs": 5,
+					"objectifs-manques": 0
+				}
+			},
+			"D": {
+				"0": {
+					"friteries": 1,
+					"taille-3": 1,
+					"taille-4": 2,
+					"brasseries": 0,
+					"t-friteries": 9,
+					"t-taille-3": 0,
+					"t-taille-4": 12,
+					"t-taille-5": 0,
+					"majorite-1": 0,
+					"majorite-2": 0,
+					"majorite-3": 4,
+					"objectifs": 0,
+					"objectifs-manques": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 64,
+			"B": 69,
+			"C": 94,
+			"D": 50
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, départagée au nombre de terrasses",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"friteries": 2,
+					"taille-3": 1,
+					"taille-4": 0,
+					"brasseries": 0,
+					"t-friteries": 3,
+					"t-taille-3": 2,
+					"t-taille-4": 0,
+					"t-taille-5": 0,
+					"majorite-1": 7,
+					"majorite-2": 10,
+					"majorite-3": 4,
+					"objectifs": 5,
+					"objectifs-manques": 0
+				}
+			},
+			"B": {
+				"0": {
+					"friteries": 2,
+					"taille-3": 1,
+					"taille-4": 0,
+					"brasseries": 0,
+					"t-friteries": 4,
+					"t-taille-3": 3,
+					"t-taille-4": 0,
+					"t-taille-5": 1,
+					"majorite-1": 7,
+					"majorite-2": 4,
+					"majorite-3": 10,
+					"objectifs": 5,
+					"objectifs-manques": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : score négatif, et plateau de terrasses entièrement vidé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"friteries": 0,
+					"taille-3": 0,
+					"taille-4": 0,
+					"brasseries": 0,
+					"t-friteries": 0,
+					"t-taille-3": 0,
+					"t-taille-4": 0,
+					"t-taille-5": 0,
+					"majorite-1": 0,
+					"majorite-2": 0,
+					"majorite-3": 0,
+					"objectifs": 0,
+					"objectifs-manques": 5
+				}
+			},
+			"B": {
+				"0": {
+					"friteries": 5,
+					"taille-3": 6,
+					"taille-4": 4,
+					"brasseries": 2,
+					"gastronomique": true,
+					"t-friteries": 16,
+					"t-taille-3": 16,
+					"t-taille-4": 12,
+					"t-taille-5": 8,
+					"majorite-1": 10,
+					"majorite-2": 10,
+					"majorite-3": 10,
+					"objectifs": 0,
+					"objectifs-manques": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -5,
+			"B": 208
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

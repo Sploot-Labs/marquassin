@@ -1,0 +1,130 @@
+[
+	{
+		"nom": "exemple du livret pour Louison, face à une personne inventée",
+		"manches": 1,
+		"saisies": {
+			"Louison": {
+				"0": {
+					"haut-gauche": 9,
+					"haut-centre": 12,
+					"haut-droite": 11,
+					"milieu-gauche": 9,
+					"milieu-centre": 4,
+					"milieu-droite": 5,
+					"bas-gauche": 6,
+					"bas-centre": 0,
+					"bas-droite": 8,
+					"clefs": 11,
+					"or": 0
+				}
+			},
+			"Invente": {
+				"0": {
+					"haut-gauche": 5,
+					"haut-centre": 5,
+					"haut-droite": 5,
+					"milieu-gauche": 5,
+					"milieu-centre": 5,
+					"milieu-droite": 5,
+					"bas-gauche": 5,
+					"bas-centre": 5,
+					"bas-droite": 5,
+					"clefs": 3,
+					"or": 2
+				}
+			}
+		},
+		"totaux": {
+			"Louison": 75,
+			"Invente": 48
+		},
+		"gagnants": [
+			"Louison"
+		]
+	},
+	{
+		"nom": "égalité tranchée par l'or restant",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"haut-gauche": 10,
+					"haut-centre": 0,
+					"haut-droite": 6,
+					"milieu-gauche": 8,
+					"milieu-centre": 4,
+					"milieu-droite": 0,
+					"bas-gauche": 7,
+					"bas-centre": 5,
+					"bas-droite": 0,
+					"clefs": 2,
+					"or": 1
+				}
+			},
+			"B": {
+				"0": {
+					"haut-gauche": 4,
+					"haut-centre": 4,
+					"haut-droite": 4,
+					"milieu-gauche": 4,
+					"milieu-centre": 4,
+					"milieu-droite": 4,
+					"bas-gauche": 4,
+					"bas-centre": 4,
+					"bas-droite": 4,
+					"clefs": 6,
+					"or": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 42
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "égalité parfaite, or non saisi",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"haut-gauche": 3,
+					"haut-centre": 3,
+					"haut-droite": 3,
+					"milieu-gauche": 3,
+					"milieu-centre": 3,
+					"milieu-droite": 3,
+					"bas-gauche": 3,
+					"bas-centre": 3,
+					"bas-droite": 3,
+					"clefs": 0
+				}
+			},
+			"B": {
+				"0": {
+					"haut-gauche": 0,
+					"haut-centre": 0,
+					"haut-droite": 0,
+					"milieu-gauche": 9,
+					"milieu-centre": 9,
+					"milieu-droite": 0,
+					"bas-gauche": 0,
+					"bas-centre": 0,
+					"bas-droite": 0,
+					"clefs": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

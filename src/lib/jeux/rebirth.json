@@ -1,0 +1,344 @@
+{
+	"format": 1,
+	"id": "rebirth",
+	"version": 1,
+	"nom": "Rebirth",
+	"motsCles": [
+		"knizia",
+		"reiner knizia",
+		"mighty boards",
+		"lucky duck games",
+		"écosse",
+		"irlande",
+		"château",
+		"cathédrale",
+		"clan",
+		"tuiles"
+	],
+	"symbole": "feuille",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"victoires": [
+		{
+			"libelle": "Château de Stirling",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-ex-aequo",
+								">=",
+								2
+							]
+						},
+						{
+							"compare": [
+								"interne-premier-chateau",
+								"=",
+								0
+							]
+						}
+					]
+				},
+				"alors": "stirling",
+				"sinon": 0
+			}
+		},
+		{
+			"libelle": "Colline de Tara",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"interne-ex-aequo",
+								">=",
+								2
+							]
+						},
+						{
+							"compare": [
+								"interne-premier-chateau",
+								"=",
+								0
+							]
+						},
+						{
+							"compare": [
+								{
+									"siVide": [
+										"tara",
+										0
+									]
+								},
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								{
+									"siVide": [
+										"tara",
+										0
+									]
+								},
+								">=",
+								{
+									"siVide": [
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "tara"
+											}
+										},
+										0
+									]
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		}
+	],
+	"departage": [
+		{
+			"libelle": "Château d'Édimbourg ou de Blarney",
+			"valeur": "interne-chateau-tete",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de score",
+			"aide": "Vos points déjà marqués sur la piste autour du plateau, avec les 100, 200 ou 300 de votre jeton",
+			"section": "En cours de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 399
+		},
+		{
+			"id": "villes",
+			"libelle": "Villes incomplètes",
+			"aide": "1 point par maison dessinée sur vos tuiles posées dans une ville qui a encore une case libre",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "chateaux",
+			"libelle": "Châteaux",
+			"unite": "un château",
+			"aide": "Nombre de châteaux que vous contrôlez : 5 points chacun",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "missions",
+			"libelle": "Cartes Mission",
+			"aide": "Écosse : total de vos cartes réussies. Irlande : vos missions privées seulement, les publiques sont déjà sur la piste",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "premier-chateau",
+			"libelle": "Château d'Édimbourg ou de Blarney",
+			"aide": "À cocher si vous contrôlez Édimbourg (Écosse) ou Blarney (Irlande)",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "stirling",
+			"libelle": "Château de Stirling",
+			"aide": "Écosse seulement : à cocher si vous le contrôlez, même sans être en tête",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "tara",
+			"libelle": "Colline de Tara",
+			"unite": "une case",
+			"aide": "Irlande seulement : cases que vous occupez autour de cette tour ronde, même sans être en tête",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-chateaux",
+			"libelle": "Points des châteaux",
+			"valeur": {
+				"produit": [
+					"chateaux",
+					5
+				]
+			}
+		},
+		{
+			"id": "interne-score",
+			"libelle": "Score",
+			"valeur": {
+				"somme": [
+					"piste",
+					"villes",
+					"points-chateaux",
+					"missions"
+				]
+			}
+		},
+		{
+			"id": "interne-rempli",
+			"libelle": "Cases remplies",
+			"valeur": {
+				"somme": [
+					1,
+					{
+						"siVide": [
+							{
+								"produit": [
+									0,
+									"piste",
+									"villes",
+									"points-chateaux",
+									"missions"
+								]
+							},
+							-1
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-tete",
+			"libelle": "En tête",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								{
+									"min": [
+										"interne-rempli",
+										{
+											"siVide": [
+												{
+													"autres": {
+														"operation": "min",
+														"valeur": "interne-rempli"
+													}
+												},
+												0
+											]
+										}
+									]
+								},
+								"=",
+								1
+							]
+						},
+						{
+							"compare": [
+								"interne-score",
+								">=",
+								{
+									"autres": {
+										"operation": "max",
+										"valeur": "interne-score"
+									}
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-ex-aequo",
+			"libelle": "Nombre de personnes en tête",
+			"valeur": {
+				"somme": [
+					"interne-tete",
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": "interne-tete"
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-chateau-tete",
+			"libelle": "En tête avec le premier château",
+			"valeur": {
+				"produit": [
+					"interne-tete",
+					"premier-chateau"
+				]
+			}
+		},
+		{
+			"id": "interne-premier-chateau",
+			"libelle": "Premier château parmi les personnes en tête",
+			"valeur": {
+				"somme": [
+					"interne-chateau-tete",
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": "interne-chateau-tete"
+						}
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"villes",
+			"points-chateaux",
+			"missions"
+		]
+	},
+	"source": {
+		"titre": "Rebirth, livret anglais version 1.2b, Mighty Boards, 2024",
+		"url": "https://www.rulespal.com/rulebooks/rebirth.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 4 (Écosse) et page 8 (Irlande). Copie du livret de l'éditeur. Le livret français de Lucky Duck Games n'a pas été trouvé en ligne : les termes français peuvent différer."
+	},
+	"remarques": [
+		"La feuille sert pour les deux faces du plateau, Écosse et Irlande.",
+		"Une mission est réussie même si vous êtes à égalité sur sa condition.",
+		"Égalité en Écosse : Édimbourg départage les personnes en tête. Si aucune ne le contrôle, la personne qui tient Stirling gagne, même sans être en tête.",
+		"Égalité en Irlande : Blarney départage les personnes en tête. Si aucune ne le contrôle, le plus de cases autour de la colline de Tara gagne, même sans être en tête. Une égalité à Tara partage la victoire.",
+		"Si deux personnes à égalité à Tara n'ont pas le même total, la feuille n'annonce que la mieux placée : partagez la victoire vous-mêmes."
+	]
+}

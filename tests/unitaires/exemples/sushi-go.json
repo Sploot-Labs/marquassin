@@ -1,0 +1,203 @@
+[
+	{
+		"nom": "exemple des makis du livret",
+		"manches": 1,
+		"saisies": {
+			"Bertrand": {
+				"0": {
+					"makis": 5,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				}
+			},
+			"Paul": {
+				"0": {
+					"makis": 3,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				}
+			},
+			"Manon": {
+				"0": {
+					"makis": 3,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				}
+			},
+			"Elisa": {
+				"0": {
+					"makis": 2,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				}
+			}
+		},
+		"totaux": {
+			"Bertrand": 6,
+			"Paul": 1,
+			"Manon": 1,
+			"Elisa": 0
+		},
+		"gagnants": [
+			"Bertrand"
+		]
+	},
+	{
+		"nom": "exemple des desserts du livret, sans autre point",
+		"manches": 1,
+		"saisies": {
+			"Bertrand": {
+				"0": {
+					"makis": 0,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				},
+				"F": {
+					"desserts": 4
+				}
+			},
+			"Paul": {
+				"0": {
+					"makis": 0,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				},
+				"F": {
+					"desserts": 3
+				}
+			},
+			"Manon": {
+				"0": {
+					"makis": 0,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				},
+				"F": {
+					"desserts": 0
+				}
+			},
+			"Elisa": {
+				"0": {
+					"makis": 0,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				},
+				"F": {
+					"desserts": 0
+				}
+			}
+		},
+		"totaux": {
+			"Bertrand": 6,
+			"Paul": 0,
+			"Manon": -3,
+			"Elisa": -3
+		},
+		"gagnants": [
+			"Bertrand"
+		]
+	},
+	{
+		"nom": "première place aux makis partagée, séries et sushis",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"makis": 4,
+					"tempuras": 3,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 9
+				},
+				"F": {
+					"desserts": 2
+				}
+			},
+			"B": {
+				"0": {
+					"makis": 4,
+					"tempuras": 0,
+					"sashimis": 5,
+					"raviolis": 0,
+					"sushis": 2
+				},
+				"F": {
+					"desserts": 2
+				}
+			},
+			"C": {
+				"0": {
+					"makis": 3,
+					"tempuras": 0,
+					"sashimis": 0,
+					"raviolis": 6,
+					"sushis": 0
+				},
+				"F": {
+					"desserts": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 17,
+			"B": 15,
+			"C": 15
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "à deux, sans perte aux desserts, égalité départagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"makis": 2,
+					"tempuras": 2,
+					"sashimis": 0,
+					"raviolis": 0,
+					"sushis": 0
+				},
+				"F": {
+					"desserts": 3
+				}
+			},
+			"B": {
+				"0": {
+					"makis": 1,
+					"tempuras": 4,
+					"sashimis": 0,
+					"raviolis": 2,
+					"sushis": 1
+				},
+				"F": {
+					"desserts": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 17,
+			"B": 17
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

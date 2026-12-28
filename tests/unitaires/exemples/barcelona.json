@@ -1,0 +1,178 @@
+[
+	{
+		"nom": "livret page 16 pour A (bleu), adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 154,
+					"paves": 7,
+					"passagers": 16,
+					"tuile-5": 6,
+					"marqueur-5": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 140,
+					"paves": 0,
+					"passagers": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 201,
+			"B": 140
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : cinq tuiles, marqueurs en haut, en bas ou non renseignés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"tuile-1": 4,
+					"marqueur-1": 2,
+					"tuile-2": 6,
+					"marqueur-2": 1,
+					"tuile-3": 10,
+					"marqueur-3": 3,
+					"tuile-4": 3,
+					"tuile-5": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 150,
+					"paves": 0,
+					"passagers": 0,
+					"tuile-1": 0,
+					"tuile-4": 5,
+					"marqueur-4": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 166,
+			"B": 165
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée sur la piste Cerdà",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"cerda": 3,
+					"sagrada": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"cerda": 5,
+					"sagrada": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 100
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée à la Sagrada Família, puis aux bâtiments",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"cerda": 4,
+					"sagrada": 5,
+					"batiments": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"cerda": 4,
+					"sagrada": 5,
+					"batiments": 7
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"cerda": 4,
+					"sagrada": 2,
+					"batiments": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 100,
+			"C": 100
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"cerda": 4,
+					"sagrada": 5,
+					"batiments": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"paves": 0,
+					"passagers": 0,
+					"cerda": 4,
+					"sagrada": 5,
+					"batiments": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 100
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

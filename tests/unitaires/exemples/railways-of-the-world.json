@@ -1,0 +1,130 @@
+[
+	{
+		"nom": "inventé : carte Baron réussie, manquée ou sans objet",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 52,
+					"obligations": 9,
+					"baron": 7,
+					"liaisons": 14,
+					"argent": 12
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 55,
+					"obligations": 6,
+					"baron": 0,
+					"liaisons": 16,
+					"argent": 8
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 38,
+					"obligations": 12,
+					"baron": 5,
+					"liaisons": 11,
+					"argent": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 49,
+			"C": 31
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux liaisons terminées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 45,
+					"obligations": 5,
+					"baron": 0,
+					"liaisons": 12,
+					"argent": 20
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"obligations": 3,
+					"baron": 3,
+					"liaisons": 15,
+					"argent": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même total, mêmes liaisons, départage à l'argent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"obligations": 4,
+					"baron": 6,
+					"liaisons": 10,
+					"argent": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 37,
+					"obligations": 5,
+					"baron": 0,
+					"liaisons": 10,
+					"argent": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : cases facultatives laissées vides, plus d'obligations que de points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 21,
+					"obligations": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 3,
+					"obligations": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 17,
+			"B": -2
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,114 @@
+[
+	{
+		"nom": "exemple inventé : sortie, hors de combat en surface et aventure perdue",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"destin": 1,
+					"artefact": 12,
+					"jetons": 10,
+					"prisonniers": 8,
+					"or": 11,
+					"cartes": 9
+				}
+			},
+			"B": {
+				"0": {
+					"destin": 2,
+					"artefact": 20,
+					"jetons": 15,
+					"prisonniers": 7,
+					"or": 14,
+					"cartes": 10
+				}
+			},
+			"C": {
+				"0": {
+					"destin": 3,
+					"artefact": 17,
+					"jetons": 17,
+					"prisonniers": 10,
+					"or": 20,
+					"cartes": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 66,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, l'Artefact le plus précieux l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"destin": 1,
+					"artefact": 10,
+					"jetons": 5,
+					"prisonniers": 4,
+					"or": 8,
+					"cartes": 3,
+					"autres-artefacts": 5
+				}
+			},
+			"B": {
+				"0": {
+					"destin": 2,
+					"artefact": 17,
+					"jetons": 12,
+					"prisonniers": 6,
+					"or": 12,
+					"cartes": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 55,
+			"B": 55
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"destin": 2,
+					"artefact": 15,
+					"jetons": 3,
+					"prisonniers": 2,
+					"or": 6,
+					"cartes": 4
+				}
+			},
+			"B": {
+				"0": {
+					"destin": 2,
+					"artefact": 15,
+					"jetons": 5,
+					"prisonniers": 0,
+					"or": 7,
+					"cartes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

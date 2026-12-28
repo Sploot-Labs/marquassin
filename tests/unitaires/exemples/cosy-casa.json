@@ -1,0 +1,123 @@
+[
+	{
+		"nom": "exemple du livret (Helena), avec un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"commun1": 8,
+					"perso": 4,
+					"groupes3": 0,
+					"groupes4": 0,
+					"groupes5": 2,
+					"groupes6": 1,
+					"commun2": 4
+				}
+			},
+			"B": {
+				"0": {
+					"commun1": 4,
+					"perso": 3,
+					"groupes3": 2,
+					"groupes4": 1,
+					"groupes5": 1,
+					"groupes6": 0,
+					"commun2": 8,
+					"fin": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 29
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à trois, départagée par la place à table",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"commun1": 8,
+					"perso": 2,
+					"groupes3": 1,
+					"groupes4": 1,
+					"groupes5": 0,
+					"groupes6": 0,
+					"commun2": 0,
+					"fin": true,
+					"place": 1
+				}
+			},
+			"B": {
+				"0": {
+					"commun1": 6,
+					"perso": 3,
+					"groupes3": 1,
+					"groupes4": 0,
+					"groupes5": 0,
+					"groupes6": 0,
+					"commun2": 4,
+					"place": 3
+				}
+			},
+			"C": {
+				"0": {
+					"commun1": 4,
+					"perso": 1,
+					"groupes3": 0,
+					"groupes4": 1,
+					"groupes5": 0,
+					"groupes6": 0,
+					"commun2": 8,
+					"place": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16,
+			"C": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : première partie avec une seule carte Objectif commun, objectif personnel complet ou vide",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"commun1": 8,
+					"perso": 6,
+					"groupes3": 0,
+					"groupes4": 0,
+					"groupes5": 0,
+					"groupes6": 2
+				}
+			},
+			"B": {
+				"0": {
+					"commun1": 4,
+					"perso": 0,
+					"groupes3": 0,
+					"groupes4": 0,
+					"groupes5": 0,
+					"groupes6": 0,
+					"fin": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 5
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

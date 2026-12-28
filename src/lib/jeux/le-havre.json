@@ -1,0 +1,107 @@
+{
+	"format": 1,
+	"id": "le-havre",
+	"version": 1,
+	"nom": "Le Havre",
+	"motsCles": [
+		"port",
+		"bateaux",
+		"bâtiments",
+		"marchandises",
+		"uwe rosenberg",
+		"lookout",
+		"ystari",
+		"filosofia"
+	],
+	"symbole": "ancre",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "batiments",
+			"libelle": "Valeur des bâtiments",
+			"aide": "Nombre à gauche du nom de chaque carte, sans les bonus",
+			"section": "Vos cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 600
+		},
+		{
+			"id": "bateaux",
+			"libelle": "Valeur des bateaux",
+			"aide": "Nombre à gauche du nom de chaque carte",
+			"section": "Vos cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "bonus",
+			"libelle": "Bonus des bâtiments",
+			"aide": "Valeur ajoutée par les cartes qui dépendent de vos autres biens, comme la Banque. Entrepôt privé compris",
+			"section": "Vos cartes",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent",
+			"aide": "Total de vos Francs",
+			"section": "Votre caisse",
+			"type": "nombre",
+			"min": 0,
+			"max": 1000
+		},
+		{
+			"id": "emprunts",
+			"libelle": "Emprunts non remboursés",
+			"unite": "un emprunt",
+			"aide": "7 Francs perdus par emprunt",
+			"section": "Votre caisse",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-dette",
+			"libelle": "Emprunts à déduire",
+			"valeur": {
+				"produit": [
+					-7,
+					"emprunts"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"batiments",
+			"bateaux",
+			"bonus",
+			"argent",
+			"interne-dette"
+		]
+	},
+	"source": {
+		"titre": "Le Havre, livret de règles en français, pages 9 et 10",
+		"url": "https://cdn.1j1ju.com/medias/e4/04/45-le-havre-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne chiffre aucun décompte. L'appendice français qui détaille les bâtiments n'a pas été trouvé."
+	},
+	"remarques": [
+		"En cas d'égalité, la victoire est partagée.",
+		"Les marchandises restantes ne valent rien, sauf avec l'Entrepôt privé.",
+		"Un emprunt peut être remboursé pour 5 Francs pendant l'action finale, au lieu d'en perdre 7 au décompte."
+	]
+}

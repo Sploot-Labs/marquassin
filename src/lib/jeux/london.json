@@ -1,0 +1,281 @@
+{
+	"format": 1,
+	"id": "london",
+	"version": 1,
+	"nom": "Londres",
+	"motsCles": [
+		"london",
+		"londres",
+		"second edition",
+		"martin wallace",
+		"wallace",
+		"osprey",
+		"origames",
+		"treefrog",
+		"ville",
+		"grand incendie",
+		"pauvreté",
+		"prestige",
+		"quartiers"
+	],
+	"symbole": "immeuble",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Le moins de pauvreté",
+			"valeur": "interne-pauvrete",
+			"sens": "plus-bas"
+		},
+		{
+			"libelle": "Quartiers",
+			"valeur": "quartiers",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Meilleure carte Ville",
+			"valeur": "meilleure-carte",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Prestige sur la piste",
+			"aide": "Prestige gagné pendant la partie, avant le décompte final. Ajoutez les tours de piste complets",
+			"section": "Prestige",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "cartes-ville",
+			"libelle": "Cartes Ville",
+			"aide": "Total du prestige de fin de partie de toutes vos cartes posées, même retournées ou recouvertes",
+			"section": "Prestige",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent en livres",
+			"aide": "Tout votre argent, avant de rembourser. L'application rembourse, puis compte 1 point pour 3 livres restantes",
+			"section": "Argent et emprunts",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "emprunts",
+			"libelle": "Emprunts en cours",
+			"unite": "un emprunt",
+			"aide": "Emprunts de 10 livres pas encore remboursés. Chacun coûte 15 livres, ou 7 points si l'argent manque",
+			"section": "Argent et emprunts",
+			"type": "compteur",
+			"min": 0,
+			"max": 28
+		},
+		{
+			"id": "pauvrete",
+			"libelle": "Pauvreté",
+			"aide": "Total de vos jetons, avant de rendre quoi que ce soit. Un jeton peut valoir 1, 5 ou 15",
+			"section": "Pauvreté",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "main",
+			"libelle": "Cartes encore en main",
+			"unite": "une carte en main",
+			"aide": "Chaque carte ajoute 1 pauvreté. Ne l'ajoutez pas vous-même à la case Pauvreté",
+			"section": "Pauvreté",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "quartiers",
+			"libelle": "Quartiers achetés",
+			"unite": "un quartier",
+			"aide": "Ne rapporte rien ici : sert seulement en cas d'égalité",
+			"section": "Égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "meilleure-carte",
+			"libelle": "Meilleure carte Ville",
+			"aide": "Prestige de fin de partie de votre carte la plus forte. Sert seulement si l'égalité persiste",
+			"section": "Égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-rembourses",
+			"libelle": "Emprunts remboursés",
+			"valeur": {
+				"min": [
+					"emprunts",
+					{
+						"quotient": [
+							"argent",
+							15
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent restant",
+			"valeur": {
+				"quotient": [
+					{
+						"difference": [
+							"argent",
+							{
+								"produit": [
+									15,
+									"interne-rembourses"
+								]
+							}
+						]
+					},
+					3
+				]
+			}
+		},
+		{
+			"id": "points-emprunts",
+			"libelle": "Emprunts non remboursés",
+			"valeur": {
+				"oppose": {
+					"produit": [
+						7,
+						{
+							"difference": [
+								"emprunts",
+								"interne-rembourses"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-pauvrete",
+			"libelle": "Pauvreté totale",
+			"valeur": {
+				"difference": [
+					"pauvrete",
+					{
+						"oppose": "main"
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-pauvrete-restante",
+			"libelle": "Pauvreté restante",
+			"valeur": {
+				"difference": [
+					"interne-pauvrete",
+					{
+						"min": [
+							"interne-pauvrete",
+							{
+								"autres": {
+									"operation": "min",
+									"valeur": "interne-pauvrete"
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-pauvrete",
+			"libelle": "Prestige perdu par la pauvreté",
+			"valeur": {
+				"oppose": {
+					"si": {
+						"compare": [
+							"interne-pauvrete-restante",
+							">",
+							10
+						]
+					},
+					"alors": {
+						"somme": [
+							15,
+							{
+								"produit": [
+									3,
+									{
+										"difference": [
+											"interne-pauvrete-restante",
+											10
+										]
+									}
+								]
+							}
+						]
+					},
+					"sinon": {
+						"table": {
+							"valeur": "interne-pauvrete-restante",
+							"points": [
+								0,
+								1,
+								1,
+								2,
+								3,
+								5,
+								7,
+								9,
+								11,
+								13,
+								15
+							]
+						}
+					}
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"cartes-ville",
+			"points-argent",
+			"points-emprunts",
+			"points-pauvrete"
+		]
+	},
+	"source": {
+		"titre": "Règle London, seconde édition, Osprey Games, 2017, livret anglais",
+		"url": "https://ospreypublishing.com/media/hgkdrmhp/london_rulebook_web.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Section « Game End », tableau de pauvreté au dos du livret. Livret français de Londres (Origames, 2019) introuvable : les termes sont traduits par nos soins et peuvent différer de la boîte. Plusieurs plafonds de saisie sont larges et choisis par nous."
+	},
+	"remarques": [
+		"Pauvreté : la personne qui en a le moins rend tous ses jetons, les autres en rendent autant. Il reste ensuite 1 ou 2 : 1 point perdu, 3 : 2, 4 : 3, 5 : 5, 6 : 7, 7 : 9, 8 : 11, 9 : 13, 10 : 15, puis 3 de plus par jeton au-delà de 10.",
+		"Égalité : le moins de pauvreté, puis le plus de quartiers, puis la carte Ville qui vaut le plus de prestige.",
+		"Première édition (Treefrog, 2010) : ajoutez à la case Prestige sur la piste les points des arrondissements occupés, plus 2 points pour chacun d'eux qui a un marqueur de métro. Un emprunt de 40 livres compte pour 4. Le reste du décompte est le même."
+	]
+}

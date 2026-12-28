@@ -1,0 +1,245 @@
+{
+	"format": 1,
+	"id": "iki",
+	"version": 1,
+	"nom": "IKI",
+	"motsCles": [
+		"iki",
+		"a game of edo artisans",
+		"koota yamada",
+		"sorry we are french",
+		"gigamic",
+		"edo",
+		"japon",
+		"tokyo",
+		"artisans",
+		"nihonbashi",
+		"kobun",
+		"oyakata"
+	],
+	"symbole": "temple",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Lutte contre le feu",
+			"valeur": "pompiers",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Marqueur le plus haut de la pile",
+			"valeur": "pile",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Piste de score",
+			"aide": "IKI gagnés pendant la partie, lus sur la piste",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "types",
+			"libelle": "Types de personnages",
+			"unite": "un type",
+			"aide": "Types différents engagés, à la retraite ou encore sur le plateau : 1, 4, 9, 16 ou 25 points. Les bâtiments ne sont pas un type",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "poissons",
+			"libelle": "Poissons",
+			"unite": "un poisson",
+			"aide": "Un par saison au plus : 3, 6, 10 ou 15 points pour 1 à 4 poissons",
+			"section": "Poissons",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "bonus-poissons",
+			"libelle": "Bonus des poissons",
+			"aide": "Total des points en plus écrits sur vos poissons les plus chers : 1 au printemps, 7 en été, 1 en automne, 7 en hiver. Sinon 0",
+			"section": "Poissons",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "tabac",
+			"libelle": "Blagues à tabac",
+			"aide": "Total de vos jetons, avant de doubler",
+			"section": "Tabac",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "pipe",
+			"libelle": "Au moins une pipe",
+			"aide": "Double les points de vos blagues à tabac. La case elle-même ne rapporte rien",
+			"section": "Tabac",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments",
+			"aide": "Total de vos bâtiments. Le restaurant vaut autant que vos poissons, bonus compris",
+			"type": "nombre",
+			"min": 0,
+			"max": 182
+		},
+		{
+			"id": "kobans",
+			"libelle": "Kobans",
+			"unite": "un koban",
+			"aide": "3 points chacun",
+			"section": "Ressources",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "bois",
+			"libelle": "Bois",
+			"unite": "un bois",
+			"aide": "1 point chacun",
+			"section": "Ressources",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "mons",
+			"libelle": "Mons",
+			"aide": "1 point pour 4 mons. Le riz et les sandales ne valent rien",
+			"section": "Ressources",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "pompiers",
+			"libelle": "Lutte contre le feu",
+			"unite": "un niveau",
+			"aide": "Votre niveau sur la piste, de 0 à 10. Sert seulement à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "pile",
+			"libelle": "Marqueur le plus haut",
+			"aide": "Encore à égalité sur la piste du feu : cochez pour la personne dont le marqueur est au-dessus des autres dans la pile. Ne rapporte aucun point",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-types",
+			"libelle": "Points de la variété",
+			"valeur": {
+				"produit": [
+					"types",
+					"types"
+				]
+			}
+		},
+		{
+			"id": "points-poissons",
+			"libelle": "Points des poissons",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "poissons",
+							"points": [
+								0,
+								3,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					"bonus-poissons"
+				]
+			}
+		},
+		{
+			"id": "points-tabac",
+			"libelle": "Points du tabac",
+			"valeur": {
+				"produit": [
+					"tabac",
+					{
+						"somme": [
+							1,
+							"pipe"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							3,
+							"kobans"
+						]
+					},
+					"bois",
+					{
+						"quotient": [
+							"mons",
+							4
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-types",
+			"points-poissons",
+			"points-tabac",
+			"batiments",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Règle IKI, Sorry We Are French, 2021, livret anglais",
+		"url": "https://export.gigamic.com/wp-content/uploads/2021/07/RULES_IKI_EN.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 10 et 11, bâtiments et jetons pages 15 et 16. Livret français introuvable en ligne : les termes sont traduits par nos soins. Les plafonds de la piste, du tabac et des ressources sont les nôtres."
+	},
+	"remarques": [
+		"Marionnettiste : une fois à la retraite, choisissez son type avant de compter.",
+		"Égalité : le plus haut niveau de lutte contre le feu l'emporte, puis le marqueur le plus haut dans la pile.",
+		"Cette feuille suit l'édition de 2021. La première édition, de 2015, et l'extension Akebono n'ont pas été vérifiées."
+	]
+}

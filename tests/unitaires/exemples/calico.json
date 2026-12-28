@@ -1,0 +1,110 @@
+[
+	{
+		"nom": "exemple du livret, page 8 : la courtepointe d'Ari",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 29,
+					"chats": 23,
+					"boutons": 7,
+					"jetons-chat": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 73
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux jetons chat",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 20,
+					"chats": 14,
+					"boutons": 4,
+					"jetons-chat": 2
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 20,
+					"chats": 14,
+					"boutons": 4,
+					"jetons-chat": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 46
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité de points et de chats, départagée aux boutons",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 15,
+					"chats": 9,
+					"boutons": 5,
+					"jetons-chat": 3
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 18,
+					"chats": 9,
+					"boutons": 4,
+					"jetons-chat": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 39
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : aucun objectif validé, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"objectifs": 0,
+					"chats": 6,
+					"boutons": 2,
+					"jetons-chat": 2
+				}
+			},
+			"B": {
+				"0": {
+					"objectifs": 0,
+					"chats": 6,
+					"boutons": 2,
+					"jetons-chat": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,114 @@
+[
+	{
+		"nom": "Blanc : les six exemples de décompte du livret, pages 17 à 19, réunis en une seule ère. Total et adversaire B inventés",
+		"manches": 1,
+		"saisies": {
+			"Blanc": {
+				"0": {
+					"immediats": 0,
+					"duat": -2,
+					"contrats": 6,
+					"necropole": 5,
+					"obelisque": 10,
+					"grande-pyramide": 10,
+					"reines": 13
+				}
+			},
+			"B": {
+				"0": {
+					"immediats": 3,
+					"duat": 1,
+					"contrats": 4,
+					"necropole": 6,
+					"obelisque": 6,
+					"grande-pyramide": 8,
+					"reines": 4
+				}
+			}
+		},
+		"totaux": {
+			"Blanc": 52,
+			"B": 42
+		},
+		"gagnants": [
+			"Blanc"
+		]
+	},
+	{
+		"nom": "inventé : trois ères, égalité départagée à la pureté du cœur",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"immediats": 2,
+					"duat": -6,
+					"contrats": 1,
+					"necropole": 2,
+					"obelisque": 2,
+					"grande-pyramide": 1,
+					"reines": 0
+				},
+				"1": {
+					"immediats": 3,
+					"duat": -1,
+					"contrats": 5,
+					"necropole": 6,
+					"obelisque": 6,
+					"grande-pyramide": 6,
+					"reines": 4
+				},
+				"2": {
+					"immediats": 4,
+					"duat": 3,
+					"contrats": 14,
+					"necropole": 10,
+					"obelisque": 10,
+					"grande-pyramide": 14,
+					"reines": 12
+				},
+				"F": {
+					"purete": 31
+				}
+			},
+			"B": {
+				"0": {
+					"immediats": 1,
+					"duat": -7,
+					"contrats": 2,
+					"necropole": 0,
+					"obelisque": 4,
+					"grande-pyramide": 2,
+					"reines": 1
+				},
+				"1": {
+					"immediats": 4,
+					"duat": 0,
+					"contrats": 6,
+					"necropole": 4,
+					"obelisque": 10,
+					"grande-pyramide": 4,
+					"reines": 3
+				},
+				"2": {
+					"immediats": 5,
+					"duat": 2,
+					"contrats": 12,
+					"necropole": 8,
+					"obelisque": 14,
+					"grande-pyramide": 10,
+					"reines": 13
+				},
+				"F": {
+					"purete": 28
+				}
+			}
+		},
+		"totaux": {
+			"A": 108,
+			"B": 108
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

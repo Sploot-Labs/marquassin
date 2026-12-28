@@ -1,0 +1,291 @@
+{
+	"format": 1,
+	"id": "coimbra",
+	"version": 1,
+	"nom": "Coimbra",
+	"motsCles": [
+		"eggertspiele",
+		"plan b games",
+		"brasini",
+		"gigli",
+		"portugal",
+		"université",
+		"dés",
+		"monastères",
+		"pèlerin"
+	],
+	"symbole": "livreouvert",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ordre du tour",
+			"valeur": "ordre",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final. Comptez 100 par tour complet. Peut être négatif",
+			"type": "nombre",
+			"min": -50,
+			"max": 500
+		},
+		{
+			"id": "voyages",
+			"libelle": "Cartes Voyage",
+			"aide": "Total des cartes qui portent un de vos disques, 0 sinon",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "grise",
+			"libelle": "Piste grise",
+			"aide": "Conseil. Points de la tuile pour votre place : 1re, 2e, et 3e seulement à quatre. 0 sinon",
+			"section": "Pistes d'influence",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "orange",
+			"libelle": "Piste orange",
+			"aide": "Marchands. Sur la même case, le disque du dessous est devant",
+			"section": "Pistes d'influence",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "violette",
+			"libelle": "Piste violette",
+			"aide": "Religieux. À deux, la 2e place ne rapporte que si elle est à 3 cases ou moins de la 1re",
+			"section": "Pistes d'influence",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "verte",
+			"libelle": "Piste verte",
+			"aide": "Érudits. Un disque resté sur la case 0 ne rapporte rien",
+			"section": "Pistes d'influence",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "serie-5",
+			"libelle": "Séries de 5 diplômes",
+			"unite": "une série",
+			"aide": "12 points chacune. Diplômes tous différents ; un joker remplace n'importe lequel",
+			"section": "Diplômes",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-4",
+			"libelle": "Séries de 4 diplômes",
+			"unite": "une série",
+			"aide": "8 points chacune",
+			"section": "Diplômes",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-3",
+			"libelle": "Séries de 3 diplômes",
+			"unite": "une série",
+			"aide": "4 points chacune",
+			"section": "Diplômes",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-2",
+			"libelle": "Séries de 2 diplômes",
+			"unite": "une série",
+			"aide": "2 points chacune",
+			"section": "Diplômes",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "serie-1",
+			"libelle": "Diplômes seuls",
+			"unite": "un diplôme",
+			"aide": "1 point chacun. Un diplôme ne sert que dans une série",
+			"section": "Diplômes",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "personnages",
+			"libelle": "Bonus de fin des Personnages",
+			"aide": "Total de vos cartes à bonus de fin de partie, 0 sinon",
+			"section": "Personnages et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "gardes",
+			"libelle": "Gardes restants",
+			"aide": "1 point pour 2, en réunissant gardes, pièces et couronnes",
+			"section": "Personnages et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"section": "Personnages et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "couronnes",
+			"libelle": "Couronnes",
+			"aide": "Dernière manche : jetons, tuile Faveur, et drapeau où se trouve votre lion",
+			"section": "Personnages et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "Numéro du drapeau où se trouve votre lion ; le plus petit l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-influence",
+			"libelle": "Points des pistes d'influence",
+			"valeur": {
+				"somme": [
+					"grise",
+					"orange",
+					"violette",
+					"verte"
+				]
+			}
+		},
+		{
+			"id": "points-diplomes",
+			"libelle": "Points des diplômes",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							12,
+							"serie-5"
+						]
+					},
+					{
+						"produit": [
+							8,
+							"serie-4"
+						]
+					},
+					{
+						"produit": [
+							4,
+							"serie-3"
+						]
+					},
+					{
+						"produit": [
+							2,
+							"serie-2"
+						]
+					},
+					{
+						"produit": [
+							1,
+							"serie-1"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-reserve",
+			"libelle": "Points des gardes, pièces et couronnes",
+			"valeur": {
+				"quotient": [
+					{
+						"somme": [
+							"gardes",
+							"pieces",
+							"couronnes"
+						]
+					},
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"voyages",
+			"points-influence",
+			"points-diplomes",
+			"personnages",
+			"points-reserve"
+		]
+	},
+	"source": {
+		"titre": "Règle Coimbra, eggertspiele, 2018, livret en anglais",
+		"url": "https://cdn.1j1ju.com/medias/08/0e/b2-coimbra-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 10 et 11, cartes pages 15 et 16. Le livret français n'a pas été trouvé : les termes français sont traduits par nos soins et peuvent différer de ceux de la boîte. Le livret ne chiffre pas de score complet."
+	},
+	"remarques": [
+		"Les points gagnés en cours de partie sont déjà sur la piste de score : relevez-la avant le décompte final.",
+		"Pour chaque piste d'influence, lisez sur sa tuile les points de votre place. À deux ou trois, seules les deux premières places rapportent.",
+		"Formez les plus grandes séries de diplômes possibles. Ceux des monastères comptent aussi."
+	]
+}

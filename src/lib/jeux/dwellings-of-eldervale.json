@@ -1,0 +1,641 @@
+{
+	"format": 1,
+	"id": "dwellings-of-eldervale",
+	"version": 1,
+	"nom": "Dwellings of Eldervale",
+	"motsCles": [
+		"eldervale",
+		"habitations",
+		"elements",
+		"dragons",
+		"monstres",
+		"ouvriers",
+		"breaking games",
+		"laurie"
+	],
+	"symbole": "maison",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ressources",
+			"valeur": "ressources",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "orbes",
+			"libelle": "Orbes non dépensés",
+			"unite": "un orbe",
+			"aide": "Chacun rapporte 1 point",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "depart",
+			"libelle": "Carte de départ",
+			"aide": "Le nombre à côté de votre marqueur sur la piste de l'élément de cette carte. 0 si vous n'y avez plus de marqueur",
+			"type": "compteur",
+			"min": 0,
+			"max": 5,
+			"valeurs": [
+				0,
+				2,
+				3,
+				4,
+				5
+			]
+		},
+		{
+			"id": "piste-1",
+			"libelle": "Marqueur 1",
+			"aide": "Le nombre à côté de votre marqueur de pouvoir sur la piste de cet élément",
+			"section": "Premier élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 5,
+			"valeurs": [
+				0,
+				2,
+				3,
+				4,
+				5
+			]
+		},
+		{
+			"id": "habitations-1",
+			"libelle": "Habitations 1",
+			"unite": "une habitation",
+			"aide": "Vos habitations sur les royaumes de cet élément. Un royaume à deux symboles ne compte qu'une fois",
+			"section": "Premier élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "cartes-1",
+			"libelle": "Cartes aventure 1",
+			"unite": "une carte aventure",
+			"aide": "Toutes vos cartes de cet élément, sans la carte de départ. L'application applique la limite de 3 cartes par habitation",
+			"section": "Premier élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "piste-2",
+			"libelle": "Marqueur 2",
+			"aide": "Le nombre à côté de votre marqueur de pouvoir sur la piste de cet élément. 0 si ce marqueur n'est sur aucune piste",
+			"section": "Deuxième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 5,
+			"valeurs": [
+				0,
+				2,
+				3,
+				4,
+				5
+			]
+		},
+		{
+			"id": "habitations-2",
+			"libelle": "Habitations 2",
+			"unite": "une habitation",
+			"aide": "Vos habitations sur les royaumes de cet élément. Un royaume à deux symboles ne compte qu'une fois",
+			"section": "Deuxième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "cartes-2",
+			"libelle": "Cartes aventure 2",
+			"unite": "une carte aventure",
+			"aide": "Toutes vos cartes de cet élément, sans la carte de départ. L'application applique la limite de 3 cartes par habitation",
+			"section": "Deuxième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "piste-3",
+			"libelle": "Marqueur 3",
+			"aide": "Le nombre à côté de votre marqueur de pouvoir sur la piste de cet élément. 0 si ce marqueur n'est sur aucune piste",
+			"section": "Troisième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 5,
+			"valeurs": [
+				0,
+				2,
+				3,
+				4,
+				5
+			]
+		},
+		{
+			"id": "habitations-3",
+			"libelle": "Habitations 3",
+			"unite": "une habitation",
+			"aide": "Vos habitations sur les royaumes de cet élément. Un royaume à deux symboles ne compte qu'une fois",
+			"section": "Troisième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "cartes-3",
+			"libelle": "Cartes aventure 3",
+			"unite": "une carte aventure",
+			"aide": "Toutes vos cartes de cet élément, sans la carte de départ. L'application applique la limite de 3 cartes par habitation",
+			"section": "Troisième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "piste-4",
+			"libelle": "Marqueur 4",
+			"aide": "Le nombre à côté de votre marqueur de pouvoir sur la piste de cet élément. 0 si ce marqueur n'est sur aucune piste",
+			"section": "Quatrième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 5,
+			"valeurs": [
+				0,
+				2,
+				3,
+				4,
+				5
+			]
+		},
+		{
+			"id": "habitations-4",
+			"libelle": "Habitations 4",
+			"unite": "une habitation",
+			"aide": "Vos habitations sur les royaumes de cet élément. Un royaume à deux symboles ne compte qu'une fois",
+			"section": "Quatrième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "cartes-4",
+			"libelle": "Cartes aventure 4",
+			"unite": "une carte aventure",
+			"aide": "Toutes vos cartes de cet élément, sans la carte de départ. L'application applique la limite de 3 cartes par habitation",
+			"section": "Quatrième élément",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "habitations-autres",
+			"libelle": "Habitations dans un autre élément",
+			"unite": "une habitation",
+			"aide": "Celles d'un élément où vous n'avez pas de marqueur. Elles ne rapportent rien, mais chacune permet de compter 3 cartes",
+			"section": "Autres points",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "coffres",
+			"libelle": "Cartes Coffre",
+			"aide": "Additionnez les points de fin de partie écrits sur ces cartes",
+			"section": "Autres points",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "propheties",
+			"libelle": "Prophéties",
+			"aide": "Additionnez les points des cartes Prophétie de votre main",
+			"section": "Autres points",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"aide": "Comptez aussi vos cartes Magie. Ne change pas le total",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-limite",
+			"libelle": "Cartes aventure comptées au plus",
+			"valeur": {
+				"produit": [
+					3,
+					{
+						"somme": [
+							"habitations-1",
+							"habitations-2",
+							"habitations-3",
+							"habitations-4",
+							"habitations-autres"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-marqueurs",
+			"libelle": "Points des marqueurs",
+			"valeur": {
+				"somme": [
+					"piste-1",
+					"piste-2",
+					"piste-3",
+					"piste-4"
+				]
+			}
+		},
+		{
+			"id": "points-habitations",
+			"libelle": "Points des habitations",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"piste-1",
+							"habitations-1"
+						]
+					},
+					{
+						"produit": [
+							"piste-2",
+							"habitations-2"
+						]
+					},
+					{
+						"produit": [
+							"piste-3",
+							"habitations-3"
+						]
+					},
+					{
+						"produit": [
+							"piste-4",
+							"habitations-4"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-cartes",
+			"libelle": "Points des cartes aventure",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							{
+								"min": [
+									"interne-limite",
+									{
+										"somme": [
+											{
+												"si": {
+													"compare": [
+														"piste-1",
+														">=",
+														2
+													]
+												},
+												"alors": "cartes-1",
+												"sinon": {
+													"produit": [
+														0,
+														"cartes-1"
+													]
+												}
+											},
+											{
+												"si": {
+													"compare": [
+														"piste-2",
+														">=",
+														2
+													]
+												},
+												"alors": "cartes-2",
+												"sinon": {
+													"produit": [
+														0,
+														"cartes-2"
+													]
+												}
+											},
+											{
+												"si": {
+													"compare": [
+														"piste-3",
+														">=",
+														2
+													]
+												},
+												"alors": "cartes-3",
+												"sinon": {
+													"produit": [
+														0,
+														"cartes-3"
+													]
+												}
+											},
+											{
+												"si": {
+													"compare": [
+														"piste-4",
+														">=",
+														2
+													]
+												},
+												"alors": "cartes-4",
+												"sinon": {
+													"produit": [
+														0,
+														"cartes-4"
+													]
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"min": [
+							"interne-limite",
+							{
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"piste-1",
+												">=",
+												3
+											]
+										},
+										"alors": "cartes-1",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-1"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-2",
+												">=",
+												3
+											]
+										},
+										"alors": "cartes-2",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-2"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-3",
+												">=",
+												3
+											]
+										},
+										"alors": "cartes-3",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-3"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-4",
+												">=",
+												3
+											]
+										},
+										"alors": "cartes-4",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-4"
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"min": [
+							"interne-limite",
+							{
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"piste-1",
+												">=",
+												4
+											]
+										},
+										"alors": "cartes-1",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-1"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-2",
+												">=",
+												4
+											]
+										},
+										"alors": "cartes-2",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-2"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-3",
+												">=",
+												4
+											]
+										},
+										"alors": "cartes-3",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-3"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-4",
+												">=",
+												4
+											]
+										},
+										"alors": "cartes-4",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-4"
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"min": [
+							"interne-limite",
+							{
+								"somme": [
+									{
+										"si": {
+											"compare": [
+												"piste-1",
+												">=",
+												5
+											]
+										},
+										"alors": "cartes-1",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-1"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-2",
+												">=",
+												5
+											]
+										},
+										"alors": "cartes-2",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-2"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-3",
+												">=",
+												5
+											]
+										},
+										"alors": "cartes-3",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-3"
+											]
+										}
+									},
+									{
+										"si": {
+											"compare": [
+												"piste-4",
+												">=",
+												5
+											]
+										},
+										"alors": "cartes-4",
+										"sinon": {
+											"produit": [
+												0,
+												"cartes-4"
+											]
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"orbes",
+			"depart",
+			"points-marqueurs",
+			"points-habitations",
+			"points-cartes",
+			"coffres",
+			"propheties"
+		]
+	},
+	"source": {
+		"titre": "Dwellings of Eldervale, Rulebook, livret anglais de Breaking Games (copie)",
+		"url": "https://www.rulespal.com/rulebooks/dwellings-of-eldervale.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 19, pistes de pouvoir page 17, coffres page 13. Pas d'exemple chiffré complet dans le livret. Aucune édition française trouvée : les termes français sont traduits de l'anglais. Livret des annexes non lu, mode solo non pris en compte."
+	},
+	"remarques": [
+		"Vos cartes aventure comptent dans la limite de 3 par habitation, tous éléments confondus. L'application garde celles qui rapportent le plus. La carte de départ compte toujours.",
+		"Égalité : le plus de ressources l'emporte, cartes Magie comprises, puis la victoire est partagée.",
+		"À deux contre deux, additionnez les totaux des deux partenaires."
+	]
+}

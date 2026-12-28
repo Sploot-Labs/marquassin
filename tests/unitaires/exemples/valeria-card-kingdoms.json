@@ -1,0 +1,100 @@
+[
+	{
+		"nom": "inventé : partie à trois, avec les 5 points de Duc de l'exemple du livret page 15",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"monstres": 14,
+					"domaines": 9,
+					"jetons": 11,
+					"duc": 5
+				}
+			},
+			"B": {
+				"0": {
+					"monstres": 8,
+					"domaines": 16,
+					"jetons": 6,
+					"duc": 12
+				}
+			},
+			"C": {
+				"0": {
+					"monstres": 21,
+					"domaines": 4,
+					"jetons": 9,
+					"duc": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 42,
+			"C": 41
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le moins de cartes l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"monstres": 12,
+					"domaines": 10,
+					"jetons": 8,
+					"duc": 10,
+					"cartes": 17
+				}
+			},
+			"B": {
+				"0": {
+					"monstres": 20,
+					"domaines": 5,
+					"jetons": 6,
+					"duc": 9,
+					"cartes": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucun Monstre, aucun Domaine, contre un score élevé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"monstres": 0,
+					"domaines": 0,
+					"jetons": 3,
+					"duc": 0
+				}
+			},
+			"B": {
+				"0": {
+					"monstres": 45,
+					"domaines": 22,
+					"jetons": 38,
+					"duc": 19
+				}
+			}
+		},
+		"totaux": {
+			"A": 3,
+			"B": 124
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,132 @@
+[
+	{
+		"nom": "livret page 7, A est Charles : 36 points de production, seuls chiffrés par le livret. B est inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"maitre": 13,
+					"ressource": 9,
+					"gros": 0,
+					"petits": 0
+				}
+			},
+			"B": {
+				"0": {
+					"maitre": 5,
+					"ressource": 6,
+					"gros": 1,
+					"petits": 2,
+					"carte": true,
+					"premier": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à quatre, égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"maitre": 0,
+					"ressource": 0,
+					"gros": 0,
+					"petits": 1
+				}
+			},
+			"B": {
+				"0": {
+					"maitre": 14,
+					"ressource": 10,
+					"gros": 2,
+					"petits": 0
+				}
+			},
+			"C": {
+				"0": {
+					"maitre": 15,
+					"ressource": 8,
+					"gros": 0,
+					"petits": 4
+				}
+			},
+			"D": {
+				"0": {
+					"maitre": 17,
+					"ressource": 5,
+					"gros": 3,
+					"petits": 1,
+					"carte": true,
+					"premier": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 2,
+			"B": 48,
+			"C": 48,
+			"D": 44
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : à quatre, limites des multiplicateurs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"maitre": 20,
+					"ressource": 14,
+					"gros": 4,
+					"petits": 0,
+					"carte": true
+				}
+			},
+			"B": {
+				"0": {
+					"maitre": 18,
+					"ressource": 12,
+					"gros": 3,
+					"petits": 3,
+					"premier": true
+				}
+			},
+			"C": {
+				"0": {
+					"maitre": 4,
+					"ressource": 7,
+					"gros": 0,
+					"petits": 2
+				}
+			},
+			"D": {
+				"0": {
+					"maitre": 0,
+					"ressource": 3,
+					"gros": 0,
+					"petits": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 104,
+			"B": 91,
+			"C": 25,
+			"D": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

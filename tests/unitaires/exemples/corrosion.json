@@ -1,0 +1,99 @@
+[
+	{
+		"nom": "livret page 11 : 66 points, dont 11 points verts et 6 jetons spéciaux lus sur l'image. Adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"verts": 11,
+					"speciaux": 6,
+					"machines": 20,
+					"recompenses": 29
+				}
+			},
+			"B": {
+				"0": {
+					"verts": 14,
+					"speciaux": 3,
+					"machines": 16,
+					"recompenses": 18
+				}
+			}
+		},
+		"totaux": {
+			"A": 66,
+			"B": 51
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le plus de jetons spéciaux gagne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"verts": 20,
+					"speciaux": 4,
+					"machines": 18,
+					"recompenses": 12
+				}
+			},
+			"B": {
+				"0": {
+					"verts": 15,
+					"speciaux": 9,
+					"machines": 12,
+					"recompenses": 18
+				}
+			},
+			"C": {
+				"0": {
+					"verts": 10,
+					"speciaux": 12,
+					"machines": 8,
+					"recompenses": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 54,
+			"B": 54,
+			"C": 36
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité jusqu'aux jetons spéciaux, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"verts": 12,
+					"speciaux": 5,
+					"machines": 10,
+					"recompenses": 0
+				}
+			},
+			"B": {
+				"0": {
+					"verts": 4,
+					"speciaux": 5,
+					"machines": 6,
+					"recompenses": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

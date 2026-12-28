@@ -1,0 +1,146 @@
+{
+	"format": 1,
+	"id": "rise-of-augustus",
+	"version": 1,
+	"nom": "Augustus",
+	"motsCles": [
+		"rise of augustus",
+		"rome",
+		"empire romain",
+		"légions",
+		"sénateurs",
+		"provinces",
+		"bingo",
+		"paolo mori",
+		"vincent dutrait",
+		"hurrican"
+	],
+	"symbole": "bouclier",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Plus de sénateurs contrôlés",
+			"valeur": "senateurs",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "recompenses",
+			"libelle": "Récompenses",
+			"aide": "Somme des points de vos tuiles Récompense : couleur, nombre d'objectifs, or et blé",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs à points fixes",
+			"aide": "Somme des lauriers chiffrés de vos objectifs sous contrôle, sans ceux marqués d'un « ? »",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "pouvoir-1",
+			"libelle": "Objectif « ? » n° 1",
+			"aide": "Points donnés par le pouvoir de fin de partie d'un objectif marqué « ? ». Respectez le maximum écrit sur la carte",
+			"section": "Pouvoirs de fin de partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "pouvoir-2",
+			"libelle": "Objectif « ? » n° 2",
+			"aide": "Une case par objectif marqué « ? ». Laissez vide si vous n'en avez pas d'autre",
+			"section": "Pouvoirs de fin de partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "pouvoir-3",
+			"libelle": "Objectif « ? » n° 3",
+			"aide": "Une case par objectif marqué « ? ». Laissez vide si vous n'en avez pas d'autre",
+			"section": "Pouvoirs de fin de partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "pouvoir-4",
+			"libelle": "Objectif « ? » n° 4",
+			"aide": "Une case par objectif marqué « ? ». Laissez vide si vous n'en avez pas d'autre",
+			"section": "Pouvoirs de fin de partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "pouvoir-5",
+			"libelle": "Objectif « ? » n° 5",
+			"aide": "Une case par objectif marqué « ? ». Laissez vide si vous n'en avez pas d'autre",
+			"section": "Pouvoirs de fin de partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "pouvoir-6",
+			"libelle": "Objectif « ? » n° 6",
+			"aide": "Une case par objectif marqué « ? ». Laissez vide si vous n'en avez pas d'autre",
+			"section": "Pouvoirs de fin de partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "senateurs",
+			"libelle": "Sénateurs",
+			"unite": "un sénateur",
+			"aide": "Seulement en cas d'égalité : nombre de sénateurs parmi vos objectifs sous contrôle. Ne rapporte rien",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		}
+	],
+	"score": {
+		"somme": [
+			"recompenses",
+			"objectifs",
+			"pouvoir-1",
+			"pouvoir-2",
+			"pouvoir-3",
+			"pouvoir-4",
+			"pouvoir-5",
+			"pouvoir-6"
+		]
+	},
+	"source": {
+		"titre": "Règles du jeu Augustus, Hurrican, 2013, livret français",
+		"url": "https://cdn.1j1ju.com/medias/d5/0c/a9-augustus-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu. Les lignes suivent le bloc de score montré page 5. Le livret ne donne pas de plafond : ceux des cases sont choisis larges."
+	},
+	"remarques": [
+		"La partie s'arrête à la fin du tour où quelqu'un a sept objectifs sous contrôle. Seuls les objectifs sous contrôle comptent, pas ceux en cours de conquête.",
+		"Un objectif « ? » peut avoir un maximum : dans l'exemple du livret, dix boucliers à 1 point ne rapportent que 8 points.",
+		"Égalité : le plus de sénateurs contrôlés l'emporte. Le livret ne dit rien au-delà."
+	]
+}

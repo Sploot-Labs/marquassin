@@ -1,0 +1,236 @@
+[
+	{
+		"nom": "exemple du livret : évaluation de Rouge (A), page 19, avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"transsiberien": 12,
+					"petersbourg": 0,
+					"kiev": 3,
+					"industrie": 5
+				},
+				"F": {
+					"cartes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"transsiberien": 6,
+					"petersbourg": 0,
+					"kiev": 3,
+					"industrie": 5
+				},
+				"F": {
+					"cartes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 14
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple du livret : majorité des conducteurs, page 21 (Rouge A, Jaune B, Bleu C, Vert D), le reste à zéro",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"transsiberien": 0,
+					"petersbourg": 0,
+					"kiev": 0,
+					"industrie": 0
+				},
+				"F": {
+					"cartes": 0,
+					"premier": true
+				}
+			},
+			"B": {
+				"0": {
+					"transsiberien": 0,
+					"petersbourg": 0,
+					"kiev": 0,
+					"industrie": 0
+				},
+				"F": {
+					"cartes": 0,
+					"second": true
+				}
+			},
+			"C": {
+				"0": {
+					"transsiberien": 0,
+					"petersbourg": 0,
+					"kiev": 0,
+					"industrie": 0
+				},
+				"F": {
+					"cartes": 0
+				}
+			},
+			"D": {
+				"0": {
+					"transsiberien": 0,
+					"petersbourg": 0,
+					"kiev": 0,
+					"industrie": 0
+				},
+				"F": {
+					"cartes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 20,
+			"C": 0,
+			"D": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : partie de 6 manches à deux",
+		"manches": 6,
+		"saisies": {
+			"A": {
+				"0": {
+					"transsiberien": 3,
+					"petersbourg": 0,
+					"kiev": 1,
+					"industrie": 0
+				},
+				"1": {
+					"transsiberien": 8,
+					"petersbourg": 0,
+					"kiev": 3,
+					"industrie": 5,
+					"immediats": 3
+				},
+				"2": {
+					"transsiberien": 16,
+					"petersbourg": 2,
+					"kiev": 6,
+					"industrie": 5
+				},
+				"3": {
+					"transsiberien": 30,
+					"petersbourg": 6,
+					"kiev": 10,
+					"industrie": 10,
+					"immediats": 5
+				},
+				"4": {
+					"transsiberien": 48,
+					"petersbourg": 8,
+					"kiev": 10,
+					"industrie": 10
+				},
+				"5": {
+					"transsiberien": 62,
+					"petersbourg": 12,
+					"kiev": 15,
+					"industrie": 15
+				},
+				"F": {
+					"cartes": 30,
+					"second": true
+				}
+			},
+			"B": {
+				"0": {
+					"transsiberien": 2,
+					"petersbourg": 0,
+					"kiev": 0,
+					"industrie": 5
+				},
+				"1": {
+					"transsiberien": 6,
+					"petersbourg": 0,
+					"kiev": 1,
+					"industrie": 10
+				},
+				"2": {
+					"transsiberien": 10,
+					"petersbourg": 4,
+					"kiev": 3,
+					"industrie": 15,
+					"immediats": 10
+				},
+				"3": {
+					"transsiberien": 18,
+					"petersbourg": 14,
+					"kiev": 6,
+					"industrie": 20
+				},
+				"4": {
+					"transsiberien": 26,
+					"petersbourg": 18,
+					"kiev": 10,
+					"industrie": 25
+				},
+				"5": {
+					"transsiberien": 34,
+					"petersbourg": 24,
+					"kiev": 10,
+					"industrie": 30
+				},
+				"F": {
+					"cartes": 20,
+					"premier": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 343,
+			"B": 361
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"transsiberien": 10,
+					"petersbourg": 0,
+					"kiev": 3,
+					"industrie": 5,
+					"immediats": 3
+				},
+				"F": {
+					"cartes": 15
+				}
+			},
+			"B": {
+				"0": {
+					"transsiberien": 12,
+					"petersbourg": 0,
+					"kiev": 0,
+					"industrie": 4
+				},
+				"F": {
+					"cartes": 0,
+					"second": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 36
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

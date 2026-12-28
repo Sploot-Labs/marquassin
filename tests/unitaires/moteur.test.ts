@@ -37,6 +37,10 @@ describe('exemples de chaque jeu', () => {
 });
 
 describe('cases vides', () => {
+	it('un bonus de majorité attend la saisie', () => {
+		const r = calculer(partie('cascadia', 'A', 'B', 'C'));
+		expect(r.participants[0]!.manches[0]!.calculs['bonus-montagnes']).toBeNull();
+	});
 	it('distingue vide et zéro', () => {
 		const p = partie('feuille-libre', 'A', 'B');
 		expect(calculer(p).participants[0]!.total).toBeNull();

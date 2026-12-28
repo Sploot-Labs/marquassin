@@ -1,0 +1,1972 @@
+{
+	"format": 1,
+	"id": "age-of-innovation",
+	"version": 1,
+	"nom": "Age of Innovation",
+	"motsCles": [
+		"terra mystica",
+		"factions",
+		"innovations",
+		"recherche",
+		"super meeple",
+		"feuerland",
+		"capstone",
+		"gestion"
+	],
+	"symbole": "hexagone",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Votre marqueur à la fin de la sixième manche, avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 400,
+			"raccourcis": [
+				1,
+				5,
+				10
+			]
+		},
+		{
+			"id": "agglomeration",
+			"libelle": "Plus grande agglomération",
+			"aide": "Nombre de vos bâtiments à portée les uns des autres, bâtiments neutres compris",
+			"section": "Plateau",
+			"type": "nombre",
+			"min": 0,
+			"max": 29
+		},
+		{
+			"id": "economie",
+			"libelle": "Économie",
+			"aide": "Niveau atteint, de 0 à 12",
+			"section": "Plateau Recherche",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "droit",
+			"libelle": "Droit",
+			"aide": "Niveau atteint, de 0 à 12",
+			"section": "Plateau Recherche",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "ingenierie",
+			"libelle": "Ingénierie",
+			"aide": "Niveau atteint, de 0 à 12",
+			"section": "Plateau Recherche",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "medecine",
+			"libelle": "Médecine",
+			"aide": "Niveau atteint, de 0 à 12",
+			"section": "Plateau Recherche",
+			"type": "nombre",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Après avoir converti toutes vos autres ressources en pièces",
+			"section": "Ressources",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "neutre",
+			"libelle": "Faction neutre",
+			"aide": "Partie à deux seulement : à cocher pour la faction neutre, qui compte dans les classements mais ne marque rien",
+			"section": "Partie à deux",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-code-economie",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"economie",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"siVide": [
+															"economie",
+															0
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"produit": [
+											{
+												"table": {
+													"valeur": {
+														"siVide": [
+															"economie",
+															0
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											},
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															{
+																"siVide": [
+																	"economie",
+																	0
+																]
+															},
+															8
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296
+													]
+												}
+											}
+										]
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-rang-economie",
+			"libelle": "Rang et égalités",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-economie",
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													"economie",
+													1
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															"economie",
+															1
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							36,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-economie",
+											{
+												"produit": [
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	"economie",
+																	1
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616
+															]
+														}
+													},
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	{
+																		"difference": [
+																			"economie",
+																			1
+																		]
+																	},
+																	8
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296
+															]
+														}
+													}
+												]
+											}
+										]
+									},
+									36
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-economie",
+			"libelle": "Points de l'économie",
+			"valeur": {
+				"si": {
+					"compare": [
+						"economie",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": "interne-rang-economie",
+						"points": [
+							0,
+							8,
+							6,
+							4,
+							3,
+							2,
+							0,
+							0,
+							4,
+							3,
+							2,
+							1,
+							0,
+							0,
+							0,
+							2,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-code-droit",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"droit",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"siVide": [
+															"droit",
+															0
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"produit": [
+											{
+												"table": {
+													"valeur": {
+														"siVide": [
+															"droit",
+															0
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											},
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															{
+																"siVide": [
+																	"droit",
+																	0
+																]
+															},
+															8
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296
+													]
+												}
+											}
+										]
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-rang-droit",
+			"libelle": "Rang et égalités",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-droit",
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													"droit",
+													1
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															"droit",
+															1
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							36,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-droit",
+											{
+												"produit": [
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	"droit",
+																	1
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616
+															]
+														}
+													},
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	{
+																		"difference": [
+																			"droit",
+																			1
+																		]
+																	},
+																	8
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296
+															]
+														}
+													}
+												]
+											}
+										]
+									},
+									36
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-droit",
+			"libelle": "Points du droit",
+			"valeur": {
+				"si": {
+					"compare": [
+						"droit",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": "interne-rang-droit",
+						"points": [
+							0,
+							8,
+							6,
+							4,
+							3,
+							2,
+							0,
+							0,
+							4,
+							3,
+							2,
+							1,
+							0,
+							0,
+							0,
+							2,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-code-ingenierie",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"ingenierie",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"siVide": [
+															"ingenierie",
+															0
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"produit": [
+											{
+												"table": {
+													"valeur": {
+														"siVide": [
+															"ingenierie",
+															0
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											},
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															{
+																"siVide": [
+																	"ingenierie",
+																	0
+																]
+															},
+															8
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296
+													]
+												}
+											}
+										]
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-rang-ingenierie",
+			"libelle": "Rang et égalités",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-ingenierie",
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													"ingenierie",
+													1
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															"ingenierie",
+															1
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							36,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-ingenierie",
+											{
+												"produit": [
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	"ingenierie",
+																	1
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616
+															]
+														}
+													},
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	{
+																		"difference": [
+																			"ingenierie",
+																			1
+																		]
+																	},
+																	8
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296
+															]
+														}
+													}
+												]
+											}
+										]
+									},
+									36
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-ingenierie",
+			"libelle": "Points de l'ingénierie",
+			"valeur": {
+				"si": {
+					"compare": [
+						"ingenierie",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": "interne-rang-ingenierie",
+						"points": [
+							0,
+							8,
+							6,
+							4,
+							3,
+							2,
+							0,
+							0,
+							4,
+							3,
+							2,
+							1,
+							0,
+							0,
+							0,
+							2,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-code-medecine",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"medecine",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"siVide": [
+															"medecine",
+															0
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"produit": [
+											{
+												"table": {
+													"valeur": {
+														"siVide": [
+															"medecine",
+															0
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											},
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															{
+																"siVide": [
+																	"medecine",
+																	0
+																]
+															},
+															8
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296
+													]
+												}
+											}
+										]
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-rang-medecine",
+			"libelle": "Rang et égalités",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-medecine",
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													"medecine",
+													1
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"difference": [
+															"medecine",
+															1
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							36,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-medecine",
+											{
+												"produit": [
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	"medecine",
+																	1
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616
+															]
+														}
+													},
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	{
+																		"difference": [
+																			"medecine",
+																			1
+																		]
+																	},
+																	8
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296
+															]
+														}
+													}
+												]
+											}
+										]
+									},
+									36
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-medecine",
+			"libelle": "Points de la médecine",
+			"valeur": {
+				"si": {
+					"compare": [
+						"medecine",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": "interne-rang-medecine",
+						"points": [
+							0,
+							8,
+							6,
+							4,
+							3,
+							2,
+							0,
+							0,
+							4,
+							3,
+							2,
+							1,
+							0,
+							0,
+							0,
+							2,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-code-agglo-bas",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"min": [
+													{
+														"siVide": [
+															"agglomeration",
+															0
+														]
+													},
+													16
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"min": [
+															{
+																"siVide": [
+																	"agglomeration",
+																	0
+																]
+															},
+															16
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									}
+								]
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"produit": [
+											{
+												"table": {
+													"valeur": {
+														"min": [
+															{
+																"siVide": [
+																	"agglomeration",
+																	0
+																]
+															},
+															16
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											},
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															{
+																"min": [
+																	{
+																		"siVide": [
+																			"agglomeration",
+																			0
+																		]
+																	},
+																	16
+																]
+															},
+															8
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											}
+										]
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-code-agglo-haut",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"max": [
+													{
+														"difference": [
+															{
+																"siVide": [
+																	"agglomeration",
+																	0
+																]
+															},
+															15
+														]
+													},
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"max": [
+															{
+																"difference": [
+																	{
+																		"siVide": [
+																			"agglomeration",
+																			0
+																		]
+																	},
+																	15
+																]
+															},
+															0
+														]
+													},
+													8
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									}
+								]
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"produit": [
+											{
+												"table": {
+													"valeur": {
+														"max": [
+															{
+																"difference": [
+																	{
+																		"siVide": [
+																			"agglomeration",
+																			0
+																		]
+																	},
+																	15
+																]
+															},
+															0
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											},
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															{
+																"max": [
+																	{
+																		"difference": [
+																			{
+																				"siVide": [
+																					"agglomeration",
+																					0
+																				]
+																			},
+																			15
+																		]
+																	},
+																	0
+																]
+															},
+															8
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											}
+										]
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-rang-agglomeration",
+			"libelle": "Rang et égalités",
+			"valeur": {
+				"si": {
+					"compare": [
+						"agglomeration",
+						"<=",
+						15
+					]
+				},
+				"alors": {
+					"difference": [
+						{
+							"quotient": [
+								"interne-code-agglo-bas",
+								{
+									"produit": [
+										{
+											"table": {
+												"valeur": {
+													"difference": [
+														"agglomeration",
+														1
+													]
+												},
+												"points": [
+													1,
+													6,
+													36,
+													216,
+													1296,
+													7776,
+													46656,
+													279936,
+													1679616
+												]
+											}
+										},
+										{
+											"table": {
+												"valeur": {
+													"difference": [
+														{
+															"difference": [
+																"agglomeration",
+																1
+															]
+														},
+														8
+													]
+												},
+												"points": [
+													1,
+													6,
+													36,
+													216,
+													1296,
+													7776,
+													46656,
+													279936,
+													1679616
+												]
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"produit": [
+								36,
+								{
+									"quotient": [
+										{
+											"quotient": [
+												"interne-code-agglo-bas",
+												{
+													"produit": [
+														{
+															"table": {
+																"valeur": {
+																	"difference": [
+																		"agglomeration",
+																		1
+																	]
+																},
+																"points": [
+																	1,
+																	6,
+																	36,
+																	216,
+																	1296,
+																	7776,
+																	46656,
+																	279936,
+																	1679616
+																]
+															}
+														},
+														{
+															"table": {
+																"valeur": {
+																	"difference": [
+																		{
+																			"difference": [
+																				"agglomeration",
+																				1
+																			]
+																		},
+																		8
+																	]
+																},
+																"points": [
+																	1,
+																	6,
+																	36,
+																	216,
+																	1296,
+																	7776,
+																	46656,
+																	279936,
+																	1679616
+																]
+															}
+														}
+													]
+												}
+											]
+										},
+										36
+									]
+								}
+							]
+						}
+					]
+				},
+				"sinon": {
+					"difference": [
+						{
+							"quotient": [
+								"interne-code-agglo-haut",
+								{
+									"produit": [
+										{
+											"table": {
+												"valeur": {
+													"difference": [
+														"agglomeration",
+														16
+													]
+												},
+												"points": [
+													1,
+													6,
+													36,
+													216,
+													1296,
+													7776,
+													46656,
+													279936,
+													1679616
+												]
+											}
+										},
+										{
+											"table": {
+												"valeur": {
+													"difference": [
+														{
+															"difference": [
+																"agglomeration",
+																16
+															]
+														},
+														8
+													]
+												},
+												"points": [
+													1,
+													6,
+													36,
+													216,
+													1296,
+													7776,
+													46656,
+													279936,
+													1679616
+												]
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"produit": [
+								36,
+								{
+									"quotient": [
+										{
+											"quotient": [
+												"interne-code-agglo-haut",
+												{
+													"produit": [
+														{
+															"table": {
+																"valeur": {
+																	"difference": [
+																		"agglomeration",
+																		16
+																	]
+																},
+																"points": [
+																	1,
+																	6,
+																	36,
+																	216,
+																	1296,
+																	7776,
+																	46656,
+																	279936,
+																	1679616
+																]
+															}
+														},
+														{
+															"table": {
+																"valeur": {
+																	"difference": [
+																		{
+																			"difference": [
+																				"agglomeration",
+																				16
+																			]
+																		},
+																		8
+																	]
+																},
+																"points": [
+																	1,
+																	6,
+																	36,
+																	216,
+																	1296,
+																	7776,
+																	46656,
+																	279936,
+																	1679616
+																]
+															}
+														}
+													]
+												}
+											]
+										},
+										36
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "points-agglomeration",
+			"libelle": "Points de l'agglomération",
+			"valeur": {
+				"si": {
+					"compare": [
+						"agglomeration",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"table": {
+						"valeur": "interne-rang-agglomeration",
+						"points": [
+							0,
+							18,
+							15,
+							12,
+							9,
+							7,
+							0,
+							0,
+							12,
+							9,
+							6,
+							4,
+							0,
+							0,
+							0,
+							6,
+							3,
+							2,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					5
+				]
+			}
+		}
+	],
+	"score": {
+		"si": {
+			"compare": [
+				{
+					"siVide": [
+						"neutre",
+						0
+					]
+				},
+				">",
+				0
+			]
+		},
+		"alors": 0,
+		"sinon": {
+			"somme": [
+				"piste",
+				"points-agglomeration",
+				"points-economie",
+				"points-droit",
+				"points-ingenierie",
+				"points-medecine",
+				"points-ressources"
+			]
+		}
+	},
+	"source": {
+		"titre": "Règle d'Age of Innovation, version française, Super Meeple, 2023 (pages 13 à 24)",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/TM_I_Rules_FR_V1_0106-13-24-part-2.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte lu page 18, partie à deux page 19. Jeu de base seul : l'extension Future & Past n'est pas prise en compte."
+	},
+	"remarques": [
+		"Remplissez les disciplines et l'agglomération de tout le monde : les points dépendent du classement de la table.",
+		"À égalité dans une discipline ou pour l'agglomération, les points des places concernées sont partagés, arrondis vers le bas.",
+		"Personne ne marque dans une discipline où son marqueur est resté au niveau 0.",
+		"À deux, ajoutez la faction neutre comme troisième participant et cochez sa case : ses niveaux et la valeur de sa tuile comptent dans les classements, son total reste à 0.",
+		"Avec l'Automa, ajoutez-le comme participant, sans cocher la case. Il ne marque rien pour les ressources.",
+		"Égalité au total : la victoire est partagée."
+	]
+}

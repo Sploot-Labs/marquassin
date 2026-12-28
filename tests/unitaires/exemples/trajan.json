@@ -1,0 +1,121 @@
+[
+	{
+		"nom": "inventé : décompte final complet à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 88,
+					"cartes": 4,
+					"ouvriers": 2,
+					"legionnaires": 3,
+					"sets-3": 1,
+					"sets-4": 1,
+					"bonus": 27
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 101,
+					"cartes": 2,
+					"ouvriers": 0,
+					"legionnaires": 1,
+					"sets-3": 1,
+					"sets-4": 0,
+					"bonus": 18
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 95,
+					"cartes": 3,
+					"ouvriers": 1,
+					"legionnaires": 0,
+					"sets-3": 0,
+					"sets-4": 1,
+					"bonus": 21
+				}
+			}
+		},
+		"totaux": {
+			"A": 154,
+			"B": 132,
+			"C": 140
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : marqueur derrière la case départ",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": -4,
+					"cartes": 1,
+					"ouvriers": 0,
+					"legionnaires": 2,
+					"sets-3": 0,
+					"sets-4": 0,
+					"bonus": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"cartes": 0,
+					"ouvriers": 0,
+					"legionnaires": 0,
+					"sets-3": 0,
+					"sets-4": 0,
+					"bonus": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": -1,
+			"B": 19
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au sénat",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"cartes": 2,
+					"ouvriers": 1,
+					"legionnaires": 1,
+					"sets-3": 1,
+					"sets-4": 0,
+					"bonus": 6,
+					"senat": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"cartes": 1,
+					"ouvriers": 0,
+					"legionnaires": 0,
+					"sets-3": 0,
+					"sets-4": 1,
+					"bonus": 9,
+					"senat": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 90
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,196 @@
+[
+	{
+		"nom": "inventé : trois civilisations, demi-points, Merveille partagée et chef vaincu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 14,
+					"developpements": 21,
+					"objectifs": 4,
+					"merveilles": 1,
+					"partagees": 1,
+					"chefs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 12,
+					"developpements": 24,
+					"objectifs": 3,
+					"merveilles": 1,
+					"partagees": 1,
+					"evenements": 2
+				}
+			},
+			"C": {
+				"0": {
+					"batiments": 16,
+					"developpements": 17,
+					"objectifs": 5,
+					"merveilles": 0,
+					"pyramide": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 40.5,
+			"B": 38,
+			"C": 39.5
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, la Grande Pyramide passe avant les bâtiments",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 15,
+					"developpements": 20,
+					"objectifs": 2,
+					"merveilles": 1
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 12,
+					"developpements": 20,
+					"objectifs": 3,
+					"merveilles": 0,
+					"pyramide": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans Pyramide, départagée aux bâtiments",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 13,
+					"developpements": 20,
+					"objectifs": 3,
+					"merveilles": 1
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 11,
+					"developpements": 20,
+					"objectifs": 4,
+					"merveilles": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée seulement par les cartes Événement",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 10,
+					"developpements": 20,
+					"objectifs": 2,
+					"merveilles": 1,
+					"chefs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 10,
+					"developpements": 20,
+					"objectifs": 2,
+					"merveilles": 1,
+					"evenements": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : captifs aztèques et jetons celtes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 10,
+					"developpements": 19,
+					"objectifs": 2,
+					"merveilles": 0,
+					"captifs": 3
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 9,
+					"developpements": 18,
+					"objectifs": 2,
+					"merveilles": 0,
+					"druides": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 24
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"batiments": 8,
+					"developpements": 15,
+					"objectifs": 1,
+					"merveilles": 0
+				}
+			},
+			"B": {
+				"0": {
+					"batiments": 8,
+					"developpements": 15,
+					"objectifs": 1,
+					"merveilles": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 17.5,
+			"B": 17.5
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

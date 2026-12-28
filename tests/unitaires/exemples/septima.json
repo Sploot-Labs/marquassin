@@ -1,0 +1,141 @@
+[
+	{
+		"nom": "livret page 23 pour les fidèles de A, qui est Jade : 4 fidèles, 3 points. Tout le reste et B sont inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fideles": 4,
+					"jetons": 31,
+					"objectifs": 25,
+					"aveugle": 3,
+					"paralyse": 2,
+					"infecte": 2,
+					"porte-bonheur": 1,
+					"potions": 3,
+					"ressources": 5,
+					"sorcieres": 3
+				}
+			},
+			"B": {
+				"0": {
+					"fideles": 2,
+					"jetons": 40,
+					"objectifs": 10,
+					"aveugle": 1,
+					"paralyse": 0,
+					"infecte": 4,
+					"porte-bonheur": 0,
+					"potions": 1,
+					"ressources": 4,
+					"sorcieres": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 91,
+			"B": 66
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux sorcières, pistes au maximum, score nul",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fideles": 5,
+					"jetons": 20,
+					"objectifs": 10,
+					"aveugle": 5,
+					"paralyse": 5,
+					"infecte": 5,
+					"porte-bonheur": 2,
+					"potions": 0,
+					"ressources": 1,
+					"sorcieres": 3
+				}
+			},
+			"B": {
+				"0": {
+					"fideles": 6,
+					"jetons": 60,
+					"objectifs": 35,
+					"aveugle": 4,
+					"paralyse": 3,
+					"infecte": 0,
+					"porte-bonheur": 0,
+					"potions": 2,
+					"ressources": 4,
+					"sorcieres": 4
+				}
+			},
+			"C": {
+				"0": {
+					"fideles": 0,
+					"jetons": 0,
+					"objectifs": 0,
+					"aveugle": 0,
+					"paralyse": 0,
+					"infecte": 0,
+					"porte-bonheur": 0,
+					"potions": 0,
+					"ressources": 0,
+					"sorcieres": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 125,
+			"B": 125,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité qui persiste, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fideles": 3,
+					"jetons": 10,
+					"objectifs": 0,
+					"aveugle": 1,
+					"paralyse": 1,
+					"infecte": 1,
+					"porte-bonheur": 0,
+					"potions": 0,
+					"ressources": 0,
+					"sorcieres": 2
+				}
+			},
+			"B": {
+				"0": {
+					"fideles": 0,
+					"jetons": 22,
+					"objectifs": 0,
+					"aveugle": 0,
+					"paralyse": 0,
+					"infecte": 0,
+					"porte-bonheur": 0,
+					"potions": 0,
+					"ressources": 0,
+					"sorcieres": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 22
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

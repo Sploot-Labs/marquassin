@@ -1,0 +1,275 @@
+[
+	{
+		"nom": "exemple du livret, page 18 : agglomérations de 10, 9, 9 et 9 (autres cases à zéro)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 10,
+					"economie": 0,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 9,
+					"economie": 0,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 9,
+					"economie": 0,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 9,
+					"economie": 0,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 6,
+			"C": 6,
+			"D": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple du livret, page 18 : niveaux 11, 9, 9 et 7 en économie (autres cases à zéro)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 0,
+					"economie": 11,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 0,
+					"economie": 9,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 0,
+					"economie": 9,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 0,
+					"economie": 7,
+					"droit": 0,
+					"ingenierie": 0,
+					"medecine": 0,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 3,
+			"C": 3,
+			"D": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : partie à deux avec la faction neutre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 96,
+					"agglomeration": 14,
+					"economie": 9,
+					"droit": 5,
+					"ingenierie": 12,
+					"medecine": 0,
+					"pieces": 11
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 104,
+					"agglomeration": 11,
+					"economie": 6,
+					"droit": 7,
+					"ingenierie": 3,
+					"medecine": 8,
+					"pieces": 4
+				}
+			},
+			"N": {
+				"0": {
+					"piste": 0,
+					"agglomeration": 12,
+					"economie": 4,
+					"droit": 7,
+					"ingenierie": 5,
+					"medecine": 3,
+					"pieces": 0,
+					"neutre": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 134,
+			"B": 130,
+			"N": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : cinq joueurs, grandes agglomérations et partages arrondis",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"agglomeration": 29,
+					"economie": 12,
+					"droit": 0,
+					"ingenierie": 4,
+					"medecine": 1,
+					"pieces": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 95,
+					"agglomeration": 16,
+					"economie": 12,
+					"droit": 0,
+					"ingenierie": 4,
+					"medecine": 1,
+					"pieces": 10
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 90,
+					"agglomeration": 16,
+					"economie": 12,
+					"droit": 3,
+					"ingenierie": 4,
+					"medecine": 0,
+					"pieces": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 70,
+					"agglomeration": 15,
+					"economie": 2,
+					"droit": 3,
+					"ingenierie": 4,
+					"medecine": 0,
+					"pieces": 24
+				}
+			},
+			"E": {
+				"0": {
+					"piste": 101,
+					"agglomeration": 14,
+					"economie": 1,
+					"droit": 3,
+					"ingenierie": 4,
+					"medecine": 0,
+					"pieces": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 111,
+			"B": 118,
+			"C": 109,
+			"D": 80,
+			"E": 108
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"agglomeration": 15,
+					"economie": 8,
+					"droit": 8,
+					"ingenierie": 8,
+					"medecine": 8,
+					"pieces": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 100,
+					"agglomeration": 15,
+					"economie": 8,
+					"droit": 8,
+					"ingenierie": 8,
+					"medecine": 8,
+					"pieces": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 139,
+			"B": 139
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

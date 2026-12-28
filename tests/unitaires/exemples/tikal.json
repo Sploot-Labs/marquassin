@@ -1,0 +1,320 @@
+[
+	{
+		"nom": "exemple inventé : quatre décomptes à deux",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"temples": 12,
+					"seuls": 1,
+					"paires": 1,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 20,
+					"seuls": 2,
+					"paires": 1,
+					"brelans": 0
+				},
+				"2": {
+					"temples": 27,
+					"seuls": 1,
+					"paires": 1,
+					"brelans": 1
+				},
+				"3": {
+					"temples": 35,
+					"seuls": 0,
+					"paires": 2,
+					"brelans": 1
+				}
+			},
+			"B": {
+				"0": {
+					"temples": 14,
+					"seuls": 2,
+					"paires": 0,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 18,
+					"seuls": 1,
+					"paires": 2,
+					"brelans": 0
+				},
+				"2": {
+					"temples": 30,
+					"seuls": 1,
+					"paires": 2,
+					"brelans": 0
+				},
+				"3": {
+					"temples": 31,
+					"seuls": 0,
+					"paires": 1,
+					"brelans": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 125,
+			"B": 118
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée au gardien",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"2": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"3": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"F": {
+					"gardien": 8,
+					"jetons": 1
+				}
+			},
+			"B": {
+				"0": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"2": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"3": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"F": {
+					"gardien": 9,
+					"jetons": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 44
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux jetons Trésor",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"temples": 10,
+					"seuls": 0,
+					"paires": 0,
+					"brelans": 1
+				},
+				"1": {
+					"temples": 10,
+					"seuls": 0,
+					"paires": 0,
+					"brelans": 1
+				},
+				"2": {
+					"temples": 10,
+					"seuls": 0,
+					"paires": 0,
+					"brelans": 1
+				},
+				"3": {
+					"temples": 10,
+					"seuls": 0,
+					"paires": 0,
+					"brelans": 1
+				},
+				"F": {
+					"gardien": 8,
+					"jetons": 3
+				}
+			},
+			"B": {
+				"0": {
+					"temples": 13,
+					"seuls": 0,
+					"paires": 1,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 13,
+					"seuls": 0,
+					"paires": 1,
+					"brelans": 0
+				},
+				"2": {
+					"temples": 13,
+					"seuls": 0,
+					"paires": 1,
+					"brelans": 0
+				},
+				"3": {
+					"temples": 13,
+					"seuls": 0,
+					"paires": 1,
+					"brelans": 0
+				},
+				"F": {
+					"gardien": 8,
+					"jetons": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 64,
+			"B": 64
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : enchères de la règle avancée et victoire partagée",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0,
+					"encheres": 3
+				},
+				"2": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"3": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0,
+					"encheres": 2
+				},
+				"F": {
+					"gardien": 10,
+					"jetons": 1
+				}
+			},
+			"B": {
+				"0": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"2": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"3": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"F": {
+					"gardien": 8,
+					"jetons": 1
+				}
+			},
+			"C": {
+				"0": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"1": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"2": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"3": {
+					"temples": 10,
+					"seuls": 1,
+					"paires": 0,
+					"brelans": 0
+				},
+				"F": {
+					"gardien": 8,
+					"jetons": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 44,
+			"C": 44
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	}
+]

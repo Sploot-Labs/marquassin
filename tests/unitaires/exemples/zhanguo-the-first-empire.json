@@ -1,0 +1,135 @@
+[
+	{
+		"nom": "livret page 15 : A est Stefania, B et C sont des adversaires inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"gouverneurs": 22,
+					"alchimie": 6,
+					"mausolee": 20,
+					"murailles": 19,
+					"soldats": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 48,
+					"gouverneurs": 37,
+					"alchimie": 8,
+					"mausolee": 10,
+					"murailles": 14,
+					"soldats": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 55,
+					"gouverneurs": 15,
+					"alchimie": 12,
+					"mausolee": 10,
+					"murailles": 16,
+					"soldats": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 131,
+			"B": 122,
+			"C": 117
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"gouverneurs": 20,
+					"alchimie": 8,
+					"mausolee": 20,
+					"murailles": 12,
+					"soldats": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 57,
+					"gouverneurs": 30,
+					"alchimie": 6,
+					"mausolee": 10,
+					"murailles": 10,
+					"soldats": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 115,
+			"B": 115
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : quatre joueurs, avec des lignes à zéro",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"gouverneurs": 40,
+					"alchimie": 12,
+					"mausolee": 30,
+					"murailles": 18,
+					"soldats": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"gouverneurs": 20,
+					"alchimie": 0,
+					"mausolee": 0,
+					"murailles": 6,
+					"soldats": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 30,
+					"gouverneurs": 10,
+					"alchimie": 4,
+					"mausolee": 0,
+					"murailles": 3,
+					"soldats": 2
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"gouverneurs": 10,
+					"alchimie": 0,
+					"mausolee": 0,
+					"murailles": 0,
+					"soldats": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 179,
+			"B": 71,
+			"C": 49,
+			"D": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

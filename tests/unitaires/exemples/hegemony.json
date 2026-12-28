@@ -1,0 +1,178 @@
+[
+	{
+		"nom": "Emprunt de Claire selon le livret, page 13 ; tout le reste est inventé",
+		"manches": 1,
+		"saisies": {
+			"Claire": {
+				"0": {
+					"classe": 2,
+					"piste": 50,
+					"politiques": 2,
+					"argent": 38,
+					"emprunts": 1
+				}
+			},
+			"Jim": {
+				"0": {
+					"classe": 1,
+					"piste": 40,
+					"politiques": 1,
+					"argent": 163
+				}
+			},
+			"Mike": {
+				"0": {
+					"classe": 3,
+					"piste": 60,
+					"politiques": 2,
+					"argent": 200,
+					"emprunts": 1,
+					"nourriture": 5,
+					"luxe": 7,
+					"sante": 3,
+					"education": 2
+				}
+			}
+		},
+		"totaux": {
+			"Claire": 49,
+			"Jim": 56,
+			"Mike": 64
+		},
+		"gagnants": [
+			"Mike"
+		]
+	},
+	{
+		"nom": "Inventé : les quatre classes",
+		"manches": 1,
+		"saisies": {
+			"Jim": {
+				"0": {
+					"classe": 1,
+					"piste": 60,
+					"politiques": 5,
+					"argent": 9,
+					"nourriture": 6
+				}
+			},
+			"Claire": {
+				"0": {
+					"classe": 2,
+					"piste": 62,
+					"politiques": 0,
+					"argent": 46,
+					"sante": 6
+				}
+			},
+			"Mike": {
+				"0": {
+					"classe": 3,
+					"piste": 50,
+					"politiques": 0,
+					"argent": 0
+				}
+			},
+			"Anna": {
+				"0": {
+					"classe": 4,
+					"piste": 70,
+					"politiques": 3,
+					"argent": 95,
+					"nourriture": 3,
+					"sante": 4,
+					"education": 8,
+					"influence": 7
+				}
+			}
+		},
+		"totaux": {
+			"Jim": 78,
+			"Claire": 67,
+			"Mike": 50,
+			"Anna": 79
+		},
+		"gagnants": [
+			"Anna"
+		]
+	},
+	{
+		"nom": "Inventé : égalité, l'État l'emporte",
+		"manches": 1,
+		"saisies": {
+			"Jim": {
+				"0": {
+					"classe": 1,
+					"piste": 49,
+					"politiques": 1,
+					"argent": 0,
+					"cubes": 9
+				}
+			},
+			"Claire": {
+				"0": {
+					"classe": 2,
+					"piste": 10,
+					"politiques": 3,
+					"argent": 0
+				}
+			},
+			"Mike": {
+				"0": {
+					"classe": 3,
+					"piste": 20,
+					"politiques": 0,
+					"argent": 0
+				}
+			},
+			"Anna": {
+				"0": {
+					"classe": 4,
+					"piste": 50,
+					"politiques": 1,
+					"argent": 0
+				}
+			}
+		},
+		"totaux": {
+			"Jim": 50,
+			"Claire": 16,
+			"Mike": 20,
+			"Anna": 50
+		},
+		"gagnants": [
+			"Anna"
+		]
+	},
+	{
+		"nom": "Inventé : égalité départagée aux cubes Vote",
+		"manches": 1,
+		"saisies": {
+			"Jim": {
+				"0": {
+					"classe": 1,
+					"piste": 45,
+					"politiques": 1,
+					"argent": 0,
+					"cubes": 5
+				}
+			},
+			"Mike": {
+				"0": {
+					"classe": 3,
+					"piste": 45,
+					"politiques": 1,
+					"argent": 0,
+					"cubes": 8
+				}
+			}
+		},
+		"totaux": {
+			"Jim": 46,
+			"Mike": 46
+		},
+		"gagnants": [
+			"Mike"
+		]
+	}
+]

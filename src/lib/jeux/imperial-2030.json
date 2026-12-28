@@ -1,0 +1,189 @@
+{
+	"format": 1,
+	"id": "imperial-2030",
+	"version": 1,
+	"nom": "Imperial 2030",
+	"motsCles": [
+		"gerdts",
+		"pd-verlag",
+		"rio grande",
+		"monde",
+		"investisseur",
+		"obligations",
+		"nations",
+		"rondelle",
+		"puissances",
+		"banque suisse"
+	],
+	"symbole": "planete",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Crédits dans la nation la plus puissante",
+			"valeur": {
+				"siVide": [
+					"credits-premiere",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Crédits dans la deuxième nation",
+			"valeur": {
+				"siVide": [
+					"credits-deuxieme",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "interets-5",
+			"libelle": "Intérêts, facteur 5",
+			"aide": "La nation arrivée à 25 points de puissance. Additionnez les intérêts de vos obligations, pas leur prix. 0 si vous n'en avez pas",
+			"section": "Intérêts de vos obligations",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "interets-4",
+			"libelle": "Intérêts, facteur 4",
+			"aide": "Toutes vos obligations des nations placées sous « x 4 » sur la piste des scores. Additionnez leurs intérêts, pas leur prix",
+			"section": "Intérêts de vos obligations",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "interets-3",
+			"libelle": "Intérêts, facteur 3",
+			"aide": "Toutes vos obligations des nations placées sous « x 3 » sur la piste des scores. Additionnez leurs intérêts, pas leur prix",
+			"section": "Intérêts de vos obligations",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "interets-2",
+			"libelle": "Intérêts, facteur 2",
+			"aide": "Toutes vos obligations des nations placées sous « x 2 » sur la piste des scores. Additionnez leurs intérêts, pas leur prix",
+			"section": "Intérêts de vos obligations",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "interets-1",
+			"libelle": "Intérêts, facteur 1",
+			"aide": "Toutes vos obligations des nations placées sous « x 1 » sur la piste des scores. Additionnez leurs intérêts, pas leur prix",
+			"section": "Intérêts de vos obligations",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent personnel",
+			"aide": "En millions : 1 point par million. Pas l'argent des trésors des nations",
+			"section": "Argent",
+			"type": "nombre",
+			"min": 0,
+			"max": 999
+		},
+		{
+			"id": "credits-premiere",
+			"libelle": "Crédits, nation la plus puissante",
+			"aide": "Somme des prix de vos obligations de cette nation. Ne change pas le total",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 124
+		},
+		{
+			"id": "credits-deuxieme",
+			"libelle": "Crédits, deuxième nation",
+			"aide": "Même somme pour la deuxième nation en points de puissance, si l'égalité persiste",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 124
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-5",
+			"libelle": "Points, facteur 5",
+			"valeur": {
+				"produit": [
+					"interets-5",
+					5
+				]
+			}
+		},
+		{
+			"id": "points-4",
+			"libelle": "Points, facteur 4",
+			"valeur": {
+				"produit": [
+					"interets-4",
+					4
+				]
+			}
+		},
+		{
+			"id": "points-3",
+			"libelle": "Points, facteur 3",
+			"valeur": {
+				"produit": [
+					"interets-3",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-2",
+			"libelle": "Points, facteur 2",
+			"valeur": {
+				"produit": [
+					"interets-2",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-5",
+			"points-4",
+			"points-3",
+			"points-2",
+			"interets-1",
+			"argent"
+		]
+	},
+	"source": {
+		"titre": "Rules Imperial 2030, livret anglais de PD-Verlag, octobre 2009",
+		"url": "https://www.rulespal.com/rulebooks/imperial-2030.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "But et fin du jeu, page 6 ; piste des scores, page 3. Copie du livret hébergée par RulesPal : le livret français lié par l'éditeur n'a pas pu être ouvert. Les facteurs sont lus sur l'image du plateau."
+	},
+	"remarques": [
+		"La partie s'arrête dès qu'une nation atteint 25 points de puissance.",
+		"Triez vos obligations selon le facteur écrit au-dessus du marqueur de leur nation, sur la piste des scores. Une nation au facteur 0 ne rapporte rien.",
+		"Exemple : une obligation indienne à 12 millions a 5 millions d'intérêts. Si l'Inde est au facteur 3, elle vaut 15 points.",
+		"Égalité : la plus grande somme de crédits dans la nation la plus puissante l'emporte, puis dans la deuxième, et ainsi de suite. La feuille s'arrête à la deuxième."
+	]
+}

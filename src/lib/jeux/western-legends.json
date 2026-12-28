@@ -1,0 +1,263 @@
+{
+	"format": 1,
+	"id": "western-legends",
+	"version": 1,
+	"nom": "Western Legends",
+	"motsCles": [
+		"western",
+		"far west",
+		"hors-la-loi",
+		"marshall",
+		"wanted",
+		"légende",
+		"cowboy",
+		"lemaître",
+		"matagot",
+		"kolossal"
+	],
+	"symbole": "etoile",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Points Marshall ou Wanted",
+			"valeur": {
+				"max": [
+					{
+						"siVide": [
+							"marshall",
+							0
+						]
+					},
+					{
+						"siVide": [
+							"wanted",
+							0
+						]
+					}
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Pépites d'or",
+			"valeur": {
+				"siVide": [
+					"pepites",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Blessures",
+			"valeur": {
+				"siVide": [
+					"blessures",
+					0
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Vos points de légende sur la piste, avant le décompte final",
+			"section": "Pendant la partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 99
+		},
+		{
+			"id": "marshall",
+			"libelle": "Case sur la piste Marshall",
+			"unite": "une case Marshall",
+			"aide": "Le numéro de votre case, 0 si vous n'y êtes pas. Ligne 1 : 1 point, ligne 2 : 2, ligne 3 : 3",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "wanted",
+			"libelle": "Case sur la piste Wanted",
+			"unite": "une case Wanted",
+			"aide": "Le numéro de votre case, 0 si vous n'y êtes pas. 3 points si vous êtes seul en tête, sinon 1",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "equipement",
+			"libelle": "Armes et montures améliorées",
+			"aide": "Total des points imprimés en haut à gauche de vos cartes améliorées",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "argent",
+			"libelle": "Dollars restants",
+			"aide": "Votre argent : 1 point pour 60 $, 2 points au plus",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 120,
+			"raccourcis": [
+				10,
+				20,
+				60
+			]
+		},
+		{
+			"id": "blessures",
+			"libelle": "Blessures restantes",
+			"unite": "une blessure",
+			"aide": "1 point perdu par blessure",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons légendaires",
+			"aide": "Total des points de vos jetons, 3 jetons au plus",
+			"section": "Variante des objectifs",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "pepites",
+			"libelle": "Pépites d'or restantes",
+			"unite": "une pépite",
+			"aide": "Ne rapportent rien, servent à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-marshall",
+			"libelle": "Points de la piste Marshall",
+			"valeur": {
+				"difference": [
+					{
+						"somme": [
+							{
+								"quotient": [
+									{
+										"somme": [
+											"marshall",
+											2
+										]
+									},
+									3
+								]
+							},
+							"marshall"
+						]
+					},
+					"marshall"
+				]
+			}
+		},
+		{
+			"id": "points-wanted",
+			"libelle": "Points de la piste Wanted",
+			"valeur": {
+				"si": {
+					"compare": [
+						"wanted",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"wanted",
+							">",
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"siVide": [
+											"wanted",
+											0
+										]
+									}
+								}
+							}
+						]
+					},
+					"alors": 3,
+					"sinon": 1
+				}
+			}
+		},
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"min": [
+					2,
+					{
+						"quotient": [
+							"argent",
+							60
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-marshall",
+			"points-wanted",
+			"equipement",
+			"points-argent",
+			{
+				"oppose": "blessures"
+			},
+			{
+				"siVide": [
+					"jetons",
+					0
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Règle Western Legends, Kolossal Games et Matagot, 2018, livret français",
+		"url": "https://cdn.1j1ju.com/medias/d4/05/8a-western-legends-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 21, pistes page 16, variante des objectifs page 22, comparés au livret anglais. Le livret ne chiffre aucun score complet. Les cartes de l'Homme en Noir, à 2, n'ont pas été lues. Plafonds de la piste et des équipements choisis larges."
+	},
+	"remarques": [
+		"La partie s'arrête à 15, 20 ou 25 points de légende, selon la durée choisie au départ. On finit la manche, puis chacun joue un dernier tour.",
+		"Personne ne peut être à la fois sur la piste Marshall et sur la piste Wanted : l'une des deux cases vaut toujours 0.",
+		"Si plusieurs personnes sont en tête de la piste Wanted, chacune gagne 1 point au lieu de 3.",
+		"Égalité : la case la plus avancée sur la piste Marshall ou Wanted l'emporte, puis le plus de pépites, puis le moins de blessures. Sinon la victoire est partagée.",
+		"À 2, l'Homme en Noir peut aussi gagner la partie, selon sa carte de règles. La feuille ne compte pas ses points.",
+		"Extensions non comptées."
+	]
+}

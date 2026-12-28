@@ -1,0 +1,146 @@
+[
+	{
+		"nom": "inventé : trois personnes, Coffre rempli à 4, 5 et 7 Formules",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 14,
+					"experiences": 38,
+					"publications": 15,
+					"formules": 5,
+					"or": 2,
+					"des": 1,
+					"feu": 7,
+					"eau": 2,
+					"terre": 0,
+					"air": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"experiences": 30,
+					"publications": 10,
+					"formules": 4,
+					"or": 0,
+					"des": 0,
+					"feu": 0,
+					"eau": 4,
+					"terre": 7,
+					"air": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 9,
+					"experiences": 45,
+					"publications": 0,
+					"formules": 7,
+					"or": 1,
+					"des": 3,
+					"feu": 2,
+					"eau": 0,
+					"terre": 0,
+					"air": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 99,
+			"B": 80,
+			"C": 96
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité avec un Accomplissement, le nombre d'Expériences tranche",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"experiences": 30,
+					"publications": 8,
+					"formules": 3,
+					"or": 0,
+					"des": 2,
+					"feu": 0,
+					"eau": 0,
+					"terre": 2,
+					"air": 0,
+					"accomplissements": 6,
+					"nombre-experiences": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 12,
+					"experiences": 28,
+					"publications": 12,
+					"formules": 2,
+					"or": 1,
+					"des": 0,
+					"feu": 4,
+					"eau": 0,
+					"terre": 0,
+					"air": 4,
+					"nombre-experiences": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 62
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucune ou une seule Formule ne rapporte rien, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 5,
+					"experiences": 6,
+					"publications": 0,
+					"formules": 1,
+					"or": 0,
+					"des": 0,
+					"feu": 0,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"nombre-experiences": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 5,
+					"experiences": 6,
+					"publications": 0,
+					"formules": 0,
+					"or": 0,
+					"des": 0,
+					"feu": 0,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"nombre-experiences": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 11
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

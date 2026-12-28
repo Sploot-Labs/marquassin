@@ -1,0 +1,117 @@
+[
+	{
+		"nom": "livret page 22 pour A (bleu), piste à 0 car non chiffrée ; adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"maisons": 5,
+					"piliers": 5,
+					"batiments": 4,
+					"ressources": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"maisons": 4,
+					"piliers": 3,
+					"batiments": 2,
+					"ressources": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 37,
+			"B": 13
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : paliers des bâtiments et restes de ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 90,
+					"maisons": 8,
+					"piliers": 7,
+					"batiments": 6,
+					"ressources": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 120,
+					"maisons": 0,
+					"piliers": 7,
+					"batiments": 5,
+					"ressources": 4
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 180,
+					"maisons": 3,
+					"piliers": 2,
+					"batiments": 3,
+					"ressources": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 100,
+					"maisons": 6,
+					"piliers": 0,
+					"batiments": 1,
+					"ressources": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 176,
+			"B": 141,
+			"C": 191,
+			"D": 102
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"maisons": 4,
+					"piliers": 5,
+					"batiments": 3,
+					"ressources": 4,
+					"ordre": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 106,
+					"maisons": 5,
+					"piliers": 4,
+					"batiments": 0,
+					"ressources": 3,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 126,
+			"B": 126
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

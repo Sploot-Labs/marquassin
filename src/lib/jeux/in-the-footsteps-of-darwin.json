@@ -1,0 +1,133 @@
+{
+	"format": 1,
+	"id": "in-the-footsteps-of-darwin",
+	"version": 1,
+	"nom": "Sur les traces de Darwin",
+	"motsCles": [
+		"in the footsteps of darwin",
+		"darwin",
+		"beagle",
+		"naturaliste",
+		"animaux",
+		"voyage",
+		"grard",
+		"verdier",
+		"sorry we are french"
+	],
+	"symbole": "patte",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Points de Théories",
+			"valeur": "theories",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "decouvertes",
+			"libelle": "Découvertes",
+			"aide": "Total des points de vos animaux visibles, sans ceux qui sont recouverts. Ajoutez 4 points si vous avez Robert Mc Cormick",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "boussoles",
+			"libelle": "Boussoles",
+			"unite": "une Boussole",
+			"aide": "Nombre de jetons en bas de votre carnet, 5 au plus",
+			"section": "Cartographie",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "symboles",
+			"libelle": "Symboles Carte visibles",
+			"unite": "un symbole Carte",
+			"aide": "Les cartes jaunes de vos tuiles Animal et Personnage. L'application multiplie par vos Boussoles",
+			"section": "Cartographie",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "publications",
+			"libelle": "Publications",
+			"unite": "une Publication",
+			"aide": "Nombre de jetons : 5 points chacun",
+			"section": "Écrits",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "theories",
+			"libelle": "Théories",
+			"aide": "Total des points de vos tuiles Théorie, 6 tuiles au plus. Départage les égalités",
+			"section": "Écrits",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "darwin",
+			"libelle": "Pion Darwin",
+			"aide": "Pour qui le possède à la fin de la partie",
+			"section": "Écrits",
+			"facultatif": true,
+			"type": "case",
+			"points": 2,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "cartographie",
+			"libelle": "Points de Cartographie",
+			"valeur": {
+				"produit": [
+					"boussoles",
+					"symboles"
+				]
+			}
+		},
+		{
+			"id": "points-publications",
+			"libelle": "Points des Publications",
+			"valeur": {
+				"produit": [
+					"publications",
+					5
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"decouvertes",
+			"cartographie",
+			"points-publications",
+			"theories",
+			"darwin"
+		]
+	},
+	"source": {
+		"titre": "Sur les traces de Darwin, livret français, Sorry We Are French, 2023",
+		"url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/regles-du-jeu-sur-les-traces-de-darwin_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 11, Théories et Personnages page 12. Plafonds des Découvertes, des Publications et des Théories choisis larges. Extension Correspondance non prise en compte."
+	},
+	"remarques": [
+		"Égalité : le plus de points de Théories l'emporte, puis la victoire est partagée.",
+		"La plupart des Théories comptent aussi les animaux recouverts. Les Découvertes et les symboles Carte ne comptent que ce qui est visible."
+	]
+}

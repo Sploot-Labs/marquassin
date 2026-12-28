@@ -1,0 +1,159 @@
+[
+	{
+		"nom": "livret, p. 4 et 5 : 3 Rhums de collection (9) et 4 Reliques « Chant de sirène » (6) pour A, le reste et B inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"doublons": 12,
+					"rhums": 7,
+					"collection": 3,
+					"majorite": 2,
+					"reliques": 6,
+					"secrets": 0,
+					"objets": 2
+				}
+			},
+			"B": {
+				"0": {
+					"doublons": 15,
+					"rhums": 4,
+					"collection": 1,
+					"majorite": 1,
+					"reliques": -3,
+					"secrets": 3,
+					"objets": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 21
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité aux Rhums de majorité, le Perroquet n'est pas concerné, la première personne à sa gauche l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"doublons": 10,
+					"rhums": 3,
+					"collection": 0,
+					"majorite": 2,
+					"reliques": 2,
+					"secrets": 0,
+					"objets": 0,
+					"place": 2
+				}
+			},
+			"B": {
+				"0": {
+					"doublons": 8,
+					"rhums": 5,
+					"collection": 2,
+					"majorite": 2,
+					"reliques": 0,
+					"secrets": 0,
+					"objets": 0,
+					"place": 1
+				}
+			},
+			"C": {
+				"0": {
+					"doublons": 14,
+					"rhums": 0,
+					"collection": 1,
+					"majorite": 0,
+					"reliques": -2,
+					"secrets": 4,
+					"objets": 0,
+					"place": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 17,
+			"B": 23,
+			"C": 17
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité au total, le Perroquet départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"doublons": 20,
+					"rhums": 0,
+					"collection": 0,
+					"majorite": 0,
+					"reliques": 0,
+					"secrets": 0,
+					"objets": 0,
+					"place": 1
+				}
+			},
+			"B": {
+				"0": {
+					"doublons": 11,
+					"rhums": 0,
+					"collection": 3,
+					"majorite": 0,
+					"reliques": 0,
+					"secrets": 0,
+					"objets": 0,
+					"place": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité aux Rhums de majorité, places non indiquées, 1 point par carte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"doublons": 10,
+					"rhums": 0,
+					"collection": 5,
+					"majorite": 3,
+					"reliques": 0,
+					"secrets": 0,
+					"objets": 0
+				}
+			},
+			"B": {
+				"0": {
+					"doublons": 10,
+					"rhums": 0,
+					"collection": 4,
+					"majorite": 3,
+					"reliques": 0,
+					"secrets": 0,
+					"objets": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 29
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

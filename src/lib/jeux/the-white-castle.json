@@ -1,0 +1,326 @@
+{
+	"format": 1,
+	"id": "the-white-castle",
+	"version": 1,
+	"nom": "Le Château Blanc",
+	"motsCles": [
+		"the white castle",
+		"white castle",
+		"devir",
+		"iello",
+		"himeji",
+		"japon",
+		"dés",
+		"daimyo",
+		"llama dice"
+	],
+	"symbole": "temple",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place dans l'ordre du tour",
+			"valeur": {
+				"siVide": [
+					"ordre",
+					5
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points gagnés en cours de partie",
+			"aide": "Position de votre marqueur sur la piste Points de clan, avant le décompte final",
+			"section": "Pendant la partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces et sceaux Daimyo",
+			"aide": "Additionnez la valeur des pièces et le nombre de sceaux : 1 point par tranche de 5",
+			"section": "Fin de partie : réserves",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "nourriture",
+			"libelle": "Nourriture",
+			"unite": "une nourriture",
+			"aide": "1 point de 3 à 6 unités, 2 points à 7",
+			"section": "Fin de partie : réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "fer",
+			"libelle": "Fer",
+			"unite": "un fer",
+			"aide": "1 point de 3 à 6 unités, 2 points à 7",
+			"section": "Fin de partie : réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "nacre",
+			"libelle": "Nacre",
+			"unite": "une nacre",
+			"aide": "1 point de 3 à 6 unités, 2 points à 7",
+			"section": "Fin de partie : réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "temps",
+			"libelle": "Passage du temps",
+			"aide": "Points indiqués sous votre marqueur Influence",
+			"section": "Fin de partie : clan",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0
+				},
+				{
+					"valeur": 3
+				},
+				{
+					"valeur": 6
+				},
+				{
+					"valeur": 10
+				},
+				{
+					"valeur": 11
+				},
+				{
+					"valeur": 12
+				},
+				{
+					"valeur": 13
+				},
+				{
+					"valeur": 14
+				},
+				{
+					"valeur": 15
+				}
+			]
+		},
+		{
+			"id": "portes",
+			"libelle": "Courtisans aux portes",
+			"unite": "un courtisan",
+			"aide": "1 point chacun, sans effet sur les guerriers",
+			"section": "Fin de partie : clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "intendants",
+			"libelle": "Courtisans au premier étage",
+			"unite": "un courtisan",
+			"aide": "3 points chacun",
+			"section": "Fin de partie : clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "diplomates",
+			"libelle": "Courtisans au deuxième étage",
+			"unite": "un courtisan",
+			"aide": "6 points chacun",
+			"section": "Fin de partie : clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "daimyo",
+			"libelle": "Courtisans au troisième étage",
+			"unite": "un courtisan",
+			"aide": "10 points chacun",
+			"section": "Fin de partie : clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "guerriers",
+			"libelle": "Valeur des guerriers",
+			"aide": "Chaque guerrier vaut 1 ou 2 selon son terrain. L'application multiplie par vos courtisans des trois étages",
+			"section": "Fin de partie : clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "jardiniers",
+			"libelle": "Jardiniers",
+			"aide": "Total des points inscrits sur les cartes Jardin où ils se trouvent",
+			"section": "Fin de partie : clan",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "1 pour la première personne, après la mise à jour de la troisième manche",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-pieces",
+			"libelle": "Points des pièces et sceaux",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					5
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "nourriture",
+							"points": [
+								0,
+								0,
+								0,
+								1,
+								1,
+								1,
+								1,
+								2
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "fer",
+							"points": [
+								0,
+								0,
+								0,
+								1,
+								1,
+								1,
+								1,
+								2
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "nacre",
+							"points": [
+								0,
+								0,
+								0,
+								1,
+								1,
+								1,
+								1,
+								2
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "points-courtisans",
+			"libelle": "Points des courtisans",
+			"valeur": {
+				"somme": [
+					"portes",
+					{
+						"produit": [
+							3,
+							"intendants"
+						]
+					},
+					{
+						"produit": [
+							6,
+							"diplomates"
+						]
+					},
+					{
+						"produit": [
+							10,
+							"daimyo"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-etages",
+			"libelle": "Courtisans à l'intérieur",
+			"valeur": {
+				"somme": [
+					"intendants",
+					"diplomates",
+					"daimyo"
+				]
+			}
+		},
+		{
+			"id": "points-guerriers",
+			"libelle": "Points des guerriers",
+			"valeur": {
+				"produit": [
+					"guerriers",
+					"interne-etages"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-pieces",
+			"points-ressources",
+			"temps",
+			"points-courtisans",
+			"points-guerriers",
+			"jardiniers"
+		]
+	},
+	"source": {
+		"titre": "Le Château Blanc, livret de règles en français, iello et Devir",
+		"url": "https://iello.fr/wp-content/uploads/2023/11/White-Castle_Rulebook_FR_V1.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Jeu de base seul, sans extension."
+	},
+	"remarques": [
+		"Égalité : la personne la mieux placée dans l'ordre du tour, mis à jour à la fin de la troisième manche, l'emporte.",
+		"En solo, l'adversaire se compte comme une autre personne, avec 0 aux pièces et aux ressources."
+	]
+}

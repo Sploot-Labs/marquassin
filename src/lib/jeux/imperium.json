@@ -1,0 +1,122 @@
+{
+	"format": 1,
+	"id": "imperium",
+	"version": 1,
+	"nom": "Imperium (Antique, Légendes, Horizons)",
+	"motsCles": [
+		"classics",
+		"legends",
+		"legendes",
+		"horizons",
+		"antique",
+		"civilisation",
+		"cartes",
+		"deckbuilding",
+		"osprey",
+		"origames",
+		"buckle",
+		"turczi"
+	],
+	"symbole": "couronne",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"victoires": [
+		{
+			"libelle": "Victoire par effondrement",
+			"valeur": "effondrement"
+		}
+	],
+	"champs": [
+		{
+			"id": "progres",
+			"libelle": "Jetons progrès",
+			"aide": "Jetons à chevron de votre réserve : 1 point chacun. Ceux posés sur des cartes ne comptent pas",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "paquet",
+			"libelle": "Pioche, main et défausse",
+			"aide": "Points de ces cartes, sans les cartes Unrest. Une carte à étoile rapporte 10 points au plus",
+			"type": "nombre",
+			"min": -50,
+			"max": 300
+		},
+		{
+			"id": "jeu",
+			"libelle": "Zone de jeu et carte Pouvoir",
+			"aide": "Points des cartes devant vous, carte Pouvoir comprise, sans les cartes Unrest. Une carte à étoile rapporte 10 points au plus",
+			"type": "nombre",
+			"min": -50,
+			"max": 300
+		},
+		{
+			"id": "histoire",
+			"libelle": "Histoire",
+			"aide": "Points des cartes de votre Histoire, de vos Légendes ou de votre pile engloutie, sans les cartes Unrest",
+			"type": "nombre",
+			"min": -50,
+			"max": 300
+		},
+		{
+			"id": "troubles",
+			"libelle": "Cartes Unrest (troubles)",
+			"unite": "une carte Unrest",
+			"aide": "Nombre de cartes à flamme rouge, où qu'elles soient parmi vos cartes comptées : chacune retire 2 points",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "effondrement",
+			"libelle": "Victoire par effondrement",
+			"aide": "La partie s'arrête aussitôt. Cochez pour qui a le moins de cartes Unrest. À égalité, cochez pour chaque personne concernée : leurs points les départagent",
+			"section": "Seulement si la pile Unrest est vide",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-troubles",
+			"libelle": "Points des troubles",
+			"valeur": {
+				"produit": [
+					-2,
+					"troubles"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"progres",
+			"paquet",
+			"jeu",
+			"histoire",
+			"points-troubles"
+		]
+	},
+	"source": {
+		"titre": "Imperium: Horizons Rulebook, Osprey Games, livret anglais",
+		"url": "https://www.ospreypublishing.com/media/1kmpbipw/imperium-horizons-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 17, comparé à la page 13 du livret Classics et Legends : même barème. Livret français non trouvé, les termes français sont donc les nôtres. Les 2 points retirés par carte Unrest se lisent sur une carte reproduite dans le livret et page 32. Les maximums de saisie sont choisis larges."
+	},
+	"remarques": [
+		"Ne comptez ni les cartes restées dans votre paquet Nation, ni celles de votre zone de Développement.",
+		"Laissez les cartes à leur place pendant le décompte : certaines valent plus ou moins selon l'endroit.",
+		"Égalité aux points : la victoire est partagée.",
+		"Effondrement avec les Cultists (Horizons) : si leur pile Chaos est vide, cochez la victoire pour eux seuls.",
+		"Si une carte Chaos des Cultists affiche une autre valeur que -2, reportez l'écart dans la ligne de l'endroit où elle se trouve.",
+		"En solo, le Bot suit son propre décompte (page 32 du livret Horizons) et gagne les égalités. Un effondrement vous fait perdre."
+	]
+}

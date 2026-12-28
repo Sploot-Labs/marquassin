@@ -1,0 +1,149 @@
+[
+	{
+		"nom": "exemple du livret, page 6 (une seule personne)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chiens": 2,
+					"moutons": 4,
+					"anes": 2,
+					"sangliers": 3,
+					"boeufs": 10,
+					"cereales": 9,
+					"legumes": 5,
+					"rubis": 1,
+					"nains": 4,
+					"cases-inutilisees": 3,
+					"tuiles": 29,
+					"bonus": 6,
+					"or": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 80
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : espèces manquantes, mendicité et Scriptorium",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chiens": 1,
+					"moutons": 0,
+					"anes": 0,
+					"sangliers": 0,
+					"boeufs": 2,
+					"cereales": 3,
+					"legumes": 0,
+					"rubis": 0,
+					"nains": 3,
+					"cases-inutilisees": 2,
+					"tuiles": 5,
+					"bonus": 0,
+					"or": 1,
+					"mendicite": 1,
+					"scriptorium": true
+				}
+			},
+			"B": {
+				"0": {
+					"chiens": 1,
+					"moutons": 0,
+					"anes": 0,
+					"sangliers": 0,
+					"boeufs": 2,
+					"cereales": 3,
+					"legumes": 0,
+					"rubis": 0,
+					"nains": 3,
+					"cases-inutilisees": 2,
+					"tuiles": 5,
+					"bonus": 0,
+					"or": 1,
+					"mendicite": 1
+				}
+			},
+			"C": {
+				"0": {
+					"chiens": 0,
+					"moutons": 1,
+					"anes": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cereales": 0,
+					"legumes": 0,
+					"rubis": 0,
+					"nains": 2,
+					"cases-inutilisees": 3,
+					"tuiles": 0,
+					"bonus": 0,
+					"or": 0,
+					"mendicite": 0,
+					"scriptorium": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 3,
+			"C": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"chiens": 0,
+					"moutons": 1,
+					"anes": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cereales": 2,
+					"legumes": 0,
+					"rubis": 0,
+					"nains": 2,
+					"cases-inutilisees": 0,
+					"tuiles": 10,
+					"bonus": 0,
+					"or": 3
+				}
+			},
+			"B": {
+				"0": {
+					"chiens": 0,
+					"moutons": 1,
+					"anes": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cereales": 1,
+					"legumes": 0,
+					"rubis": 0,
+					"nains": 2,
+					"cases-inutilisees": 0,
+					"tuiles": 10,
+					"bonus": 0,
+					"or": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

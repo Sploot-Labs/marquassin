@@ -1,0 +1,268 @@
+[
+	{
+		"nom": "livret page 10 : A Fred, B Eric, C Vinz, D Chris. Bêtes réparties par nous pour obtenir 6, 15, 10 et 17 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cochon": 1,
+					"poule": 1,
+					"chevre": 1,
+					"mouton": 0,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 5,
+					"bateaux": 4,
+					"colonies": 7,
+					"vikings": 2,
+					"iles": 6,
+					"capitaine": 4
+				}
+			},
+			"B": {
+				"0": {
+					"cochon": 1,
+					"poule": 1,
+					"chevre": 1,
+					"mouton": 1,
+					"vache": 1,
+					"cheval": 0,
+					"avant-postes": 2,
+					"bateaux": 1,
+					"colonies": 3,
+					"vikings": 0,
+					"iles": 12,
+					"capitaine": 6
+				}
+			},
+			"C": {
+				"0": {
+					"cochon": 1,
+					"poule": 1,
+					"chevre": 1,
+					"mouton": 1,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 4,
+					"bateaux": 0,
+					"colonies": 12,
+					"vikings": 0,
+					"iles": 4,
+					"capitaine": 2
+				}
+			},
+			"D": {
+				"0": {
+					"cochon": 3,
+					"poule": 2,
+					"chevre": 2,
+					"mouton": 1,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 3,
+					"bateaux": 2,
+					"colonies": 5,
+					"vikings": 2,
+					"iles": 3,
+					"capitaine": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 51,
+			"B": 42,
+			"C": 42,
+			"D": 45
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé, sauf le bétail de A : exemple du livret page 11, 28 points. B livre toutes les bêtes restantes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cochon": 1,
+					"poule": 2,
+					"chevre": 1,
+					"mouton": 2,
+					"vache": 3,
+					"cheval": 1,
+					"avant-postes": 0,
+					"bateaux": 0,
+					"colonies": 0,
+					"vikings": 0,
+					"iles": 0,
+					"capitaine": 0
+				}
+			},
+			"B": {
+				"0": {
+					"cochon": 5,
+					"poule": 3,
+					"chevre": 4,
+					"mouton": 2,
+					"vache": 0,
+					"cheval": 2,
+					"avant-postes": 1,
+					"bateaux": 12,
+					"colonies": 5,
+					"vikings": 3,
+					"iles": 0,
+					"capitaine": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 68
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux Vikings morts",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cochon": 0,
+					"poule": 0,
+					"chevre": 0,
+					"mouton": 0,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 0,
+					"bateaux": 1,
+					"colonies": 4,
+					"vikings": 1,
+					"iles": 5,
+					"capitaine": 0,
+					"nombre-colonies": 1
+				}
+			},
+			"B": {
+				"0": {
+					"cochon": 0,
+					"poule": 0,
+					"chevre": 0,
+					"mouton": 0,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 0,
+					"bateaux": 3,
+					"colonies": 8,
+					"vikings": 0,
+					"iles": 0,
+					"capitaine": 0,
+					"nombre-colonies": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 11
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : même nombre de Vikings morts, départage au nombre de colonies",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cochon": 0,
+					"poule": 0,
+					"chevre": 0,
+					"mouton": 0,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 1,
+					"bateaux": 1,
+					"colonies": 5,
+					"vikings": 1,
+					"iles": 1,
+					"capitaine": 0,
+					"nombre-colonies": 1
+				}
+			},
+			"B": {
+				"0": {
+					"cochon": 0,
+					"poule": 0,
+					"chevre": 0,
+					"mouton": 0,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 1,
+					"bateaux": 1,
+					"colonies": 4,
+					"vikings": 1,
+					"iles": 2,
+					"capitaine": 0,
+					"nombre-colonies": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 10
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité qui persiste, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cochon": 0,
+					"poule": 0,
+					"chevre": 0,
+					"mouton": 0,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 1,
+					"bateaux": 1,
+					"colonies": 5,
+					"vikings": 1,
+					"iles": 1,
+					"capitaine": 0,
+					"nombre-colonies": 1
+				}
+			},
+			"B": {
+				"0": {
+					"cochon": 0,
+					"poule": 0,
+					"chevre": 0,
+					"mouton": 0,
+					"vache": 0,
+					"cheval": 0,
+					"avant-postes": 1,
+					"bateaux": 1,
+					"colonies": 5,
+					"vikings": 1,
+					"iles": 0,
+					"capitaine": 1,
+					"nombre-colonies": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 10
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

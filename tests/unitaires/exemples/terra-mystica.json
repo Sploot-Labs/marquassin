@@ -1,0 +1,217 @@
+[
+	{
+		"nom": "exemple du livret, page 16 : agglomérations de 10, 9, 9 et 9 (autres cases à zéro)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"feu": 0,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"reseau": 10,
+					"pieces": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"feu": 0,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"reseau": 9,
+					"pieces": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"feu": 0,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"reseau": 9,
+					"pieces": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 0,
+					"feu": 0,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"reseau": 9,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 6,
+			"C": 6,
+			"D": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple du livret, page 16 : deux joueurs sur la case 9 du feu (autres cases à zéro)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"feu": 9,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"reseau": 0,
+					"pieces": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"feu": 9,
+					"eau": 0,
+					"terre": 0,
+					"air": 0,
+					"reseau": 0,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : partie complète à trois, avec égalités et Alchimistes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"feu": 10,
+					"eau": 7,
+					"terre": 0,
+					"air": 5,
+					"reseau": 14,
+					"pieces": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 82,
+					"feu": 8,
+					"eau": 7,
+					"terre": 6,
+					"air": 5,
+					"reseau": 11,
+					"pieces": 7,
+					"alchimistes": true
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 64,
+					"feu": 3,
+					"eau": 7,
+					"terre": 2,
+					"air": 9,
+					"reseau": 11,
+					"pieces": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 105,
+			"B": 113,
+			"C": 91
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : cinq joueurs, partages arrondis et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"feu": 4,
+					"eau": 10,
+					"terre": 0,
+					"air": 0,
+					"reseau": 17,
+					"pieces": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 66,
+					"feu": 4,
+					"eau": 6,
+					"terre": 0,
+					"air": 0,
+					"reseau": 12,
+					"pieces": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"feu": 4,
+					"eau": 6,
+					"terre": 0,
+					"air": 0,
+					"reseau": 12,
+					"pieces": 2
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 40,
+					"feu": 4,
+					"eau": 6,
+					"terre": 0,
+					"air": 0,
+					"reseau": 8,
+					"pieces": 3
+				}
+			},
+			"E": {
+				"0": {
+					"piste": 40,
+					"feu": 1,
+					"eau": 6,
+					"terre": 0,
+					"air": 0,
+					"reseau": 8,
+					"pieces": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 79,
+			"B": 79,
+			"C": 53,
+			"D": 45,
+			"E": 42
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

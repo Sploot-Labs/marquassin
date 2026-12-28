@@ -1,0 +1,311 @@
+{
+	"format": 1,
+	"id": "caverna",
+	"version": 1,
+	"nom": "Caverna",
+	"motsCles": [
+		"nains",
+		"grotte",
+		"ouvriers",
+		"uwe rosenberg",
+		"lookout",
+		"funforge",
+		"filosofia",
+		"cave farmers"
+	],
+	"symbole": "montagne",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 7
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "chiens",
+			"libelle": "Chiens",
+			"unite": "un chien",
+			"aide": "1 point chacun ; ne pas en avoir ne coûte rien",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "moutons",
+			"libelle": "Moutons",
+			"unite": "un mouton",
+			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "anes",
+			"libelle": "Ânes",
+			"unite": "un âne",
+			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "sangliers",
+			"libelle": "Sangliers",
+			"unite": "un sanglier",
+			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "boeufs",
+			"libelle": "Bœufs",
+			"unite": "un bœuf",
+			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"section": "Animaux",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "cereales",
+			"libelle": "Céréales",
+			"unite": "une céréale",
+			"aide": "Réserve et champs ; un demi-point chacune, arrondi au-dessus",
+			"section": "Récoltes et clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "legumes",
+			"libelle": "Légumes",
+			"unite": "un légume",
+			"aide": "Réserve et champs ; 1 point chacun",
+			"section": "Récoltes et clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "rubis",
+			"libelle": "Rubis",
+			"unite": "un rubis",
+			"aide": "1 point chacun",
+			"section": "Récoltes et clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "nains",
+			"libelle": "Nains",
+			"unite": "un nain",
+			"aide": "1 point chacun",
+			"section": "Récoltes et clan",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "cases-inutilisees",
+			"libelle": "Cases inutilisées",
+			"unite": "une case inutilisée",
+			"aide": "Ni tuile ni étable : 1 point perdu. Une grotte vide compte comme utilisée",
+			"section": "Plateau et trésor",
+			"type": "compteur",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "tuiles",
+			"libelle": "Aménagements, pâturages et mines",
+			"aide": "Points imprimés sur les tuiles. Pâturage : 2 ou 4. Mine : 3 (minerai) ou 4 (rubis)",
+			"section": "Plateau et trésor",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bonus",
+			"libelle": "Bonus des aménagements jaunes",
+			"aide": "Total des bonus, sans le Scriptorium",
+			"section": "Plateau et trésor",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "or",
+			"libelle": "Pièces d'or",
+			"aide": "Valeur de vos pièces, une fois les derniers échanges faits",
+			"section": "Plateau et trésor",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "mendicite",
+			"libelle": "Mendicité",
+			"unite": "un marqueur de mendicité",
+			"aide": "3 points perdus par marqueur",
+			"section": "Plateau et trésor",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "scriptorium",
+			"libelle": "Scriptorium",
+			"aide": "Cochez si vous avez cette tuile : elle annule jusqu'à 7 points perdus",
+			"section": "Plateau et trésor",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		}
+	],
+	"calculs": [
+		{
+			"id": "especes-manquantes",
+			"libelle": "Espèces manquantes",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"moutons",
+								"=",
+								0
+							]
+						},
+						"alors": -2,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"anes",
+								"=",
+								0
+							]
+						},
+						"alors": -2,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"sangliers",
+								"=",
+								0
+							]
+						},
+						"alors": -2,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"compare": [
+								"boeufs",
+								"=",
+								0
+							]
+						},
+						"alors": -2,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-cereales",
+			"libelle": "Points des céréales",
+			"valeur": {
+				"quotient": [
+					{
+						"difference": [
+							"cereales",
+							-1
+						]
+					},
+					2
+				]
+			}
+		},
+		{
+			"id": "interne-pertes",
+			"libelle": "Points perdus",
+			"valeur": {
+				"somme": [
+					"especes-manquantes",
+					{
+						"oppose": "cases-inutilisees"
+					},
+					{
+						"produit": [
+							-3,
+							"mendicite"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-pertes-annulees",
+			"libelle": "Pertes annulées",
+			"valeur": {
+				"si": {
+					"compare": [
+						"scriptorium",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"min": [
+						7,
+						{
+							"oppose": "interne-pertes"
+						}
+					]
+				},
+				"sinon": 0
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"chiens",
+			"moutons",
+			"anes",
+			"sangliers",
+			"boeufs",
+			"points-cereales",
+			"legumes",
+			"rubis",
+			"nains",
+			"tuiles",
+			"bonus",
+			"or",
+			"interne-pertes",
+			"interne-pertes-annulees"
+		]
+	},
+	"source": {
+		"titre": "Caverna, livre de règles en français, pages 6 et 23",
+		"url": "https://cdn.1j1ju.com/medias/56/f2/ac-caverna-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret numérisé. L'annexe qui détaille les tuiles Aménagement n'a pas été lue ; l'effet du Scriptorium vient de la tuile montrée page 23."
+	},
+	"remarques": [
+		"En cas d'égalité, la victoire est partagée.",
+		"Avant de compter, faites les derniers échanges contre de l'or permis par la Salle des trophées, la Brasserie, la Forge et la Réserve de pièces."
+	]
+}

@@ -1,0 +1,482 @@
+{
+	"format": 1,
+	"id": "point-galaxy",
+	"version": 1,
+	"nom": "Point Galaxy",
+	"motsCles": [
+		"planètes",
+		"espace",
+		"cartes",
+		"système solaire",
+		"flatout games",
+		"aeg",
+		"gigamic"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Symboles fusée",
+			"valeur": "symboles-fusee",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "soleils",
+			"libelle": "Cartes Soleil",
+			"aide": "Points de tous vos soleils. Chacun ne regarde que son propre système solaire.",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "planetes",
+			"libelle": "Planètes",
+			"aide": "Par système solaire, 1 à 7 numéros différents valent 1, 2, 3, 5, 7, 9 ou 12 points. Additionnez vos systèmes.",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "lunes",
+			"libelle": "Cartes Lune",
+			"aide": "Points des lunes qui touchent la ou les couleurs de planètes demandées.",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "recherche",
+			"libelle": "Symboles de recherche différents",
+			"unite": "un symbole de recherche",
+			"aide": "Dans toute votre galaxie, sans compter les doublons.",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "jetons-fusee",
+			"libelle": "Jetons Fusée",
+			"aide": "Points rapportés par vos jetons, pas leur nombre.",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "asteroides",
+			"libelle": "Cartes Astéroïdes",
+			"unite": "une carte Astéroïdes",
+			"aide": "Nombre de cartes. Les trois premiers rangs valent 10, 6 et 2 points.",
+			"type": "compteur",
+			"min": 0,
+			"max": 13
+		},
+		{
+			"id": "symboles-fusee",
+			"libelle": "Symboles fusée",
+			"aide": "Tous les symboles fusée de votre galaxie. Ils ne rapportent pas de points.",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-recherche",
+			"libelle": "Points de recherche",
+			"valeur": {
+				"table": {
+					"valeur": "recherche",
+					"points": [
+						0,
+						1,
+						2,
+						3,
+						5,
+						7,
+						9,
+						12
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-nombre",
+			"libelle": "Cartes Astéroïdes",
+			"valeur": {
+				"siVide": [
+					"asteroides",
+					0
+				]
+			}
+		},
+		{
+			"id": "interne-premier",
+			"libelle": "Nombre du rang 1",
+			"valeur": {
+				"max": [
+					"interne-nombre",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "interne-nombre"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-ex-aequo-1",
+			"libelle": "Participants au rang 1",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-nombre",
+								"=",
+								"interne-premier"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": {
+										"si": {
+											"compare": [
+												"interne-nombre",
+												"=",
+												"interne-premier"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-sous-premier",
+			"libelle": "Nombre sous le rang précédent",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-nombre",
+						"<",
+						"interne-premier"
+					]
+				},
+				"alors": "interne-nombre",
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-deuxieme",
+			"libelle": "Nombre du rang 2",
+			"valeur": {
+				"max": [
+					"interne-sous-premier",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "interne-sous-premier"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-ex-aequo-2",
+			"libelle": "Participants au rang 2",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-nombre",
+								"=",
+								"interne-deuxieme"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": {
+										"si": {
+											"compare": [
+												"interne-nombre",
+												"=",
+												"interne-deuxieme"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-sous-deuxieme",
+			"libelle": "Nombre sous le rang précédent",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-nombre",
+						"<",
+						"interne-deuxieme"
+					]
+				},
+				"alors": "interne-nombre",
+				"sinon": 0
+			}
+		},
+		{
+			"id": "interne-troisieme",
+			"libelle": "Nombre du rang 3",
+			"valeur": {
+				"max": [
+					"interne-sous-deuxieme",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "interne-sous-deuxieme"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-ex-aequo-3",
+			"libelle": "Participants au rang 3",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"interne-nombre",
+								"=",
+								"interne-troisieme"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": {
+										"si": {
+											"compare": [
+												"interne-nombre",
+												"=",
+												"interne-troisieme"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-asteroides",
+			"libelle": "Points des astéroïdes",
+			"valeur": {
+				"si": {
+					"compare": [
+						"asteroides",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"asteroides",
+							"=",
+							"interne-premier"
+						]
+					},
+					"alors": {
+						"table": {
+							"valeur": "interne-ex-aequo-1",
+							"points": [
+								0,
+								10,
+								8,
+								6,
+								4.5,
+								3.6
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								"asteroides",
+								"=",
+								"interne-deuxieme"
+							]
+						},
+						"alors": {
+							"si": {
+								"compare": [
+									"interne-ex-aequo-1",
+									"=",
+									1
+								]
+							},
+							"alors": {
+								"table": {
+									"valeur": "interne-ex-aequo-2",
+									"points": [
+										0,
+										6,
+										4,
+										2.67,
+										2
+									]
+								}
+							},
+							"sinon": {
+								"si": {
+									"compare": [
+										"interne-ex-aequo-1",
+										"=",
+										2
+									]
+								},
+								"alors": {
+									"table": {
+										"valeur": "interne-ex-aequo-2",
+										"points": [
+											0,
+											2,
+											1,
+											0.67
+										]
+									}
+								},
+								"sinon": 0
+							}
+						},
+						"sinon": {
+							"si": {
+								"et": [
+									{
+										"compare": [
+											"asteroides",
+											"=",
+											"interne-troisieme"
+										]
+									},
+									{
+										"compare": [
+											"interne-ex-aequo-1",
+											"=",
+											1
+										]
+									},
+									{
+										"compare": [
+											"interne-ex-aequo-2",
+											"=",
+											1
+										]
+									}
+								]
+							},
+							"alors": {
+								"table": {
+									"valeur": "interne-ex-aequo-3",
+									"points": [
+										0,
+										2,
+										1,
+										0.67
+									]
+								}
+							},
+							"sinon": 0
+						}
+					}
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"soleils",
+			"planetes",
+			"lunes",
+			"points-recherche",
+			"jetons-fusee",
+			"points-asteroides"
+		]
+	},
+	"source": {
+		"titre": "Point Galaxy, Rulebook, Alderac Entertainment Group et Flatout Games, 2025",
+		"url": "https://www.alderac.com/wp-content/uploads/2025/07/Point_Galaxy_Rulebook-optimized.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret anglais de l'éditeur. Le livret français n'a pas été trouvé en ligne : les termes français sont les nôtres. Le livret ne dit rien des rangs sans carte Astéroïdes ni de l'arrondi des partages."
+	},
+	"remarques": [
+		"Astéroïdes : à égalité, les points des rangs occupés sont additionnés puis partagés. Les tiers sont arrondis au centième.",
+		"Sans carte Astéroïdes, aucun point de rang n'est donné.",
+		"Égalité au total : le plus de symboles fusée l'emporte, puis la victoire est partagée.",
+		"Le mode solo, dont l'adversaire automatique suit un autre barème, n'est pas prévu."
+	]
+}

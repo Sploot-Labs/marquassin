@@ -1,0 +1,114 @@
+[
+	{
+		"nom": "livret page 4 : les trois manches de Pascal, 157 points (l'adversaire est inventé)",
+		"manches": 3,
+		"saisies": {
+			"Pascal": {
+				"0": {
+					"bleues": 4
+				},
+				"1": {
+					"bleues": 6,
+					"vertes": 7
+				},
+				"2": {
+					"bleues": 6,
+					"vertes": 8
+				},
+				"F": {
+					"grises": 4,
+					"roses": 6
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"bleues": 3
+				},
+				"1": {
+					"bleues": 5,
+					"vertes": 6
+				},
+				"2": {
+					"bleues": 5,
+					"vertes": 7
+				},
+				"F": {
+					"grises": 5,
+					"roses": 3
+				}
+			}
+		},
+		"totaux": {
+			"Pascal": 157,
+			"Adversaire inventé": 132
+		},
+		"gagnants": [
+			"Pascal"
+		]
+	},
+	{
+		"nom": "inventé : 16 cartes roses plafonnées à 120 points, égalité départagée par les roses, et un jardin vide",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 2
+				},
+				"1": {
+					"bleues": 2,
+					"vertes": 3
+				},
+				"2": {
+					"bleues": 2,
+					"vertes": 3
+				},
+				"F": {
+					"grises": 2,
+					"roses": 16
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 5
+				},
+				"1": {
+					"bleues": 7,
+					"vertes": 5
+				},
+				"2": {
+					"bleues": 8,
+					"vertes": 10
+				},
+				"F": {
+					"grises": 4,
+					"roses": 7
+				}
+			},
+			"C": {
+				"0": {
+					"bleues": 0
+				},
+				"1": {
+					"bleues": 0,
+					"vertes": 0
+				},
+				"2": {
+					"bleues": 0,
+					"vertes": 0
+				},
+				"F": {
+					"grises": 0,
+					"roses": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 176,
+			"B": 176,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

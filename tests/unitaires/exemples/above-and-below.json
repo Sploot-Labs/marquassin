@@ -1,0 +1,378 @@
+[
+	{
+		"nom": "exemple composé : marchandises et égalité de réputation du livret, le reste inventé",
+		"manches": 1,
+		"saisies": {
+			"Tom": {
+				"0": {
+					"m1": 2,
+					"m2": 4,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 6,
+					"cartes": 5,
+					"place": 1,
+					"case-reputation": 2
+				}
+			},
+			"Sarah": {
+				"0": {
+					"m1": 3,
+					"m2": 2,
+					"m3": 1,
+					"m4": 1,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 7,
+					"cartes": 4,
+					"place": 1,
+					"case-reputation": 2
+				}
+			},
+			"C": {
+				"0": {
+					"m1": 4,
+					"m2": 1,
+					"m3": 2,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 5,
+					"cartes": 6,
+					"place": 3,
+					"case-reputation": 0
+				}
+			}
+		},
+		"totaux": {
+			"Tom": 27,
+			"Sarah": 31,
+			"C": 25
+		},
+		"gagnants": [
+			"Sarah"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre personnes, égalité à la deuxième place, case négative",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"m1": 3,
+					"m2": 2,
+					"m3": 2,
+					"m4": 3,
+					"m5": 1,
+					"m6": 1,
+					"batiments": 9,
+					"cartes": 8,
+					"place": 1,
+					"case-reputation": 7
+				}
+			},
+			"B": {
+				"0": {
+					"m1": 5,
+					"m2": 3,
+					"m3": 1,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 8,
+					"cartes": 10,
+					"place": 2,
+					"case-reputation": 3
+				}
+			},
+			"C": {
+				"0": {
+					"m1": 2,
+					"m2": 2,
+					"m3": 2,
+					"m4": 2,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 7,
+					"cartes": 6,
+					"place": 2,
+					"case-reputation": 3
+				}
+			},
+			"D": {
+				"0": {
+					"m1": 4,
+					"m2": 2,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 10,
+					"cartes": 12,
+					"place": 4,
+					"case-reputation": -2
+				}
+			}
+		},
+		"totaux": {
+			"A": 65,
+			"B": 38,
+			"C": 39,
+			"D": 28
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : à deux, total égal départagé aux pièces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"m1": 4,
+					"m2": 2,
+					"m3": 1,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 6,
+					"cartes": 4,
+					"place": 1,
+					"case-reputation": 2,
+					"argent": 4,
+					"villageois": 8
+				}
+			},
+			"B": {
+				"0": {
+					"m1": 5,
+					"m2": 2,
+					"m3": 1,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 8,
+					"cartes": 5,
+					"place": 2,
+					"case-reputation": 1,
+					"argent": 6,
+					"villageois": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 26
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : à deux à égalité de réputation, départage aux villageois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"m1": 4,
+					"m2": 2,
+					"m3": 1,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 6,
+					"cartes": 5,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 5,
+					"villageois": 8
+				}
+			},
+			"B": {
+				"0": {
+					"m1": 4,
+					"m2": 2,
+					"m3": 1,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 7,
+					"cartes": 4,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 5,
+					"villageois": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 24
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre personnes à égalité de réputation, départage aux bâtiments puis victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"m1": 2,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 6,
+					"cartes": 5,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 5,
+					"villageois": 8
+				}
+			},
+			"B": {
+				"0": {
+					"m1": 2,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 7,
+					"cartes": 4,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 5,
+					"villageois": 8
+				}
+			},
+			"C": {
+				"0": {
+					"m1": 2,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 7,
+					"cartes": 4,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 5,
+					"villageois": 8
+				}
+			},
+			"D": {
+				"0": {
+					"m1": 1,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 5,
+					"cartes": 2,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 9,
+					"villageois": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16,
+			"C": 16,
+			"D": 11
+		},
+		"gagnants": [
+			"B",
+			"C"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois personnes à égalité de réputation, partage arrondi vers le haut",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"m1": 3,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 5,
+					"cartes": 3,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 3,
+					"villageois": 6
+				}
+			},
+			"B": {
+				"0": {
+					"m1": 2,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 5,
+					"cartes": 3,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 3,
+					"villageois": 6
+				}
+			},
+			"C": {
+				"0": {
+					"m1": 1,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 5,
+					"cartes": 3,
+					"place": 1,
+					"case-reputation": 0,
+					"argent": 3,
+					"villageois": 6
+				}
+			},
+			"D": {
+				"0": {
+					"m1": 4,
+					"m2": 0,
+					"m3": 0,
+					"m4": 0,
+					"m5": 0,
+					"m6": 0,
+					"batiments": 6,
+					"cartes": 6,
+					"place": 4,
+					"case-reputation": -1,
+					"argent": 2,
+					"villageois": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 14,
+			"C": 13,
+			"D": 15
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

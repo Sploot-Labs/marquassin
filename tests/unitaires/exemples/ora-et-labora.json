@@ -1,0 +1,134 @@
+[
+	{
+		"nom": "livret, page 7 : 1 vin et 4 pièces valent 2 points (le reste à 0, adversaire inventé)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 4,
+					"livres": 0,
+					"ceramiques": 0,
+					"ornements": 0,
+					"reliquaires": 0,
+					"merveilles": 0,
+					"economie": 0,
+					"agglomerations": 0,
+					"vin": 1
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 0,
+					"livres": 0,
+					"ceramiques": 0,
+					"ornements": 0,
+					"reliquaires": 0,
+					"merveilles": 0,
+					"economie": 0,
+					"agglomerations": 0,
+					"vin": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 2,
+			"B": 1
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : version France, décompte complet",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 23,
+					"livres": 3,
+					"ceramiques": 2,
+					"ornements": 1,
+					"reliquaires": 2,
+					"merveilles": 1,
+					"economie": 74,
+					"agglomerations": 96,
+					"vin": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 14,
+					"livres": 5,
+					"ceramiques": 4,
+					"ornements": 2,
+					"reliquaires": 1,
+					"merveilles": 0,
+					"economie": 81,
+					"agglomerations": 88,
+					"vin": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 242,
+			"B": 215
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : version Irlande, échange du whiskey, agglomérations négatives et égalité partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 3,
+					"livres": 0,
+					"ceramiques": 0,
+					"ornements": 0,
+					"reliquaires": 0,
+					"merveilles": 0,
+					"economie": 20,
+					"agglomerations": -4,
+					"whiskey": 1
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 4,
+					"livres": 0,
+					"ceramiques": 0,
+					"ornements": 0,
+					"reliquaires": 0,
+					"merveilles": 0,
+					"economie": 15,
+					"agglomerations": 0,
+					"whiskey": 2
+				}
+			},
+			"C": {
+				"0": {
+					"pieces": 2,
+					"livres": 0,
+					"ceramiques": 0,
+					"ornements": 0,
+					"reliquaires": 0,
+					"merveilles": 0,
+					"economie": 10,
+					"agglomerations": 5,
+					"whiskey": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 18,
+			"C": 16
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

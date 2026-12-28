@@ -1,0 +1,164 @@
+{
+	"format": 1,
+	"id": "zapotec",
+	"version": 1,
+	"nom": "Zapotec",
+	"motsCles": [
+		"board & dice",
+		"pixie games",
+		"fabio lopiano",
+		"zapotèque",
+		"mexique",
+		"oaxaca",
+		"pyramides",
+		"rituels",
+		"maïs"
+	],
+	"symbole": "pyramide",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Piste de Sacrifices",
+			"valeur": "interne-rang",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après la cinquième manche, avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "sacrifices",
+			"libelle": "Place sur la piste de Sacrifices",
+			"aide": "9, 6 et 3 points pour les trois premières places. Sur une même case, le disque du dessous passe devant",
+			"section": "Décompte final",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1re"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				},
+				{
+					"valeur": 0,
+					"libelle": "Pas avancé"
+				}
+			]
+		},
+		{
+			"id": "rituels",
+			"libelle": "Points des cartes Rituel",
+			"aide": "Total des cartes où vous avez un disque, chacune dans la limite de son maximum. Un palais compte pour deux maisons",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 54
+		},
+		{
+			"id": "maisons",
+			"libelle": "Maisons comptées par vos étages",
+			"aide": "Pour chacun de vos étages, comptez vos maisons qui correspondent à la tuile Score de la pyramide, puis additionnez. Un palais vaut deux maisons",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 66
+		},
+		{
+			"id": "etages",
+			"libelle": "Étages dans des pyramides terminées",
+			"unite": "un étage",
+			"aide": "Vos étages seulement : 5 points chacun. Une pyramide est terminée quand son sommet est posé",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-rang",
+			"libelle": "Rang aux Sacrifices",
+			"valeur": {
+				"table": {
+					"valeur": "sacrifices",
+					"points": [
+						0,
+						4,
+						3,
+						2,
+						1
+					]
+				}
+			}
+		},
+		{
+			"id": "points-sacrifices",
+			"libelle": "Points des Sacrifices",
+			"valeur": {
+				"table": {
+					"valeur": "sacrifices",
+					"points": [
+						0,
+						9,
+						6,
+						3,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "points-etages",
+			"libelle": "Bonus des pyramides terminées",
+			"valeur": {
+				"produit": [
+					"etages",
+					5
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-sacrifices",
+			"rituels",
+			"maisons",
+			"points-etages"
+		]
+	},
+	"source": {
+		"titre": "Zapotec, livret de règles, Board&Dice et Pixie Games, 2022 (en français)",
+		"url": "https://www.play-in.com/pdf/rules_games/zapotec_regles_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 16, cartes Rituel page 22. Copie hébergée par une boutique. Le livret ne chiffre aucun score complet. Le mode solo n'est pas couvert."
+	},
+	"remarques": [
+		"Les points marqués à chaque manche avec la carte Score sont déjà sur la piste de score.",
+		"Exemple pour les pyramides : deux étages dans la pyramide des temples et 3 temples construits donnent 6 maisons comptées.",
+		"Égalité : la meilleure place sur la piste de Sacrifices l'emporte. Si aucune des personnes à égalité n'y a avancé, la victoire est partagée."
+	]
+}

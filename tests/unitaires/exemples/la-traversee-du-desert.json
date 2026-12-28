@@ -1,0 +1,113 @@
+[
+	{
+		"nom": "exemple du livret (A), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"caravanes": 2,
+					"eau3": 4,
+					"eau2": 6,
+					"eau1": 3,
+					"cinq": 5,
+					"zones": 11
+				}
+			},
+			"B": {
+				"0": {
+					"caravanes": 3,
+					"eau3": 3,
+					"eau2": 4,
+					"eau1": 5,
+					"cinq": 4,
+					"zones": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 83,
+			"B": 79
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : une couleur à égalité et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"caravanes": 2,
+					"eau3": 3,
+					"eau2": 3,
+					"eau1": 2,
+					"cinq": 6,
+					"zones": 8
+				}
+			},
+			"B": {
+				"0": {
+					"caravanes": 2,
+					"eau3": 4,
+					"eau2": 2,
+					"eau1": 1,
+					"cinq": 5,
+					"zones": 13
+				}
+			}
+		},
+		"totaux": {
+			"A": 75,
+			"B": 75
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois joueurs, dont un sans zone fermée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"caravanes": 3,
+					"eau3": 2,
+					"eau2": 1,
+					"eau1": 3,
+					"cinq": 3,
+					"zones": 0
+				}
+			},
+			"B": {
+				"0": {
+					"caravanes": 1,
+					"eau3": 1,
+					"eau2": 4,
+					"eau1": 2,
+					"cinq": 7,
+					"zones": 6
+				}
+			},
+			"C": {
+				"0": {
+					"caravanes": 1,
+					"eau3": 3,
+					"eau2": 2,
+					"eau1": 0,
+					"cinq": 4,
+					"zones": 22
+				}
+			}
+		},
+		"totaux": {
+			"A": 56,
+			"B": 64,
+			"C": 65
+		},
+		"gagnants": [
+			"C"
+		]
+	}
+]

@@ -1,0 +1,121 @@
+[
+	{
+		"nom": "livret page 24, Eve marque 26 points ; adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"livres": 3,
+					"pas-une-voile": 1,
+					"pas-deux-voiles": 2,
+					"ordres": 5,
+					"batiments": 1,
+					"restes": 11,
+					"ancres": 0
+				}
+			},
+			"B": {
+				"0": {
+					"livres": 3,
+					"pas-une-voile": 0,
+					"pas-deux-voiles": 3,
+					"ordres": 3,
+					"batiments": 0,
+					"restes": 4,
+					"ancres": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 19
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cases inexplorées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"livres": 4,
+					"pas-une-voile": 2,
+					"pas-deux-voiles": 1,
+					"ordres": 8,
+					"batiments": 0,
+					"restes": 10,
+					"ancres": 1,
+					"inexplores": 3
+				}
+			},
+			"B": {
+				"0": {
+					"livres": 5,
+					"pas-une-voile": 0,
+					"pas-deux-voiles": 2,
+					"ordres": 3,
+					"batiments": 3,
+					"restes": 4,
+					"ancres": 1,
+					"inexplores": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : total négatif et restes arrondis vers le bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"livres": 0,
+					"pas-une-voile": 1,
+					"pas-deux-voiles": 0,
+					"ordres": 0,
+					"batiments": 0,
+					"restes": 9,
+					"ancres": 5
+				}
+			},
+			"B": {
+				"0": {
+					"livres": 1,
+					"pas-une-voile": 0,
+					"pas-deux-voiles": 0,
+					"ordres": 0,
+					"batiments": 0,
+					"restes": 5,
+					"ancres": 2
+				}
+			},
+			"C": {
+				"0": {
+					"livres": 0,
+					"pas-une-voile": 0,
+					"pas-deux-voiles": 0,
+					"ordres": 0,
+					"batiments": 0,
+					"restes": 4,
+					"ancres": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -3,
+			"B": 4,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

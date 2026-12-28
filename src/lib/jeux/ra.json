@@ -1,0 +1,444 @@
+{
+	"format": 1,
+	"id": "ra",
+	"version": 1,
+	"nom": "Ra",
+	"motsCles": [
+		"reiner knizia",
+		"25th century games",
+		"edge",
+		"rio grande",
+		"alea",
+		"encheres",
+		"egypte",
+		"soleil",
+		"pharaon"
+	],
+	"symbole": "soleil",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 3,
+	"nomManche": "Époque",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Soleil le plus élevé",
+			"valeur": "soleil-haut",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "dieux",
+			"libelle": "Tuiles Dieu",
+			"unite": "un dieu",
+			"aide": "2 points par tuile non dépensée",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "pharaons",
+			"libelle": "Tuiles Pharaon",
+			"unite": "un pharaon",
+			"aide": "Toutes celles gardées depuis le début. Le plus : 5 points, le moins : 2 de moins",
+			"type": "compteur",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "nil",
+			"libelle": "Tuiles Nil",
+			"unite": "un Nil",
+			"aide": "Toutes celles gardées depuis le début. 1 point chacune, seulement avec une crue",
+			"type": "compteur",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "crues",
+			"libelle": "Tuiles Crue",
+			"unite": "une crue",
+			"aide": "1 point chacune",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "or",
+			"libelle": "Tuiles Or",
+			"unite": "un or",
+			"aide": "3 points par tuile",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "civilisations",
+			"libelle": "Types de civilisation différents",
+			"unite": "un type",
+			"aide": "Aucun : 5 points de moins. 3, 4 ou 5 types : 5, 10 ou 15 points",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "perte-non-payee",
+			"libelle": "Perte non payée",
+			"aide": "À la 2e époque seulement : ce que vous perdez de plus que vos points. Le total ne descend pas sous 0",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "monuments-types",
+			"libelle": "Types de monuments différents",
+			"unite": "un type",
+			"aide": "1 point par type, 10 points pour 7 types, 15 pour 8",
+			"section": "Monuments",
+			"portee": "partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "monuments-trois",
+			"libelle": "Groupes de 3 identiques",
+			"unite": "un groupe de 3",
+			"aide": "5 points par groupe",
+			"section": "Monuments",
+			"portee": "partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "monuments-quatre",
+			"libelle": "Groupes de 4 identiques",
+			"unite": "un groupe de 4",
+			"aide": "10 points par groupe, à ne pas recompter en groupe de 3",
+			"section": "Monuments",
+			"portee": "partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "monuments-cinq",
+			"libelle": "Groupes de 5 identiques",
+			"unite": "un groupe de 5",
+			"aide": "15 points par groupe, à ne pas recompter ailleurs",
+			"section": "Monuments",
+			"portee": "partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "soleils",
+			"libelle": "Somme de vos soleils",
+			"aide": "Faces visibles et cachées. La plus haute : 5 points, la plus basse : 5 de moins",
+			"section": "Soleils",
+			"portee": "partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 58
+		},
+		{
+			"id": "soleil-haut",
+			"libelle": "Votre soleil le plus élevé",
+			"aide": "Utile seulement en cas d'égalité",
+			"section": "Soleils",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 1,
+			"max": 16
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-pharaons-haut",
+			"libelle": "Le plus chez les autres",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": "pharaons"
+				}
+			}
+		},
+		{
+			"id": "interne-pharaons-bas",
+			"libelle": "Le moins chez les autres",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": "pharaons"
+				}
+			}
+		},
+		{
+			"id": "points-pharaons",
+			"libelle": "Points des pharaons",
+			"valeur": {
+				"si": {
+					"compare": [
+						"pharaons",
+						">=",
+						"interne-pharaons-haut"
+					]
+				},
+				"alors": {
+					"si": {
+						"compare": [
+							"pharaons",
+							">",
+							"interne-pharaons-bas"
+						]
+					},
+					"alors": 5,
+					"sinon": 0
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"pharaons",
+							"<=",
+							"interne-pharaons-bas"
+						]
+					},
+					"alors": -2,
+					"sinon": 0
+				}
+			}
+		},
+		{
+			"id": "points-nil",
+			"libelle": "Points du Nil et des crues",
+			"valeur": {
+				"si": {
+					"compare": [
+						"crues",
+						">",
+						0
+					]
+				},
+				"alors": {
+					"somme": [
+						"nil",
+						"crues"
+					]
+				},
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-civilisation",
+			"libelle": "Points de civilisation",
+			"valeur": {
+				"table": {
+					"valeur": "civilisations",
+					"points": [
+						-5,
+						0,
+						0,
+						5,
+						10,
+						15
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-epoque",
+			"libelle": "Points de l'époque",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"dieux"
+						]
+					},
+					"points-pharaons",
+					"points-nil",
+					{
+						"produit": [
+							3,
+							"or"
+						]
+					},
+					"points-civilisation"
+				]
+			}
+		},
+		{
+			"id": "points-monuments",
+			"libelle": "Points des monuments",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "monuments-types",
+							"points": [
+								0,
+								1,
+								2,
+								3,
+								4,
+								5,
+								6,
+								10,
+								15
+							]
+						}
+					},
+					{
+						"produit": [
+							5,
+							"monuments-trois"
+						]
+					},
+					{
+						"produit": [
+							10,
+							"monuments-quatre"
+						]
+					},
+					{
+						"produit": [
+							15,
+							"monuments-cinq"
+						]
+					}
+				]
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "interne-soleils-haut",
+			"libelle": "Le plus chez les autres",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": "soleils"
+				}
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "interne-soleils-bas",
+			"libelle": "Le moins chez les autres",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": "soleils"
+				}
+			},
+			"portee": "partie"
+		},
+		{
+			"id": "points-soleils",
+			"libelle": "Points des soleils",
+			"valeur": {
+				"si": {
+					"compare": [
+						"soleils",
+						">=",
+						"interne-soleils-haut"
+					]
+				},
+				"alors": {
+					"si": {
+						"compare": [
+							"soleils",
+							">",
+							"interne-soleils-bas"
+						]
+					},
+					"alors": 5,
+					"sinon": 0
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"soleils",
+							"<=",
+							"interne-soleils-bas"
+						]
+					},
+					"alors": -5,
+					"sinon": 0
+				}
+			},
+			"portee": "partie"
+		}
+	],
+	"score": {
+		"si": {
+			"compare": [
+				{
+					"numeroManche": true
+				},
+				"=",
+				1
+			]
+		},
+		"alors": {
+			"max": [
+				0,
+				"interne-epoque"
+			]
+		},
+		"sinon": {
+			"si": {
+				"compare": [
+					{
+						"numeroManche": true
+					},
+					"=",
+					2
+				]
+			},
+			"alors": {
+				"somme": [
+					"interne-epoque",
+					"perte-non-payee"
+				]
+			},
+			"sinon": "interne-epoque"
+		}
+	},
+	"final": {
+		"max": [
+			{
+				"oppose": {
+					"total": true
+				}
+			},
+			{
+				"somme": [
+					"points-monuments",
+					"points-soleils"
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "English Rules for RA (règle anglaise de la première édition)",
+		"url": "https://kubix.com.ua/upload/iblock/47e/6dq2jgtp6w775eebf6yvb2lbxzpl8fvy.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret en anglais, hébergé par une boutique. Le barème a été comparé au texte de l'édition 25th Century Games repris par rulespal.com, qui donne aussi le jeu à 2. Livret français non trouvé : le nom français des tuiles est une traduction."
+	},
+	"remarques": [
+		"Après chaque époque, défaussez dieux, crues, or et civilisations. Gardez pharaons, Nil et monuments.",
+		"Pharaons et soleils : tous les ex aequo gagnent ou perdent les points en entier. Si tout le monde est à égalité, personne ne marque ni ne perd.",
+		"Un total ne descend jamais sous 0. L'application s'en charge à la 1re et à la 3e époque ; à la 2e, notez la perte non payée.",
+		"Égalité : le soleil le plus élevé parmi les ex aequo l'emporte."
+	]
+}

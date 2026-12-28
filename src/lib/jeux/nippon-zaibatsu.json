@@ -1,0 +1,371 @@
+{
+	"format": 1,
+	"id": "nippon-zaibatsu",
+	"version": 1,
+	"nom": "Nippon : Zaibatsu",
+	"motsCles": [
+		"nippon",
+		"zaibatsu",
+		"nippon zaibatsu",
+		"emperor's edition",
+		"crowd games",
+		"soledade",
+		"sentieiro",
+		"japon",
+		"meiji",
+		"industrie",
+		"usines",
+		"majorité"
+	],
+	"symbole": "usine",
+	"ambiance": "rails",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Dernier à avoir joué",
+			"valeur": "ordre",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après la troisième majorité et la consolidation finale",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "navires",
+			"libelle": "Navires",
+			"aide": "Jeton de niveau 1, 2 ou 3 : 5, 8 ou 10 points au premier seuil, 10, 16 ou 20 au second. Seuil atteint si sa case est vide",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 16,
+					"libelle": "16"
+				},
+				{
+					"valeur": 20,
+					"libelle": "20"
+				}
+			]
+		},
+		{
+			"id": "machines",
+			"libelle": "Machines",
+			"aide": "Même barème. Seuil atteint si sa case est vide",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 16,
+					"libelle": "16"
+				},
+				{
+					"valeur": 20,
+					"libelle": "20"
+				}
+			]
+		},
+		{
+			"id": "trains",
+			"libelle": "Trains",
+			"aide": "Même barème. Seuil atteint si sa case est vide",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 16,
+					"libelle": "16"
+				},
+				{
+					"valeur": 20,
+					"libelle": "20"
+				}
+			]
+		},
+		{
+			"id": "recherche",
+			"libelle": "Recherche",
+			"aide": "Même barème, selon la position du marqueur",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 16,
+					"libelle": "16"
+				},
+				{
+					"valeur": 20,
+					"libelle": "20"
+				}
+			]
+		},
+		{
+			"id": "mines",
+			"libelle": "Mines",
+			"aide": "Même barème, selon la position du marqueur",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 16,
+					"libelle": "16"
+				},
+				{
+					"valeur": 20,
+					"libelle": "20"
+				}
+			]
+		},
+		{
+			"id": "finance",
+			"libelle": "Finance",
+			"aide": "Même barème, selon la position du marqueur",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5"
+				},
+				{
+					"valeur": 8,
+					"libelle": "8"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 16,
+					"libelle": "16"
+				},
+				{
+					"valeur": 20,
+					"libelle": "20"
+				}
+			]
+		},
+		{
+			"id": "usines",
+			"libelle": "Usines",
+			"aide": "Sous l'usine la plus à droite, le 1er, 2e ou 3e nombre selon le niveau du jeton. 0 sans jeton",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "contrats",
+			"libelle": "Contrats",
+			"aide": "Au-dessus du contrat rempli le plus à droite, le 1er, 2e ou 3e nombre selon le niveau du jeton",
+			"section": "Objectifs personnels",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "stock",
+			"libelle": "Marchandises et ressources",
+			"aide": "Marchandises, charbon, soie et fer, tous ensemble : 1 point par lot de 3",
+			"section": "Ce qui reste",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "argent",
+			"libelle": "Argent restant",
+			"aide": "En milliers, un billet de 5000 compte 5 : 1 point par lot de 5",
+			"section": "Ce qui reste",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "ordre",
+			"libelle": "Rang au dernier tour",
+			"aide": "1 pour qui a joué en premier au dernier tour. À égalité, qui a joué le plus tard l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-objectifs",
+			"libelle": "Points des objectifs personnels",
+			"valeur": {
+				"somme": [
+					"navires",
+					"machines",
+					"trains",
+					"recherche",
+					"mines",
+					"finance",
+					"usines",
+					"contrats"
+				]
+			}
+		},
+		{
+			"id": "points-stock",
+			"libelle": "Points des marchandises et ressources",
+			"valeur": {
+				"quotient": [
+					"stock",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-argent",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"argent",
+					5
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"interne-objectifs",
+			"points-stock",
+			"points-argent"
+		]
+	},
+	"source": {
+		"titre": "Rulebook Nippon: Zaibatsu, CrowD Games, livret anglais",
+		"url": "https://www.rulespal.com/rulebooks/nippon-zaibatsu.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par RulesPal, décompte page 19. Aucun livret français trouvé : les termes sont traduits par nos soins. L'exemple du livret annonce 4 points pour les marchandises et ressources, alors que son dessin en montre 15, soit 5 points. Le mode solo n'est pas couvert."
+	},
+	"remarques": [
+		"Les points des trois majorités d'influence sont marqués au fil de la partie : ils sont déjà sur la piste de score.",
+		"Avant de compter, chacun fait la consolidation finale, même sans ouvrier : elle défausse l'argent et le charbon, verse le revenu et fait payer les salaires.",
+		"Un objectif personnel ne rapporte rien sans jeton Faveur, ou si le premier seuil n'est pas atteint. Une seule usine ou un seul contrat ne rapporte rien."
+	]
+}

@@ -1,0 +1,311 @@
+{
+	"format": 1,
+	"id": "pirates-of-maracaibo",
+	"version": 1,
+	"nom": "Pirates de Maracaibo",
+	"motsCles": [
+		"pirates of maracaibo",
+		"maracaibo",
+		"pirates",
+		"caraïbes",
+		"trésor",
+		"alexander pfister",
+		"ralph bienert",
+		"ryan hendrickson",
+		"dlp games",
+		"capstone games",
+		"super meeple"
+	],
+	"symbole": "ancre",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Trésors enterrés",
+			"valeur": "enterres",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Votre score avant le décompte final, dernière phase de revenus comprise. Ajoutez 50 par tour de piste",
+			"section": "Pendant la partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "rivieres",
+			"libelle": "Cours d'eau traversés",
+			"unite": "un cours d'eau",
+			"aide": "Nombre franchi par votre explorateur : 4 points chacun",
+			"section": "Exploration, doublons et cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "doublons",
+			"libelle": "Doublons",
+			"aide": "Nombre de doublons restants : 1 point par lot de 5",
+			"section": "Exploration, doublons et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes Développement",
+			"aide": "Total des points imprimés en haut à droite de vos cartes",
+			"section": "Exploration, doublons et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "parchemins",
+			"libelle": "Parchemins gris",
+			"aide": "Points de fin de partie de vos cartes Développement, 0 si vous n'en avez pas",
+			"section": "Exploration, doublons et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "residences",
+			"libelle": "Résidences",
+			"aide": "Total de vos résidences. Chacune est plafonnée à 24 points, ou 25 selon la carte",
+			"section": "Exploration, doublons et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 175
+		},
+		{
+			"id": "or",
+			"libelle": "Or",
+			"unite": "un cube d'or",
+			"aide": "Vos cubes de ce type, enterrés ou non",
+			"section": "Trésors",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "ile-or",
+			"libelle": "Reste sur l'île à l'or",
+			"aide": "Cubes encore sur l'île, donc la même réponse pour tout le monde. Indique ce que vaut chaque cube",
+			"section": "Trésors",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 2,
+					"libelle": "0 à 2 : 2 points"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 ou 4 : 3 points"
+				},
+				{
+					"valeur": 4,
+					"libelle": "5 ou 6 : 4 points"
+				},
+				{
+					"valeur": 5,
+					"libelle": "7 ou plus : 5 points"
+				}
+			]
+		},
+		{
+			"id": "emeraudes",
+			"libelle": "Émeraudes",
+			"unite": "une émeraude",
+			"aide": "Vos cubes de ce type, enterrés ou non",
+			"section": "Trésors",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "ile-emeraudes",
+			"libelle": "Reste sur l'île aux émeraudes",
+			"aide": "Cubes encore sur l'île, donc la même réponse pour tout le monde. Indique ce que vaut chaque cube",
+			"section": "Trésors",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 2,
+					"libelle": "0 à 2 : 2 points"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 ou 4 : 3 points"
+				},
+				{
+					"valeur": 4,
+					"libelle": "5 ou 6 : 4 points"
+				},
+				{
+					"valeur": 5,
+					"libelle": "7 ou plus : 5 points"
+				}
+			]
+		},
+		{
+			"id": "perles",
+			"libelle": "Perles",
+			"unite": "une perle",
+			"aide": "Vos cubes de ce type, enterrés ou non",
+			"section": "Trésors",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "ile-perles",
+			"libelle": "Reste sur l'île aux perles",
+			"aide": "Cubes encore sur l'île, donc la même réponse pour tout le monde. Indique ce que vaut chaque cube",
+			"section": "Trésors",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 2,
+					"libelle": "0 à 2 : 2 points"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 ou 4 : 3 points"
+				},
+				{
+					"valeur": 4,
+					"libelle": "5 ou 6 : 4 points"
+				},
+				{
+					"valeur": 5,
+					"libelle": "7 ou plus : 5 points"
+				}
+			]
+		},
+		{
+			"id": "enterres",
+			"libelle": "Trésors enterrés",
+			"unite": "un trésor enterré",
+			"aide": "Vos cubes enterrés, tous types : 2 points de plus chacun. Départage les égalités",
+			"section": "Trésors",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "quetes",
+			"libelle": "Cartes Quête",
+			"aide": "Total de vos quêtes. Pour chaque carte, seulement le plus haut palier atteint",
+			"section": "Quêtes",
+			"type": "nombre",
+			"min": -100,
+			"max": 200
+		},
+		{
+			"id": "six-quetes",
+			"libelle": "Au moins 6 quêtes réussies",
+			"aide": "Cochez pour 10 points de plus",
+			"section": "Quêtes",
+			"facultatif": true,
+			"type": "case",
+			"points": 10
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-rivieres",
+			"libelle": "Points des cours d'eau",
+			"valeur": {
+				"produit": [
+					4,
+					"rivieres"
+				]
+			}
+		},
+		{
+			"id": "points-doublons",
+			"libelle": "Points des doublons",
+			"valeur": {
+				"quotient": [
+					"doublons",
+					5
+				]
+			}
+		},
+		{
+			"id": "points-tresors",
+			"libelle": "Points des trésors",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"or",
+							"ile-or"
+						]
+					},
+					{
+						"produit": [
+							"emeraudes",
+							"ile-emeraudes"
+						]
+					},
+					{
+						"produit": [
+							"perles",
+							"ile-perles"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-enterres",
+			"libelle": "Bonus des trésors enterrés",
+			"valeur": {
+				"produit": [
+					2,
+					"enterres"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-rivieres",
+			"points-doublons",
+			"cartes",
+			"parchemins",
+			"residences",
+			"points-tresors",
+			"points-enterres",
+			"quetes",
+			"six-quetes"
+		]
+	},
+	"source": {
+		"titre": "Règle Pirates de Maracaibo, Super Meeple, 2024, livret français",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/R%C3%A8gles-d%C3%A9finitives-compress%C3%A9es.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 11, résidences et quêtes page 15, modules page 14. Le livret ne chiffre aucun score complet. Plafonds des cases choisis larges."
+	},
+	"remarques": [
+		"La partie dure trois manches, mais les points se comptent une seule fois, à la fin.",
+		"Un cube enterré compte deux fois : dans son type, puis dans les trésors enterrés. Un trésor posé sur la figure de proue Poséidon est enterré.",
+		"Un même élément peut servir à plusieurs cartes Quête.",
+		"Égalité : le plus de trésors enterrés l'emporte, puis la victoire est partagée.",
+		"Module Chasseurs de quêtes : seule la condition la plus difficile compte, une quête accomplie vaut le double et une quête manquée retire 5 points. Le total des quêtes peut être négatif.",
+		"En solo, saisissez votre score comme d'habitude. Celui de Jordan suit d'autres règles, page 13 du livret, et n'est pas calculé ici."
+	]
+}

@@ -1,0 +1,106 @@
+[
+	{
+		"nom": "inventé : chaque ligne du décompte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"journaux-famille": 2,
+					"journaux-taille": 1,
+					"jetons-incomplets": 3,
+					"jetons-complets": 6,
+					"points": 9
+				}
+			},
+			"B": {
+				"0": {
+					"journaux-famille": 1,
+					"journaux-taille": 2,
+					"jetons-incomplets": 5,
+					"jetons-complets": 2,
+					"points": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 44,
+			"B": 41
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"journaux-famille": 1,
+					"journaux-taille": 1,
+					"jetons-incomplets": 2,
+					"jetons-complets": 4,
+					"points": 10
+				}
+			},
+			"B": {
+				"0": {
+					"journaux-famille": 0,
+					"journaux-taille": 0,
+					"jetons-incomplets": 6,
+					"jetons-complets": 0,
+					"points": 22
+				}
+			},
+			"C": {
+				"0": {
+					"journaux-famille": 3,
+					"journaux-taille": 0,
+					"jetons-incomplets": 1,
+					"jetons-complets": 2,
+					"points": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 34,
+			"C": 25
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : tous les journaux contre aucun point",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"journaux-famille": 5,
+					"journaux-taille": 3,
+					"jetons-incomplets": 0,
+					"jetons-complets": 0,
+					"points": 0
+				}
+			},
+			"B": {
+				"0": {
+					"journaux-famille": 0,
+					"journaux-taille": 0,
+					"jetons-incomplets": 0,
+					"jetons-complets": 0,
+					"points": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

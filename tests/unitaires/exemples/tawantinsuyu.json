@@ -1,0 +1,135 @@
+[
+	{
+		"nom": "inventé : trois personnes, une à trois tapisseries, le Bâtiment Z06 double les cartes Dieu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 85,
+					"temple": 12,
+					"batiments": 6,
+					"dieux": 2,
+					"armee": 3,
+					"ouvriers": 1,
+					"or": 2,
+					"tapisserie1": 5,
+					"tapisserie2": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 97,
+					"temple": 2,
+					"batiments": 4,
+					"dieux": 5,
+					"armee": 0,
+					"ouvriers": 2,
+					"or": 4,
+					"tapisserie1": 3,
+					"z06": true
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 60,
+					"temple": 20,
+					"batiments": 3,
+					"dieux": 0,
+					"armee": 2,
+					"ouvriers": 0,
+					"or": 0,
+					"tapisserie1": 7,
+					"tapisserie2": 2,
+					"tapisserie3": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 133,
+			"B": 126,
+			"C": 110
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, les ressources tranchent, or compris",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"temple": 6,
+					"batiments": 5,
+					"dieux": 1,
+					"armee": 1,
+					"ouvriers": 0,
+					"or": 3,
+					"tapisserie1": 6,
+					"ressources": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 110,
+					"temple": 0,
+					"batiments": 6,
+					"dieux": 0,
+					"armee": 4,
+					"ouvriers": 3,
+					"or": 1,
+					"tapisserie1": 4,
+					"ressources": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 136,
+			"B": 136
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : quatre tapisseries, et une personne sans tapisserie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 80,
+					"temple": 0,
+					"batiments": 0,
+					"dieux": 0,
+					"armee": 0,
+					"ouvriers": 0,
+					"or": 0,
+					"tapisserie1": 7,
+					"tapisserie2": 7,
+					"tapisserie3": 3,
+					"tapisseries-autres": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 90,
+					"temple": 6,
+					"batiments": 7,
+					"dieux": 3,
+					"armee": 2,
+					"ouvriers": 0,
+					"or": 5,
+					"tapisserie1": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 126,
+			"B": 120
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,122 @@
+[
+	{
+		"nom": "exemple du livret, joueur bleu (réserves lues sur la photo)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 8,
+					"pieces": 8,
+					"nourriture": 7,
+					"fer": 2,
+					"nacre": 3,
+					"temps": 6,
+					"portes": 2,
+					"intendants": 1,
+					"diplomates": 0,
+					"daimyo": 2,
+					"guerriers": 6,
+					"jardiniers": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 76
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : seuils des réserves et guerriers sans courtisan à l'intérieur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"pieces": 4,
+					"nourriture": 2,
+					"fer": 3,
+					"nacre": 6,
+					"temps": 0,
+					"portes": 3,
+					"intendants": 0,
+					"diplomates": 0,
+					"daimyo": 0,
+					"guerriers": 8,
+					"jardiniers": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 4,
+					"pieces": 10,
+					"nourriture": 0,
+					"fer": 7,
+					"nacre": 2,
+					"temps": 15,
+					"portes": 0,
+					"intendants": 0,
+					"diplomates": 1,
+					"daimyo": 0,
+					"guerriers": 3,
+					"jardiniers": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 32
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité tranchée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 12,
+					"pieces": 0,
+					"nourriture": 0,
+					"fer": 0,
+					"nacre": 0,
+					"temps": 3,
+					"portes": 1,
+					"intendants": 1,
+					"diplomates": 0,
+					"daimyo": 0,
+					"guerriers": 2,
+					"jardiniers": 4,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 9,
+					"pieces": 5,
+					"nourriture": 0,
+					"fer": 0,
+					"nacre": 0,
+					"temps": 10,
+					"portes": 0,
+					"intendants": 0,
+					"diplomates": 0,
+					"daimyo": 0,
+					"guerriers": 0,
+					"jardiniers": 5,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 25
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

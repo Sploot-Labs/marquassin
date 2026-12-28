@@ -1,0 +1,126 @@
+[
+	{
+		"nom": "livret page 17 : objectif et deux bonus, 18 points déduits. Le reste vaut 0, adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"brevets": 0,
+					"objectifs": 18,
+					"pulsars": 0,
+					"girodynes": 0,
+					"cubes": 0,
+					"initiative": 0,
+					"stations": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"brevets": 0,
+					"objectifs": 6,
+					"pulsars": 0,
+					"girodynes": 0,
+					"cubes": 0,
+					"initiative": 0,
+					"stations": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, stations à 10, 8 et 14, cube seul sans point",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 82,
+					"brevets": 9,
+					"objectifs": 12,
+					"pulsars": 2,
+					"girodynes": 3,
+					"cubes": 5,
+					"initiative": 7,
+					"stations": 10
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 95,
+					"brevets": 0,
+					"objectifs": 18,
+					"pulsars": 1,
+					"girodynes": 1,
+					"cubes": 1,
+					"initiative": 4,
+					"stations": 8
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 70,
+					"brevets": 14,
+					"objectifs": 5,
+					"pulsars": 0,
+					"girodynes": 0,
+					"cubes": 6,
+					"initiative": 0,
+					"stations": 14
+				}
+			}
+		},
+		"totaux": {
+			"A": 147,
+			"B": 139,
+			"C": 145
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à deux, l'avance sur la piste d'Initiative tranche, stations à 1 et 5",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"brevets": 5,
+					"objectifs": 10,
+					"pulsars": 1,
+					"girodynes": 1,
+					"cubes": 3,
+					"initiative": 11,
+					"stations": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"brevets": 0,
+					"objectifs": 4,
+					"pulsars": 0,
+					"girodynes": 0,
+					"cubes": 8,
+					"initiative": 2,
+					"stations": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 89,
+			"B": 89
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

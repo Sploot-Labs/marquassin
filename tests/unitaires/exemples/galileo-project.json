@@ -1,0 +1,151 @@
+[
+	{
+		"nom": "livret pages 10 et 11 : A est Adrien, B est un adversaire inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"io": 10,
+					"europe": 5,
+					"ganymede": 10,
+					"callisto": 12,
+					"personnages": 11,
+					"technologies": 3,
+					"objectifs": 9
+				}
+			},
+			"B": {
+				"0": {
+					"io": 6,
+					"europe": 8,
+					"ganymede": 5,
+					"callisto": 6,
+					"personnages": 8,
+					"technologies": 7,
+					"objectifs": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 45
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'Influence restante",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"io": 10,
+					"europe": 5,
+					"ganymede": 2,
+					"callisto": 8,
+					"personnages": 6,
+					"technologies": 4,
+					"objectifs": 5,
+					"influence": 3
+				}
+			},
+			"B": {
+				"0": {
+					"io": 3,
+					"europe": 8,
+					"ganymede": 10,
+					"callisto": 6,
+					"personnages": 4,
+					"technologies": 6,
+					"objectifs": 3,
+					"influence": 7
+				}
+			},
+			"C": {
+				"0": {
+					"io": 0,
+					"europe": 0,
+					"ganymede": 0,
+					"callisto": 0,
+					"personnages": 0,
+					"technologies": 0,
+					"objectifs": 0,
+					"influence": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"io": 6,
+					"europe": 5,
+					"ganymede": 5,
+					"callisto": 4,
+					"personnages": 8,
+					"technologies": 3,
+					"objectifs": 9,
+					"influence": 4
+				}
+			},
+			"B": {
+				"0": {
+					"io": 10,
+					"europe": 2,
+					"ganymede": 5,
+					"callisto": 9,
+					"personnages": 4,
+					"technologies": 5,
+					"objectifs": 5,
+					"influence": 4
+				}
+			},
+			"C": {
+				"0": {
+					"io": 3,
+					"europe": 2,
+					"ganymede": 2,
+					"callisto": 3,
+					"personnages": 0,
+					"technologies": 1,
+					"objectifs": 5,
+					"influence": 0
+				}
+			},
+			"D": {
+				"0": {
+					"io": 6,
+					"europe": 8,
+					"ganymede": 2,
+					"callisto": 6,
+					"personnages": 3,
+					"technologies": 2,
+					"objectifs": 4,
+					"influence": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40,
+			"C": 16,
+			"D": 31
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

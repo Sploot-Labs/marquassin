@@ -1,0 +1,181 @@
+[
+	{
+		"nom": "livret page 25, A est le joueur jaune : 165 points. B est un adversaire inventé, avec règles optionnelles",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"science": 9,
+					"industrie": 20,
+					"suprematie": 10,
+					"commerce": 12,
+					"civilisation": 8,
+					"observatoires": 0,
+					"usines": 1,
+					"obelisques": 0,
+					"spatioports": 2,
+					"villes": 0,
+					"abimes": 4,
+					"ressources": 10,
+					"modules-civilisation": 16,
+					"dirigeants": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"science": 14,
+					"industrie": 8,
+					"suprematie": 4,
+					"commerce": 14,
+					"civilisation": 20,
+					"observatoires": 2,
+					"usines": 0,
+					"obelisques": 1,
+					"spatioports": 0,
+					"villes": 1,
+					"abimes": 1,
+					"ressources": 3,
+					"modules-civilisation": 7,
+					"dirigeants": 4,
+					"faction": 3,
+					"regions": 3,
+					"destin": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 165,
+			"B": 164
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes à égalité, les modules puis les ressources départagent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"science": 5,
+					"industrie": 5,
+					"suprematie": 3,
+					"commerce": 5,
+					"civilisation": 5,
+					"observatoires": 0,
+					"usines": 0,
+					"obelisques": 0,
+					"spatioports": 0,
+					"villes": 0,
+					"abimes": 0,
+					"ressources": 4,
+					"modules-civilisation": 0,
+					"dirigeants": 1,
+					"modules": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 55,
+					"science": 5,
+					"industrie": 5,
+					"suprematie": 3,
+					"commerce": 9,
+					"civilisation": 5,
+					"observatoires": 0,
+					"usines": 0,
+					"obelisques": 0,
+					"spatioports": 0,
+					"villes": 0,
+					"abimes": 0,
+					"ressources": 2,
+					"modules-civilisation": 0,
+					"dirigeants": 0,
+					"modules": 6
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 50,
+					"science": 6,
+					"industrie": 6,
+					"suprematie": 4,
+					"commerce": 5,
+					"civilisation": 5,
+					"observatoires": 1,
+					"usines": 1,
+					"obelisques": 1,
+					"spatioports": 0,
+					"villes": 0,
+					"abimes": 4,
+					"ressources": 9,
+					"modules-civilisation": 0,
+					"dirigeants": 1,
+					"modules": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 84,
+			"B": 84,
+			"C": 84
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : seuils des pistes juste avant et juste à la case",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"science": 8,
+					"industrie": 9,
+					"suprematie": 8,
+					"commerce": 8,
+					"civilisation": 9,
+					"observatoires": 1,
+					"usines": 1,
+					"obelisques": 1,
+					"spatioports": 1,
+					"villes": 1,
+					"abimes": 0,
+					"ressources": 5,
+					"modules-civilisation": 0,
+					"dirigeants": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"science": 9,
+					"industrie": 10,
+					"suprematie": 10,
+					"commerce": 9,
+					"civilisation": 10,
+					"observatoires": 1,
+					"usines": 1,
+					"obelisques": 1,
+					"spatioports": 1,
+					"villes": 1,
+					"abimes": 0,
+					"ressources": 5,
+					"modules-civilisation": 0,
+					"dirigeants": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 67,
+			"B": 86
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,150 @@
+[
+	{
+		"nom": "inventé : trois joueurs, trois personnages en jeu",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 22,
+					"evenements": 1,
+					"metiers": 7,
+					"niveaux": 0,
+					"urbain": 6,
+					"thibaut": 18,
+					"hugues": 4
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 18,
+					"evenements": 3,
+					"metiers": 4,
+					"niveaux": 2,
+					"urbain": 2,
+					"thibaut": 12,
+					"hugues": 15
+				}
+			},
+			"C": {
+				"0": {
+					"jetons": 25,
+					"evenements": 0,
+					"metiers": 5,
+					"niveaux": 1,
+					"urbain": 4,
+					"thibaut": 5,
+					"hugues": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 30,
+			"C": 32
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : paliers à deux joueurs, égalité et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 10,
+					"evenements": 0,
+					"metiers": 3,
+					"niveaux": 0,
+					"chretien": 4,
+					"urbain": 8,
+					"florentin": 3,
+					"henry": 5
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 12,
+					"evenements": 2,
+					"metiers": 5,
+					"niveaux": 1,
+					"chretien": 3,
+					"urbain": 7,
+					"florentin": 6,
+					"henry": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : quatre joueurs, bornes des paliers et Cathédrale désertée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"jetons": 10,
+					"evenements": 0,
+					"metiers": 2,
+					"niveaux": 0,
+					"chretien": 3,
+					"florentin": 1,
+					"henry": 3,
+					"thibaut": 11
+				}
+			},
+			"B": {
+				"0": {
+					"jetons": 8,
+					"evenements": 1,
+					"metiers": 4,
+					"niveaux": 3,
+					"chretien": 5,
+					"florentin": 4,
+					"henry": 0,
+					"thibaut": 17
+				}
+			},
+			"C": {
+				"0": {
+					"jetons": 0,
+					"evenements": 0,
+					"metiers": 0,
+					"niveaux": 3,
+					"chretien": 7,
+					"florentin": 0,
+					"henry": 0,
+					"thibaut": 0
+				}
+			},
+			"D": {
+				"0": {
+					"jetons": 6,
+					"evenements": 0,
+					"metiers": 3,
+					"niveaux": 1,
+					"chretien": 2,
+					"florentin": 2,
+					"henry": 1,
+					"thibaut": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 17,
+			"B": 16,
+			"C": 0,
+			"D": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

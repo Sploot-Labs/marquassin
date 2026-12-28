@@ -1,0 +1,107 @@
+[
+	{
+		"nom": "inventé, avec les chiffres isolés du livret chez A : Astrogo 32, Minerva 42, stockage 15, recherche 20 + 4",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"crypcoins": 12,
+					"valeur-astrogo": 8,
+					"parts-astrogo": 4,
+					"valeur-tawac": 3,
+					"parts-tawac": 2,
+					"valeur-skymine": 5,
+					"parts-skymine": 0,
+					"valeur-minerva": 6,
+					"parts-minerva": 7,
+					"helium": 15,
+					"recherche": 20,
+					"jetons-speciaux": 4
+				}
+			},
+			"B": {
+				"0": {
+					"crypcoins": 18,
+					"valeur-astrogo": 8,
+					"parts-astrogo": 2,
+					"valeur-tawac": 3,
+					"parts-tawac": 6,
+					"valeur-skymine": 5,
+					"parts-skymine": 5,
+					"valeur-minerva": 6,
+					"parts-minerva": 1,
+					"helium": 25,
+					"recherche": 0,
+					"jetons-speciaux": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 131,
+			"B": 116
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité au total, victoire partagée, une compagnie sans valeur, jetons spéciaux laissés vides",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"crypcoins": 10,
+					"valeur-astrogo": 0,
+					"parts-astrogo": 5,
+					"valeur-tawac": 12,
+					"parts-tawac": 3,
+					"valeur-skymine": 2,
+					"parts-skymine": 4,
+					"valeur-minerva": 1,
+					"parts-minerva": 1,
+					"helium": 0,
+					"recherche": 15
+				}
+			},
+			"B": {
+				"0": {
+					"crypcoins": 7,
+					"valeur-astrogo": 0,
+					"parts-astrogo": 0,
+					"valeur-tawac": 12,
+					"parts-tawac": 1,
+					"valeur-skymine": 2,
+					"parts-skymine": 8,
+					"valeur-minerva": 1,
+					"parts-minerva": 5,
+					"helium": 30,
+					"recherche": 0
+				}
+			},
+			"C": {
+				"0": {
+					"crypcoins": 40,
+					"valeur-astrogo": 0,
+					"parts-astrogo": 9,
+					"valeur-tawac": 12,
+					"parts-tawac": 2,
+					"valeur-skymine": 2,
+					"parts-skymine": 0,
+					"valeur-minerva": 1,
+					"parts-minerva": 0,
+					"helium": 0,
+					"recherche": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70,
+			"C": 64
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

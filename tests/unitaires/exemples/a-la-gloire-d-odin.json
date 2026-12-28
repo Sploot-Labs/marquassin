@@ -1,0 +1,173 @@
+[
+	{
+		"nom": "exemple inventé : partie complète à deux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"baleiniers": 1,
+					"knarrs": 1,
+					"drakkars": 2,
+					"emigrations-knarr": 1,
+					"emigrations-drakkar": 1,
+					"exploration": 22,
+					"remises": 1,
+					"maisons-pierre": 1,
+					"maisons-longues": 1,
+					"moutons": 2,
+					"brebis": 1,
+					"bovins": 1,
+					"vaches": 1,
+					"metiers": 5,
+					"argent": 7,
+					"revenu": 12,
+					"cases-negatives": 19,
+					"couronne": true
+				}
+			},
+			"B": {
+				"0": {
+					"baleiniers": 2,
+					"knarrs": 0,
+					"drakkars": 1,
+					"emigrations-knarr": 0,
+					"emigrations-drakkar": 2,
+					"exploration": 38,
+					"remises": 0,
+					"maisons-pierre": 0,
+					"maisons-longues": 1,
+					"moutons": 0,
+					"brebis": 0,
+					"bovins": 2,
+					"vaches": 0,
+					"metiers": -1,
+					"argent": 3,
+					"revenu": 8,
+					"cases-negatives": 30,
+					"penalites": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 141,
+			"B": 91
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : total négatif, avec les deux et trois pénalités illustrées page 23",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"baleiniers": 0,
+					"knarrs": 0,
+					"drakkars": 0,
+					"emigrations-knarr": 0,
+					"emigrations-drakkar": 0,
+					"exploration": 0,
+					"remises": 0,
+					"maisons-pierre": 0,
+					"maisons-longues": 0,
+					"moutons": 0,
+					"brebis": 0,
+					"bovins": 0,
+					"vaches": 0,
+					"metiers": 0,
+					"argent": 4,
+					"revenu": 0,
+					"cases-negatives": 20,
+					"penalites": 2
+				}
+			},
+			"B": {
+				"0": {
+					"baleiniers": 0,
+					"knarrs": 0,
+					"drakkars": 0,
+					"emigrations-knarr": 0,
+					"emigrations-drakkar": 0,
+					"exploration": 0,
+					"remises": 0,
+					"maisons-pierre": 0,
+					"maisons-longues": 0,
+					"moutons": 0,
+					"brebis": 0,
+					"bovins": 0,
+					"vaches": 0,
+					"metiers": 0,
+					"argent": 4,
+					"revenu": 0,
+					"cases-negatives": 20,
+					"penalites": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": -22,
+			"B": -25
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"baleiniers": 0,
+					"knarrs": 0,
+					"drakkars": 0,
+					"emigrations-knarr": 0,
+					"emigrations-drakkar": 0,
+					"exploration": 20,
+					"remises": 0,
+					"maisons-pierre": 0,
+					"maisons-longues": 0,
+					"moutons": 0,
+					"brebis": 0,
+					"bovins": 0,
+					"vaches": 0,
+					"metiers": 2,
+					"argent": 0,
+					"revenu": 0,
+					"cases-negatives": 0
+				}
+			},
+			"B": {
+				"0": {
+					"baleiniers": 0,
+					"knarrs": 0,
+					"drakkars": 0,
+					"emigrations-knarr": 0,
+					"emigrations-drakkar": 0,
+					"exploration": 20,
+					"remises": 0,
+					"maisons-pierre": 0,
+					"maisons-longues": 0,
+					"moutons": 0,
+					"brebis": 0,
+					"bovins": 0,
+					"vaches": 0,
+					"metiers": 0,
+					"argent": 0,
+					"revenu": 0,
+					"cases-negatives": 0,
+					"couronne": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 22
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

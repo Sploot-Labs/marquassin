@@ -1,0 +1,789 @@
+{
+	"format": 1,
+	"id": "luna-capital",
+	"version": 1,
+	"nom": "LUNA Capital",
+	"motsCles": [
+		"luna capital",
+		"lune",
+		"colonie lunaire",
+		"espace",
+		"tuiles",
+		"josé ramón palacios",
+		"albert monteys",
+		"devir"
+	],
+	"symbole": "lune",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Le moins d'échafaudages lunaires visibles",
+			"valeur": "echafaudages",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "oxygene",
+			"libelle": "Collecteurs d'oxygène",
+			"aide": "Nombre de tuiles de votre plus grand groupe qui se touchent par un côté",
+			"section": "Systèmes vitaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "hydrogene",
+			"libelle": "Collecteurs d'hydrogène",
+			"aide": "Nombre de tuiles de votre plus grand groupe qui se touchent par un côté",
+			"section": "Systèmes vitaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "eau",
+			"libelle": "Condenseurs d'eau",
+			"aide": "Nombre de tuiles de votre plus grand groupe qui se touchent par un côté",
+			"section": "Systèmes vitaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "serres",
+			"libelle": "Serres",
+			"aide": "Nombre de tuiles de votre plus grand groupe qui se touchent par un côté, tous fruits confondus",
+			"section": "Systèmes vitaux",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "fruits",
+			"libelle": "Séries de trois fruits",
+			"unite": "une série",
+			"aide": "Séries complètes poire, pomme et citron, sans obligation de se toucher. Une serre à fruits variés remplace un fruit au choix. 5, 12 ou 22 points pour 1, 2 ou 3 séries",
+			"section": "Autres points",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "meteorites",
+			"libelle": "Météorites",
+			"aide": "Nombre de météorites visibles dans votre colonie. Les points de rang sont calculés",
+			"section": "Autres points",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "bureaux",
+			"libelle": "Bureaux de vente",
+			"aide": "Nombre de bureaux : 2 points chacun",
+			"section": "Autres points",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "constructions",
+			"libelle": "Constructions",
+			"aide": "Points des modules d'habitation (2 par tuile du type indiqué sur les cases autour) et des complexes résidentiels (1 par tuile du type indiqué dans toute la colonie)",
+			"section": "Autres points",
+			"type": "nombre",
+			"min": 0,
+			"max": 400
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes en main",
+			"aide": "Nombre de cartes Construction restées en main : 3 points chacune",
+			"section": "Autres points",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "concessions",
+			"libelle": "Concessions",
+			"aide": "Total des points des concessions, à court et à long terme, qui portent votre jeton",
+			"section": "Autres points",
+			"type": "nombre",
+			"min": 0,
+			"max": 250
+		},
+		{
+			"id": "echafaudages",
+			"libelle": "Échafaudages lunaires visibles",
+			"aide": "Seulement en cas d'égalité au total : le plus petit nombre l'emporte",
+			"section": "Égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-oxygene",
+			"libelle": "Points d'oxygène",
+			"valeur": {
+				"paliers": {
+					"valeur": "oxygene",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							10
+						],
+						[
+							5,
+							15
+						],
+						[
+							6,
+							20
+						],
+						[
+							7,
+							25
+						],
+						[
+							8,
+							30
+						],
+						[
+							9,
+							35
+						],
+						[
+							10,
+							40
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-hydrogene",
+			"libelle": "Points d'hydrogène",
+			"valeur": {
+				"paliers": {
+					"valeur": "hydrogene",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							10
+						],
+						[
+							5,
+							15
+						],
+						[
+							6,
+							20
+						],
+						[
+							7,
+							25
+						],
+						[
+							8,
+							30
+						],
+						[
+							9,
+							35
+						],
+						[
+							10,
+							40
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-eau",
+			"libelle": "Points d'eau",
+			"valeur": {
+				"paliers": {
+					"valeur": "eau",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							10
+						],
+						[
+							5,
+							15
+						],
+						[
+							6,
+							20
+						],
+						[
+							7,
+							25
+						],
+						[
+							8,
+							30
+						],
+						[
+							9,
+							35
+						],
+						[
+							10,
+							40
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-serres",
+			"libelle": "Points des serres groupées",
+			"valeur": {
+				"paliers": {
+					"valeur": "serres",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							10
+						],
+						[
+							5,
+							15
+						],
+						[
+							6,
+							20
+						],
+						[
+							7,
+							25
+						],
+						[
+							8,
+							30
+						],
+						[
+							9,
+							35
+						],
+						[
+							10,
+							40
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-fruits",
+			"libelle": "Points des séries de fruits",
+			"valeur": {
+				"table": {
+					"valeur": "fruits",
+					"points": [
+						0,
+						5,
+						12,
+						22
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-max",
+			"libelle": "Plus grand nombre adverse",
+			"valeur": {
+				"autres": {
+					"operation": "max",
+					"valeur": {
+						"siVide": [
+							"meteorites",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-min",
+			"libelle": "Plus petit nombre adverse",
+			"valeur": {
+				"autres": {
+					"operation": "min",
+					"valeur": {
+						"siVide": [
+							"meteorites",
+							0
+						]
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-milieu",
+			"libelle": "Nombre adverse intermédiaire",
+			"valeur": {
+				"difference": [
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"siVide": [
+									"meteorites",
+									0
+								]
+							}
+						}
+					},
+					{
+						"somme": [
+							"interne-max",
+							"interne-min"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-devant",
+			"libelle": "Personnes devant",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										2
+									]
+								},
+								{
+									"compare": [
+										"interne-max",
+										">",
+										"meteorites"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										3
+									]
+								},
+								{
+									"compare": [
+										"interne-min",
+										">",
+										"meteorites"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										4
+									]
+								},
+								{
+									"compare": [
+										"interne-milieu",
+										">",
+										"meteorites"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-egales",
+			"libelle": "Personnes à égalité",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										2
+									]
+								},
+								{
+									"compare": [
+										"interne-max",
+										"=",
+										"meteorites"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										3
+									]
+								},
+								{
+									"compare": [
+										"interne-min",
+										"=",
+										"meteorites"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">=",
+										4
+									]
+								},
+								{
+									"compare": [
+										"interne-milieu",
+										"=",
+										"meteorites"
+									]
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				]
+			}
+		},
+		{
+			"id": "points-meteorites",
+			"libelle": "Points des météorites",
+			"valeur": {
+				"difference": [
+					{
+						"somme": [
+							{
+								"quotient": [
+									{
+										"difference": [
+											{
+												"si": {
+													"compare": [
+														{
+															"nombreJoueurs": true
+														},
+														">=",
+														4
+													]
+												},
+												"alors": {
+													"table": {
+														"valeur": {
+															"somme": [
+																"interne-devant",
+																"interne-egales",
+																1
+															]
+														},
+														"points": [
+															0,
+															10,
+															15,
+															17,
+															17
+														]
+													}
+												},
+												"sinon": {
+													"si": {
+														"compare": [
+															{
+																"nombreJoueurs": true
+															},
+															"=",
+															3
+														]
+													},
+													"alors": {
+														"table": {
+															"valeur": {
+																"somme": [
+																	"interne-devant",
+																	"interne-egales",
+																	1
+																]
+															},
+															"points": [
+																0,
+																10,
+																12,
+																12
+															]
+														}
+													},
+													"sinon": {
+														"table": {
+															"valeur": {
+																"somme": [
+																	"interne-devant",
+																	"interne-egales",
+																	1
+																]
+															},
+															"points": [
+																0,
+																10,
+																10
+															]
+														}
+													}
+												}
+											},
+											{
+												"si": {
+													"compare": [
+														{
+															"nombreJoueurs": true
+														},
+														">=",
+														4
+													]
+												},
+												"alors": {
+													"table": {
+														"valeur": "interne-devant",
+														"points": [
+															0,
+															10,
+															15,
+															17,
+															17
+														]
+													}
+												},
+												"sinon": {
+													"si": {
+														"compare": [
+															{
+																"nombreJoueurs": true
+															},
+															"=",
+															3
+														]
+													},
+													"alors": {
+														"table": {
+															"valeur": "interne-devant",
+															"points": [
+																0,
+																10,
+																12,
+																12
+															]
+														}
+													},
+													"sinon": {
+														"table": {
+															"valeur": "interne-devant",
+															"points": [
+																0,
+																10,
+																10
+															]
+														}
+													}
+												}
+											}
+										]
+									},
+									{
+										"somme": [
+											"interne-egales",
+											1
+										]
+									}
+								]
+							},
+							"meteorites"
+						]
+					},
+					"meteorites"
+				]
+			}
+		},
+		{
+			"id": "points-bureaux",
+			"libelle": "Points des bureaux de vente",
+			"valeur": {
+				"produit": [
+					2,
+					"bureaux"
+				]
+			}
+		},
+		{
+			"id": "points-cartes",
+			"libelle": "Points des cartes en main",
+			"valeur": {
+				"produit": [
+					3,
+					"cartes"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-oxygene",
+			"points-hydrogene",
+			"points-eau",
+			"points-serres",
+			"points-fruits",
+			"points-meteorites",
+			"points-bureaux",
+			"constructions",
+			"points-cartes",
+			"concessions"
+		]
+	},
+	"source": {
+		"titre": "Règle LUNA Capital, Devir, 2021, livret anglais",
+		"url": "https://cdn.1j1ju.com/medias/eb/72/5f-luna-capital-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 10 et 11. Livret français non trouvé : les termes français sont une traduction à vérifier. Plafonds choisis larges."
+	},
+	"remarques": [
+		"Systèmes vitaux : seul votre plus grand groupe de chaque type compte. Un groupe de 10 tuiles ou plus rapporte 40 points.",
+		"Météorites : à deux, 10 points pour la première place. À trois, 10 et 2. À quatre, 10, 5 et 2. En cas d'égalité, les points des places occupées sont additionnés puis partagés, arrondis vers le bas.",
+		"Égalité au total : la personne qui montre le moins d'échafaudages lunaires l'emporte.",
+		"Le mode solo a son propre décompte, qui n'est pas calculé ici."
+	]
+}

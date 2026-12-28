@@ -1,0 +1,137 @@
+[
+	{
+		"nom": "livret, page 18 : qualité 76, soit 10 + 1 étoiles, avec les autres cases à 0 et un adversaire inventés",
+		"manches": 1,
+		"saisies": {
+			"Kristin": {
+				"0": {
+					"concours": 0,
+					"plats": 0,
+					"rumeurs": 0,
+					"qualite": 76
+				}
+			},
+			"B": {
+				"0": {
+					"concours": 0,
+					"plats": 0,
+					"rumeurs": 0,
+					"qualite": 40
+				}
+			}
+		},
+		"totaux": {
+			"Kristin": 11,
+			"B": 6
+		},
+		"gagnants": [
+			"Kristin"
+		]
+	},
+	{
+		"nom": "livret, page 17, meilleurs plats d'Alex et Peter ; qualité et totaux calculés par nos soins, reste à 0 inventé",
+		"manches": 1,
+		"saisies": {
+			"Alex": {
+				"0": {
+					"concours": 0,
+					"plats": 5,
+					"rumeurs": 0,
+					"qualite": 57,
+					"services": true
+				}
+			},
+			"Peter": {
+				"0": {
+					"concours": 0,
+					"plats": 3,
+					"rumeurs": 0,
+					"qualite": 42
+				}
+			}
+		},
+		"totaux": {
+			"Alex": 15,
+			"Peter": 9
+		},
+		"gagnants": [
+			"Alex"
+		]
+	},
+	{
+		"nom": "inventé : toutes les cases, seuils de 70 et 71, soupe à égalité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"concours": 10,
+					"plats": 4,
+					"rumeurs": 5,
+					"qualite": 70,
+					"soupe": true,
+					"services": true,
+					"bonus": 2
+				}
+			},
+			"B": {
+				"0": {
+					"concours": 14,
+					"plats": 3,
+					"rumeurs": 3,
+					"qualite": 71,
+					"soupe": true,
+					"services": true
+				}
+			},
+			"C": {
+				"0": {
+					"concours": 6,
+					"plats": 1,
+					"rumeurs": 8,
+					"qualite": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33,
+			"C": 15
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité d'étoiles et de qualité, départagée à la piste de priorité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"concours": 8,
+					"plats": 4,
+					"rumeurs": 2,
+					"qualite": 50,
+					"services": true,
+					"priorite": 3
+				}
+			},
+			"B": {
+				"0": {
+					"concours": 9,
+					"plats": 3,
+					"rumeurs": 2,
+					"qualite": 50,
+					"soupe": true,
+					"priorite": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 23,
+			"B": 23
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

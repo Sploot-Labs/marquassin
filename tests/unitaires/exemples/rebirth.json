@@ -1,0 +1,204 @@
+[
+	{
+		"nom": "inventé : à trois en Écosse, sans égalité, Stirling ne compte pas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 112,
+					"villes": 4,
+					"chateaux": 3,
+					"missions": 8
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 121,
+					"villes": 0,
+					"chateaux": 5,
+					"missions": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 98,
+					"villes": 6,
+					"chateaux": 4,
+					"missions": 13,
+					"stirling": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 139,
+			"B": 149,
+			"C": 137
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité en Écosse, départagée par Édimbourg, Stirling à une autre personne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"villes": 5,
+					"chateaux": 2,
+					"missions": 5,
+					"stirling": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 105,
+					"villes": 0,
+					"chateaux": 2,
+					"missions": 5,
+					"premier-chateau": true
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 80,
+					"villes": 0,
+					"chateaux": 1,
+					"missions": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 120,
+			"B": 120,
+			"C": 88
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité en Écosse sans Édimbourg, Stirling gagne sans être en tête",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 100,
+					"villes": 5,
+					"chateaux": 2,
+					"missions": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 105,
+					"villes": 0,
+					"chateaux": 2,
+					"missions": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 80,
+					"villes": 0,
+					"chateaux": 3,
+					"missions": 3,
+					"premier-chateau": true,
+					"stirling": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 120,
+			"B": 120,
+			"C": 98
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité en Irlande sans Blarney, Tara gagne sans être en tête",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 130,
+					"villes": 2,
+					"chateaux": 2,
+					"missions": 0,
+					"tara": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 132,
+					"villes": 0,
+					"chateaux": 2,
+					"missions": 0,
+					"tara": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 110,
+					"villes": 0,
+					"chateaux": 3,
+					"missions": 8,
+					"tara": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 142,
+			"B": 142,
+			"C": 133
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité en Irlande sans Blarney, égalité à Tara entre les personnes en tête",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 130,
+					"villes": 2,
+					"chateaux": 2,
+					"missions": 0,
+					"tara": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 132,
+					"villes": 0,
+					"chateaux": 2,
+					"missions": 0,
+					"tara": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 110,
+					"villes": 0,
+					"chateaux": 3,
+					"missions": 8,
+					"premier-chateau": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 142,
+			"B": 142,
+			"C": 133
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

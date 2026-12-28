@@ -1,0 +1,167 @@
+[
+	{
+		"nom": "livret, page 19 : Bleu, 53 points. Rouge n'a que ses influences, lues sur l'image, et son total est déduit",
+		"manches": 1,
+		"saisies": {
+			"Bleu": {
+				"0": {
+					"cites": 2,
+					"panoramas": 3,
+					"ports": 1,
+					"mers": 4,
+					"espace": 24,
+					"caravane": 11,
+					"guilde-noire": 6,
+					"guilde-jaune": 1,
+					"guilde-bleue": 3
+				}
+			},
+			"Rouge": {
+				"0": {
+					"guilde-noire": 1,
+					"guilde-jaune": 2,
+					"guilde-bleue": 3
+				}
+			}
+		},
+		"totaux": {
+			"Bleu": 53,
+			"Rouge": 3
+		},
+		"gagnants": [
+			"Bleu"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes, plus de 7 symboles et égalité dans une guilde",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cites": 3,
+					"panoramas": 5,
+					"ports": 2,
+					"mers": 7,
+					"espace": 22,
+					"caravane": 9,
+					"guilde-noire": 4,
+					"guilde-jaune": 2,
+					"guilde-bleue": 1
+				}
+			},
+			"B": {
+				"0": {
+					"cites": 8,
+					"panoramas": 1,
+					"ports": 4,
+					"mers": 0,
+					"espace": 30,
+					"caravane": 6,
+					"guilde-noire": 4,
+					"guilde-jaune": 3,
+					"guilde-bleue": 0
+				}
+			},
+			"C": {
+				"0": {
+					"cites": 6,
+					"panoramas": 2,
+					"ports": 3,
+					"mers": 3,
+					"espace": 18,
+					"caravane": 12,
+					"guilde-noire": 1,
+					"guilde-jaune": 0,
+					"guilde-bleue": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 60,
+			"C": 63
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la guilde jaune",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cites": 0,
+					"panoramas": 0,
+					"ports": 0,
+					"mers": 0,
+					"espace": 10,
+					"caravane": 0,
+					"guilde-noire": 3,
+					"guilde-jaune": 2,
+					"guilde-bleue": 0
+				}
+			},
+			"B": {
+				"0": {
+					"cites": 0,
+					"panoramas": 0,
+					"ports": 0,
+					"mers": 0,
+					"espace": 13,
+					"caravane": 0,
+					"guilde-noire": 3,
+					"guilde-jaune": 1,
+					"guilde-bleue": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 13
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cites": 1,
+					"panoramas": 1,
+					"ports": 1,
+					"mers": 1,
+					"espace": 4,
+					"caravane": 2,
+					"guilde-noire": 2,
+					"guilde-jaune": 2,
+					"guilde-bleue": 2
+				}
+			},
+			"B": {
+				"0": {
+					"cites": 2,
+					"panoramas": 0,
+					"ports": 1,
+					"mers": 1,
+					"espace": 5,
+					"caravane": 4,
+					"guilde-noire": 2,
+					"guilde-jaune": 2,
+					"guilde-bleue": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 11,
+			"B": 11
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

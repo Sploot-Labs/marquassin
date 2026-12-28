@@ -1,0 +1,149 @@
+[
+	{
+		"nom": "inventé : décompte complet, remboursement plein et réduit",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 96,
+					"tuiles-score": 24,
+					"cartes-score": 12,
+					"bonus-pylone": 8,
+					"capital": 2,
+					"eoliennes": 8
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 110,
+					"tuiles-score": 15,
+					"cartes-score": 0,
+					"bonus-pylone": 0,
+					"capital": 3,
+					"eoliennes": 9,
+					"reduction": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 50
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux éoliennes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 100,
+					"tuiles-score": 20,
+					"cartes-score": 0,
+					"bonus-pylone": 0,
+					"capital": 1,
+					"eoliennes": 7
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 75,
+					"tuiles-score": 10,
+					"cartes-score": 5,
+					"bonus-pylone": 0,
+					"capital": 0,
+					"eoliennes": 9
+				}
+			},
+			"C": {
+				"0": {
+					"argent": 60,
+					"tuiles-score": 0,
+					"cartes-score": 10,
+					"bonus-pylone": 6,
+					"capital": 0,
+					"eoliennes": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 90,
+			"B": 90,
+			"C": 76
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 70,
+					"tuiles-score": 0,
+					"cartes-score": 0,
+					"bonus-pylone": 0,
+					"capital": 0,
+					"eoliennes": 8
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 100,
+					"tuiles-score": 0,
+					"cartes-score": 0,
+					"bonus-pylone": 0,
+					"capital": 1,
+					"eoliennes": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : total négatif, et tuile de réduction sans capital-risque",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 10,
+					"tuiles-score": 0,
+					"cartes-score": 0,
+					"bonus-pylone": 0,
+					"capital": 2,
+					"eoliennes": 4,
+					"reduction": true
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 20,
+					"tuiles-score": 0,
+					"cartes-score": 0,
+					"bonus-pylone": 0,
+					"capital": 0,
+					"eoliennes": 5,
+					"reduction": true
+				}
+			}
+		},
+		"totaux": {
+			"A": -35,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

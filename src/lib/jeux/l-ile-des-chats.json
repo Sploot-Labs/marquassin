@@ -1,0 +1,243 @@
+{
+	"format": 1,
+	"id": "l-ile-des-chats",
+	"version": 1,
+	"nom": "L'Île des Chats",
+	"motsCles": [
+		"the isle of cats",
+		"isle of cats",
+		"chat",
+		"chats",
+		"bateau",
+		"oshax",
+		"tuiles",
+		"frank west",
+		"city of games",
+		"lucky duck games"
+	],
+	"symbole": "ile",
+	"ambiance": "haute-mer",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Poissons restants",
+			"valeur": "poissons",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "rats",
+			"libelle": "Rats visibles",
+			"unite": "un rat",
+			"aide": "Chaque rat non recouvert retire 1 point",
+			"type": "compteur",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces non remplies",
+			"unite": "une pièce",
+			"aide": "Pièce avec au moins une case libre : 5 points en moins",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "familles-3",
+			"libelle": "Familles de 3 chats",
+			"unite": "une famille de 3",
+			"aide": "8 points par famille ; même couleur, reliés par un côté",
+			"section": "Familles de chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "familles-4",
+			"libelle": "Familles de 4 chats",
+			"unite": "une famille de 4",
+			"aide": "11 points par famille",
+			"section": "Familles de chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 22
+		},
+		{
+			"id": "familles-5",
+			"libelle": "Familles de 5 chats",
+			"unite": "une famille de 5",
+			"aide": "15 points par famille",
+			"section": "Familles de chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 18
+		},
+		{
+			"id": "familles-6",
+			"libelle": "Familles de 6 chats",
+			"unite": "une famille de 6",
+			"aide": "20 points par famille",
+			"section": "Familles de chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "familles-7",
+			"libelle": "Familles de 7 chats ou plus",
+			"unite": "une famille de 7 ou plus",
+			"aide": "25 points par famille ; notez les chats en plus dans la case suivante",
+			"section": "Familles de chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 13
+		},
+		{
+			"id": "chats-en-plus",
+			"libelle": "Chats au-delà du septième",
+			"unite": "un chat en plus",
+			"aide": "5 points par chat en plus : 3 pour une famille de 10",
+			"section": "Familles de chats",
+			"type": "compteur",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "tresors",
+			"libelle": "Trésors rares",
+			"unite": "un trésor rare",
+			"aide": "3 points par trésor rare ; les trésors communs ne rapportent rien",
+			"type": "compteur",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "traditions",
+			"libelle": "Vos traditions",
+			"aide": "Total des points de vos cartes tradition respectées",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "publiques",
+			"libelle": "Traditions publiques",
+			"aide": "Total de vos points ; en solo, la moitié arrondie au supérieur",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "poissons",
+			"libelle": "Poissons restants",
+			"unite": "un poisson",
+			"aide": "Ne rapportent rien : servent seulement à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 130
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-familles",
+			"libelle": "Points des familles",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"familles-3",
+							8
+						]
+					},
+					{
+						"produit": [
+							"familles-4",
+							11
+						]
+					},
+					{
+						"produit": [
+							"familles-5",
+							15
+						]
+					},
+					{
+						"produit": [
+							"familles-6",
+							20
+						]
+					},
+					{
+						"produit": [
+							"familles-7",
+							25
+						]
+					},
+					{
+						"produit": [
+							"chats-en-plus",
+							5
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-tresors",
+			"libelle": "Points des trésors rares",
+			"valeur": {
+				"produit": [
+					"tresors",
+					3
+				]
+			}
+		},
+		{
+			"id": "pertes",
+			"libelle": "Points perdus",
+			"valeur": {
+				"oppose": {
+					"somme": [
+						"rats",
+						{
+							"produit": [
+								"pieces",
+								5
+							]
+						}
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-familles",
+			"points-tresors",
+			"traditions",
+			"publiques",
+			"pertes"
+		]
+	},
+	"source": {
+		"titre": "L'Île des Chats, livret de règles, Lucky Duck Games, version française",
+		"url": "https://cdn.1j1ju.com/medias/25/dd/89-lile-des-chats-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français hébergé par 1jour-1jeu. Le mode famille, décrit dans un autre livret, n'a pas été vérifié."
+	},
+	"remarques": [
+		"Égalité : le plus de poissons restants l'emporte, sinon la victoire est partagée.",
+		"En solo, la feuille compte votre score seulement. Celui de votre sœur se calcule à part, et elle gagne en cas d'égalité.",
+		"Un Oshax compte comme un chat de la couleur choisie."
+	]
+}

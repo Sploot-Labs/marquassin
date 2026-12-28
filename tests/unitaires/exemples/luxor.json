@@ -1,0 +1,132 @@
+[
+	{
+		"nom": "livret : 31, 12 et 7 points d'Ani ; piste, clés, total et adversaire inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 19,
+					"aventuriers": 31,
+					"cles": 0,
+					"series": 3,
+					"scarabees": 7
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 15,
+					"aventuriers": 20,
+					"cles": 2,
+					"series": 1,
+					"scarabees": 4,
+					"sarcophage-5": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 69,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : huit séries et plus, les deux sarcophages à la même personne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"aventuriers": 40,
+					"cles": 1,
+					"series": 9,
+					"scarabees": 0,
+					"sarcophage-5": true,
+					"sarcophage-3": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"aventuriers": 45,
+					"cles": 3,
+					"series": 8,
+					"scarabees": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 161,
+			"B": 175
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au sarcophage de plus grande valeur",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"aventuriers": 30,
+					"cles": 2,
+					"series": 2,
+					"scarabees": 1,
+					"sarcophage-3": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"aventuriers": 30,
+					"cles": 0,
+					"series": 2,
+					"scarabees": 1,
+					"sarcophage-5": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 63,
+			"B": 63
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans sarcophage, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 12,
+					"aventuriers": 10,
+					"cles": 3,
+					"series": 0,
+					"scarabees": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"aventuriers": 13,
+					"cles": 1,
+					"series": 1,
+					"scarabees": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 27,
+			"B": 27
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

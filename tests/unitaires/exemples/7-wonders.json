@@ -51,5 +51,156 @@
 		"gagnants": [
 			"B"
 		]
+	},
+	{
+		"nom": "Leaders : ligne ajoutée au total",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"merveille": 10,
+					"pieces": 9,
+					"conflits": 5,
+					"bleues": 12,
+					"jaunes": 0,
+					"violettes": 0,
+					"compas": 1,
+					"roues": 1,
+					"tablettes": 1,
+					"leaders": 9
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 20,
+					"pieces": 3,
+					"leaders": 0
+				}
+			},
+			"C": {
+				"0": {
+					"bleues": 15,
+					"pieces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 21,
+			"C": 15
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "Cities : 5 pièces et 3 dettes font -2, exemple du livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 5,
+					"dettes": 3
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 5,
+					"noires": 8,
+					"dettes": 6
+				}
+			},
+			"C": {
+				"0": {
+					"bleues": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": -2,
+			"B": 3,
+			"C": 4
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "Armada : flotte, îles et conflits maritimes négatifs",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 10,
+					"violettes": 16,
+					"conflits": -8,
+					"conflits-maritimes": -6,
+					"flotte": 10,
+					"iles": 7
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 10,
+					"conflits": 24,
+					"conflits-maritimes": 15,
+					"flotte": 0,
+					"iles": 0
+				}
+			},
+			"C": {
+				"0": {
+					"bleues": 30,
+					"pieces": 4,
+					"conflits-maritimes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 29,
+			"B": 49,
+			"C": 34
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "trois extensions ensemble, égalité départagée au trésor",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bleues": 20,
+					"pieces": 7,
+					"leaders": 6,
+					"noires": 5,
+					"dettes": 2,
+					"conflits-maritimes": 4,
+					"flotte": 3,
+					"iles": 5
+				}
+			},
+			"B": {
+				"0": {
+					"bleues": 43,
+					"pieces": 2
+				}
+			},
+			"C": {
+				"0": {
+					"bleues": 5,
+					"leaders": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 43,
+			"B": 43,
+			"C": 8
+		},
+		"gagnants": [
+			"A"
+		]
 	}
 ]

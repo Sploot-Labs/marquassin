@@ -1,0 +1,156 @@
+[
+	{
+		"nom": "livret page 21 : écarts de flamme d'Astride (A), Marie (B) et Fabien (C), toutes les autres cases mises à zéro",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dragons": 0,
+					"force": 0,
+					"perception": 0,
+					"vitesse": 0,
+					"heros": 0,
+					"garnison": 0,
+					"ecart": 0
+				}
+			},
+			"B": {
+				"0": {
+					"dragons": 0,
+					"force": 0,
+					"perception": 0,
+					"vitesse": 0,
+					"heros": 0,
+					"garnison": 0,
+					"ecart": 3
+				}
+			},
+			"C": {
+				"0": {
+					"dragons": 0,
+					"force": 0,
+					"perception": 0,
+					"vitesse": 0,
+					"heros": 0,
+					"garnison": 0,
+					"ecart": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 3,
+			"C": 8
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "livret page 11 : attributs d'Astride (A), 7 de gloire, autres cases à zéro, avec un adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dragons": 0,
+					"force": 1,
+					"perception": 3,
+					"vitesse": 4,
+					"heros": 0,
+					"garnison": 0,
+					"ecart": 0
+				}
+			},
+			"B": {
+				"0": {
+					"dragons": 0,
+					"force": 2,
+					"perception": 0,
+					"vitesse": 1,
+					"heros": 0,
+					"garnison": 0,
+					"ecart": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 7,
+			"B": 3
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : partie complète, égalité départagée aux cartes Dragon",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dragons": 24,
+					"force": 7,
+					"perception": 5,
+					"vitesse": 2,
+					"heros": 14,
+					"garnison": 8,
+					"ecart": 0,
+					"cartes-dragon": 7
+				}
+			},
+			"B": {
+				"0": {
+					"dragons": 27,
+					"force": 6,
+					"perception": 4,
+					"vitesse": 3,
+					"heros": 11,
+					"garnison": 6,
+					"ecart": 5,
+					"cartes-dragon": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 65,
+			"B": 65
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : écart de flamme au-delà de 10 cases",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"dragons": 10,
+					"force": 0,
+					"perception": 0,
+					"vitesse": 0,
+					"heros": 0,
+					"garnison": 0,
+					"ecart": 13
+				}
+			},
+			"B": {
+				"0": {
+					"dragons": 20,
+					"force": 6,
+					"perception": 0,
+					"vitesse": 0,
+					"heros": 0,
+					"garnison": 0,
+					"ecart": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 28
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

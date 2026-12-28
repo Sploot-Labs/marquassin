@@ -1,0 +1,162 @@
+[
+	{
+		"nom": "livret page 11 : exemple de décompte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"carte-orange": 14,
+					"carte-bleue": 9,
+					"rangee-1": 22,
+					"rangee-2": 26,
+					"rangee-3": 26,
+					"rangee-4": 28,
+					"rangee-5": 12,
+					"animaux": 5,
+					"poissons": 13
+				}
+			}
+		},
+		"totaux": {
+			"A": 160
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux coquillages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"carte-orange": 10,
+					"carte-bleue": 12,
+					"rangee-1": 20,
+					"rangee-2": 24,
+					"rangee-3": 25,
+					"rangee-4": 21,
+					"rangee-5": 14,
+					"animaux": 4,
+					"poissons": 9,
+					"coquillages": 1
+				}
+			},
+			"B": {
+				"0": {
+					"carte-orange": 12,
+					"carte-bleue": 9,
+					"rangee-1": 18,
+					"rangee-2": 26,
+					"rangee-3": 23,
+					"rangee-4": 24,
+					"rangee-5": 12,
+					"animaux": 6,
+					"poissons": 7,
+					"coquillages": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 143,
+			"B": 143
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"carte-orange": 10,
+					"carte-bleue": 12,
+					"rangee-1": 20,
+					"rangee-2": 24,
+					"rangee-3": 25,
+					"rangee-4": 21,
+					"rangee-5": 14,
+					"animaux": 4,
+					"poissons": 9,
+					"coquillages": 2
+				}
+			},
+			"B": {
+				"0": {
+					"carte-orange": 12,
+					"carte-bleue": 9,
+					"rangee-1": 18,
+					"rangee-2": 26,
+					"rangee-3": 23,
+					"rangee-4": 24,
+					"rangee-5": 12,
+					"animaux": 6,
+					"poissons": 7,
+					"coquillages": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 143,
+			"B": 143
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, 6 poissons sur la carte Poisson-lion, soit 8 points de moins",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"carte-orange": 10,
+					"carte-bleue": 12,
+					"rangee-1": 20,
+					"rangee-2": 24,
+					"rangee-3": 25,
+					"rangee-4": 21,
+					"rangee-5": 14,
+					"animaux": 4,
+					"poissons": 9,
+					"poisson-lion": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 135
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : solo, 1 seul poisson sur la carte Poisson-lion, aucun malus",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"carte-orange": 10,
+					"carte-bleue": 12,
+					"rangee-1": 20,
+					"rangee-2": 24,
+					"rangee-3": 25,
+					"rangee-4": 21,
+					"rangee-5": 14,
+					"animaux": 4,
+					"poissons": 9,
+					"poisson-lion": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 143
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

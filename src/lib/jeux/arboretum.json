@@ -1,0 +1,174 @@
+{
+	"format": 1,
+	"id": "arboretum",
+	"version": 1,
+	"nom": "Arboretum",
+	"motsCles": [
+		"arbre",
+		"jardin",
+		"sentier",
+		"cartes",
+		"dan cassar",
+		"filosofia",
+		"renegade",
+		"z-man"
+	],
+	"symbole": "arbre",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Espèces différentes dans l'arborétum",
+			"valeur": "couleurs",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "cassia",
+			"libelle": "Cassia",
+			"aide": "Cartes jaunes. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "cornouiller",
+			"libelle": "Cornouiller",
+			"aide": "Cartes blanches. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "jacaranda",
+			"libelle": "Jacaranda",
+			"aide": "Cartes violettes. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "olivier",
+			"libelle": "Olivier",
+			"aide": "Cartes gris foncé. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "lilas",
+			"libelle": "Lilas",
+			"aide": "Cartes bleues. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "magnolia",
+			"libelle": "Magnolia",
+			"aide": "Cartes roses. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "erable",
+			"libelle": "Érable",
+			"aide": "Cartes rouges. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "flamboyant",
+			"libelle": "Flamboyant",
+			"aide": "Cartes orange. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "chene",
+			"libelle": "Chêne",
+			"aide": "Cartes marron. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "saule",
+			"libelle": "Saule pleureur",
+			"aide": "Cartes vert foncé. 0 sans sentier ou sans le droit de marquer",
+			"section": "Votre meilleur sentier par espèce",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 19
+		},
+		{
+			"id": "couleurs",
+			"libelle": "Espèces dans votre arborétum",
+			"unite": "une espèce",
+			"aide": "Nombre d'espèces différentes posées devant vous",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		}
+	],
+	"score": {
+		"somme": [
+			"cassia",
+			"cornouiller",
+			"jacaranda",
+			"olivier",
+			"lilas",
+			"magnolia",
+			"erable",
+			"flamboyant",
+			"chene",
+			"saule"
+		]
+	},
+	"source": {
+		"titre": "Arboretum, règle française, Filosofia, 2015, « Décompte », pages 5 à 8",
+		"url": "https://cdn.1j1ju.com/medias/ca/63/46-arboretum-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne chiffre que le score de Charles. Le maximum de 19 par espèce est déduit du barème. Le livret français de Renegade (2018) n'a pas été comparé."
+	},
+	"remarques": [
+		"Pour chaque espèce, chacun additionne les cartes de cette espèce gardées en main. Le plus haut total donne le droit de marquer ; à égalité, tous les ex æquo marquent.",
+		"Un 8 en main vaut 0 si une autre personne a en main le 1 de la même espèce.",
+		"Si personne n'a l'espèce en main, tout le monde peut marquer son sentier.",
+		"Un sentier est une suite de cartes voisines de valeur croissante, dont la première et la dernière sont de l'espèce comptée. Un seul sentier rapporte par espèce.",
+		"Points d'un sentier : 1 par carte, 1 de plus par carte s'il a au moins 4 cartes, toutes de la même espèce, 1 s'il commence par un 1 et 2 s'il finit par un 8.",
+		"À 3, deux espèces sont retirées du jeu ; à 2, quatre espèces. Laissez leurs cases vides.",
+		"Égalité : le plus d'espèces différentes dans l'arborétum, puis, selon le livret, l'arbre planté qui sera le plus grand dans 5 ans. L'application s'arrête à la victoire partagée."
+	]
+}

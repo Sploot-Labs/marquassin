@@ -1,0 +1,341 @@
+[
+	{
+		"nom": "exemple composé : pièces de Kyle et jetons de Mary repris du livret, le reste inventé",
+		"manches": 1,
+		"saisies": {
+			"Kyle": {
+				"0": {
+					"tentes": 12,
+					"routes": 10,
+					"menaces": 4,
+					"artefacts": 12,
+					"main": 1,
+					"bonus": 0,
+					"pieces": 4,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 5
+				}
+			},
+			"Mary": {
+				"0": {
+					"tentes": 14,
+					"routes": 3,
+					"menaces": 5,
+					"artefacts": 14,
+					"main": 0,
+					"bonus": 2,
+					"pieces": 0,
+					"jetons": 2,
+					"chefs": 0,
+					"reputation": 3,
+					"tresors": true
+				}
+			}
+		},
+		"totaux": {
+			"Kyle": 41,
+			"Mary": 47
+		},
+		"gagnants": [
+			"Mary"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre personnes, Ville de jour, tous les paliers hauts et bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tentes": 15,
+					"routes": 20,
+					"menaces": 6,
+					"artefacts": 10,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 7,
+					"jetons": 1,
+					"chefs": 1,
+					"reputation": 12,
+					"tresors": false
+				}
+			},
+			"B": {
+				"0": {
+					"tentes": 13,
+					"routes": 3,
+					"menaces": 4,
+					"artefacts": 8,
+					"main": 2,
+					"bonus": 4,
+					"pieces": 5,
+					"jetons": 0,
+					"chefs": 1,
+					"reputation": 10
+				}
+			},
+			"C": {
+				"0": {
+					"tentes": 9,
+					"routes": 3,
+					"menaces": 2,
+					"artefacts": 7,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 3,
+					"jetons": 1,
+					"chefs": 0,
+					"reputation": -4,
+					"jour": true
+				}
+			},
+			"D": {
+				"0": {
+					"tentes": 10,
+					"routes": 0,
+					"menaces": 3,
+					"artefacts": 9,
+					"main": 1,
+					"bonus": -8,
+					"pieces": 2,
+					"jetons": 2,
+					"chefs": 1,
+					"reputation": -5,
+					"jour": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 69,
+			"B": 42,
+			"C": 22,
+			"D": 19
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : réputation basse sur la face crépuscule, sans malus, départage à la réputation",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tentes": 10,
+					"routes": 0,
+					"menaces": 4,
+					"artefacts": 6,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 0,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": -5
+				}
+			},
+			"B": {
+				"0": {
+					"tentes": 10,
+					"routes": 0,
+					"menaces": 4,
+					"artefacts": 5,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 2,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": -6
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : même réputation, départage aux pièces et gemmes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tentes": 12,
+					"routes": 3,
+					"menaces": 4,
+					"artefacts": 8,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 2,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 4
+				}
+			},
+			"B": {
+				"0": {
+					"tentes": 12,
+					"routes": 3,
+					"menaces": 4,
+					"artefacts": 8,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 3,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : une carte qui gagne les égalités passe avant la réputation",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tentes": 12,
+					"routes": 3,
+					"menaces": 4,
+					"artefacts": 9,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 4,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 0,
+					"carte-egalite": true
+				}
+			},
+			"B": {
+				"0": {
+					"tentes": 12,
+					"routes": 3,
+					"menaces": 4,
+					"artefacts": 7,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 2,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois personnes, égalité complète et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tentes": 13,
+					"routes": 0,
+					"menaces": 5,
+					"artefacts": 5,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 4,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 7
+				}
+			},
+			"B": {
+				"0": {
+					"tentes": 12,
+					"routes": 0,
+					"menaces": 5,
+					"artefacts": 6,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 4,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 7
+				}
+			},
+			"C": {
+				"0": {
+					"tentes": 8,
+					"routes": 0,
+					"menaces": 3,
+					"artefacts": 5,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 0,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 28,
+			"C": 20
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : face Jour cochée par une seule personne, malus de réputation pour l'autre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tentes": 10,
+					"routes": 0,
+					"menaces": 0,
+					"artefacts": 0,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 0,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": 4,
+					"jour": true
+				}
+			},
+			"B": {
+				"0": {
+					"tentes": 12,
+					"routes": 0,
+					"menaces": 0,
+					"artefacts": 0,
+					"main": 0,
+					"bonus": 0,
+					"pieces": 0,
+					"jetons": 0,
+					"chefs": 0,
+					"reputation": -5
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

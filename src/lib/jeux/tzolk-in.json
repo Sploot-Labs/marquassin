@@ -1,0 +1,174 @@
+{
+	"format": 1,
+	"id": "tzolk-in",
+	"version": 1,
+	"nom": "Tzolk'in : le calendrier maya",
+	"motsCles": [
+		"tzolkin",
+		"tzolk'in",
+		"the mayan calendar",
+		"calendrier maya",
+		"maya",
+		"iello",
+		"czech games edition",
+		"rouages",
+		"ouvriers"
+	],
+	"symbole": "roue",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ouvriers encore sur les rouages",
+			"valeur": "ouvriers",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Après les temples du dernier Jour de Festin, avant le décompte final. Ajoutez 100 par tour de piste ; le score peut être négatif",
+			"type": "nombre",
+			"min": -100,
+			"max": 300
+		},
+		{
+			"id": "mais",
+			"libelle": "Maïs",
+			"aide": "Un quart de point par maïs",
+			"section": "Réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bois",
+			"libelle": "Bois",
+			"unite": "un bois",
+			"aide": "Vaut 2 maïs",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 65
+		},
+		{
+			"id": "pierre",
+			"libelle": "Pierre",
+			"unite": "une pierre",
+			"aide": "Vaut 3 maïs",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 65
+		},
+		{
+			"id": "or",
+			"libelle": "Or",
+			"unite": "un or",
+			"aide": "Vaut 4 maïs",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 65
+		},
+		{
+			"id": "cranes",
+			"libelle": "Crânes de cristal restants",
+			"unite": "un crâne",
+			"aide": "3 points par crâne encore devant vous, pas ceux posés à Chichen Itza",
+			"section": "Réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 13
+		},
+		{
+			"id": "monuments",
+			"libelle": "Monuments",
+			"aide": "Total des points de vos monuments, 0 sans monument",
+			"section": "Monuments",
+			"type": "nombre",
+			"min": -20,
+			"max": 300
+		},
+		{
+			"id": "ouvriers",
+			"libelle": "Ouvriers encore sur les rouages",
+			"unite": "un ouvrier",
+			"aide": "Après le dernier cran du calendrier ; le plus grand nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		}
+	],
+	"calculs": [
+		{
+			"id": "reserve",
+			"libelle": "Points du maïs et des ressources",
+			"valeur": {
+				"produit": [
+					0.25,
+					{
+						"somme": [
+							"mais",
+							{
+								"produit": [
+									2,
+									"bois"
+								]
+							},
+							{
+								"produit": [
+									3,
+									"pierre"
+								]
+							},
+							{
+								"produit": [
+									4,
+									"or"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-cranes",
+			"libelle": "Points des crânes",
+			"valeur": {
+				"produit": [
+					3,
+					"cranes"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"reserve",
+			"points-cranes",
+			"monuments"
+		]
+	},
+	"source": {
+		"titre": "Règle Tzolk'in : le calendrier maya, Iello, jeu de base",
+		"url": "https://cdn.1j1ju.com/medias/6f/08/c7-tzolkin-le-calendrier-maya-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, comparée au livret anglais. Le livret ne prévoit pas d'arrondi : les quarts de point sont conservés. L'extension Tribus et prophéties n'est pas couverte."
+	},
+	"remarques": [
+		"Les points gagnés en cours de partie, ceux des temples compris, sont déjà sur la piste de score : ne les comptez pas deux fois.",
+		"Si l'égalité persiste après les ouvriers sur les rouages, la victoire est partagée."
+	]
+}

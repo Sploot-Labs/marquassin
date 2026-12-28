@@ -1,0 +1,113 @@
+[
+	{
+		"nom": "livret page 15, trois paires de gnomes",
+		"manches": 1,
+		"saisies": {
+			"Holly et Poppy": {
+				"0": {
+					"fleurs": 6,
+					"anneaux": 3,
+					"tresors": 12
+				}
+			},
+			"Gourd et Peanut": {
+				"0": {
+					"fleurs": 3,
+					"anneaux": 5,
+					"tresors": 30
+				}
+			},
+			"Betty et Beatrice": {
+				"0": {
+					"fleurs": 4,
+					"anneaux": 5,
+					"tresors": 21
+				}
+			}
+		},
+		"totaux": {
+			"Holly et Poppy": 36,
+			"Gourd et Peanut": 50,
+			"Betty et Beatrice": 45
+		},
+		"gagnants": [
+			"Gourd et Peanut"
+		]
+	},
+	{
+		"nom": "inventé : pistes vides et pleines",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fleurs": 0,
+					"anneaux": 0,
+					"tresors": 0,
+					"champignons": 9
+				}
+			},
+			"B": {
+				"0": {
+					"fleurs": 8,
+					"anneaux": 8,
+					"tresors": 40,
+					"champignons": 0
+				}
+			},
+			"C": {
+				"0": {
+					"fleurs": 7,
+					"anneaux": 1,
+					"tresors": 5,
+					"champignons": 2
+				}
+			},
+			"D": {
+				"0": {
+					"fleurs": 2,
+					"anneaux": 7,
+					"tresors": 17,
+					"champignons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 90,
+			"C": 26,
+			"D": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux champignons",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"fleurs": 3,
+					"anneaux": 5,
+					"tresors": 20,
+					"champignons": 1
+				}
+			},
+			"B": {
+				"0": {
+					"fleurs": 5,
+					"anneaux": 3,
+					"tresors": 20,
+					"champignons": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

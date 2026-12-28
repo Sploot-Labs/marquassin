@@ -1,0 +1,168 @@
+[
+	{
+		"nom": "inventé : trois personnes, Miroir Magique, Idole de Sagesse et Sceaux pénalisés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 16,
+					"artefacts": 2,
+					"subventions": 3,
+					"faveurs": 1,
+					"pieces": 5,
+					"or": 2,
+					"argent": 1,
+					"faux": 1,
+					"miroir": true
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 22,
+					"artefacts": 0,
+					"subventions": 2,
+					"faveurs": 0,
+					"pieces": 2,
+					"or": 1,
+					"argent": 2,
+					"faux": 2,
+					"idole": 4
+				}
+			},
+			"C": {
+				"0": {
+					"reputation": 9,
+					"artefacts": 1,
+					"subventions": 0,
+					"faveurs": 0,
+					"pieces": 3,
+					"or": 0,
+					"argent": 1,
+					"faux": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 31,
+			"C": 14
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : Miroir Magique à 14 points de Réputation, égalité départagée aux Pièces d'Or restantes et non au total",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 14,
+					"artefacts": 0,
+					"subventions": 0,
+					"faveurs": 0,
+					"pieces": 8,
+					"or": 0,
+					"argent": 0,
+					"faux": 0,
+					"miroir": true
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 15,
+					"artefacts": 0,
+					"subventions": 0,
+					"faveurs": 0,
+					"pieces": 9,
+					"or": 0,
+					"argent": 0,
+					"faux": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 18
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : Miroir Magique à 15 points de Réputation, total négatif en face",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 1,
+					"artefacts": 0,
+					"subventions": 0,
+					"faveurs": 0,
+					"pieces": 0,
+					"or": 0,
+					"argent": 0,
+					"faux": 5
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 15,
+					"artefacts": 0,
+					"subventions": 0,
+					"faveurs": 0,
+					"pieces": 0,
+					"or": 0,
+					"argent": 0,
+					"faux": 0,
+					"miroir": true
+				}
+			}
+		},
+		"totaux": {
+			"A": -19,
+			"B": 18
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"reputation": 20,
+					"artefacts": 0,
+					"subventions": 1,
+					"faveurs": 1,
+					"pieces": 2,
+					"or": 0,
+					"argent": 0,
+					"faux": 0
+				}
+			},
+			"B": {
+				"0": {
+					"reputation": 21,
+					"artefacts": 0,
+					"subventions": 0,
+					"faveurs": 0,
+					"pieces": 4,
+					"or": 0,
+					"argent": 0,
+					"faux": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 22,
+			"B": 22
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

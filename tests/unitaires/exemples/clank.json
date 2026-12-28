@@ -1,0 +1,107 @@
+[
+	{
+		"nom": "exemple inventé : sortie, sauvetage et aventure perdue",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"destin": 1,
+					"artefact": 15,
+					"jetons": 10,
+					"or": 12,
+					"cartes": 9
+				}
+			},
+			"B": {
+				"0": {
+					"destin": 2,
+					"artefact": 30,
+					"jetons": 8,
+					"or": 14,
+					"cartes": 11
+				}
+			},
+			"C": {
+				"0": {
+					"destin": 3,
+					"artefact": 25,
+					"jetons": 17,
+					"or": 20,
+					"cartes": 15
+				}
+			}
+		},
+		"totaux": {
+			"A": 66,
+			"B": 63,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, l'Artefact le plus précieux l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"destin": 1,
+					"artefact": 10,
+					"jetons": 5,
+					"or": 10,
+					"cartes": 5,
+					"autres-artefacts": 5
+				}
+			},
+			"B": {
+				"0": {
+					"destin": 2,
+					"artefact": 25,
+					"jetons": 10,
+					"or": 12,
+					"cartes": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 55,
+			"B": 55
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"destin": 2,
+					"artefact": 20,
+					"jetons": 3,
+					"or": 6,
+					"cartes": 4
+				}
+			},
+			"B": {
+				"0": {
+					"destin": 2,
+					"artefact": 20,
+					"jetons": 5,
+					"or": 5,
+					"cartes": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

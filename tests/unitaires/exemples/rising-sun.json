@@ -1,0 +1,174 @@
+[
+	{
+		"nom": "inventé : trois clans, 5, 3 et 2 provinces, une carte Mérite",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 18,
+					"merite": 4,
+					"printemps": 2,
+					"ete": 2,
+					"automne": 3,
+					"provinces": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 21,
+					"printemps": 1,
+					"ete": 0,
+					"automne": 2,
+					"provinces": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 15,
+					"printemps": 2,
+					"ete": 2,
+					"automne": 1,
+					"provinces": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 57,
+			"B": 38,
+			"C": 24
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : bords des paliers, 6, 7 et 8 provinces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"printemps": 2,
+					"ete": 2,
+					"automne": 2,
+					"provinces": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"printemps": 2,
+					"ete": 2,
+					"automne": 3,
+					"provinces": 7
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 10,
+					"printemps": 2,
+					"ete": 3,
+					"automne": 3,
+					"provinces": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 55,
+			"C": 57
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité, le rang d'Honneur départage",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"printemps": 1,
+					"ete": 1,
+					"automne": 1,
+					"provinces": 3,
+					"honneur": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 13,
+					"merite": 7,
+					"printemps": 1,
+					"ete": 1,
+					"automne": 1,
+					"provinces": 3,
+					"honneur": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 12,
+					"printemps": 1,
+					"ete": 1,
+					"automne": 0,
+					"provinces": 2,
+					"honneur": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 36,
+			"C": 15
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité entre alliés, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 25,
+					"printemps": 0,
+					"ete": 1,
+					"automne": 1,
+					"provinces": 2,
+					"honneur": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 24,
+					"printemps": 1,
+					"ete": 1,
+					"automne": 1,
+					"provinces": 2,
+					"honneur": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 20,
+					"printemps": 1,
+					"ete": 0,
+					"automne": 0,
+					"provinces": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30,
+			"C": 21
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

@@ -1,0 +1,102 @@
+[
+	{
+		"nom": "exemple inventé : tous les éléments, statue payée",
+		"manches": 1,
+		"saisies": {
+			"Ana": {
+				"0": {
+					"artefacts": 2,
+					"monuments": 4,
+					"lieux": 3,
+					"premier-joueur": true
+				}
+			},
+			"Bob": {
+				"0": {
+					"artefacts": 1,
+					"monuments": 1,
+					"lieux": 6,
+					"statue": true
+				}
+			},
+			"Cléo": {
+				"0": {
+					"artefacts": 3,
+					"monuments": 0,
+					"lieux": 0
+				}
+			}
+		},
+		"totaux": {
+			"Ana": 10,
+			"Bob": 11,
+			"Cléo": 3
+		},
+		"gagnants": [
+			"Bob"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée par l'or qui compte double",
+		"manches": 1,
+		"saisies": {
+			"Ana": {
+				"0": {
+					"artefacts": 3,
+					"monuments": 3,
+					"lieux": 4,
+					"essences": 5,
+					"or": 0
+				}
+			},
+			"Bob": {
+				"0": {
+					"artefacts": 0,
+					"monuments": 5,
+					"lieux": 5,
+					"essences": 2,
+					"or": 2
+				}
+			}
+		},
+		"totaux": {
+			"Ana": 10,
+			"Bob": 10
+		},
+		"gagnants": [
+			"Bob"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"Ana": {
+				"0": {
+					"artefacts": 2,
+					"monuments": 4,
+					"lieux": 5,
+					"essences": 4,
+					"or": 1
+				}
+			},
+			"Bob": {
+				"0": {
+					"artefacts": 6,
+					"monuments": 5,
+					"lieux": 0,
+					"essences": 0,
+					"or": 3
+				}
+			}
+		},
+		"totaux": {
+			"Ana": 11,
+			"Bob": 11
+		},
+		"gagnants": [
+			"Ana",
+			"Bob"
+		]
+	}
+]

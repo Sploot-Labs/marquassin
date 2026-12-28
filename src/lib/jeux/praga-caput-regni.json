@@ -1,0 +1,343 @@
+{
+	"format": 1,
+	"id": "praga-caput-regni",
+	"version": 1,
+	"nom": "Praga Caput Regni",
+	"motsCles": [
+		"prague",
+		"praga",
+		"suchy",
+		"delicious games",
+		"charles iv",
+		"cathédrale",
+		"pont charles",
+		"mur de la faim",
+		"université"
+	],
+	"symbole": "couronne",
+	"ambiance": "metropole",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place dans l'ordre du tour",
+			"valeur": "ordre",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés à la fin de la partie, une fois données les récompenses des Places non entourées",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "technologie",
+			"libelle": "Avancées sur la piste technologie",
+			"unite": "une avancée",
+			"aide": "Case atteinte par votre marqueur, de 0 à 8",
+			"section": "Université et technologie",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "universite",
+			"libelle": "Valeur de la piste Université Charles",
+			"aide": "Points par avancée de technologie, lus sur la case de votre marqueur. Couronne sans chiffre : 1. Case vide : 0",
+			"section": "Université et technologie",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				}
+			]
+		},
+		{
+			"id": "mur-rangee",
+			"libelle": "Points de votre rangée au Mur de la faim",
+			"aide": "Nombre dans la case noire au bout de la rangée. Croix rouge : 0",
+			"section": "Mur de la faim",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "mur-jetons",
+			"libelle": "Jetons bleus",
+			"unite": "un jeton bleu",
+			"aide": "Vos jetons bonus d'angle bleus",
+			"section": "Mur de la faim",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "mur-colonne",
+			"libelle": "Valeur d'un jeton bleu",
+			"aide": "Lue en haut de la colonne de votre marqueur. Couronne sans chiffre : 1. Croix rouge : 0",
+			"section": "Mur de la faim",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				}
+			]
+		},
+		{
+			"id": "cathedrale-rangee",
+			"libelle": "Points de votre rangée à la Cathédrale",
+			"aide": "Nombre dans la case noire au bout de la rangée. Croix rouge : 0",
+			"section": "Cathédrale St-Vitus",
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "cathedrale-jetons",
+			"libelle": "Jetons rouges",
+			"unite": "un jeton rouge",
+			"aide": "Vos jetons bonus d'angle rouges",
+			"section": "Cathédrale St-Vitus",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "cathedrale-colonne",
+			"libelle": "Valeur d'un jeton rouge",
+			"aide": "Lue en haut de la colonne de votre marqueur. Couronne sans chiffre : 1. Croix rouge : 0",
+			"section": "Cathédrale St-Vitus",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 1,
+					"libelle": "1"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4"
+				}
+			]
+		},
+		{
+			"id": "murs",
+			"libelle": "Tuiles mur construites",
+			"unite": "une tuile mur",
+			"aide": "Toutes vos tuiles mur, même séparées. 3 murs : 4 points, 4 ou 5 : 10 points, 6 ou plus : 18 points",
+			"section": "Murs, bonus et œufs",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "capacites",
+			"libelle": "Sceaux et tuiles V",
+			"aide": "Total de vos sceaux et de vos tuiles V du Pont Charles et de la Cathédrale. Ne recomptez pas les points déjà marqués pendant la partie",
+			"section": "Murs, bonus et œufs",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "oeufs",
+			"libelle": "Œufs restants",
+			"unite": "un œuf",
+			"aide": "1 œuf : 1 point, 2 : 3 points, 3 : 6 points, 4 ou plus : 10 points",
+			"section": "Murs, bonus et œufs",
+			"type": "compteur",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "ordre",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "Ordre de jeu depuis le premier joueur de la partie. La place la plus tardive l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1re"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-universite",
+			"libelle": "Points des universitaires",
+			"valeur": {
+				"produit": [
+					"technologie",
+					"universite"
+				]
+			}
+		},
+		{
+			"id": "points-bleus",
+			"libelle": "Points des jetons bleus",
+			"valeur": {
+				"produit": [
+					"mur-jetons",
+					"mur-colonne"
+				]
+			}
+		},
+		{
+			"id": "points-rouges",
+			"libelle": "Points des jetons rouges",
+			"valeur": {
+				"produit": [
+					"cathedrale-jetons",
+					"cathedrale-colonne"
+				]
+			}
+		},
+		{
+			"id": "points-murs",
+			"libelle": "Points des tuiles mur",
+			"valeur": {
+				"paliers": {
+					"valeur": "murs",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							3,
+							4
+						],
+						[
+							4,
+							10
+						],
+						[
+							6,
+							18
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-oeufs",
+			"libelle": "Points des œufs",
+			"valeur": {
+				"paliers": {
+					"valeur": "oeufs",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							1,
+							1
+						],
+						[
+							2,
+							3
+						],
+						[
+							3,
+							6
+						],
+						[
+							4,
+							10
+						]
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-universite",
+			"mur-rangee",
+			"points-bleus",
+			"cathedrale-rangee",
+			"points-rouges",
+			"points-murs",
+			"capacites",
+			"points-oeufs"
+		]
+	},
+	"source": {
+		"titre": "Règle Praga Caput Regni, Delicious Games, version française v13",
+		"url": "https://assets.deliciousgames.org/rules/PRAGA-rules-v13-FR-web.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 16, pistes page 12, Cathédrale et Mur de la faim page 13, sceaux et tuiles pages 19 et suivantes. Les barèmes des œufs et des colonnes sont lus sur les images. L'exemple du livret ne chiffre que la Cathédrale."
+	},
+	"remarques": [
+		"Donnez d'abord les récompenses des Places qui ne sont pas entièrement entourées, puis relevez la piste de score.",
+		"Les niveaux A et B du Mur de la faim et de la Cathédrale peuvent changer les points des rangées : saisissez le nombre imprimé.",
+		"En solo, le livret considère qu'un score de plus de 140 points est bon."
+	]
+}

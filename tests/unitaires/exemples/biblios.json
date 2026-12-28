@@ -1,0 +1,135 @@
+[
+	{
+		"nom": "livret page 7 : Cédric (A) 2, 2 et 4, Rodolphe (B) 5 aux Moines et 3. Or et répartition des autres dés inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pigments": 2,
+					"livres": 2,
+					"moines": 0,
+					"manuscrits": 4,
+					"grimoires": 0,
+					"or": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pigments": 0,
+					"livres": 0,
+					"moines": 5,
+					"manuscrits": 0,
+					"grimoires": 3,
+					"or": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 8,
+			"B": 8
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité aux points et à l'or, tranchée par les Moines",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pigments": 0,
+					"livres": 5,
+					"moines": 0,
+					"manuscrits": 0,
+					"grimoires": 0,
+					"or": 3
+				}
+			},
+			"B": {
+				"0": {
+					"pigments": 2,
+					"livres": 0,
+					"moines": 3,
+					"manuscrits": 0,
+					"grimoires": 0,
+					"or": 3
+				}
+			},
+			"C": {
+				"0": {
+					"pigments": 0,
+					"livres": 0,
+					"moines": 0,
+					"manuscrits": 3,
+					"grimoires": 1,
+					"or": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 5,
+			"B": 5,
+			"C": 4
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à quatre, égalité complète sans les Moines, victoire partagée, une personne sans dé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pigments": 0,
+					"livres": 4,
+					"moines": 0,
+					"manuscrits": 0,
+					"grimoires": 0,
+					"or": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pigments": 4,
+					"livres": 0,
+					"moines": 0,
+					"manuscrits": 0,
+					"grimoires": 0,
+					"or": 2
+				}
+			},
+			"C": {
+				"0": {
+					"pigments": 0,
+					"livres": 0,
+					"moines": 1,
+					"manuscrits": 1,
+					"grimoires": 1,
+					"or": 5
+				}
+			},
+			"D": {
+				"0": {
+					"pigments": 0,
+					"livres": 0,
+					"moines": 0,
+					"manuscrits": 0,
+					"grimoires": 0,
+					"or": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 4,
+			"C": 3,
+			"D": 0
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

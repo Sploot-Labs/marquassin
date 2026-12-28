@@ -1,0 +1,254 @@
+{
+	"format": 1,
+	"id": "bonfire",
+	"version": 1,
+	"nom": "Bonfire",
+	"motsCles": [
+		"matagot",
+		"hall games",
+		"pegasus",
+		"stefan feld",
+		"feld",
+		"brasier",
+		"gardiennes",
+		"gnomes",
+		"cité"
+	],
+	"symbole": "feu",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Brasiers dans la cité",
+			"valeur": "brasiers",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final, Sages et points gagnés en passant compris",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "brasiers",
+			"libelle": "Brasiers ravivés",
+			"unite": "un Brasier",
+			"aide": "Leur nombre, qui départage aussi les égalités",
+			"section": "Cité",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "valeur-brasiers",
+			"libelle": "Valeur des Brasiers",
+			"aide": "Somme des nombres inscrits sur vos Brasiers, de 2 à 8 chacun",
+			"section": "Cité",
+			"type": "nombre",
+			"min": 0,
+			"max": 56
+		},
+		{
+			"id": "gardiennes",
+			"libelle": "Gardiennes sur un Brasier",
+			"aide": "Somme des points indiqués sur la cité, de 2 à 8 par Gardienne. Celles des Chemins ne comptent pas",
+			"section": "Cité",
+			"type": "nombre",
+			"min": 0,
+			"max": 56
+		},
+		{
+			"id": "expert",
+			"libelle": "Gardiennes comptées par l'Expert 18",
+			"unite": "une Gardienne",
+			"aide": "Seulement si vous avez cet Expert : 2 points de plus par Gardienne sur un Brasier",
+			"section": "Cité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "portails",
+			"libelle": "Portails reliés à un Brasier",
+			"unite": "un Portail",
+			"aide": "2 points chacun. Le Brasier doit être ravivé",
+			"section": "Cité",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "chemins",
+			"libelle": "Chemins de la couleur du Brasier",
+			"unite": "un Chemin",
+			"aide": "2 points par tuile dont le Cristal a la couleur du Brasier relié, même sans Portail",
+			"section": "Cité",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "conseil",
+			"libelle": "Missions du Conseil remplies",
+			"unite": "une Mission du Conseil",
+			"aide": "4 points chacune, remplies à la fin de la partie. Celle des 7 Missions ou Brasiers en vaut 7 avec 7 Brasiers",
+			"section": "Conseil et réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "destin",
+			"libelle": "Tuiles Destin en réserve",
+			"unite": "une tuile Destin",
+			"aide": "3 points chacune",
+			"section": "Conseil et réserve",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "reste",
+			"libelle": "Tuiles Action et Ressources restantes",
+			"aide": "Comptées ensemble : 1 point pour 2",
+			"section": "Conseil et réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-portails",
+			"libelle": "Points des Portails",
+			"valeur": {
+				"produit": [
+					2,
+					"portails"
+				]
+			}
+		},
+		{
+			"id": "points-chemins",
+			"libelle": "Points des Chemins",
+			"valeur": {
+				"produit": [
+					2,
+					"chemins"
+				]
+			}
+		},
+		{
+			"id": "interne-expert",
+			"libelle": "Points de l'Expert 18",
+			"valeur": {
+				"siVide": [
+					{
+						"produit": [
+							2,
+							"expert"
+						]
+					},
+					0
+				]
+			}
+		},
+		{
+			"id": "points-conseil",
+			"libelle": "Points des Missions du Conseil",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"brasiers",
+								"=",
+								7
+							]
+						},
+						{
+							"compare": [
+								"conseil",
+								">=",
+								1
+							]
+						}
+					]
+				},
+				"alors": {
+					"somme": [
+						{
+							"produit": [
+								4,
+								"conseil"
+							]
+						},
+						3
+					]
+				},
+				"sinon": {
+					"produit": [
+						4,
+						"conseil"
+					]
+				}
+			}
+		},
+		{
+			"id": "points-destin",
+			"libelle": "Points des tuiles Destin",
+			"valeur": {
+				"produit": [
+					3,
+					"destin"
+				]
+			}
+		},
+		{
+			"id": "points-reste",
+			"libelle": "Points de la réserve",
+			"valeur": {
+				"quotient": [
+					"reste",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"valeur-brasiers",
+			"gardiennes",
+			"interne-expert",
+			"points-portails",
+			"points-chemins",
+			"points-conseil",
+			"points-destin",
+			"points-reste"
+		]
+	},
+	"source": {
+		"titre": "Règle Bonfire, version française Matagot, Hall Games 2020",
+		"url": "https://cdn.1j1ju.com/medias/e4/b1/6f-bonfire-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 11, Experts page 15, exemple page 16. Le mode solo et l'extension Arbres et créatures ne sont pas couverts."
+	},
+	"remarques": [
+		"Les Sages rapportent leurs points dès leur recrutement : ils sont déjà sur la piste de score.",
+		"Passer pendant la phase Sablier rapporte autant de points que le nombre de la tuile Sablier : avancez votre marqueur aussitôt.",
+		"Une Mission du Conseil compte si vous la remplissez à la fin de la partie, que vous ayez pris ou non son Novice neutre.",
+		"Si l'égalité persiste après les Brasiers, la victoire est partagée."
+	]
+}

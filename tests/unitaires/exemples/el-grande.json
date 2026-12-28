@@ -1,0 +1,193 @@
+[
+	{
+		"nom": "exemple du livret : la région de Granada seule, avec les deux bonus",
+		"manches": 1,
+		"saisies": {
+			"Vous": {
+				"0": {
+					"castillo": 0,
+					"regions": 6,
+					"roi": true,
+					"grande": true
+				}
+			},
+			"Orange": {
+				"0": {
+					"castillo": 0,
+					"regions": 1,
+					"roi": false,
+					"grande": false
+				}
+			},
+			"Vert": {
+				"0": {
+					"castillo": 0,
+					"regions": 1,
+					"roi": false,
+					"grande": false
+				}
+			}
+		},
+		"totaux": {
+			"Vous": 10,
+			"Orange": 1,
+			"Vert": 1
+		},
+		"gagnants": [
+			"Vous"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois décomptes, égalité au Castillo et décomptes spéciaux",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"castillo": 3,
+					"regions": 14,
+					"roi": true,
+					"grande": false,
+					"speciaux": 4
+				},
+				"1": {
+					"castillo": 5,
+					"regions": 17,
+					"roi": false,
+					"grande": true
+				},
+				"2": {
+					"castillo": 0,
+					"regions": 20,
+					"roi": true,
+					"grande": true,
+					"speciaux": 9
+				}
+			},
+			"B": {
+				"0": {
+					"castillo": 3,
+					"regions": 16,
+					"roi": false,
+					"grande": true
+				},
+				"1": {
+					"castillo": 3,
+					"regions": 12,
+					"roi": true,
+					"grande": false,
+					"speciaux": 6
+				},
+				"2": {
+					"castillo": 5,
+					"regions": 18,
+					"roi": false,
+					"grande": false
+				}
+			},
+			"C": {
+				"0": {
+					"castillo": 1,
+					"regions": 11,
+					"roi": false,
+					"grande": false
+				},
+				"1": {
+					"castillo": 0,
+					"regions": 19,
+					"roi": false,
+					"grande": true,
+					"speciaux": 3
+				},
+				"2": {
+					"castillo": 3,
+					"regions": 15,
+					"roi": false,
+					"grande": true
+				}
+			},
+			"D": {
+				"0": {
+					"castillo": 0,
+					"regions": 9,
+					"roi": false,
+					"grande": false
+				},
+				"1": {
+					"castillo": 1,
+					"regions": 10,
+					"roi": false,
+					"grande": false
+				},
+				"2": {
+					"castillo": 1,
+					"regions": 13,
+					"roi": false,
+					"grande": false
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 67,
+			"C": 56,
+			"D": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : victoire partagée à deux",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"castillo": 5,
+					"regions": 20,
+					"roi": false,
+					"grande": false
+				},
+				"1": {
+					"castillo": 3,
+					"regions": 22,
+					"roi": true,
+					"grande": false
+				},
+				"2": {
+					"castillo": 5,
+					"regions": 25,
+					"roi": false,
+					"grande": false
+				}
+			},
+			"B": {
+				"0": {
+					"castillo": 3,
+					"regions": 24,
+					"roi": false,
+					"grande": false
+				},
+				"1": {
+					"castillo": 5,
+					"regions": 20,
+					"roi": false,
+					"grande": true
+				},
+				"2": {
+					"castillo": 3,
+					"regions": 23,
+					"roi": true,
+					"grande": false
+				}
+			}
+		},
+		"totaux": {
+			"A": 82,
+			"B": 82
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

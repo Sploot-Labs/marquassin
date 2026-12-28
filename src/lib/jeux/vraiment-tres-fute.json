@@ -1,0 +1,132 @@
+{
+	"format": 1,
+	"id": "vraiment-tres-fute",
+	"version": 1,
+	"nom": "Vraiment très futé !",
+	"motsCles": [
+		"dés",
+		"twice as clever",
+		"doppelt so clever",
+		"très futé 2",
+		"schmidt",
+		"wolfgang warsch",
+		"roll and write",
+		"renard"
+	],
+	"symbole": "de",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Meilleure zone de couleur",
+			"valeur": {
+				"max": [
+					"argent",
+					"jaune",
+					"bleu",
+					"vert",
+					"rose"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "argent",
+			"libelle": "Zone argent",
+			"aide": "Pour chacune des 4 lignes, étoile qui correspond au nombre de croix, puis faites la somme",
+			"type": "nombre",
+			"min": 0,
+			"max": 88
+		},
+		{
+			"id": "jaune",
+			"libelle": "Zone jaune",
+			"aide": "Étoile qui correspond au nombre de cases cochées. Une case seulement entourée ne compte pas",
+			"type": "nombre",
+			"min": 0,
+			"max": 165
+		},
+		{
+			"id": "bleu",
+			"libelle": "Zone bleue",
+			"aide": "Étoile au-dessus de votre dernière case remplie",
+			"type": "nombre",
+			"min": 0,
+			"max": 78
+		},
+		{
+			"id": "vert",
+			"libelle": "Zone verte",
+			"aide": "Somme des étoiles vertes, peut être négative. Un calcul dont la seconde case est vide vaut 0",
+			"type": "nombre",
+			"min": -43,
+			"max": 92
+		},
+		{
+			"id": "rose",
+			"libelle": "Zone rose",
+			"aide": "Somme des nombres inscrits",
+			"type": "nombre",
+			"min": 0,
+			"max": 72
+		},
+		{
+			"id": "renards",
+			"libelle": "Renards",
+			"unite": "un renard",
+			"aide": "Chacun rapporte autant que votre zone la plus faible, c'est calculé pour vous",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-renards",
+			"libelle": "Points des renards",
+			"valeur": {
+				"produit": [
+					"renards",
+					{
+						"min": [
+							"argent",
+							"jaune",
+							"bleu",
+							"vert",
+							"rose"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"argent",
+			"jaune",
+			"bleu",
+			"vert",
+			"rose",
+			"points-renards"
+		]
+	},
+	"source": {
+		"titre": "Twice as Clever!, règle du jeu en anglais, Schmidt Spiele, réf. 88234",
+		"url": "https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88234_Twice_as_clever_GB.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Livret français (réf. 88227) introuvable en ligne, c'est le livret anglais de l'éditeur qui a été lu. Son exemple donne les cinq zones sans les renards ni le total. Maximums déduits de la feuille de jeu. Une zone verte négative rend les renards négatifs : lecture littérale, le livret ne traite que le cas de 0."
+	},
+	"remarques": [
+		"Une zone à 0 point ramène tous les renards à 0. Si la zone verte est négative, chaque renard retire des points.",
+		"La partie dure 4 tours à quatre, 5 à trois, 6 à un ou deux.",
+		"Égalité : la meilleure zone de couleur l'emporte, puis la victoire est partagée."
+	]
+}

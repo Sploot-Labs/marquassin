@@ -1,0 +1,222 @@
+[
+	{
+		"nom": "livret page 21, quartier 3 seul : A (rouge) marque 16, B n'y a aucun bâtiment ; le reste, non chiffré, est à 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"quartier-1": 0,
+					"quartier-2": 0,
+					"quartier-3": 16,
+					"port": 0,
+					"ziggourat": 0,
+					"urbanisation": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"quartier-1": 0,
+					"quartier-2": 0,
+					"quartier-3": 0,
+					"port": 0,
+					"ziggourat": 0,
+					"urbanisation": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "livret page 21, port seul : A (orange) 6, B (violet) 1, C (noir) 0 ; le reste, non chiffré, est à 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"quartier-1": 0,
+					"quartier-2": 0,
+					"quartier-3": 0,
+					"port": 6,
+					"ziggourat": 0,
+					"urbanisation": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"quartier-1": 0,
+					"quartier-2": 0,
+					"quartier-3": 0,
+					"port": 1,
+					"ziggourat": 0,
+					"urbanisation": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"quartier-1": 0,
+					"quartier-2": 0,
+					"quartier-3": 0,
+					"port": 0,
+					"ziggourat": 0,
+					"urbanisation": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 1,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : partie complète, l'or ne compte pas dans le total",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"quartier-1": 12,
+					"quartier-2": 8,
+					"quartier-3": 16,
+					"port": 6,
+					"ziggourat": 15,
+					"urbanisation": 10,
+					"or": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 71,
+					"quartier-1": 6,
+					"quartier-2": 14,
+					"quartier-3": 0,
+					"port": 3,
+					"ziggourat": 21,
+					"urbanisation": 0,
+					"or": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 48,
+					"quartier-1": 18,
+					"quartier-2": 4,
+					"quartier-3": 9,
+					"port": 8,
+					"ziggourat": 10,
+					"urbanisation": 20,
+					"or": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 55,
+					"quartier-1": 0,
+					"quartier-2": 10,
+					"quartier-3": 12,
+					"port": 2,
+					"ziggourat": 6,
+					"urbanisation": 10,
+					"or": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 129,
+			"B": 115,
+			"C": 117,
+			"D": 95
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"quartier-1": 10,
+					"quartier-2": 5,
+					"quartier-3": 8,
+					"port": 4,
+					"ziggourat": 13,
+					"urbanisation": 10,
+					"or": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"quartier-1": 4,
+					"quartier-2": 12,
+					"quartier-3": 6,
+					"port": 2,
+					"ziggourat": 16,
+					"urbanisation": 0,
+					"or": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 110,
+			"B": 110
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité de points et d'or, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"quartier-1": 10,
+					"quartier-2": 5,
+					"quartier-3": 8,
+					"port": 4,
+					"ziggourat": 13,
+					"urbanisation": 10,
+					"or": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"quartier-1": 4,
+					"quartier-2": 12,
+					"quartier-3": 6,
+					"port": 2,
+					"ziggourat": 16,
+					"urbanisation": 0,
+					"or": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 110,
+			"B": 110
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

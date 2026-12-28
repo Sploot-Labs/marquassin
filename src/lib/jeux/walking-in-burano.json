@@ -1,0 +1,210 @@
+{
+	"format": 1,
+	"id": "walking-in-burano",
+	"version": 1,
+	"nom": "Balade à Burano",
+	"motsCles": [
+		"walking in burano",
+		"burano",
+		"buntes burano",
+		"venise",
+		"maisons",
+		"façades",
+		"chats",
+		"touristes",
+		"wei-min ling",
+		"emperors4",
+		"legion distribution",
+		"aeg"
+	],
+	"symbole": "maison",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces",
+			"valeur": "pieces",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Chats",
+			"valeur": "chats",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "maison-1",
+			"libelle": "Première maison",
+			"aide": "La plus à gauche. Points de son personnage, avec les 2 points de plus si c'est un touriste. 0 si la maison est inachevée",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "maison-2",
+			"libelle": "Deuxième maison",
+			"aide": "Points de son personnage, 0 si la maison est inachevée ou absente",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "maison-3",
+			"libelle": "Troisième maison",
+			"aide": "Points de son personnage, 0 si la maison est inachevée ou absente",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "maison-4",
+			"libelle": "Quatrième maison",
+			"aide": "Points de son personnage, 0 si la maison est inachevée ou absente",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "maison-5",
+			"libelle": "Cinquième maison",
+			"aide": "Points de son personnage, 0 si la maison est inachevée ou absente",
+			"section": "Personnages",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "boutiques",
+			"libelle": "Boutiques",
+			"aide": "2 ou 3 points par boutique, selon la carte, au premier étage",
+			"section": "Rue et jetons",
+			"type": "nombre",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons bonus de régulation",
+			"unite": "un jeton",
+			"aide": "Jetons encore en votre possession, 3 points chacun",
+			"section": "Rue et jetons",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "fenetres",
+			"libelle": "Fenêtres fermées",
+			"unite": "une fenêtre fermée",
+			"aide": "Comptez-les sur tous vos étages. Seule la personne qui en a le plus perd des points. Mettez 0 partout si vous ignorez cette règle",
+			"section": "Rue et jetons",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Valeur totale de vos pièces. Ne rapporte pas de points",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "chats",
+			"libelle": "Chats",
+			"unite": "un chat",
+			"aide": "Chats visibles dans vos maisons. Ne rapportent pas de points ici",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-jetons",
+			"libelle": "Points des jetons",
+			"valeur": {
+				"produit": [
+					"jetons",
+					3
+				]
+			}
+		},
+		{
+			"id": "malus-fenetres",
+			"libelle": "Malus des fenêtres",
+			"valeur": {
+				"si": {
+					"compare": [
+						{
+							"nombreJoueurs": true
+						},
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"oppose": "fenetres"
+				},
+				"sinon": {
+					"si": {
+						"compare": [
+							"fenetres",
+							">=",
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "fenetres"
+								}
+							}
+						]
+					},
+					"alors": {
+						"oppose": "fenetres"
+					},
+					"sinon": 0
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"maison-1",
+			"maison-2",
+			"maison-3",
+			"maison-4",
+			"maison-5",
+			"boutiques",
+			"points-jetons",
+			"malus-fenetres"
+		]
+	},
+	"source": {
+		"titre": "Balade à Burano, livret français, EmperorS4",
+		"url": "https://cdn.1j1ju.com/medias/10/30/29-balade-a-burano-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 13, personnages page 10, solo page 14, exemple page 16. Le livret ne dit pas qui perd des points si plusieurs personnes ont autant de fenêtres fermées : la feuille les pénalise toutes. L'extension annoncée sur la boîte n'a pas été vérifiée. Plafonds choisis larges."
+	},
+	"remarques": [
+		"Égalité au total : le plus de pièces, puis le plus de chats dans les maisons. Si l'égalité persiste, la victoire est partagée.",
+		"Égalité au plus grand nombre de fenêtres fermées : le livret ne tranche pas, la feuille retire les points à toutes les personnes concernées.",
+		"Policier : 5, 9 ou 15 points pour 1, 2 ou 3 éclairages non adjacents au deuxième étage. Commerçant : 2, 5, 9 ou 15 points pour 1 à 4 boutiques différentes.",
+		"En solo, vos fenêtres fermées vous coûtent toujours des points. Repères du livret : 61 pas mal, 71 bon travail, 81 excellent, 86 chef-d'œuvre."
+	]
+}

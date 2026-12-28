@@ -1,0 +1,213 @@
+{
+	"format": 1,
+	"id": "apiary",
+	"version": 1,
+	"nom": "Apiary",
+	"motsCles": [
+		"stonemaier",
+		"matagot",
+		"vogelmann",
+		"abeilles",
+		"ruche",
+		"espace",
+		"mellifera",
+		"ouvriers"
+	],
+	"symbole": "hexagone",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Ouvriers actifs",
+			"valeur": "ouvriers",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "graines",
+			"libelle": "Cartes Graine plantées",
+			"aide": "Total des conditions remplies, 0 sinon",
+			"section": "Tuiles et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "fermes",
+			"libelle": "Fermes",
+			"unite": "une ferme",
+			"aide": "1 point par ferme construite",
+			"section": "Tuiles et cartes",
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		},
+		{
+			"id": "recrues",
+			"libelle": "Recrues",
+			"aide": "Total des points imprimés sur vos tuiles",
+			"section": "Tuiles et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "innovations",
+			"libelle": "Innovations",
+			"aide": "Total des points imprimés sur vos tuiles",
+			"section": "Tuiles et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "sculptures",
+			"libelle": "Sculptures",
+			"aide": "Total des conditions remplies, 0 sinon",
+			"section": "Tuiles et cartes",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "faveur",
+			"libelle": "Case sur la piste Faveur de la Reine",
+			"aide": "Numéro de la case, de 0 à 18, et non les points",
+			"section": "Ruche et reine",
+			"type": "nombre",
+			"min": 0,
+			"max": 18
+		},
+		{
+			"id": "ruche",
+			"libelle": "Plateau Ruche rempli",
+			"aide": "8 points si toutes ses cases sont couvertes",
+			"section": "Ruche et reine",
+			"facultatif": true,
+			"type": "case",
+			"points": 8
+		},
+		{
+			"id": "cadres",
+			"libelle": "Cadres remplis",
+			"unite": "un cadre",
+			"aide": "8 points par cadre qui porte ses 4 tuiles",
+			"section": "Ruche et reine",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "faction",
+			"libelle": "Capacité de faction",
+			"aide": "Points de fin de partie de votre faction, 0 sinon",
+			"section": "Faction et hibernation",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "hibernation",
+			"libelle": "Majorités d'hibernation",
+			"aide": "Total des secteurs. Égalité : points partagés, arrondis vers le bas",
+			"section": "Faction et hibernation",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "ouvriers",
+			"libelle": "Ouvriers actifs",
+			"unite": "un ouvrier",
+			"aide": "Sur le plateau principal ou votre plateau Amarrage",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-faveur",
+			"libelle": "Points de la Faveur de la Reine",
+			"valeur": {
+				"table": {
+					"valeur": "faveur",
+					"points": [
+						0,
+						0,
+						1,
+						1,
+						2,
+						2,
+						3,
+						3,
+						4,
+						4,
+						5,
+						5,
+						6,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11
+					]
+				}
+			}
+		},
+		{
+			"id": "points-cadres",
+			"libelle": "Points des cadres",
+			"valeur": {
+				"produit": [
+					"cadres",
+					8
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"graines",
+			"fermes",
+			"recrues",
+			"innovations",
+			"sculptures",
+			"points-faveur",
+			"ruche",
+			"points-cadres",
+			"faction",
+			"hibernation"
+		]
+	},
+	"source": {
+		"titre": "Apiary Rulebook r13, Stonemaier Games, jeu de base (en anglais)",
+		"url": "https://www.dropbox.com/scl/fo/dro9bfmj1td4z0ar7et7k/h?rlkey=hg17yvgz94ax4hfeqmqr0x7e9&dl=0",
+		"consulteLe": "2026-12-27",
+		"remarque": "Dossier de téléchargement de l'éditeur, décompte page 15, piste Faveur de la Reine page 14. Livret français de Matagot non trouvé : les termes français viennent de la règle interactive Dized. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Le mode solo et l'extension ne sont pas couverts."
+	},
+	"remarques": [
+		"Les revenus des fermes, les jetons Exploration et les bonus gagnés en cours de partie sont déjà sur la piste de score.",
+		"Secteur d'hibernation : à égalité pour la première place, on partage tous les points du secteur et personne ne marque la deuxième place. À égalité pour la deuxième, on partage seulement les siens.",
+		"Si le nombre d'ouvriers actifs est lui aussi égal, la victoire est partagée."
+	]
+}

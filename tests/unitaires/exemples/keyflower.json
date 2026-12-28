@@ -1,0 +1,105 @@
+[
+	{
+		"nom": "inventé : toutes les lignes, trois personnes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"village": 14,
+					"depots": 9,
+					"tour": 5,
+					"hiver": 22,
+					"bateau": 7,
+					"or": 4
+				}
+			},
+			"B": {
+				"0": {
+					"village": 20,
+					"hiver": 12,
+					"bateau": 2,
+					"or": 11
+				}
+			},
+			"C": {
+				"0": {
+					"village": 8,
+					"depots": 6,
+					"tour": 11,
+					"hiver": 15,
+					"bateau": 10,
+					"or": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 61,
+			"B": 45,
+			"C": 50
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"village": 10,
+					"hiver": 20,
+					"bateau": 5,
+					"or": 3
+				}
+			},
+			"B": {
+				"0": {
+					"village": 12,
+					"depots": 4,
+					"tour": 6,
+					"hiver": 10,
+					"bateau": 6,
+					"or": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 38,
+			"B": 38
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : aucun point d'un côté, or employé par le Joaillier de l'autre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"village": 0,
+					"hiver": 0,
+					"bateau": 0,
+					"or": 0
+				}
+			},
+			"B": {
+				"0": {
+					"village": 3,
+					"hiver": 12,
+					"bateau": 5,
+					"or": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

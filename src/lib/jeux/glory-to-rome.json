@@ -1,0 +1,151 @@
+{
+	"format": 1,
+	"id": "glory-to-rome",
+	"version": 1,
+	"nom": "La Gloire de Rome",
+	"motsCles": [
+		"glory to rome",
+		"carl chudyk",
+		"ed carter",
+		"cambridge games factory",
+		"filosofia",
+		"cartes",
+		"néron",
+		"bâtiments",
+		"antiquité"
+	],
+	"symbole": "temple",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"victoires": [
+		{
+			"libelle": "Victoire immédiate",
+			"valeur": "immediate"
+		}
+	],
+	"departage": [
+		{
+			"libelle": "Cartes en main",
+			"valeur": "main",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "influence",
+			"libelle": "Influence",
+			"aide": "Les 2 points de départ, plus la valeur de vos sites terminés. 1 point chacun",
+			"type": "nombre",
+			"min": 0,
+			"max": 80
+		},
+		{
+			"id": "coffre",
+			"libelle": "Cartes du coffre",
+			"aide": "Additionnez la valeur des cartes vendues, rangées dans votre coffre",
+			"section": "Coffre",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bonus",
+			"libelle": "Bonus de marchand",
+			"unite": "un bonus de marchand",
+			"aide": "Un par matériau dont vous avez le plus de cartes au coffre. Personne ne le gagne en cas d'égalité. 3 points chacun",
+			"section": "Coffre",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "statue",
+			"libelle": "Statue terminée",
+			"aide": "3 points, en plus de l'influence de son site",
+			"section": "Bâtiments",
+			"facultatif": true,
+			"type": "case",
+			"points": 3
+		},
+		{
+			"id": "muraille",
+			"libelle": "Réserve, avec la Muraille",
+			"unite": "un matériau",
+			"aide": "Seulement si vous avez terminé la Muraille : les matériaux de votre réserve. 1 point par paire",
+			"section": "Bâtiments",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "immediate",
+			"libelle": "Victoire immédiate",
+			"aide": "Forum terminé avec un client de chaque type, ou abandon de tous les autres. Ne rapporte pas de points : la partie est gagnée",
+			"section": "Fin de partie",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "main",
+			"libelle": "Cartes en main",
+			"unite": "une carte",
+			"aide": "Ne rapportent rien : elles départagent les égalités",
+			"section": "Fin de partie",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-bonus",
+			"libelle": "Points des bonus",
+			"valeur": {
+				"produit": [
+					"bonus",
+					3
+				]
+			}
+		},
+		{
+			"id": "interne-muraille",
+			"libelle": "Points de la Muraille",
+			"valeur": {
+				"quotient": [
+					"muraille",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"influence",
+			"coffre",
+			"points-bonus",
+			"statue",
+			"interne-muraille"
+		]
+	},
+	"source": {
+		"titre": "Glory to Rome, livret anglais, édition I.V, Cambridge Games Factory, 2007",
+		"url": "https://www.rulespal.com/rulebooks/glory-to-rome.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 13 du livret, Statue et Muraille dans l'annexe. Livret français non trouvé en ligne : les noms des cases sont traduits de l'anglais et peuvent différer de la boîte française."
+	},
+	"remarques": [
+		"Forum terminé avec un client de chaque type, ou abandon de tous les autres : la partie est gagnée sans compter les points. Si plusieurs personnes réussissent le Forum en même temps, le plus haut score l'emporte.",
+		"Bonus de marchand : à égalité pour un matériau, personne ne prend la carte.",
+		"Égalité : la personne qui a le plus de cartes en main l'emporte.",
+		"Partie d'initiation : les pouvoirs des bâtiments ne comptent pas, laissez vides la Statue, la Muraille et la victoire immédiate."
+	]
+}

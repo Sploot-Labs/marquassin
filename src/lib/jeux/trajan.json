@@ -1,0 +1,177 @@
+{
+	"format": 1,
+	"id": "trajan",
+	"version": 1,
+	"nom": "Trajan",
+	"motsCles": [
+		"feld",
+		"stefan feld",
+		"ammonit",
+		"huch",
+		"renegade",
+		"gigamic",
+		"rome",
+		"sénat",
+		"forum",
+		"arc de trajan",
+		"mancala",
+		"empereur"
+	],
+	"symbole": "colonne",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Place au sénat",
+			"valeur": "senat",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après le dernier trimestre, avant le décompte final. Négatifs si votre marqueur est derrière la case départ",
+			"type": "nombre",
+			"min": -100,
+			"max": 500
+		},
+		{
+			"id": "cartes",
+			"libelle": "Cartes marchandise en main",
+			"unite": "une carte",
+			"aide": "1 point par carte. Pas celles posées devant vous",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "ouvriers",
+			"libelle": "Ouvriers dans le camp d'ouvriers",
+			"unite": "un ouvrier",
+			"aide": "1 point chacun. Pas ceux des sites de construction",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "legionnaires",
+			"libelle": "Légionnaires dans le camp militaire",
+			"unite": "un légionnaire",
+			"aide": "1 point chacun. Pas ceux des provinces",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "sets-3",
+			"libelle": "Séries de 3 constructions",
+			"unite": "une série de 3",
+			"aide": "3 tuiles de même icône, joker compris : 10 points",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "sets-4",
+			"libelle": "Séries de 4 constructions",
+			"unite": "une série de 4",
+			"aide": "4 tuiles de même icône, joker compris : 20 points. Ne la comptez pas aussi en série de 3",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "bonus",
+			"libelle": "Tuiles bonus",
+			"aide": "Total de vos tuiles bonus, 0 sinon. Le détail est dans les remarques",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "senat",
+			"libelle": "Place au sénat",
+			"aide": "La meilleure place l'emporte. 1re : le disque du dessus de la pile, celui du dernier consul",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1re"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				}
+			]
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-constructions",
+			"libelle": "Points des constructions",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							10,
+							"sets-3"
+						]
+					},
+					{
+						"produit": [
+							20,
+							"sets-4"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"cartes",
+			"ouvriers",
+			"legionnaires",
+			"points-constructions",
+			"bonus"
+		]
+	},
+	"source": {
+		"titre": "Règle Trajan, Ammonit, 2011, traduction française de Christophe Muller",
+		"url": "https://www.letempledujeu.fr/IMG/pdf/trajan.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par Le Temple du Jeu, décompte page 10. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les éditions suivantes n'ont pas été comparées."
+	},
+	"remarques": [
+		"Tuile bonus à icône pain, casque ou flamme : 9 points côté jaune, 6 côté gris, si vous avez encore au moins une tuile forum de cette icône. Les tuiles Trajan ne comptent pas.",
+		"Tuile bonus à deux marchandises : 3 points côté jaune, 2 côté gris, par carte de ces deux sortes posée devant vous. Une tuile forum joker marchandise non utilisée peut servir ici.",
+		"Tuile bonus des ouvriers : 1 point côté jaune, un demi-point côté gris (total arrondi vers le bas), par ouvrier sur un site de construction.",
+		"Tuile bonus des légionnaires : 2 points côté jaune, 1 côté gris, par légionnaire dans une province.",
+		"Tuile bonus des tuiles bonus : 3 points côté jaune, 2 côté gris, par tuile bonus que vous avez côté jaune.",
+		"Évaluez le dernier trimestre (demandes du peuple et sénat) avant de relever la piste de score."
+	]
+}

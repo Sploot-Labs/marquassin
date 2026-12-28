@@ -16,6 +16,7 @@ test('chaque jeu a les dimensions de sa boîte et leur source', () => {
 	}
 });
 
+/* Parcourt tout le catalogue : le délai par défaut ne suffit plus sur une machine chargée. */
 test('chaque feuille entre dans sa boîte, et ses copies dans la page', () => {
 	for (const f of jeux) {
 		const [longueur, largeur] = boites[f.id]?.mm ?? [400, 400];
@@ -33,9 +34,17 @@ test('chaque feuille entre dans sa boîte, et ses copies dans la page', () => {
 			for (const l of [...contenu.lignes, ...contenu.fin]) expect(imprimees, `${f.id}, ${l.libelle}`).toContain(l);
 		}
 	}
-});
+}, 30_000);
 
 test('une boîte minuscule ne donne pas de feuille illisible', () => {
 	const f = jeux.find((f) => f.id === 'agricola')!;
 	expect(planifier(contenuDe(f, 20), [45, 45])).toBeNull();
+});
+
+test('un calcul interne compte sans être imprimé', () => {
+	const f = jeux.find((f) => f.id === 'cascadia')!;
+	const libelles = contenuDe(f, 3).lignes.map((l) => l.libelle);
+	expect(f.calculs!.some((c) => c.id.startsWith('interne-'))).toBe(true);
+	expect(libelles).toContain('Bonus des montagnes');
+	expect(libelles.filter((l) => l.startsWith('En tête'))).toEqual([]);
 });

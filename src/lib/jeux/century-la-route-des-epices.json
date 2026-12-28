@@ -1,0 +1,110 @@
+{
+	"format": 1,
+	"id": "century-la-route-des-epices",
+	"version": 1,
+	"nom": "Century : La route des épices",
+	"motsCles": [
+		"century spice road",
+		"spice road",
+		"century golem",
+		"édition golem",
+		"épices",
+		"caravane",
+		"plan b games",
+		"emerson matsuuchi"
+	],
+	"symbole": "epice",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Dernière personne à avoir joué",
+			"valeur": "place",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "cartes",
+			"libelle": "Cartes Points",
+			"aide": "Additionnez les points de vos cartes réclamées",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "or",
+			"libelle": "Pièces d'or",
+			"unite": "une pièce d'or",
+			"aide": "3 points par pièce",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "argent",
+			"libelle": "Pièces d'argent",
+			"unite": "une pièce d'argent",
+			"aide": "1 point par pièce",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "cubes",
+			"libelle": "Cubes rouges, verts et bruns",
+			"unite": "un cube",
+			"aide": "1 point par cube resté dans la caravane. Les jaunes ne valent rien",
+			"type": "compteur",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "place",
+			"libelle": "Place dans l'ordre du tour",
+			"aide": "1 pour qui a commencé la partie, 2 pour la personne suivante, etc. Sert seulement en cas d'égalité",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 5
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-or",
+			"libelle": "Points des pièces d'or",
+			"valeur": {
+				"produit": [
+					3,
+					"or"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"cartes",
+			"points-or",
+			"argent",
+			"cubes"
+		]
+	},
+	"source": {
+		"titre": "Règle du jeu Century : La route des épices, Plan B Games, 2017",
+		"url": "https://cdn.1j1ju.com/medias/cc/91/4c-century-la-route-des-epices-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie numérisée du livret français, hébergée par 1jour-1jeu. Le livret ne donne pas le total le plus élevé des cartes Points : la limite de 200 est volontairement large."
+	},
+	"remarques": [
+		"Dès que quelqu'un réclame sa 5e carte Points (la 6e à 2 ou 3), terminez le tour de table, puis comptez.",
+		"Égalité : parmi les personnes à égalité, celle qui a joué en dernier l'emporte.",
+		"Édition Golem : même décompte. Les pièces de cuivre valent 3 points, celles d'argent 1 point, et chaque cristal qui n'est pas jaune 1 point."
+	]
+}

@@ -1,0 +1,180 @@
+[
+	{
+		"nom": "inventé : A réunit les exemples partiels du livret, piste de score et adversaire inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"offrande": 2,
+					"ressources": 5,
+					"honneur": 1,
+					"enterrees": 4,
+					"cartes": 1,
+					"animaux": 15
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"offrande": 4,
+					"ressources": 7,
+					"honneur": 2,
+					"enterrees": 3,
+					"cartes": 7,
+					"animaux": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 68,
+			"B": 65
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes, tous les encarts et les paliers",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"offrande": 1,
+					"ressources": 6,
+					"honneur": 1,
+					"enterrees": 7,
+					"cartes": 10,
+					"animaux": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 48,
+					"offrande": 3,
+					"ressources": 8,
+					"honneur": 2,
+					"enterrees": 7,
+					"cartes": 8,
+					"animaux": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 41,
+					"offrande": 4,
+					"ressources": 3,
+					"honneur": 3,
+					"enterrees": 6,
+					"cartes": 6,
+					"animaux": 10
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 30,
+					"offrande": 2,
+					"ressources": 1,
+					"honneur": 3,
+					"enterrees": 3,
+					"cartes": 9,
+					"animaux": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 73,
+			"C": 60,
+			"D": 44
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : marqueurs jamais avancés, aucun point pour les ressources ni pour les cartes Enterrées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"offrande": 0,
+					"ressources": 9,
+					"honneur": 0,
+					"enterrees": 8,
+					"cartes": 6,
+					"animaux": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 38,
+					"offrande": 3,
+					"ressources": 2,
+					"honneur": 1,
+					"enterrees": 1,
+					"cartes": 7,
+					"animaux": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 37,
+					"offrande": 1,
+					"ressources": 0,
+					"honneur": 2,
+					"enterrees": 0,
+					"cartes": 8,
+					"animaux": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 51,
+			"C": 49
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'Ordre des Tours",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"offrande": 2,
+					"ressources": 4,
+					"honneur": 1,
+					"enterrees": 6,
+					"cartes": 5,
+					"animaux": 3,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 42,
+					"offrande": 2,
+					"ressources": 5,
+					"honneur": 2,
+					"enterrees": 4,
+					"cartes": 6,
+					"animaux": 4,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,297 @@
+{
+	"format": 1,
+	"id": "everdell-silverfrost",
+	"version": 1,
+	"nom": "Everdell Silverfrost",
+	"motsCles": [
+		"silverfrost",
+		"everdell",
+		"édition essentielle",
+		"matagot",
+		"tycoon games",
+		"james wilson",
+		"clarissa wilson",
+		"neige",
+		"hiver",
+		"créatures",
+		"constructions",
+		"ouvriers"
+	],
+	"symbole": "montagne",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Neiges dégagées",
+			"valeur": {
+				"siVide": [
+					"neiges",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Quêtes accomplies",
+			"valeur": {
+				"siVide": [
+					"nb-quetes",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Feux restants",
+			"valeur": {
+				"siVide": [
+					"feux",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Ressources restantes",
+			"valeur": {
+				"siVide": [
+					"ressources",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "base",
+			"libelle": "Valeur de base des cartes",
+			"aide": "Points imprimés sur les cartes de votre ville. Une carte encore sous la neige ne rapporte rien",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": -10,
+			"max": 200
+		},
+		{
+			"id": "prosperite",
+			"libelle": "Bonus de prospérité",
+			"aide": "Points bonus des cartes violettes sans neige, en plus de leur valeur de base",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "quetes",
+			"libelle": "Quêtes accomplies",
+			"aide": "Somme des points de vos quêtes accomplies. Les autres ne comptent pas",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Point",
+			"aide": "Valeur totale de vos jetons",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "voyage",
+			"libelle": "Voyage",
+			"aide": "Points des lieux Voyage où sont vos ouvriers : 2, 4, 6 ou 8 chacun",
+			"section": "Décompte",
+			"type": "nombre",
+			"min": 0,
+			"max": 24,
+			"raccourcis": [
+				2,
+				4,
+				6,
+				8
+			]
+		},
+		{
+			"id": "neiges",
+			"libelle": "Neiges dégagées",
+			"unite": "une neige",
+			"aide": "Jetons Neige gardés près de votre ville. Départage aussi les égalités",
+			"section": "Neige",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "recompense",
+			"libelle": "Tuile Récompense de la partie",
+			"aide": "À remplir par une seule personne, pour toute la table. Case vide : 1 point par neige",
+			"section": "Neige",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "1 par neige, 5 à la majorité"
+				},
+				{
+					"valeur": 1,
+					"libelle": "12 points à la majorité"
+				}
+			]
+		},
+		{
+			"id": "nb-quetes",
+			"libelle": "Nombre de quêtes accomplies",
+			"unite": "une quête",
+			"aide": "Deuxième départage, après les neiges",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "feux",
+			"libelle": "Feux restants",
+			"unite": "un feu",
+			"aide": "Troisième départage",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"unite": "une ressource",
+			"aide": "Quatrième départage : bouleau, mousse, cuivre et gland réunis",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 100
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-cote",
+			"libelle": "Côté de la tuile Récompense",
+			"valeur": {
+				"max": [
+					{
+						"siVide": [
+							"recompense",
+							0
+						]
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "recompense"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-majorite",
+			"libelle": "Majorité des neiges",
+			"valeur": {
+				"si": {
+					"et": [
+						{
+							"compare": [
+								"neiges",
+								">",
+								0
+							]
+						},
+						{
+							"compare": [
+								"neiges",
+								">=",
+								{
+									"autres": {
+										"operation": "max",
+										"valeur": "neiges"
+									}
+								}
+							]
+						}
+					]
+				},
+				"alors": 1,
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-neige",
+			"libelle": "Points de neige",
+			"valeur": {
+				"si": {
+					"compare": [
+						"interne-cote",
+						"=",
+						1
+					]
+				},
+				"alors": {
+					"produit": [
+						"interne-majorite",
+						12
+					]
+				},
+				"sinon": {
+					"somme": [
+						"neiges",
+						{
+							"produit": [
+								"interne-majorite",
+								5
+							]
+						}
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"base",
+			"prosperite",
+			"quetes",
+			"jetons",
+			"voyage",
+			"points-neige"
+		]
+	},
+	"source": {
+		"titre": "Everdell Silverfrost Collector's Edition, Rules of Play, anglais, 24 pages",
+		"url": "https://www.rulespal.com/rulebooks/everdell-silverfrost.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte, récompenses de neige et départages page 16, neige sur les cartes page 15, Voyage page 10, solo page 21. Copie du livret anglais hébergée par un tiers : le livret français n'a pas été trouvé, les termes français restent à vérifier. Les maximums et le minimum de la valeur de base sont choisis par nous."
+	},
+	"remarques": [
+		"Égalité : le plus de neiges dégagées, puis le plus de quêtes accomplies, puis le plus de feux restants, puis le plus de ressources restantes. Ensuite, la victoire est partagée.",
+		"La majorité des neiges se partage : chaque personne à égalité en tête reçoit les points en entier. L'application attend les neiges des autres pour l'attribuer.",
+		"Sans aucune neige dégagée, l'application ne donne pas de majorité.",
+		"En solo, ajoutez Paws comme second participant et laissez vide la tuile Récompense : la règle de Paws est toujours 1 point par neige et 5 à la majorité.",
+		"Bonus de prospérité de Paws : par carte violette, 2, 3, 5 ou 6 points selon la difficulté (de 1 à 4). Dès la difficulté 2, ajoutez 1 point par feu et 1 point par carte face cachée.",
+		"En solo, à égalité de points, Paws gagne : l'application ne tient pas compte de cette exception."
+	]
+}

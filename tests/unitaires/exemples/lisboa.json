@@ -1,0 +1,271 @@
+[
+	{
+		"nom": "livret page 23 : exemples partiels réunis, cases non données mises à 0, totaux calculés par nous",
+		"manches": 1,
+		"saisies": {
+			"Vert": {
+				"0": {
+					"piste": 0,
+					"bateaux": 8,
+					"series": 0,
+					"or": 0,
+					"outils": 5,
+					"livres": 0,
+					"etoffes": 1,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 5,
+					"faveurs": 2
+				}
+			},
+			"Orange": {
+				"0": {
+					"piste": 0,
+					"bateaux": 0,
+					"series": 3,
+					"or": 0,
+					"outils": 2,
+					"livres": 0,
+					"etoffes": 3,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 8,
+					"faveurs": 0
+				}
+			},
+			"Violet": {
+				"0": {
+					"piste": 0,
+					"bateaux": 0,
+					"series": 0,
+					"or": 0,
+					"outils": 0,
+					"livres": 0,
+					"etoffes": 4,
+					"argent": 13,
+					"influence": 4,
+					"decrets": 0,
+					"officiels": 3,
+					"faveurs": 0
+				}
+			},
+			"Jaune": {
+				"0": {
+					"piste": 0,
+					"bateaux": 0,
+					"series": 0,
+					"or": 0,
+					"outils": 0,
+					"livres": 0,
+					"etoffes": 3,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 8,
+					"officiels": 5,
+					"faveurs": 0
+				}
+			}
+		},
+		"totaux": {
+			"Vert": 25,
+			"Orange": 32,
+			"Violet": 12,
+			"Jaune": 19
+		},
+		"gagnants": [
+			"Orange"
+		]
+	},
+	{
+		"nom": "inventé : partie à deux, seules les première et troisième places comptent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"bateaux": 5,
+					"series": 4,
+					"or": 2,
+					"outils": 1,
+					"livres": 0,
+					"etoffes": 3,
+					"argent": 7,
+					"influence": 8,
+					"decrets": 10,
+					"officiels": 6,
+					"faveurs": 1,
+					"clerge": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 72,
+					"bateaux": 3,
+					"series": 2,
+					"or": 2,
+					"outils": 2,
+					"livres": 1,
+					"etoffes": 0,
+					"argent": 4,
+					"influence": 0,
+					"decrets": 6,
+					"officiels": 4,
+					"faveurs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 122,
+			"B": 109
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalités à trois, départagées au nombre de Plans",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"bateaux": 0,
+					"series": 3,
+					"or": 1,
+					"outils": 0,
+					"livres": 2,
+					"etoffes": 0,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 4,
+					"faveurs": 0,
+					"plans": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"bateaux": 0,
+					"series": 3,
+					"or": 1,
+					"outils": 0,
+					"livres": 2,
+					"etoffes": 0,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 4,
+					"faveurs": 0,
+					"plans": 3
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"bateaux": 0,
+					"series": 1,
+					"or": 1,
+					"outils": 0,
+					"livres": 1,
+					"etoffes": 0,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 4,
+					"faveurs": 0,
+					"plans": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 78,
+			"B": 78,
+			"C": 58
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité pour la troisième place, puis entre quatre personnes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"bateaux": 0,
+					"series": 0,
+					"or": 1,
+					"outils": 3,
+					"livres": 0,
+					"etoffes": 0,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 0,
+					"faveurs": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"bateaux": 0,
+					"series": 0,
+					"or": 1,
+					"outils": 2,
+					"livres": 0,
+					"etoffes": 0,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 0,
+					"faveurs": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 10,
+					"bateaux": 0,
+					"series": 0,
+					"or": 1,
+					"outils": 1,
+					"livres": 0,
+					"etoffes": 0,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 0,
+					"faveurs": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 10,
+					"bateaux": 0,
+					"series": 0,
+					"or": 1,
+					"outils": 1,
+					"livres": 0,
+					"etoffes": 0,
+					"argent": 0,
+					"influence": 0,
+					"decrets": 0,
+					"officiels": 0,
+					"faveurs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 17,
+			"B": 15,
+			"C": 12,
+			"D": 12
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

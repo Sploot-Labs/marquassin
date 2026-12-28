@@ -1,0 +1,269 @@
+{
+	"format": 1,
+	"id": "marco-polo-2",
+	"version": 1,
+	"nom": "Marco Polo II",
+	"motsCles": [
+		"marco polo 2",
+		"in the service of the khan",
+		"im auftrag des khan",
+		"au service du khan",
+		"les voyages de marco polo",
+		"hans im glück",
+		"z-man",
+		"tascini",
+		"luciani",
+		"route de la soie",
+		"dés",
+		"chameaux"
+	],
+	"symbole": "boussole",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Chameaux restants",
+			"valeur": "chameaux",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés avant le décompte final, parfois négatifs. Les points des 9e, 10e et 11e comptoirs y sont déjà",
+			"type": "nombre",
+			"min": -100,
+			"max": 500
+		},
+		{
+			"id": "objectif",
+			"libelle": "Sceaux de la carte Objectif",
+			"aide": "Total des points des sceaux de guilde de votre carte que vous avez améliorés, 0 sinon",
+			"section": "Carte Objectif",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "blasons",
+			"libelle": "Blasons différents",
+			"unite": "un blason",
+			"aide": "Un blason présent dans plusieurs de vos villes compte une seule fois",
+			"section": "Blasons",
+			"type": "compteur",
+			"min": 0,
+			"max": 9
+		},
+		{
+			"id": "bonus",
+			"libelle": "Icônes « +1 »",
+			"unite": "une icône « +1 »",
+			"aide": "Une par blason de votre carte Objectif où vous avez un comptoir, plus celles de vos autres bonus et de De Wu",
+			"section": "Blasons",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "marchandises",
+			"libelle": "Marchandises restantes",
+			"unite": "une marchandise",
+			"aide": "Poivre, soie, or et jade : 1 point par lot de 2. Pas les chameaux",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Valeur totale de vos pièces : 1 point par lot de 10",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "contrats",
+			"libelle": "Contrats remplis",
+			"unite": "un contrat",
+			"aide": "8 points pour le plus grand nombre, 4 pour le deuxième, même à égalité. À deux, rien pour le deuxième",
+			"section": "Décompte final",
+			"type": "compteur",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "chameaux",
+			"libelle": "Chameaux restants",
+			"aide": "Le plus grand nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-blasons",
+			"libelle": "Points des blasons",
+			"valeur": {
+				"table": {
+					"valeur": {
+						"min": [
+							13,
+							{
+								"somme": [
+									"blasons",
+									"bonus"
+								]
+							}
+						]
+					},
+					"points": [
+						0,
+						0,
+						1,
+						2,
+						4,
+						6,
+						8,
+						10,
+						13,
+						17,
+						22,
+						28,
+						35,
+						43
+					]
+				}
+			}
+		},
+		{
+			"id": "points-marchandises",
+			"libelle": "Points des marchandises",
+			"valeur": {
+				"quotient": [
+					"marchandises",
+					2
+				]
+			}
+		},
+		{
+			"id": "points-pieces",
+			"libelle": "Points des pièces",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					10
+				]
+			}
+		},
+		{
+			"id": "interne-derriere",
+			"libelle": "Contrats, sauf en tête",
+			"valeur": {
+				"si": {
+					"compare": [
+						"contrats",
+						"<",
+						{
+							"autres": {
+								"operation": "max",
+								"valeur": "contrats"
+							}
+						}
+					]
+				},
+				"alors": "contrats",
+				"sinon": 0
+			}
+		},
+		{
+			"id": "points-contrats",
+			"libelle": "Points des contrats",
+			"valeur": {
+				"si": {
+					"compare": [
+						"contrats",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"contrats",
+							">=",
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "contrats"
+								}
+							}
+						]
+					},
+					"alors": 8,
+					"sinon": {
+						"si": {
+							"et": [
+								{
+									"compare": [
+										{
+											"nombreJoueurs": true
+										},
+										">",
+										2
+									]
+								},
+								{
+									"compare": [
+										"contrats",
+										">=",
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "interne-derriere"
+											}
+										}
+									]
+								}
+							]
+						},
+						"alors": 4,
+						"sinon": 0
+					}
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"objectif",
+			"points-blasons",
+			"points-marchandises",
+			"points-pieces",
+			"points-contrats"
+		]
+	},
+	"source": {
+		"titre": "Règle anglaise Marco Polo II: In the Service of the Khan, Hans im Glück (2019)",
+		"url": "https://www.hans-im-glueck.de/wp-content/uploads/2023/06/Marco-Polo-II-Rulebook_EN.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 15, blasons et cartes Objectif pages 2 et 3 du supplément anglais (site de Studiogiochi). Aucune édition ni règle française trouvée : les termes français sont traduits. Les livrets ne chiffrent aucun décompte complet. L'extension The Caravans n'est pas couverte."
+	},
+	"remarques": [
+		"Les points gagnés pendant la partie sont déjà sur la piste de score : relevez-la avant le décompte final.",
+		"Si l'égalité persiste après les chameaux, la victoire est partagée."
+	]
+}

@@ -1,0 +1,199 @@
+[
+	{
+		"nom": "inventé : partie complète à trois",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tech-1": 4,
+					"tech-2": 4,
+					"tech-3": 2,
+					"tech-4": 5,
+					"automatisation": 4,
+					"systemes": 11,
+					"avant-postes": 3,
+					"suprematie": 1,
+					"evenements": 0,
+					"accomplissements": 4
+				}
+			},
+			"B": {
+				"0": {
+					"tech-1": 3,
+					"tech-2": 5,
+					"tech-3": 1,
+					"tech-4": 0,
+					"automatisation": 6,
+					"systemes": 9,
+					"avant-postes": 2,
+					"suprematie": 2,
+					"evenements": 3,
+					"accomplissements": 3
+				}
+			},
+			"C": {
+				"0": {
+					"tech-1": 2,
+					"tech-2": 3,
+					"tech-3": 1,
+					"tech-4": 0,
+					"automatisation": 3,
+					"systemes": 6,
+					"avant-postes": 4,
+					"suprematie": 0,
+					"evenements": 2,
+					"accomplissements": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 46,
+			"B": 41,
+			"C": 26
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux disques de production restants",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tech-1": 4,
+					"tech-2": 3,
+					"tech-3": 0,
+					"tech-4": 0,
+					"automatisation": 2,
+					"systemes": 8,
+					"avant-postes": 2,
+					"suprematie": 1,
+					"evenements": 0,
+					"accomplissements": 3,
+					"disques": 7,
+					"population": 5,
+					"minerai": 9
+				}
+			},
+			"B": {
+				"0": {
+					"tech-1": 3,
+					"tech-2": 2,
+					"tech-3": 2,
+					"tech-4": 0,
+					"automatisation": 3,
+					"systemes": 5,
+					"avant-postes": 1,
+					"suprematie": 1,
+					"evenements": 0,
+					"accomplissements": 3,
+					"disques": 5,
+					"population": 0,
+					"minerai": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 26
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : disques à égalité, départage aux cubes Population",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tech-1": 1,
+					"tech-2": 0,
+					"tech-3": 0,
+					"tech-4": 0,
+					"automatisation": 0,
+					"systemes": 5,
+					"avant-postes": 0,
+					"suprematie": 0,
+					"evenements": 0,
+					"accomplissements": 0,
+					"disques": 6,
+					"population": 3,
+					"minerai": 0
+				}
+			},
+			"B": {
+				"0": {
+					"tech-1": 4,
+					"tech-2": 1,
+					"tech-3": 0,
+					"tech-4": 0,
+					"automatisation": 0,
+					"systemes": 0,
+					"avant-postes": 0,
+					"suprematie": 0,
+					"evenements": 0,
+					"accomplissements": 0,
+					"disques": 6,
+					"population": 2,
+					"minerai": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : dernier départage aux cristaux de minerai",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tech-1": 1,
+					"tech-2": 0,
+					"tech-3": 0,
+					"tech-4": 0,
+					"automatisation": 0,
+					"systemes": 5,
+					"avant-postes": 0,
+					"suprematie": 0,
+					"evenements": 0,
+					"accomplissements": 0,
+					"disques": 6,
+					"population": 3,
+					"minerai": 1
+				}
+			},
+			"B": {
+				"0": {
+					"tech-1": 4,
+					"tech-2": 1,
+					"tech-3": 0,
+					"tech-4": 0,
+					"automatisation": 0,
+					"systemes": 0,
+					"avant-postes": 0,
+					"suprematie": 0,
+					"evenements": 0,
+					"accomplissements": 0,
+					"disques": 6,
+					"population": 3,
+					"minerai": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 6,
+			"B": 6
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

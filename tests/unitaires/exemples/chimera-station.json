@@ -1,0 +1,118 @@
+[
+	{
+		"nom": "inventé : trois personnes, restes arrondis vers le bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 72,
+					"pieces": 8,
+					"nourriture": 5,
+					"composants": 4,
+					"avantages": 13
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 80,
+					"pieces": 2,
+					"nourriture": 1,
+					"composants": 3,
+					"avantages": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 65,
+					"pieces": 9,
+					"nourriture": 6,
+					"composants": 6,
+					"avantages": 18
+				}
+			}
+		},
+		"totaux": {
+			"A": 97,
+			"B": 91,
+			"C": 101
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : factions de la face B, Eco-Friendlies et Toughies",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 70,
+					"pieces": 7,
+					"nourriture": 8,
+					"composants": 5,
+					"avantages": 8,
+					"plateau": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"pieces": 7,
+					"nourriture": 8,
+					"composants": 5,
+					"avantages": 8,
+					"plateau": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 70,
+					"pieces": 7,
+					"nourriture": 8,
+					"composants": 5,
+					"avantages": 8,
+					"plateau": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 94,
+			"B": 95,
+			"C": 94
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, les composants départagent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"pieces": 3,
+					"nourriture": 2,
+					"composants": 2,
+					"avantages": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 57,
+					"pieces": 0,
+					"nourriture": 0,
+					"composants": 4,
+					"avantages": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 75,
+			"B": 75
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

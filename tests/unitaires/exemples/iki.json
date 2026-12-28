@@ -1,0 +1,141 @@
+[
+	{
+		"nom": "livret page 11 : Anaïs, 100 points. Adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 28,
+					"types": 4,
+					"poissons": 3,
+					"bonus-poissons": 8,
+					"tabac": 8,
+					"batiments": 18,
+					"kobans": 1,
+					"bois": 0,
+					"mons": 5,
+					"pipe": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 35,
+					"types": 5,
+					"poissons": 1,
+					"bonus-poissons": 0,
+					"tabac": 4,
+					"batiments": 22,
+					"kobans": 0,
+					"bois": 1,
+					"mons": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 91
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la lutte contre le feu, poissons au maximum",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"types": 5,
+					"poissons": 4,
+					"bonus-poissons": 16,
+					"tabac": 10,
+					"batiments": 0,
+					"kobans": 0,
+					"bois": 2,
+					"mons": 3,
+					"pompiers": 6
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"types": 3,
+					"poissons": 2,
+					"bonus-poissons": 1,
+					"tabac": 7,
+					"batiments": 12,
+					"kobans": 2,
+					"bois": 0,
+					"mons": 0,
+					"pipe": true,
+					"pompiers": 8
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"types": 0,
+					"poissons": 0,
+					"bonus-poissons": 0,
+					"tabac": 0,
+					"batiments": 0,
+					"kobans": 0,
+					"bois": 0,
+					"mons": 0,
+					"pompiers": 10
+				}
+			}
+		},
+		"totaux": {
+			"A": 108,
+			"B": 108,
+			"C": 0
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même niveau de lutte contre le feu, départage par la pile",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"types": 2,
+					"poissons": 0,
+					"bonus-poissons": 0,
+					"tabac": 0,
+					"batiments": 0,
+					"kobans": 0,
+					"bois": 0,
+					"mons": 8,
+					"pompiers": 7,
+					"pile": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"types": 4,
+					"poissons": 0,
+					"bonus-poissons": 0,
+					"tabac": 0,
+					"batiments": 0,
+					"kobans": 0,
+					"bois": 0,
+					"mons": 0,
+					"pompiers": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 56,
+			"B": 56
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

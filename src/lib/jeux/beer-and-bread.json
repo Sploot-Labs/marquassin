@@ -1,0 +1,140 @@
+{
+	"format": 1,
+	"id": "beer-and-bread",
+	"version": 1,
+	"nom": "D'Orge et de Blé",
+	"motsCles": [
+		"beer & bread",
+		"beer and bread",
+		"bière",
+		"pain",
+		"brasserie",
+		"boulangerie",
+		"village",
+		"scott almes",
+		"michael menzel",
+		"gigamic",
+		"deep print games",
+		"duel"
+	],
+	"symbole": "epi",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 2
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Total de l'autre marchandise",
+			"valeur": {
+				"max": [
+					"total-biere",
+					"total-pain"
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Ne pas avoir le Moulin",
+			"valeur": {
+				"siVide": [
+					"moulin",
+					0
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "biere",
+			"libelle": "Cartes Bière",
+			"aide": "Somme des pièces de vos cartes Bière vendues, y compris celles restées dans votre brasserie. Notez 0 si vous n'en avez aucune",
+			"section": "Bière",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bonus-biere",
+			"libelle": "Améliorations pour la bière",
+			"aide": "Pièces supplémentaires de vos améliorations de fin de partie",
+			"section": "Bière",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "pain",
+			"libelle": "Cartes Pain",
+			"aide": "Somme des pièces de vos cartes Pain vendues, y compris celles restées dans votre boulangerie. Notez 0 si vous n'en avez aucune",
+			"section": "Pain",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bonus-pain",
+			"libelle": "Améliorations pour le pain",
+			"aide": "Pièces supplémentaires de vos améliorations de fin de partie",
+			"section": "Pain",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 50
+		},
+		{
+			"id": "moulin",
+			"libelle": "Moulin",
+			"aide": "Cochez si vous avez le Moulin à la fin. Il ne rapporte rien : en dernier recours, l'égalité profite à l'autre village",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "total-biere",
+			"libelle": "Total de la bière",
+			"valeur": {
+				"somme": [
+					"biere",
+					"bonus-biere"
+				]
+			}
+		},
+		{
+			"id": "total-pain",
+			"libelle": "Total du pain",
+			"valeur": {
+				"somme": [
+					"pain",
+					"bonus-pain"
+				]
+			}
+		}
+	],
+	"score": {
+		"min": [
+			"total-biere",
+			"total-pain"
+		]
+	},
+	"source": {
+		"titre": "D'Orge et de Blé, règle du jeu, Gigamic, livret français",
+		"url": "https://www.play-in.com/pdf/rules_games/dorge_et_de_ble_-_regles_fr.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et exemple page 9, améliorations page 11. Copie du livret hébergée par une boutique, comparée au livret anglais de Deep Print Games. Les plafonds sont choisis larges, le livret n'en donne pas."
+	},
+	"remarques": [
+		"Votre score est le plus bas de vos deux totaux, bière ou pain. Le score le plus élevé l'emporte.",
+		"Une amélioration à 2 pièces va tout entière à la bière ou au pain, au choix. Elle ne se partage pas.",
+		"Égalité : le plus haut total dans l'autre marchandise l'emporte, puis le village qui n'a pas le Moulin."
+	]
+}

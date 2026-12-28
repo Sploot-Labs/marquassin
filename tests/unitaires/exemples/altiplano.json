@@ -1,0 +1,141 @@
+[
+	{
+		"nom": "inventé : décompte complet à trois, avec les missions",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bois-pierre-cacao": 9,
+					"laine-minerai": 7,
+					"etoffe-argent": 5,
+					"verre": 2,
+					"bateaux": 3,
+					"maisons": 2,
+					"bonus-maisons": 6,
+					"commandes": 27,
+					"entrepot": 20,
+					"missions": 0
+				}
+			},
+			"B": {
+				"0": {
+					"bois-pierre-cacao": 4,
+					"laine-minerai": 3,
+					"etoffe-argent": 8,
+					"verre": 0,
+					"bateaux": 1,
+					"maisons": 0,
+					"bonus-maisons": 0,
+					"commandes": 15,
+					"entrepot": 14,
+					"missions": 6
+				}
+			},
+			"C": {
+				"0": {
+					"bois-pierre-cacao": 12,
+					"laine-minerai": 2,
+					"etoffe-argent": 1,
+					"verre": 3,
+					"bateaux": 0,
+					"maisons": 3,
+					"bonus-maisons": 11,
+					"commandes": 0,
+					"entrepot": 9,
+					"missions": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 113,
+			"B": 71,
+			"C": 72
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : sans missions, égalité départagée aux pièces",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bois-pierre-cacao": 10,
+					"laine-minerai": 5,
+					"etoffe-argent": 2,
+					"verre": 1,
+					"bateaux": 0,
+					"maisons": 1,
+					"bonus-maisons": 3,
+					"commandes": 0,
+					"entrepot": 5,
+					"pieces": 3
+				}
+			},
+			"B": {
+				"0": {
+					"bois-pierre-cacao": 9,
+					"laine-minerai": 4,
+					"etoffe-argent": 4,
+					"verre": 0,
+					"bateaux": 2,
+					"maisons": 0,
+					"bonus-maisons": 0,
+					"commandes": 0,
+					"entrepot": 9,
+					"pieces": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 42,
+			"B": 42
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité de points et de pièces, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bois-pierre-cacao": 0,
+					"laine-minerai": 0,
+					"etoffe-argent": 0,
+					"verre": 0,
+					"bateaux": 0,
+					"maisons": 0,
+					"bonus-maisons": 0,
+					"commandes": 15,
+					"entrepot": 0,
+					"pieces": 4
+				}
+			},
+			"B": {
+				"0": {
+					"bois-pierre-cacao": 1,
+					"laine-minerai": 1,
+					"etoffe-argent": 0,
+					"verre": 3,
+					"bateaux": 0,
+					"maisons": 0,
+					"bonus-maisons": 0,
+					"commandes": 0,
+					"entrepot": 0,
+					"pieces": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 15,
+			"B": 15
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

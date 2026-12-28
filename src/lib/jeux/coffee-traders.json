@@ -1,0 +1,330 @@
+{
+	"format": 1,
+	"id": "coffee-traders",
+	"version": 1,
+	"nom": "Coffee Traders",
+	"motsCles": [
+		"café",
+		"cafe",
+		"commerce équitable",
+		"coopérative",
+		"plantation",
+		"spil",
+		"sagel",
+		"super meeple",
+		"capstone games"
+	],
+	"symbole": "feuille",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Pièces restantes",
+			"valeur": "pieces",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "livraisons",
+			"libelle": "Livraisons aux bars à café",
+			"aide": "Somme des points indiqués sous chacun de vos grains de café",
+			"section": "Bars à café et objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "bonus-bars",
+			"libelle": "Majorités des bars à café",
+			"aide": "Par ville : 4 points si vous y avez le plus de grains, 2 points pour la 2e place. Égalité : le grain le plus bas l'emporte",
+			"section": "Bars à café et objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs remplis",
+			"aide": "Somme des points de vos objectifs A, B et C",
+			"section": "Bars à café et objectifs",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "guatemala",
+			"libelle": "Guatemala",
+			"aide": "Valeur Qualité : niveau de chaque plantation. Avec au moins une plantation, hôpital 2, autre bâtiment 1. Rang : 16, 8, puis 4 points (à 4 ou 5). Égalité : partagez, arrondi au supérieur",
+			"section": "Coopératives",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "bresil",
+			"libelle": "Brésil",
+			"aide": "Points de votre rang en Valeur Qualité : 16, 8, puis 4 pour la 3e place à 4 ou 5",
+			"section": "Coopératives",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "indonesie",
+			"libelle": "Indonésie",
+			"aide": "Points de votre rang en Valeur Qualité : 16, 8, puis 4 pour la 3e place à 4 ou 5",
+			"section": "Coopératives",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "colombie",
+			"libelle": "Colombie",
+			"aide": "Points de votre rang en Valeur Qualité : 16, 8, puis 4 pour la 3e place à 4 ou 5",
+			"section": "Coopératives",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "ethiopie",
+			"libelle": "Éthiopie",
+			"aide": "Points de votre rang en Valeur Qualité : 16, 8, puis 4 pour la 3e place à 4 ou 5",
+			"section": "Coopératives",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "arabica-palier",
+			"libelle": "Colonne atteinte sur les 5 rangées",
+			"aide": "Regardez votre rangée la moins avancée. Au moins la 2e colonne partout : 3 points. Au moins la 3e : 7 de plus, soit 10",
+			"section": "Piste Arabica",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Aucune"
+				},
+				{
+					"valeur": 3,
+					"libelle": "2e partout"
+				},
+				{
+					"valeur": 10,
+					"libelle": "3e partout"
+				}
+			]
+		},
+		{
+			"id": "arabica-6",
+			"libelle": "Rangées en 6e colonne",
+			"unite": "une rangée en 6e colonne",
+			"aide": "6 points chacune. Ne comptez pas ici celles qui sont en 7e colonne",
+			"section": "Piste Arabica",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "arabica-7",
+			"libelle": "Rangées en 7e colonne",
+			"unite": "une rangée en 7e colonne",
+			"aide": "10 points chacune : les 6 de la 6e colonne et 4 de plus",
+			"section": "Piste Arabica",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "animaux",
+			"libelle": "Ânes et civettes",
+			"unite": "un âne ou une civette",
+			"aide": "Dans votre réserve Entreprise, 1 point chacun",
+			"section": "Réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		},
+		{
+			"id": "camions",
+			"libelle": "Camions",
+			"unite": "un camion",
+			"aide": "Dans votre réserve Entreprise, 3 points chacun",
+			"section": "Réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 2
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons -3 PV",
+			"unite": "un jeton -3 PV",
+			"aide": "Chacun retire 3 points",
+			"section": "Réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "ouvriers",
+			"libelle": "Ouvriers",
+			"unite": "un ouvrier",
+			"aide": "Dans votre réserve Ouvrier, 1 point chacun",
+			"section": "Réserves",
+			"type": "compteur",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "plantation-b",
+			"libelle": "Plantation de niveau 3 de la rangée B construite",
+			"aide": "4 points si elle a quitté votre plateau Joueur",
+			"section": "Bâtiments, contrats et compteurs",
+			"facultatif": true,
+			"type": "case",
+			"points": 4
+		},
+		{
+			"id": "batiments",
+			"libelle": "Bâtiments construits",
+			"aide": "Somme des points visibles à gauche des emplacements vides de votre plateau",
+			"section": "Bâtiments, contrats et compteurs",
+			"type": "nombre",
+			"min": 0,
+			"max": 31
+		},
+		{
+			"id": "contrats",
+			"libelle": "Contrats complétés",
+			"aide": "Somme des points indiqués en bas des emplacements vides de votre plateau",
+			"section": "Bâtiments, contrats et compteurs",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "compteurs",
+			"libelle": "Piste Compteur",
+			"aide": "Points de l'emplacement le plus haut que vous avez rempli",
+			"section": "Bâtiments, contrats et compteurs",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0
+				},
+				{
+					"valeur": 4
+				},
+				{
+					"valeur": 8
+				},
+				{
+					"valeur": 12
+				},
+				{
+					"valeur": 15
+				},
+				{
+					"valeur": 20
+				},
+				{
+					"valeur": 25
+				}
+			]
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Ne rapportent rien : elles départagent les égalités",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 55
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-arabica",
+			"libelle": "Points de la piste Arabica",
+			"valeur": {
+				"somme": [
+					"arabica-palier",
+					{
+						"produit": [
+							"arabica-6",
+							6
+						]
+					},
+					{
+						"produit": [
+							"arabica-7",
+							10
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-entreprise",
+			"libelle": "Points de la réserve Entreprise",
+			"valeur": {
+				"somme": [
+					"animaux",
+					{
+						"produit": [
+							"camions",
+							3
+						]
+					},
+					{
+						"produit": [
+							"jetons",
+							-3
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"livraisons",
+			"bonus-bars",
+			"objectifs",
+			"guatemala",
+			"bresil",
+			"indonesie",
+			"colombie",
+			"ethiopie",
+			"points-arabica",
+			"points-entreprise",
+			"ouvriers",
+			"plantation-b",
+			"batiments",
+			"contrats",
+			"compteurs"
+		]
+	},
+	"source": {
+		"titre": "Règle Coffee Traders, Super Meeple et Capstone Games, livret français de 2022 (deuxième édition)",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/Coffee_Traders_2022_rulebook_FR_compressed.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Fin de la partie pages 26 et 27. La page 26 parle de 6 rangées sur la piste Arabica, mais la page 16 et le plateau en montrent 5. Les valeurs de la piste Compteur sont lues sur l'image de la page 9."
+	},
+	"remarques": [
+		"Coopératives : à égalité, on additionne les points des places concernées, on partage et on arrondit au supérieur.",
+		"À 3, la 3e place d'une coopérative ne rapporte rien.",
+		"À 2, l'automate André joue aussi : comptez-le dans les classements des bars et des coopératives.",
+		"Égalité : la personne qui a le plus de pièces l'emporte. Si l'égalité persiste, la règle propose de départager à la meilleure tasse de café."
+	]
+}

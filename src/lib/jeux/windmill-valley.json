@@ -1,0 +1,377 @@
+{
+	"format": 1,
+	"id": "windmill-valley",
+	"version": 1,
+	"nom": "Windmill Valley",
+	"motsCles": [
+		"windmill valley",
+		"moulin",
+		"tulipes",
+		"pays-bas",
+		"fleurs",
+		"roues",
+		"dani garcia",
+		"board&dice",
+		"pixie games"
+	],
+	"symbole": "roue",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Tulipes dans vos parcelles",
+			"valeur": {
+				"siVide": [
+					"plantees",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Tulipes dans votre réserve",
+			"valeur": {
+				"siVide": [
+					"reserve",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Moulins sur le plateau principal",
+			"valeur": {
+				"siVide": [
+					"batis",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Votre score sur la piste avant le décompte final, jetons +100 et +200 compris",
+			"section": "Pendant la partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "contrats",
+			"libelle": "Contrats",
+			"aide": "Total de vos Contrats, comptés un par un. Un Contrat déjà marqué en cours de partie compte encore",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "moulins",
+			"libelle": "Groupes de moulins vides",
+			"aide": "Pour chaque groupe vide, par tulipe de sa couleur dans vos parcelles : blanche 1, jaune 1, rouge 2, violette 2, noire 3",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 84
+		},
+		{
+			"id": "rangee1",
+			"libelle": "Première rangée",
+			"aide": "Complète avec 7 tulipes",
+			"section": "Rangées de tulipes, de haut en bas",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Incomplète"
+				},
+				{
+					"valeur": 4,
+					"libelle": "Couleurs mêlées : 4"
+				},
+				{
+					"valeur": 8,
+					"libelle": "Une seule couleur : 8"
+				}
+			]
+		},
+		{
+			"id": "rangee2",
+			"libelle": "Deuxième rangée",
+			"aide": "Complète avec 7 tulipes",
+			"section": "Rangées de tulipes, de haut en bas",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Incomplète"
+				},
+				{
+					"valeur": 5,
+					"libelle": "Couleurs mêlées : 5"
+				},
+				{
+					"valeur": 9,
+					"libelle": "Une seule couleur : 9"
+				}
+			]
+		},
+		{
+			"id": "rangee3",
+			"libelle": "Troisième rangée",
+			"aide": "Complète avec 7 tulipes",
+			"section": "Rangées de tulipes, de haut en bas",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Incomplète"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Couleurs mêlées : 3"
+				},
+				{
+					"valeur": 7,
+					"libelle": "Une seule couleur : 7"
+				}
+			]
+		},
+		{
+			"id": "rangee4",
+			"libelle": "Quatrième rangée",
+			"aide": "Complète avec 7 tulipes",
+			"section": "Rangées de tulipes, de haut en bas",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Incomplète"
+				},
+				{
+					"valeur": 3,
+					"libelle": "Couleurs mêlées : 3"
+				},
+				{
+					"valeur": 6,
+					"libelle": "Une seule couleur : 6"
+				}
+			]
+		},
+		{
+			"id": "colonne1",
+			"libelle": "Première colonne",
+			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"section": "Colonnes de tulipes, de gauche à droite",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Rien"
+				},
+				{
+					"valeur": 1,
+					"libelle": "4 couleurs différentes : 1"
+				},
+				{
+					"valeur": -5,
+					"libelle": "Une couleur en double : -5"
+				}
+			]
+		},
+		{
+			"id": "colonne2",
+			"libelle": "Deuxième colonne",
+			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"section": "Colonnes de tulipes, de gauche à droite",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Rien"
+				},
+				{
+					"valeur": 2,
+					"libelle": "4 couleurs différentes : 2"
+				},
+				{
+					"valeur": -5,
+					"libelle": "Une couleur en double : -5"
+				}
+			]
+		},
+		{
+			"id": "colonne3",
+			"libelle": "Troisième colonne",
+			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"section": "Colonnes de tulipes, de gauche à droite",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Rien"
+				},
+				{
+					"valeur": 3,
+					"libelle": "4 couleurs différentes : 3"
+				},
+				{
+					"valeur": -4,
+					"libelle": "Une couleur en double : -4"
+				}
+			]
+		},
+		{
+			"id": "colonne4",
+			"libelle": "Quatrième colonne",
+			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"section": "Colonnes de tulipes, de gauche à droite",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Rien"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4 couleurs différentes : 4"
+				},
+				{
+					"valeur": -4,
+					"libelle": "Une couleur en double : -4"
+				}
+			]
+		},
+		{
+			"id": "colonne5",
+			"libelle": "Cinquième colonne",
+			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"section": "Colonnes de tulipes, de gauche à droite",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Rien"
+				},
+				{
+					"valeur": 5,
+					"libelle": "4 couleurs différentes : 5"
+				},
+				{
+					"valeur": -3,
+					"libelle": "Une couleur en double : -3"
+				}
+			]
+		},
+		{
+			"id": "colonne6",
+			"libelle": "Sixième colonne",
+			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"section": "Colonnes de tulipes, de gauche à droite",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "Rien"
+				},
+				{
+					"valeur": 6,
+					"libelle": "4 couleurs différentes : 6"
+				},
+				{
+					"valeur": -2,
+					"libelle": "Une couleur en double : -2"
+				}
+			]
+		},
+		{
+			"id": "plantees",
+			"libelle": "Tulipes dans vos parcelles",
+			"aide": "Nombre de tulipes plantées. Ne rapporte rien, sert à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 28
+		},
+		{
+			"id": "reserve",
+			"libelle": "Tulipes dans votre réserve",
+			"aide": "Nombre de tulipes non plantées. Ne rapporte rien, sert à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "batis",
+			"libelle": "Moulins sur le plateau principal",
+			"aide": "Nombre de vos moulins construits. Ne rapporte rien, sert à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 9
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-rangees",
+			"libelle": "Points des rangées",
+			"valeur": {
+				"somme": [
+					"rangee1",
+					"rangee2",
+					"rangee3",
+					"rangee4"
+				]
+			}
+		},
+		{
+			"id": "points-colonnes",
+			"libelle": "Points des colonnes",
+			"valeur": {
+				"somme": [
+					"colonne1",
+					"colonne2",
+					"colonne3",
+					"colonne4",
+					"colonne5",
+					"colonne6"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"contrats",
+			"moulins",
+			"points-rangees",
+			"points-colonnes"
+		]
+	},
+	"source": {
+		"titre": "Règle Windmill Valley, Board&Dice, 2024, livret anglais",
+		"url": "https://www.dropbox.com/scl/fi/g6v316nldifv2lgbay27u/windmill_rulebook.pdf?rlkey=81zrhd6exaruimevgl9gsp4m9&dl=0",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 12. Valeurs des rangées et des colonnes lues sur l'image du plateau Ferme, pages 2 et 5. Livret français de Pixie Games non trouvé : les termes français sont à vérifier. Plafonds de la piste et des Contrats choisis larges."
+	},
+	"remarques": [
+		"La septième colonne ne rapporte et ne coûte rien.",
+		"Un groupe de moulins compte seulement si tous ses moulins ont quitté votre plateau Ferme.",
+		"Égalité : le plus de tulipes dans les parcelles, puis dans la réserve, puis le plus de moulins sur le plateau principal. Ensuite, la victoire est partagée.",
+		"La variante expert supprime le dernier tour supplémentaire, le décompte ne change pas.",
+		"En solo, saisissez votre score comme d'habitude et comparez-le à celui du Jardinier, qui n'est pas calculé ici."
+	]
+}

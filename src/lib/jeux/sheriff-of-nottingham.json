@@ -1,0 +1,1058 @@
+{
+	"format": 1,
+	"id": "sheriff-of-nottingham",
+	"version": 1,
+	"nom": "Sheriff of Nottingham (2e édition)",
+	"motsCles": [
+		"shérif de nottingham",
+		"sheriff de nottingham",
+		"sherif",
+		"robin des bois",
+		"contrebande",
+		"marchands",
+		"bluff",
+		"sérgio halaban",
+		"andré zatz",
+		"cmon",
+		"funforge",
+		"arcane wonders"
+	],
+	"symbole": "couronne",
+	"ambiance": "table",
+	"joueurs": {
+		"min": 3,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Marchandises légales",
+			"valeur": {
+				"somme": [
+					"pommes",
+					"fromage",
+					"pain",
+					"poulets"
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Contrebande",
+			"valeur": {
+				"somme": [
+					"poivre",
+					"hydromel",
+					"soie",
+					"arbaletes"
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "pommes",
+			"libelle": "Pommes",
+			"unite": "une pomme",
+			"aide": "2 points chacune. Une pomme verte royale compte pour 2, une pomme dorée pour 3",
+			"section": "Marchandises légales",
+			"type": "compteur",
+			"min": 0,
+			"max": 58
+		},
+		{
+			"id": "fromage",
+			"libelle": "Fromage",
+			"unite": "un fromage",
+			"aide": "3 points chacun. Un gouda royal compte pour 2, un bleu pour 3",
+			"section": "Marchandises légales",
+			"type": "compteur",
+			"min": 0,
+			"max": 43
+		},
+		{
+			"id": "pain",
+			"libelle": "Pain",
+			"unite": "un pain",
+			"aide": "3 points chacun. Un pain de seigle royal compte pour 2, un pain noir pour 3. À 3 joueurs, mettez 0",
+			"section": "Marchandises légales",
+			"type": "compteur",
+			"min": 0,
+			"max": 43
+		},
+		{
+			"id": "poulets",
+			"libelle": "Poulets",
+			"unite": "un poulet",
+			"aide": "4 points chacun. Un coq royal compte pour 2",
+			"section": "Marchandises légales",
+			"type": "compteur",
+			"min": 0,
+			"max": 28
+		},
+		{
+			"id": "poivre",
+			"libelle": "Poivre",
+			"unite": "un poivre",
+			"aide": "6 points chacun",
+			"section": "Contrebande",
+			"type": "compteur",
+			"min": 0,
+			"max": 22
+		},
+		{
+			"id": "hydromel",
+			"libelle": "Hydromel",
+			"unite": "un hydromel",
+			"aide": "7 points chacun",
+			"section": "Contrebande",
+			"type": "compteur",
+			"min": 0,
+			"max": 21
+		},
+		{
+			"id": "soie",
+			"libelle": "Soie",
+			"unite": "une soie",
+			"aide": "8 points chacune",
+			"section": "Contrebande",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "arbaletes",
+			"libelle": "Arbalètes",
+			"unite": "une arbalète",
+			"aide": "9 points chacune",
+			"section": "Contrebande",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "or",
+			"libelle": "Pièces d'or",
+			"aide": "Valeur totale de vos pièces, sans y ajouter vos marchandises ni vos bonus",
+			"section": "Bourse",
+			"type": "nombre",
+			"min": 0,
+			"max": 1255
+		},
+		{
+			"id": "marche-noir",
+			"libelle": "Marché noir",
+			"aide": "Total des valeurs inscrites sur vos cartes Marché noir, si vous jouez avec cette variante",
+			"section": "Variante",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-legales",
+			"libelle": "Points des marchandises légales",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							2,
+							"pommes"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"fromage"
+						]
+					},
+					{
+						"produit": [
+							3,
+							"pain"
+						]
+					},
+					{
+						"produit": [
+							4,
+							"poulets"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-contrebande",
+			"libelle": "Points de la contrebande",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							6,
+							"poivre"
+						]
+					},
+					{
+						"produit": [
+							7,
+							"hydromel"
+						]
+					},
+					{
+						"produit": [
+							8,
+							"soie"
+						]
+					},
+					{
+						"produit": [
+							9,
+							"arbaletes"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-tete-pommes",
+			"libelle": "Pommes, plus grand nombre",
+			"valeur": {
+				"max": [
+					"pommes",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "pommes"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-nb-tete-pommes",
+			"libelle": "Pommes, personnes en tête",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"pommes",
+								"=",
+								"interne-tete-pommes"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": {
+										"si": {
+											"compare": [
+												"pommes",
+												"=",
+												"interne-tete-pommes"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-second-pommes",
+			"libelle": "Pommes, deuxième nombre",
+			"valeur": {
+				"max": [
+					{
+						"si": {
+							"compare": [
+								"pommes",
+								"<",
+								"interne-tete-pommes"
+							]
+						},
+						"alors": "pommes",
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"si": {
+											"compare": [
+												"pommes",
+												"<",
+												"interne-tete-pommes"
+											]
+										},
+										"alors": "pommes",
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-bonus-pommes",
+			"libelle": "Pommes, bonus de Roi ou de Reine",
+			"valeur": {
+				"si": {
+					"compare": [
+						"pommes",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"pommes",
+							"=",
+							"interne-tete-pommes"
+						]
+					},
+					"alors": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-pommes",
+								"=",
+								1
+							]
+						},
+						"alors": 20,
+						"sinon": {
+							"quotient": [
+								30,
+								"interne-nb-tete-pommes"
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-pommes",
+								">",
+								1
+							]
+						},
+						"alors": 0,
+						"sinon": {
+							"si": {
+								"compare": [
+									"pommes",
+									"=",
+									"interne-second-pommes"
+								]
+							},
+							"alors": {
+								"quotient": [
+									10,
+									{
+										"somme": [
+											{
+												"si": {
+													"compare": [
+														"pommes",
+														"=",
+														"interne-second-pommes"
+													]
+												},
+												"alors": 1,
+												"sinon": 0
+											},
+											{
+												"siVide": [
+													{
+														"autres": {
+															"operation": "somme",
+															"valeur": {
+																"si": {
+																	"compare": [
+																		"pommes",
+																		"=",
+																		"interne-second-pommes"
+																	]
+																},
+																"alors": 1,
+																"sinon": 0
+															}
+														}
+													},
+													0
+												]
+											}
+										]
+									}
+								]
+							},
+							"sinon": 0
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-tete-fromage",
+			"libelle": "Fromage, plus grand nombre",
+			"valeur": {
+				"max": [
+					"fromage",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "fromage"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-nb-tete-fromage",
+			"libelle": "Fromage, personnes en tête",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"fromage",
+								"=",
+								"interne-tete-fromage"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": {
+										"si": {
+											"compare": [
+												"fromage",
+												"=",
+												"interne-tete-fromage"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-second-fromage",
+			"libelle": "Fromage, deuxième nombre",
+			"valeur": {
+				"max": [
+					{
+						"si": {
+							"compare": [
+								"fromage",
+								"<",
+								"interne-tete-fromage"
+							]
+						},
+						"alors": "fromage",
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"si": {
+											"compare": [
+												"fromage",
+												"<",
+												"interne-tete-fromage"
+											]
+										},
+										"alors": "fromage",
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-bonus-fromage",
+			"libelle": "Fromage, bonus de Roi ou de Reine",
+			"valeur": {
+				"si": {
+					"compare": [
+						"fromage",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"fromage",
+							"=",
+							"interne-tete-fromage"
+						]
+					},
+					"alors": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-fromage",
+								"=",
+								1
+							]
+						},
+						"alors": 15,
+						"sinon": {
+							"quotient": [
+								25,
+								"interne-nb-tete-fromage"
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-fromage",
+								">",
+								1
+							]
+						},
+						"alors": 0,
+						"sinon": {
+							"si": {
+								"compare": [
+									"fromage",
+									"=",
+									"interne-second-fromage"
+								]
+							},
+							"alors": {
+								"quotient": [
+									10,
+									{
+										"somme": [
+											{
+												"si": {
+													"compare": [
+														"fromage",
+														"=",
+														"interne-second-fromage"
+													]
+												},
+												"alors": 1,
+												"sinon": 0
+											},
+											{
+												"siVide": [
+													{
+														"autres": {
+															"operation": "somme",
+															"valeur": {
+																"si": {
+																	"compare": [
+																		"fromage",
+																		"=",
+																		"interne-second-fromage"
+																	]
+																},
+																"alors": 1,
+																"sinon": 0
+															}
+														}
+													},
+													0
+												]
+											}
+										]
+									}
+								]
+							},
+							"sinon": 0
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-tete-pain",
+			"libelle": "Pain, plus grand nombre",
+			"valeur": {
+				"max": [
+					"pain",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "pain"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-nb-tete-pain",
+			"libelle": "Pain, personnes en tête",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"pain",
+								"=",
+								"interne-tete-pain"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": {
+										"si": {
+											"compare": [
+												"pain",
+												"=",
+												"interne-tete-pain"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-second-pain",
+			"libelle": "Pain, deuxième nombre",
+			"valeur": {
+				"max": [
+					{
+						"si": {
+							"compare": [
+								"pain",
+								"<",
+								"interne-tete-pain"
+							]
+						},
+						"alors": "pain",
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"si": {
+											"compare": [
+												"pain",
+												"<",
+												"interne-tete-pain"
+											]
+										},
+										"alors": "pain",
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-bonus-pain",
+			"libelle": "Pain, bonus de Roi ou de Reine",
+			"valeur": {
+				"si": {
+					"compare": [
+						"pain",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"pain",
+							"=",
+							"interne-tete-pain"
+						]
+					},
+					"alors": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-pain",
+								"=",
+								1
+							]
+						},
+						"alors": 15,
+						"sinon": {
+							"quotient": [
+								25,
+								"interne-nb-tete-pain"
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-pain",
+								">",
+								1
+							]
+						},
+						"alors": 0,
+						"sinon": {
+							"si": {
+								"compare": [
+									"pain",
+									"=",
+									"interne-second-pain"
+								]
+							},
+							"alors": {
+								"quotient": [
+									10,
+									{
+										"somme": [
+											{
+												"si": {
+													"compare": [
+														"pain",
+														"=",
+														"interne-second-pain"
+													]
+												},
+												"alors": 1,
+												"sinon": 0
+											},
+											{
+												"siVide": [
+													{
+														"autres": {
+															"operation": "somme",
+															"valeur": {
+																"si": {
+																	"compare": [
+																		"pain",
+																		"=",
+																		"interne-second-pain"
+																	]
+																},
+																"alors": 1,
+																"sinon": 0
+															}
+														}
+													},
+													0
+												]
+											}
+										]
+									}
+								]
+							},
+							"sinon": 0
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "interne-tete-poulets",
+			"libelle": "Poulets, plus grand nombre",
+			"valeur": {
+				"max": [
+					"poulets",
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": "poulets"
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-nb-tete-poulets",
+			"libelle": "Poulets, personnes en tête",
+			"valeur": {
+				"somme": [
+					{
+						"si": {
+							"compare": [
+								"poulets",
+								"=",
+								"interne-tete-poulets"
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "somme",
+									"valeur": {
+										"si": {
+											"compare": [
+												"poulets",
+												"=",
+												"interne-tete-poulets"
+											]
+										},
+										"alors": 1,
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-second-poulets",
+			"libelle": "Poulets, deuxième nombre",
+			"valeur": {
+				"max": [
+					{
+						"si": {
+							"compare": [
+								"poulets",
+								"<",
+								"interne-tete-poulets"
+							]
+						},
+						"alors": "poulets",
+						"sinon": 0
+					},
+					{
+						"siVide": [
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"si": {
+											"compare": [
+												"poulets",
+												"<",
+												"interne-tete-poulets"
+											]
+										},
+										"alors": "poulets",
+										"sinon": 0
+									}
+								}
+							},
+							0
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-bonus-poulets",
+			"libelle": "Poulets, bonus de Roi ou de Reine",
+			"valeur": {
+				"si": {
+					"compare": [
+						"poulets",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"si": {
+						"compare": [
+							"poulets",
+							"=",
+							"interne-tete-poulets"
+						]
+					},
+					"alors": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-poulets",
+								"=",
+								1
+							]
+						},
+						"alors": 10,
+						"sinon": {
+							"quotient": [
+								15,
+								"interne-nb-tete-poulets"
+							]
+						}
+					},
+					"sinon": {
+						"si": {
+							"compare": [
+								"interne-nb-tete-poulets",
+								">",
+								1
+							]
+						},
+						"alors": 0,
+						"sinon": {
+							"si": {
+								"compare": [
+									"poulets",
+									"=",
+									"interne-second-poulets"
+								]
+							},
+							"alors": {
+								"quotient": [
+									5,
+									{
+										"somme": [
+											{
+												"si": {
+													"compare": [
+														"poulets",
+														"=",
+														"interne-second-poulets"
+													]
+												},
+												"alors": 1,
+												"sinon": 0
+											},
+											{
+												"siVide": [
+													{
+														"autres": {
+															"operation": "somme",
+															"valeur": {
+																"si": {
+																	"compare": [
+																		"poulets",
+																		"=",
+																		"interne-second-poulets"
+																	]
+																},
+																"alors": 1,
+																"sinon": 0
+															}
+														}
+													},
+													0
+												]
+											}
+										]
+									}
+								]
+							},
+							"sinon": 0
+						}
+					}
+				}
+			}
+		},
+		{
+			"id": "points-bonus",
+			"libelle": "Bonus de Roi et de Reine",
+			"valeur": {
+				"somme": [
+					"interne-bonus-pommes",
+					"interne-bonus-fromage",
+					"interne-bonus-pain",
+					"interne-bonus-poulets"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-legales",
+			"points-contrebande",
+			"points-bonus",
+			"or",
+			"marche-noir"
+		]
+	},
+	"source": {
+		"titre": "Règles du jeu Sheriff of Nottingham, 2e édition, CMON et Funforge, 2020, livret français",
+		"url": "https://cdn.shopify.com/s/files/1/0618/9996/4569/files/SheriffOfTheNottingham-rules.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 11 et 12, marchandises royales page 13, marché noir page 15, valeurs page 16. Copie du livret hébergée par une boutique. La première édition n'a pas été vérifiée."
+	},
+	"remarques": [
+		"Pour chaque marchandise légale, la personne qui en a le plus est Roi, la suivante est Reine : 20 et 10 points pour les pommes, 15 et 10 pour le fromage et pour le pain, 10 et 5 pour les poulets.",
+		"Égalité pour le Roi : les deux bonus sont additionnés puis partagés, arrondis à l'inférieur, et personne n'est Reine. Égalité pour la Reine : son bonus est partagé, arrondi à l'inférieur.",
+		"Sans aucune marchandise d'un type, l'application ne donne pas de bonus : le livret ne traite pas ce cas.",
+		"Les bonus ne sont définitifs qu'une fois les marchandises comptées pour tout le monde.",
+		"Marchandises royales (variante) : ajoutez chaque carte aux marchandises légales du même type, pour 2 ou 3 selon le dessin. Leur valeur en points est alors déjà comptée.",
+		"Les cartes restées en main ne valent rien.",
+		"Égalité au total : le plus de marchandises légales l'emporte, puis le plus de contrebande, puis la victoire est partagée."
+	]
+}

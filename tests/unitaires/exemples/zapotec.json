@@ -1,0 +1,168 @@
+[
+	{
+		"nom": "livret page 16, bonus des pyramides terminées seulement (A Orange, B Bleu, C Violet) ; le reste, non chiffré, est à 0",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"sacrifices": 0,
+					"rituels": 0,
+					"maisons": 0,
+					"etages": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 0,
+					"sacrifices": 0,
+					"rituels": 0,
+					"maisons": 0,
+					"etages": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0,
+					"sacrifices": 0,
+					"rituels": 0,
+					"maisons": 0,
+					"etages": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 10,
+			"B": 5,
+			"C": 10
+		},
+		"gagnants": [
+			"A",
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : partie complète à quatre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 62,
+					"sacrifices": 1,
+					"rituels": 24,
+					"maisons": 17,
+					"etages": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"sacrifices": 2,
+					"rituels": 18,
+					"maisons": 12,
+					"etages": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 55,
+					"sacrifices": 3,
+					"rituels": 30,
+					"maisons": 9,
+					"etages": 3
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 48,
+					"sacrifices": 4,
+					"rituels": 12,
+					"maisons": 20,
+					"etages": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 132,
+			"B": 116,
+			"C": 112,
+			"D": 110
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la piste de Sacrifices",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 60,
+					"sacrifices": 2,
+					"rituels": 12,
+					"maisons": 8,
+					"etages": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 64,
+					"sacrifices": 1,
+					"rituels": 6,
+					"maisons": 7,
+					"etages": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 91,
+			"B": 91
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans avancée aux Sacrifices, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"sacrifices": 0,
+					"rituels": 6,
+					"maisons": 4,
+					"etages": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 45,
+					"sacrifices": 0,
+					"rituels": 6,
+					"maisons": 4,
+					"etages": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"sacrifices": 1,
+					"rituels": 0,
+					"maisons": 2,
+					"etages": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 60,
+			"C": 51
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

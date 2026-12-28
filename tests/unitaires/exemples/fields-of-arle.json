@@ -1,0 +1,215 @@
+[
+	{
+		"nom": "livret : animaux seuls, 13 et 4 points (les autres lignes à 0 sont ajoutées)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"etoffes": 0,
+					"vetements": 0,
+					"poutres": 0,
+					"equipement": 0,
+					"vehicule": 0,
+					"voyage": 0,
+					"outils": 0,
+					"cases-7": 0,
+					"cases-11": 0,
+					"case-15": 0,
+					"depot": 1,
+					"domaine": 0,
+					"tourbieres": 0,
+					"assechees": 0,
+					"vasieres": 0,
+					"moutons": 6,
+					"vaches": 4,
+					"chevaux": 5,
+					"penuries": 0
+				}
+			},
+			"B": {
+				"0": {
+					"etoffes": 0,
+					"vetements": 0,
+					"poutres": 0,
+					"equipement": 0,
+					"vehicule": 0,
+					"voyage": 0,
+					"outils": 0,
+					"cases-7": 0,
+					"cases-11": 0,
+					"case-15": 0,
+					"depot": 1,
+					"domaine": 0,
+					"tourbieres": 0,
+					"assechees": 0,
+					"vasieres": 0,
+					"moutons": 0,
+					"vaches": 4,
+					"chevaux": 5,
+					"penuries": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 13,
+			"B": 4
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : toutes les lignes, demi-point et dépôt, avec les 3 animaux de chaque espèce du livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"etoffes": 5,
+					"vetements": 4,
+					"poutres": 3,
+					"equipement": 9,
+					"vehicule": 0,
+					"voyage": 7,
+					"outils": 12,
+					"cases-7": 2,
+					"cases-11": 1,
+					"case-15": 1,
+					"depot": 2,
+					"domaine": 47,
+					"tourbieres": 0,
+					"assechees": 1,
+					"vasieres": 0,
+					"moutons": 3,
+					"vaches": 3,
+					"chevaux": 3,
+					"penuries": 0
+				}
+			},
+			"B": {
+				"0": {
+					"etoffes": 2,
+					"vetements": 1,
+					"poutres": 1,
+					"equipement": 4,
+					"vehicule": -3,
+					"voyage": 3,
+					"outils": 5,
+					"cases-7": 1,
+					"cases-11": 0,
+					"case-15": 0,
+					"depot": 1,
+					"domaine": 20,
+					"tourbieres": 2,
+					"assechees": 1,
+					"vasieres": 3,
+					"moutons": 2,
+					"vaches": 0,
+					"chevaux": 6,
+					"penuries": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 111.5,
+			"B": 20.5
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par le dixième semestre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"etoffes": 0,
+					"vetements": 0,
+					"poutres": 0,
+					"equipement": 0,
+					"vehicule": 0,
+					"voyage": 0,
+					"outils": 0,
+					"cases-7": 0,
+					"cases-11": 0,
+					"case-15": 0,
+					"depot": 1,
+					"domaine": 20,
+					"tourbieres": 0,
+					"assechees": 0,
+					"vasieres": 0,
+					"moutons": 0,
+					"vaches": 0,
+					"chevaux": 0,
+					"penuries": 0,
+					"premier": true
+				}
+			},
+			"B": {
+				"0": {
+					"etoffes": 0,
+					"vetements": 0,
+					"poutres": 0,
+					"equipement": 0,
+					"vehicule": -3,
+					"voyage": 0,
+					"outils": 0,
+					"cases-7": 0,
+					"cases-11": 0,
+					"case-15": 0,
+					"depot": 1,
+					"domaine": 23,
+					"tourbieres": 0,
+					"assechees": 0,
+					"vasieres": 0,
+					"moutons": 0,
+					"vaches": 0,
+					"chevaux": 0,
+					"penuries": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : partie solo, score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"etoffes": 0,
+					"vetements": 0,
+					"poutres": 0,
+					"equipement": 0,
+					"vehicule": -3,
+					"voyage": 0,
+					"outils": 0,
+					"cases-7": 0,
+					"cases-11": 0,
+					"case-15": 0,
+					"depot": 1,
+					"domaine": 0,
+					"tourbieres": 3,
+					"assechees": 0,
+					"vasieres": 3,
+					"moutons": 0,
+					"vaches": 0,
+					"chevaux": 0,
+					"penuries": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -18
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

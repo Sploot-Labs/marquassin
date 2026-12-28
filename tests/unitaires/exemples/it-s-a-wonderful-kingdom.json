@@ -1,0 +1,201 @@
+[
+	{
+		"nom": "exemple du livret, page 7 : Simon, 39 points",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 11,
+					"combos": 36,
+					"calamites": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 39
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cartes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 24,
+					"cartes": 14,
+					"soldats": 1,
+					"calamites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 15,
+					"combos": 25,
+					"cartes": 12,
+					"soldats": 5,
+					"calamites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : même nombre de cartes, départage aux Soldats",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 24,
+					"cartes": 12,
+					"soldats": 1,
+					"calamites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 15,
+					"combos": 25,
+					"cartes": 12,
+					"soldats": 5,
+					"calamites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité complète, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 24,
+					"cartes": 12,
+					"soldats": 3,
+					"calamites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 15,
+					"combos": 25,
+					"cartes": 12,
+					"soldats": 3,
+					"calamites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 40
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : module Quête, une seule quête finie passe devant le total",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 40,
+					"quete": 0,
+					"calamites": 0
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 10,
+					"combos": 20,
+					"quete": 1,
+					"calamites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 30
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : module Quête, deux quêtes finies, le total décide",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 20,
+					"combos": 40,
+					"quete": 1,
+					"calamites": 0
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 10,
+					"combos": 20,
+					"quete": 1,
+					"calamites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : module Menace, un Géant de Givre et une Vermine non vaincus, total négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"bruts": 4,
+					"combos": 0,
+					"calamites": 0,
+					"menaces": 7
+				}
+			},
+			"B": {
+				"0": {
+					"bruts": 10,
+					"combos": 6,
+					"calamites": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -3,
+			"B": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

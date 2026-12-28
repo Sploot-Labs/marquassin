@@ -1,0 +1,289 @@
+{
+	"format": 1,
+	"id": "on-mars",
+	"version": 1,
+	"nom": "On Mars",
+	"motsCles": [
+		"mars",
+		"a mars",
+		"lacerda",
+		"eagle-gryphon",
+		"colonie",
+		"colonisation",
+		"espace",
+		"planète rouge"
+	],
+	"symbole": "planete",
+	"ambiance": "galaxie",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Cristaux",
+			"valeur": "cristaux",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Bâtiments Avancés construits",
+			"valeur": {
+				"somme": [
+					"plans-1",
+					"plans-3"
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cubes dans la zone Progrès",
+			"valeur": "progres",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points marqués pendant la partie",
+			"aide": "Relevés sur la piste avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "progres",
+			"libelle": "Cubes dans la zone Progrès",
+			"unite": "un cube",
+			"aide": "1, 2, 4, 7 ou 11 points pour 1 à 5 cubes",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "vaisseaux",
+			"libelle": "Vaisseaux dans votre Hangar",
+			"unite": "un vaisseau",
+			"aide": "3 points chacun. Ceux du Dépôt ne comptent pas",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "colons",
+			"libelle": "Nombre à côté du Colon le plus haut",
+			"aide": "Ramenez d'abord vos Colons dans vos Quartiers d'habitation, de bas en haut. 0 sans Colon",
+			"section": "Fin de partie",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 0,
+					"libelle": "0"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3"
+				},
+				{
+					"valeur": 6,
+					"libelle": "6"
+				},
+				{
+					"valeur": 10,
+					"libelle": "10"
+				},
+				{
+					"valeur": 15,
+					"libelle": "15"
+				},
+				{
+					"valeur": 21,
+					"libelle": "21"
+				}
+			]
+		},
+		{
+			"id": "technologies",
+			"libelle": "Points des tuiles Technologie",
+			"aide": "Total de vos tuiles : 1, 2, 3, 4, 5 ou 9 points chacune, selon la colonne",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "plans-1",
+			"libelle": "Plans de niveau 1 construits",
+			"unite": "un plan",
+			"aide": "3 points chacun",
+			"section": "Bâtiments Avancés",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "plans-3",
+			"libelle": "Plans de niveau 3 construits",
+			"unite": "un plan",
+			"aide": "5 points chacun",
+			"section": "Bâtiments Avancés",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "rates-1",
+			"libelle": "Plans de niveau 1 non construits",
+			"unite": "un plan",
+			"aide": "3 points perdus chacun",
+			"section": "Bâtiments Avancés",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "rates-3",
+			"libelle": "Plans de niveau 3 non construits",
+			"unite": "un plan",
+			"aide": "5 points perdus chacun",
+			"section": "Bâtiments Avancés",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "scientifiques",
+			"libelle": "Bâtiments Avancés de vos Scientifiques",
+			"unite": "un bâtiment",
+			"aide": "3 points par Bâtiment Avancé du type montré en fin de partie sur chaque carte, à qui qu'il soit. 0 sans Scientifique",
+			"section": "Scientifiques et contrats",
+			"type": "compteur",
+			"min": 0,
+			"max": 32
+		},
+		{
+			"id": "contrats",
+			"libelle": "Points des Contrats terriens",
+			"aide": "Contrat rempli : 9 ou 12 points. Manqué : 4 ou 6 points perdus. Le total peut être négatif",
+			"section": "Scientifiques et contrats",
+			"type": "nombre",
+			"min": -72,
+			"max": 144
+		},
+		{
+			"id": "cristaux",
+			"libelle": "Cristaux restants",
+			"aide": "Le plus grand nombre l'emporte",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-progres",
+			"libelle": "Points de la zone Progrès",
+			"valeur": {
+				"table": {
+					"valeur": "progres",
+					"points": [
+						0,
+						1,
+						2,
+						4,
+						7,
+						11
+					]
+				}
+			}
+		},
+		{
+			"id": "points-vaisseaux",
+			"libelle": "Points des Vaisseaux",
+			"valeur": {
+				"produit": [
+					3,
+					"vaisseaux"
+				]
+			}
+		},
+		{
+			"id": "points-batiments",
+			"libelle": "Points des Bâtiments Avancés",
+			"valeur": {
+				"difference": [
+					{
+						"somme": [
+							{
+								"produit": [
+									3,
+									"plans-1"
+								]
+							},
+							{
+								"produit": [
+									5,
+									"plans-3"
+								]
+							}
+						]
+					},
+					{
+						"somme": [
+							{
+								"produit": [
+									3,
+									"rates-1"
+								]
+							},
+							{
+								"produit": [
+									5,
+									"rates-3"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-scientifiques",
+			"libelle": "Points des Scientifiques",
+			"valeur": {
+				"produit": [
+					3,
+					"scientifiques"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-progres",
+			"points-vaisseaux",
+			"colons",
+			"technologies",
+			"points-batiments",
+			"points-scientifiques",
+			"contrats"
+		]
+	},
+	"source": {
+		"titre": "On Mars, livret de règles en français, Eagle-Gryphon Games, jeu de base",
+		"url": "https://drive.google.com/file/d/1ALB9L5hiG0syjn1OnXvfuDKkpmDMiMaW/view",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 21, complété par les pages 3 et 7 du livret de référence français. Le livret chiffre cinq catégories séparément, sans total. Les valeurs des Colons et des colonnes de Technologie sont lues sur les illustrations. Le mode solo et l'extension Alien Invasion ne sont pas couverts."
+	},
+	"remarques": [
+		"Vous pouvez encore placer des Ressources et des Cristaux sur vos Contrats terriens au moment du décompte.",
+		"Si l'égalité persiste après les Cristaux, les Bâtiments Avancés et les cubes Progrès, la victoire est partagée."
+	]
+}

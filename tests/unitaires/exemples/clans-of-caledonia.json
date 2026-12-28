@@ -1,0 +1,390 @@
+[
+	{
+		"nom": "exemples du livret, page 7, réunis : 15, 8 et 18 points (A), puis 9 points chacun (A, B) ; le reste est inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"coton": 6,
+					"tabac": 3,
+					"canne": 2,
+					"contrats": 5
+				}
+			},
+			"B": {
+				"0": {
+					"coton": 0,
+					"tabac": 0,
+					"canne": 2,
+					"contrats": 5
+				}
+			},
+			"C": {
+				"0": {
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 17,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : quatre joueurs, deuxièmes à égalité partout, une enchère",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gloire": 30,
+					"base": 3,
+					"transformes": 2,
+					"argent": 47,
+					"houblon": 4,
+					"coton": 5,
+					"tabac": 0,
+					"canne": 2,
+					"contrats": 7,
+					"villages": 9
+				}
+			},
+			"B": {
+				"0": {
+					"gloire": 25,
+					"base": 1,
+					"transformes": 4,
+					"argent": 38,
+					"houblon": 2,
+					"coton": 1,
+					"tabac": 4,
+					"canne": 0,
+					"contrats": 6,
+					"villages": 7
+				}
+			},
+			"C": {
+				"0": {
+					"gloire": 28,
+					"base": 0,
+					"transformes": 1,
+					"argent": 12,
+					"houblon": 6,
+					"coton": 0,
+					"tabac": 3,
+					"canne": 3,
+					"contrats": 6,
+					"villages": 7
+				}
+			},
+			"D": {
+				"0": {
+					"gloire": 20,
+					"base": 5,
+					"transformes": 0,
+					"argent": 9,
+					"houblon": 1,
+					"coton": 2,
+					"tabac": 0,
+					"canne": 1,
+					"contrats": 4,
+					"villages": 3,
+					"enchere": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 70,
+			"C": 76,
+			"D": 32
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : deux joueurs, tout à égalité (coton le plus rare, puis tabac), victoire départagée à l'argent restant",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gloire": 20,
+					"base": 2,
+					"transformes": 1,
+					"argent": 34,
+					"houblon": 0,
+					"coton": 1,
+					"tabac": 1,
+					"canne": 1,
+					"contrats": 5,
+					"villages": 8
+				}
+			},
+			"B": {
+				"0": {
+					"gloire": 20,
+					"base": 2,
+					"transformes": 1,
+					"argent": 37,
+					"houblon": 0,
+					"coton": 1,
+					"tabac": 1,
+					"canne": 1,
+					"contrats": 5,
+					"villages": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 49
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : deux joueurs, le deuxième ne marque rien aux classements",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gloire": 10,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 4,
+					"villages": 6
+				}
+			},
+			"B": {
+				"0": {
+					"gloire": 10,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 3,
+					"villages": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois joueurs à égalité partout, 6 points pour les contrats, 12 pour les villages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gloire": 12,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 4,
+					"villages": 6
+				}
+			},
+			"B": {
+				"0": {
+					"gloire": 11,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 4,
+					"villages": 6
+				}
+			},
+			"C": {
+				"0": {
+					"gloire": 10,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 4,
+					"villages": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 29,
+			"C": 28
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : trois premiers à égalité aux contrats, 6 points chacun, quatre aux villages, 9 chacun",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gloire": 10,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 5,
+					"villages": 6
+				}
+			},
+			"B": {
+				"0": {
+					"gloire": 11,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 5,
+					"villages": 6
+				}
+			},
+			"C": {
+				"0": {
+					"gloire": 12,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 5,
+					"villages": 6
+				}
+			},
+			"D": {
+				"0": {
+					"gloire": 13,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 0,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 2,
+					"villages": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 25,
+			"B": 26,
+			"C": 27,
+			"D": 22
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "exemple inventé : partie en solitaire, 6 contrats et 12 villages",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gloire": 40,
+					"base": 4,
+					"transformes": 3,
+					"argent": 56,
+					"houblon": 5,
+					"coton": 6,
+					"tabac": 2,
+					"canne": 4,
+					"contrats": 6,
+					"villages": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 124
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : variante des marchandises importées fixes, 4 points chacune",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"gloire": 10,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 3,
+					"tabac": 1,
+					"canne": 2,
+					"contrats": 3,
+					"villages": 6,
+					"fixes": true
+				}
+			},
+			"B": {
+				"0": {
+					"gloire": 12,
+					"base": 0,
+					"transformes": 0,
+					"argent": 0,
+					"houblon": 0,
+					"coton": 5,
+					"tabac": 0,
+					"canne": 0,
+					"contrats": 2,
+					"villages": 4,
+					"fixes": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 54,
+			"B": 32
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

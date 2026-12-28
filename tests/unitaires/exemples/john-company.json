@@ -1,0 +1,149 @@
+[
+	{
+		"nom": "inventé : la Compagnie survit, une part vaut 1",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 9,
+					"prix": 4,
+					"parts": 3,
+					"ateliers": 2,
+					"valeur": 1,
+					"derniere": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 12,
+					"prix": 2,
+					"parts": 1,
+					"ateliers": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 7,
+					"parts": 5,
+					"ateliers": 1,
+					"derniere": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 19,
+			"B": 15,
+			"C": 14
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : faillite, une part coûte 2 points et les ateliers rapportent",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 8,
+					"prix": 3,
+					"parts": 4,
+					"ateliers": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 5,
+					"parts": 0,
+					"ateliers": 4,
+					"valeur": -2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 1,
+					"parts": 3,
+					"ateliers": 0,
+					"derniere": -1
+				}
+			}
+		},
+		"totaux": {
+			"A": 4,
+			"B": 9,
+			"C": -6
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité aux points et aux fenêtres, départagée par l'ordre du Premier ministre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"parts": 2,
+					"valeur": 1,
+					"fenetres": 3,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 11,
+					"parts": 1,
+					"fenetres": 3,
+					"ordre": 1
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 12,
+					"parts": 0,
+					"fenetres": 1,
+					"ordre": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12,
+			"C": 12
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : Compagnie dérégulée, firmes et part à 3",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 6,
+					"firmes": 5,
+					"prix": 2,
+					"parts": 1,
+					"valeur": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 9,
+					"firmes": -2,
+					"prix": 2,
+					"parts": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 15
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -191,11 +191,42 @@ test("l'installation se propose après une première partie terminée", async ({
 	await expect(page.locator('.installer')).toBeVisible();
 });
 
+/** Le réglage s'enregistre en arrière-plan : recharger avant couperait l'écriture. */
+const ecranEnregistre = (page: Page) =>
+	page.evaluate(
+		() =>
+			new Promise<unknown>((ok, ko) => {
+				const d = indexedDB.open('ardoise');
+				d.onerror = () => ko(d.error);
+				d.onsuccess = () => {
+					const l = d.result.transaction('reglage').objectStore('reglage').get('ecranAllume');
+					l.onerror = () => ko(l.error);
+					l.onsuccess = () => {
+						d.result.close();
+						ok(l.result);
+					};
+				};
+			})
+	);
+
+test('un réglage touché avant le démarrage du code ne se perd pas', async ({ page }) => {
+	await page.route(/\.js(\?|$)/, async (r) => {
+		await new Promise((f) => setTimeout(f, 800));
+		await r.continue();
+	});
+	await page.goto('reglages/', { waitUntil: 'commit' });
+	const case_ = page.getByRole('checkbox', { name: /Garder l'écran allumé/ });
+	await case_.uncheck();
+	await expect.poll(() => ecranEnregistre(page)).toBe(false);
+	await expect(case_).not.toBeChecked();
+});
+
 test("l'écran reste allumé par défaut, et le refus se garde", async ({ page }) => {
 	await page.goto('reglages/');
 	const case_ = page.getByRole('checkbox', { name: /Garder l'écran allumé/ });
 	await expect(case_).toBeChecked();
 	await case_.uncheck();
+	await expect.poll(() => ecranEnregistre(page)).toBe(false);
 	await page.reload();
 	await expect(page.getByRole('heading', { name: 'Réglages' })).toBeVisible();
 	await expect(case_).not.toBeChecked();

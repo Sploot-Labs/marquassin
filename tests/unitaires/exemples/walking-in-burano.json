@@ -1,0 +1,175 @@
+[
+	{
+		"nom": "livret page 16 : Maisherly, 64 points ; l'adversaire est inventé",
+		"manches": 1,
+		"saisies": {
+			"Maisherly": {
+				"0": {
+					"maison-1": 11,
+					"maison-2": 9,
+					"maison-3": 12,
+					"maison-4": 9,
+					"maison-5": 10,
+					"boutiques": 5,
+					"jetons": 4,
+					"fenetres": 4
+				}
+			},
+			"Adversaire inventé": {
+				"0": {
+					"maison-1": 8,
+					"maison-2": 10,
+					"maison-3": 9,
+					"maison-4": 7,
+					"maison-5": 6,
+					"boutiques": 3,
+					"jetons": 2,
+					"fenetres": 2
+				}
+			}
+		},
+		"totaux": {
+			"Maisherly": 64,
+			"Adversaire inventé": 49
+		},
+		"gagnants": [
+			"Maisherly"
+		]
+	},
+	{
+		"nom": "inventé : quatre personnes, deux à égalité au plus grand nombre de fenêtres fermées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"maison-1": 10,
+					"maison-2": 12,
+					"maison-3": 8,
+					"maison-4": 9,
+					"maison-5": 11,
+					"boutiques": 4,
+					"jetons": 2,
+					"fenetres": 5,
+					"pieces": 3,
+					"chats": 4
+				}
+			},
+			"B": {
+				"0": {
+					"maison-1": 12,
+					"maison-2": 9,
+					"maison-3": 9,
+					"maison-4": 10,
+					"maison-5": 10,
+					"boutiques": 2,
+					"jetons": 3,
+					"fenetres": 6,
+					"pieces": 3,
+					"chats": 6
+				}
+			},
+			"C": {
+				"0": {
+					"maison-1": 14,
+					"maison-2": 10,
+					"maison-3": 8,
+					"maison-4": 9,
+					"maison-5": 0,
+					"boutiques": 5,
+					"jetons": 3,
+					"fenetres": 6,
+					"pieces": 6,
+					"chats": 2
+				}
+			},
+			"D": {
+				"0": {
+					"maison-1": 10,
+					"maison-2": 10,
+					"maison-3": 10,
+					"maison-4": 10,
+					"maison-5": 9,
+					"boutiques": 0,
+					"jetons": 2,
+					"fenetres": 0,
+					"pieces": 2,
+					"chats": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 60,
+			"B": 55,
+			"C": 49,
+			"D": 55
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 55 points et 3 pièces, départagée aux chats",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"maison-1": 10,
+					"maison-2": 12,
+					"maison-3": 8,
+					"maison-4": 9,
+					"maison-5": 8,
+					"boutiques": 2,
+					"jetons": 2,
+					"fenetres": 1,
+					"pieces": 3,
+					"chats": 4
+				}
+			},
+			"B": {
+				"0": {
+					"maison-1": 12,
+					"maison-2": 9,
+					"maison-3": 9,
+					"maison-4": 10,
+					"maison-5": 10,
+					"boutiques": 2,
+					"jetons": 3,
+					"fenetres": 6,
+					"pieces": 3,
+					"chats": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 55,
+			"B": 55
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : solo, les fenêtres fermées comptent toujours",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"maison-1": 15,
+					"maison-2": 12,
+					"maison-3": 14,
+					"maison-4": 12,
+					"maison-5": 10,
+					"boutiques": 6,
+					"jetons": 3,
+					"fenetres": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 75
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

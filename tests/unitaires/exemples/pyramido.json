@@ -1,0 +1,331 @@
+[
+	{
+		"nom": "livret pages 8 à 12 : Carl marque 24, 23, 29 et 22 (totaux du carnet, zones des autres inventées)",
+		"manches": 4,
+		"saisies": {
+			"Min": {
+				"0": {
+					"zone-jaune": 4,
+					"zone-bleue": 4,
+					"zone-turquoise": 3,
+					"zone-verte": 3,
+					"zone-rouge": 3,
+					"zone-brune": 0
+				},
+				"1": {
+					"zone-jaune": 6,
+					"zone-bleue": 5,
+					"zone-turquoise": 5,
+					"zone-verte": 4,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"2": {
+					"zone-jaune": 8,
+					"zone-bleue": 8,
+					"zone-turquoise": 5,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"3": {
+					"zone-jaune": 7,
+					"zone-bleue": 6,
+					"zone-turquoise": 0,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				}
+			},
+			"Carl": {
+				"0": {
+					"zone-jaune": 4,
+					"zone-bleue": 4,
+					"zone-turquoise": 3,
+					"zone-verte": 4,
+					"zone-rouge": 3,
+					"zone-brune": 3
+				},
+				"1": {
+					"zone-jaune": 4,
+					"zone-bleue": 0,
+					"zone-turquoise": 0,
+					"zone-verte": 6,
+					"zone-rouge": 4,
+					"zone-brune": 5
+				},
+				"2": {
+					"zone-jaune": 6,
+					"zone-bleue": 0,
+					"zone-turquoise": 0,
+					"zone-verte": 7,
+					"zone-rouge": 5,
+					"zone-brune": 6
+				},
+				"3": {
+					"zone-jaune": 7,
+					"zone-bleue": 0,
+					"zone-turquoise": 0,
+					"zone-verte": 8,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				}
+			},
+			"Jo": {
+				"0": {
+					"zone-jaune": 4,
+					"zone-bleue": 4,
+					"zone-turquoise": 4,
+					"zone-verte": 3,
+					"zone-rouge": 3,
+					"zone-brune": 0
+				},
+				"1": {
+					"zone-jaune": 5,
+					"zone-bleue": 5,
+					"zone-turquoise": 4,
+					"zone-verte": 4,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"2": {
+					"zone-jaune": 7,
+					"zone-bleue": 6,
+					"zone-turquoise": 4,
+					"zone-verte": 4,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"3": {
+					"zone-jaune": 6,
+					"zone-bleue": 6,
+					"zone-turquoise": 0,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				}
+			},
+			"Bru": {
+				"0": {
+					"zone-jaune": 5,
+					"zone-bleue": 4,
+					"zone-turquoise": 3,
+					"zone-verte": 3,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"1": {
+					"zone-jaune": 6,
+					"zone-bleue": 5,
+					"zone-turquoise": 4,
+					"zone-verte": 3,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"2": {
+					"zone-jaune": 9,
+					"zone-bleue": 5,
+					"zone-turquoise": 5,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"3": {
+					"zone-jaune": 8,
+					"zone-bleue": 6,
+					"zone-turquoise": 0,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				}
+			}
+		},
+		"totaux": {
+			"Min": 89,
+			"Carl": 98,
+			"Jo": 86,
+			"Bru": 83
+		},
+		"gagnants": [
+			"Carl"
+		]
+	},
+	{
+		"nom": "inventé : égalité à 80, départagée par les cartes de Recouvrement",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"zone-jaune": 4,
+					"zone-bleue": 4,
+					"zone-turquoise": 3,
+					"zone-verte": 3,
+					"zone-rouge": 3,
+					"zone-brune": 0
+				},
+				"1": {
+					"zone-jaune": 5,
+					"zone-bleue": 5,
+					"zone-turquoise": 4,
+					"zone-verte": 4,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"2": {
+					"zone-jaune": 6,
+					"zone-bleue": 6,
+					"zone-turquoise": 4,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"3": {
+					"zone-jaune": 6,
+					"zone-bleue": 6,
+					"zone-turquoise": 0,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"F": {
+					"recouvrements": 3,
+					"meilleur-etage": 22
+				}
+			},
+			"B": {
+				"0": {
+					"zone-jaune": 4,
+					"zone-bleue": 4,
+					"zone-turquoise": 3,
+					"zone-verte": 3,
+					"zone-rouge": 3,
+					"zone-brune": 0
+				},
+				"1": {
+					"zone-jaune": 5,
+					"zone-bleue": 5,
+					"zone-turquoise": 4,
+					"zone-verte": 4,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"2": {
+					"zone-jaune": 6,
+					"zone-bleue": 6,
+					"zone-turquoise": 4,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"3": {
+					"zone-jaune": 9,
+					"zone-bleue": 0,
+					"zone-turquoise": 0,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"F": {
+					"recouvrements": 1,
+					"meilleur-etage": 22
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : même total et mêmes cartes de Recouvrement, le meilleur étage tranche",
+		"manches": 4,
+		"saisies": {
+			"A": {
+				"0": {
+					"zone-jaune": 4,
+					"zone-bleue": 4,
+					"zone-turquoise": 3,
+					"zone-verte": 3,
+					"zone-rouge": 3,
+					"zone-brune": 0
+				},
+				"1": {
+					"zone-jaune": 5,
+					"zone-bleue": 5,
+					"zone-turquoise": 4,
+					"zone-verte": 4,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"2": {
+					"zone-jaune": 6,
+					"zone-bleue": 6,
+					"zone-turquoise": 4,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"3": {
+					"zone-jaune": 9,
+					"zone-bleue": 0,
+					"zone-turquoise": 0,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"F": {
+					"recouvrements": 2,
+					"meilleur-etage": 22
+				}
+			},
+			"B": {
+				"0": {
+					"zone-jaune": 4,
+					"zone-bleue": 4,
+					"zone-turquoise": 3,
+					"zone-verte": 3,
+					"zone-rouge": 3,
+					"zone-brune": 0
+				},
+				"1": {
+					"zone-jaune": 5,
+					"zone-bleue": 5,
+					"zone-turquoise": 4,
+					"zone-verte": 4,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"2": {
+					"zone-jaune": 8,
+					"zone-bleue": 6,
+					"zone-turquoise": 5,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"3": {
+					"zone-jaune": 7,
+					"zone-bleue": 0,
+					"zone-turquoise": 0,
+					"zone-verte": 0,
+					"zone-rouge": 0,
+					"zone-brune": 0
+				},
+				"F": {
+					"recouvrements": 2,
+					"meilleur-etage": 24
+				}
+			}
+		},
+		"totaux": {
+			"A": 80,
+			"B": 80
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,1057 @@
+{
+	"format": 1,
+	"id": "lacrimosa",
+	"version": 1,
+	"nom": "Lacrimosa",
+	"motsCles": [
+		"mozart",
+		"requiem",
+		"iello",
+		"devir",
+		"ascensi",
+		"renalias",
+		"musique",
+		"mécènes",
+		"opus"
+	],
+	"symbole": "plume",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Marqueurs sur le Requiem",
+			"valeur": {
+				"somme": [
+					"kyrie-croche",
+					"kyrie-double",
+					"sequentia-croche",
+					"sequentia-double",
+					"offertorium-croche",
+					"offertorium-double",
+					"sanctus-croche",
+					"sanctus-double",
+					"agnus-croche",
+					"agnus-double"
+				]
+			},
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Cartes Opus",
+			"valeur": "opus",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste Scores",
+			"aide": "Avant le décompte final. Ajoutez 50 si votre blason montre +50, et 100 après un deuxième tour",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "cours",
+			"libelle": "Tuiles Cour royale accomplies",
+			"aide": "Total des points des tuiles réussies. Chaque opus ou marqueur Requiem ne sert qu'à une seule tuile",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "kyrie-croche",
+			"libelle": "Vos croches",
+			"unite": "une croche",
+			"aide": "Vos marqueurs du compositeur à une croche : 3 points chacun s'il est en tête, sinon 1",
+			"section": "Kyrie",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "kyrie-double",
+			"libelle": "Vos doubles croches",
+			"unite": "une double croche",
+			"aide": "Vos marqueurs de l'autre compositeur : 3 points chacun s'il est en tête, sinon 1",
+			"section": "Kyrie",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		},
+		{
+			"id": "kyrie-neutre",
+			"libelle": "Écart des marqueurs neutres",
+			"aide": "Seulement si des neutres sont posés ici : le symbole le plus présent parmi eux, et son avance. Une seule personne suffit",
+			"section": "Kyrie",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1 croche"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2 croches"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 croches"
+				},
+				{
+					"valeur": -1,
+					"libelle": "1 double croche"
+				},
+				{
+					"valeur": -2,
+					"libelle": "2 doubles croches"
+				},
+				{
+					"valeur": -3,
+					"libelle": "3 doubles croches"
+				}
+			]
+		},
+		{
+			"id": "sequentia-croche",
+			"libelle": "Vos croches",
+			"unite": "une croche",
+			"aide": "Vos marqueurs du compositeur à une croche : 4 points chacun s'il est en tête, sinon 2",
+			"section": "Sequentia",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "sequentia-double",
+			"libelle": "Vos doubles croches",
+			"unite": "une double croche",
+			"aide": "Vos marqueurs de l'autre compositeur : 4 points chacun s'il est en tête, sinon 2",
+			"section": "Sequentia",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "sequentia-neutre",
+			"libelle": "Écart des marqueurs neutres",
+			"aide": "Seulement si des neutres sont posés ici : le symbole le plus présent parmi eux, et son avance. Une seule personne suffit",
+			"section": "Sequentia",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1 croche"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2 croches"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 croches"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4 croches"
+				},
+				{
+					"valeur": -1,
+					"libelle": "1 double croche"
+				},
+				{
+					"valeur": -2,
+					"libelle": "2 doubles croches"
+				},
+				{
+					"valeur": -3,
+					"libelle": "3 doubles croches"
+				},
+				{
+					"valeur": -4,
+					"libelle": "4 doubles croches"
+				}
+			]
+		},
+		{
+			"id": "offertorium-croche",
+			"libelle": "Vos croches",
+			"unite": "une croche",
+			"aide": "Vos marqueurs du compositeur à une croche : 3 points chacun s'il est en tête, sinon 1",
+			"section": "Offertorium",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "offertorium-double",
+			"libelle": "Vos doubles croches",
+			"unite": "une double croche",
+			"aide": "Vos marqueurs de l'autre compositeur : 3 points chacun s'il est en tête, sinon 1",
+			"section": "Offertorium",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "offertorium-neutre",
+			"libelle": "Écart des marqueurs neutres",
+			"aide": "Seulement si des neutres sont posés ici : le symbole le plus présent parmi eux, et son avance. Une seule personne suffit",
+			"section": "Offertorium",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1 croche"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2 croches"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 croches"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4 croches"
+				},
+				{
+					"valeur": -1,
+					"libelle": "1 double croche"
+				},
+				{
+					"valeur": -2,
+					"libelle": "2 doubles croches"
+				},
+				{
+					"valeur": -3,
+					"libelle": "3 doubles croches"
+				},
+				{
+					"valeur": -4,
+					"libelle": "4 doubles croches"
+				}
+			]
+		},
+		{
+			"id": "sanctus-croche",
+			"libelle": "Vos croches",
+			"unite": "une croche",
+			"aide": "Vos marqueurs du compositeur à une croche : 6 points chacun s'il est en tête, sinon 3",
+			"section": "Sanctus",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "sanctus-double",
+			"libelle": "Vos doubles croches",
+			"unite": "une double croche",
+			"aide": "Vos marqueurs de l'autre compositeur : 6 points chacun s'il est en tête, sinon 3",
+			"section": "Sanctus",
+			"type": "compteur",
+			"min": 0,
+			"max": 7
+		},
+		{
+			"id": "sanctus-neutre",
+			"libelle": "Écart des marqueurs neutres",
+			"aide": "Seulement si des neutres sont posés ici : le symbole le plus présent parmi eux, et son avance. Une seule personne suffit",
+			"section": "Sanctus",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1 croche"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2 croches"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 croches"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4 croches"
+				},
+				{
+					"valeur": -1,
+					"libelle": "1 double croche"
+				},
+				{
+					"valeur": -2,
+					"libelle": "2 doubles croches"
+				},
+				{
+					"valeur": -3,
+					"libelle": "3 doubles croches"
+				},
+				{
+					"valeur": -4,
+					"libelle": "4 doubles croches"
+				}
+			]
+		},
+		{
+			"id": "agnus-croche",
+			"libelle": "Vos croches",
+			"unite": "une croche",
+			"aide": "Vos marqueurs du compositeur à une croche : 3 points chacun s'il est en tête, sinon 1",
+			"section": "Agnus Dei",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "agnus-double",
+			"libelle": "Vos doubles croches",
+			"unite": "une double croche",
+			"aide": "Vos marqueurs de l'autre compositeur : 3 points chacun s'il est en tête, sinon 1",
+			"section": "Agnus Dei",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "agnus-neutre",
+			"libelle": "Écart des marqueurs neutres",
+			"aide": "Seulement si des neutres sont posés ici : le symbole le plus présent parmi eux, et son avance. Une seule personne suffit",
+			"section": "Agnus Dei",
+			"facultatif": true,
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1 croche"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2 croches"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3 croches"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4 croches"
+				},
+				{
+					"valeur": -1,
+					"libelle": "1 double croche"
+				},
+				{
+					"valeur": -2,
+					"libelle": "2 doubles croches"
+				},
+				{
+					"valeur": -3,
+					"libelle": "3 doubles croches"
+				},
+				{
+					"valeur": -4,
+					"libelle": "4 doubles croches"
+				}
+			]
+		},
+		{
+			"id": "histoire",
+			"libelle": "Points d'histoire restants",
+			"aide": "Total de vos trois pistes et de vos marqueurs : 1 point pour 2",
+			"section": "Ressources",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "ducats",
+			"libelle": "Ducats restants",
+			"aide": "1 point pour 3 ducats",
+			"section": "Ressources",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "opus",
+			"libelle": "Cartes Opus devant vous",
+			"unite": "une carte Opus",
+			"aide": "Si le nombre de marqueurs Requiem ne suffit pas. Les opus vendus ne comptent pas",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 40
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-neutre-kyrie",
+			"libelle": "Écart des neutres",
+			"valeur": {
+				"somme": [
+					{
+						"max": [
+							0,
+							{
+								"siVide": [
+									"kyrie-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"siVide": [
+											"kyrie-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					},
+					{
+						"min": [
+							0,
+							{
+								"siVide": [
+									"kyrie-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "min",
+									"valeur": {
+										"siVide": [
+											"kyrie-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-avance-kyrie",
+			"libelle": "Avance des croches, Kyrie",
+			"valeur": {
+				"somme": [
+					{
+						"somme": [
+							"kyrie-croche",
+							{
+								"oppose": "kyrie-double"
+							}
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"somme": [
+									"kyrie-croche",
+									{
+										"oppose": "kyrie-double"
+									}
+								]
+							}
+						}
+					},
+					"interne-neutre-kyrie"
+				]
+			}
+		},
+		{
+			"id": "points-kyrie",
+			"libelle": "Points du Kyrie",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"kyrie-croche",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-kyrie",
+										">",
+										0
+									]
+								},
+								"alors": 3,
+								"sinon": 1
+							}
+						]
+					},
+					{
+						"produit": [
+							"kyrie-double",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-kyrie",
+										"<",
+										0
+									]
+								},
+								"alors": 3,
+								"sinon": 1
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-neutre-sequentia",
+			"libelle": "Écart des neutres",
+			"valeur": {
+				"somme": [
+					{
+						"max": [
+							0,
+							{
+								"siVide": [
+									"sequentia-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"siVide": [
+											"sequentia-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					},
+					{
+						"min": [
+							0,
+							{
+								"siVide": [
+									"sequentia-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "min",
+									"valeur": {
+										"siVide": [
+											"sequentia-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-avance-sequentia",
+			"libelle": "Avance des croches, Sequentia",
+			"valeur": {
+				"somme": [
+					{
+						"somme": [
+							"sequentia-croche",
+							{
+								"oppose": "sequentia-double"
+							}
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"somme": [
+									"sequentia-croche",
+									{
+										"oppose": "sequentia-double"
+									}
+								]
+							}
+						}
+					},
+					"interne-neutre-sequentia"
+				]
+			}
+		},
+		{
+			"id": "points-sequentia",
+			"libelle": "Points de la Sequentia",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"sequentia-croche",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-sequentia",
+										">",
+										0
+									]
+								},
+								"alors": 4,
+								"sinon": 2
+							}
+						]
+					},
+					{
+						"produit": [
+							"sequentia-double",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-sequentia",
+										"<",
+										0
+									]
+								},
+								"alors": 4,
+								"sinon": 2
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-neutre-offertorium",
+			"libelle": "Écart des neutres",
+			"valeur": {
+				"somme": [
+					{
+						"max": [
+							0,
+							{
+								"siVide": [
+									"offertorium-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"siVide": [
+											"offertorium-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					},
+					{
+						"min": [
+							0,
+							{
+								"siVide": [
+									"offertorium-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "min",
+									"valeur": {
+										"siVide": [
+											"offertorium-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-avance-offertorium",
+			"libelle": "Avance des croches, Offertorium",
+			"valeur": {
+				"somme": [
+					{
+						"somme": [
+							"offertorium-croche",
+							{
+								"oppose": "offertorium-double"
+							}
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"somme": [
+									"offertorium-croche",
+									{
+										"oppose": "offertorium-double"
+									}
+								]
+							}
+						}
+					},
+					"interne-neutre-offertorium"
+				]
+			}
+		},
+		{
+			"id": "points-offertorium",
+			"libelle": "Points de l'Offertorium",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"offertorium-croche",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-offertorium",
+										">",
+										0
+									]
+								},
+								"alors": 3,
+								"sinon": 1
+							}
+						]
+					},
+					{
+						"produit": [
+							"offertorium-double",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-offertorium",
+										"<",
+										0
+									]
+								},
+								"alors": 3,
+								"sinon": 1
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-neutre-sanctus",
+			"libelle": "Écart des neutres",
+			"valeur": {
+				"somme": [
+					{
+						"max": [
+							0,
+							{
+								"siVide": [
+									"sanctus-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"siVide": [
+											"sanctus-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					},
+					{
+						"min": [
+							0,
+							{
+								"siVide": [
+									"sanctus-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "min",
+									"valeur": {
+										"siVide": [
+											"sanctus-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-avance-sanctus",
+			"libelle": "Avance des croches, Sanctus",
+			"valeur": {
+				"somme": [
+					{
+						"somme": [
+							"sanctus-croche",
+							{
+								"oppose": "sanctus-double"
+							}
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"somme": [
+									"sanctus-croche",
+									{
+										"oppose": "sanctus-double"
+									}
+								]
+							}
+						}
+					},
+					"interne-neutre-sanctus"
+				]
+			}
+		},
+		{
+			"id": "points-sanctus",
+			"libelle": "Points du Sanctus",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"sanctus-croche",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-sanctus",
+										">",
+										0
+									]
+								},
+								"alors": 6,
+								"sinon": 3
+							}
+						]
+					},
+					{
+						"produit": [
+							"sanctus-double",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-sanctus",
+										"<",
+										0
+									]
+								},
+								"alors": 6,
+								"sinon": 3
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-neutre-agnus",
+			"libelle": "Écart des neutres",
+			"valeur": {
+				"somme": [
+					{
+						"max": [
+							0,
+							{
+								"siVide": [
+									"agnus-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "max",
+									"valeur": {
+										"siVide": [
+											"agnus-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					},
+					{
+						"min": [
+							0,
+							{
+								"siVide": [
+									"agnus-neutre",
+									0
+								]
+							},
+							{
+								"autres": {
+									"operation": "min",
+									"valeur": {
+										"siVide": [
+											"agnus-neutre",
+											0
+										]
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-avance-agnus",
+			"libelle": "Avance des croches, Agnus Dei",
+			"valeur": {
+				"somme": [
+					{
+						"somme": [
+							"agnus-croche",
+							{
+								"oppose": "agnus-double"
+							}
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"somme": [
+									"agnus-croche",
+									{
+										"oppose": "agnus-double"
+									}
+								]
+							}
+						}
+					},
+					"interne-neutre-agnus"
+				]
+			}
+		},
+		{
+			"id": "points-agnus",
+			"libelle": "Points de l'Agnus Dei",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							"agnus-croche",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-agnus",
+										">",
+										0
+									]
+								},
+								"alors": 3,
+								"sinon": 1
+							}
+						]
+					},
+					{
+						"produit": [
+							"agnus-double",
+							{
+								"si": {
+									"compare": [
+										"interne-avance-agnus",
+										"<",
+										0
+									]
+								},
+								"alors": 3,
+								"sinon": 1
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-histoire",
+			"libelle": "Points de l'histoire",
+			"valeur": {
+				"quotient": [
+					"histoire",
+					2
+				]
+			}
+		},
+		{
+			"id": "points-ducats",
+			"libelle": "Points de l'argent",
+			"valeur": {
+				"quotient": [
+					"ducats",
+					3
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"cours",
+			"points-kyrie",
+			"points-sequentia",
+			"points-offertorium",
+			"points-sanctus",
+			"points-agnus",
+			"points-histoire",
+			"points-ducats"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Lacrimosa, IELLO, édition française",
+		"url": "https://iello.fr/wp-content/uploads/2023/08/Lacrimosa_Rulebook_FR_Light.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 17 et 18. Les deux valeurs de chaque mouvement sont imprimées sur le plateau : Sequentia est confirmée par le texte, les quatre autres ont été lues sur les images du livret anglais. Le mode solo n'est pas couvert."
+	},
+	"remarques": [
+		"Le Requiem se compte à plusieurs : remplissez les marqueurs de tout le monde avant de lire les points.",
+		"À égalité entre les deux compositeurs d'un mouvement, tous les marqueurs rapportent la petite valeur.",
+		"Les marqueurs neutres comptent pour la majorité sans rapporter de points. Les marqueurs Constanze, posés à la mise en place, ne comptent pas.",
+		"Égalité au score : le plus de marqueurs sur le Requiem, puis le plus de cartes Opus, puis victoire partagée."
+	]
+}

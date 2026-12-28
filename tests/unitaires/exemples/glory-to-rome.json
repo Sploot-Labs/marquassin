@@ -1,0 +1,127 @@
+[
+	{
+		"nom": "livret page 13 : 8 d'influence, 7 au coffre, un bonus (A). Adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"influence": 8,
+					"coffre": 7,
+					"bonus": 1
+				}
+			},
+			"B": {
+				"0": {
+					"influence": 6,
+					"coffre": 4,
+					"bonus": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 18,
+			"B": 10
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "livret, annexe : la Muraille avec 5 matériaux (A) et la Statue (B), deux exemples séparés réunis ici",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"influence": 5,
+					"coffre": 0,
+					"bonus": 0,
+					"muraille": 5
+				}
+			},
+			"B": {
+				"0": {
+					"influence": 4,
+					"coffre": 0,
+					"bonus": 0,
+					"statue": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 7,
+			"B": 7
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : trois joueurs, égalité tranchée par les cartes en main",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"influence": 12,
+					"coffre": 9,
+					"bonus": 2,
+					"muraille": 7,
+					"main": 3
+				}
+			},
+			"B": {
+				"0": {
+					"influence": 14,
+					"coffre": 10,
+					"bonus": 1,
+					"statue": true,
+					"main": 5
+				}
+			},
+			"C": {
+				"0": {
+					"influence": 9,
+					"coffre": 6,
+					"bonus": 3,
+					"main": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30,
+			"C": 24
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : victoire immédiate par le Forum, malgré un score plus bas",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"influence": 7,
+					"coffre": 2,
+					"bonus": 0,
+					"immediate": true
+				}
+			},
+			"B": {
+				"0": {
+					"influence": 15,
+					"coffre": 8,
+					"bonus": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": 29
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

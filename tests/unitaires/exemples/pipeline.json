@@ -1,0 +1,151 @@
+[
+	{
+		"nom": "inventé : décompte complet à deux",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"baril-haut": 2,
+					"baril-moyen": 1,
+					"baril-bas": 3,
+					"pipe-haut": 1,
+					"pipe-moyen": 2,
+					"pipe-bas": 1,
+					"machine-haut": 1,
+					"machine-moyen": 1,
+					"machine-bas": 0,
+					"carte-1": 80,
+					"carte-2": 60,
+					"carte-3": 100,
+					"penalites": 2,
+					"argent": 245
+				}
+			},
+			"B": {
+				"0": {
+					"baril-haut": 0,
+					"baril-moyen": 2,
+					"baril-bas": 0,
+					"pipe-haut": 2,
+					"pipe-moyen": 0,
+					"pipe-bas": 2,
+					"machine-haut": 1,
+					"machine-moyen": 0,
+					"machine-bas": 1,
+					"carte-1": 30,
+					"carte-2": 0,
+					"carte-3": 10,
+					"penalites": 5,
+					"argent": 120
+				}
+			}
+		},
+		"totaux": {
+			"A": 675,
+			"B": 120
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : dix pénalités, score négatif",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"baril-haut": 0,
+					"baril-moyen": 0,
+					"baril-bas": 1,
+					"pipe-haut": 0,
+					"pipe-moyen": 0,
+					"pipe-bas": 0,
+					"machine-haut": 0,
+					"machine-moyen": 0,
+					"machine-bas": 0,
+					"carte-1": 0,
+					"carte-2": 0,
+					"carte-3": 0,
+					"penalites": 10,
+					"argent": 30
+				}
+			},
+			"B": {
+				"0": {
+					"baril-haut": 0,
+					"baril-moyen": 0,
+					"baril-bas": 0,
+					"pipe-haut": 0,
+					"pipe-moyen": 0,
+					"pipe-bas": 0,
+					"machine-haut": 0,
+					"machine-moyen": 0,
+					"machine-bas": 0,
+					"carte-1": 0,
+					"carte-2": 0,
+					"carte-3": 0,
+					"penalites": 0,
+					"argent": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": -610,
+			"B": 5
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par l'ordre du tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"baril-haut": 1,
+					"baril-moyen": 0,
+					"baril-bas": 0,
+					"pipe-haut": 1,
+					"pipe-moyen": 0,
+					"pipe-bas": 0,
+					"machine-haut": 0,
+					"machine-moyen": 0,
+					"machine-bas": 0,
+					"carte-1": 0,
+					"carte-2": 0,
+					"carte-3": 0,
+					"penalites": 1,
+					"argent": 100,
+					"ordre": 3
+				}
+			},
+			"B": {
+				"0": {
+					"baril-haut": 0,
+					"baril-moyen": 0,
+					"baril-bas": 0,
+					"pipe-haut": 0,
+					"pipe-moyen": 1,
+					"pipe-bas": 0,
+					"machine-haut": 0,
+					"machine-moyen": 1,
+					"machine-bas": 0,
+					"carte-1": 0,
+					"carte-2": 20,
+					"carte-3": 0,
+					"penalites": 0,
+					"argent": 80,
+					"ordre": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 140,
+			"B": 140
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

@@ -1,0 +1,192 @@
+{
+	"format": 1,
+	"id": "new-york-slice",
+	"version": 1,
+	"nom": "New York Slice",
+	"motsCles": [
+		"pizza",
+		"parts de pizza",
+		"pepperoni",
+		"anchois",
+		"partage",
+		"majorités",
+		"jeffrey allers",
+		"bézier games",
+		"bezier"
+	],
+	"symbole": "triangle",
+	"ambiance": "table",
+	"joueurs": {
+		"min": 2,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Parts mangées",
+			"valeur": {
+				"siVide": [
+					"parts-mangees",
+					0
+				]
+			},
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "parts-3",
+			"libelle": "Pizza 3 (végétarienne)",
+			"aide": "Cochez si vous avez gardé plus de parts 3 que chacun des autres. Égalité : personne. Retirée à 2 joueurs",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 3,
+			"exclusive": true
+		},
+		{
+			"id": "parts-4",
+			"libelle": "Pizza 4",
+			"aide": "Cochez si vous avez gardé plus de parts 4 que chacun des autres. Égalité : personne",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 4,
+			"exclusive": true
+		},
+		{
+			"id": "parts-5",
+			"libelle": "Pizza 5",
+			"aide": "Cochez si vous avez gardé plus de parts 5 que chacun des autres. Égalité : personne",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 5,
+			"exclusive": true
+		},
+		{
+			"id": "parts-6",
+			"libelle": "Pizza 6",
+			"aide": "Cochez si vous avez gardé plus de parts 6 que chacun des autres. Égalité : personne",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 6,
+			"exclusive": true
+		},
+		{
+			"id": "parts-7",
+			"libelle": "Pizza 7",
+			"aide": "Cochez si vous avez gardé plus de parts 7 que chacun des autres. Égalité : personne",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 7,
+			"exclusive": true
+		},
+		{
+			"id": "parts-8",
+			"libelle": "Pizza 8 (champignons)",
+			"aide": "Cochez si vous avez gardé plus de parts 8 que chacun des autres. Égalité : personne. Retirée à 2 joueurs",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 8,
+			"exclusive": true
+		},
+		{
+			"id": "parts-9",
+			"libelle": "Pizza 9",
+			"aide": "Cochez si vous avez gardé plus de parts 9 que chacun des autres. Égalité : personne",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 9,
+			"exclusive": true
+		},
+		{
+			"id": "parts-10",
+			"libelle": "Pizza 10 (Meat Lovers)",
+			"aide": "Cochez si vous avez gardé plus de parts 10 que chacun des autres. Égalité : personne. Retirée à 2 et à 5 joueurs",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 10,
+			"exclusive": true
+		},
+		{
+			"id": "parts-11",
+			"libelle": "Pizza 11 (fromage)",
+			"aide": "Cochez si vous avez gardé plus de parts 11 que chacun des autres. Égalité : personne",
+			"section": "Majorités",
+			"facultatif": true,
+			"type": "case",
+			"points": 11,
+			"exclusive": true
+		},
+		{
+			"id": "speciaux",
+			"libelle": "Plats du jour",
+			"aide": "Points gagnés ou perdus avec les tuiles bleues, marquées d'un astérisque. Mettez 0 si vous n'en avez pas",
+			"section": "Le reste de l'addition",
+			"type": "nombre",
+			"min": -40,
+			"max": 60
+		},
+		{
+			"id": "pepperonis",
+			"libelle": "Pepperonis moins anchois",
+			"aide": "Pepperonis de vos parts mangées, moins les anchois de vos parts gardées. Peut être négatif",
+			"section": "Le reste de l'addition",
+			"type": "nombre",
+			"min": -50,
+			"max": 150
+		},
+		{
+			"id": "parts-mangees",
+			"libelle": "Parts mangées",
+			"unite": "une part mangée",
+			"aide": "Nombre de parts face cachée, et non de pepperonis. Ne rapporte rien, sert à départager",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 69
+		}
+	],
+	"score": {
+		"somme": [
+			"parts-3",
+			"parts-4",
+			"parts-5",
+			"parts-6",
+			"parts-7",
+			"parts-8",
+			"parts-9",
+			"parts-10",
+			"parts-11",
+			"speciaux",
+			"pepperonis"
+		]
+	},
+	"source": {
+		"titre": "Règles de New York Slice, Bézier Games, 2017, livret anglais",
+		"url": "https://cdn.shopify.com/s/files/1/0740/4855/files/NY_Slice_Rules_for_online.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 3, parts page 4, plats du jour page 5. Aucun livret français trouvé : les termes sont traduits par nos soins."
+	},
+	"remarques": [
+		"Suivez le carnet de la boîte : pour chaque type de pizza, seule la personne qui a gardé le plus de parts, face visible, marque le nombre imprimé dessus. En cas d'égalité, personne ne le marque.",
+		"Une part mixte compte pour une demi-part de chacun de ses deux types. Une demi-part suffit si personne d'autre n'a ce type.",
+		"La part Supreme gardée compte comme une part du type auquel elle est attachée. Mangée, elle vaut 2 pepperonis.",
+		"La part aux anchois ne se mange pas et fait perdre 3 points : comptez-la avec les anchois.",
+		"Les anchois des parts mangées et les pepperonis des parts gardées ne comptent pas.",
+		"Seconds : avant tout décompte, vous pouvez manger autant de parts d'un même type que vous voulez, si ce type a des pepperonis.",
+		"Supersize Combos : chaque part mixte gardée compte pour deux parts de chacun de ses types. Tiebreaker : vous gagnez toutes les égalités de majorité, cochez alors la case.",
+		"You Like Anchovies : vos anchois gardés s'ajoutent aux pepperonis au lieu d'être retranchés.",
+		"Plats du jour à compter à part : Buffet (1 point par type gardé), Combo Craving (3 par part mixte mangée), You Love Veggies (3 par végétarienne mangée), Stuffed Crust (5), Day-old Pizza (-2). Avec The Everyone-Else Diet, les autres perdent 1 point pour 2 parts mangées, arrondi à l'inférieur.",
+		"Égalité au total : le plus de parts mangées l'emporte, puis la victoire est partagée."
+	]
+}

@@ -1,0 +1,224 @@
+{
+	"format": 1,
+	"id": "life-of-the-amazonia",
+	"version": 1,
+	"nom": "Life of the Amazonia",
+	"motsCles": [
+		"amazonia",
+		"amazonie",
+		"amazon",
+		"jungle",
+		"animaux",
+		"ara",
+		"perroquet",
+		"jaguar",
+		"tuiles",
+		"construction de sac",
+		"jamie bloom",
+		"bad comet",
+		"super meeple"
+	],
+	"symbole": "arbre",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Animaux dans la jungle",
+			"valeur": "nombre-animaux",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "pics",
+			"libelle": "Pics-verts",
+			"aide": "Total des points de la carte Animal de votre partie, pour toute l'espèce",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "rainettes",
+			"libelle": "Rainettes",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "tamarins",
+			"libelle": "Tamarins",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "toucans",
+			"libelle": "Toucans",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "aras",
+			"libelle": "Aras",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "caimans",
+			"libelle": "Caïmans",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "loutres",
+			"libelle": "Loutres",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "jaguars",
+			"libelle": "Jaguars",
+			"section": "Animaux de base",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "paysages",
+			"libelle": "Cartes Paysage",
+			"aide": "Total de vos cartes Paysage, quatre au plus",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "piste-terrain",
+			"libelle": "Piste des terrains",
+			"aide": "Nombre inscrit sur la case de votre pion, 0 si elle est vide",
+			"section": "Cascade de vie",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				4,
+				9,
+				15
+			]
+		},
+		{
+			"id": "piste-arbres",
+			"libelle": "Piste des arbres",
+			"aide": "Nombre inscrit sur la case de votre pion",
+			"section": "Cascade de vie",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				6,
+				8,
+				10,
+				13,
+				16,
+				20
+			]
+		},
+		{
+			"id": "piste-fleurs",
+			"libelle": "Piste des fleurs aquatiques",
+			"aide": "Nombre inscrit sur la case de votre pion",
+			"section": "Cascade de vie",
+			"type": "compteur",
+			"valeurs": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				6,
+				8,
+				10,
+				13,
+				16,
+				20
+			]
+		},
+		{
+			"id": "graines",
+			"libelle": "Graines restantes",
+			"unite": "une graine",
+			"aide": "1 point par graine non utilisée",
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "fin",
+			"libelle": "Jeton de fin de partie",
+			"aide": "Pour la personne qui a épuisé la cinquième espèce d'animaux de base",
+			"facultatif": true,
+			"type": "case",
+			"points": 5,
+			"exclusive": true
+		},
+		{
+			"id": "nombre-animaux",
+			"libelle": "Animaux dans la jungle",
+			"unite": "un animal",
+			"aide": "Ne rapporte rien, sert en cas d'égalité. Animaux de base et animal unique",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 80
+		}
+	],
+	"score": {
+		"somme": [
+			"pics",
+			"rainettes",
+			"tamarins",
+			"toucans",
+			"aras",
+			"caimans",
+			"loutres",
+			"jaguars",
+			"paysages",
+			"piste-terrain",
+			"piste-arbres",
+			"piste-fleurs",
+			"graines",
+			"fin"
+		]
+	},
+	"source": {
+		"titre": "Rulebook Life of the Amazonia, Bad Comet, anglais, 28 pages",
+		"url": "https://c.tabletopia.com/games/life-of-the-amazonia/rules/rulebook-small/en",
+		"consulteLe": "2026-12-27",
+		"remarque": "Fin de partie et départage page 14, décompte pages 15 à 17, solo page 19. Bloc de scores rempli et cases des pistes lus sur l'image de la page 17. Livret français de Super Meeple introuvable en ligne : les noms français des lignes sont les nôtres. Les maximums des animaux et des cartes Paysage sont choisis larges."
+	},
+	"remarques": [
+		"Égalité : le plus d'animaux dans sa jungle l'emporte. Si l'égalité persiste, la victoire est partagée.",
+		"Chaque espèce a plusieurs cartes Animal possibles, au barème différent. Comptez l'espèce selon la carte en jeu, puis notez son total.",
+		"Pour une même carte Animal, un animal, un arbre ou une fleur ne sert qu'à un seul groupement. Il peut resservir pour une autre carte.",
+		"En solo, le jeton de fin de partie ne rapporte rien. Retirez vous-même du total les points de Black Comet sur les pistes des arbres et des fleurs, ainsi que les pénalités du scénario, avant de comparer à l'objectif."
+	]
+}

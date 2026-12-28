@@ -1,0 +1,101 @@
+[
+	{
+		"nom": "livret page 7 : Kim en mode standard, avec un adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"arbres": 15,
+					"animaux": 27,
+					"completes": 26,
+					"incompletes": 8
+				}
+			},
+			"B": {
+				"0": {
+					"arbres": 12,
+					"animaux": 18,
+					"completes": 24,
+					"incompletes": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 75,
+			"B": 60
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : mode Avancé, égalité départagée par l'ordre du dernier round",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"arbres": 14,
+					"animaux": 24,
+					"completes": 22,
+					"incompletes": 4,
+					"ecosysteme-1": 9,
+					"ecosysteme-2": 8,
+					"ecosysteme-3": 0,
+					"ecosysteme-4": 12,
+					"ecosysteme-5": 6,
+					"ordre": 3
+				}
+			},
+			"B": {
+				"0": {
+					"arbres": 16,
+					"animaux": 21,
+					"completes": 20,
+					"incompletes": 2,
+					"ecosysteme-1": 6,
+					"ecosysteme-2": 10,
+					"ecosysteme-3": 7,
+					"ecosysteme-4": 8,
+					"ecosysteme-5": 3,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 105,
+			"B": 105
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : total négatif et plateau sans arbre",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"arbres": 0,
+					"animaux": 0,
+					"completes": 2,
+					"incompletes": 12
+				}
+			},
+			"B": {
+				"0": {
+					"arbres": 1,
+					"animaux": 0,
+					"completes": 0,
+					"incompletes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": -10,
+			"B": 2
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

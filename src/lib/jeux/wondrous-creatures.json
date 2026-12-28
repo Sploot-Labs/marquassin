@@ -1,0 +1,151 @@
+{
+	"format": 1,
+	"id": "wondrous-creatures",
+	"version": 1,
+	"nom": "Wondrous Creatures",
+	"motsCles": [
+		"créatures",
+		"animaux fantastiques",
+		"oeufs",
+		"explorateurs",
+		"trophées",
+		"ouvriers",
+		"tingent",
+		"yeom",
+		"bad comet",
+		"super meeple"
+	],
+	"symbole": "patte",
+	"ambiance": "sous-bois",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Trophées",
+			"valeur": "trophees",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Ressources restantes",
+			"valeur": "ressources",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points marqués en cours de partie",
+			"aide": "Votre score sur la piste avant le décompte final, jetons 50 et 100 compris",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "cartes-fin",
+			"libelle": "Cartes Fin de partie",
+			"aide": "Points donnés par l'effet de vos cartes à cloche sur fond rouge",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "creatures",
+			"libelle": "Cartes Créature",
+			"aide": "Somme des sceaux rouges de toutes vos cartes en réserve",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Objectifs accomplis",
+			"aide": "Somme des points de vos emplacements d'objectif",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "trophees",
+			"libelle": "Trophées",
+			"unite": "un trophée",
+			"aide": "3 points par trophée. Départage aussi les égalités",
+			"type": "compteur",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "ressources",
+			"libelle": "Ressources restantes",
+			"unite": "une ressource",
+			"aide": "Fruits, coraux, fleurs et champignons. 1 point pour 4, filets compris",
+			"section": "Restes",
+			"type": "compteur",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "filets",
+			"libelle": "Filets restants",
+			"unite": "un filet",
+			"aide": "Ils s'ajoutent aux ressources pour former des groupes de 4",
+			"section": "Restes",
+			"type": "compteur",
+			"min": 0,
+			"max": 3
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-trophees",
+			"libelle": "Points des trophées",
+			"valeur": {
+				"produit": [
+					"trophees",
+					3
+				]
+			}
+		},
+		{
+			"id": "points-restes",
+			"libelle": "Points des restes",
+			"valeur": {
+				"quotient": [
+					{
+						"somme": [
+							"ressources",
+							"filets"
+						]
+					},
+					4
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"cartes-fin",
+			"creatures",
+			"objectifs",
+			"points-trophees",
+			"points-restes"
+		]
+	},
+	"source": {
+		"titre": "Livret Wondrous Creatures, Super Meeple, français, 32 pages",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/32.-32p-Base-Rulebook_FR-10032025_compressed.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte et départage page 20, exemple page 21, limite de 3 filets page 19, solo page 25. Le maximum de 24 ressources vient des quatre pistes graduées jusqu'à 6 sur l'image de la page 21. Les autres maximums sont choisis larges."
+	},
+	"remarques": [
+		"Égalité : le plus de trophées l'emporte, puis le plus de ressources. Si l'égalité persiste, la victoire est partagée.",
+		"Les sceaux bruns sont déjà marqués en cours de partie, ne les recomptez pas. Pendant le décompte final, la piste de score ne donne plus de récompense.",
+		"En solo, pour Tingent, réunissez dans la case des cartes Fin de partie : 5 points par carte Fin de partie visible, 1 point par oeuf collecté, et 1, 2 ou 3 points par carte face cachée (Novice, Confirmé, Expert ou Légende). Il n'a ni ressource ni filet.",
+		"En solo, à égalité de points, vous gagnez seulement si vous avez plus de trophées que Tingent. À trophées égaux, Tingent gagne : l'application ne tient pas compte de cette exception."
+	]
+}

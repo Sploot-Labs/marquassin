@@ -1,0 +1,131 @@
+[
+	{
+		"nom": "livret page 13 pour A (83 points), adversaire B inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"foyer": 34,
+					"artisans": 3,
+					"moutons": 5,
+					"bijoux": 2,
+					"champs": 7,
+					"reserve": 6,
+					"cartes": 31
+				}
+			},
+			"B": {
+				"0": {
+					"foyer": 18,
+					"artisans": 2,
+					"moutons": 8,
+					"bijoux": 0,
+					"champs": 14,
+					"reserve": 9,
+					"cartes": 20
+				}
+			}
+		},
+		"totaux": {
+			"A": 83,
+			"B": 56
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au reste de la division",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"foyer": 18,
+					"artisans": 0,
+					"moutons": 5,
+					"bijoux": 1,
+					"champs": 4,
+					"reserve": 5,
+					"cartes": 10
+				}
+			},
+			"B": {
+				"0": {
+					"foyer": 18,
+					"artisans": 0,
+					"moutons": 4,
+					"bijoux": 2,
+					"champs": 10,
+					"reserve": 0,
+					"cartes": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 35
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : foyer glissé moins de 7 fois, égalité parfaite et victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"foyer": 0,
+					"artisans": 1,
+					"moutons": 2,
+					"bijoux": 0,
+					"champs": 6,
+					"reserve": 5,
+					"cartes": 0
+				}
+			},
+			"B": {
+				"0": {
+					"foyer": 0,
+					"artisans": 0,
+					"moutons": 3,
+					"bijoux": 1,
+					"champs": 2,
+					"reserve": 9,
+					"cartes": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 7,
+			"B": 7
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : partie solo, tuile Foyer rural au maximum",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"foyer": 70,
+					"artisans": 5,
+					"moutons": 10,
+					"bijoux": 0,
+					"champs": 12,
+					"reserve": 7,
+					"cartes": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 110
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

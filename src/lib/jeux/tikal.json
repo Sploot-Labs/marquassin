@@ -1,0 +1,162 @@
+{
+	"format": 1,
+	"id": "tikal",
+	"version": 1,
+	"nom": "Tikal",
+	"motsCles": [
+		"temple",
+		"maya",
+		"jungle",
+		"kramer",
+		"kiesling",
+		"super meeple",
+		"volcan",
+		"explorateurs"
+	],
+	"symbole": "pyramide",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 4,
+	"nomManche": "Décompte",
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Gardien du temple de plus forte valeur",
+			"valeur": "gardien",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Jetons Trésor",
+			"valeur": "jetons",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "temples",
+			"libelle": "Temples contrôlés",
+			"aide": "Additionnez la valeur des temples où vous êtes majoritaire ou avez un gardien",
+			"section": "Temples",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "seuls",
+			"libelle": "Trésors seuls",
+			"unite": "un trésor seul",
+			"aide": "1 point chacun",
+			"section": "Trésors",
+			"type": "compteur",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "paires",
+			"libelle": "Paires de trésors",
+			"unite": "une paire",
+			"aide": "2 trésors identiques : 3 points",
+			"section": "Trésors",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "brelans",
+			"libelle": "Trios de trésors",
+			"unite": "un trio",
+			"aide": "3 trésors identiques : 6 points",
+			"section": "Trésors",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "encheres",
+			"libelle": "Points dépensés aux enchères",
+			"aide": "Depuis le décompte précédent. Laissez vide sans les enchères",
+			"section": "Règle avancée",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "gardien",
+			"libelle": "Votre meilleur temple gardé",
+			"aide": "Valeur du plus haut temple où vous avez un gardien, 0 sans gardien",
+			"section": "En cas d'égalité",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Trésor",
+			"aide": "Nombre de jetons que vous possédez à la fin",
+			"section": "En cas d'égalité",
+			"portee": "partie",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 24
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-tresors",
+			"libelle": "Points des trésors",
+			"valeur": {
+				"somme": [
+					"seuls",
+					{
+						"produit": [
+							3,
+							"paires"
+						]
+					},
+					{
+						"produit": [
+							6,
+							"brelans"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"difference": [
+			{
+				"somme": [
+					"temples",
+					"points-tresors"
+				]
+			},
+			{
+				"siVide": [
+					"encheres",
+					0
+				]
+			}
+		]
+	},
+	"source": {
+		"titre": "Tikal, règle française, Super Meeple, « Gagner des points de prestige », page 5",
+		"url": "https://cdn.1j1ju.com/medias/22/46/a9-tikal-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les maximums des temples, du gardien et des enchères ne viennent pas du livret."
+	},
+	"remarques": [
+		"Un décompte a lieu à chacun des 3 volcans, puis un dernier à la fin de la partie.",
+		"Chaque personne joue ses 10 points d'action, puis compte aussitôt : un même temple peut donc rapporter à plusieurs personnes dans le même décompte.",
+		"Les trésors gardés rapportent à chaque décompte.",
+		"Égalité : le gardien du temple de plus forte valeur, puis le plus de jetons Trésor, puis la victoire est partagée."
+	]
+}

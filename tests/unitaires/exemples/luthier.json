@@ -1,0 +1,147 @@
+[
+	{
+		"nom": "livret page 26, A est Rouge : 24 points de décompte final, sans sa piste (mise à 0). B, C et D sont inventés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"sieges": 6,
+					"mecenes": 0,
+					"objectifs": 8,
+					"specialistes": 0,
+					"argent": 16,
+					"autres": 0,
+					"finition-1": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"sieges": 1,
+					"mecenes": 3,
+					"objectifs": 4,
+					"specialistes": 1,
+					"argent": 4,
+					"autres": 5
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 15,
+					"sieges": 2,
+					"mecenes": 0,
+					"objectifs": 0,
+					"specialistes": 0,
+					"argent": 0,
+					"autres": 0
+				}
+			},
+			"D": {
+				"0": {
+					"piste": 10,
+					"sieges": 3,
+					"mecenes": 0,
+					"objectifs": 0,
+					"specialistes": 2,
+					"argent": 9,
+					"autres": 12
+				}
+			}
+		},
+		"totaux": {
+			"A": 24,
+			"B": 28,
+			"C": 17,
+			"D": 18
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à trois, égalité départagée à l'argent restant",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 52,
+					"sieges": 9,
+					"mecenes": 5,
+					"objectifs": 10,
+					"specialistes": 2,
+					"argent": 7,
+					"autres": 6,
+					"finition-1": 5,
+					"finition-2": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 70,
+					"sieges": 4,
+					"mecenes": 8,
+					"objectifs": 12,
+					"specialistes": 3,
+					"argent": 15,
+					"autres": 9
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 40,
+					"sieges": 1,
+					"mecenes": 0,
+					"objectifs": 0,
+					"specialistes": 0,
+					"argent": 3,
+					"autres": 20
+				}
+			}
+		},
+		"totaux": {
+			"A": 99,
+			"B": 99,
+			"C": 42
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : à deux, égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"sieges": 2,
+					"mecenes": 0,
+					"objectifs": 0,
+					"specialistes": 0,
+					"argent": 5,
+					"autres": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 31,
+					"sieges": 0,
+					"mecenes": 0,
+					"objectifs": 0,
+					"specialistes": 0,
+					"argent": 5,
+					"autres": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 31,
+			"B": 31
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

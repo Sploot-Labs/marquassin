@@ -1,0 +1,156 @@
+[
+	{
+		"nom": "livret : réseau d'Ann seul, 9 comptoirs et Clés à 3 (adversaire et cases à 0 inventés)",
+		"manches": 1,
+		"saisies": {
+			"Ann": {
+				"0": {
+					"piste": 0,
+					"capacites": 0,
+					"jetons": 0,
+					"villes": 0,
+					"comptoirs": 9,
+					"cles": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 12,
+					"capacites": 0,
+					"jetons": 0,
+					"villes": 3,
+					"comptoirs": 4,
+					"cles": 1
+				}
+			}
+		},
+		"totaux": {
+			"Ann": 27,
+			"B": 22
+		},
+		"gagnants": [
+			"Ann"
+		]
+	},
+	{
+		"nom": "inventé : décompte complet à trois, toutes les catégories",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 21,
+					"capacites": 2,
+					"jetons": 5,
+					"villes": 4,
+					"comptoirs": 8,
+					"cles": 3,
+					"coellen": [
+						7,
+						11
+					]
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 14,
+					"capacites": 4,
+					"jetons": 10,
+					"villes": 2,
+					"comptoirs": 5,
+					"cles": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 9,
+					"capacites": 0,
+					"jetons": 1,
+					"villes": 6,
+					"comptoirs": 11,
+					"cles": 4,
+					"coellen": [
+						9
+					]
+				}
+			}
+		},
+		"totaux": {
+			"A": 85,
+			"B": 65,
+			"C": 75
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par la capacité Actions",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 20,
+					"capacites": 0,
+					"jetons": 3,
+					"villes": 2,
+					"comptoirs": 6,
+					"cles": 2,
+					"actions": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 18,
+					"capacites": 0,
+					"jetons": 7,
+					"villes": 3,
+					"comptoirs": 5,
+					"cles": 1,
+					"actions": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 39
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : Actions à égalité, le plus gros réseau l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 10,
+					"capacites": 0,
+					"jetons": 0,
+					"villes": 0,
+					"comptoirs": 10,
+					"cles": 2,
+					"actions": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 15,
+					"capacites": 0,
+					"jetons": 8,
+					"villes": 0,
+					"comptoirs": 0,
+					"cles": 1,
+					"actions": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 30,
+			"B": 30
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

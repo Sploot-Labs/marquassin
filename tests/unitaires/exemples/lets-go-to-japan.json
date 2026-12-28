@@ -1,0 +1,144 @@
+[
+	{
+		"nom": "livret page 14 : bloc de score de M et H",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lundi": 13,
+					"mardi": 11,
+					"mercredi": 15,
+					"jeudi": 19,
+					"vendredi": 18,
+					"samedi": 21,
+					"humeur": 12,
+					"experiences": 24,
+					"trains": 2,
+					"recherche": 0
+				}
+			},
+			"B": {
+				"0": {
+					"lundi": 24,
+					"mardi": 12,
+					"mercredi": 13,
+					"jeudi": 18,
+					"vendredi": 17,
+					"samedi": 18,
+					"humeur": 2,
+					"experiences": 20,
+					"trains": -8,
+					"recherche": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 135,
+			"B": 117
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux cases parcourues, humeur négative",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lundi": 10,
+					"mardi": 10,
+					"mercredi": 10,
+					"jeudi": 10,
+					"vendredi": 10,
+					"samedi": 10,
+					"humeur": -15,
+					"experiences": 75,
+					"trains": -10,
+					"recherche": 0,
+					"cases": 64
+				}
+			},
+			"B": {
+				"0": {
+					"lundi": 20,
+					"mardi": 15,
+					"mercredi": 15,
+					"jeudi": 10,
+					"vendredi": 10,
+					"samedi": 10,
+					"humeur": 20,
+					"experiences": 12,
+					"trains": -4,
+					"recherche": 2,
+					"cases": 31
+				}
+			},
+			"C": {
+				"0": {
+					"lundi": 0,
+					"mardi": 0,
+					"mercredi": 0,
+					"jeudi": 0,
+					"vendredi": 0,
+					"samedi": 0,
+					"humeur": 0,
+					"experiences": 0,
+					"trains": 0,
+					"recherche": 0,
+					"cases": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 110,
+			"B": 110,
+			"C": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité sans départage, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"lundi": 12,
+					"mardi": 9,
+					"mercredi": 14,
+					"jeudi": 8,
+					"vendredi": 16,
+					"samedi": 20,
+					"humeur": 5,
+					"experiences": 28,
+					"trains": -2,
+					"recherche": 0
+				}
+			},
+			"B": {
+				"0": {
+					"lundi": 15,
+					"mardi": 10,
+					"mercredi": 11,
+					"jeudi": 12,
+					"vendredi": 13,
+					"samedi": 18,
+					"humeur": -3,
+					"experiences": 32,
+					"trains": 0,
+					"recherche": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 110,
+			"B": 110
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

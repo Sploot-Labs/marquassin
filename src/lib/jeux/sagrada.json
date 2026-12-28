@@ -1,0 +1,134 @@
+{
+	"format": 1,
+	"id": "sagrada",
+	"version": 1,
+	"nom": "Sagrada",
+	"motsCles": [
+		"dés",
+		"vitrail",
+		"vitraux",
+		"matagot",
+		"floodgate",
+		"cathédrale"
+	],
+	"symbole": "grille",
+	"ambiance": "mosaique",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Objectif privé",
+			"valeur": "prive",
+			"sens": "plus-haut"
+		},
+		{
+			"libelle": "Jetons Faveur",
+			"valeur": "faveurs",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "public-1",
+			"libelle": "Objectif public 1",
+			"aide": "Points de la première carte, qui peut se marquer plusieurs fois",
+			"section": "Objectifs publics",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "public-2",
+			"libelle": "Objectif public 2",
+			"aide": "Une ligne ou une colonne ne compte que si elle est complète",
+			"section": "Objectifs publics",
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "public-3",
+			"libelle": "Objectif public 3",
+			"aide": "Laissez vide s'il n'y a que deux cartes, en solo avec l'édition 2018",
+			"section": "Objectifs publics",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 30
+		},
+		{
+			"id": "prive",
+			"libelle": "Objectif privé",
+			"aide": "Édition 2026 : 3 points par dé de votre couleur. Édition 2018 : somme des valeurs de ces dés",
+			"section": "Votre vitrail",
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		},
+		{
+			"id": "faveurs",
+			"libelle": "Jetons Faveur restants",
+			"unite": "un jeton Faveur",
+			"aide": "1 point par jeton non dépensé",
+			"section": "Votre vitrail",
+			"type": "compteur",
+			"min": 0,
+			"max": 24
+		},
+		{
+			"id": "vides",
+			"libelle": "Cases vides",
+			"unite": "une case vide",
+			"aide": "1 point perdu par case, 3 en solo",
+			"section": "Votre vitrail",
+			"type": "compteur",
+			"min": 0,
+			"max": 20
+		}
+	],
+	"score": {
+		"somme": [
+			"public-1",
+			"public-2",
+			"public-3",
+			"prive",
+			"faveurs",
+			{
+				"oppose": {
+					"produit": [
+						"vides",
+						{
+							"si": {
+								"compare": [
+									{
+										"nombreJoueurs": true
+									},
+									"=",
+									1
+								]
+							},
+							"alors": 3,
+							"sinon": 1
+						}
+					]
+				}
+			}
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Sagrada, édition 2026, Matagot",
+		"url": "https://www.matagot.com/en/index.php?controller=attachment&id_attachment=17",
+		"consulteLe": "2026-12-27",
+		"remarque": "Le livret français de 2018 a aussi été lu (https://cdn.1j1ju.com/medias/21/0f/3e-sagrada-regle.pdf). Seul l'objectif privé s'y compte autrement, d'où sa saisie directement en points."
+	},
+	"remarques": [
+		"L'objectif privé dépend de l'édition : 3 points par dé de votre couleur en 2026, somme des valeurs de ces dés en 2018.",
+		"Égalité : le plus de points d'objectif privé, puis le plus de jetons Faveur. Si l'égalité demeure, l'ordre du tour de la dernière manche tranche, à voir sur la table : en 2026, la victoire va à qui a joué en dernier.",
+		"En solo, chaque case vide coûte 3 points. Vous gagnez si votre total dépasse la somme des dés restés sur le plateau Manches, à additionner à part."
+	]
+}

@@ -1,0 +1,142 @@
+[
+	{
+		"nom": "royaume chiffré du livret pour A, avec un adversaire inventé pour B",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 11,
+					"ble": 3,
+					"foret": 3,
+					"lac": 6,
+					"prairie": 16,
+					"marais": 1,
+					"montagne": 12,
+					"ville": 0,
+					"bat-domaines": 14,
+					"bat-tours": 3,
+					"bat-chevaliers": 0,
+					"bat-points": 10
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 8,
+					"ble": 6,
+					"foret": 0,
+					"lac": 12,
+					"prairie": 4,
+					"marais": 0,
+					"montagne": 6,
+					"ville": 9,
+					"bat-domaines": 4,
+					"bat-tours": 0,
+					"bat-chevaliers": 3,
+					"bat-points": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 71,
+			"B": 54
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité, le domaine le plus étendu l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 9,
+					"ble": 10,
+					"foret": 0,
+					"lac": 8,
+					"prairie": 0,
+					"marais": 0,
+					"montagne": 12,
+					"ville": 6,
+					"bat-domaines": 4,
+					"bat-tours": 0,
+					"bat-chevaliers": 0,
+					"bat-points": 5,
+					"plus-grand": 7
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 8,
+					"ble": 0,
+					"foret": 16,
+					"lac": 0,
+					"prairie": 9,
+					"marais": 0,
+					"montagne": 0,
+					"ville": 10,
+					"bat-domaines": 0,
+					"bat-tours": 3,
+					"bat-chevaliers": 2,
+					"bat-points": 6,
+					"plus-grand": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 48
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pieces": 9,
+					"ble": 10,
+					"foret": 0,
+					"lac": 8,
+					"prairie": 0,
+					"marais": 0,
+					"montagne": 12,
+					"ville": 6,
+					"bat-domaines": 4,
+					"bat-tours": 0,
+					"bat-chevaliers": 0,
+					"bat-points": 5,
+					"plus-grand": 8
+				}
+			},
+			"B": {
+				"0": {
+					"pieces": 8,
+					"ble": 0,
+					"foret": 16,
+					"lac": 0,
+					"prairie": 9,
+					"marais": 0,
+					"montagne": 0,
+					"ville": 10,
+					"bat-domaines": 0,
+					"bat-tours": 3,
+					"bat-chevaliers": 2,
+					"bat-points": 6,
+					"plus-grand": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 48,
+			"B": 48
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

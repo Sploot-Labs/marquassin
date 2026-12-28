@@ -1,0 +1,1655 @@
+{
+	"format": 1,
+	"id": "terra-mystica",
+	"version": 1,
+	"nom": "Terra Mystica",
+	"motsCles": [
+		"factions",
+		"cultes",
+		"terraformage",
+		"feuerland",
+		"filosofia",
+		"gestion"
+	],
+	"symbole": "hexagone",
+	"ambiance": "prairie",
+	"joueurs": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste",
+			"aide": "Votre marqueur à la fin de la sixième manche, avant le décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 300,
+			"raccourcis": [
+				1,
+				5,
+				10
+			]
+		},
+		{
+			"id": "feu",
+			"libelle": "Culte du feu",
+			"aide": "Case atteinte, de 0 à 10",
+			"section": "Pistes des cultes",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "eau",
+			"libelle": "Culte de l'eau",
+			"aide": "Case atteinte, de 0 à 10",
+			"section": "Pistes des cultes",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "terre",
+			"libelle": "Culte de la terre",
+			"aide": "Case atteinte, de 0 à 10",
+			"section": "Pistes des cultes",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "air",
+			"libelle": "Culte de l'air",
+			"aide": "Case atteinte, de 0 à 10",
+			"section": "Pistes des cultes",
+			"type": "nombre",
+			"min": 0,
+			"max": 10
+		},
+		{
+			"id": "reseau",
+			"libelle": "Plus grande agglomération",
+			"aide": "Nombre de vos infrastructures reliées entre elles, navigation comprise",
+			"section": "Plateau",
+			"type": "nombre",
+			"min": 0,
+			"max": 17
+		},
+		{
+			"id": "pieces",
+			"libelle": "Pièces restantes",
+			"aide": "Après avoir converti toutes vos autres ressources en pièces",
+			"section": "Ressources",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "alchimistes",
+			"libelle": "Faction des Alchimistes",
+			"aide": "1 point pour 2 pièces au lieu de 3. La case elle-même ne rapporte rien.",
+			"section": "Ressources",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "interne-code-feu",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"feu",
+											0
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"feu",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616,
+												10077696,
+												60466176
+											]
+										}
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-jusqu-feu",
+			"libelle": "Joueurs devant ou à égalité",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-feu",
+							{
+								"table": {
+									"valeur": {
+										"difference": [
+											"feu",
+											1
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-feu",
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															"feu",
+															1
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696,
+														60466176
+													]
+												}
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-feu",
+			"libelle": "Points du culte du feu",
+			"valeur": {
+				"si": {
+					"compare": [
+						"feu",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"quotient": [
+						{
+							"difference": [
+								{
+									"table": {
+										"valeur": "interne-jusqu-feu",
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								},
+								{
+									"table": {
+										"valeur": {
+											"difference": [
+												{
+													"quotient": [
+														"interne-code-feu",
+														{
+															"table": {
+																"valeur": "feu",
+																"points": [
+																	1,
+																	6,
+																	36,
+																	216,
+																	1296,
+																	7776,
+																	46656,
+																	279936,
+																	1679616,
+																	10077696,
+																	60466176
+																]
+															}
+														}
+													]
+												},
+												{
+													"produit": [
+														6,
+														{
+															"quotient": [
+																{
+																	"quotient": [
+																		"interne-code-feu",
+																		{
+																			"table": {
+																				"valeur": "feu",
+																				"points": [
+																					1,
+																					6,
+																					36,
+																					216,
+																					1296,
+																					7776,
+																					46656,
+																					279936,
+																					1679616,
+																					10077696,
+																					60466176
+																				]
+																			}
+																		}
+																	]
+																},
+																6
+															]
+														}
+													]
+												}
+											]
+										},
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								}
+							]
+						},
+						{
+							"difference": [
+								"interne-jusqu-feu",
+								{
+									"difference": [
+										{
+											"quotient": [
+												"interne-code-feu",
+												{
+													"table": {
+														"valeur": "feu",
+														"points": [
+															1,
+															6,
+															36,
+															216,
+															1296,
+															7776,
+															46656,
+															279936,
+															1679616,
+															10077696,
+															60466176
+														]
+													}
+												}
+											]
+										},
+										{
+											"produit": [
+												6,
+												{
+													"quotient": [
+														{
+															"quotient": [
+																"interne-code-feu",
+																{
+																	"table": {
+																		"valeur": "feu",
+																		"points": [
+																			1,
+																			6,
+																			36,
+																			216,
+																			1296,
+																			7776,
+																			46656,
+																			279936,
+																			1679616,
+																			10077696,
+																			60466176
+																		]
+																	}
+																}
+															]
+														},
+														6
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-code-eau",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"eau",
+											0
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"eau",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616,
+												10077696,
+												60466176
+											]
+										}
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-devant-eau",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-eau",
+							{
+								"table": {
+									"valeur": "eau",
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-eau",
+											{
+												"table": {
+													"valeur": "eau",
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696,
+														60466176
+													]
+												}
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-jusqu-eau",
+			"libelle": "Joueurs devant ou à égalité",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-eau",
+							{
+								"table": {
+									"valeur": {
+										"difference": [
+											"eau",
+											1
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-eau",
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															"eau",
+															1
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696,
+														60466176
+													]
+												}
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-eau",
+			"libelle": "Points du culte de l'eau",
+			"valeur": {
+				"si": {
+					"compare": [
+						"eau",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"quotient": [
+						{
+							"difference": [
+								{
+									"table": {
+										"valeur": "interne-jusqu-eau",
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								},
+								{
+									"table": {
+										"valeur": "interne-devant-eau",
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								}
+							]
+						},
+						{
+							"difference": [
+								"interne-jusqu-eau",
+								"interne-devant-eau"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-code-terre",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"terre",
+											0
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"terre",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616,
+												10077696,
+												60466176
+											]
+										}
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-devant-terre",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-terre",
+							{
+								"table": {
+									"valeur": "terre",
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-terre",
+											{
+												"table": {
+													"valeur": "terre",
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696,
+														60466176
+													]
+												}
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-jusqu-terre",
+			"libelle": "Joueurs devant ou à égalité",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-terre",
+							{
+								"table": {
+									"valeur": {
+										"difference": [
+											"terre",
+											1
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-terre",
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															"terre",
+															1
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696,
+														60466176
+													]
+												}
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-terre",
+			"libelle": "Points du culte de la terre",
+			"valeur": {
+				"si": {
+					"compare": [
+						"terre",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"quotient": [
+						{
+							"difference": [
+								{
+									"table": {
+										"valeur": "interne-jusqu-terre",
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								},
+								{
+									"table": {
+										"valeur": "interne-devant-terre",
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								}
+							]
+						},
+						{
+							"difference": [
+								"interne-jusqu-terre",
+								"interne-devant-terre"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-code-air",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"air",
+											0
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"air",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616,
+												10077696,
+												60466176
+											]
+										}
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-devant-air",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-air",
+							{
+								"table": {
+									"valeur": "air",
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-air",
+											{
+												"table": {
+													"valeur": "air",
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696,
+														60466176
+													]
+												}
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-jusqu-air",
+			"libelle": "Joueurs devant ou à égalité",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-air",
+							{
+								"table": {
+									"valeur": {
+										"difference": [
+											"air",
+											1
+										]
+									},
+									"points": [
+										1,
+										6,
+										36,
+										216,
+										1296,
+										7776,
+										46656,
+										279936,
+										1679616,
+										10077696,
+										60466176
+									]
+								}
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-air",
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															"air",
+															1
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696,
+														60466176
+													]
+												}
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-air",
+			"libelle": "Points du culte de l'air",
+			"valeur": {
+				"si": {
+					"compare": [
+						"air",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"quotient": [
+						{
+							"difference": [
+								{
+									"table": {
+										"valeur": "interne-jusqu-air",
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								},
+								{
+									"table": {
+										"valeur": "interne-devant-air",
+										"points": [
+											0,
+											8,
+											12,
+											14,
+											14,
+											14
+										]
+									}
+								}
+							]
+						},
+						{
+							"difference": [
+								"interne-jusqu-air",
+								"interne-devant-air"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-code-reseau",
+			"libelle": "Positions de la table",
+			"valeur": {
+				"somme": [
+					{
+						"quotient": [
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"siVide": [
+													"reseau",
+													0
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616,
+												10077696
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													{
+														"siVide": [
+															"reseau",
+															0
+														]
+													},
+													9
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									}
+								]
+							},
+							5
+						]
+					},
+					{
+						"autres": {
+							"operation": "somme",
+							"valeur": {
+								"quotient": [
+									{
+										"produit": [
+											{
+												"table": {
+													"valeur": {
+														"siVide": [
+															"reseau",
+															0
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616,
+														10077696
+													]
+												}
+											},
+											{
+												"table": {
+													"valeur": {
+														"difference": [
+															{
+																"siVide": [
+																	"reseau",
+																	0
+																]
+															},
+															9
+														]
+													},
+													"points": [
+														1,
+														6,
+														36,
+														216,
+														1296,
+														7776,
+														46656,
+														279936,
+														1679616
+													]
+												}
+											}
+										]
+									},
+									5
+								]
+							}
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-devant-reseau",
+			"libelle": "Joueurs devant",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-reseau",
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": "reseau",
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616,
+												10077696
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													"reseau",
+													9
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-reseau",
+											{
+												"produit": [
+													{
+														"table": {
+															"valeur": "reseau",
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616,
+																10077696
+															]
+														}
+													},
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	"reseau",
+																	9
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616
+															]
+														}
+													}
+												]
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-jusqu-reseau",
+			"libelle": "Joueurs devant ou à égalité",
+			"valeur": {
+				"difference": [
+					{
+						"quotient": [
+							"interne-code-reseau",
+							{
+								"produit": [
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													"reseau",
+													1
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616,
+												10077696
+											]
+										}
+									},
+									{
+										"table": {
+											"valeur": {
+												"difference": [
+													"reseau",
+													10
+												]
+											},
+											"points": [
+												1,
+												6,
+												36,
+												216,
+												1296,
+												7776,
+												46656,
+												279936,
+												1679616
+											]
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"produit": [
+							6,
+							{
+								"quotient": [
+									{
+										"quotient": [
+											"interne-code-reseau",
+											{
+												"produit": [
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	"reseau",
+																	1
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616,
+																10077696
+															]
+														}
+													},
+													{
+														"table": {
+															"valeur": {
+																"difference": [
+																	"reseau",
+																	10
+																]
+															},
+															"points": [
+																1,
+																6,
+																36,
+																216,
+																1296,
+																7776,
+																46656,
+																279936,
+																1679616
+															]
+														}
+													}
+												]
+											}
+										]
+									},
+									6
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-reseau",
+			"libelle": "Points de l'agglomération",
+			"valeur": {
+				"si": {
+					"compare": [
+						"reseau",
+						"=",
+						0
+					]
+				},
+				"alors": 0,
+				"sinon": {
+					"quotient": [
+						{
+							"difference": [
+								{
+									"table": {
+										"valeur": "interne-jusqu-reseau",
+										"points": [
+											0,
+											18,
+											30,
+											36,
+											36,
+											36
+										]
+									}
+								},
+								{
+									"table": {
+										"valeur": "interne-devant-reseau",
+										"points": [
+											0,
+											18,
+											30,
+											36,
+											36,
+											36
+										]
+									}
+								}
+							]
+						},
+						{
+							"difference": [
+								"interne-jusqu-reseau",
+								"interne-devant-reseau"
+							]
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des ressources",
+			"valeur": {
+				"quotient": [
+					"pieces",
+					{
+						"difference": [
+							3,
+							"alchimistes"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"points-feu",
+			"points-eau",
+			"points-terre",
+			"points-air",
+			"points-reseau",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Règle de Terra Mystica, version française, Filosofia, 2013",
+		"url": "https://cdn.1j1ju.com/medias/2a/17/57-terra-mystica-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte lu page 16. Jeu de base seul : les décomptes ajoutés par les extensions ne sont pas pris en compte. Copie de la règle hébergée par 1jour-1jeu."
+	},
+	"remarques": [
+		"Remplissez les cultes et l'agglomération de tout le monde : les points dépendent du classement de la table.",
+		"À égalité sur une piste ou pour l'agglomération, les points des places concernées sont partagés, arrondis vers le bas.",
+		"Personne ne marque sur une piste où son marqueur est resté sur la case 0.",
+		"Égalité au total : la victoire est partagée."
+	]
+}

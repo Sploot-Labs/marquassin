@@ -1,0 +1,180 @@
+{
+	"format": 1,
+	"id": "heaven-and-ale",
+	"version": 1,
+	"nom": "Le Bien & Le Malt",
+	"motsCles": [
+		"heaven & ale",
+		"heaven and ale",
+		"le bien et le malt",
+		"bière",
+		"brasserie",
+		"monastère",
+		"moines",
+		"abbaye",
+		"houblon",
+		"kiesling",
+		"schmidt",
+		"eggertspiele",
+		"plan b"
+	],
+	"symbole": "tonneau",
+	"ambiance": "salon",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"champs": [
+		{
+			"id": "maitre",
+			"libelle": "Case du maître brasseur",
+			"aide": "Le numéro de sa case brune, de 1 à 20. Mettez 0 s'il n'en a atteint aucune",
+			"section": "Piste de production",
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "ressource",
+			"libelle": "Ressource la moins avancée",
+			"aide": "Faites d'abord les échanges, puis avancez d'une case pour 10 ducats. Notez le numéro du dernier marqueur, 0 s'il n'est sur aucune case brune",
+			"section": "Piste de production",
+			"type": "nombre",
+			"min": 0,
+			"max": 20
+		},
+		{
+			"id": "gros",
+			"libelle": "Gros barils",
+			"unite": "un gros baril",
+			"aide": "Chacun donne 4 points",
+			"section": "Barils",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "petits",
+			"libelle": "Petits barils",
+			"unite": "un petit baril",
+			"aide": "Chacun donne 2 points",
+			"section": "Barils",
+			"type": "compteur",
+			"min": 0,
+			"max": 12
+		},
+		{
+			"id": "carte",
+			"libelle": "Carte privilège baril",
+			"aide": "Cochez si vous l'avez placée à côté d'une paire : 1 point de plus par baril",
+			"section": "Barils",
+			"facultatif": true,
+			"type": "case",
+			"points": 1
+		},
+		{
+			"id": "premier",
+			"libelle": "Espace « premier joueur »",
+			"aide": "Votre figurine y termine la partie : 1 point",
+			"section": "Zone de départ",
+			"facultatif": true,
+			"type": "case",
+			"points": 1,
+			"exclusive": true
+		}
+	],
+	"calculs": [
+		{
+			"id": "multiplicateur",
+			"libelle": "Multiplicateur du maître brasseur",
+			"valeur": {
+				"paliers": {
+					"valeur": "maitre",
+					"seuils": [
+						[
+							0,
+							2
+						],
+						[
+							1,
+							3
+						],
+						[
+							9,
+							4
+						],
+						[
+							15,
+							5
+						],
+						[
+							18,
+							6
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "production",
+			"libelle": "Points de production",
+			"valeur": {
+				"produit": [
+					"ressource",
+					"multiplicateur"
+				]
+			}
+		},
+		{
+			"id": "points-barils",
+			"libelle": "Points des barils",
+			"valeur": {
+				"somme": [
+					{
+						"produit": [
+							4,
+							"gros"
+						]
+					},
+					{
+						"produit": [
+							2,
+							"petits"
+						]
+					},
+					{
+						"produit": [
+							"carte",
+							{
+								"somme": [
+									"gros",
+									"petits"
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"production",
+			"points-barils",
+			"premier"
+		]
+	},
+	"source": {
+		"titre": "Le Bien & Le Malt, livret français, eggertspiele, 2017",
+		"url": "https://cdn.1j1ju.com/medias/c0/7f/ec-le-bien-le-malt-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 7, barils pages 6 et 8. Les multiplicateurs de la piste sont lus sur l'image du plateau, page 2. L'extension Kegs & More n'est pas prise en compte."
+	},
+	"remarques": [
+		"Taux d'échange selon la case du maître brasseur : 5 pour 1 avant la case 1, 4 pour 1 de 1 à 4, 3 pour 1 de 5 à 11, 2 pour 1 de 12 à 19, 1 pour 1 à 20.",
+		"Égalité : la victoire est partagée."
+	]
+}

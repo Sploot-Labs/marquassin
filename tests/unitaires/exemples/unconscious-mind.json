@@ -1,0 +1,153 @@
+[
+	{
+		"nom": "livret page 23, A est Turquoise : décompte final sans sa piste (mise à 0), 53 est notre somme. B est inventé",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 0,
+					"reputation": 4,
+					"traites": 2,
+					"soignes": 3,
+					"quartiers": 1,
+					"lignes": 3,
+					"icones": 5,
+					"etudes": 9,
+					"piluliers": 2,
+					"cafe": 4,
+					"idees": 0,
+					"deuxieme": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 10,
+					"reputation": 6,
+					"traites": 1,
+					"soignes": 2,
+					"quartiers": 0,
+					"lignes": 2,
+					"icones": 3,
+					"etudes": 0,
+					"piluliers": 1,
+					"cafe": 3,
+					"idees": 1,
+					"premier": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à trois, égalité départagée par le niveau de réputation",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"reputation": 5,
+					"traites": 1,
+					"soignes": 2,
+					"quartiers": 2,
+					"lignes": 2,
+					"icones": 4,
+					"etudes": 12,
+					"piluliers": 1,
+					"cafe": 2,
+					"idees": 3,
+					"premier": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 39,
+					"reputation": 3,
+					"traites": 2,
+					"soignes": 2,
+					"quartiers": 3,
+					"lignes": 1,
+					"icones": 6,
+					"etudes": 0,
+					"piluliers": 3,
+					"cafe": 6,
+					"idees": 1,
+					"deuxieme": true
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 20,
+					"reputation": 0,
+					"traites": 0,
+					"soignes": 0,
+					"quartiers": 0,
+					"lignes": 0,
+					"icones": 1,
+					"etudes": 0,
+					"piluliers": 0,
+					"cafe": 0,
+					"idees": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 89,
+			"B": 89,
+			"C": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à deux, même score et même niveau de réputation, le premier arrivé sur la case l'emporte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"reputation": 4,
+					"traites": 0,
+					"soignes": 1,
+					"quartiers": 0,
+					"lignes": 0,
+					"icones": 0,
+					"etudes": 0,
+					"piluliers": 0,
+					"cafe": 0,
+					"idees": 0,
+					"premier": true
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"reputation": 4,
+					"traites": 1,
+					"soignes": 1,
+					"quartiers": 0,
+					"lignes": 0,
+					"icones": 0,
+					"etudes": 0,
+					"piluliers": 0,
+					"cafe": 0,
+					"idees": 0,
+					"deuxieme": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 36,
+			"B": 36
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

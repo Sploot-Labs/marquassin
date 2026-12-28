@@ -1,0 +1,151 @@
+[
+	{
+		"nom": "exemple du livret : Alice, le Chapelier et le Lapin blanc",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"n-rouge": 3,
+					"n-bleu": 5,
+					"n-violet": 1,
+					"n-vert": 2,
+					"n-gris": 3,
+					"n-orange": 0,
+					"v-rouge": 21,
+					"v-bleu": 27,
+					"v-violet": 0,
+					"v-vert": 6,
+					"v-gris": 11
+				}
+			},
+			"B": {
+				"0": {
+					"n-rouge": 2,
+					"n-bleu": 1,
+					"n-violet": 4,
+					"n-vert": 0,
+					"n-gris": 3,
+					"n-orange": 2,
+					"v-rouge": 1,
+					"v-bleu": 8,
+					"v-violet": 23,
+					"v-gris": 18,
+					"v-orange": 11
+				}
+			},
+			"C": {
+				"0": {
+					"n-rouge": 4,
+					"n-bleu": 2,
+					"n-violet": 2,
+					"n-vert": 4,
+					"n-gris": 1,
+					"n-orange": 3,
+					"v-rouge": 20,
+					"v-bleu": 7,
+					"v-violet": 3,
+					"v-vert": 30,
+					"v-gris": 10,
+					"v-orange": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 35,
+			"B": 27,
+			"C": 31
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : à deux, une carte d'avance ne donne pas la majorité",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"n-rouge": 3,
+					"n-bleu": 4,
+					"n-violet": 1,
+					"n-vert": 0,
+					"n-gris": 2,
+					"n-orange": 2,
+					"v-rouge": 12,
+					"v-violet": 6,
+					"v-gris": 9,
+					"v-orange": 3
+				}
+			},
+			"B": {
+				"0": {
+					"n-rouge": 2,
+					"n-bleu": 2,
+					"n-violet": 1,
+					"n-vert": 1,
+					"n-gris": 2,
+					"n-orange": 4,
+					"v-rouge": 7,
+					"v-bleu": 11,
+					"v-violet": 0,
+					"v-vert": 5,
+					"v-gris": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 31
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : à trois, majorité partagée puis égalité départagée au nombre de cartes",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"n-rouge": 3,
+					"n-bleu": 1,
+					"n-violet": 0,
+					"n-vert": 0,
+					"n-gris": 0,
+					"n-orange": 0,
+					"v-bleu": 9
+				}
+			},
+			"B": {
+				"0": {
+					"n-rouge": 3,
+					"n-bleu": 2,
+					"n-violet": 4,
+					"n-vert": 3,
+					"n-gris": 0,
+					"n-orange": 0
+				}
+			},
+			"C": {
+				"0": {
+					"n-rouge": 0,
+					"n-bleu": 0,
+					"n-violet": 1,
+					"n-vert": 1,
+					"n-gris": 1,
+					"n-orange": 0,
+					"v-violet": 10,
+					"v-vert": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 12,
+			"B": 12,
+			"C": 19
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

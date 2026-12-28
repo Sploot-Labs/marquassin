@@ -1,0 +1,143 @@
+[
+	{
+		"nom": "exemple du livret (A, 76 points), avec un adversaire inventé (B)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"statues": 29,
+					"gobi": 17,
+					"koalas": 19,
+					"polaires": 8,
+					"pandas": 3
+				}
+			},
+			"B": {
+				"0": {
+					"statues": 24,
+					"gobi": 14,
+					"koalas": 11,
+					"polaires": 13,
+					"pandas": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 76,
+			"B": 71
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : objectifs de la variante pour experts",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"statues": 30,
+					"gobi": 14,
+					"koalas": 12,
+					"polaires": 10,
+					"pandas": 6,
+					"objectifs": 13
+				}
+			},
+			"B": {
+				"0": {
+					"statues": 33,
+					"gobi": 15,
+					"koalas": 9,
+					"polaires": 13,
+					"pandas": 7
+				}
+			},
+			"C": {
+				"0": {
+					"statues": 20,
+					"gobi": 18,
+					"koalas": 13,
+					"polaires": 8,
+					"pandas": 11,
+					"objectifs": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 85,
+			"B": 77,
+			"C": 78
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée aux tuiles non posées",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"statues": 28,
+					"gobi": 14,
+					"koalas": 12,
+					"polaires": 10,
+					"pandas": 6,
+					"reserve": 4
+				}
+			},
+			"B": {
+				"0": {
+					"statues": 25,
+					"gobi": 15,
+					"koalas": 10,
+					"polaires": 13,
+					"pandas": 7,
+					"reserve": 7
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité parfaite, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"statues": 28,
+					"gobi": 14,
+					"koalas": 12,
+					"polaires": 10,
+					"pandas": 6,
+					"reserve": 5
+				}
+			},
+			"B": {
+				"0": {
+					"statues": 25,
+					"gobi": 15,
+					"koalas": 10,
+					"polaires": 13,
+					"pandas": 7,
+					"reserve": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

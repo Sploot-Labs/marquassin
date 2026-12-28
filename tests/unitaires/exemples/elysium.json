@@ -1,0 +1,333 @@
+[
+	{
+		"nom": "inventé : décompte complet à trois, avec Arès",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pv": 22,
+					"bonus": 8,
+					"chronos": 7,
+					"famille-2": 1,
+					"famille-3": 2,
+					"niveau-2": 1,
+					"niveau-3": 0,
+					"niveau-4": 1,
+					"niveau-5": 0,
+					"citoyens": 2,
+					"prestige": 5
+				}
+			},
+			"B": {
+				"0": {
+					"pv": 30,
+					"bonus": 3,
+					"chronos": 4,
+					"famille-2": 0,
+					"famille-3": 1,
+					"niveau-2": 0,
+					"niveau-3": 1,
+					"niveau-4": 0,
+					"niveau-5": 1,
+					"citoyens": 0,
+					"prestige": 3
+				}
+			},
+			"C": {
+				"0": {
+					"pv": 18,
+					"bonus": 5,
+					"chronos": 0,
+					"famille-2": 2,
+					"famille-3": 0,
+					"niveau-2": 2,
+					"niveau-3": 1,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 3,
+					"prestige": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 74,
+			"B": 67,
+			"C": 31
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : deux égalités de prestige, victoire départagée à l'Or",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pv": 20,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 4
+				}
+			},
+			"B": {
+				"0": {
+					"pv": 21,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 4,
+					"or": 1
+				}
+			},
+			"C": {
+				"0": {
+					"pv": 30,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 2,
+					"or": 4
+				}
+			},
+			"D": {
+				"0": {
+					"pv": 29,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 33,
+			"C": 33,
+			"D": 32
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes en tête du prestige, arrondi vers le bas, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pv": 10,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 3,
+					"or": 2
+				}
+			},
+			"B": {
+				"0": {
+					"pv": 10,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 3,
+					"or": 2
+				}
+			},
+			"C": {
+				"0": {
+					"pv": 10,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 3,
+					"or": 0
+				}
+			},
+			"D": {
+				"0": {
+					"pv": 10,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 19,
+			"B": 19,
+			"C": 19,
+			"D": 12
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : trois personnes au deuxième rang du prestige",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pv": 0,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 5
+				}
+			},
+			"B": {
+				"0": {
+					"pv": 0,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 3
+				}
+			},
+			"C": {
+				"0": {
+					"pv": 0,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 3
+				}
+			},
+			"D": {
+				"0": {
+					"pv": 0,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 0,
+					"prestige": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 4,
+			"C": 4,
+			"D": 4
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : à deux, sans la Famille d'Arès",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"pv": 10,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 0,
+					"famille-3": 3,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 1,
+					"citoyens": 0
+				}
+			},
+			"B": {
+				"0": {
+					"pv": 12,
+					"bonus": 0,
+					"chronos": 0,
+					"famille-2": 1,
+					"famille-3": 0,
+					"niveau-2": 0,
+					"niveau-3": 0,
+					"niveau-4": 0,
+					"niveau-5": 0,
+					"citoyens": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 40,
+			"B": 13
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,163 @@
+[
+	{
+		"nom": "inventé : une personne seule en tête de la piste Wanted",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 21,
+					"marshall": 0,
+					"wanted": 7,
+					"equipement": 2,
+					"argent": 70,
+					"blessures": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 18,
+					"marshall": 0,
+					"wanted": 4,
+					"equipement": 1,
+					"argent": 120,
+					"blessures": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 20,
+					"marshall": 6,
+					"wanted": 0,
+					"equipement": 3,
+					"argent": 50,
+					"blessures": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 26,
+			"B": 22,
+			"C": 23
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité en tête de la piste Wanted, objectifs, victoire à la piste",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 15,
+					"marshall": 0,
+					"wanted": 5,
+					"equipement": 0,
+					"argent": 60,
+					"blessures": 0,
+					"jetons": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 16,
+					"marshall": 0,
+					"wanted": 5,
+					"equipement": 0,
+					"argent": 0,
+					"blessures": 0,
+					"jetons": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 14,
+					"marshall": 9,
+					"wanted": 0,
+					"equipement": 1,
+					"argent": 120,
+					"blessures": 0,
+					"jetons": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 17,
+			"C": 20
+		},
+		"gagnants": [
+			"C"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux pépites",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 15,
+					"marshall": 3,
+					"wanted": 0,
+					"equipement": 0,
+					"argent": 0,
+					"blessures": 0,
+					"pepites": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 16,
+					"marshall": 3,
+					"wanted": 0,
+					"equipement": 0,
+					"argent": 0,
+					"blessures": 1,
+					"pepites": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux blessures",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 15,
+					"marshall": 1,
+					"wanted": 0,
+					"equipement": 0,
+					"argent": 0,
+					"blessures": 0,
+					"pepites": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 16,
+					"marshall": 1,
+					"wanted": 0,
+					"equipement": 0,
+					"argent": 0,
+					"blessures": 1,
+					"pepites": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 16,
+			"B": 16
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

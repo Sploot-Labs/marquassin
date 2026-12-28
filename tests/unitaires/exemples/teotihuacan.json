@@ -1,0 +1,162 @@
+[
+	{
+		"nom": "inventé : troisième Éclipse complète, deux personnes en tête de la pyramide",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 92,
+					"allee": 6,
+					"batiments": 3,
+					"pyramide": 3,
+					"groupe-1": 4,
+					"impaye": 1,
+					"temples": 15,
+					"groupe-2": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 101,
+					"allee": 4,
+					"batiments": 3,
+					"pyramide": 3,
+					"groupe-1": 1,
+					"impaye": 0,
+					"temples": 0
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 80,
+					"allee": 9,
+					"batiments": 3,
+					"pyramide": 1,
+					"groupe-1": 0,
+					"impaye": 2,
+					"temples": 27
+				}
+			}
+		},
+		"totaux": {
+			"A": 145,
+			"B": 124,
+			"C": 130
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : salaire impayé arrêté à 0, puis Bonus de Temple",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 2,
+					"allee": 0,
+					"batiments": 4,
+					"pyramide": 0,
+					"groupe-1": 0,
+					"impaye": 8,
+					"temples": 9
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 20,
+					"allee": 1,
+					"batiments": 4,
+					"pyramide": 1,
+					"groupe-1": 7,
+					"impaye": 0,
+					"temples": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 9,
+			"B": 58
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : pyramide achevée à la deuxième Éclipse, égalité départagée au cacao",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"allee": 2,
+					"batiments": 2,
+					"pyramide": 2,
+					"groupe-1": 0,
+					"impaye": 0,
+					"temples": 0,
+					"cacao": 3,
+					"eclipse": 3
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 60,
+					"allee": 2,
+					"batiments": 2,
+					"pyramide": 0,
+					"groupe-1": 0,
+					"impaye": 0,
+					"temples": 0,
+					"cacao": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 64,
+			"B": 64
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée au jeton Ordre du Tour",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"allee": 0,
+					"batiments": 2,
+					"pyramide": 0,
+					"groupe-1": 0,
+					"impaye": 0,
+					"temples": 0,
+					"cacao": 1,
+					"ordre": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 30,
+					"allee": 0,
+					"batiments": 2,
+					"pyramide": 0,
+					"groupe-1": 0,
+					"impaye": 0,
+					"temples": 0,
+					"cacao": 1,
+					"ordre": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 34,
+			"B": 34
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

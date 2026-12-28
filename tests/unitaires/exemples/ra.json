@@ -1,0 +1,310 @@
+[
+	{
+		"nom": "inventé, avec les pharaons, la civilisation, les monuments et les soleils des exemples du livret",
+		"manches": 3,
+		"saisies": {
+			"Anna": {
+				"0": {
+					"dieux": 0,
+					"pharaons": 3,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 3
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 3,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"2": {
+					"dieux": 0,
+					"pharaons": 3,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"F": {
+					"monuments-types": 4,
+					"monuments-trois": 1,
+					"monuments-quatre": 1,
+					"monuments-cinq": 0,
+					"soleils": 17
+				}
+			},
+			"Bob": {
+				"0": {
+					"dieux": 1,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 1,
+					"civilisations": 1
+				},
+				"2": {
+					"dieux": 0,
+					"pharaons": 2,
+					"nil": 4,
+					"crues": 1,
+					"or": 0,
+					"civilisations": 1
+				},
+				"F": {
+					"monuments-types": 7,
+					"monuments-trois": 0,
+					"monuments-quatre": 0,
+					"monuments-cinq": 0,
+					"soleils": 25
+				}
+			},
+			"Cathy": {
+				"0": {
+					"dieux": 1,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 1,
+					"civilisations": 1
+				},
+				"2": {
+					"dieux": 1,
+					"pharaons": 2,
+					"nil": 4,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"F": {
+					"monuments-types": 8,
+					"monuments-trois": 0,
+					"monuments-quatre": 0,
+					"monuments-cinq": 0,
+					"soleils": 21
+				}
+			},
+			"Don": {
+				"0": {
+					"dieux": 0,
+					"pharaons": 3,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 3,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"2": {
+					"dieux": 0,
+					"pharaons": 3,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"F": {
+					"monuments-types": 1,
+					"monuments-trois": 0,
+					"monuments-quatre": 0,
+					"monuments-cinq": 0,
+					"soleils": 17
+				}
+			}
+		},
+		"totaux": {
+			"Anna": 34,
+			"Bob": 19,
+			"Cathy": 16,
+			"Don": 11
+		},
+		"gagnants": [
+			"Anna"
+		]
+	},
+	{
+		"nom": "inventé : égalité partout, départagée au soleil le plus élevé",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"dieux": 1,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 4
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"2": {
+					"dieux": 0,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 2
+				},
+				"F": {
+					"monuments-types": 6,
+					"monuments-trois": 0,
+					"monuments-quatre": 0,
+					"monuments-cinq": 1,
+					"soleils": 20,
+					"soleil-haut": 9
+				}
+			},
+			"B": {
+				"0": {
+					"dieux": 1,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 4
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"2": {
+					"dieux": 0,
+					"pharaons": 2,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 2
+				},
+				"F": {
+					"monuments-types": 6,
+					"monuments-trois": 0,
+					"monuments-quatre": 0,
+					"monuments-cinq": 1,
+					"soleils": 20,
+					"soleil-haut": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 33,
+			"B": 33
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : un total ne descend jamais sous 0",
+		"manches": 3,
+		"saisies": {
+			"A": {
+				"0": {
+					"dieux": 0,
+					"pharaons": 0,
+					"nil": 3,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 0
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 0,
+					"nil": 3,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 0,
+					"perte-non-payee": 7
+				},
+				"2": {
+					"dieux": 0,
+					"pharaons": 0,
+					"nil": 3,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 0
+				},
+				"F": {
+					"monuments-types": 2,
+					"monuments-trois": 0,
+					"monuments-quatre": 0,
+					"monuments-cinq": 0,
+					"soleils": 10
+				}
+			},
+			"B": {
+				"0": {
+					"dieux": 0,
+					"pharaons": 1,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"1": {
+					"dieux": 0,
+					"pharaons": 1,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"2": {
+					"dieux": 0,
+					"pharaons": 1,
+					"nil": 0,
+					"crues": 0,
+					"or": 0,
+					"civilisations": 1
+				},
+				"F": {
+					"monuments-types": 0,
+					"monuments-trois": 0,
+					"monuments-quatre": 0,
+					"monuments-cinq": 0,
+					"soleils": 30
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 20
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

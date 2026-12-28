@@ -1,0 +1,94 @@
+[
+	{
+		"nom": "exemple inventé : toutes les lignes, bétail impair",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 58,
+					"valkyries": 15,
+					"armement": 4,
+					"offrandes": 17,
+					"equipage": 3,
+					"or": 2,
+					"fer": 1,
+					"betail": 5
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 41,
+					"valkyries": 0,
+					"armement": 9,
+					"offrandes": 24,
+					"equipage": 0,
+					"or": 0,
+					"fer": 3,
+					"betail": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 102,
+			"B": 77
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée par la piste de Valkyrie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"valkyries": 6,
+					"armement": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 42,
+					"valkyries": 4,
+					"armement": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "exemple inventé : égalité départagée par la piste d'armement",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"valkyries": 6,
+					"armement": 2,
+					"betail": 4
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 38,
+					"valkyries": 6,
+					"armement": 6
+				}
+			}
+		},
+		"totaux": {
+			"A": 50,
+			"B": 50
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

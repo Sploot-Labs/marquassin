@@ -1,0 +1,129 @@
+{
+	"format": 1,
+	"id": "tabannusi",
+	"version": 1,
+	"nom": "Tabannusi : Les bâtisseurs d'Ur",
+	"motsCles": [
+		"tabannusi",
+		"builders of ur",
+		"board & dice",
+		"pixie games",
+		"david spada",
+		"daniele tascini",
+		"mésopotamie",
+		"ziggourat",
+		"dés"
+	],
+	"symbole": "pyramide",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Or restant",
+			"valeur": "or",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "piste",
+			"libelle": "Points sur la piste de score",
+			"aide": "Relevés après l'ultime tour, avant le décompte final. Les décrets et les décomptes déjà faits y sont compris",
+			"type": "nombre",
+			"min": 0,
+			"max": 500
+		},
+		{
+			"id": "quartier-1",
+			"libelle": "Quartier 1",
+			"aide": "Pour chacun de vos bâtiments : sa taille, plus 1 par jardin adjacent, fois votre maîtrise de sa couleur",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "quartier-2",
+			"libelle": "Quartier 2",
+			"aide": "Même calcul que pour le quartier 1",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "quartier-3",
+			"libelle": "Quartier 3",
+			"aide": "Même calcul que pour le quartier 1",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "port",
+			"libelle": "Quartier du port",
+			"aide": "1 point par marqueur Contrôle aligné avec l'une de vos maisons, 2 s'il l'est en rangée et en colonne",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "ziggourat",
+			"libelle": "Quartier des ziggourats",
+			"aide": "Sur chaque tuile Ziggourat, seul votre marqueur le plus à droite compte",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 200
+		},
+		{
+			"id": "urbanisation",
+			"libelle": "Cartes Urbanisation",
+			"aide": "Points des cartes accomplies. Une maison ne sert que pour une seule carte",
+			"section": "Décompte final",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "or",
+			"libelle": "Jetons Or restants",
+			"aide": "À points égaux, le plus d'or l'emporte. L'or ne rapporte pas de points",
+			"section": "En cas d'égalité",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 60
+		}
+	],
+	"score": {
+		"somme": [
+			"piste",
+			"quartier-1",
+			"quartier-2",
+			"quartier-3",
+			"port",
+			"ziggourat",
+			"urbanisation"
+		]
+	},
+	"source": {
+		"titre": "Tabannusi : Les bâtisseurs d'Ur, livret de règles, Board&Dice et Pixie Games, jeu de base (en français)",
+		"url": "https://cdn.1j1ju.com/medias/47/b0/67-tabannusi-les-batisseurs-dur-regle.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 20 à 22, tuiles Ziggourat pages 32 et 33, cartes Urbanisation page 36. Le livret ne chiffre pas de partie complète. Le mode solo n'est pas couvert."
+	},
+	"remarques": [
+		"À la fin, les cinq quartiers sont décomptés une dernière fois, dans l'ordre, puis chaque personne révèle ses cartes Urbanisation.",
+		"Vos maîtrises peuvent changer d'un quartier à l'autre : comptez chaque quartier au moment de son décompte.",
+		"À égalité de points et d'or, la victoire est partagée."
+	]
+}

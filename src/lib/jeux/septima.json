@@ -1,0 +1,260 @@
+{
+	"format": 1,
+	"id": "septima",
+	"version": 1,
+	"nom": "Septima",
+	"motsCles": [
+		"sorcières",
+		"sorcière",
+		"couvent",
+		"coven",
+		"sagesse",
+		"noctenburg",
+		"potions",
+		"procès",
+		"mindclash",
+		"super meeple",
+		"hegedus",
+		"hegedűs"
+	],
+	"symbole": "lune",
+	"ambiance": "nuit-etoilee",
+	"joueurs": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Sorcières du couvent",
+			"valeur": "sorcieres",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "fideles",
+			"libelle": "Fidèles en fin de partie",
+			"unite": "un fidèle",
+			"aide": "Après les derniers procès, dans la foule et les tribunaux. 3 ou 4 donnent 3 points, 5 ou 6 en donnent 7",
+			"type": "compteur",
+			"min": 0,
+			"max": 6
+		},
+		{
+			"id": "jetons",
+			"libelle": "Jetons Sagesse",
+			"aide": "Total des jetons gagnés en cours de partie, sans ceux que vous donnent vos fidèles à la fin",
+			"type": "nombre",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "objectifs",
+			"libelle": "Livre de divinations",
+			"aide": "Points des objectifs remplis. Un objectif au plus par sorcière de votre couvent",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "aveugle",
+			"libelle": "Patients aveugles",
+			"unite": "une case",
+			"aide": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
+			"section": "Pistes Patient",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "paralyse",
+			"libelle": "Patients paralysés",
+			"unite": "une case",
+			"aide": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
+			"section": "Pistes Patient",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "infecte",
+			"libelle": "Patients infectés",
+			"unite": "une case",
+			"aide": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
+			"section": "Pistes Patient",
+			"type": "compteur",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "porte-bonheur",
+			"libelle": "Porte-bonheur",
+			"unite": "un porte-bonheur",
+			"aide": "Ceux qui vous restent, 2 points chacun",
+			"section": "Inventaire",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "potions",
+			"libelle": "Potions",
+			"unite": "une potion",
+			"aide": "Celles qui vous restent, 1 point chacune",
+			"section": "Inventaire",
+			"type": "compteur",
+			"min": 0,
+			"max": 56
+		},
+		{
+			"id": "ressources",
+			"libelle": "Cristaux et ingrédients",
+			"unite": "un cristal ou un ingrédient",
+			"aide": "Tous ceux qui vous restent, additionnés. 1 point par paire, identiques ou non",
+			"section": "Inventaire",
+			"type": "compteur",
+			"min": 0,
+			"max": 98
+		},
+		{
+			"id": "sorcieres",
+			"libelle": "Sorcières du couvent",
+			"unite": "une sorcière",
+			"aide": "Ne rapporte rien, départage une égalité",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 0,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-fideles",
+			"libelle": "Points des fidèles",
+			"valeur": {
+				"paliers": {
+					"valeur": "fideles",
+					"seuils": [
+						[
+							0,
+							0
+						],
+						[
+							3,
+							3
+						],
+						[
+							5,
+							7
+						]
+					]
+				}
+			}
+		},
+		{
+			"id": "points-patients",
+			"libelle": "Points des pistes Patient",
+			"valeur": {
+				"somme": [
+					{
+						"table": {
+							"valeur": "aveugle",
+							"points": [
+								0,
+								1,
+								3,
+								7,
+								12,
+								18
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "paralyse",
+							"points": [
+								0,
+								1,
+								3,
+								7,
+								12,
+								18
+							]
+						}
+					},
+					{
+						"table": {
+							"valeur": "infecte",
+							"points": [
+								0,
+								1,
+								3,
+								7,
+								12,
+								18
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "bonus-patients",
+			"libelle": "Niveaux atteints sur les trois pistes",
+			"valeur": {
+				"produit": [
+					6,
+					{
+						"min": [
+							"aveugle",
+							"paralyse",
+							"infecte"
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "points-ressources",
+			"libelle": "Points des cristaux et ingrédients",
+			"valeur": {
+				"quotient": [
+					"ressources",
+					2
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-fideles",
+			"jetons",
+			"objectifs",
+			"points-patients",
+			"bonus-patients",
+			{
+				"produit": [
+					"porte-bonheur",
+					2
+				]
+			},
+			"potions",
+			"points-ressources"
+		]
+	},
+	"source": {
+		"titre": "Règle Septima, Super Meeple, livret français de 40 pages",
+		"url": "https://www.supermeeple.com/wp-content/uploads/2023/09/SEPTIMA_Retail-Deluxe_rule_40pp_FR_compress%C3%A9.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 23. Valeurs des pistes Patient lues sur les images du plateau Joueur, pages 9 et 25. Les maximums des jetons Sagesse et du Livre de divinations sont choisis larges, le livret n'en donne pas."
+	},
+	"remarques": [
+		"Égalité : la personne qui a le plus de sorcières dans son couvent l'emporte. Si l'égalité persiste, la victoire est partagée.",
+		"Chaque niveau atteint sur les trois pistes Patient à la fois rapporte 6 points de plus.",
+		"Le mode solo se gagne en remplissant des tribulations contre la Veuve Noire, pas au plus haut score : cette feuille ne le couvre pas."
+	]
+}

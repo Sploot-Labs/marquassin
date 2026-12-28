@@ -110,5 +110,121 @@
 		"gagnants": [
 			"B"
 		]
+	},
+	{
+		"nom": "Les fermiers de la lande : 5 chevaux font 5 points, aucun en retire 1, un malade vaut 1 point",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"champs": 2,
+					"paturages": 1,
+					"cereales": 1,
+					"legumes": 1,
+					"moutons": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cases-vides": 0,
+					"etables": 0,
+					"maison": 0,
+					"personnes": 3,
+					"cartes": 0,
+					"chevaux": 5
+				}
+			},
+			"B": {
+				"0": {
+					"champs": 2,
+					"paturages": 1,
+					"cereales": 1,
+					"legumes": 1,
+					"moutons": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cases-vides": 0,
+					"etables": 0,
+					"maison": 0,
+					"personnes": 3,
+					"cartes": 0,
+					"chevaux": 0
+				}
+			},
+			"C": {
+				"0": {
+					"champs": 2,
+					"paturages": 1,
+					"cereales": 1,
+					"legumes": 1,
+					"moutons": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cases-vides": 0,
+					"etables": 0,
+					"maison": 0,
+					"personnes": 3,
+					"cartes": 0,
+					"chevaux": 1,
+					"alites": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 21,
+			"B": 15,
+			"C": 13
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "Les fermiers de la lande : l'égalité partage la victoire malgré les ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"champs": 2,
+					"paturages": 1,
+					"cereales": 1,
+					"legumes": 1,
+					"moutons": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cases-vides": 0,
+					"etables": 0,
+					"maison": 0,
+					"personnes": 3,
+					"cartes": 0,
+					"chevaux": 3,
+					"ressources": 1
+				}
+			},
+			"B": {
+				"0": {
+					"champs": 2,
+					"paturages": 1,
+					"cereales": 1,
+					"legumes": 1,
+					"moutons": 1,
+					"sangliers": 1,
+					"boeufs": 1,
+					"cases-vides": 0,
+					"etables": 0,
+					"maison": 0,
+					"personnes": 3,
+					"cartes": 0,
+					"chevaux": 3,
+					"ressources": 8
+				}
+			}
+		},
+		"totaux": {
+			"A": 19,
+			"B": 19
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
 	}
 ]

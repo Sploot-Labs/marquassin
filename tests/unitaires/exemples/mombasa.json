@@ -1,0 +1,105 @@
+[
+	{
+		"nom": "inventé, avec les deux calculs de parts du livret chez A : Mombasa 8 x 4 = 32 (page 10) et Cape Town 6 x 7 = 42 (page 3)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 13,
+					"valeur-mombasa": 8,
+					"parts-mombasa": 4,
+					"valeur-cape-town": 6,
+					"parts-cape-town": 7,
+					"valeur-saint-louis": 3,
+					"parts-saint-louis": 2,
+					"valeur-caire": 5,
+					"parts-caire": 0,
+					"diamants": 30,
+					"comptes": 20
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 21,
+					"valeur-mombasa": 8,
+					"parts-mombasa": 2,
+					"valeur-cape-town": 6,
+					"parts-cape-town": 3,
+					"valeur-saint-louis": 3,
+					"parts-saint-louis": 9,
+					"valeur-caire": 5,
+					"parts-caire": 6,
+					"diamants": 10,
+					"comptes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 143,
+			"B": 122
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité au total, victoire partagée, une compagnie sans valeur et une à 12",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"argent": 10,
+					"valeur-mombasa": 0,
+					"parts-mombasa": 5,
+					"valeur-cape-town": 12,
+					"parts-cape-town": 3,
+					"valeur-saint-louis": 2,
+					"parts-saint-louis": 4,
+					"valeur-caire": 1,
+					"parts-caire": 1,
+					"diamants": 0,
+					"comptes": 15
+				}
+			},
+			"B": {
+				"0": {
+					"argent": 7,
+					"valeur-mombasa": 0,
+					"parts-mombasa": 0,
+					"valeur-cape-town": 12,
+					"parts-cape-town": 1,
+					"valeur-saint-louis": 2,
+					"parts-saint-louis": 8,
+					"valeur-caire": 1,
+					"parts-caire": 5,
+					"diamants": 30,
+					"comptes": 0
+				}
+			},
+			"C": {
+				"0": {
+					"argent": 40,
+					"valeur-mombasa": 0,
+					"parts-mombasa": 9,
+					"valeur-cape-town": 12,
+					"parts-cape-town": 2,
+					"valeur-saint-louis": 2,
+					"parts-saint-louis": 0,
+					"valeur-caire": 1,
+					"parts-caire": 0,
+					"diamants": 0,
+					"comptes": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 70,
+			"B": 70,
+			"C": 64
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

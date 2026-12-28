@@ -1,0 +1,174 @@
+{
+	"format": 1,
+	"id": "mur-d-hadrien",
+	"version": 1,
+	"nom": "Mur d'Hadrien",
+	"motsCles": [
+		"hadrian's wall",
+		"hadrians wall",
+		"le mur d'hadrien",
+		"garphill games",
+		"pixie games",
+		"bobby hill",
+		"flip and write",
+		"romains",
+		"pictes"
+	],
+	"symbole": "bouclier",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 1,
+		"max": 6
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Dédain restant",
+			"valeur": "dedain",
+			"sens": "plus-bas"
+		},
+		{
+			"libelle": "Points des cartes Chemin",
+			"valeur": "chemins",
+			"sens": "plus-haut"
+		}
+	],
+	"champs": [
+		{
+			"id": "renommee",
+			"libelle": "Renommée",
+			"aide": "Cases remplies sur la piste, de 0 à 25 : 1 point chacune",
+			"section": "Attributs",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "piete",
+			"libelle": "Piété",
+			"aide": "Cases remplies sur la piste, de 0 à 25 : 1 point chacune",
+			"section": "Attributs",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "bravoure",
+			"libelle": "Bravoure",
+			"aide": "Cases remplies sur la piste, de 0 à 25 : 1 point chacune",
+			"section": "Attributs",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "discipline",
+			"libelle": "Discipline",
+			"aide": "Cases remplies sur la piste, de 0 à 25 : 1 point chacune",
+			"section": "Attributs",
+			"type": "nombre",
+			"min": 0,
+			"max": 25
+		},
+		{
+			"id": "chemins",
+			"libelle": "Cartes Chemin",
+			"aide": "Total de vos 6 cartes : chacune rapporte 0, 1, 2 ou 3 points",
+			"section": "Fin de partie",
+			"type": "nombre",
+			"min": 0,
+			"max": 18
+		},
+		{
+			"id": "dedain",
+			"libelle": "Dédain restant",
+			"unite": "un dédain",
+			"aide": "Cases entourées et non remplies. De 1 à 9 ou plus : 1, 3, 5, 7, 9, 12, 15, 18 ou 22 points perdus",
+			"section": "Fin de partie",
+			"type": "compteur",
+			"min": 0,
+			"max": 15
+		}
+	],
+	"calculs": [
+		{
+			"id": "penalite",
+			"libelle": "Points perdus par le dédain",
+			"valeur": {
+				"difference": [
+					0,
+					{
+						"paliers": {
+							"valeur": "dedain",
+							"seuils": [
+								[
+									0,
+									0
+								],
+								[
+									1,
+									1
+								],
+								[
+									2,
+									3
+								],
+								[
+									3,
+									5
+								],
+								[
+									4,
+									7
+								],
+								[
+									5,
+									9
+								],
+								[
+									6,
+									12
+								],
+								[
+									7,
+									15
+								],
+								[
+									8,
+									18
+								],
+								[
+									9,
+									22
+								]
+							]
+						}
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"renommee",
+			"piete",
+			"bravoure",
+			"discipline",
+			"chemins",
+			"penalite"
+		]
+	},
+	"source": {
+		"titre": "Hadrian's Wall, livret en anglais, Garphill Games et Renegade Game Studios",
+		"url": "https://cdn.1j1ju.com/medias/dd/c3/8a-hadrians-wall-rulebook.pdf",
+		"consulteLe": "2026-12-27",
+		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 21 et 22, attributs page 11. Livret français de Pixie Games non trouvé : les noms des attributs viennent des fiches de vente françaises et « Chemin » de Board Game Arena. La campagne solo n'est pas couverte."
+	},
+	"remarques": [
+		"Un attribut ne dépasse jamais 25 : ce qui est gagné au-delà est perdu.",
+		"Égalité : le moins de dédain l'emporte, puis le plus de points de cartes Chemin. Si l'égalité persiste, la victoire est partagée.",
+		"En solo, situez votre score : 0 à 39 Miles, 40 à 49 Centurion, 50 à 59 Primus Pilus, 60 à 69 Praefectus castrorum, 70 et plus Legatus legionis."
+	]
+}

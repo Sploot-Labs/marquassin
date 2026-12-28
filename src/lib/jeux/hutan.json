@@ -1,0 +1,175 @@
+{
+	"format": 1,
+	"id": "hutan",
+	"version": 1,
+	"nom": "Hutan : La Vie dans la Forêt Tropicale",
+	"motsCles": [
+		"hutan",
+		"life in the rainforest",
+		"forêt tropicale",
+		"jungle",
+		"fleurs",
+		"arbres",
+		"animaux",
+		"tigre",
+		"orang-outan",
+		"pangolin",
+		"écosystème",
+		"asger harding granerud",
+		"daniel skjold pedersen",
+		"vincent dutrait",
+		"sidekick games",
+		"lucky duck games"
+	],
+	"symbole": "plante",
+	"ambiance": "jungle",
+	"joueurs": {
+		"min": 1,
+		"max": 4
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Premier à jouer au dernier round",
+			"valeur": {
+				"siVide": [
+					"ordre",
+					9
+				]
+			},
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "arbres",
+			"libelle": "Arbres",
+			"unite": "un arbre",
+			"aide": "Nombre d'arbres sur votre plateau : 2 points chacun. Un arbre remplacé par un animal ne compte plus",
+			"type": "compteur",
+			"min": 0,
+			"max": 33
+		},
+		{
+			"id": "animaux",
+			"libelle": "Animaux",
+			"aide": "Total des points inscrits dans les icônes de patte des zones où vit un animal",
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "completes",
+			"libelle": "Zones complètes",
+			"aide": "Total des points des zones remplies de fleurs d'une seule couleur, y compris celles qui ont un animal",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "incompletes",
+			"libelle": "Zones inachevées et hétérogènes",
+			"aide": "Total des points de ces zones, noté sans le signe moins : l'application le retire. Une zone vide compte 0",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "ecosysteme-1",
+			"libelle": "Carte Écosystème 1",
+			"aide": "Une ligne par carte en jeu, à laisser vide dans les autres modes",
+			"section": "Mode Avancé",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "ecosysteme-2",
+			"libelle": "Carte Écosystème 2",
+			"section": "Mode Avancé",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "ecosysteme-3",
+			"libelle": "Carte Écosystème 3",
+			"section": "Mode Avancé",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "ecosysteme-4",
+			"libelle": "Carte Écosystème 4",
+			"section": "Mode Avancé",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "ecosysteme-5",
+			"libelle": "Carte Écosystème 5",
+			"section": "Mode Avancé",
+			"facultatif": true,
+			"type": "nombre",
+			"min": 0,
+			"max": 150
+		},
+		{
+			"id": "ordre",
+			"libelle": "Ordre du dernier round",
+			"aide": "En cas d'égalité seulement : 1 pour la personne qui a joué la première au dernier round, puis 2, 3, 4",
+			"section": "Départage",
+			"facultatif": true,
+			"type": "compteur",
+			"min": 1,
+			"max": 4
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-arbres",
+			"libelle": "Points des arbres",
+			"valeur": {
+				"produit": [
+					2,
+					"arbres"
+				]
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-arbres",
+			"animaux",
+			"completes",
+			{
+				"oppose": "incompletes"
+			},
+			"ecosysteme-1",
+			"ecosysteme-2",
+			"ecosysteme-3",
+			"ecosysteme-4",
+			"ecosysteme-5"
+		]
+	},
+	"source": {
+		"titre": "Livret de règles Hutan, Lucky Duck Games, français, 12 pages",
+		"url": "https://luckyduckgames.com/france/index.php?controller=attachment&id_attachment=1557",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte page 6, exemple et modes Famille et Avancé page 7, solo page 8, cartes Écosystème page 12. Les maximums des points sont choisis larges, celui des arbres vient du nombre de cases sans lac."
+	},
+	"remarques": [
+		"Égalité : parmi les personnes à égalité, celle qui a joué le plus tôt au dernier round l'emporte.",
+		"Mode Famille : les zones inachevées ou hétérogènes ne retirent rien. Notez 0 sur cette ligne.",
+		"Mode Avancé : ajoutez les points des cinq cartes Écosystème en jeu, en ne regardant que votre propre plateau.",
+		"Solo : 80 est un bon début, 100 bien joué, 120 incroyable, 135 digne d'un expert, 150 extraordinaire."
+	]
+}

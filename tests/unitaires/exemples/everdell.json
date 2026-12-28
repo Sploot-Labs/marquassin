@@ -1,0 +1,94 @@
+[
+	{
+		"nom": "exemple de décompte du livret",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 22,
+					"jetons": 14,
+					"prosperite": 10,
+					"voyage": 4,
+					"evenements": 12,
+					"nb-evenements": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 62
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux événements",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 30,
+					"jetons": 5,
+					"prosperite": 8,
+					"voyage": 0,
+					"evenements": 6,
+					"nb-evenements": 2,
+					"ressources": 0
+				}
+			},
+			"B": {
+				"0": {
+					"base": 31,
+					"jetons": 10,
+					"prosperite": 0,
+					"voyage": 5,
+					"evenements": 3,
+					"nb-evenements": 1,
+					"ressources": 9
+				}
+			}
+		},
+		"totaux": {
+			"A": 49,
+			"B": 49
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "égalité départagée aux ressources",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"base": 20,
+					"jetons": 3,
+					"prosperite": 0,
+					"voyage": 2,
+					"evenements": 3,
+					"nb-evenements": 1,
+					"ressources": 2
+				}
+			},
+			"B": {
+				"0": {
+					"base": -2,
+					"jetons": 20,
+					"prosperite": 7,
+					"voyage": 0,
+					"evenements": 3,
+					"nb-evenements": 1,
+					"ressources": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 28,
+			"B": 28
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]

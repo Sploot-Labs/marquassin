@@ -1,0 +1,126 @@
+[
+	{
+		"nom": "inventé, à partir des trois tuiles et des 9 dés chiffrés page 15 du livret : A est Noir, B est Bleu, C est Rouge",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tuiles": 12,
+					"des": 9,
+					"technologies": 6,
+					"maisons": 1,
+					"jetons": 8
+				}
+			},
+			"B": {
+				"0": {
+					"tuiles": 10,
+					"des": 8,
+					"technologies": 4,
+					"maisons": 1,
+					"jetons": 5
+				}
+			},
+			"C": {
+				"0": {
+					"tuiles": 7,
+					"des": 10,
+					"technologies": 9,
+					"maisons": 0,
+					"jetons": 3
+				}
+			}
+		},
+		"totaux": {
+			"A": 39,
+			"B": 32,
+			"C": 34
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : dé seul, de 2 à 5 maisons, nombre impair de dés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tuiles": 30,
+					"des": 1,
+					"technologies": 0,
+					"maisons": 5,
+					"jetons": 20
+				}
+			},
+			"B": {
+				"0": {
+					"tuiles": 41,
+					"des": 11,
+					"technologies": 12,
+					"maisons": 3,
+					"jetons": 0
+				}
+			},
+			"C": {
+				"0": {
+					"tuiles": 0,
+					"des": 0,
+					"technologies": 0,
+					"maisons": 4,
+					"jetons": 0
+				}
+			},
+			"D": {
+				"0": {
+					"tuiles": 3,
+					"des": 7,
+					"technologies": 2,
+					"maisons": 2,
+					"jetons": 1
+				}
+			}
+		},
+		"totaux": {
+			"A": 75,
+			"B": 77,
+			"C": 16,
+			"D": 19
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité, victoire partagée",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"tuiles": 20,
+					"des": 8,
+					"technologies": 0,
+					"maisons": 0,
+					"jetons": 0
+				}
+			},
+			"B": {
+				"0": {
+					"tuiles": 0,
+					"des": 0,
+					"technologies": 0,
+					"maisons": 4,
+					"jetons": 16
+				}
+			}
+		},
+		"totaux": {
+			"A": 32,
+			"B": 32
+		},
+		"gagnants": [
+			"A",
+			"B"
+		]
+	}
+]

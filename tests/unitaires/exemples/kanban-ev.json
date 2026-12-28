@@ -1,0 +1,301 @@
+[
+	{
+		"nom": "inventé : points de piste inventés, avec les exemples chiffrés de chaque étape du livret",
+		"manches": 1,
+		"saisies": {
+			"Violet": {
+				"0": {
+					"piste": 60,
+					"objectif": 0,
+					"rotations": 2,
+					"jetons": 0,
+					"citadines": 2,
+					"suv": 0,
+					"pickups": 1,
+					"sportives": 1,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 15
+				}
+			},
+			"Orange": {
+				"0": {
+					"piste": 58,
+					"objectif": 15,
+					"rotations": 0,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 5,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 0
+				}
+			},
+			"Bleu": {
+				"0": {
+					"piste": 50,
+					"objectif": 0,
+					"rotations": 0,
+					"jetons": 4,
+					"citadines": 0,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 3,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 0
+				}
+			},
+			"Jaune": {
+				"0": {
+					"piste": 55,
+					"objectif": 0,
+					"rotations": 4,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 0
+				}
+			}
+		},
+		"totaux": {
+			"Violet": 90,
+			"Orange": 78,
+			"Bleu": 57,
+			"Jaune": 59
+		},
+		"gagnants": [
+			"Violet"
+		]
+	},
+	{
+		"nom": "inventé : toutes les voitures, toutes les pistes, piste de score négative",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": -3,
+					"objectif": 21,
+					"rotations": 7,
+					"jetons": 6,
+					"citadines": 1,
+					"suv": 1,
+					"pickups": 1,
+					"sportives": 1,
+					"concepts": 1,
+					"formation-conception": 5,
+					"formation-logistique": 3,
+					"formation-assemblage": 1,
+					"formation-recherche": 5,
+					"formation-administration": 0,
+					"designs": 22
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"objectif": 0,
+					"rotations": 0,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 2,
+					"formation-conception": 3,
+					"formation-logistique": 5,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 5,
+					"designs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 87,
+			"B": 65
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux voitures",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"objectif": 0,
+					"rotations": 0,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 1,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"objectif": 0,
+					"rotations": 0,
+					"jetons": 0,
+					"citadines": 3,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 56,
+			"B": 56
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux designs testés",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"objectif": 0,
+					"rotations": 0,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 1,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 6,
+					"nb-designs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"objectif": 0,
+					"rotations": 0,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 1,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 6,
+					"nb-designs": 2
+				}
+			}
+		},
+		"totaux": {
+			"A": 59,
+			"B": 59
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée aux rotations",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"piste": 50,
+					"objectif": 0,
+					"rotations": 3,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 0,
+					"nb-designs": 0
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 51,
+					"objectif": 0,
+					"rotations": 2,
+					"jetons": 0,
+					"citadines": 0,
+					"suv": 0,
+					"pickups": 0,
+					"sportives": 0,
+					"concepts": 0,
+					"formation-conception": 0,
+					"formation-logistique": 0,
+					"formation-assemblage": 0,
+					"formation-recherche": 0,
+					"formation-administration": 0,
+					"designs": 0,
+					"nb-designs": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 53,
+			"B": 53
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

@@ -1,0 +1,127 @@
+[
+	{
+		"nom": "inventé : partie à trois, tuile Objectif bleue (malus de 4 et 2 points)",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cercles": 21,
+					"vip": 8,
+					"plage": 14,
+					"rue": 17,
+					"objectif-1": 8,
+					"objectif-2": 10,
+					"objectif-3": -4
+				}
+			},
+			"B": {
+				"0": {
+					"cercles": 26,
+					"vip": 6,
+					"plage": 9,
+					"rue": 19,
+					"objectif-1": 6,
+					"objectif-2": 12,
+					"objectif-3": 0
+				}
+			},
+			"C": {
+				"0": {
+					"cercles": 17,
+					"vip": 11,
+					"plage": 12,
+					"rue": 13,
+					"objectif-1": 10,
+					"objectif-2": 8,
+					"objectif-3": -2
+				}
+			}
+		},
+		"totaux": {
+			"A": 74,
+			"B": 78,
+			"C": 69
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité départagée par les dollars de sable, cartes Plage négatives",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cercles": 20,
+					"vip": 7,
+					"plage": -4,
+					"rue": 22,
+					"objectif-1": 9,
+					"objectif-2": 6,
+					"objectif-3": 3,
+					"dollars": 2,
+					"chaine": 7
+				}
+			},
+			"B": {
+				"0": {
+					"cercles": 18,
+					"vip": 5,
+					"plage": 10,
+					"rue": 15,
+					"objectif-1": 6,
+					"objectif-2": 6,
+					"objectif-3": 3,
+					"dollars": 4,
+					"chaine": 5
+				}
+			}
+		},
+		"totaux": {
+			"A": 63,
+			"B": 63
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "inventé : égalité aux points et aux dollars de sable, départagée par la plus longue chaîne",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"cercles": 15,
+					"vip": 6,
+					"plage": 12,
+					"rue": 14,
+					"objectif-1": 6,
+					"objectif-2": 9,
+					"objectif-3": -3,
+					"dollars": 3,
+					"chaine": 6
+				}
+			},
+			"B": {
+				"0": {
+					"cercles": 19,
+					"vip": 9,
+					"plage": 8,
+					"rue": 11,
+					"objectif-1": 9,
+					"objectif-2": 6,
+					"objectif-3": -3,
+					"dollars": 3,
+					"chaine": 4
+				}
+			}
+		},
+		"totaux": {
+			"A": 59,
+			"B": 59
+		},
+		"gagnants": [
+			"A"
+		]
+	}
+]

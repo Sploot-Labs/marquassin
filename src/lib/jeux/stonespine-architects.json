@@ -1,0 +1,218 @@
+{
+	"format": 1,
+	"id": "stonespine-architects",
+	"version": 1,
+	"nom": "Stonespine Architects",
+	"motsCles": [
+		"donjon",
+		"labyrinthe",
+		"roll player",
+		"minotaure",
+		"salles",
+		"architecte",
+		"jordy adan",
+		"thunderworks",
+		"intrafin"
+	],
+	"symbole": "compas",
+	"ambiance": "antiquite",
+	"joueurs": {
+		"min": 1,
+		"max": 5
+	},
+	"mode": "individuel",
+	"manches": 1,
+	"gagnant": "plus-haut",
+	"departage": [
+		{
+			"libelle": "Priorité finale",
+			"valeur": "priorite",
+			"sens": "plus-bas"
+		}
+	],
+	"champs": [
+		{
+			"id": "priorite",
+			"libelle": "Place sur la piste de priorité",
+			"aide": "Votre place à la fin de l'année 4 : 9, 6 puis 3 points. À deux, la 2e place est la dernière",
+			"section": "Classements",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 1,
+					"libelle": "1re"
+				},
+				{
+					"valeur": 2,
+					"libelle": "2e"
+				},
+				{
+					"valeur": 3,
+					"libelle": "3e"
+				},
+				{
+					"valeur": 4,
+					"libelle": "4e"
+				},
+				{
+					"valeur": 5,
+					"libelle": "5e"
+				}
+			]
+		},
+		{
+			"id": "objectif",
+			"libelle": "Carte objectif",
+			"aide": "Égalité : la meilleure priorité passe devant. À deux, pas de 3e place",
+			"section": "Classements",
+			"type": "choix",
+			"options": [
+				{
+					"valeur": 15,
+					"libelle": "1re place : 15"
+				},
+				{
+					"valeur": 9,
+					"libelle": "2e place : 9"
+				},
+				{
+					"valeur": 5,
+					"libelle": "3e place : 5"
+				},
+				{
+					"valeur": 0,
+					"libelle": "Aucun point"
+				}
+			]
+		},
+		{
+			"id": "defi-1",
+			"libelle": "Premier défi",
+			"aide": "Points de la carte défi, selon sa condition",
+			"section": "Cartes défi",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "defi-2",
+			"libelle": "Deuxième défi",
+			"aide": "Points de la carte défi, selon sa condition",
+			"section": "Cartes défi",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "defi-3",
+			"libelle": "Troisième défi",
+			"aide": "Points de la carte défi, selon sa condition",
+			"section": "Cartes défi",
+			"type": "nombre",
+			"min": 0,
+			"max": 100
+		},
+		{
+			"id": "reputation",
+			"libelle": "Étoiles de réputation",
+			"aide": "Étoiles des salles et des jetons, moins les étoiles négatives. Le total peut être négatif",
+			"section": "Donjon",
+			"type": "nombre",
+			"min": -60,
+			"max": 60
+		},
+		{
+			"id": "plan",
+			"libelle": "Demandes du plan remplies",
+			"unite": "une demande",
+			"aide": "De 0 à 8. Avec 4, 5, 6, 7 ou 8 demandes : 5, 7, 10, 14 ou 20 points",
+			"section": "Donjon",
+			"type": "compteur",
+			"min": 0,
+			"max": 8
+		},
+		{
+			"id": "entree",
+			"libelle": "Salles reliées à l'entrée",
+			"aide": "1 point par salle, embranchements compris",
+			"section": "Donjon",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		},
+		{
+			"id": "sortie",
+			"libelle": "Salles reliées à la sortie",
+			"aide": "1 point par salle, même si elle est déjà comptée pour l'entrée",
+			"section": "Donjon",
+			"type": "nombre",
+			"min": 0,
+			"max": 16
+		}
+	],
+	"calculs": [
+		{
+			"id": "points-priorite",
+			"libelle": "Points de priorité",
+			"valeur": {
+				"table": {
+					"valeur": "priorite",
+					"points": [
+						0,
+						9,
+						6,
+						3,
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "points-plan",
+			"libelle": "Points du plan",
+			"valeur": {
+				"table": {
+					"valeur": "plan",
+					"points": [
+						0,
+						0,
+						0,
+						0,
+						5,
+						7,
+						10,
+						14,
+						20
+					]
+				}
+			}
+		}
+	],
+	"score": {
+		"somme": [
+			"points-priorite",
+			"objectif",
+			"defi-1",
+			"defi-2",
+			"defi-3",
+			"reputation",
+			"points-plan",
+			"entree",
+			"sortie"
+		]
+	},
+	"source": {
+		"titre": "Stonespine Architects, livret anglais, Thunderworks Games, 2024",
+		"url": "https://cdn.shopify.com/s/files/1/0525/7753/4134/files/StonespineArchitects-Rulebook-Web.pdf?v=1706052723",
+		"consulteLe": "2026-12-27",
+		"remarque": "Décompte pages 10 et 11, solo page 15. Livret français d'Intrafin non trouvé : les termes français sont traduits par nous. Barème du plan lu sur les images des cartes. Plafonds des défis et des étoiles choisis larges."
+	},
+	"remarques": [
+		"Le décompte se fait une seule fois, à la fin de la quatrième année.",
+		"Égalité au total : la meilleure place sur la piste de priorité l'emporte.",
+		"Carte objectif : s'il faut avoir le plus d'un élément, il en faut au moins un pour marquer. S'il faut en avoir le moins, n'en avoir aucun compte.",
+		"En solo, la priorité est remplacée par l'or final : 1re place si vous avez plus d'or que Jael, sinon 2e. L'application ne calcule pas le score de Jael ; il faut le dépasser pour gagner.",
+		"L'extension Invasion n'est pas prise en compte."
+	]
+}
