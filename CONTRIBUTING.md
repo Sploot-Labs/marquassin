@@ -16,6 +16,8 @@ C'est la contribution la plus utile, et elle ne demande pas d'écrire du code. U
 4. Habille le jeu dans `src/lib/presentations.json` et `src/lib/univers.json` : une phrase, un pictogramme et une couleur par ligne, un emblème dessiné par toi.
 5. Lance `npm run jeux`, puis `node outils/verifier-jeu.ts <id>` et `npm test`.
 
+Si tu corriges un jeu déjà fourni, `npm test` signale que son résultat a changé. Quand c'est voulu, lance `npm run reference`, puis vérifie que seules les lignes de ce jeu ont changé dans `tests/fixtures/score-reference.json`.
+
 Le format est décrit dans le [README](./README.md). Explique le décompte avec tes mots : pas de texte recopié du livret, pas de logo ni d'illustration de l'éditeur.
 
 ## Ajouter une fiche photo

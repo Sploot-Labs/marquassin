@@ -17,6 +17,7 @@
     "start": "node serveur/index.ts",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "test": "vitest run",
+    "reference": "vitest run score-reference --mode reference",
     "e2e": "sh outils/e2e.sh",
     "perf": "node outils/perf.ts"
   },

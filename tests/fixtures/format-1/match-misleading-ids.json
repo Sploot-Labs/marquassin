@@ -1,0 +1,146 @@
+{
+	"type": "partie",
+	"document": {
+		"id": "00000000000000000000000000000033",
+		"format": 1,
+		"partage": {
+			"type": "appareil"
+		},
+		"creeLe": 1766600055000,
+		"modifieLe": 1766600058000,
+		"feuille": {
+			"format": 1,
+			"id": "noms-trompeurs",
+			"version": 1,
+			"nom": "Noms trompeurs",
+			"symbole": "crayon",
+			"motsCles": [
+				"générique",
+				"libre",
+				"simple",
+				"tous les jeux",
+				"plus haut"
+			],
+			"joueurs": {
+				"min": 1,
+				"max": 12
+			},
+			"mode": "individuel",
+			"manches": null,
+			"gagnant": "plus-haut",
+			"champs": [
+				{
+					"id": "manches",
+					"type": "nombre",
+					"libelle": "manches"
+				},
+				{
+					"id": "partage",
+					"type": "nombre",
+					"libelle": "partage"
+				},
+				{
+					"id": "somme",
+					"type": "nombre",
+					"libelle": "somme"
+				}
+			],
+			"score": {
+				"somme": [
+					"manches",
+					"partage",
+					"somme"
+				]
+			}
+		},
+		"participants": [
+			{
+				"id": "a",
+				"nom": "Alix",
+				"couleur": "rouge",
+				"symbole": "etoile",
+				"joueurs": [
+					{
+						"id": "j-a",
+						"nom": "Alix"
+					}
+				]
+			},
+			{
+				"id": "b",
+				"nom": "Noé",
+				"couleur": "bleu",
+				"symbole": "lune",
+				"joueurs": [
+					{
+						"id": "j-b",
+						"nom": "Noé"
+					}
+				]
+			}
+		],
+		"manches": 1,
+		"saisies": {
+			"0|a|manches": {
+				"v": 1,
+				"t": 1766600056000
+			},
+			"0|a|partage": {
+				"v": 2,
+				"t": 1766600057000
+			},
+			"0|a|somme": {
+				"v": 3,
+				"t": 1766600058000
+			}
+		},
+		"note": "",
+		"statut": "en-cours",
+		"termineeLe": null,
+		"dates": {},
+		"journal": [
+			{
+				"id": "00000000000000000000000000000034",
+				"t": 1766600056000,
+				"libelle": "manches de Alix, manche 1",
+				"changements": [
+					{
+						"c": "s:0|a|manches",
+						"avant": null,
+						"apres": 1
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000035",
+				"t": 1766600057000,
+				"libelle": "partage de Alix, manche 1",
+				"changements": [
+					{
+						"c": "s:0|a|partage",
+						"avant": null,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000036",
+				"t": 1766600058000,
+				"libelle": "somme de Alix, manche 1",
+				"changements": [
+					{
+						"c": "s:0|a|somme",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			}
+		],
+		"refaire": [],
+		"position": {
+			"vue": "saisie",
+			"participant": "a",
+			"manche": 0
+		}
+	}
+}

@@ -1,0 +1,144 @@
+{
+	"type": "feuille",
+	"document": {
+		"id": "dddddddddddddddddddddddddddddddd",
+		"partage": {
+			"type": "compte",
+			"id": "c1"
+		},
+		"creeLe": 1766600059000,
+		"modifieLe": 1766600060000,
+		"feuille": {
+			"format": 1,
+			"id": "dddddddddddddddddddddddddddddddd",
+			"version": 2,
+			"nom": "Belote maison",
+			"symbole": "crayon",
+			"ambiance": "sous-bois",
+			"joueurs": {
+				"min": 2,
+				"max": 6
+			},
+			"mode": "individuel",
+			"manches": null,
+			"seuilFin": 500,
+			"gagnant": "plus-haut",
+			"departage": [
+				{
+					"libelle": "plis",
+					"valeur": "plis",
+					"sens": "plus-bas"
+				}
+			],
+			"champs": [
+				{
+					"id": "plis",
+					"libelle": "plis",
+					"type": "compteur",
+					"min": 0,
+					"max": 999,
+					"aide": "Vaut 3 points l'unité"
+				},
+				{
+					"id": "fautes",
+					"libelle": "fautes",
+					"type": "nombre",
+					"min": 0,
+					"max": 99999,
+					"aide": "Retire 2 points l'unité"
+				},
+				{
+					"id": "capot",
+					"libelle": "capot",
+					"type": "case",
+					"points": 10,
+					"aide": "Vaut 10 points"
+				},
+				{
+					"id": "tresor",
+					"libelle": "tresor",
+					"portee": "partie",
+					"type": "nombre",
+					"min": -99999,
+					"max": 99999,
+					"aide": "Vaut 5 points l'unité"
+				}
+			],
+			"score": {
+				"somme": [
+					{
+						"produit": [
+							"plis",
+							3
+						]
+					},
+					{
+						"produit": [
+							"fautes",
+							-2
+						]
+					},
+					"capot"
+				]
+			},
+			"final": {
+				"somme": [
+					{
+						"produit": [
+							"tresor",
+							5
+						]
+					}
+				]
+			},
+			"createur": {
+				"nom": "Belote maison",
+				"min": 2,
+				"max": 6,
+				"mode": "individuel",
+				"manches": null,
+				"gagnant": "plus-haut",
+				"seuil": 500,
+				"departage": {
+					"categorie": "plis",
+					"sens": "plus-bas"
+				},
+				"categories": [
+					{
+						"id": "plis",
+						"nom": "plis",
+						"type": "compteur",
+						"points": 3,
+						"negatif": false,
+						"finDePartie": false
+					},
+					{
+						"id": "fautes",
+						"nom": "fautes",
+						"type": "nombre",
+						"points": 2,
+						"negatif": true,
+						"finDePartie": false
+					},
+					{
+						"id": "capot",
+						"nom": "capot",
+						"type": "bonus",
+						"points": 10,
+						"negatif": false,
+						"finDePartie": false
+					},
+					{
+						"id": "tresor",
+						"nom": "tresor",
+						"type": "nombre",
+						"points": 5,
+						"negatif": false,
+						"finDePartie": true
+					}
+				],
+				"ambiance": "sous-bois"
+			}
+		}
+	}
+}
