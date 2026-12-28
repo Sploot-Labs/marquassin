@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { expect, test, vi } from 'vitest';
 import { loadPhotoGames, createPhotoReader, ReadingFailure } from '../../server/domains/photo/reader.ts';
-import { schemaReponse } from '../../src/lib/moteur/fiche.ts';
+import { readingJsonSchema } from '../../src/lib/domains/match/model/photo-sheet.ts';
 
 const jeu = loadPhotoGames().get('pixies')!;
 const vide = { lu: true, doute: '', elements: [] };
@@ -34,7 +34,7 @@ test('envoie la photo, la fiche et le schéma', async () => {
 		max_tokens: 16000,
 		betas: ['server-side-fallback-2026-07-01'],
 		fallbacks: 'default',
-		output_config: { effort: 'medium', format: { type: 'json_schema', schema: schemaReponse(jeu.feuille) } }
+		output_config: { effort: 'medium', format: { type: 'json_schema', schema: readingJsonSchema(jeu.feuille) } }
 	});
 	const [{ content }] = corps.messages as [{ content: { type: string; source?: unknown }[] }];
 	expect(content.map((b) => b.type)).toEqual(['image', 'text']);

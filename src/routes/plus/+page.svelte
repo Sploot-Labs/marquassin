@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Icone from '#lib/composants/Icone.svelte';
+	import Icon from '#lib/shared/components/Icon.svelte';
 
-	const parties = [
+	const matches = [
 		['Pour jouer', [
 			['/feuilles', 'Mes feuilles', 'Créer le décompte d\'un jeu qui manque', 'crayon'],
 			['/demander', 'Demander un jeu', 'Pour qu\'il rejoigne la bibliothèque', 'enveloppe'],
@@ -20,12 +20,12 @@
 <svelte:head><title>Plus, Marquassin</title></svelte:head>
 <div class="pile ecran">
 	<h1>Plus</h1>
-	{#each parties as [titre, liens] (titre)}
+	{#each matches as [title, links] (title)}
 		<section class="pile serre">
-			<h2>{titre}</h2>
+			<h2>{title}</h2>
 			<ul class="papier">
-				{#each liens as [route, nom, quoi, icone] (route)}
-					<li><a href={resolve(route)}><span class="rond"><Icone nom={icone} /></span><span><strong>{nom}</strong> <span class="discret">{quoi}</span></span><span class="fleche"><Icone nom="retour" taille={1.1} /></span></a></li>
+				{#each links as [route, name, what, icon] (route)}
+					<li><a href={resolve(route)}><span class="rond"><Icon name={icon} /></span><span><strong>{name}</strong> <span class="discret">{what}</span></span><span class="fleche"><Icon name="retour" size={1.1} /></span></a></li>
 				{/each}
 			</ul>
 		</section>

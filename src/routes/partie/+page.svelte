@@ -3,342 +3,349 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { appeler } from '#lib/etat/api.ts';
-	import { app, ecouterDocuments, local, messages } from '#lib/etat/app.svelte.ts';
-	import { copier, poserAmbiance, rejouerPartie } from '#lib/etat/outils.ts';
-	import { aUneFiche } from '#lib/etat/photo.ts';
-	import { estRecue } from '#lib/etat/liens.ts';
-	import { mettreDeCote } from '#lib/etat/secours.ts';
-	import { ambianceDe } from '#lib/jeux/index.ts';
-	import { calculer, manchesOubliees, rienSaisi, type Manche, type Oubli } from '#lib/moteur/calcul.ts';
+	import { roundName } from '#lib/domains/games/model/fields.ts';
+	import { lookOf } from '#lib/domains/games/model/look.ts';
+	import type { Field, Round, Value } from '#lib/domains/games/model/sheet.ts';
+	import { themeOf } from '#lib/domains/games/services/catalog.ts';
+	import { applyTheme } from '#lib/domains/games/services/theme.ts';
+	import type { Match, Participant, Position } from '#lib/domains/match/model/match.ts';
+	import { mergeMatch } from '#lib/domains/match/model/merge.ts';
 	import {
-		ajouterManche,
-		annuler,
-		faireCommencer,
-		nomManche,
-		peutAjouterManche,
-		retablir,
-		rouvrir,
-		saisir,
-		saisirPhoto,
-		etapes,
-		suivant,
-		terminer
-	} from '#lib/moteur/partie.ts';
-	import { fusionnerPartie } from '#lib/moteur/fusion.ts';
-	import { ecrireNombre, enumerer, resume } from '#lib/moteur/textes.ts';
-	import type { Champ, Participant, Partie, Position, Valeur } from '#lib/moteur/types.ts';
-	import { presentationDe } from '#lib/presentation.ts';
-	import Icone from '#lib/composants/Icone.svelte';
-	import Jeton from '#lib/composants/Jeton.svelte';
-	import Dialogue from '#lib/composants/Dialogue.svelte';
-	import Saisie from '#lib/partie/Saisie.svelte';
-	import Tableau from '#lib/partie/Tableau.svelte';
-	import Resultat from '#lib/partie/Resultat.svelte';
-	import Options from '#lib/partie/Options.svelte';
+		addRound,
+		canAddRound,
+		enterPhoto,
+		enterValue,
+		finishMatch,
+		nextStep,
+		putFirst,
+		redo,
+		reopenMatch,
+		stepsOf,
+		undo
+	} from '#lib/domains/match/model/play.ts';
+	import { computeScores, findOmissions, nothingEntered, type Omission } from '#lib/domains/match/model/scoring.ts';
+	import { matchSummary } from '#lib/domains/match/model/text.ts';
+	import { isReceived } from '#lib/domains/match/services/list.ts';
+	import { hasPhotoSheet } from '#lib/domains/match/services/photo.ts';
+	import { replay } from '#lib/domains/match/services/start.ts';
+	import { callApi } from '#lib/shared/api.ts';
+	import { copyText } from '#lib/shared/device.ts';
+	import { formatNumber, joinNames } from '#lib/shared/model/text.ts';
+	import { app } from '#lib/shared/state/app.svelte.ts';
+	import { messages } from '#lib/shared/state/messages.svelte.ts';
+	import { onDocumentChange } from '#lib/shared/storage/changes.ts';
+	import { localSetting } from '#lib/shared/storage/local.ts';
+	import { saveDraft } from '#lib/shared/storage/rescue.ts';
+	import Icon from '#lib/shared/components/Icon.svelte';
+	import Token from '#lib/domains/players/components/Token.svelte';
+	import Dialog from '#lib/shared/components/Dialog.svelte';
+	import Entry from '#lib/domains/match/components/Entry.svelte';
+	import ScoreTable from '#lib/domains/match/components/ScoreTable.svelte';
+	import Result from '#lib/domains/match/components/Result.svelte';
+	import Options from '#lib/domains/match/components/Options.svelte';
 
-	let partie = $state.raw<Partie | null>(null);
-	let etat = $state<'charge' | 'prete' | 'absente'>('charge');
+	let match = $state.raw<Match | null>(null);
+	let status = $state<'charge' | 'prete' | 'absente'>('charge');
 	let options = $state(false);
-	let annonce = $state('');
-	let echec = $state(false);
+	let announcement = $state('');
+	let failed = $state(false);
 
-	const r = $derived(partie && calculer(partie));
-	const pos = $derived(partie?.position);
-	const actif = $derived(
-		partie?.participants.find((p) => p.id === pos?.participant && !p.retire) ??
-			partie?.participants.find((p) => !p.retire)
+	const r = $derived(match && computeScores(match));
+	const pos = $derived(match?.position);
+	const active = $derived(
+		match?.participants.find((p) => p.id === pos?.participant && !p.retire) ??
+			match?.participants.find((p) => !p.retire)
 	);
-	const ra = $derived(r?.participants.find((x) => x.participant.id === actif?.id));
-	const caseActive = $derived(pos?.manche === 'F' ? ra?.finale : ra?.manches[pos?.manche ?? 0]);
-	const finie = $derived(partie?.statut === 'terminee');
-	const suite = $derived(partie && r ? suivant(partie, r.finAtteinte) : null);
-	const voisin = $derived(
-		suite && 'participant' in suite ? partie?.participants.find((p) => p.id === suite.participant) : null
+	const ra = $derived(r?.participants.find((x) => x.participant.id === active?.id));
+	const activeCell = $derived(pos?.manche === 'F' ? ra?.final : ra?.rounds[pos?.manche ?? 0]);
+	const finished = $derived(match?.statut === 'terminee');
+	const next = $derived(match && r ? nextStep(match, r.endReached) : null);
+	const neighbour = $derived(
+		next && 'participant' in next ? match?.participants.find((p) => p.id === next.participant) : null
 	);
 
-	const oublis = $derived(partie && r && !finie ? manchesOubliees(partie, r) : []);
-	/** Seule la manche qui vient de passer est rappelée pendant la saisie. Les autres attendent la fin. */
-	const oublisRecents = $derived(
-		oublis.filter((o) => o.manche === (pos?.manche === 'F' ? (partie?.manches ?? 0) : (pos?.manche ?? 0)) - 1)
+	const omissions = $derived(match && r && !finished ? findOmissions(match, r) : []);
+	/** Only the round that just ended is recalled during entry. The others wait for the end. */
+	const recentOmissions = $derived(
+		omissions.filter((o) => o.round === (pos?.manche === 'F' ? (match?.manches ?? 0) : (pos?.manche ?? 0)) - 1)
 	);
-	const nomOubli = (o: Oubli) => `${o.participant.nom}, ${nomManche(partie!.feuille, o.manche).toLowerCase()}`;
-	let finOuverte = $state(false);
-	/** La partie d'un proche : lui seul peut l'abandonner. */
-	const recue = $derived(partie ? estRecue(partie) : false);
+	const omissionName = (o: Omission) => `${o.participant.nom}, ${roundName(match!.feuille, o.round).toLowerCase()}`;
+	let endOpen = $state(false);
+	/** A friend's match: only they can give it up. */
+	const received = $derived(match ? isReceived(match) : false);
 
-	const presentation = $derived(presentationDe(partie?.feuille.id ?? ''));
-	/** Garde l'onglet de la manche en cours visible, sans faire bouger la page. */
-	const centrer = (ici: boolean) => (b: HTMLElement) => {
+	const look = $derived(lookOf(match?.feuille.id ?? ''));
+	/** Keeps the tab of the current round visible, without moving the page. */
+	const center = (here: boolean) => (b: HTMLElement) => {
 		const l = b.parentElement;
-		if (ici && l) l.scrollLeft = b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2;
+		if (here && l) l.scrollLeft = b.offsetLeft - (l.clientWidth - b.offsetWidth) / 2;
 	};
 
-	const idJeu = $derived(partie?.feuille.id);
-	const ambiance = $derived(partie ? ambianceDe(partie.feuille) : etat === 'absente' ? 'table' : null);
+	const gameId = $derived(match?.feuille.id);
+	const theme = $derived(match ? themeOf(match.feuille) : status === 'absente' ? 'table' : null);
 	$effect(() => {
-		if (!ambiance) return;
-		local('ambiance', ambiance);
-		local('jeu', idJeu ?? '');
-		return poserAmbiance(ambiance, idJeu);
+		if (!theme) return;
+		localSetting('ambiance', theme);
+		localSetting('jeu', gameId ?? '');
+		return applyTheme(theme, gameId);
 	});
-	/* L'accueil garde la place de cette partie dès le premier retour. */
+	/* The home page keeps the place of this match from the first return. */
 	$effect(() => {
-		if (!partie) return;
-		const avant = local('accueil') ?? '';
-		const jeux = /jeux\d/.exec(avant)?.[0] ?? '';
-		local('accueil', `${finie ? 'rejouer' : avant.includes('rejouer') ? 'reprise rejouer' : 'reprise'} ${jeux}`.trim());
+		if (!match) return;
+		const previous = localSetting('accueil') ?? '';
+		const games = /jeux\d/.exec(previous)?.[0] ?? '';
+		localSetting('accueil', `${finished ? 'rejouer' : previous.includes('rejouer') ? 'reprise rejouer' : 'reprise'} ${games}`.trim());
 	});
 
 	const id = () => new URL(location.href).searchParams.get('id') ?? '';
 
-	async function charger() {
-		const depot = await app.depot();
-		const lue = await depot.lire('partie', id());
-		/* Une frappe a pu avoir lieu pendant la lecture : on fusionne. */
-		partie = lue && partie?.id === lue.id ? { ...fusionnerPartie(partie, lue), position: partie.position } : lue;
-		etat = lue ? 'prete' : 'absente';
+	async function load() {
+		const store = await app.store();
+		const loaded = await store.get('partie', id());
+		/* Something may have been typed while reading: merge. */
+		match = loaded && match?.id === loaded.id ? { ...mergeMatch(match, loaded), position: match.position } : loaded;
+		status = loaded ? 'prete' : 'absente';
 	}
 
-	/* Les écritures se suivent, dans l'ordre, sans bloquer l'écran. */
-	let file: Promise<unknown> = Promise.resolve();
-	function garder(p: Partie) {
-		const retirer = mettreDeCote(p);
-		file = file
+	/* Saves follow each other, in order, without blocking the screen. */
+	let writes: Promise<unknown> = Promise.resolve();
+	function keep(p: Match) {
+		const dropDraft = saveDraft(p);
+		writes = writes
 			.then(async () => {
-				await (await app.depot()).enregistrer('partie', p);
-				retirer();
-				echec = false;
+				await (await app.store()).save('partie', p);
+				dropDraft();
+				failed = false;
 			})
 			.catch((e) => {
 				console.error(e);
-				echec = true;
+				failed = true;
 			});
 	}
-	function modifier(f: (p: Partie) => Partie) {
-		if (!partie) return;
-		const avant = partie;
-		partie = f(partie);
-		if (partie !== avant) garder(partie);
+	function editMatch(f: (p: Match) => Match) {
+		if (!match) return;
+		const previous = match;
+		match = f(match);
+		if (match !== previous) keep(match);
 	}
-	function aller(p: Partial<Position>) {
-		modifier((x) => ({ ...x, position: { ...x.position, ...p } }));
+	function moveTo(p: Partial<Position>) {
+		editMatch((x) => ({ ...x, position: { ...x.position, ...p } }));
 	}
 
-	let minuteur: ReturnType<typeof setTimeout> | undefined;
-	/** Un seul message après une rafale de touches. */
-	function annoncer(champ: string) {
-		clearTimeout(minuteur);
-		minuteur = setTimeout(() => {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	/** A single message after a burst of keys. */
+	function announce(inputId: string) {
+		clearTimeout(timer);
+		timer = setTimeout(() => {
 			const t = ra?.total;
-			annonce = `${champ}. Total de ${actif?.nom} : ${t == null ? 'vide' : ecrireNombre(t)}.`;
+			announcement = `${inputId}. Total de ${active?.nom} : ${t == null ? 'vide' : formatNumber(t)}.`;
 		}, 900);
 	}
-	function noter(c: Champ, v: Valeur | null, fusion?: string) {
-		if (!partie || !actif || !pos) return;
-		const { id: qui } = actif;
-		const { manche } = pos;
-		modifier((x) => saisir(x, manche, qui, c.id, v, fusion));
-		const texte = v === null ? 'vide' : Array.isArray(v) ? v.join(', ') || 'aucune' : v === true ? 'oui' : v === false ? 'non' : ecrireNombre(v);
-		annoncer(`${c.libelle} : ${texte}`);
+	function enterFieldValue(c: Field, v: Value | null, merged?: string) {
+		if (!match || !active || !pos) return;
+		const { id: who } = active;
+		const { manche: round } = pos;
+		editMatch((x) => enterValue(x, round, who, c.id, v, merged));
+		const text = v === null ? 'vide' : Array.isArray(v) ? v.join(', ') || 'aucune' : v === true ? 'oui' : v === false ? 'non' : formatNumber(v);
+		announce(`${c.libelle} : ${text}`);
 	}
-	function reculer(f: typeof annuler, verbe: string) {
-		const action = f === annuler ? partie?.journal.at(-1) : partie?.refaire.at(-1);
+	function stepBack(f: typeof undo, verb: string) {
+		const action = f === undo ? match?.journal.at(-1) : match?.refaire.at(-1);
 		if (!action) return;
-		modifier((x) => f(x));
-		clearTimeout(minuteur);
-		annonce = `${verbe} : ${action.libelle}.`;
-		/* Montre la case concernée, sinon l'annulation passerait inaperçue. */
+		editMatch((x) => f(x));
+		clearTimeout(timer);
+		announcement = `${verb} : ${action.libelle}.`;
+		/* Shows the cell concerned, otherwise undoing would go unnoticed. */
 		const c = action.changements.find((x) => x.c.startsWith('s:'))?.c.slice(2).split('|');
-		if (c && partie) {
-			const manche: Manche = c[0] === 'F' ? 'F' : Number(c[0]);
-			if (manche === 'F' || manche < partie.manches) aller({ participant: c[1]!, manche });
+		if (c && match) {
+			const round: Round = c[0] === 'F' ? 'F' : Number(c[0]);
+			if (round === 'F' || round < match.manches) moveTo({ participant: c[1]!, manche: round });
 		}
-		if (partie && typeof partie.position.manche === 'number' && partie.position.manche >= partie.manches)
-			aller({ manche: partie.manches - 1 });
+		if (match && typeof match.position.manche === 'number' && match.position.manche >= match.manches)
+			moveTo({ manche: match.manches - 1 });
 	}
-	/** Jeux que ce compte peut lire en photo, avec la version de leur feuille. */
+	/** Games this account can read from a photo, with the version of their sheet. */
 	let photos = $state.raw<Record<string, number>>({});
-	const idCompte = $derived(app.compte?.id);
+	const accountId = $derived(app.account?.id);
 	$effect(() => {
 		photos = {};
-		if (!idCompte || !idJeu || !aUneFiche(idJeu)) return;
-		let fini = false;
-		/* Sans réseau ou sans réponse, le bouton n'apparaît pas : la saisie à la main suffit. */
-		appeler<{ photos?: Record<string, number> | null }>('GET', '/moi').then(
-			(d) => !fini && (photos = d.photos ?? {}),
+		if (!accountId || !gameId || !hasPhotoSheet(gameId)) return;
+		let done = false;
+		/* Without a network or an answer, the button does not appear: entering by hand is enough. */
+		callApi<{ photos?: Record<string, number> | null }>('GET', '/moi').then(
+			(d) => !done && (photos = d.photos ?? {}),
 			() => {}
 		);
-		return () => (fini = true);
+		return () => (done = true);
 	});
-	const photoPossible = $derived(!!partie && pos?.manche !== 'F' && photos[partie.feuille.id] === partie.feuille.version);
-	let photo = $state.raw<{ Boite: typeof import('#lib/partie/Photo.svelte').default; qui: Participant; manche: number } | null>(null);
-	let photoOuverte = $state(false);
-	async function photographier() {
-		if (!actif || typeof pos?.manche !== 'number') return;
-		const cible = { qui: actif, manche: pos.manche };
+	const canPhotograph = $derived(!!match && pos?.manche !== 'F' && photos[match.feuille.id] === match.feuille.version);
+	let photo = $state.raw<{ Component: typeof import('#lib/domains/match/components/PhotoReader.svelte').default; who: Participant; round: number } | null>(null);
+	let photoOpen = $state(false);
+	async function takePhoto() {
+		if (!active || typeof pos?.manche !== 'number') return;
+		const target = { who: active, round: pos.manche };
 		try {
-			photo = { Boite: (await import('#lib/partie/Photo.svelte')).default, ...cible };
-			photoOuverte = true;
+			photo = { Component: (await import('#lib/domains/match/components/PhotoReader.svelte')).default, ...target };
+			photoOpen = true;
 		} catch {
-			messages.dire('Pas de réseau. Réessayez une fois connecté, ou saisissez les points à la main.');
+			messages.say('Pas de réseau. Réessayez une fois connecté, ou saisissez les points à la main.');
 		}
 	}
-	function garderPhoto(valeurs: Record<string, Valeur | null>) {
-		if (!photo || !partie) return;
-		const { qui, manche } = photo;
-		/* Un autre appareil a pu terminer la partie entre-temps. Comme pour une correction, elle se rouvre : la lecture n'est pas perdue. */
-		if (partie.statut === 'terminee') {
-			modifier((x) => rouvrir(x));
-			messages.dire('La partie était terminée. Elle est rouverte avec les points de cette photo.');
+	function keepPhoto(values: Record<string, Value | null>) {
+		if (!photo || !match) return;
+		const { who, round } = photo;
+		/* Another device may have finished the match meanwhile. As for a correction, it is reopened: the reading is not lost. */
+		if (match.statut === 'terminee') {
+			editMatch((x) => reopenMatch(x));
+			messages.say('La partie était terminée. Elle est rouverte avec les points de cette photo.');
 		}
-		modifier((x) => saisirPhoto(x, manche, qui.id, valeurs));
-		annoncer(`Photo de ${qui.nom} enregistrée`);
+		editMatch((x) => enterPhoto(x, round, who.id, values));
+		announce(`Photo de ${who.nom} enregistrée`);
 	}
-	/** Tant que rien n'est fait, il n'y a rien à annuler : la barre propose de tirer le premier joueur. */
-	const auDepart = $derived(!!partie && !partie.journal.length && !partie.refaire.length);
-	const coureurs = $derived(partie?.participants.filter((p) => !p.retire) ?? []);
-	let course = $state.raw<typeof import('#lib/tirage/Course.svelte').default | null>(null);
-	let courseOuverte = $state(false);
-	async function tirer() {
+	/** While nothing is done, there is nothing to undo: the bar offers to draw the first player. */
+	const untouched = $derived(!!match && !match.journal.length && !match.refaire.length);
+	const runners = $derived(match?.participants.filter((p) => !p.retire) ?? []);
+	let RaceComponent = $state.raw<typeof import('#lib/domains/draw/components/Race.svelte').default | null>(null);
+	let raceOpen = $state(false);
+	async function drawFirst() {
 		try {
-			course = (await import('#lib/tirage/Course.svelte')).default;
-			courseOuverte = true;
+			RaceComponent = (await import('#lib/domains/draw/components/Race.svelte')).default;
+			raceOpen = true;
 		} catch {
-			messages.dire('Pas de réseau. Réessayez une fois connecté.');
+			messages.say('Pas de réseau. Réessayez une fois connecté.');
 		}
 	}
-	function garderOrdre(gagnant: number) {
-		const premier = coureurs[gagnant];
-		if (!premier) return;
-		modifier((x) => faireCommencer(x, premier.id));
-		void viser('#joueur-actif');
+	function keepOrder(winner: number) {
+		const first = runners[winner];
+		if (!first) return;
+		editMatch((x) => putFirst(x, first.id));
+		void focusOn('#joueur-actif');
 	}
-	async function viser(selecteur: string) {
+	async function focusOn(selector: string) {
 		await tick();
-		document.querySelector<HTMLElement>(selecteur)?.focus({ preventScroll: true });
+		document.querySelector<HTMLElement>(selector)?.focus({ preventScroll: true });
 		scrollTo({ top: 0 });
 	}
-	/** Un oubli fausserait le résultat, et une partie sans point n'en a pas : on demande d'abord. */
-	function finir(quandMeme = false) {
-		if (!partie) return;
-		finOuverte = !quandMeme && (rienSaisi(partie) || oublis.length > 0);
-		if (finOuverte) return;
-		modifier((x) => terminer(x));
-		void viser('#titre-partie');
+	/** An omission would distort the result, and a match without points has none: ask first. */
+	function finish(anyway = false) {
+		if (!match) return;
+		endOpen = !anyway && (nothingEntered(match) || omissions.length > 0);
+		if (endOpen) return;
+		editMatch((x) => finishMatch(x));
+		void focusOn('#titre-partie');
 	}
-	async function abandonner() {
-		if (!partie) return;
-		const { id: laquelle } = partie;
-		await file;
-		await (await app.depot()).supprimer('partie', laquelle);
+	async function discard() {
+		if (!match) return;
+		const { id: discardedId } = match;
+		await writes;
+		await (await app.store()).delete('partie', discardedId);
 		await goto(resolve('/'), { replaceState: true });
-		messages.dire("Partie abandonnée. Elle n'apparaît pas dans l'historique.");
+		messages.say("Partie abandonnée. Elle n'apparaît pas dans l'historique.");
 	}
-	function avancer() {
-		if (!suite) return;
-		if (suite.type === 'terminer') return finir();
-		if (suite.type === 'nouvelle-manche')
-			modifier((x) => {
-				const y = ajouterManche(x);
-				return { ...y, position: { ...y.position, participant: suite.participant, manche: y.manches - 1 } };
+	function advance() {
+		if (!next) return;
+		if (next.type === 'terminer') return finish();
+		if (next.type === 'nouvelle-manche')
+			editMatch((x) => {
+				const y = addRound(x);
+				return { ...y, position: { ...y.position, participant: next.participant, manche: y.manches - 1 } };
 			});
-		else aller({ participant: suite.participant, manche: suite.manche });
+		else moveTo({ participant: next.participant, manche: next.round });
 		scrollTo({ top: 0 });
-		const p = partie?.participants.find((x) => x.id === suite.participant);
-		annonce = `${p?.nom}, ${nomManche(partie!.feuille, partie!.position.manche).toLowerCase()}.`;
+		const p = match?.participants.find((x) => x.id === next.participant);
+		announcement = `${p?.nom}, ${roundName(match!.feuille, match!.position.manche).toLowerCase()}.`;
 	}
-	function corriger(participant: string, manche: Manche) {
-		if (partie?.participants.find((p) => p.id === participant)?.retire) {
-			messages.dire('Ce joueur est retiré. Remettez-le depuis les options pour corriger ses points.');
+	function correct(participant: string, round: Round) {
+		if (match?.participants.find((p) => p.id === participant)?.retire) {
+			messages.say('Ce joueur est retiré. Remettez-le depuis les options pour corriger ses points.');
 			return;
 		}
-		if (finie) modifier((x) => rouvrir(x));
-		modifier((x) => ouvrirManche(x, manche));
-		aller({ participant, manche, vue: 'saisie' });
-		void viser('#joueur-actif');
+		if (finished) editMatch((x) => reopenMatch(x));
+		editMatch((x) => openRound(x, round));
+		moveTo({ participant, manche: round, vue: 'saisie' });
+		void focusOn('#joueur-actif');
 	}
-	/** Nombre de manches connu : toutes ont leur onglet, même à venir. */
-	const toutes = (p: Partie): Manche[] => [
+	/** Known number of rounds: all have their tab, even those to come. */
+	const all = (p: Match): Round[] => [
 		...Array.from({ length: Math.max(p.manches, p.feuille.manches ?? 0) }, (_, i) => i),
-		...(etapes(p).includes('F') ? (['F'] as const) : [])
+		...(stepsOf(p).includes('F') ? (['F'] as const) : [])
 	];
-	const ouvrirManche = (x: Partie, m: Manche) => {
-		while (m !== 'F' && m >= x.manches && peutAjouterManche(x)) x = ajouterManche(x);
+	const openRound = (x: Match, m: Round) => {
+		while (m !== 'F' && m >= x.manches && canAddRound(x)) x = addRound(x);
 		return x;
 	};
-	function choisirManche(m: Manche) {
-		modifier((x) => {
-			const y = ouvrirManche(x, m);
+	function chooseRound(m: Round) {
+		editMatch((x) => {
+			const y = openRound(x, m);
 			return { ...y, position: { ...y.position, manche: m } };
 		});
 	}
-	function nouvelleManche() {
-		modifier((x) => {
-			const y = ajouterManche(x);
+	function newRound() {
+		editMatch((x) => {
+			const y = addRound(x);
 			return { ...y, position: { ...y.position, manche: y.manches - 1 } };
 		});
 	}
 
-	/* L'écran reste allumé tant que la page est visible et l'option active. */
+	/* The screen stays on while the page is visible and the option is active. */
 	$effect(() => {
-		if (!app.ecranAllume || !partie || finie || !('wakeLock' in navigator)) return;
-		let verrou: WakeLockSentinel | null = null;
-		let fini = false;
-		const demander = async () => {
-			if (document.visibilityState !== 'visible' || (verrou && !verrou.released)) return;
+		if (!app.keepAwake || !match || finished || !('wakeLock' in navigator)) return;
+		let lock: WakeLockSentinel | null = null;
+		let done = false;
+		const requestLock = async () => {
+			if (document.visibilityState !== 'visible' || (lock && !lock.released)) return;
 			try {
 				const v = await navigator.wakeLock.request('screen');
-				if (fini) void v.release();
-				else verrou = v;
+				if (done) void v.release();
+				else lock = v;
 			} catch {
-				/* Batterie faible ou refus : la partie continue normalement. */
+				/* Low battery or refusal: the match goes on normally. */
 			}
 		};
-		void demander();
-		document.addEventListener('visibilitychange', demander);
+		void requestLock();
+		document.addEventListener('visibilitychange', requestLock);
 		return () => {
-			fini = true;
-			document.removeEventListener('visibilitychange', demander);
-			void verrou?.release();
+			done = true;
+			document.removeEventListener('visibilitychange', requestLock);
+			void lock?.release();
 		};
 	});
 
-	let vu = $state('');
+	let seen = $state('');
 	$effect(() => {
-		const voulu = page.url.searchParams.get('id') ?? '';
-		if (voulu === vu) return;
-		vu = voulu;
-		partie = null;
-		etat = 'charge';
-		charger().catch((e) => {
+		const requestedId = page.url.searchParams.get('id') ?? '';
+		if (requestedId === seen) return;
+		seen = requestedId;
+		match = null;
+		status = 'charge';
+		load().catch((e) => {
 			console.error(e);
-			etat = 'absente';
+			status = 'absente';
 		});
 	});
 	onMount(() =>
-		ecouterDocuments((type, qui) => {
-			if (type === 'partie' && qui === id()) void charger();
+		onDocumentChange((type, who) => {
+			if (type === 'partie' && who === id()) void load();
 		})
 	);
 
-	function clavier(e: KeyboardEvent) {
-		if (options || photoOuverte || courseOuverte || finOuverte || !(e.ctrlKey || e.metaKey) || e.altKey) return;
+	function onKeydown(e: KeyboardEvent) {
+		if (options || photoOpen || raceOpen || endOpen || !(e.ctrlKey || e.metaKey) || e.altKey) return;
 		const t = e.key.toLowerCase();
 		if (t === 'z' || t === 'y') {
 			e.preventDefault();
-			if (t === 'y' || e.shiftKey) reculer(retablir, 'Rétabli');
-			else reculer(annuler, 'Annulé');
+			if (t === 'y' || e.shiftKey) stepBack(redo, 'Rétabli');
+			else stepBack(undo, 'Annulé');
 		}
 	}
 </script>
 
-<svelte:window onkeydown={clavier} />
+<svelte:window onkeydown={onKeydown} />
 <svelte:head>
-	<title>{partie ? `${finie ? 'Résultat de' : 'Partie de'} ${partie.feuille.nom}` : 'Partie'}, Marquassin</title>
+	<title>{match ? `${finished ? 'Résultat de' : 'Partie de'} ${match.feuille.nom}` : 'Partie'}, Marquassin</title>
 </svelte:head>
 
-{#if etat === 'absente'}
+{#if status === 'absente'}
 	<div class="pile vide">
 		<h1>Partie introuvable</h1>
 		<p>Elle a été supprimée, ou elle se trouve sur un autre appareil. Vous pouvez la chercher dans l'historique ou en commencer une autre.</p>
@@ -347,57 +354,57 @@
 			<a class="btn" href={resolve('/historique')}>Voir l'historique</a>
 		</div>
 	</div>
-{:else if !partie || !r || !pos || !actif}
+{:else if !match || !r || !pos || !active}
 	<div class="pile vide"><h1>Partie</h1><p>Lecture de la partie…</p></div>
 {:else}
-	{const p = $derived(partie)}
+	{const p = $derived(match)}
 	<div class="tete">
-		<a class="btn nu" href={resolve('/')} aria-label="Quitter la partie, elle reste enregistrée"><Icone nom="retour" /></a>
-		<h1 id="titre-partie" tabindex="-1">{p.feuille.nom}{#if finie}<span class="sr">, résultat</span>{/if}</h1>
-		<button class="btn nu" type="button" onclick={() => (options = true)}><Icone nom="options" />Options</button>
+		<a class="btn nu" href={resolve('/')} aria-label="Quitter la partie, elle reste enregistrée"><Icon name="retour" /></a>
+		<h1 id="titre-partie" tabindex="-1">{p.feuille.nom}{#if finished}<span class="sr">, résultat</span>{/if}</h1>
+		<button class="btn nu" type="button" onclick={() => (options = true)}><Icon name="options" />Options</button>
 	</div>
 
-	{#if echec}
+	{#if failed}
 		<p class="papier erreur alerte" role="alert">
 			La dernière saisie n'est pas enregistrée. Libérez de la place sur l'appareil, puis touchez une case pour réessayer. Ne fermez pas cette page.
 		</p>
 	{/if}
 
-	{#if finie}
+	{#if finished}
 		<div class="fin pile ecran">
-			<Resultat partie={p} resultats={r} />
+			<Result match={p} results={r} />
 			<div class="rang actions">
-				<button class="btn principal" type="button" onclick={() => rejouerPartie(p)}>Rejouer avec les mêmes joueurs</button>
-				<button class="btn" type="button" onclick={() => copier(resume(p))}>Copier le résumé</button>
+				<button class="btn principal" type="button" onclick={() => replay(p)}>Rejouer avec les mêmes joueurs</button>
+				<button class="btn" type="button" onclick={() => copyText(matchSummary(p))}>Copier le résumé</button>
 				<a class="btn" href={resolve(`/imprimer?partie=${p.id}`)}>Imprimer</a>
-				<button class="btn" type="button" onclick={() => { modifier((x) => rouvrir(x)); void viser('#joueur-actif'); }}>Reprendre la partie</button>
+				<button class="btn" type="button" onclick={() => { editMatch((x) => reopenMatch(x)); void focusOn('#joueur-actif'); }}>Reprendre la partie</button>
 			</div>
-			<Tableau partie={p} resultats={r} {corriger} />
+			<ScoreTable match={p} results={r} onCorrect={correct} />
 			{#if p.note}<section class="papier"><h2>Note</h2><p class="note">{p.note}</p></section>{/if}
 			<div><a class="btn nu" href={resolve('/')}>Changer de jeu</a></div>
 		</div>
 	{:else}
 		<div class="plateau" data-vue={pos.vue}>
 			<div class="ardoise">
-				<h2 id="joueur-actif" tabindex="-1"><Jeton {...actif} grand /><span class="qui">{actif.nom}</span></h2>
+				<h2 id="joueur-actif" tabindex="-1"><Token {...active} large /><span class="qui">{active.nom}</span></h2>
 				<p class="total">
 					<span>Total</span>
-					<strong class={['chiffres', { rien: ra?.total == null }]} data-total>{ra?.total == null ? 'vide' : ecrireNombre(ra.total)}</strong>
+					<strong class={['chiffres', { rien: ra?.total == null }]} data-total>{ra?.total == null ? 'vide' : formatNumber(ra.total)}</strong>
 				</p>
 				{#if p.feuille.manches !== 1}
-					{const liste = $derived(toutes(p))}
+					{const list = $derived(all(p))}
 					<div class="manches" role="group" aria-label="Manche">
-						{#each liste as m (m)}
-							{const ici = $derived(m === pos.manche)}
-							{const nom = $derived(nomManche(p.feuille, m))}
-							{const regle = $derived(m === 'F' ? undefined : presentation.regles?.[m])}
-							<button type="button" aria-current={ici ? 'true' : undefined} onclick={() => choisirManche(m)} {@attach centrer(ici)}>
-								{#if liste.length <= 4 || ici || m === 'F'}<span>{nom}</span>{:else}<span class="sr">{nom}</span><span aria-hidden="true">{m + 1}</span>{/if}
-								{#if regle && (liste.length <= 4 || ici)}<small>{regle}</small>{/if}
+						{#each list as m (m)}
+							{const here = $derived(m === pos.manche)}
+							{const name = $derived(roundName(p.feuille, m))}
+							{const rule = $derived(m === 'F' ? undefined : look.regles?.[m])}
+							<button type="button" aria-current={here ? 'true' : undefined} onclick={() => chooseRound(m)} {@attach center(here)}>
+								{#if list.length <= 4 || here || m === 'F'}<span>{name}</span>{:else}<span class="sr">{name}</span><span aria-hidden="true">{m + 1}</span>{/if}
+								{#if rule && (list.length <= 4 || here)}<small>{rule}</small>{/if}
 							</button>
 						{/each}
-						{#if p.feuille.manches === null && peutAjouterManche(p)}
-							<button type="button" aria-label="Ajouter : {nomManche(p.feuille, p.manches).toLowerCase()}" onclick={nouvelleManche}><Icone nom="plus" /></button>
+						{#if p.feuille.manches === null && canAddRound(p)}
+							<button type="button" aria-label="Ajouter : {roundName(p.feuille, p.manches).toLowerCase()}" onclick={newRound}><Icon name="plus" /></button>
 						{/if}
 					</div>
 				{/if}
@@ -407,95 +414,95 @@
 				{#if p.participants.length > 1}
 					<ul class="ratelier" aria-label="Choisir un joueur">
 						{#each r.participants.filter((x) => !x.participant.retire) as x (x.participant.id)}
-							{const ici = $derived(x.participant.id === actif.id)}
+							{const here = $derived(x.participant.id === active.id)}
 							<li>
-								<button type="button" data-couleur={x.participant.couleur} aria-current={ici ? 'true' : undefined} onclick={() => aller({ participant: x.participant.id })}>
-									<Jeton {...x.participant} />
-									<span class="chiffres">{#if x.total === null}<span class="sr">vide</span>{:else}{ecrireNombre(x.total)}{/if}</span>
+								<button type="button" data-couleur={x.participant.couleur} aria-current={here ? 'true' : undefined} onclick={() => moveTo({ participant: x.participant.id })}>
+									<Token {...x.participant} />
+									<span class="chiffres">{#if x.total === null}<span class="sr">vide</span>{:else}{formatNumber(x.total)}{/if}</span>
 									<span class="petit-nom">{x.participant.nom}</span>
 								</button>
 							</li>
 						{/each}
 					</ul>
 				{/if}
-				{#if photoPossible}
-					<div><button class="btn photo" type="button" onclick={photographier}><Icone nom="photo" />Compter avec une photo</button></div>
+				{#if canPhotograph}
+					<div><button class="btn photo" type="button" onclick={takePhoto}><Icon name="photo" />Compter avec une photo</button></div>
 				{/if}
-				{#if oublisRecents[0]}
+				{#if recentOmissions[0]}
 					<div class="papier rang entre oubli" role="status">
-						<p>{nomManche(p.feuille, oublisRecents[0].manche)} : {enumerer(oublisRecents.map((o) => o.participant.nom))} {oublisRecents.length > 1 ? "n'ont" : "n'a"} pas de points.</p>
-						<button class="btn" type="button" onclick={() => corriger(oublisRecents[0]!.participant.id, oublisRecents[0]!.manche)}>Compléter</button>
+						<p>{roundName(p.feuille, recentOmissions[0].round)} : {joinNames(recentOmissions.map((o) => o.participant.nom))} {recentOmissions.length > 1 ? "n'ont" : "n'a"} pas de points.</p>
+						<button class="btn" type="button" onclick={() => correct(recentOmissions[0]!.participant.id, recentOmissions[0]!.round)}>Compléter</button>
 					</div>
 				{/if}
-				<Saisie partie={p} participant={actif} resultat={caseActive} saisir={noter} valider={avancer} />
-				{#if r.finAtteinte}
+				<Entry match={p} participant={active} result={activeCell} onEnter={enterFieldValue} onNext={advance} />
+				{#if r.endReached}
 					<div class="papier rang entre">
 						<p>{p.feuille.seuilFin !== undefined && p.feuille.manches === null ? `Un total a atteint ${p.feuille.seuilFin} : la partie peut s'arrêter.` : 'Tout est rempli.'}</p>
-						<button class="btn" type="button" onclick={() => finir()}>Voir le résultat</button>
+						<button class="btn" type="button" onclick={() => finish()}>Voir le résultat</button>
 					</div>
 				{:else}
 					<div class="rang">
-						<button class="btn nu" type="button" onclick={() => finir()}>Terminer la partie maintenant</button>
+						<button class="btn nu" type="button" onclick={() => finish()}>Terminer la partie maintenant</button>
 					</div>
 				{/if}
 			</div>
 
 			<section class="grille" aria-labelledby="t-tableau">
-				<h2 id="t-tableau" tabindex="-1">{presentation.titre ?? 'Tableau des scores'}</h2>
-				<Tableau partie={p} resultats={r} {corriger} />
+				<h2 id="t-tableau" tabindex="-1">{look.titre ?? 'Tableau des scores'}</h2>
+				<ScoreTable match={p} results={r} onCorrect={correct} />
 			</section>
 		</div>
 
 		<div class="barre" role="group" aria-label="Actions de la partie">
-			{#if auDepart && coureurs.length > 1}
-				<button class="premier" type="button" onclick={tirer}><Icone nom="patte" />Qui commence ?</button>
+			{#if untouched && runners.length > 1}
+				<button class="premier" type="button" onclick={drawFirst}><Icon name="patte" />Qui commence ?</button>
 			{:else}
-				<button type="button" aria-disabled={!p.journal.length} onclick={() => reculer(annuler, 'Annulé')}><Icone nom="annuler" />Annuler</button>
-				<button type="button" aria-disabled={!p.refaire.length} onclick={() => reculer(retablir, 'Rétabli')}><Icone nom="retablir" />Rétablir</button>
+				<button type="button" aria-disabled={!p.journal.length} onclick={() => stepBack(undo, 'Annulé')}><Icon name="annuler" />Annuler</button>
+				<button type="button" aria-disabled={!p.refaire.length} onclick={() => stepBack(redo, 'Rétabli')}><Icon name="retablir" />Rétablir</button>
 			{/if}
 			{#if pos.vue === 'saisie'}
-				<button class="vue" type="button" onclick={() => { aller({ vue: 'tableau' }); void viser('#t-tableau'); }}><Icone nom="tableau" />Tableau</button>
+				<button class="vue" type="button" onclick={() => { moveTo({ vue: 'tableau' }); void focusOn('#t-tableau'); }}><Icon name="tableau" />Tableau</button>
 			{:else}
-				<button class="vue" type="button" onclick={() => { aller({ vue: 'saisie' }); void viser('#joueur-actif'); }}><Icone nom="crayon" />Saisie</button>
+				<button class="vue" type="button" onclick={() => { moveTo({ vue: 'saisie' }); void focusOn('#joueur-actif'); }}><Icon name="crayon" />Saisie</button>
 			{/if}
-			<button class="suivant" type="button" onclick={avancer}>
-				{#if suite?.type === 'terminer'}Voir le résultat
-				{:else if suite?.type === 'nouvelle-manche'}{nomManche(p.feuille, p.manches)}
-				{:else if suite && suite.manche !== pos.manche}{nomManche(p.feuille, suite.manche)}
-				{:else}<span class="sr">Joueur suivant : </span><span class="qui">{voisin?.nom}</span>{/if}
-				<span class="fleche"><Icone nom="retour" /></span>
+			<button class="suivant" type="button" onclick={advance}>
+				{#if next?.type === 'terminer'}Voir le résultat
+				{:else if next?.type === 'nouvelle-manche'}{roundName(p.feuille, p.manches)}
+				{:else if next && next.round !== pos.manche}{roundName(p.feuille, next.round)}
+				{:else}<span class="sr">Joueur suivant : </span><span class="qui">{neighbour?.nom}</span>{/if}
+				<span class="fleche"><Icon name="retour" /></span>
 			</button>
 		</div>
 	{/if}
 
-	<Dialogue titre="Options de la partie" bind:ouvert={options}>
-		<Options partie={p} {modifier} fermer={() => (options = false)} />
-	</Dialogue>
-	<Dialogue titre={rienSaisi(p) ? 'Aucun point saisi' : 'Il manque des points'} bind:ouvert={finOuverte}>
-		{#if rienSaisi(p)}
-			<p>Cette partie n'a pas de score. Continuez-la, {recue ? 'ou revenez-y plus tard.' : 'ou abandonnez-la : elle ne sera pas gardée.'}</p>
-			<button class="btn principal" type="button" onclick={() => (finOuverte = false)}>Continuer la partie</button>
-			{#if !recue}<button class="btn danger" type="button" onclick={abandonner}>Abandonner la partie</button>{/if}
+	<Dialog title="Options de la partie" bind:open={options}>
+		<Options match={p} onEdit={editMatch} onClose={() => (options = false)} />
+	</Dialog>
+	<Dialog title={nothingEntered(p) ? 'Aucun point saisi' : 'Il manque des points'} bind:open={endOpen}>
+		{#if nothingEntered(p)}
+			<p>Cette partie n'a pas de score. Continuez-la, {received ? 'ou revenez-y plus tard.' : 'ou abandonnez-la : elle ne sera pas gardée.'}</p>
+			<button class="btn principal" type="button" onclick={() => (endOpen = false)}>Continuer la partie</button>
+			{#if !received}<button class="btn danger" type="button" onclick={discard}>Abandonner la partie</button>{/if}
 		{:else}
 			<p>Une manche vide n'ajoute rien au total, ce qui peut changer le gagnant. Touchez-la pour la compléter.</p>
 			<ul class="pile serre">
-				{#each oublis as o (`${o.participant.id}|${o.manche}`)}
-					<li><button class="btn manque" type="button" onclick={() => { finOuverte = false; corriger(o.participant.id, o.manche); }}><Jeton {...o.participant} />{nomOubli(o)}</button></li>
+				{#each omissions as o (`${o.participant.id}|${o.round}`)}
+					<li><button class="btn manque" type="button" onclick={() => { endOpen = false; correct(o.participant.id, o.round); }}><Token {...o.participant} />{omissionName(o)}</button></li>
 				{/each}
 			</ul>
-			<button class="btn principal" type="button" onclick={() => finir(true)}>Voir le résultat quand même</button>
+			<button class="btn principal" type="button" onclick={() => finish(true)}>Voir le résultat quand même</button>
 		{/if}
-	</Dialogue>
-	{#if course}
-		{const Course = $derived(course)}
-		<Course joueurs={coureurs} bind:ouvert={courseOuverte} garder={garderOrdre} />
+	</Dialog>
+	{#if RaceComponent}
+		{const Race = $derived(RaceComponent)}
+		<Race players={runners} bind:open={raceOpen} onKeep={keepOrder} />
 	{/if}
 	{#if photo}
-		<photo.Boite partie={p} participant={photo.qui} manche={photo.manche} bind:ouvert={photoOuverte} enregistrer={garderPhoto} />
+		<photo.Component match={p} participant={photo.who} round={photo.round} bind:open={photoOpen} onSave={keepPhoto} />
 	{/if}
 {/if}
 
-<p class="sr" aria-live="polite" data-annonce>{annonce}</p>
+<p class="sr" aria-live="polite" data-annonce>{announcement}</p>
 
 <style>
 	.vide {
@@ -514,7 +521,7 @@
 	.tete .btn {
 		color: inherit;
 	}
-	/* Au téléphone, l'en-tête et l'ardoise ne font qu'un, bord à bord. */
+	/* On a phone, the header and the slate are one, edge to edge. */
 	@media (max-width: 63.99rem) {
 		.tete {
 			background: var(--ardoise);
@@ -536,7 +543,7 @@
 			padding-top: 0.75rem;
 		}
 	}
-	/* Les lettres évidées du western se brouillent en petit. */
+	/* The hollow letters of the western font blur when small. */
 	:global([data-ambiance='rails']) h1 {
 		font-family: var(--titre);
 	}
@@ -619,7 +626,7 @@
 		line-height: 3rem;
 		font-weight: 500;
 	}
-	/* Les manches en onglets, avec ce qu'elles changent. */
+	/* The rounds as tabs, with what they change. */
 	.manches {
 		grid-column: 1 / -1;
 		position: relative;
@@ -683,7 +690,7 @@
 		font-weight: 750;
 		text-align: right;
 	}
-	/* « −102 » tient sur une ligne, à quatre joueurs sur un petit téléphone. */
+	/* « −102 » fits on one line, with four players on a small phone. */
 	.ratelier .chiffres {
 		white-space: nowrap;
 	}
@@ -695,7 +702,7 @@
 		color: #fff;
 		--jeton-fond: transparent;
 	}
-	/* Le texte du bouton s'aligne sur celui des plaques. */
+	/* The text of the button lines up with that of the plates. */
 	.saisie .btn.nu {
 		padding-inline: calc(0.75rem - 2px);
 	}
@@ -746,7 +753,7 @@
 		background: none;
 		font-size: 0.8125rem;
 	}
-	/* À la place d'« Annuler » et « Rétablir ». */
+	/* In place of « Annuler » and « Rétablir ». */
 	.barre .premier {
 		grid-column: span 2;
 		font-weight: 700;
@@ -808,7 +815,7 @@
 			grid-template-columns: repeat(2, 5rem) minmax(0, 18rem);
 		}
 	}
-	/* Paysage bas, ou texte très agrandi : rien ne reste collé. */
+	/* Low landscape, or very large text: nothing stays stuck. */
 	@media (max-height: 26rem), (max-width: 18rem) {
 		.ardoise {
 			position: static;
@@ -837,7 +844,7 @@
 		.tete {
 			padding-block: 0;
 		}
-		/* Une rangée de plaques basses : le pavé remonte au-dessus de la barre. */
+		/* A row of low plates: the keypad moves back above the bar. */
 		.ratelier button {
 			min-height: 2.75rem;
 			grid-template-columns: auto minmax(0, 1fr) auto;

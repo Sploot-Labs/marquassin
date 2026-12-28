@@ -1,5 +1,5 @@
 /** Who sees which match. A match shows to another account that played in it and is linked to its author. */
-import type { Joueur } from '../../../src/lib/moteur/types.ts';
+import type { Player } from '../../../src/lib/domains/players/model/player.ts';
 import { newId } from '../../shared/codes.ts';
 import type { Context } from '../../shared/context.ts';
 import type { People } from './people.ts';
@@ -74,9 +74,9 @@ export function createVisibility({ one, all, run, now, nextSequence }: Context, 
 		if (!people.personOf(player) && people.cardsFull(account)) return;
 		const person = people.designate(account, player);
 		if (one("SELECT 1 FROM fiches f JOIN documents d ON d.type = 'joueur' AND d.id = f.joueur AND d.supprime = 0 WHERE f.groupe = ? AND f.personne = ?", group, person.id)) return;
-		const { nom, couleur, symbole } = JSON.parse(row.contenu) as Joueur;
+		const { nom, couleur, symbole } = JSON.parse(row.contenu) as Player;
 		const t = now();
-		const copy: Joueur = { id: newId(), nom, couleur, symbole, partage: { type: 'groupe', id: group }, creeLe: t, modifieLe: t };
+		const copy: Player = { id: newId(), nom, couleur, symbole, partage: { type: 'groupe', id: group }, creeLe: t, modifieLe: t };
 		run("INSERT INTO documents VALUES ('joueur', ?, ?, ?, ?, 0, ?)", copy.id, `groupe:${group}`, account, JSON.stringify(copy), nextSequence());
 		run('INSERT INTO fiches VALUES (?, NULL, ?, ?)', copy.id, group, person.id);
 	}

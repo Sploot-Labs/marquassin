@@ -2,230 +2,239 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { app, messages } from '#lib/etat/app.svelte.ts';
-	import { apparence, chargerFeuille, lancer, nomPartage, nouveauJoueur, poserAmbiance } from '#lib/etat/outils.ts';
-	import { cartes, doublon, listerParties } from '#lib/etat/liens.ts';
-	import { ambianceDe } from '#lib/jeux/index.ts';
-	import { creerPartie, derniereTablee, nouvelId } from '#lib/moteur/partie.ts';
-	import { commencerPar } from '#lib/moteur/tirage.ts';
-	import { enumerer } from '#lib/moteur/textes.ts';
-	import type { Feuille, Joueur, Partage, Participant, Partie } from '#lib/moteur/types.ts';
-	import Enseigne from '#lib/composants/Enseigne.svelte';
-	import { visuelDe } from '#lib/visuels.ts';
-	import Icone from '#lib/composants/Icone.svelte';
-	import Jeton from '#lib/composants/Jeton.svelte';
-	import LienVideo from '#lib/composants/LienVideo.svelte';
+	import { startWith } from '#lib/domains/draw/model/draw.ts';
+	import type { Sheet } from '#lib/domains/games/model/sheet.ts';
+	import { artworkOf } from '#lib/domains/games/services/artwork.ts';
+	import { loadSheet, themeOf } from '#lib/domains/games/services/catalog.ts';
+	import { applyTheme } from '#lib/domains/games/services/theme.ts';
+	import type { Match, Participant } from '#lib/domains/match/model/match.ts';
+	import { createMatch, lastTable } from '#lib/domains/match/model/play.ts';
+	import { listMatches } from '#lib/domains/match/services/list.ts';
+	import { startMatch } from '#lib/domains/match/services/start.ts';
+	import { newPlayer, pickAppearance } from '#lib/domains/players/model/appearance.ts';
+	import type { Player } from '#lib/domains/players/model/player.ts';
+	import { findDuplicate, visibleCards } from '#lib/domains/players/services/duplicates.ts';
+	import type { Share } from '#lib/shared/model/document.ts';
+	import { newId } from '#lib/shared/model/id.ts';
+	import { joinNames } from '#lib/shared/model/text.ts';
+	import { app } from '#lib/shared/state/app.svelte.ts';
+	import { messages } from '#lib/shared/state/messages.svelte.ts';
+	import { shareName } from '#lib/shared/state/share-name.ts';
+	import GameSign from '#lib/domains/games/components/GameSign.svelte';
+	import Icon from '#lib/shared/components/Icon.svelte';
+	import Token from '#lib/domains/players/components/Token.svelte';
+	import VideoLink from '#lib/domains/games/components/VideoLink.svelte';
 
-	let feuille = $state.raw<Feuille | null>(null);
-	const visuel = $derived(feuille && visuelDe(feuille.id));
-	let introuvable = $state(false);
-	let joueurs = $state.raw<Joueur[]>([]);
-	let parties = $state.raw<Partie[]>([]);
-	/** Identifiants choisis, dans l'ordre du tour de table. */
-	let choisis = $state.raw<string[]>([]);
-	let nom = $state('');
-	let erreurNom = $state('');
-	let erreur = $state('');
-	/** Choix fait à l'écran. Sans lui, le partage habituel, même s'il est lu après coup. */
-	let partageChoisi = $state<string | null>(null);
-	const partageHabituel = $derived.by(() => {
-		const p = app.partage;
-		if (p.type === 'groupe' && app.groupe(p.id)) return p.id;
-		return p.type !== 'appareil' && app.compte ? 'compte' : 'appareil';
+	let sheet = $state.raw<Sheet | null>(null);
+	const artwork = $derived(sheet && artworkOf(sheet.id));
+	let notFound = $state(false);
+	let players = $state.raw<Player[]>([]);
+	let matches = $state.raw<Match[]>([]);
+	/** Chosen ids, in the order of the turn. */
+	let chosen = $state.raw<string[]>([]);
+	let name = $state('');
+	let nameError = $state('');
+	let error = $state('');
+	/** Choice made on screen. Without it, the usual share, even if it is read later. */
+	let chosenShare = $state<string | null>(null);
+	const usualShare = $derived.by(() => {
+		const p = app.defaultShare;
+		if (p.type === 'groupe' && app.group(p.id)) return p.id;
+		return p.type !== 'appareil' && app.account ? 'compte' : 'appareil';
 	});
-	const ouPartager = $derived(partageChoisi ?? partageHabituel);
-	let equipes = $state<Record<string, number>>({});
-	let nombreEquipes = $state(2);
-	/** L'équipe choisie, sinon chacun son tour. Un choix qui n'existe plus ne compte pas. */
-	const equipeDe = (j: Joueur, i: number) => {
-		const e = equipes[j.id];
-		return e !== undefined && e < nombreEquipes ? e : i % nombreEquipes;
+	const shareWith = $derived(chosenShare ?? usualShare);
+	let teams = $state<Record<string, number>>({});
+	let teamCount = $state(2);
+	/** The chosen team, otherwise each in turn. A choice that no longer exists does not count. */
+	const teamOf = (j: Player, i: number) => {
+		const e = teams[j.id];
+		return e !== undefined && e < teamCount ? e : i % teamCount;
 	};
-	let zoneErreur = $state<HTMLElement>();
-	let champNom = $state<HTMLInputElement>();
+	let errorZone = $state<HTMLElement>();
+	let nameInput = $state<HTMLInputElement>();
 
-	/** Le bouton peut être touché avant la fin du chargement : il l'attend. */
-	let chargement: Promise<Feuille | null> | undefined;
-	/** Avant cela, le navigateur enverrait lui-même le formulaire : la page se rechargerait sans le nom écrit. */
-	let pret = $state(false);
+	/** The button can be touched before loading ends: it waits for it. */
+	let loading: Promise<Sheet | null> | undefined;
+	/** Before that, the browser would send the form itself: the page would reload without the written name. */
+	let ready = $state(false);
 	onMount(async () => {
-		pret = true;
+		ready = true;
 		const id = page.url.searchParams.get('jeu') ?? 'feuille-libre';
 		try {
-			chargement = chargerFeuille(id);
-			feuille = await chargement;
-			introuvable = !feuille;
-			const depot = await app.depot();
-			const [lus, jouees] = await Promise.all([depot.lister('joueur'), listerParties()]);
-			parties = jouees;
-			/* Un joueur a pu être ajouté pendant la lecture : il reste choisi. */
-			joueurs = [...lus, ...joueurs.filter((j) => !lus.some((x) => x.id === j.id))].sort((a, b) =>
+			loading = loadSheet(id);
+			sheet = await loading;
+			notFound = !sheet;
+			const store = await app.store();
+			const [loadedPlayers, playedMatches] = await Promise.all([store.list('joueur'), listMatches()]);
+			matches = playedMatches;
+			/* A player may have been added while reading: they stay chosen. */
+			players = [...loadedPlayers, ...players.filter((j) => !loadedPlayers.some((x) => x.id === j.id))].sort((a, b) =>
 				a.nom.localeCompare(b.nom, 'fr')
 			);
 
-			const demandes = page.url.searchParams.get('joueurs')?.split(',') ?? [];
-			const carte = (x: string) => app.liens?.alias[x] ?? x;
-			choisis = [...new Set(demandes.map(carte))].filter((x) => joueurs.some((j) => j.id === x) && !choisis.includes(x)).concat(choisis);
-			refus = (await depot.reglage<string[]>('distincts')) ?? [];
+			const requestedIds = page.url.searchParams.get('joueurs')?.split(',') ?? [];
+			const cardOf = (x: string) => app.links?.alias[x] ?? x;
+			chosen = [...new Set(requestedIds.map(cardOf))].filter((x) => players.some((j) => j.id === x) && !chosen.includes(x)).concat(chosen);
+			dismissed = (await store.getSetting<string[]>('distincts')) ?? [];
 		} catch (e) {
 			console.error(e);
-			introuvable = !feuille;
+			notFound = !sheet;
 		}
 	});
 
-	$effect(() => (feuille ? poserAmbiance(ambianceDe(feuille), feuille.id) : undefined));
+	$effect(() => (sheet ? applyTheme(themeOf(sheet), sheet.id) : undefined));
 
-	const partage = $derived<Partage>(
-		ouPartager === 'appareil'
+	const share = $derived<Share>(
+		shareWith === 'appareil'
 			? { type: 'appareil' }
-			: ouPartager === 'compte'
-				? { type: 'compte', id: app.compte?.id ?? '' }
-				: { type: 'groupe', id: ouPartager }
+			: shareWith === 'compte'
+				? { type: 'compte', id: app.account?.id ?? '' }
+				: { type: 'groupe', id: shareWith }
 	);
-	/* Tous les joueurs, une carte par personne. En groupe, les siens d'abord ; les autres y entrent en jouant. */
-	const duGroupe = (j: Joueur) =>
-		partage.type === 'groupe' &&
-		joueurs.some((x) => x.partage.type === 'groupe' && x.partage.id === partage.id && (app.liens?.alias[x.id] ?? x.id) === j.id);
-	const proposes = $derived(cartes(joueurs).sort((a, b) => Number(duGroupe(b)) - Number(duGroupe(a))));
-	let refus = $state.raw<string[]>([]);
-	const double = $derived(app.liens ? doublon(proposes, refus) : null);
+	/* All players, one card per person. In a group, its own first; the others join it by playing. */
+	const inGroup = (j: Player) =>
+		share.type === 'groupe' &&
+		players.some((x) => x.partage.type === 'groupe' && x.partage.id === share.id && (app.links?.alias[x.id] ?? x.id) === j.id);
+	const offered = $derived(visibleCards(players).sort((a, b) => Number(inGroup(b)) - Number(inGroup(a))));
+	let dismissed = $state.raw<string[]>([]);
+	const duplicate = $derived(app.links ? findDuplicate(offered, dismissed) : null);
 	const selection = $derived(
-		choisis.map((id) => proposes.find((j) => j.id === id)).filter((j) => j !== undefined)
+		chosen.map((id) => offered.find((j) => j.id === id)).filter((j) => j !== undefined)
 	);
 
-	/** Proposée tant que personne n'est choisi. */
-	const tablee = $derived(
-		feuille && !selection.length ? derniereTablee(parties, proposes.map((j) => j.id), feuille.joueurs) : []
+	/** Offered while nobody is chosen. */
+	const lastPlayers = $derived(
+		sheet && !selection.length ? lastTable(matches, offered.map((j) => j.id), sheet.joueurs) : []
 	);
-	const nomDe = (id: string) => proposes.find((j) => j.id === id)?.nom ?? '';
+	const nameOf = (id: string) => offered.find((j) => j.id === id)?.nom ?? '';
 
-	function basculer(id: string) {
-		erreur = '';
-		choisis = choisis.includes(id) ? choisis.filter((x) => x !== id) : [...choisis, id];
+	function togglePlayer(id: string) {
+		error = '';
+		chosen = chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id];
 	}
-	function monter(i: number) {
-		const liste = selection.map((j) => j.id);
-		[liste[i - 1], liste[i]] = [liste[i]!, liste[i - 1]!];
-		choisis = liste;
+	function movePlayerUp(i: number) {
+		const list = selection.map((j) => j.id);
+		[list[i - 1], list[i]] = [list[i]!, list[i - 1]!];
+		chosen = list;
 	}
 
-	let course = $state.raw<typeof import('#lib/tirage/Course.svelte').default | null>(null);
-	let courseOuverte = $state(false);
-	async function tirer() {
+	let RaceComponent = $state.raw<typeof import('#lib/domains/draw/components/Race.svelte').default | null>(null);
+	let raceOpen = $state(false);
+	async function drawFirst() {
 		try {
-			course = (await import('#lib/tirage/Course.svelte')).default;
-			courseOuverte = true;
+			RaceComponent = (await import('#lib/domains/draw/components/Race.svelte')).default;
+			raceOpen = true;
 		} catch {
-			messages.dire('Pas de réseau. Réessayez une fois connecté.');
+			messages.say('Pas de réseau. Réessayez une fois connecté.');
 		}
 	}
-	/** Le gagnant passe en tête. En équipes, chacun reste d'abord fixé dans la sienne. */
-	function garder(gagnant: number) {
-		if (feuille?.mode === 'equipes') equipes = Object.fromEntries(selection.map((j, i) => [j.id, equipeDe(j, i)]));
-		choisis = commencerPar(selection.map((j) => j.id), gagnant);
+	/** The winner goes first. In teams, everyone is first fixed in their own. */
+	function keepWinner(winner: number) {
+		if (sheet?.mode === 'equipes') teams = Object.fromEntries(selection.map((j, i) => [j.id, teamOf(j, i)]));
+		chosen = startWith(selection.map((j) => j.id), winner);
 	}
 
-	/** Un second toucher pendant l'enregistrement ajouterait le joueur deux fois. */
-	let ajoutEnCours = false;
-	/** Ajoute le nom écrit dans le champ. Faux si rien n'a été ajouté. */
-	async function ajouter(): Promise<boolean> {
-		if (ajoutEnCours) return false;
-		const propre = nom.trim();
-		if (!propre) {
-			erreurNom = 'Écrivez un nom, par exemple « Zoé ».';
+	/** A second touch while saving would add the player twice. */
+	let adding = false;
+	/** Adds the name written in the input. False if nothing was added. */
+	async function addPlayer(): Promise<boolean> {
+		if (adding) return false;
+		const trimmed = name.trim();
+		if (!trimmed) {
+			nameError = 'Écrivez un nom, par exemple « Zoé ».';
 			return false;
 		}
-		if (proposes.some((j) => j.nom.toLowerCase() === propre.toLowerCase())) {
-			erreurNom = `« ${propre} » existe déjà. Choisissez un autre nom, ou touchez ce joueur dans la liste.`;
+		if (offered.some((j) => j.nom.toLowerCase() === trimmed.toLowerCase())) {
+			nameError = `« ${trimmed} » existe déjà. Choisissez un autre nom, ou touchez ce joueur dans la liste.`;
 			return false;
 		}
-		const p: Partage =
-			partage.type === 'appareil' && app.compte ? { type: 'compte', id: app.compte.id } : partage;
-		const j = nouveauJoueur(propre, selection.length ? selection : proposes, nouvelId(), p);
-		ajoutEnCours = true;
+		const p: Share =
+			share.type === 'appareil' && app.account ? { type: 'compte', id: app.account.id } : share;
+		const j = newPlayer(trimmed, selection.length ? selection : offered, newId(), p);
+		adding = true;
 		try {
-			await (await app.depot()).enregistrer('joueur', j);
+			await (await app.store()).save('joueur', j);
 		} catch (x) {
 			console.error(x);
-			erreurNom = "Le joueur n'a pas pu être enregistré. Libérez de la place, puis réessayez.";
+			nameError = "Le joueur n'a pas pu être enregistré. Libérez de la place, puis réessayez.";
 			return false;
 		} finally {
-			ajoutEnCours = false;
+			adding = false;
 		}
-		joueurs = [...joueurs, j].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-		choisis = [...choisis, j.id];
-		nom = '';
-		erreurNom = '';
-		erreur = '';
+		players = [...players, j].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+		chosen = [...chosen, j.id];
+		name = '';
+		nameError = '';
+		error = '';
 		return true;
 	}
 
-	function composer(f: Feuille): Participant[] {
-		const membres = (l: Joueur[]) => l.map((j) => ({ id: j.id, nom: j.nom }));
+	function buildParticipants(f: Sheet): Participant[] {
+		const membersOf = (l: Player[]) => l.map((j) => ({ id: j.id, nom: j.nom }));
 		if (f.mode === 'cooperatif')
 			return [
-				{ id: nouvelId(), nom: 'Le groupe', couleur: 'bleu', symbole: 'marcassin', joueurs: membres(selection) }
+				{ id: newId(), nom: 'Le groupe', couleur: 'bleu', symbole: 'marcassin', joueurs: membersOf(selection) }
 			];
 		if (f.mode === 'equipes') {
-			const camps: Participant[] = [];
-			for (let n = 0; n < nombreEquipes; n++) {
-				const l = selection.filter((j, i) => equipeDe(j, i) === n);
-				camps.push({
-					id: nouvelId(),
+			const teams: Participant[] = [];
+			for (let n = 0; n < teamCount; n++) {
+				const l = selection.filter((j, i) => teamOf(j, i) === n);
+				teams.push({
+					id: newId(),
 					nom: l.map((j) => j.nom).join(' et ').slice(0, 40) || `Équipe ${n + 1}`,
-					...apparence(camps),
-					joueurs: membres(l)
+					...pickAppearance(teams),
+					joueurs: membersOf(l)
 				});
 			}
-			/* L'équipe du premier joueur ouvre le tour. */
-			return selection[0] ? commencerPar(camps, equipeDe(selection[0], 0)) : camps;
+			/* The team of the first player opens the turn. */
+			return selection[0] ? startWith(teams, teamOf(selection[0], 0)) : teams;
 		}
-		return selection.map(({ id, nom, couleur, symbole }) => ({
+		return selection.map(({ id, nom: name, couleur: color, symbole: symbol }) => ({
 			id,
-			nom,
-			couleur,
-			symbole,
-			joueurs: [{ id, nom }]
+			nom: name,
+			couleur: color,
+			symbole: symbol,
+			joueurs: [{ id, nom: name }]
 		}));
 	}
 
-	async function commencer() {
-		feuille ??= (await chargement?.catch(() => null)) ?? null;
-		if (!feuille) return;
-		/* Un nom écrit sans toucher « Ajouter » compte aussi. */
-		if (nom.trim() && !(await ajouter())) {
-			erreur = '';
-			champNom?.focus();
+	async function begin() {
+		sheet ??= (await loading?.catch(() => null)) ?? null;
+		if (!sheet) return;
+		/* A name written without touching « Ajouter » counts too. */
+		if (name.trim() && !(await addPlayer())) {
+			error = '';
+			nameInput?.focus();
 			return;
 		}
-		const { min, max } = feuille.joueurs;
+		const { min, max } = sheet.joueurs;
 		const n = selection.length;
-		erreur =
+		error =
 			n < min
 				? `Il faut au moins ${min} joueur${min > 1 ? 's' : ''}. Ajoutez-en ${min - n}.`
 				: n > max
 					? `Cette feuille accepte ${max} joueurs au plus. Retirez-en ${n - max}.`
 					: '';
-		const participants = composer(feuille);
-		if (!erreur && participants.some((p) => p.joueurs.length === 0))
-			erreur = 'Une équipe est vide. Placez au moins un joueur dans chacune.';
-		if (erreur) {
-			zoneErreur?.focus();
+		const participants = buildParticipants(sheet);
+		if (!error && participants.some((p) => p.joueurs.length === 0))
+			error = 'Une équipe est vide. Placez au moins un joueur dans chacune.';
+		if (error) {
+			errorZone?.focus();
 			return;
 		}
 		try {
-			await app.regler('partage', partage);
-			await lancer(creerPartie(feuille, participants, partage));
+			await app.setSetting('defaultShare', share);
+			await startMatch(createMatch(sheet, participants, share));
 		} catch (e) {
 			console.error(e);
-			messages.dire("La partie n'a pas pu être enregistrée. Libérez de la place, puis réessayez.");
+			messages.say("La partie n'a pas pu être enregistrée. Libérez de la place, puis réessayez.");
 		}
 	}
 </script>
 
-<svelte:head><title>{feuille ? `Joueurs pour ${feuille.nom}` : 'Nouvelle partie'}, Marquassin</title></svelte:head>
+<svelte:head><title>{sheet ? `Joueurs pour ${sheet.nom}` : 'Nouvelle partie'}, Marquassin</title></svelte:head>
 
-{#if introuvable}
+{#if notFound}
 	<div class="pile">
 		<h1>Jeu introuvable</h1>
 		<p>Cette feuille n'existe pas ou a été supprimée. Choisissez un autre jeu.</p>
@@ -233,17 +242,17 @@
 	</div>
 {:else}
 	<div class="pile ecran">
-		<Enseigne {feuille} />
-		<!-- La place du lien est gardée pendant la lecture de la feuille : la suite ne saute pas. -->
-		{#if feuille}<LienVideo jeu={feuille} />{:else}<div class="place-video" aria-hidden="true"></div>{/if}
+		<GameSign {sheet} />
+		<!-- The place of the link is kept while the sheet is read: what follows does not jump. -->
+		{#if sheet}<VideoLink game={sheet} />{:else}<div class="place-video" aria-hidden="true"></div>{/if}
 
-		{#if app.compte}
+		{#if app.account}
 			<div class="champ dedans partage">
 				<label for="partage">Enregistrer la partie dans</label>
-				<select id="partage" bind:value={() => ouPartager, (v) => (partageChoisi = v)}>
-					<option value="appareil">{nomPartage({ type: 'appareil' })}</option>
-					<option value="compte">{nomPartage({ type: 'compte', id: '' })}</option>
-					{#each app.groupes as g (g.id)}<option value={g.id}>Groupe {g.nom}</option>{/each}
+				<select id="partage" bind:value={() => shareWith, (v) => (chosenShare = v)}>
+					<option value="appareil">{shareName({ type: 'appareil' })}</option>
+					<option value="compte">{shareName({ type: 'compte', id: '' })}</option>
+					{#each app.groups as g (g.id)}<option value={g.id}>Groupe {g.nom}</option>{/each}
 				</select>
 			</div>
 		{/if}
@@ -251,23 +260,23 @@
 		<div class="pile table">
 		<fieldset>
 			<legend><h2>Qui joue ?</h2></legend>
-			{#if tablee.length}
-				<button class="btn tablee" type="button" onclick={() => ((erreur = ''), (choisis = tablee))}><Icone nom="rejouer" /><span>Comme la dernière fois : {enumerer(tablee.map(nomDe))}</span></button>
+			{#if lastPlayers.length}
+				<button class="btn tablee" type="button" onclick={() => ((error = ''), (chosen = lastPlayers))}><Icon name="rejouer" /><span>Comme la dernière fois : {joinNames(lastPlayers.map(nameOf))}</span></button>
 			{/if}
-			{#if proposes.length}
+			{#if offered.length}
 				<ul class="joueurs">
-					{#each proposes as j (j.id)}
+					{#each offered as j (j.id)}
 						<li>
 							<label class="bascule tuile" data-couleur={j.couleur}>
 								<input
 									type="checkbox"
-									checked={choisis.includes(j.id)}
-									onchange={() => basculer(j.id)}
+									checked={chosen.includes(j.id)}
+									onchange={() => togglePlayer(j.id)}
 								/>
 								<span>
-									<Jeton {...j} grand />
+									<Token {...j} large />
 									<span class="nom">{j.nom}</span>
-									{#if choisis.includes(j.id)}<b class="tour chiffres" aria-hidden="true">{choisis.indexOf(j.id) + 1}</b>{/if}
+									{#if chosen.includes(j.id)}<b class="tour chiffres" aria-hidden="true">{chosen.indexOf(j.id) + 1}</b>{/if}
 								</span>
 							</label>
 						</li>
@@ -277,38 +286,38 @@
 				<p class="discret">Écrivez le nom des joueurs ci-dessous. Ils seront proposés la prochaine fois.</p>
 			{/if}
 		</fieldset>
-		{#if selection.length > 1 && feuille}
-			<button class="btn premier" type="button" onclick={tirer}><Icone nom="patte" />Qui commence ?</button>
+		{#if selection.length > 1 && sheet}
+			<button class="btn premier" type="button" onclick={drawFirst}><Icon name="patte" />Qui commence ?</button>
 		{/if}
-		{#if double}<p>{double[0].nom} a deux cartes. <a href={resolve('/joueurs')}>Les réunir</a></p>{/if}
+		{#if duplicate}<p>{duplicate[0].nom} a deux cartes. <a href={resolve('/joueurs')}>Les réunir</a></p>{/if}
 
-		<form class="ajout" onsubmit={async (e) => { e.preventDefault(); if (await ajouter()) champNom?.focus(); }}>
+		<form class="ajout" onsubmit={async (e) => { e.preventDefault(); if (await addPlayer()) nameInput?.focus(); }}>
 			<div class="champ">
 				<label for="nom">Ajouter un joueur</label>
 				<input
 					id="nom"
-					bind:this={champNom}
-					bind:value={nom}
+					bind:this={nameInput}
+					bind:value={name}
 					maxlength="40"
 					autocomplete="off"
 					autocapitalize="words"
 					enterkeyhint="done"
-					aria-invalid={erreurNom ? 'true' : undefined}
-					aria-describedby={erreurNom ? 'erreur-nom' : undefined}
+					aria-invalid={nameError ? 'true' : undefined}
+					aria-describedby={nameError ? 'erreur-nom' : undefined}
 				/>
 			</div>
-			<button class="btn" type="submit" disabled={!pret}><Icone nom="plus" /> Ajouter</button>
-			{#if erreurNom}<p id="erreur-nom" class="erreur" role="alert">{erreurNom}</p>{/if}
+			<button class="btn" type="submit" disabled={!ready}><Icon name="plus" /> Ajouter</button>
+			{#if nameError}<p id="erreur-nom" class="erreur" role="alert">{nameError}</p>{/if}
 		</form>
 		</div>
 
-		{#if selection.length > 1 && feuille}
+		{#if selection.length > 1 && sheet}
 			<section class="pile serre" aria-labelledby="ordre">
-				<h2 id="ordre">{feuille.mode === 'equipes' ? 'Équipes' : 'Ordre du tour'}</h2>
-				{#if feuille.mode === 'equipes'}
+				<h2 id="ordre">{sheet.mode === 'equipes' ? 'Équipes' : 'Ordre du tour'}</h2>
+				{#if sheet.mode === 'equipes'}
 					<div class="rang">
 						<label for="nb">Nombre d'équipes</label>
-						<select id="nb" class="btn" bind:value={nombreEquipes}>
+						<select id="nb" class="btn" bind:value={teamCount}>
 							{#each [2, 3, 4] as n (n)}<option value={n}>{n}</option>{/each}
 						</select>
 					</div>
@@ -316,19 +325,19 @@
 				<ol class="ordre papier">
 					{#each selection as j, i (j.id)}
 						<li>
-							<span class="place"><span class="chiffres discret">{i + 1}</span><Jeton {...j} /><span>{j.nom}</span></span>
-							{#if feuille.mode === 'equipes'}
+							<span class="place"><span class="chiffres discret">{i + 1}</span><Token {...j} /><span>{j.nom}</span></span>
+							{#if sheet.mode === 'equipes'}
 								<select
 									class="btn"
 									aria-label="Équipe de {j.nom}"
-									value={equipeDe(j, i)}
-									onchange={(e) => (equipes[j.id] = Number(e.currentTarget.value))}
+									value={teamOf(j, i)}
+									onchange={(e) => (teams[j.id] = Number(e.currentTarget.value))}
 								>
-									{#each { length: nombreEquipes }, n}<option value={n}>Équipe {n + 1}</option>{/each}
+									{#each { length: teamCount }, n}<option value={n}>Équipe {n + 1}</option>{/each}
 								</select>
 							{:else if i > 0}
-								<button class="btn" type="button" aria-label="Avancer {j.nom} d'une place" onclick={() => monter(i)}>
-									<Icone nom="haut" />
+								<button class="btn" type="button" aria-label="Avancer {j.nom} d'une place" onclick={() => movePlayerUp(i)}>
+									<Icon name="haut" />
 								</button>
 							{/if}
 						</li>
@@ -337,22 +346,22 @@
 			</section>
 		{/if}
 
-		<!-- Présent dès la lecture de la feuille : le bouton ne saute pas. -->
-		{#if !feuille || feuille.remarques?.length || feuille.source}
+		<!-- Present as soon as the sheet is read: the button does not jump. -->
+		{#if !sheet || sheet.remarques?.length || sheet.source}
 			<details class="papier plie">
 				<summary>À savoir sur ce décompte</summary>
 				<div class="pile serre">
-					{#each feuille?.remarques ?? [] as r (r)}<p>{r}</p>{/each}
-					{#if feuille?.source}
+					{#each sheet?.remarques ?? [] as r (r)}<p>{r}</p>{/each}
+					{#if sheet?.source}
 						<p class="discret">
 							Source :
-							{#if feuille.source.url}<a href={feuille.source.url} rel="noreferrer">{feuille.source.titre}</a
-								>{:else}{feuille.source.titre}{/if}.
-							{feuille.source.remarque ?? ''}
+							{#if sheet.source.url}<a href={sheet.source.url} rel="noreferrer">{sheet.source.titre}</a
+								>{:else}{sheet.source.titre}{/if}.
+							{sheet.source.remarque ?? ''}
 						</p>
-						{#if visuel?.credit}
-							<p class="discret"><a href={visuel.credit.url} rel="noreferrer">{visuel.credit.texte}</a>.</p>
-						{:else if visuel}
+						{#if artwork?.credit}
+							<p class="discret"><a href={artwork.credit.url} rel="noreferrer">{artwork.credit.texte}</a>.</p>
+						{:else if artwork}
 							<p class="discret">Le logo et l'illustration appartiennent à l'éditeur du jeu.</p>
 						{/if}
 					{/if}
@@ -361,21 +370,21 @@
 		{/if}
 
 		<div class="depart">
-			<p class="erreur" bind:this={zoneErreur} tabindex="-1" role="alert">{erreur}</p>
-			<button class="btn principal" type="button" onclick={commencer}>
+			<p class="erreur" bind:this={errorZone} tabindex="-1" role="alert">{error}</p>
+			<button class="btn principal" type="button" onclick={begin}>
 				{selection.length ? `Commencer à ${selection.length}` : 'Commencer'}
 			</button>
 		</div>
 	</div>
 {/if}
 
-{#if course}
-	{const Course = $derived(course)}
-	<Course joueurs={selection} bind:ouvert={courseOuverte} {garder} />
+{#if RaceComponent}
+	{const Race = $derived(RaceComponent)}
+	<Race players={selection} bind:open={raceOpen} onKeep={keepWinner} />
 {/if}
 
 <style>
-	/* Un joueur choisi s'allume dans sa couleur, avec sa place dans le tour. */
+	/* A chosen player lights up in their colour, with their place in the turn. */
 	.joueurs {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(6.25rem, 100%), 1fr));
@@ -435,7 +444,7 @@
 	.partage {
 		max-width: 34rem;
 	}
-	/* À côté du titre : visible sans défiler, même à huit joueurs. */
+	/* Next to the title: visible without scrolling, even with eight players. */
 	.table {
 		position: relative;
 	}
@@ -497,7 +506,7 @@
 		cursor: pointer;
 		font-weight: 650;
 	}
-	/* Le bouton collant ne couvre jamais l'élément qui a le focus. */
+	/* The sticky button never covers the element that has focus. */
 	:global(html:has(.depart)) {
 		scroll-padding-bottom: calc(var(--barre) + 6.5rem);
 	}

@@ -1,5 +1,5 @@
 /** Who each player stands for. A person has an account or not; a card ties a player to a person. */
-import type { Joueur } from '../../../src/lib/moteur/types.ts';
+import type { Player } from '../../../src/lib/domains/players/model/player.ts';
 import { newId } from '../../shared/codes.ts';
 import type { Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
@@ -24,10 +24,10 @@ export function createPeople({ one, all, run }: Context) {
 			String(id),
 			account
 		);
-	function requirePlayer(account: string, id: unknown): Joueur {
+	function requirePlayer(account: string, id: unknown): Player {
 		const row = findPlayer(account, id);
 		if (!row) throw new Refusal(400, "Ce joueur n'est pas encore dans votre compte. Synchronisez, puis réessayez.");
-		return JSON.parse(row.contenu) as Joueur;
+		return JSON.parse(row.contenu) as Player;
 	}
 	const personOf = (player: string) =>
 		one<Person>('SELECT p.* FROM personnes p JOIN fiches f ON f.personne = p.id WHERE f.joueur = ?', player);

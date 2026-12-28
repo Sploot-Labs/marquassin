@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
-import { lireFeuille } from '../src/lib/moteur/schema.ts';
+import { parseSheet } from '../src/lib/domains/games/model/sheet-schema.ts';
 import { jouerExemple, type Exemple } from '../tests/unitaires/aides.ts';
 
 const racine = join(import.meta.dirname, '..');
@@ -13,12 +13,12 @@ const dire = (ok: boolean, texte: string) => {
 };
 for (const id of process.argv.slice(2))
 	try {
-		const l = lireFeuille(JSON.parse(readFileSync(join(racine, `src/lib/jeux/${id}.json`), 'utf8')));
+		const l = parseSheet(JSON.parse(readFileSync(join(racine, `src/lib/jeux/${id}.json`), 'utf8')));
 		dire(l.ok, `${id} : format${l.ok ? '' : `, ${l.message}`}`);
 		if (!l.ok) continue;
-		dire(l.valeur.id === id, `${id} : identifiant`);
-		dire(Boolean(l.valeur.source?.url), `${id} : source avec adresse`);
-		dire(!/[—–·’]/.test(JSON.stringify(l.valeur)), `${id} : typographie`);
+		dire(l.value.id === id, `${id} : identifiant`);
+		dire(Boolean(l.value.source?.url), `${id} : source avec adresse`);
+		dire(!/[—–·’]/.test(JSON.stringify(l.value)), `${id} : typographie`);
 		const exemples = JSON.parse(readFileSync(join(racine, `tests/unitaires/exemples/${id}.json`), 'utf8')) as Exemple[];
 		dire(exemples.length > 0, `${id} : au moins un exemple`);
 		for (const ex of exemples) {

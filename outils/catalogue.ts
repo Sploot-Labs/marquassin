@@ -4,8 +4,8 @@
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { lireFiche } from '../src/lib/moteur/fiche.ts';
-import { lireFeuille } from '../src/lib/moteur/schema.ts';
+import { parseSheet } from '../src/lib/domains/games/model/sheet-schema.ts';
+import { parsePhotoSheet } from '../src/lib/domains/match/model/photo-sheet.ts';
 
 const dossier = join(import.meta.dirname, '../src/lib/jeux');
 const exemples = join(import.meta.dirname, '../tests/unitaires/exemples');
@@ -15,9 +15,9 @@ const ambiances = JSON.parse(readFileSync(join(dossier, '../ambiances.json'), 'u
 const index = readdirSync(dossier)
 	.filter((f) => f.endsWith('.json'))
 	.map((fichier) => {
-		const lecture = lireFeuille(JSON.parse(readFileSync(join(dossier, fichier), 'utf8')));
+		const lecture = parseSheet(JSON.parse(readFileSync(join(dossier, fichier), 'utf8')));
 		if (!lecture.ok) throw new Error(`${fichier} : ${lecture.message}`);
-		const f = lecture.valeur;
+		const f = lecture.value;
 		if (`${f.id}.json` !== fichier) throw new Error(`${fichier} : l'identifiant doit suivre le nom`);
 		if (!f.source && !f.id.startsWith('feuille-libre')) throw new Error(`${fichier} : source absente`);
 		if (!existsSync(join(exemples, fichier))) throw new Error(`${fichier} : aucun exemple dans tests/unitaires/exemples`);
@@ -40,15 +40,15 @@ const index = readdirSync(dossier)
 const photos = join(dossier, '../photos');
 for (const fichier of readdirSync(photos)) {
 	if (!existsSync(join(dossier, fichier))) throw new Error(`photos/${fichier} : aucun jeu de ce nom`);
-	const feuille = lireFeuille(JSON.parse(readFileSync(join(dossier, fichier), 'utf8')));
+	const feuille = parseSheet(JSON.parse(readFileSync(join(dossier, fichier), 'utf8')));
 	if (!feuille.ok) throw new Error(`${fichier} : ${feuille.message}`);
-	const fiche = lireFiche(JSON.parse(readFileSync(join(photos, fichier), 'utf8')), feuille.valeur);
+	const fiche = parsePhotoSheet(JSON.parse(readFileSync(join(photos, fichier), 'utf8')), feuille.value);
 	if (!fiche.ok) throw new Error(`photos/${fichier} : ${fiche.message}`);
 }
 
 const texte =
 	'// Fichier produit par « npm run jeux ». Ne pas modifier à la main.\n' +
-	"import type { EntreeCatalogue } from './index.ts';\n\n" +
-	`export const catalogue: EntreeCatalogue[] = ${JSON.stringify(index, null, '\t')};\n`;
+	"import type { CatalogEntry } from '../domains/games/model/catalog-entry.ts';\n\n" +
+	`export const catalogue: CatalogEntry[] = ${JSON.stringify(index, null, '\t')};\n`;
 writeFileSync(join(dossier, 'catalogue.ts'), texte);
 console.log(`${index.length} jeux valides.`);

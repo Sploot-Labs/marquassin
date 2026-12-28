@@ -1,0 +1,146 @@
+<script lang="ts">
+	import { tick } from 'svelte';
+	import { drawRace, startWith } from '../model/draw.ts';
+	import { runRace } from '../services/race.ts';
+
+	let {
+		players,
+		open = $bindable(false),
+		onKeep
+	}: { players: { id: string; nom: string; couleur: string; joueurs?: unknown[] }[]; open?: boolean; onKeep: (winner: number) => void } = $props();
+
+	const id = $props.id();
+	let dialog: HTMLDialogElement;
+	let canvas = $state<HTMLCanvasElement>();
+	let colorProbe = $state<HTMLElement>();
+	let card = $state<HTMLElement>();
+	let title = $state<HTMLElement>();
+	let button = $state<HTMLElement>();
+	let winner = $state<number | null>(null);
+	let shout = $state('');
+	let race: ReturnType<typeof runRace> | undefined;
+
+	$effect(() => {
+		if (open && !dialog.open) dialog.showModal();
+		else if (!open && dialog.open) dialog.close();
+	});
+	$effect(() => {
+		if (!open || !canvas) return;
+		begin();
+		return () => race?.stop();
+	});
+
+	function begin() {
+		race?.stop();
+		winner = null;
+		const s = drawRace(players.length);
+		race = runRace(
+			canvas!,
+			players.map((j, i) => ({
+				nom: j.nom,
+				couleur: getComputedStyle(colorProbe!.children[i]!).getPropertyValue('--joueur').trim() || '#55626a'
+			})),
+			s,
+			{
+				reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+				font: getComputedStyle(dialog).fontFamily,
+				getBottom: () => (card?.offsetHeight ?? 0) + 32,
+				onShout: (m) => (shout = m),
+				onFinish: () => {
+					winner = s.winner;
+					void tick().then(() => title?.focus({ preventScroll: true }));
+				}
+			}
+		);
+	}
+	async function restart() {
+		begin();
+		await tick();
+		button?.focus({ preventScroll: true });
+	}
+</script>
+
+<dialog bind:this={dialog} aria-labelledby="{id}-t" onclose={() => (open = false)}>
+	{#if open}
+		<canvas bind:this={canvas} aria-hidden="true"></canvas>
+		<div hidden bind:this={colorProbe}>{#each players as j (j.id)}<i data-couleur={j.couleur}></i>{/each}</div>
+		<p class="cri" aria-hidden="true">{shout}</p>
+		{#if winner === null}
+			<h2 class="sr" id="{id}-t">Course en cours</h2>
+			<!-- svelte-ignore a11y_autofocus -->
+			<button class="btn passer" type="button" autofocus bind:this={button} onclick={() => race?.skip()}>Passer la course</button>
+		{:else}
+			<div class="carte pile serre" bind:this={card}>
+				<h2 id="{id}-t" tabindex="-1" bind:this={title}>{players[winner]!.nom} {(players[winner]!.joueurs?.length ?? 1) > 1 ? 'commencent' : 'commence'} !</h2>
+				<p>Ordre du tour : {startWith(players, winner).map((j) => j.nom).join(', ')}.</p>
+				<div class="rang">
+					<button class="btn principal" type="button" onclick={() => (onKeep(winner!), (open = false))}>Garder cet ordre</button>
+					<button class="btn" type="button" onclick={restart}>Refaire la course</button>
+					<button class="btn nu" type="button" onclick={() => (open = false)}>Fermer</button>
+				</div>
+			</div>
+		{/if}
+	{/if}
+</dialog>
+
+<style>
+	dialog {
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		background: #86d0f5;
+		color: var(--encre);
+	}
+	canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.passer {
+		position: absolute;
+		top: calc(0.5rem + env(safe-area-inset-top));
+		right: 0.75rem;
+	}
+	.cri {
+		position: absolute;
+		inset: 38% 0 auto;
+		max-width: none;
+		text-align: center;
+		font-family: var(--titre);
+		font-size: clamp(3rem, 14vw, 5.5rem);
+		line-height: 1;
+		color: #fff;
+		-webkit-text-stroke: 0.6rem #24130b;
+		paint-order: stroke fill;
+		pointer-events: none;
+	}
+	.carte {
+		position: absolute;
+		inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
+		max-width: 34rem;
+		max-height: 60%;
+		overflow: auto;
+		margin-inline: auto;
+		padding: 1.25rem;
+		background: var(--papier);
+		border-radius: var(--r3);
+		overflow-wrap: anywhere;
+		animation: monter 0.4s ease-out;
+	}
+	h2 {
+		font-family: var(--titre);
+		font-size: 1.9rem;
+	}
+	@keyframes monter {
+		from {
+			opacity: 0;
+			transform: translateY(3rem);
+		}
+	}
+</style>

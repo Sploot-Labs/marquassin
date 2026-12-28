@@ -8,15 +8,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { createPhotoReader, loadPhotoGames } from '../server/domains/photo/reader.ts';
-import { champsDe } from '../src/lib/moteur/calcul.ts';
-import { aVerifier, valeurLue } from '../src/lib/moteur/photo.ts';
-import type { Valeur } from '../src/lib/moteur/types.ts';
+import { fieldsOf } from '../src/lib/domains/games/model/fields.ts';
+import type { Value } from '../src/lib/domains/games/model/sheet.ts';
+import { needsCheck, readValue } from '../src/lib/domains/match/model/photo-reading.ts';
 
 const [id, dossier] = process.argv.slice(2);
 const jeu = loadPhotoGames().get(id ?? '');
 if (!jeu || !dossier) throw new Error('Usage : node outils/essai-photo.ts <jeu> <dossier>, pour un jeu qui a une fiche photo.');
-const attendu = JSON.parse(readFileSync(join(dossier, 'attendu.json'), 'utf8')) as Record<string, Record<string, Valeur>>;
-const champs = champsDe(jeu.feuille, 0);
+const attendu = JSON.parse(readFileSync(join(dossier, 'attendu.json'), 'utf8')) as Record<string, Record<string, Value>>;
+const champs = fieldsOf(jeu.feuille, 0);
 for (const [photo, lignes] of Object.entries(attendu))
 	for (const c of champs) if (!Object.hasOwn(lignes, c.id)) throw new Error(`${photo} : la ligne « ${c.id} » manque dans attendu.json.`);
 
@@ -26,7 +26,7 @@ const PRIX = { entree: 4, sortie: 20 };
 let [cout, justes, total, muettes] = [0, 0, 0, 0];
 const fausses: Record<string, number> = {};
 
-async function essayer(photo: string, lignes: Record<string, Valeur>) {
+async function essayer(photo: string, lignes: Record<string, Value>) {
 	const debut = performance.now();
 	let prix = 0;
 	const lire = createPhotoReader(client, (u) => (prix = (u.input_tokens * PRIX.entree + u.output_tokens * PRIX.sortie) / 1e6));
@@ -37,13 +37,13 @@ async function essayer(photo: string, lignes: Record<string, Valeur>) {
 		if (!l.lisible) sortie.push(`  illisible : ${l.probleme}`);
 		for (const c of champs) {
 			const ligne = l.champs[c.id]!;
-			const lue = l.lisible ? valeurLue(c, ligne) : null;
+			const lue = l.lisible ? readValue(c, ligne) : null;
 			if (JSON.stringify(lue) === JSON.stringify(lignes[c.id])) {
 				justes++;
 				continue;
 			}
 			fausses[c.id] = (fausses[c.id] ?? 0) + 1;
-			const signalee = !l.lisible || aVerifier(ligne);
+			const signalee = !l.lisible || needsCheck(ligne);
 			if (!signalee) muettes++;
 			sortie.push(`  ${c.id} : lu ${JSON.stringify(lue)}, attendu ${JSON.stringify(lignes[c.id])}${signalee ? ', signalé' : ', NON SIGNALÉ'}`);
 			for (const e of ligne.elements) sortie.push(`    ${e.valeur} ${e.libelle}${e.sur ? '' : ' (douteux)'}`);

@@ -1,6 +1,6 @@
 /** Signing in with a code received by e-mail, and managing the address of an account. */
 import { randomInt } from 'node:crypto';
-import { objet } from '../../../src/lib/moteur/lecture.ts';
+import { isObject } from '../../../src/lib/shared/model/parse.ts';
 import { hash, newId } from '../../shared/codes.ts';
 import { readText, type Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
@@ -107,7 +107,7 @@ export function createEmailAccess(
 			for (const key of keys) run('UPDATE compteurs SET n = n - 1 WHERE cle = ? AND n > 0', key);
 			throw new Refusal(503, "Le courriel n'est pas parti. Réessayez dans un moment.");
 		}
-		const previous = objet(r.body) ? r.body.demande : undefined;
+		const previous = isObject(r.body) ? r.body.demande : undefined;
 		if (typeof previous === 'string') run('DELETE FROM codes WHERE id = ? AND usage = ? AND compte IS ?', previous, usage, account);
 		return { demande: id, email };
 	}

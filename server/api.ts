@@ -1,6 +1,6 @@
 /** The API: puts the domains together, checks the session and answers. */
 import type { DatabaseSync } from 'node:sqlite';
-import { objet } from '../src/lib/moteur/lecture.ts';
+import { isObject } from '../src/lib/shared/model/parse.ts';
 import { createAccounts } from './domains/accounts/accounts.ts';
 import { createEmailAccess, type MailConfig } from './domains/accounts/email-access.ts';
 import { createIdentity } from './domains/accounts/identity.ts';
@@ -69,7 +69,7 @@ export function createApi(db: DatabaseSync, config: ApiConfig, now: () => number
 	async function answer(r: ApiRequest): Promise<ApiResponse> {
 		try {
 			const result = await route(r);
-			if (objet(result) && 'session' in result)
+			if (isObject(result) && 'session' in result)
 				return { status: 200, body: result.body, session: result.session as string | null };
 			return { status: 200, body: result };
 		} catch (e) {

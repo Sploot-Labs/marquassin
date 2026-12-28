@@ -1,5 +1,5 @@
 /** Asking for a new game, without an account. */
-import { objet } from '../../../src/lib/moteur/lecture.ts';
+import { isObject } from '../../../src/lib/shared/model/parse.ts';
 import { readText, type Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
 import type { ApiRequest, PublicRoutes } from '../../shared/routing.ts';
@@ -20,7 +20,7 @@ export function createGameRequests(ctx: Context, config: GameRequestsConfig | un
 		if (!config) throw new Refusal(404, 'Ce site ne prend pas de demande de jeu.');
 		const game = readText(r.body, 'jeu', 80, 'Écrivez le nom du jeu, en 80 caractères au plus.').replace(/\s+/g, ' ');
 		const scoring = readText(r.body, 'decompte', 3000, 'Expliquez comment les points se comptent, en 3 000 caractères au plus.');
-		const raw = objet(r.body) ? r.body.lien : '';
+		const raw = isObject(r.body) ? r.body.lien : '';
 		const link = typeof raw === 'string' ? raw.trim() : '';
 		if (link && (link.length > 500 || !/^https:\/\/[^\s]+$/.test(link) || !URL.canParse(link)))
 			throw new Refusal(400, 'Le lien du livret doit commencer par https://');

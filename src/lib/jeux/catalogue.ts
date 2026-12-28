@@ -1,7 +1,7 @@
 // Fichier produit par « npm run jeux ». Ne pas modifier à la main.
-import type { EntreeCatalogue } from './index.ts';
+import type { CatalogEntry } from '../domains/games/model/catalog-entry.ts';
 
-export const catalogue: EntreeCatalogue[] = [
+export const catalogue: CatalogEntry[] = [
 	{
 		"id": "1754-la-conquete",
 		"nom": "1754 : La Conquête",

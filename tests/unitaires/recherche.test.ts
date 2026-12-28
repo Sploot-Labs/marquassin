@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { catalogue } from '../../src/lib/jeux/catalogue.ts';
-import { chercher } from '../../src/lib/jeux/recherche.ts';
+import { search } from '../../src/lib/domains/games/model/search.ts';
 
-const noms = (q: string) => chercher(catalogue, q).map((j) => j.nom);
+const noms = (q: string) => search(catalogue, q).map((j) => j.nom);
 
 it.each([
 	['uno', 'UNO'],
@@ -14,7 +14,7 @@ it.each([
 	['loup garou', 'Loup-Garou pour une nuit']
 ])('« %s » donne d’abord %s', (q, nom) => expect(noms(q)[0]).toBe(nom));
 
-it('sans recherche, garde tout dans l’ordre', () => expect(chercher(catalogue, '  ')).toEqual(catalogue));
+it('sans recherche, garde tout dans l’ordre', () => expect(search(catalogue, '  ')).toEqual(catalogue));
 it('garde les autres jeux trouvés après le plus proche', () => expect(noms('wonders')).toEqual(expect.arrayContaining(['7 Wonders (édition 2020)', '7 Wonders Architects', '7 Wonders Duel', 'World Wonders'])));
 it.each(['catan', 'azul', 'tarot', 'rami', 'scrabble'])('ne propose rien d’approchant pour un jeu absent : %s', (q) => expect(noms(q)).toEqual([]));
 it('un nom approchant écarte les éditeurs approchants', () => expect(noms('pixis')).toEqual(['Pixies']));

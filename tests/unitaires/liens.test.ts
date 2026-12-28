@@ -6,8 +6,10 @@ import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApi } from '../../server/api.ts';
 import { STEPS, openDatabase } from '../../server/shared/database.ts';
-import { creerPartie, saisir, terminer } from '../../src/lib/moteur/partie.ts';
-import type { Joueur, Partage, Partie } from '../../src/lib/moteur/types.ts';
+import type { Match } from '../../src/lib/domains/match/model/match.ts';
+import { createMatch, enterValue, finishMatch } from '../../src/lib/domains/match/model/play.ts';
+import type { Player } from '../../src/lib/domains/players/model/player.ts';
+import type { Share } from '../../src/lib/shared/model/document.ts';
 import { partie as modele } from './aides.ts';
 
 const ORIGINE = 'https://scores.test';
@@ -23,17 +25,17 @@ async function appel(n: number, methode: string, chemin: string, corps?: unknown
 	return { statut: r.status, corps: r.body as Libre };
 }
 const synchro = async (n: number, documents: unknown[] = [], depuis = {}) => (await appel(n, 'POST', '/synchro', { documents, depuis, retraits: [] })).corps;
-const compte = (n: number): Partage => ({ type: 'compte', id: id(n) });
+const compte = (n: number): Share => ({ type: 'compte', id: id(n) });
 /** Un joueur s'appelle ici d'après son propriétaire : `lea-maman` est la Maman de la liste de Léa. */
 async function joueurs(n: number, ...ids: string[]) {
-	await synchro(n, ids.map((x) => ({ type: 'joueur', contenu: { id: x, nom: x.split('-')[1]!, couleur: 'rouge', symbole: 'rond', partage: compte(n), creeLe: 1, modifieLe: 1 } satisfies Joueur })));
+	await synchro(n, ids.map((x) => ({ type: 'joueur', contenu: { id: x, nom: x.split('-')[1]!, couleur: 'rouge', symbole: 'rond', partage: compte(n), creeLe: 1, modifieLe: 1 } satisfies Player })));
 }
 const feuille = modele('feuille-libre', 'A', 'B').feuille;
-function jouee(auteur: number, scores: Record<string, number>): Partie {
+function jouee(auteur: number, scores: Record<string, number>): Match {
 	const ids = Object.keys(scores);
-	let p = creerPartie(feuille, ids.map((x) => ({ id: x, nom: x.split('-')[1] ?? x, couleur: 'rouge', symbole: 'rond', joueurs: [{ id: x, nom: x.split('-')[1] ?? x }] })), compte(auteur));
-	for (const [x, n] of Object.entries(scores)) p = saisir(p, 0, x, 'points', n);
-	return terminer(p);
+	let p = createMatch(feuille, ids.map((x) => ({ id: x, nom: x.split('-')[1] ?? x, couleur: 'rouge', symbole: 'rond', joueurs: [{ id: x, nom: x.split('-')[1] ?? x }] })), compte(auteur));
+	for (const [x, n] of Object.entries(scores)) p = enterValue(p, 0, x, 'points', n);
+	return finishMatch(p);
 }
 const jouer = async (auteur: number, scores: Record<string, number>) => {
 	const p = jouee(auteur, scores);
@@ -108,11 +110,11 @@ describe('suivre ses parties entre comptes', () => {
 	});
 	it("suit une partie en cours, corrigée des deux côtés, que seul l'auteur supprime", async () => {
 		await famille();
-		const p = creerPartie(feuille, jouee(LEA, { 'l-Lea': 0, 'l-Julien': 0 }).participants, compte(LEA));
+		const p = createMatch(feuille, jouee(LEA, { 'l-Lea': 0, 'l-Julien': 0 }).participants, compte(LEA));
 		await synchro(LEA, [{ type: 'partie', contenu: p }]);
 		const r = await synchro(JULIEN);
-		await synchro(LEA, [{ type: 'partie', contenu: saisir(p, 0, 'l-Lea', 'points', 4) }]);
-		const corrige = { ...saisir(p, 0, 'l-Julien', 'points', 7), partage: compte(JULIEN) };
+		await synchro(LEA, [{ type: 'partie', contenu: enterValue(p, 0, 'l-Lea', 'points', 4) }]);
+		const corrige = { ...enterValue(p, 0, 'l-Julien', 'points', 7), partage: compte(JULIEN) };
 		expect((await synchro(JULIEN, [{ type: 'partie', contenu: corrige }])).refuses).toEqual([]);
 		const [d] = (await synchro(JULIEN, [], r.curseurs)).documents;
 		expect(Object.values(d.contenu.saisies).map((s) => (s as Libre).v).sort()).toEqual([4, 7]);
@@ -235,7 +237,7 @@ describe('arrêter', () => {
 		expect(await vues(JULIEN)).toEqual([avant.id]);
 		/* La seule partie gardée compte encore, pas la nouvelle. */
 		expect((await bilan(JULIEN, 'j-Lea')).parties).toBe(1);
-		const corrige = saisir(avant, 0, 'l-Lea', 'points', 50);
+		const corrige = enterValue(avant, 0, 'l-Lea', 'points', 50);
 		expect((await synchro(JULIEN, [{ type: 'partie', contenu: corrige }])).refuses[0].motif).toBe('acces');
 	});
 	it('après une séparation, les feuilles gardées comptent toujours pour soi, et Maman ne passe plus', async () => {
@@ -252,7 +254,7 @@ describe('arrêter', () => {
 		expect(b['j-Maman']).toMatchObject({ parties: 1, victoires: 0 });
 		expect(b['j-Lea']).toMatchObject({ parties: 1, victoires: 0 });
 		/* Une correction refusée reste sur l'appareil : la feuille du serveur s'efface, pour ne pas compter deux fois. */
-		await synchro(JULIEN, [{ type: 'partie', contenu: saisir(p, 0, 'l-Lea', 'points', 50) }]);
+		await synchro(JULIEN, [{ type: 'partie', contenu: enterValue(p, 0, 'l-Lea', 'points', 50) }]);
 		expect(await vues(JULIEN)).toEqual([]);
 		expect((await appel(JULIEN, 'GET', '/bilans')).corps['j-Julien'].parties).toBe(0);
 	});
@@ -305,7 +307,7 @@ it("la mise à jour d'une base en service retrouve qui a joué", async () => {
 
 describe('les joueurs de groupe', () => {
 	const G = id(77);
-	const enGroupe: Partage = { type: 'groupe', id: G };
+	const enGroupe: Share = { type: 'groupe', id: G };
 	/** Un groupe de Julien et Léa, avec ses joueurs. */
 	async function groupe(...ids: string[]) {
 		base.prepare('INSERT INTO groupes VALUES (?, ?, 1)').run(G, 'Durand');

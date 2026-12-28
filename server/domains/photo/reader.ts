@@ -2,18 +2,18 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
-import { champsDe } from '../../../src/lib/moteur/calcul.ts';
-import { lireFiche, lireReponse, schemaReponse } from '../../../src/lib/moteur/fiche.ts';
-import type { Fiche, LecturePhoto } from '../../../src/lib/moteur/photo.ts';
-import { lireFeuille } from '../../../src/lib/moteur/schema.ts';
-import type { Feuille } from '../../../src/lib/moteur/types.ts';
+import { fieldsOf } from '../../../src/lib/domains/games/model/fields.ts';
+import { parseSheet } from '../../../src/lib/domains/games/model/sheet-schema.ts';
+import type { Sheet } from '../../../src/lib/domains/games/model/sheet.ts';
+import type { PhotoReading, PhotoSheet } from '../../../src/lib/domains/match/model/photo-reading.ts';
+import { parsePhotoSheet, parseReading, readingJsonSchema } from '../../../src/lib/domains/match/model/photo-sheet.ts';
 
 export interface PhotoGame {
-	feuille: Feuille;
-	fiche: Fiche;
+	feuille: Sheet;
+	fiche: PhotoSheet;
 }
 /** The image is a JPEG in base64. */
-export type PhotoReader = (game: PhotoGame, image: string) => Promise<LecturePhoto>;
+export type PhotoReader = (game: PhotoGame, image: string) => Promise<PhotoReading>;
 
 /** `service`: Anthropic does not answer. `reponse`: the answer cannot be used. */
 export class ReadingFailure extends Error {
@@ -29,11 +29,11 @@ export function loadPhotoGames(): Map<string, PhotoGame> {
 	const read = (folder: string, f: string): unknown => JSON.parse(readFileSync(join(data, folder, f), 'utf8'));
 	return new Map(
 		readdirSync(join(data, 'photos')).map((f) => {
-			const feuille = lireFeuille(read('jeux', f));
+			const feuille = parseSheet(read('jeux', f));
 			if (!feuille.ok) throw new Error(`${f} : ${feuille.message}`);
-			const fiche = lireFiche(read('photos', f), feuille.valeur);
+			const fiche = parsePhotoSheet(read('photos', f), feuille.value);
 			if (!fiche.ok) throw new Error(`photos/${f} : ${fiche.message}`);
-			return [feuille.valeur.id, { feuille: feuille.valeur, fiche: fiche.valeur }];
+			return [feuille.value.id, { feuille: feuille.value, fiche: fiche.value }];
 		})
 	);
 }
@@ -55,7 +55,7 @@ Le jeu :
 ${fiche.contexte}
 
 Les lignes à remplir :
-${champsDe(feuille, 0)
+${fieldsOf(feuille, 0)
 	.map((c) => `- ${c.id} (${c.libelle}) : ${fiche.champs[c.id]}`)
 	.join('\n')}`;
 
@@ -70,7 +70,7 @@ export function createPhotoReader(client: Anthropic, onUsage?: (u: Anthropic.Bet
 					/* If the model wrongly refuses a photo, another one takes over. */
 					betas: ['server-side-fallback-2026-07-01'],
 					fallbacks: 'default',
-					output_config: { effort: 'medium', format: { type: 'json_schema', schema: schemaReponse(game.feuille) } },
+					output_config: { effort: 'medium', format: { type: 'json_schema', schema: readingJsonSchema(game.feuille) } },
 					system: instructions(game),
 					messages: [
 						{
@@ -99,8 +99,8 @@ export function createPhotoReader(client: Anthropic, onUsage?: (u: Anthropic.Bet
 		} catch {
 			throw new ReadingFailure('reponse', 'JSON illisible');
 		}
-		const reading = lireReponse(answer, game.feuille);
+		const reading = parseReading(answer, game.feuille);
 		if (!reading.ok) throw new ReadingFailure('reponse', reading.message);
-		return reading.valeur;
+		return reading.value;
 	};
 }

@@ -1,5 +1,5 @@
 /** Ending a link: a player moved or deleted, a sharing stopped, an account closed. */
-import type { Partie } from '../../../src/lib/moteur/types.ts';
+import type { Match } from '../../../src/lib/domains/match/model/match.ts';
 import type { Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
 import type { Aliases } from './aliases.ts';
@@ -75,7 +75,7 @@ export function createSeparation(
 			`compte:${account}`
 		)) {
 			const { compte: heir } = one<{ compte: string }>('SELECT compte FROM vues WHERE partie = ? AND masquee = 0 ORDER BY rowid LIMIT 1', partie)!;
-			const doc = JSON.parse(one<{ contenu: string }>("SELECT contenu FROM documents WHERE type = 'partie' AND id = ?", partie)!.contenu) as Partie;
+			const doc = JSON.parse(one<{ contenu: string }>("SELECT contenu FROM documents WHERE type = 'partie' AND id = ?", partie)!.contenu) as Match;
 			const t = Math.max(now(), doc.modifieLe + 1);
 			doc.partage = { type: 'compte', id: heir };
 			doc.modifieLe = doc.dates.partage = t;

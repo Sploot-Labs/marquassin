@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
-import { TEINTES } from '../../src/lib/presentation.ts';
+import { TINTS } from '../../src/lib/domains/games/model/look.ts';
 import { icones, verifier, type Proposition } from './verifier.ts';
 
 export type Resultat = { statut: 'pret'; proposition: Proposition } | { statut: 'question'; question: string } | { statut: 'echec'; raison: string };
@@ -42,16 +42,17 @@ Règles d'écriture :
 - citation : le passage du livret d'où vient le premier exemple, mot pour mot dans sa langue, avec tous les totaux. Chaîne vide si le livret n'en donne pas. Elle sert au contrôle et n'est pas publiée.
 
 Icônes permises : ${icones().join(', ')}.
-Teintes permises : ${TEINTES.join(', ')}.
+Teintes permises : ${TINTS.join(', ')}.
 Ambiances permises : ${Object.keys(JSON.parse(lire('src/lib/ambiances.json')) as object).join(', ')}.
 Jeux déjà présents : ${Object.keys(univers!).join(', ')}.
 
 Le format exact d'une feuille, tel que le code le valide :
 <types>
-${lire('src/lib/moteur/types.ts')}
+${lire('src/lib/domains/games/model/sheet.ts')}
 </types>
 <schema>
-${lire('src/lib/moteur/schema.ts')}
+${lire('src/lib/shared/model/schema.ts')}
+${lire('src/lib/domains/games/model/sheet-schema.ts')}
 </schema>
 
 Quelques jeux complets :

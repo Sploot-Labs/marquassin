@@ -1,5 +1,5 @@
 /** Invitations to be linked, by code or by identifier, and offers to share a player. */
-import { objet } from '../../../src/lib/moteur/lecture.ts';
+import { isObject } from '../../../src/lib/shared/model/parse.ts';
 import { groupByFour, hash, newCode, newId, normalizeCode } from '../../shared/codes.ts';
 import { readText, type Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
@@ -33,7 +33,7 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 		run('INSERT INTO propositions VALUES (?, ?, ?, ?, ?, ?, 0, ?)', newId(), from, to, codeHash, target, JSON.stringify(players), now() + duration);
 	}
 	function find(account: string, body: unknown): Proposal {
-		const byCode = objet(body) && typeof body.code === 'string';
+		const byCode = isObject(body) && typeof body.code === 'string';
 		const p = byCode
 			? one<Proposal>('SELECT * FROM propositions WHERE empreinte = ? AND expire_le > ?', hash(normalizeCode(readKey(body, 'code'))), now())
 			: one<Proposal>('SELECT * FROM propositions WHERE id = ? AND vers = ? AND ignoree = 0 AND expire_le > ?', readKey(body, 'id'), account, now());
@@ -54,7 +54,7 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 
 	/** Invites the person behind one of my players, by a code to send or by their identifier. */
 	function invite(account: string, body: unknown) {
-		const d = objet(body) ? body : {};
+		const d = isObject(body) ? body : {};
 		const target = readKey(d, 'joueur');
 		const players = readIds(d.joueurs).filter((x) => x !== target);
 		return ctx.transaction(() => {
@@ -120,7 +120,7 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 	function accept(account: string, body: unknown) {
 		const p = find(account, body);
 		const d = body as Record<string, unknown>;
-		const choices = objet(d.joueurs) ? d.joueurs : {};
+		const choices = isObject(d.joueurs) ? d.joueurs : {};
 		const touched: string[] = [];
 		const taken = new Set<string>();
 		/** One player cannot stand for two people. */

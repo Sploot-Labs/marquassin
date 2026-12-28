@@ -1,5 +1,5 @@
 import type { DatabaseSync, SQLInputValue, StatementResultingChanges } from 'node:sqlite';
-import { objet } from '../../src/lib/moteur/lecture.ts';
+import { isObject } from '../../src/lib/shared/model/parse.ts';
 import { transaction } from './database.ts';
 import { Refusal } from './refusal.ts';
 import { MINUTE } from './time.ts';
@@ -44,7 +44,7 @@ export function createContext(db: DatabaseSync, now: () => number): Context {
 
 /** Reads a required text from a request. */
 export function readText(body: unknown, key: string, max: number, message: string): string {
-	const value = objet(body) ? body[key] : undefined;
+	const value = isObject(body) ? body[key] : undefined;
 	const text = typeof value === 'string' ? value.trim() : '';
 	if (!text || text.length > max) throw new Refusal(400, message);
 	return text;

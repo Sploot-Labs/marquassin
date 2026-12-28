@@ -1,7 +1,8 @@
 /** One name per person: which player of my list each player of others stands for. */
-import { traduire } from '../../../src/lib/moteur/partie.ts';
-import { bilanDe, type Bilan } from '../../../src/lib/moteur/stats.ts';
-import type { Joueur, Partie } from '../../../src/lib/moteur/types.ts';
+import type { Match } from '../../../src/lib/domains/match/model/match.ts';
+import { renamePlayers } from '../../../src/lib/domains/match/model/play.ts';
+import type { Player } from '../../../src/lib/domains/players/model/player.ts';
+import { playerRecord, type PlayerRecord } from '../../../src/lib/domains/stats/model/stats.ts';
 import type { Context } from '../../shared/context.ts';
 import type { People } from './people.ts';
 import { linked, type Relatives } from './relatives.ts';
@@ -35,7 +36,7 @@ export function createAliases({ one, all, run }: Context, relatives: Relatives, 
 		run('INSERT OR REPLACE INTO souvenirs VALUES (?, ?, ?)', account, player, mine);
 
 	/** In the matches of a group a person has a single name: the one of their player in this group. */
-	function unify(group: string, matches: Partie[]): Partie[] {
+	function unify(group: string, matches: Match[]): Match[] {
 		const rows = all<{ joueur: string; personne: string; contenu: string | null }>(
 			`SELECT f.joueur, f.personne, d.contenu FROM fiches f
 			 LEFT JOIN documents d ON d.type = 'joueur' AND d.id = f.joueur AND d.portee = ?1 AND d.supprime = 0
@@ -50,17 +51,17 @@ export function createAliases({ one, all, run }: Context, relatives: Relatives, 
 			if (!kept.has(x.personne)) kept.set(x.personne, x.joueur);
 			const player = kept.get(x.personne)!;
 			if (player !== x.joueur) to[x.joueur] = player;
-			else if (x.contenu) names.set(player, (JSON.parse(x.contenu) as Joueur).nom);
+			else if (x.contenu) names.set(player, (JSON.parse(x.contenu) as Player).nom);
 		}
-		return matches.map((p) => traduire(p, to, names));
+		return matches.map((p) => renamePlayers(p, to, names));
 	}
 
 	/** The record of each of my players who is linked or shared, or was. */
-	function recordsOf(account: string): Record<string, Bilan> {
+	function recordsOf(account: string): Record<string, PlayerRecord> {
 		const aliases = aliasesOf(account);
 		const cards = new Map(people.cardsOf(account).filter((f) => !aliases[f.joueur]).map((f) => [f.joueur, f]));
 		const read = (sql: string, ...p: string[]) => all<{ id: string; contenu: string }>(sql, ...p).map((x) => [x.id, x.contenu] as const);
-		const records: Record<string, Bilan> = {};
+		const records: Record<string, PlayerRecord> = {};
 		for (const mine of new Set([...cards.keys(), ...Object.values(aliases)])) {
 			const f = cards.get(mine);
 			const ids = new Set([mine, ...Object.keys(aliases).filter((x) => aliases[x] === mine)]);
@@ -87,7 +88,7 @@ export function createAliases({ one, all, run }: Context, relatives: Relatives, 
 				))
 					matches.set(id, content);
 			}
-			records[mine] = bilanDe([...matches.values()].map((x) => JSON.parse(x) as Partie), ids);
+			records[mine] = playerRecord([...matches.values()].map((x) => JSON.parse(x) as Match), ids);
 		}
 		return records;
 	}

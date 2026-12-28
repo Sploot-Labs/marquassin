@@ -4,9 +4,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import * as v from 'valibot';
-import { lireFeuille } from '../../src/lib/moteur/schema.ts';
-import type { Feuille } from '../../src/lib/moteur/types.ts';
-import { TEINTES } from '../../src/lib/presentation.ts';
+import { TINTS } from '../../src/lib/domains/games/model/look.ts';
+import { parseSheet } from '../../src/lib/domains/games/model/sheet-schema.ts';
+import type { Sheet } from '../../src/lib/domains/games/model/sheet.ts';
 import { jouerExemple } from '../../tests/unitaires/aides.ts';
 import { contraste } from '../contraste.ts';
 import editeurs from './editeurs.json' with { type: 'json' };
@@ -40,7 +40,7 @@ const schema = v.strictObject({
 	),
 	presentation: v.strictObject({
 		titre: court(80),
-		champs: v.record(cle, v.strictObject({ icone: cle, teinte: v.picklist(TEINTES), court: v.optional(court(30)), tableau: v.optional(court(20)) }))
+		champs: v.record(cle, v.strictObject({ icone: cle, teinte: v.picklist(TINTS), court: v.optional(court(30)), tableau: v.optional(court(20)) }))
 	}),
 	univers: v.strictObject({ ardoise: couleur, accent: couleur, plein: trace, forme: trace }),
 	/** Dimensions en millimètres, de la plus longue à la plus courte ; null si aucune n'est publiée. */
@@ -53,18 +53,18 @@ const schema = v.strictObject({
 	/** Passage du livret d'où vient le premier exemple, mot pour mot. Vide s'il n'y en a pas. */
 	citation: v.pipe(v.string(), v.maxLength(3000))
 });
-export type Proposition = Omit<v.InferOutput<typeof schema>, 'feuille'> & { feuille: Feuille };
+export type Proposition = Omit<v.InferOutput<typeof schema>, 'feuille'> & { feuille: Sheet };
 export type Verdict = { ok: true; valeur: Proposition } | { ok: false; defauts: string[] };
 
 export const icones = () =>
-	[...(lire('src/lib/composants/Picto.svelte') + lire('src/lib/composants/Icone.svelte')).matchAll(/^\t\t(\w+): ['[]/gm)].map((m) => m[1]!);
+	[...(lire('src/lib/domains/games/components/Pictogram.svelte') + lire('src/lib/shared/components/Icon.svelte')).matchAll(/^\t\t(\w+): ['[]/gm)].map((m) => m[1]!);
 
 export function verifier(d: unknown): Verdict {
 	const r = v.safeParse(schema, d);
 	if (!r.success) return { ok: false, defauts: r.issues.slice(0, 8).map((i) => `${v.getDotPath(i) ?? ''} : ${i.message}`) };
-	const l = lireFeuille(r.output.feuille);
+	const l = parseSheet(r.output.feuille);
 	if (!l.ok) return { ok: false, defauts: [`feuille : ${l.message}`] };
-	const f = l.valeur;
+	const f = l.value;
 	const defauts: string[] = [];
 	const exiger = (ok: unknown, quoi: string) => void (ok || defauts.push(quoi));
 

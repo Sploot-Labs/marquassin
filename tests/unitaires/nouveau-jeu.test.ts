@@ -111,6 +111,14 @@ test('une question, un refus et des échecs répétés arrêtent le travail', as
 	expect(await ecrire(claude(...Array(6).fill(fausse)).client, 'x')).toMatchObject({ statut: 'echec' });
 });
 test('la consigne donne le format et ne contient aucune demande', () => {
-	expect(consigne()).toContain('schemaFeuille');
+	expect(consigne()).toContain('sheetSchema');
 	expect(consigne().length).toBeLessThan(150_000);
+});
+
+test('the instructions give the whole format of a sheet, as the code checks it', () => {
+	const text = consigne();
+	const [types, schema] = ['types', 'schema'].map((t) => text.slice(text.indexOf(`<${t}>`), text.indexOf(`</${t}>`)));
+	for (const name of ['interface Sheet', 'type Expr', 'type Condition', 'type Field']) expect(types).toContain(name);
+	for (const operation of ['somme', 'produit', 'oppose', 'parManche', 'table', 'paliers', 'si']) expect(types).toContain(operation);
+	for (const name of ['sheetSchema', 'findInconsistency', 'const identifier', 'const list']) expect(schema).toContain(name);
 });

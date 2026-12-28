@@ -1,7 +1,10 @@
 /** Exchange of documents: matches, players and sheets, merged with the copy kept here. */
-import { fusionner } from '../../../src/lib/moteur/fusion.ts';
-import { lireDocument, objet } from '../../../src/lib/moteur/lecture.ts';
-import type { Documents, Partage, Partie, TypeDocument } from '../../../src/lib/moteur/types.ts';
+import type { Match } from '../../../src/lib/domains/match/model/match.ts';
+import { merge } from '../../../src/lib/shared/documents/merge.ts';
+import { parseDocument } from '../../../src/lib/shared/documents/read.ts';
+import type { Documents, DocumentType } from '../../../src/lib/shared/documents/types.ts';
+import type { Share } from '../../../src/lib/shared/model/document.ts';
+import { isObject } from '../../../src/lib/shared/model/parse.ts';
 import type { Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
 import type { PrivateRoute } from '../../shared/routing.ts';
@@ -15,7 +18,7 @@ const DOCUMENT_SIZE = 1_000_000;
 const TYPES = new Set(['partie', 'joueur', 'feuille']);
 
 interface Row {
-	type: TypeDocument;
+	type: DocumentType;
 	id: string;
 	portee: string;
 	auteur: string;
@@ -31,7 +34,7 @@ interface Rejection {
 	contenu?: unknown;
 }
 
-const scopeOf = (sharing: Partage) => (sharing.type === 'appareil' ? null : `${sharing.type}:${sharing.id}`);
+const scopeOf = (sharing: Share) => (sharing.type === 'appareil' ? null : `${sharing.type}:${sharing.id}`);
 
 export function createSync(ctx: Context, groups: Groups, links: Links, me: (account: string) => { groupes: { id: string }[]; compte: unknown }) {
 	const { one, all, run, now, nextSequence } = ctx;
@@ -48,9 +51,9 @@ export function createSync(ctx: Context, groups: Groups, links: Links, me: (acco
 
 	/** Stores one document. Returns what the device must know, or `null`. */
 	function receive(account: string, d: unknown): Rejection | null {
-		const type = objet(d) ? (d.type as TypeDocument) : null;
-		const raw = objet(d) ? d.contenu : null;
-		const id = objet(raw) && typeof raw.id === 'string' ? raw.id.slice(0, 64) : '';
+		const type = isObject(d) ? (d.type as DocumentType) : null;
+		const raw = isObject(d) ? d.contenu : null;
+		const id = isObject(raw) && typeof raw.id === 'string' ? raw.id.slice(0, 64) : '';
 		const reject = (motif: Rejection['motif'], raison: string, contenu?: unknown): Rejection => ({
 			motif,
 			type: String(type),
@@ -58,7 +61,7 @@ export function createSync(ctx: Context, groups: Groups, links: Links, me: (acco
 			raison,
 			contenu
 		});
-		if (!type || !TYPES.has(type) || !objet(raw)) return reject('format', 'Format inattendu.');
+		if (!type || !TYPES.has(type) || !isObject(raw)) return reject('format', 'Format inattendu.');
 		const present = one<Row>('SELECT * FROM documents WHERE type = ? AND id = ?', type, id);
 		/* A match someone close recorded: it can be corrected, or removed from one's own history only. */
 		const received = Boolean(present && !canAccess(present.portee, account));
@@ -73,10 +76,10 @@ export function createSync(ctx: Context, groups: Groups, links: Links, me: (acco
 		const group = present?.portee.startsWith('groupe:') ? present.portee.slice(7) : null;
 		const decides = !received && (!group || present!.auteur === account || groups.role(group, account) === 'admin');
 		let moveRefused = false;
-		let doc: Documents[TypeDocument];
+		let doc: Documents[DocumentType];
 		if (typeof raw.supprimeLe === 'number') {
 			if (!present) return null;
-			const content = JSON.parse(present.contenu) as Documents[TypeDocument];
+			const content = JSON.parse(present.contenu) as Documents[DocumentType];
 			if (group && !decides)
 				return reject('suppression', "Seuls l'auteur et les responsables du groupe peuvent supprimer.", content);
 			const t = now();
@@ -86,23 +89,23 @@ export function createSync(ctx: Context, groups: Groups, links: Links, me: (acco
 				creeLe: content.creeLe,
 				modifieLe: t,
 				supprimeLe: t
-			} as Documents[TypeDocument];
+			} as Documents[DocumentType];
 		} else {
-			const read = lireDocument(type, raw);
+			const read = parseDocument(type, raw);
 			if (!read.ok) return reject('format', read.message);
-			doc = read.valeur;
+			doc = read.value;
 			/* A clock far ahead would win every merge to come. */
 			if (doc.modifieLe > now() + DAY) return reject('horloge', "L'heure de cet appareil est fausse. Réglez-la, puis réessayez.");
 			if (present) {
-				const before = JSON.parse(present.contenu) as Documents[TypeDocument];
+				const before = JSON.parse(present.contenu) as Documents[DocumentType];
 				if (!decides) {
-					moveRefused = !received && scopeOf(fusionner(type, before, doc).partage) !== present.portee;
+					moveRefused = !received && scopeOf(merge(type, before, doc).partage) !== present.portee;
 					/* The move is ignored, the points entered at the same time are kept. */
 					doc = { ...doc, partage: before.partage };
 					if (type === 'partie')
-						doc = { ...(doc as Partie), dates: { ...(doc as Partie).dates, partage: (before as Partie).dates.partage } };
+						doc = { ...(doc as Match), dates: { ...(doc as Match).dates, partage: (before as Match).dates.partage } };
 				}
-				doc = fusionner(type, before, doc);
+				doc = merge(type, before, doc);
 			}
 		}
 		const scope = scopeOf(doc.partage);
@@ -167,16 +170,16 @@ export function createSync(ctx: Context, groups: Groups, links: Links, me: (acco
 	}
 
 	function synchronize(account: string, body: unknown) {
-		if (!objet(body)) throw new Refusal(400, 'Demande incomplète.');
+		if (!isObject(body)) throw new Refusal(400, 'Demande incomplète.');
 		const sent = Array.isArray(body.documents) ? body.documents : [];
 		const sentWithdrawals = Array.isArray(body.retraits) ? body.retraits : [];
-		const since = objet(body.depuis) ? body.depuis : {};
+		const since = isObject(body.depuis) ? body.depuis : {};
 		if (sent.length > BATCH || sentWithdrawals.length > BATCH) throw new Refusal(413, 'Trop de documents à la fois.');
 
 		return ctx.transaction(() => {
 			const refuses = sent.map((d) => receive(account, d)).filter((r) => r !== null);
 			for (const r of sentWithdrawals) {
-				if (!objet(r)) continue;
+				if (!isObject(r)) continue;
 				const row = one<Row>('SELECT * FROM documents WHERE type = ? AND id = ?', String(r.type), String(r.id));
 				if (row?.portee === `compte:${account}`) withdraw(row);
 			}

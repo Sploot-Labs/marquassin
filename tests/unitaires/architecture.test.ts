@@ -5,17 +5,30 @@ import { expect, it } from 'vitest';
 
 const root = join(import.meta.dirname, '../..');
 
+const under = (folder: string) => new RegExp(`^src/lib/${folder}/`);
+const MODELS = ['shared/model', ...['games', 'players', 'draw', 'match', 'stats', 'print'].map((d) => `domains/${d}/model`)];
+const MODEL = /^src\/lib\/(shared|domains\/\w+)\/model\//;
+/** Game data, and the catalogue made from it. */
+const DATA = /^src\/lib\/([\w/]+\.json|jeux\/catalogue\.ts)$/;
+
 const RULES: { from: RegExp; allow: RegExp[] }[] = [
-	/* Pure functions, shared with the server. */
-	{ from: /^src\/lib\/moteur\//, allow: [/^src\/lib\/moteur\//, /^valibot$/] },
-	{ from: /^src\/lib\/stockage\//, allow: [/^src\/lib\/(stockage|moteur)\//] },
-	{ from: /^src\/lib\/etat\//, allow: [/^(?!.*\.svelte$)/] },
+	/* Models are pure functions, shared with the server. Each one only knows those before it. */
+	...MODELS.map((folder, i) => ({ from: under(folder), allow: [...MODELS.slice(0, i + 1).map(under), DATA, /^valibot$/] })),
+	{ from: under('domains/accounts/model'), allow: [under('domains/accounts/model'), under('shared/model')] },
+	{ from: under('domains/groups/model'), allow: [under('domains/groups/model'), under('shared/model')] },
+	{ from: under('shared/documents'), allow: [under('shared/documents'), MODEL] },
+	/* What everyone shares only knows the models, and only where documents are kept or sent. */
+	{ from: under('shared/(storage|state|sync)'), allow: [under('shared'), MODEL, /^(?!src\/)/] },
+	{ from: /^src\/lib\/shared\/(?!(model|documents|storage|state|sync)\/)/, allow: [under('shared'), /^(?!src\/)/] },
+	/* Services do not know the screens. */
+	{ from: under('domains/\\w+/services'), allow: [/^(?!.*\.svelte$)/] },
+	{ from: under('(domains|shared)'), allow: [/^(?!src\/routes\/)/] },
 	{
 		from: /^server\//,
-		allow: [/^server\//, /^src\/lib\/moteur\//, /^node:/, /^@anthropic-ai\/sdk$/, /^@simplewebauthn\/server$/]
+		allow: [/^server\//, MODEL, under('shared/documents'), /^node:/, /^@anthropic-ai\/sdk$/, /^@simplewebauthn\/server$/]
 	},
 	/* Each domain of the server only knows those below it. */
-	{ from: /^server\/shared\//, allow: [/^server\/shared\//, /^src\/lib\/moteur\//, /^node:/] },
+	{ from: /^server\/shared\//, allow: [/^server\/shared\//, MODEL, under('shared/documents'), /^node:/] },
 	{ from: /^server\/domains\/players\//, allow: [/^server\/(shared|domains\/players)\//, /^(?!server\/)/] },
 	{ from: /^server\/domains\/groups\//, allow: [/^server\/(shared|domains\/(groups|players))\//, /^(?!server\/)/] },
 	{ from: /^server\/domains\/sync\//, allow: [/^server\/(shared|domains\/(sync|groups|players))\//, /^(?!server\/)/] },
@@ -27,9 +40,10 @@ const RULES: { from: RegExp; allow: RegExp[] }[] = [
 	{ from: /^server\/(?!domains\/accounts\/passkeys\.ts)/, allow: [/^(?!@simplewebauthn\/)/] }
 ];
 
-/** Static, dynamic, type-only and re-exporting imports, in the order of the file. */
+/** Static, dynamic, type-only and re-exporting imports, and globs, in the order of the file. */
 function importsOf(source: string): string[] {
-	return [...source.matchAll(/(?:\bfrom|\bimport\s*\(?)\s*(['"])([^'"\n]+)\1/g)].map((m) => m[2]!);
+	const code = source.replace(/<!--[\s\S]*?-->|\/\*(?!\.)[\s\S]*?\*\/|(?<![:'"`\w])\/\/.*$/gm, '');
+	return [...code.matchAll(/(?:\bfrom|\bimport\.meta\.glob(?:<[^(]*>)?\s*\(|\bimport\s*\(?)\s*(['"`])([^'"`\n]+)\1/g)].map((m) => m[2]!);
 }
 
 /** Path from the root of the repository, or the name of a package. */
@@ -59,21 +73,36 @@ it('sees every kind of import', () => {
 	const source = `import a from './a.ts';\nimport './b.ts';\nexport { c } from './c.ts';\nconst d = import('./d.ts');\nimport type { E } from './e.ts';`;
 	expect(importsOf(source)).toEqual(['./a.ts', './b.ts', './c.ts', './d.ts', './e.ts']);
 });
+it('sees globs and template literals, and skips comments', () => {
+	const source = "const a = import.meta.glob<X>('../a/*.json', {});\nconst b = import(`./b.ts`);\n// import './c.ts';\n/* import './d.ts'; */\nconst u = 'https://e.fr'; import './f.ts';\n<!-- import './g.ts' -->";
+	expect(importsOf(source)).toEqual(['../a/*.json', './b.ts', './f.ts']);
+});
 it('does not take Buffer.from or Array.from for an import', () => {
 	expect(importsOf(`Buffer.from('abc'); Array.from('abc');`)).toEqual([]);
 });
 it.each([
-	['src/lib/moteur/x.ts', '../stockage/depot.ts', 'src/lib/stockage/depot.ts'],
-	['src/lib/moteur/x.ts', 'svelte', 'svelte'],
-	['src/lib/stockage/x.ts', '#lib/etat/api.ts', 'src/lib/etat/api.ts'],
-	['src/lib/etat/x.ts', '../composants/Jeton.svelte', 'src/lib/composants/Jeton.svelte'],
-	['server/x.ts', '../src/lib/etat/api.ts', 'src/lib/etat/api.ts'],
+	['src/lib/shared/model/x.ts', '../storage/store.ts', 'src/lib/shared/storage/store.ts'],
+	['src/lib/shared/model/x.ts', 'svelte', 'svelte'],
+	['src/lib/shared/model/x.ts', '#lib/domains/games/model/sheet.ts', 'src/lib/domains/games/model/sheet.ts'],
+	['src/lib/domains/games/model/x.ts', '#lib/domains/match/model/match.ts', 'src/lib/domains/match/model/match.ts'],
+	['src/lib/domains/match/model/x.ts', '#lib/domains/stats/model/stats.ts', 'src/lib/domains/stats/model/stats.ts'],
+	['src/lib/domains/games/model/x.ts', '../services/catalog.ts', 'src/lib/domains/games/services/catalog.ts'],
+	['src/lib/shared/storage/x.ts', '#lib/domains/match/services/start.ts', 'src/lib/domains/match/services/start.ts'],
+	['src/lib/shared/components/x.svelte', '#lib/domains/games/model/sheet.ts', 'src/lib/domains/games/model/sheet.ts'],
+	['src/lib/domains/draw/services/x.ts', '../components/Race.svelte', 'src/lib/domains/draw/components/Race.svelte'],
+	['server/x.ts', '../src/lib/shared/api.ts', 'src/lib/shared/api.ts'],
 	['server/shared/x.ts', '../domains/groups/groups.ts', 'server/domains/groups/groups.ts'],
 	['server/domains/players/x.ts', '../groups/groups.ts', 'server/domains/groups/groups.ts'],
 	['server/domains/photo/x.ts', '../accounts/sessions.ts', 'server/domains/accounts/sessions.ts'],
 	['server/domains/accounts/x.ts', '@anthropic-ai/sdk', '@anthropic-ai/sdk']
 ])('%s may not import %s', (file, target, resolved) => {
 	expect(violations(file, `import '${target}';`)).toEqual([`${file} -> ${resolved}`]);
+});
+it.each(readdirSync(join(root, 'src/lib/domains')))('the site domain %s has rules for each of its folders', (domain) => {
+	const folder = `src/lib/domains/${domain}`;
+	expect(['model', 'services', 'components']).toEqual(expect.arrayContaining(readdirSync(join(root, folder))));
+	expect(violations(`${folder}/model/x.ts`, `import '../services/x.ts';`)).not.toEqual([]);
+	expect(violations(`${folder}/services/x.ts`, `import '../components/X.svelte';`)).not.toEqual([]);
 });
 it.each(readdirSync(join(root, 'server/domains')))('the domain %s has its own rule', (domain) => {
 	expect(violations(`server/domains/${domain}/x.ts`, `import '../another/x.ts';`)).not.toEqual([]);

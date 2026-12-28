@@ -1,5 +1,5 @@
 /** Who may have a photo read, for which games and how many times a day. */
-import { objet } from '../../../src/lib/moteur/lecture.ts';
+import { isObject } from '../../../src/lib/shared/model/parse.ts';
 import type { Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
 import type { PrivateRoute } from '../../shared/routing.ts';
@@ -30,7 +30,7 @@ export function createPhoto({ run, now }: Context, config: PhotoConfig | undefin
 		if (!config) throw new Refusal(404, 'Adresse inconnue.');
 		if (!config.accounts.has(account))
 			throw new Refusal(403, 'Ce compte ne peut pas lire de photo. Demandez à la personne qui gère ce site.');
-		if (!objet(body)) throw new Refusal(400, 'Demande incomplète.');
+		if (!isObject(body)) throw new Refusal(400, 'Demande incomplète.');
 		const game = config.games.get(String(body.jeu));
 		if (!game) throw new Refusal(404, 'Ce jeu ne se compte pas en photo.');
 		if (body.version !== game.feuille.version)

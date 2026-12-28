@@ -1,6 +1,6 @@
 # Intégrer Marquassin
 
-Marquassin s'intègre en l'hébergeant sous votre propre adresse, pas en l'appelant à distance. Trois voies existent : le site seul, le serveur complet, ou le moteur repris dans votre code. Le fonctionnement interne est décrit dans [architecture.md](./architecture.md).
+Marquassin s'intègre en l'hébergeant sous votre propre adresse, pas en l'appelant à distance. Trois voies existent : le site seul, le serveur complet, ou le calcul des scores repris dans votre code. Le fonctionnement interne est décrit dans [architecture.md](./architecture.md).
 
 ## Le site seul
 
@@ -65,29 +65,29 @@ Le retour en arrière n'est pas prévu : une version ancienne refuse une base pl
 
 De simples liens suffisent. `/nouvelle/?jeu=pixies` prépare une partie du jeu choisi, et `/imprimer/?jeu=pixies` ouvre sa feuille vierge. L'identifiant est le nom du fichier dans `src/lib/jeux`.
 
-## Le moteur dans votre code
+## Le calcul des scores dans votre code
 
-Copiez `src/lib/moteur` et les feuilles voulues. La seule dépendance externe est Valibot, pour la validation. Node 24 exécute ces fichiers TypeScript directement.
+Copiez dans votre projet, sans changer leurs chemins, `src/lib/shared/model` et le dossier `model` des domaines `games`, `players`, `draw` et `match`, avec les feuilles voulues. Ajoutez à votre `package.json` les lignes `"type": "module"` et `"imports": { "#lib/*": "./src/lib/*" }`. La seule dépendance externe est Valibot, pour la validation. Node 24 exécute ces fichiers TypeScript directement.
 
 ```ts
 import { readFileSync } from 'node:fs';
-import { calculer } from './moteur/calcul.ts';
-import { creerPartie, saisir } from './moteur/partie.ts';
-import { lireFeuille } from './moteur/schema.ts';
+import { parseSheet } from '#lib/domains/games/model/sheet-schema.ts';
+import { createMatch, enterValue } from '#lib/domains/match/model/play.ts';
+import { computeScores } from '#lib/domains/match/model/scoring.ts';
 
-const lecture = lireFeuille(JSON.parse(readFileSync('pixies.json', 'utf8')));
-if (!lecture.ok) throw new Error(lecture.message);
+const sheet = parseSheet(JSON.parse(readFileSync('pixies.json', 'utf8')));
+if (!sheet.ok) throw new Error(sheet.message);
 
-const joueur = (id: string, nom: string) =>
+const player = (id: string, nom: string) =>
 	({ id, nom, couleur: 'rouge', symbole: 'etoile', joueurs: [{ id, nom }] });
 
-let partie = creerPartie(lecture.valeur, [joueur('zoe', 'Zoé'), joueur('ali', 'Ali')], { type: 'appareil' });
-partie = saisir(partie, 0, 'zoe', 'cartes', [1, 5, 7]);
-partie = saisir(partie, 0, 'zoe', 'spirales', 4);
-partie = saisir(partie, 0, 'zoe', 'croix', 1);
-partie = saisir(partie, 0, 'zoe', 'zone', 3);
+let match = createMatch(sheet.value, [player('zoe', 'Zoé'), player('ali', 'Ali')], { type: 'appareil' });
+match = enterValue(match, 0, 'zoe', 'cartes', [1, 5, 7]);
+match = enterValue(match, 0, 'zoe', 'spirales', 4);
+match = enterValue(match, 0, 'zoe', 'croix', 1);
+match = enterValue(match, 0, 'zoe', 'zone', 3);
 
-console.log(calculer(partie).participants[0]?.total); // 22
+console.log(computeScores(match).participants[0]?.total); // 22
 ```
 
 Ces fonctions sont internes : aucune stabilité n'est promise d'une version à l'autre. Figez la version que vous copiez.

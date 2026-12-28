@@ -64,7 +64,7 @@ Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les 
 
 ## Présentation de chaque jeu
 
-`src/lib/presentations.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/composants/Picto.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
+`src/lib/presentations.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/domains/games/components/Pictogram.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
 
 ## Règles en vidéo
 
@@ -74,13 +74,13 @@ L'écran de préparation d'un jeu et les options d'une partie proposent un lien 
 
 Deux tirages, sans compte et sans réseau. Depuis l'accueil, `/tirage` désigne un premier joueur ou forme des groupes avec les doigts posés sur l'écran, ou d'après le nombre de joueurs s'il n'est pas tactile. Dans « Qui joue ? », le bouton « Qui commence ? » lance une course de sangliers aux couleurs des joueurs, et le gagnant passe en tête du tour. Une partie relancée saute cet écran : le même bouton est dans la barre du bas de la feuille, jusqu'à la première action.
 
-Le résultat est tiré avant l'animation, dans `src/lib/moteur/tirage.ts`. Les dessins sont dans `src/lib/tirage`. Quand l'appareil demande moins d'animations, le résultat de la course s'affiche directement.
+Le résultat est tiré avant l'animation, dans `src/lib/domains/draw/model/draw.ts`. Les dessins sont dans `src/lib/domains/draw/services`. Quand l'appareil demande moins d'animations, le résultat de la course s'affiche directement.
 
 ## Lecture d'une photo
 
 Pour les jeux qui ont une fiche dans `src/lib/photos`, Claude peut lire la photo d'une aire de jeu et proposer les valeurs d'une manche, avec le détail de ce qu'il a compté. Rien n'est enregistré sans validation. Pixies est le premier jeu concerné. La fonction demande le serveur, un compte autorisé et une clé Anthropic, voir « Mettre en ligne ».
 
-Une fiche porte le nom de la feuille et ne contient pas de code : `consigne` dit au joueur quoi photographier, `contexte` décrit le matériel, les règles et les pièges, et `champs` dit, pour chaque ligne, ce qu'est un élément et sa valeur. L'application additionne les éléments, puis le moteur calcule le score. Seules les lignes `nombre`, `compteur` et `cases` se lisent. `npm run jeux` refuse une fiche qui ne suit pas sa feuille. Modifier une fiche ne change pas la `version` de la feuille.
+Une fiche porte le nom de la feuille et ne contient pas de code : `consigne` dit au joueur quoi photographier, `contexte` décrit le matériel, les règles et les pièges, et `champs` dit, pour chaque ligne, ce qu'est un élément et sa valeur. L'application additionne les éléments, puis le site calcule le score. Seules les lignes `nombre`, `compteur` et `cases` se lisent. `npm run jeux` refuse une fiche qui ne suit pas sa feuille. Modifier une fiche ne change pas la `version` de la feuille.
 
 Pour mesurer une fiche, rangez des photos JPEG de 2576 pixels au plus dans un dossier, par exemple `essais-photo`, que Git ignore, avec un fichier `attendu.json` :
 
@@ -92,7 +92,7 @@ Puis lancez `node --env-file=.env outils/essai-photo.ts pixies essais-photo`, av
 
 ## Feuilles imprimées
 
-L'écran « Imprimer » propose une feuille vierge à la taille de la boîte du jeu. Les dimensions extérieures sont dans `src/lib/boites.json`, avec leur source ; `sur: false` signale celles à mesurer soi-même, et l'écran permet de les corriger. `src/lib/impression.ts` retire l'épaisseur des parois, puis cherche la feuille la plus simple à préparer : à plat plutôt que pliée, une page A4 entière plutôt qu'une découpe, plusieurs exemplaires par page quand il faut couper.
+L'écran « Imprimer » propose une feuille vierge à la taille de la boîte du jeu. Les dimensions extérieures sont dans `src/lib/boites.json`, avec leur source ; `sur: false` signale celles à mesurer soi-même, et l'écran permet de les corriger. `src/lib/domains/print/model/layout.ts` retire l'épaisseur des parois, puis cherche la feuille la plus simple à préparer : à plat plutôt que pliée, une page A4 entière plutôt qu'une découpe, plusieurs exemplaires par page quand il faut couper.
 
 Après `npm run build`, `node outils/pdf.ts feuilles-pdf` écrit un PDF par jeu et signale tout texte qui sort de sa feuille. Imprimez à 100 %, sans « ajuster à la page ».
 
@@ -164,7 +164,7 @@ Le dossier `build` peut aussi être déposé seul sur un hébergement statique. 
 
 [docs/architecture.md](./docs/architecture.md) décrit les composants et leurs échanges, [docs/integration.md](./docs/integration.md) explique comment héberger ou réutiliser Marquassin.
 
-`src/lib/moteur` contient des fonctions pures : calcul, partie, fusion, migrations, statistiques. `src/lib/stockage` est la seule partie qui connaît IndexedDB. `src/lib/etat` relie le tout à l'écran et à la synchronisation. `server` réutilise le moteur pour valider, fusionner et classer.
+Le code du site est rangé par domaine dans `src/lib/domains` (jeux, parties, joueurs, statistiques, tirage, impression, comptes, groupes), et ce qui sert à tous est dans `src/lib/shared`. Dans chaque domaine, `model` contient des fonctions pures, que `server` réutilise pour valider, fusionner et classer. `src/lib/shared/storage` est la seule partie qui connaît IndexedDB.
 
 Quelques choix à connaître. Chaque case porte sa date : quand deux appareils ont marqué hors ligne, les cases se réunissent, et la dernière saisie l'emporte si c'est la même. L'autre valeur reste dans le journal de la partie. Une nouvelle version du site attend que l'on quitte la partie. Un fichier importé est limité à 20 Mo, validé champ par champ et affiché comme du texte.
 

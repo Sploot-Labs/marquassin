@@ -1,7 +1,7 @@
 /** Groups, their members, their invitations and the families they are compared with. */
-import { objet } from '../../../src/lib/moteur/lecture.ts';
-import { ligue, statistiques } from '../../../src/lib/moteur/stats.ts';
-import type { Partie } from '../../../src/lib/moteur/types.ts';
+import type { Match } from '../../../src/lib/domains/match/model/match.ts';
+import { computeStatistics, league } from '../../../src/lib/domains/stats/model/stats.ts';
+import { isObject } from '../../../src/lib/shared/model/parse.ts';
 import { groupByFour, hash, newCode, newId, normalizeCode } from '../../shared/codes.ts';
 import { readText, type Context } from '../../shared/context.ts';
 import { Refusal } from '../../shared/refusal.ts';
@@ -50,13 +50,13 @@ export function createGroups(ctx: Context, links: Links) {
 		for (const g of all<{ groupe: string }>('SELECT groupe FROM membres WHERE compte = ?', account)) leave(g.groupe, account);
 	}
 
-	const matchesOf = (group: string): Partie[] =>
+	const matchesOf = (group: string): Match[] =>
 		links.unify(
 			group,
 			all<{ contenu: string }>(
 				"SELECT contenu FROM documents WHERE portee = ? AND type = 'partie' AND supprime = 0",
 				`groupe:${group}`
-			).map((l) => JSON.parse(l.contenu) as Partie)
+			).map((l) => JSON.parse(l.contenu) as Match)
 		);
 
 	function readInvitation(body: unknown) {
@@ -105,9 +105,9 @@ export function createGroups(ctx: Context, links: Links) {
 						id!
 					),
 					familles: families,
-					classement: statistiques(matchesOf(id!)),
+					classement: computeStatistics(matchesOf(id!)),
 					ligue: families.length
-						? ligue([group, ...families].map((x) => ({ id: x.id, parties: matchesOf(x.id) })))
+						? league([group, ...families].map((x) => ({ id: x.id, parties: matchesOf(x.id) })))
 						: null
 				};
 			}
@@ -116,7 +116,7 @@ export function createGroups(ctx: Context, links: Links) {
 			'POST',
 			/^\/groupes\/([0-9a-f]{32})\/invitations$/,
 			(r, account, [group]) => {
-				const usage = objet(r.body) && r.body.usage === 'ligue' ? 'ligue' : 'membre';
+				const usage = isObject(r.body) && r.body.usage === 'ligue' ? 'ligue' : 'membre';
 				requireMember(group!, account, true);
 				run('DELETE FROM invitations WHERE expire_le < ?', now());
 				const code = newCode(12);

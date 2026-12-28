@@ -6,67 +6,69 @@
 	import { afterNavigate } from '$app/navigation';
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Icone from '#lib/composants/Icone.svelte';
-	import { app, local, messages, type Theme } from '#lib/etat/app.svelte.ts';
+	import Icon from '#lib/shared/components/Icon.svelte';
+	import { app, type Theme } from '#lib/shared/state/app.svelte.ts';
+	import { messages } from '#lib/shared/state/messages.svelte.ts';
+	import { localSetting } from '#lib/shared/storage/local.ts';
 
 	let { children } = $props();
 
-	const liens = [
-		{ route: '/', nom: 'Jouer', icone: 'jouer' },
-		{ route: '/historique', nom: 'Historique', icone: 'historique' },
-		{ route: '/statistiques', nom: 'Stats', icone: 'stats' },
-		{ route: '/joueurs', nom: 'Joueurs', icone: 'joueurs' },
-		{ route: '/plus', nom: 'Plus', icone: 'options' }
+	const links = [
+		{ route: '/', name: 'Jouer', icon: 'jouer' },
+		{ route: '/historique', name: 'Historique', icon: 'historique' },
+		{ route: '/statistiques', name: 'Stats', icon: 'stats' },
+		{ route: '/joueurs', name: 'Joueurs', icon: 'joueurs' },
+		{ route: '/plus', name: 'Plus', icon: 'options' }
 	] as const;
-	/** L'onglet de chaque écran : « Plus » reste allumé sur ceux qu'il contient. */
-	const DANS_PLUS = ['/reglages', '/compte', '/groupes', '/feuilles', '/feuilles/creer', '/imprimer', '/demander', '/plan', '/confidentialite', '/accessibilite'];
-	const courant = (route: string) =>
-		page.route.id === route ? 'page' : route === '/plus' && DANS_PLUS.includes(page.route.id ?? '') ? 'true' : undefined;
-	const pleinEcran = $derived(page.route.id === '/partie' || page.route.id === '/tirage');
+	/** The tab of each screen: « Plus » stays lit on those it contains. */
+	const IN_MORE = ['/reglages', '/compte', '/groupes', '/feuilles', '/feuilles/creer', '/imprimer', '/demander', '/plan', '/confidentialite', '/accessibilite'];
+	const isCurrent = (route: string) =>
+		page.route.id === route ? 'page' : route === '/plus' && IN_MORE.includes(page.route.id ?? '') ? 'true' : undefined;
+	const fullScreen = $derived(page.route.id === '/partie' || page.route.id === '/tirage');
 
-	let attente = $state.raw<ServiceWorker | null>(null);
+	let waitingWorker = $state.raw<ServiceWorker | null>(null);
 
-	/* Après un changement d'écran, le focus part du titre de la page. */
+	/* After a change of screen, focus starts from the title of the page. */
 	afterNavigate((n) => {
 		if (n.type === 'enter' || n.from?.route.id === n.to?.route.id) return;
-		const titre = document.querySelector<HTMLElement>('main h1');
-		titre?.setAttribute('tabindex', '-1');
-		titre?.focus({ preventScroll: true });
+		const title = document.querySelector<HTMLElement>('main h1');
+		title?.setAttribute('tabindex', '-1');
+		title?.focus({ preventScroll: true });
 	});
 
 	onMount(() => {
-		app.theme = (local('theme') as Theme | null) ?? 'auto';
-		const reseau = () => (app.horsLigne = !navigator.onLine);
-		reseau();
-		addEventListener('online', reseau);
-		addEventListener('offline', reseau);
+		app.theme = (localSetting('theme') as Theme | null) ?? 'auto';
+		const updateOnline = () => (app.offline = !navigator.onLine);
+		updateOnline();
+		addEventListener('online', updateOnline);
+		addEventListener('offline', updateOnline);
 		app
-			.depot()
+			.store()
 			.then(async () => {
-				if (app.compte) (await import('#lib/etat/synchro.svelte.ts')).synchro.demarrer();
+				if (app.account) (await import('#lib/shared/sync/sync.svelte.ts')).sync.start();
 			})
 			.catch(console.error);
 
-		void navigator.serviceWorker?.ready.then((enregistrement) => {
-			const voir = () => {
-				attente = enregistrement.waiting;
+		void navigator.serviceWorker?.ready.then((registration) => {
+			const showUpdate = () => {
+				waitingWorker = registration.waiting;
 			};
-			voir();
-			enregistrement.addEventListener('updatefound', () => {
-				enregistrement.installing?.addEventListener('statechange', voir);
+			showUpdate();
+			registration.addEventListener('updatefound', () => {
+				registration.installing?.addEventListener('statechange', showUpdate);
 			});
 		});
 		return () => {
-			removeEventListener('online', reseau);
-			removeEventListener('offline', reseau);
+			removeEventListener('online', updateOnline);
+			removeEventListener('offline', updateOnline);
 		};
 	});
 
-	function mettreAJour() {
+	function update() {
 		navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {
 			once: true
 		});
-		attente?.postMessage('activer');
+		waitingWorker?.postMessage('activer');
 	}
 </script>
 
@@ -77,17 +79,17 @@
 
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
-<div class={['cadre', { partie: pleinEcran }]}>
-	{#if !pleinEcran}
+<div class={['cadre', { partie: fullScreen }]}>
+	{#if !fullScreen}
 		<header>
 			<a class="marque" href={resolve('/')}><img src={asset('favicon.svg')} alt="" width="32" height="32" />Marquassin</a>
 			<nav aria-label="Principale">
 				<ul>
-					{#each liens as l (l.route)}
+					{#each links as l (l.route)}
 						<li>
-							<a href={resolve(l.route)} aria-current={courant(l.route)}>
-								<span class="pastille"><Icone nom={l.icone} /></span>
-								{l.nom}
+							<a href={resolve(l.route)} aria-current={isCurrent(l.route)}>
+								<span class="pastille"><Icon name={l.icon} /></span>
+								{l.name}
 							</a>
 						</li>
 					{/each}
@@ -97,17 +99,17 @@
 	{/if}
 
 	<main id="contenu" tabindex="-1">
-		{#if app.panne}<p class="papier erreur" role="alert">{app.panne}</p>{/if}
-		{#if attente && !pleinEcran}
+		{#if app.failure}<p class="papier erreur" role="alert">{app.failure}</p>{/if}
+		{#if waitingWorker && !fullScreen}
 			<div class="papier rang maj">
 				<p>Une nouvelle version du site est prête.</p>
-				<button class="btn" type="button" onclick={mettreAJour}>Mettre à jour</button>
+				<button class="btn" type="button" onclick={update}>Mettre à jour</button>
 			</div>
 		{/if}
 		{@render children()}
 	</main>
 
-	{#if !pleinEcran}
+	{#if !fullScreen}
 		<footer>
 			<ul class="rang">
 				<li><a href={resolve('/plan')}>Plan du site</a></li>
@@ -120,19 +122,19 @@
 </div>
 
 <div class="messages" role="status">
-	{#each messages.liste as m (m.id)}
+	{#each messages.list as m (m.id)}
 		<div class="message">
-			<p>{m.texte}</p>
+			<p>{m.text}</p>
 			{#if m.action}
 				<button
 					type="button"
 					onclick={() => {
-						m.action?.faire();
-						messages.fermer(m.id);
-					}}>{m.action.libelle}</button
+						m.action?.run();
+						messages.close(m.id);
+					}}>{m.action.label}</button
 				>
-				<button type="button" aria-label="Fermer le message" onclick={() => messages.fermer(m.id)}>
-					<Icone nom="fermer" />
+				<button type="button" aria-label="Fermer le message" onclick={() => messages.close(m.id)}>
+					<Icon name="fermer" />
 				</button>
 			{/if}
 		</div>
@@ -196,7 +198,7 @@
 	nav a[aria-current] {
 		font-weight: 750;
 	}
-	/* L'écran ouvert : son icône dans une pastille. */
+	/* The open screen: its icon in a disc. */
 	.pastille {
 		display: grid;
 		place-items: center;
@@ -232,7 +234,7 @@
 	}
 
 	@media (max-width: 47.99rem) {
-		/* L'en-tête se pose sur l'illustration du jeu. */
+		/* The header sits on the artwork of the game. */
 		.cadre:has(:global(.enseigne)) .marque {
 			position: relative;
 			z-index: 2;
@@ -260,7 +262,7 @@
 			padding-bottom: calc(var(--barre) + env(safe-area-inset-bottom));
 		}
 	}
-	/* Texte très agrandi ou écran très bas : la barre rejoint le flux. */
+	/* Very large text or very low screen: the bar joins the flow. */
 	@media (max-width: 18rem), (max-width: 47.99rem) and (max-height: 26rem) {
 		nav {
 			position: static;
