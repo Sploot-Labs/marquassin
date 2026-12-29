@@ -25,7 +25,7 @@ Il faut Node 24 ou plus récent ; l'intégration continue utilise la version de 
 1. Le besoin est décrit dans une issue ou une conception courte. Un changement de structure ou de données demande une conception écrite avant le code.
 2. Le travail se fait sur une branche partie de `main`. Un défaut se corrige avec un test qui échoue d'abord.
 3. La demande de fusion porte un seul sujet et un titre conforme à Conventional Commits, vérifié par `pr-title.yml`.
-4. L'intégration continue contrôle les fichiers générés, les types, les tests unitaires, les parcours et le démarrage de l'image.
+4. L'intégration continue contrôle les dossiers de jeux, les types, les tests unitaires, les parcours et le démarrage de l'image.
 5. Après relecture, la demande est fusionnée en un seul commit, qui reprend son titre.
 
 `main` doit toujours pouvoir être publiée. Un chantier long est découpé en livraisons qui tiennent chacune debout.
@@ -68,6 +68,6 @@ Le serveur fonctionne en un seul processus sur une seule base. Il convient à un
 
 ## Suite prévue
 
-Le code est en cours de rangement pour la diffusion publique, en huit livraisons. Les quatre premières sont écrites : le filet de sécurité, le serveur par domaines, le site par domaines, et le découpage des grands écrans.
+Le code est en cours de rangement pour la diffusion publique, en huit livraisons. Les cinq premières sont écrites : le filet de sécurité, le serveur par domaines, le site par domaines, le découpage des grands écrans, et un dossier par jeu.
 
-Restent un dossier par jeu, puis le passage des données enregistrées à l'anglais, avec un bouton de conversion sur chaque téléphone. C'est la seule livraison visible, et la plus risquée. Viennent ensuite la documentation technique en anglais, puis, soixante jours après la conversion, le retrait de la compatibilité avec l'ancien format.
+Reste le passage des données enregistrées à l'anglais, avec un bouton de conversion sur chaque téléphone. C'est la seule livraison visible, et la plus risquée. Viennent ensuite la documentation technique en anglais, puis, soixante jours après la conversion, le retrait de la compatibilité avec l'ancien format.

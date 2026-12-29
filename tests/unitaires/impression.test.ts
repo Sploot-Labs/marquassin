@@ -1,11 +1,10 @@
-import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import type { Sheet } from '../../src/lib/domains/games/model/sheet.ts';
+import { readGames } from '../../scripts/games.ts';
 import { innerSize, planLayout, sheetContent } from '../../src/lib/domains/print/model/layout.ts';
 
-const lire = (chemin: string) => JSON.parse(readFileSync(chemin, 'utf8'));
-const boites: Record<string, { mm: number[] | null; sur: boolean; source: string }> = lire('src/lib/boites.json');
-const jeux: Sheet[] = readdirSync('src/lib/jeux').filter((f) => f.endsWith('.json')).map((f) => lire(`src/lib/jeux/${f}`));
+const dossiers = readGames();
+const boites = Object.fromEntries(dossiers.map((g) => [g.id, g.box]));
+const jeux = dossiers.map((g) => g.sheet);
 
 test('chaque jeu a les dimensions de sa boîte et leur source', () => {
 	for (const f of jeux.filter((f) => !f.id.startsWith('feuille-libre'))) {

@@ -4,8 +4,8 @@ import type { PhotoSheet } from '../model/photo-reading.ts';
 /** Beyond this, the model shrinks the image itself: sending it would take longer for nothing. */
 export const MAX_SIDE = 2576;
 
-const photoSheets = import.meta.glob<PhotoSheet>('../../../photos/*.json', { import: 'default' });
-const pathOf = (game: string) => `../../../photos/${game}.json`;
+const photoSheets = import.meta.glob<PhotoSheet>('../../games/catalog/*/photo.json', { import: 'default' });
+const pathOf = (game: string) => `../../games/catalog/${game}/photo.json`;
 export const hasPhotoSheet = (game: string): boolean => Object.hasOwn(photoSheets, pathOf(game));
 export async function loadPhotoSheet(game: string): Promise<PhotoSheet | null> {
 	return hasPhotoSheet(game) ? await photoSheets[pathOf(game)]!() : null;

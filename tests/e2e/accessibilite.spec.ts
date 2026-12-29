@@ -44,7 +44,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await controler(page, 'options');
 		await page.keyboard.press('Escape');
 		await page.reload();
-		await expect(page.locator('.barre')).toBeVisible();
+		await expect(page.locator('.bar')).toBeVisible();
 		if (await page.getByRole('button', { name: 'Saisie' }).isVisible()) await page.getByRole('button', { name: 'Saisie' }).click();
 		await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 		await controler(page, 'résultat');
@@ -67,15 +67,15 @@ for (const colorScheme of ['light', 'dark'] as const)
 		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 		for (const [jeu, ambiance] of [['pixies', 'sous-bois'], ['skyjo', 'mosaique'], ['7-wonders', 'antiquite'], ['skull-king', 'haute-mer']] as const) {
 			await demarrer(page, jeu, ['A', 'B', 'C'].map((x) => `${x} ${jeu}`));
-			await expect(page.locator('html')).toHaveAttribute('data-ambiance', ambiance);
+			await expect(page.locator('html')).toHaveAttribute('data-mood', ambiance);
 			await controler(page, jeu);
 			await sansDebordement(page);
 		}
 		/* Rechargée, la partie garde ses couleurs. Ailleurs, la table neutre revient. */
 		await page.reload();
-		await expect(page.locator('html')).toHaveAttribute('data-ambiance', 'haute-mer');
+		await expect(page.locator('html')).toHaveAttribute('data-mood', 'haute-mer');
 		await page.getByRole('link', { name: /Quitter la partie/ }).click();
-		await expect(page.locator('html')).not.toHaveAttribute('data-ambiance');
+		await expect(page.locator('html')).not.toHaveAttribute('data-mood');
 		await controler(page, 'accueil, partie à reprendre');
 	});
 
@@ -159,7 +159,7 @@ test('8 joueurs aux noms longs : 320 px, paysage et texte à 200 %', async ({ pa
 			const petites = await page.evaluate(() =>
 				[...document.querySelectorAll<HTMLElement>('button, a[href], select, input')]
 					.map((e) => ({ e, r: (e.closest('label') ?? e).getBoundingClientRect() }))
-					.filter(({ e, r }) => r.width > 0 && (r.width < 43.5 || r.height < 43.5) && !e.classList.contains('evitement'))
+					.filter(({ e, r }) => r.width > 0 && (r.width < 43.5 || r.height < 43.5) && !e.classList.contains('skip-link'))
 					.map(({ e, r }) => `${e.getAttribute('aria-label') ?? e.textContent?.trim()} ${Math.round(r.width)}×${Math.round(r.height)}`)
 			);
 			expect(petites, `cibles trop petites en ${width}×${height}`).toEqual([]);

@@ -5,6 +5,7 @@
 	import { startWith } from '#lib/domains/draw/model/draw.ts';
 	import type { Sheet } from '#lib/domains/games/model/sheet.ts';
 	import { loadSheet, themeOf } from '#lib/domains/games/services/catalog.ts';
+	import { loadLook } from '#lib/domains/games/services/looks.svelte.ts';
 	import { applyTheme } from '#lib/domains/games/services/theme.ts';
 	import type { Match } from '#lib/domains/match/model/match.ts';
 	import { createMatch, lastTable } from '#lib/domains/match/model/play.ts';
@@ -44,7 +45,7 @@
 	onMount(async () => {
 		const id = page.url.searchParams.get('jeu') ?? 'feuille-libre';
 		try {
-			loading = loadSheet(id);
+			loading = Promise.all([loadSheet(id), loadLook(id)]).then(([f]) => f);
 			sheet = await loading;
 			notFound = !sheet;
 			const store = await app.store();
@@ -141,19 +142,19 @@
 <svelte:head><title>{sheet ? `Joueurs pour ${sheet.nom}` : 'Nouvelle partie'}, Marquassin</title></svelte:head>
 
 {#if notFound}
-	<div class="pile">
+	<div class="stack">
 		<h1>Jeu introuvable</h1>
 		<p>Cette feuille n'existe pas ou a été supprimée. Choisissez un autre jeu.</p>
-		<div><a class="btn principal" href={resolve('/')}>Voir les jeux</a></div>
+		<div><a class="btn primary" href={resolve('/')}>Voir les jeux</a></div>
 	</div>
 {:else}
-	<div class="pile ecran">
+	<div class="stack screen">
 		<GameSign {sheet} />
 		<!-- The place of the link is kept while the sheet is read: what follows does not jump. -->
-		{#if sheet}<VideoLink game={sheet} />{:else}<div class="place-video" aria-hidden="true"></div>{/if}
+		{#if sheet}<VideoLink game={sheet} />{:else}<div class="video-slot" aria-hidden="true"></div>{/if}
 
 		{#if app.account}
-			<div class="champ dedans partage">
+			<div class="field inside sharing">
 				<label for="partage">Enregistrer la partie dans</label>
 				<select id="partage" bind:value={() => shareWith, (v) => (chosenShare = v)}>
 					<option value="appareil">{shareName({ type: 'appareil' })}</option>
@@ -163,10 +164,10 @@
 			</div>
 		{/if}
 
-		<div class="pile table">
+		<div class="stack table">
 		<PlayerPicker {offered} {chosen} {lastPlayers} onChoose={choose} />
 		{#if selection.length > 1 && sheet}
-			<button class="btn premier" type="button" onclick={() => void race?.start()}><Icon name="patte" />Qui commence ?</button>
+			<button class="btn first" type="button" onclick={() => void race?.start()}><Icon name="patte" />Qui commence ?</button>
 		{/if}
 		{#if duplicate}<p>{duplicate[0].nom} a deux cartes. <a href={resolve('/joueurs')}>Les réunir</a></p>{/if}
 
@@ -185,9 +186,9 @@
 
 		<SheetNotes {sheet} />
 
-		<div class="depart">
-			<p class="erreur" bind:this={errorZone} tabindex="-1" role="alert">{error}</p>
-			<button class="btn principal" type="button" onclick={begin}>
+		<div class="start">
+			<p class="error" bind:this={errorZone} tabindex="-1" role="alert">{error}</p>
+			<button class="btn primary" type="button" onclick={begin}>
 				{selection.length ? `Commencer à ${selection.length}` : 'Commencer'}
 			</button>
 		</div>
@@ -197,58 +198,58 @@
 <RaceLauncher bind:this={race} players={selection} onKeep={keepWinner} />
 
 <style>
-	.place-video {
-		height: var(--geste);
+	.video-slot {
+		height: var(--touch-size);
 	}
-	:global([data-sans-video]) .place-video {
+	:global([data-no-video]) .video-slot {
 		display: none;
 	}
-	.partage {
+	.sharing {
 		max-width: 34rem;
 	}
 	/* Next to the title: visible without scrolling, even with eight players. */
 	.table {
 		position: relative;
 	}
-	.premier {
+	.first {
 		position: absolute;
 		top: 0;
 		right: 0;
 	}
 	@media (min-width: 48rem) {
-		.premier {
+		.first {
 			right: auto;
 			left: 8rem;
 		}
 	}
 	@media (max-width: 20.5rem) {
-		.premier {
+		.first {
 			position: static;
 		}
 	}
 	/* The sticky button never covers the element that has focus. */
-	:global(html:has(.depart)) {
-		scroll-padding-bottom: calc(var(--barre) + 6.5rem);
+	:global(html:has(.start)) {
+		scroll-padding-bottom: calc(var(--bar) + 6.5rem);
 	}
-	.depart {
+	.start {
 		position: sticky;
-		bottom: calc(var(--barre) + env(safe-area-inset-bottom));
-		margin-inline: calc(-1 * var(--gouttiere));
-		padding: 1.5rem var(--gouttiere) 0.75rem;
-		background: linear-gradient(transparent, var(--tapis) 1.5rem);
+		bottom: calc(var(--bar) + env(safe-area-inset-bottom));
+		margin-inline: calc(-1 * var(--gutter));
+		padding: 1.5rem var(--gutter) 0.75rem;
+		background: linear-gradient(transparent, var(--mat) 1.5rem);
 	}
-	.depart .btn {
+	.start .btn {
 		width: 100%;
 		max-width: 34rem;
 		min-height: 3.75rem;
 		border-radius: var(--r2);
 		font-size: 1.2rem;
 	}
-	.depart .erreur:not(:empty) {
+	.start .error:not(:empty) {
 		padding-bottom: 0.5rem;
 	}
 	@media (min-width: 48rem) {
-		.depart {
+		.start {
 			bottom: 0;
 			max-width: 34rem;
 			margin-inline: 0;
@@ -256,7 +257,7 @@
 		}
 	}
 	@media (max-height: 26rem) {
-		.depart {
+		.start {
 			position: static;
 		}
 	}

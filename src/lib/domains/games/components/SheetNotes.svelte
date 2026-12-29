@@ -8,21 +8,21 @@
 
 <!-- Present as soon as the sheet is read: what follows does not jump. -->
 {#if !sheet || sheet.remarques?.length || sheet.source}
-	<details class="papier plie">
+	<details class="paper folded">
 		<summary>À savoir sur ce décompte</summary>
-		<div class="pile serre">
+		<div class="stack tight">
 			{#each sheet?.remarques ?? [] as r (r)}<p>{r}</p>{/each}
 			{#if sheet?.source}
-				<p class="discret">
+				<p class="quiet">
 					Source :
 					{#if sheet.source.url}<a href={sheet.source.url} rel="noreferrer">{sheet.source.titre}</a
 						>{:else}{sheet.source.titre}{/if}.
 					{sheet.source.remarque ?? ''}
 				</p>
 				{#if artwork?.credit}
-					<p class="discret"><a href={artwork.credit.url} rel="noreferrer">{artwork.credit.texte}</a>.</p>
+					<p class="quiet"><a href={artwork.credit.url} rel="noreferrer">{artwork.credit.texte}</a>.</p>
 				{:else if artwork}
-					<p class="discret">Le logo et l'illustration appartiennent à l'éditeur du jeu.</p>
+					<p class="quiet">Le logo et l'illustration appartiennent à l'éditeur du jeu.</p>
 				{/if}
 			{/if}
 		</div>

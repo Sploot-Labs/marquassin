@@ -15,9 +15,9 @@ Déposez le contenu de `build` sur un hébergement statique, en HTTPS : le mode 
 
 ## Le serveur complet
 
-Le dossier [`deploiement`](../deploiement) contient un exemple avec Caddy, qui obtient le certificat.
+Le dossier [`deploy`](../deploy) contient un exemple avec Caddy, qui obtient le certificat.
 
-1. Copiez `deploiement` sur le serveur et renommez `env.exemple` en `.env`.
+1. Copiez `deploy` sur le serveur et renommez `env.example` en `.env`.
 2. Renseignez `ADRESSE` (le nom de domaine) et `VERSION` (une [version publiée](https://github.com/Sploot-Labs/marquassin/releases)).
 3. Lancez `docker compose up -d`.
 4. Vérifiez que `/api/etat` répond `{"ok":true}`.
@@ -63,11 +63,11 @@ Le retour en arrière n'est pas prévu : une version ancienne refuse une base pl
 
 ## Ouvrir le bon écran depuis votre site
 
-De simples liens suffisent. `/nouvelle/?jeu=pixies` prépare une partie du jeu choisi, et `/imprimer/?jeu=pixies` ouvre sa feuille vierge. L'identifiant est le nom du fichier dans `src/lib/jeux`.
+De simples liens suffisent. `/nouvelle/?jeu=pixies` prépare une partie du jeu choisi, et `/imprimer/?jeu=pixies` ouvre sa feuille vierge. L'identifiant est le nom du dossier dans `src/lib/domains/games/catalog`.
 
 ## Le calcul des scores dans votre code
 
-Copiez dans votre projet, sans changer leurs chemins, `src/lib/shared/model` et le dossier `model` des domaines `games`, `players`, `draw` et `match`, avec les feuilles voulues. Ajoutez à votre `package.json` les lignes `"type": "module"` et `"imports": { "#lib/*": "./src/lib/*" }`. La seule dépendance externe est Valibot, pour la validation. Node 24 exécute ces fichiers TypeScript directement.
+Copiez dans votre projet, sans changer leurs chemins, `src/lib/shared/model` et le dossier `model` des domaines `games`, `players`, `draw` et `match`, avec le `sheet.json` des jeux voulus. Ajoutez à votre `package.json` les lignes `"type": "module"` et `"imports": { "#lib/*": "./src/lib/*" }`. La seule dépendance externe est Valibot, pour la validation. Node 24 exécute ces fichiers TypeScript directement.
 
 ```ts
 import { readFileSync } from 'node:fs';
@@ -75,7 +75,7 @@ import { parseSheet } from '#lib/domains/games/model/sheet-schema.ts';
 import { createMatch, enterValue } from '#lib/domains/match/model/play.ts';
 import { computeScores } from '#lib/domains/match/model/scoring.ts';
 
-const sheet = parseSheet(JSON.parse(readFileSync('pixies.json', 'utf8')));
+const sheet = parseSheet(JSON.parse(readFileSync('sheet.json', 'utf8')));
 if (!sheet.ok) throw new Error(sheet.message);
 
 const player = (id: string, nom: string) =>

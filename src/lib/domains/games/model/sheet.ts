@@ -136,7 +136,7 @@ export interface Sheet {
 	nom: string;
 	motsCles?: string[];
 	symbole: string;
-	/** Theme, among those of lib/ambiances.json. An unknown name makes the table neutral. */
+	/** Theme, among those of themes.json. An unknown name makes the table neutral. */
 	ambiance?: string;
 	joueurs: { min: number; max: number };
 	mode: GameMode;

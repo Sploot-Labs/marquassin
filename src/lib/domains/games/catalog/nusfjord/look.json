@@ -1,0 +1,33 @@
+{
+	"titre": "Qui fait prospérer le port ?",
+	"champs": {
+		"navires": {
+			"icone": "ancre",
+			"teinte": "bleu"
+		},
+		"batiments": {
+			"icone": "maison",
+			"teinte": "rouge"
+		},
+		"conditions": {
+			"icone": "etoile",
+			"teinte": "jaune"
+		},
+		"actions": {
+			"icone": "parchemin",
+			"teinte": "vert"
+		},
+		"or": {
+			"icone": "piece",
+			"teinte": "jaune"
+		},
+		"emplacements": {
+			"icone": "grille",
+			"teinte": "gris"
+		},
+		"non-emises": {
+			"icone": "enveloppe",
+			"teinte": "brun"
+		}
+	}
+}

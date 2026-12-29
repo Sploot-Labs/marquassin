@@ -113,13 +113,13 @@
 	}
 	/** The touched button disappears: focus moves to « Ajouter », in the same line. */
 	async function removeItem(l: ReadLine, i: number, button: HTMLElement) {
-		const nextButton = button.closest('details')?.querySelector<HTMLElement>('[data-ajouter]');
+		const nextButton = button.closest('details')?.querySelector<HTMLElement>('[data-add]');
 		l.elements.splice(i, 1);
 		await tick();
 		nextButton?.focus();
 	}
 	function confirmLine(l: ReadLine, button: HTMLElement) {
-		button.closest('details')?.querySelector<HTMLElement>('[data-ajouter]')?.focus();
+		button.closest('details')?.querySelector<HTMLElement>('[data-add]')?.focus();
 		l.lu = true;
 	}
 	async function retry() {
@@ -133,11 +133,11 @@
 
 <Dialog title="Compter avec une photo" bind:open>
 	<h3 bind:this={title} tabindex="-1">{participant.nom}{match.feuille.manches === 1 ? '' : `, ${roundName(match.feuille, round).toLowerCase()}`}</h3>
-	<div role="status" class="pile serre">
+	<div role="status" class="stack tight">
 		{#if step === 'attente'}<p>Lecture de la photo… Cela peut prendre une minute.</p>
 		{:else}
 			{#if step === 'proposition'}<p>Vérifiez le détail avant d'enregistrer. Une ligne se corrige en la dépliant.</p>{/if}
-			{#if problem}<p class="erreur">{problem}</p>{/if}
+			{#if problem}<p class="error">{problem}</p>{/if}
 		{/if}
 	</div>
 
@@ -145,24 +145,24 @@
 		<div><button class="btn" type="button" onclick={() => (open = false)}>Annuler</button></div>
 	{:else if step === 'proposition' && reading}
 		<img src="data:image/jpeg;base64,{image}" alt="Aire de jeu de {participant.nom}" />
-		<div class="lignes">
+		<div class="rows">
 			{#each fields as c (c.id)}
 				{const l = $derived(reading.champs[c.id]!)}
 				{const error = $derived(lineError(c, l))}
 				{const notice = $derived(limitNotice(c, values[c.id] ?? null))}
 				<details bind:open={unfolded[c.id]}>
 					<summary>
-						<span class="nom">{c.libelle}{#if needsCheck(l)}<span class="avis">à vérifier</span>{/if}</span>
-						<span class="valeur chiffres">{display(values[c.id] ?? null)}</span>
+						<span class="name">{c.libelle}{#if needsCheck(l)}<span class="notice">à vérifier</span>{/if}</span>
+						<span class="value digits">{display(values[c.id] ?? null)}</span>
 					</summary>
-					<div class="pile serre">
+					<div class="stack tight">
 						{#if l.doute}<p>{l.doute}</p>{/if}
 						{#if !l.lu}<p>Cette ligne n'a pas pu être comptée. Elle restera vide si vous ne la remplissez pas.</p>{/if}
 						{#if l.elements.length}
 							<ul>
 								{#each l.elements as x, i (x)}
 									<li>
-										<span class="libelle"><span>{x.libelle}</span>{#if !x.sur}<span class="avis">à vérifier</span>{/if}</span>
+										<span class="label"><span>{x.libelle}</span>{#if !x.sur}<span class="notice">à vérifier</span>{/if}</span>
 										{#if c.type === 'cases'}
 											<select aria-label="Valeur de {x.libelle}" value={String(x.valeur)} onchange={(e) => changeItem(l, x, e.currentTarget)}>
 												{#if !c.valeurs.includes(x.valeur)}<option value={String(x.valeur)}>{x.valeur}</option>{/if}
@@ -171,37 +171,37 @@
 										{:else}
 											<input aria-label="Valeur de {x.libelle}" type="text" inputmode="numeric" autocomplete="off" value={x.valeur} onchange={(e) => changeItem(l, x, e.currentTarget)} />
 										{/if}
-										<button class="btn nu" type="button" aria-label="Retirer {x.libelle}" onclick={(e) => removeItem(l, i, e.currentTarget)}>Retirer</button>
+										<button class="btn bare" type="button" aria-label="Retirer {x.libelle}" onclick={(e) => removeItem(l, i, e.currentTarget)}>Retirer</button>
 									</li>
 								{/each}
 							</ul>
 						{:else if l.lu}<p>Rien n'a été compté.</p>{/if}
-						<div class="rang">
-							<button class="btn" type="button" data-ajouter onclick={() => addItem(c, l)}>Ajouter</button>
+						<div class="line">
+							<button class="btn" type="button" data-add onclick={() => addItem(c, l)}>Ajouter</button>
 							{#if !l.lu}<button class="btn" type="button" onclick={(e) => confirmLine(l, e.currentTarget)}>{l.elements.length ? 'Compter ces éléments' : "Il n'y en a pas"}</button>{/if}
 						</div>
 					</div>
 				</details>
-				{#if error}<p class="erreur">{error}</p>{:else if notice}<p class="erreur">{notice}</p>{/if}
+				{#if error}<p class="error">{error}</p>{:else if notice}<p class="error">{notice}</p>{/if}
 			{/each}
 		</div>
 		<dl>
 			{#each computations as c (c.id)}
 				{const v = $derived(result?.computations[c.id] ?? null)}
-				<div><dt>{c.libelle}</dt><dd class="chiffres">{v === null ? 'à venir' : formatNumber(v)}</dd></div>
+				<div><dt>{c.libelle}</dt><dd class="digits">{v === null ? 'à venir' : formatNumber(v)}</dd></div>
 			{/each}
-			<div class="total"><dt>Total</dt><dd class="chiffres" data-score>{score}</dd></div>
+			<div class="total"><dt>Total</dt><dd class="digits" data-score>{score}</dd></div>
 		</dl>
 		{#if already}<p>{participant.nom} a déjà des points pour cette manche. Ils seront remplacés.</p>{/if}
-		<div class="rang">
-			<button class="btn principal" type="button" disabled={blocked} onclick={() => { onSave(values); open = false; }}>{already ? 'Remplacer la saisie' : 'Enregistrer'}</button>
+		<div class="line">
+			<button class="btn primary" type="button" disabled={blocked} onclick={() => { onSave(values); open = false; }}>{already ? 'Remplacer la saisie' : 'Enregistrer'}</button>
 			<button class="btn" type="button" onclick={retry}>Reprendre une photo</button>
 		</div>
 	{:else}
 		{#await loadPhotoSheet(match.feuille.id) then photoSheet}<p>{photoSheet?.consigne}</p>{/await}
 		<p>La photo est envoyée à Anthropic pour être lue. Marquassin ne la garde pas. Ne cadrez que la table.</p>
-		<div class="rang">
-			<button class="btn principal" type="button" onclick={() => camera.click()}>Prendre une photo</button>
+		<div class="line">
+			<button class="btn primary" type="button" onclick={() => camera.click()}>Prendre une photo</button>
 			<button class="btn" type="button" onclick={() => gallery.click()}>Choisir une photo</button>
 		</div>
 	{/if}
@@ -215,14 +215,14 @@
 		max-height: 40dvh;
 		object-fit: contain;
 		border-radius: var(--r1);
-		background: var(--tapis-creux);
+		background: var(--mat-inset);
 	}
-	.lignes {
+	.rows {
 		display: grid;
 		gap: 0.5rem;
 	}
 	details {
-		border: 1.5px solid var(--trait-doux);
+		border: 1.5px solid var(--stroke-soft);
 		border-radius: var(--r1);
 		padding-inline: 0.75rem;
 	}
@@ -234,23 +234,23 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
-		min-height: var(--geste);
+		min-height: var(--touch-size);
 		cursor: pointer;
 	}
-	.nom {
+	.name {
 		font-weight: 700;
 	}
-	.valeur {
+	.value {
 		font-weight: 750;
 		text-align: right;
 	}
-	.avis {
+	.notice {
 		display: inline-block;
 		margin-left: 0.5rem;
 		padding: 0 0.5rem;
 		border: 1.5px solid currentColor;
 		border-radius: var(--r1);
-		color: var(--alerte);
+		color: var(--warning);
 		font-size: 0.875rem;
 		font-weight: 650;
 	}
@@ -267,18 +267,18 @@
 		align-items: center;
 		gap: 0.5rem;
 	}
-	.libelle {
+	.label {
 		overflow-wrap: anywhere;
 	}
 	li input,
 	li select {
 		width: 100%;
-		min-height: var(--geste);
+		min-height: var(--touch-size);
 		padding: 0.25rem 0.5rem;
-		border: 1.5px solid var(--trait);
+		border: 1.5px solid var(--stroke);
 		border-radius: var(--r1);
-		background: var(--papier);
-		color: var(--encre);
+		background: var(--paper);
+		color: var(--ink);
 		font: inherit;
 		text-align: center;
 	}
@@ -299,13 +299,13 @@
 	}
 	.total {
 		padding-top: 0.5rem;
-		border-top: 1px solid var(--trait-doux);
+		border-top: 1px solid var(--stroke-soft);
 	}
 	.total dd {
-		font-family: var(--chiffres);
+		font-family: var(--digits);
 		font-synthesis: none;
 		font-size: 2rem;
 		font-weight: 800;
-		color: var(--bois);
+		color: var(--wood);
 	}
 </style>

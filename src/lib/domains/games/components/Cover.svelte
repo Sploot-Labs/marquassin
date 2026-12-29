@@ -9,39 +9,39 @@
 	let missing = $state(false);
 </script>
 
-<span class={['couverture', { dessin: !src }]} data-couverture={game}>
+<span class={['cover', { drawn: !src }]} data-cover={game}>
 	{#if src && !missing}
 		<img {src} alt="" width="400" height="300" loading="lazy" decoding="async" {@attach onImageMissing(() => (missing = true))} />
 	{:else}<Emblem {game} {symbol} size={4} />{/if}
 </span>
 
 <style>
-	.couverture {
+	.cover {
 		display: grid;
 		place-items: center;
 		overflow: hidden;
 		aspect-ratio: 4 / 3;
-		background: var(--ardoise);
-		color: var(--craie);
+		background: var(--slate);
+		color: var(--chalk);
 		border-radius: var(--r2);
 	}
 	/* Without artwork: the emblem in large, in front of the landscape of the theme. */
-	.dessin {
+	.drawn {
 		position: relative;
 		isolation: isolate;
-		background: linear-gradient(var(--ardoise-2), var(--ardoise));
+		background: linear-gradient(var(--slate-2), var(--slate));
 	}
-	.dessin::before {
+	.drawn::before {
 		content: '';
 		position: absolute;
 		inset: auto 0 0;
 		z-index: -1;
 		height: 45%;
-		background: var(--cadre);
+		background: var(--frame);
 		opacity: 0.35;
 		mask: var(--scene) 50% 100% / auto 100% repeat-x;
 	}
-	.dessin :global(svg) {
+	.drawn :global(svg) {
 		width: auto;
 		height: 62%;
 	}

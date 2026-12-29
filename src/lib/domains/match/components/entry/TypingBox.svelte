@@ -36,7 +36,7 @@
 <input
 	{id}
 	aria-label={name}
-	class={['nombre chiffres', { active }]}
+	class={['number digits', { active }]}
 	type="text"
 	inputmode={ownKeypad ? 'none' : 'numeric'}
 	autocomplete="off"
@@ -69,46 +69,46 @@
 />
 
 <style>
-	.nombre {
+	.number {
 		width: 5.5rem;
 		min-height: 3.25rem;
 		padding: 0.25rem 0.75rem;
-		border: 1.5px solid var(--trait);
+		border: 1.5px solid var(--stroke);
 		border-radius: var(--r1);
-		background: var(--papier);
+		background: var(--paper);
 		font-size: 1.6rem;
 		font-weight: 750;
 		text-align: right;
 	}
-	.nombre::placeholder {
+	.number::placeholder {
 		font-size: 1rem;
 		font-weight: 400;
-		color: var(--encre-2);
+		color: var(--ink-2);
 		opacity: 1;
 	}
-	:global(.tuile) .nombre {
+	:global(.tile) .number {
 		width: 100%;
 		border-color: transparent;
-		background: var(--tapis-creux);
+		background: var(--mat-inset);
 		text-align: center;
 		box-shadow: none;
 	}
-	:global(.serree) .nombre {
+	:global(.dense) .number {
 		padding-inline: 0;
 	}
-	:global(.compteur) .nombre {
+	:global(.counter) .number {
 		width: 3.25rem;
 		min-height: 2.75rem;
 		padding: 0;
 		font-size: 1.5rem;
 		text-align: center;
 	}
-	.nombre.active {
-		border-color: var(--bois);
-		box-shadow: inset 0 0 0 1px var(--bois);
+	.number.active {
+		border-color: var(--wood);
+		box-shadow: inset 0 0 0 1px var(--wood);
 	}
 	@media (max-width: 21rem) {
-		.nombre {
+		.number {
 			width: 100%;
 		}
 	}

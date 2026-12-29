@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 /* Le vrai serveur, réglé comme chez quelqu'un qui l'héberge. */
 const racine = join(import.meta.dirname, '../..');
 const lire = (f: string) => readFileSync(join(racine, f), 'utf8');
-const PORT = '4198';
+const PORT = '4195';
 let serveur: ChildProcess | undefined;
 afterEach(async () => {
 	if (!serveur) return;
@@ -73,6 +73,6 @@ describe('exemple de déploiement', () => {
 	const fixees = ['PORT', 'SITE', 'BASE_DONNEES', 'VISUELS', 'MAIL_LOCAL'];
 
 	it.each(variables.filter((v) => !fixees.includes(v)))('compose.yaml transmet %s', (v) => {
-		expect(lire('deploiement/compose.yaml')).toMatch(new RegExp(`^ {6}${v}: `, 'm'));
+		expect(lire('deploy/compose.yaml')).toMatch(new RegExp(`^ {6}${v}: `, 'm'));
 	});
 });

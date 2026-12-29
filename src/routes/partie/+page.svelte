@@ -4,7 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { roundName } from '#lib/domains/games/model/fields.ts';
-	import { lookOf } from '#lib/domains/games/model/look.ts';
+	import { loadLook, lookOf } from '#lib/domains/games/services/looks.svelte.ts';
 	import type { Field, Round, Value } from '#lib/domains/games/model/sheet.ts';
 	import { themeOf } from '#lib/domains/games/services/catalog.ts';
 	import { applyTheme } from '#lib/domains/games/services/theme.ts';
@@ -95,8 +95,16 @@
 
 	const id = () => new URL(location.href).searchParams.get('id') ?? '';
 	async function load() {
+		const requested = id();
 		const store = await app.store();
-		const loaded = await store.get('partie', id());
+		let loaded = await store.get('partie', requested);
+		/* The look comes with the match, but a slow network does not hold the points back. */
+		if (loaded && !match) {
+			await Promise.race([loadLook(loaded.feuille.id), new Promise((r) => setTimeout(r, 1500))]);
+			/* The match may have changed or gone during the wait. */
+			loaded = await store.get('partie', requested);
+		}
+		if (requested !== id()) return;
 		/* Something may have been typed while reading: merge. */
 		match = loaded && match?.id === loaded.id ? { ...mergeMatch(match, loaded), position: match.position } : loaded;
 		status = loaded ? 'prete' : 'absente';
@@ -235,25 +243,25 @@
 </svelte:head>
 
 {#if status === 'absente'}
-	<div class="pile vide">
+	<div class="stack empty">
 		<h1>Partie introuvable</h1>
 		<p>Elle a été supprimée, ou elle se trouve sur un autre appareil. Vous pouvez la chercher dans l'historique ou en commencer une autre.</p>
-		<div class="rang">
-			<a class="btn principal" href={resolve('/')}>Commencer une partie</a>
+		<div class="line">
+			<a class="btn primary" href={resolve('/')}>Commencer une partie</a>
 			<a class="btn" href={resolve('/historique')}>Voir l'historique</a>
 		</div>
 	</div>
 {:else if !match || !results || !position || !active || !next}
-	<div class="pile vide"><h1>Partie</h1><p>Lecture de la partie…</p></div>
+	<div class="stack empty"><h1>Partie</h1><p>Lecture de la partie…</p></div>
 {:else}
-	<div class="tete">
-		<a class="btn nu" href={resolve('/')} aria-label="Quitter la partie, elle reste enregistrée"><Icon name="retour" /></a>
+	<div class="head">
+		<a class="btn bare" href={resolve('/')} aria-label="Quitter la partie, elle reste enregistrée"><Icon name="retour" /></a>
 		<h1 id="titre-partie" tabindex="-1">{match.feuille.nom}{#if finished}<span class="sr">, résultat</span>{/if}</h1>
-		<button class="btn nu" type="button" onclick={() => (optionsOpen = true)}><Icon name="options" />Options</button>
+		<button class="btn bare" type="button" onclick={() => (optionsOpen = true)}><Icon name="options" />Options</button>
 	</div>
 
 	{#if saver.failed}
-		<p class="papier erreur alerte" role="alert">
+		<p class="paper error warning" role="alert">
 			La dernière saisie n'est pas enregistrée. Libérez de la place sur l'appareil, puis touchez une case pour réessayer. Ne fermez pas cette page.
 		</p>
 	{/if}
@@ -261,7 +269,7 @@
 	{#if finished}
 		<FinishedMatch {match} {results} onReopen={() => { edit((m) => reopenMatch(m)); void focusOn('#joueur-actif'); }} onCorrect={correct} />
 	{:else}
-		<div class="plateau" data-vue={position.vue}>
+		<div class="board" data-view={position.vue}>
 			<Slate
 				{match}
 				participant={active}
@@ -270,7 +278,7 @@
 				onNewRound={() => edit((x) => addAndOpenRound(x))}
 			/>
 
-			<div class="saisie pile">
+			<div class="entry stack">
 				{#if match.participants.length > 1}
 					<PlayerRack {results} activeId={active.id} onChoose={(participant) => edit((m) => moveTo(m, { participant }))} />
 				{/if}
@@ -278,25 +286,25 @@
 					<div><button class="btn photo" type="button" onclick={takePhoto}><Icon name="photo" />Compter avec une photo</button></div>
 				{/if}
 				{#if recentOmissions[0]}
-					<div class="papier rang entre oubli" role="status">
+					<div class="paper line between forgotten" role="status">
 						<p>{roundName(match.feuille, recentOmissions[0].round)} : {joinNames(recentOmissions.map((o) => o.participant.nom))} {recentOmissions.length > 1 ? "n'ont" : "n'a"} pas de points.</p>
 						<button class="btn" type="button" onclick={() => correct(recentOmissions[0]!.participant.id, recentOmissions[0]!.round)}>Compléter</button>
 					</div>
 				{/if}
 				<Entry {match} participant={active} result={activeCell} onEnter={enter} onNext={advance} />
 				{#if results.endReached}
-					<div class="papier rang entre">
+					<div class="paper line between">
 						<p>{match.feuille.seuilFin !== undefined && match.feuille.manches === null ? `Un total a atteint ${match.feuille.seuilFin} : la partie peut s'arrêter.` : 'Tout est rempli.'}</p>
 						<button class="btn" type="button" onclick={() => finish()}>Voir le résultat</button>
 					</div>
 				{:else}
-					<div class="rang">
-						<button class="btn nu" type="button" onclick={() => finish()}>Terminer la partie maintenant</button>
+					<div class="line">
+						<button class="btn bare" type="button" onclick={() => finish()}>Terminer la partie maintenant</button>
 					</div>
 				{/if}
 			</div>
 
-			<section class="grille" aria-labelledby="t-tableau">
+			<section class="grid" aria-labelledby="t-tableau">
 				<h2 id="t-tableau" tabindex="-1">{lookOf(match.feuille.id).titre ?? 'Tableau des scores'}</h2>
 				<ScoreTable {match} {results} onCorrect={correct} />
 			</section>
@@ -323,64 +331,64 @@
 	<PhotoLauncher bind:this={photo} {match} bind:open={photoOpen} onSave={keepPhoto} />
 {/if}
 
-<p class="sr" aria-live="polite" data-annonce>{announcer.text}</p>
+<p class="sr" aria-live="polite" data-announcement>{announcer.text}</p>
 
 <style>
-	.vide {
+	.empty {
 		padding: 1.5rem 1rem;
 	}
-	.tete {
+	.head {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		align-items: center;
 		gap: 0.25rem;
-		padding: calc(0.25rem + env(safe-area-inset-top)) calc(var(--gouttiere) - 0.75rem) 0.25rem;
+		padding: calc(0.25rem + env(safe-area-inset-top)) calc(var(--gutter) - 0.75rem) 0.25rem;
 	}
 	.photo {
 		width: 100%;
 	}
-	.tete .btn {
+	.head .btn {
 		color: inherit;
 	}
 	/* On a phone, the header and the slate are one, edge to edge. */
 	@media (max-width: 63.99rem) {
-		.tete {
-			background: var(--ardoise);
-			color: var(--craie);
+		.head {
+			background: var(--slate);
+			color: var(--chalk);
 		}
-		.tete :focus-visible {
-			outline-color: var(--focus-ardoise);
+		.head :focus-visible {
+			outline-color: var(--slate-focus);
 			outline-offset: -2px;
 		}
-		[data-vue='tableau'] {
+		[data-view='tableau'] {
 			padding-top: 0.75rem;
 		}
 	}
 	/* The hollow letters of the western font blur when small. */
-	:global([data-ambiance='rails']) h1 {
-		font-family: var(--titre);
+	:global([data-mood='rails']) h1 {
+		font-family: var(--title);
 	}
 	h1 {
-		font-family: var(--lettres);
+		font-family: var(--letters);
 		font-synthesis: none;
 		font-size: 1.25rem;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	.alerte {
+	.warning {
 		margin: 0.5rem;
 	}
 
-	.plateau {
+	.board {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		gap: 0.75rem;
-		padding: 0 var(--gouttiere) calc(var(--barre) + 1.5rem + env(safe-area-inset-bottom));
+		padding: 0 var(--gutter) calc(var(--bar) + 1.5rem + env(safe-area-inset-bottom));
 	}
-	.grille h2 {
-		font-family: var(--lettres);
+	.grid h2 {
+		font-family: var(--letters);
 		font-synthesis: none;
 		font-weight: 400;
 		font-size: 1.75rem;
@@ -389,39 +397,39 @@
 		text-wrap: balance;
 	}
 	/* The text of the button lines up with that of the plates. */
-	.saisie .btn.nu {
+	.entry .btn.bare {
 		padding-inline: calc(0.75rem - 2px);
 	}
-	.entre {
+	.between {
 		justify-content: space-between;
 	}
-	.oubli {
+	.forgotten {
 		flex-wrap: nowrap;
 		padding: 0.5rem 0.5rem 0.5rem 1rem;
 		line-height: 1.3;
 	}
 
 	@media (max-width: 63.99rem) {
-		[data-vue='saisie'] .grille,
-		[data-vue='tableau'] .saisie,
-		[data-vue='tableau'] > :global(.ardoise) {
+		[data-view='saisie'] .grid,
+		[data-view='tableau'] .entry,
+		[data-view='tableau'] > :global(.slate) {
 			display: none;
 		}
 	}
 	@media (min-width: 64rem) {
-		.plateau {
+		.board {
 			grid-template-columns: minmax(22rem, 30rem) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: 1.5rem;
 			max-width: 90rem;
 			margin-inline: auto;
 		}
-		.tete {
+		.head {
 			max-width: 90rem;
 			margin-inline: auto;
-			padding-inline: calc(var(--gouttiere) - 0.75rem);
+			padding-inline: calc(var(--gutter) - 0.75rem);
 		}
-		.grille {
+		.grid {
 			grid-area: 1 / 2 / span 2;
 			position: sticky;
 			top: 0.5rem;
@@ -430,15 +438,15 @@
 	}
 	/* Low landscape, or very large text: nothing stays stuck. */
 	@media (max-height: 26rem), (max-width: 18rem) {
-		.plateau {
+		.board {
 			padding-bottom: 1rem;
 		}
 	}
 	@media (max-height: 26rem) and (min-width: 30rem) {
-		.tete {
+		.head {
 			padding-block: 0;
 		}
-		.saisie {
+		.entry {
 			gap: 0.5rem;
 		}
 	}

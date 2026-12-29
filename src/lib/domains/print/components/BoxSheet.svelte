@@ -19,21 +19,21 @@
 		{#each { length: copies }, k (k)}
 			<!-- The next ones are copies: only one is read aloud. -->
 			<article
-				class={['fiche', { coupe: layout.cut }]}
+				class={['box-sheet', { cut: layout.cut }]}
 				aria-hidden={k > 0}
-				data-ambiance={sheet.ambiance ?? 'table'}
-				data-jeu={sheet.id}
+				data-mood={sheet.ambiance ?? 'table'}
+				data-game={sheet.id}
 				style:width="{layout.size[0]}mm"
 				style:height="{layout.size[1] - (layout.cut ? 0 : 0.5)}mm"
 				style:padding="{layout.margin}mm"
 				style:font-size="{layout.font}pt"
 			>
-				<div class={['bandeau', { sobre: !background, pale: logo && !logo.clair }]} style:height="{layout.banner}mm">
-					{#if background}<img class="fond" src={background} alt="" />{/if}
+				<div class={['banner', { plain: !background, pale: logo && !logo.clair }]} style:height="{layout.banner}mm">
+					{#if background}<img class="background" src={background} alt="" />{/if}
 					{#if logo}
 						<img class="logo" src={logo.src} alt={sheet.nom} {@attach onImageMissing(() => (missing = true))} />
 					{:else}
-						<p class="nom">{sheet.nom}</p>
+						<p class="name">{sheet.nom}</p>
 					{/if}
 					{#if face.times === 1}<p class="date">{layout.faces.length > 1 ? (f ? 'Verso, ' : 'Recto, ') : ''}{layout.faces.length > 1 ? 'date' : 'Date'}</p>{/if}
 				</div>
@@ -42,7 +42,7 @@
 					<colgroup><col style:width="{layout.label}mm" />{#each content.columns as _, i (i)}<col />{/each}</colgroup>
 					<thead>
 						<tr style:height="{layout.names}mm">
-							<td class="quand">{#if face.times > 1}Date{/if}</td>
+							<td class="when">{#if face.times > 1}Date{/if}</td>
 							{#each content.columns as c, i (i)}
 								<th scope="col">{#if c}{c}{:else}<span class="sr">Colonne {i + 1}, nom à écrire</span>{/if}</th>
 							{/each}
@@ -51,7 +51,7 @@
 					<tbody>
 						{#each face.lines as x, i (i)}
 							<tr class="l-{x.kind}" style:height="{face.heights[i]}mm">
-								{#if x.kind === 'titre'}
+								{#if x.kind === 'title'}
 									<th scope="rowgroup" colspan={content.columns.length + 1}>{x.label}</th>
 								{:else}
 									<th scope="row">{x.label}</th>
@@ -59,7 +59,7 @@
 										<td>
 											{#if x.parts}
 												<span class="parts">{#each { length: x.parts }, p (p)}<i></i>{/each}</span>
-											{:else if x.checkboxes?.[n]}<span class="carre"></span>{/if}
+											{:else if x.checkboxes?.[n]}<span class="square"></span>{/if}
 										</td>
 									{/each}
 								{/if}
@@ -68,8 +68,8 @@
 					</tbody>
 				</table>{/each}
 				{#if face.notes.length}<div class="notes">{#each face.notes as n (n)}<p>{n}</p>{/each}</div>{/if}
-				{#each foldMarks(layout.folds[0]) as x (x)}<span class="pli vertical" style:left="{x}%"></span>{/each}
-				{#each foldMarks(layout.folds[1]) as y (y)}<span class="pli" style:top="{y}%"></span>{/each}
+				{#each foldMarks(layout.folds[0]) as x (x)}<span class="fold vertical" style:left="{x}%"></span>{/each}
+				{#each foldMarks(layout.folds[1]) as y (y)}<span class="fold" style:top="{y}%"></span>{/each}
 			</article>
 		{/each}
 	</div>
@@ -89,7 +89,7 @@
 	.page + .page {
 		margin-top: 6mm;
 	}
-	.fiche {
+	.box-sheet {
 		position: relative;
 		overflow: hidden;
 		background: #fff;
@@ -98,11 +98,11 @@
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
 	}
-	.coupe {
+	.cut {
 		outline: 0.15mm dashed #888;
 		outline-offset: -0.07mm;
 	}
-	.bandeau {
+	.banner {
 		position: relative;
 		isolation: isolate;
 		display: flex;
@@ -112,22 +112,22 @@
 		overflow: hidden;
 		padding: 1mm 1.5mm;
 		border-radius: 1.5mm;
-		background: var(--ardoise);
+		background: var(--slate);
 		color: #fff;
 	}
 	/* The artwork darkens on the left, under the logo. */
-	.bandeau::before {
+	.banner::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		background: linear-gradient(90deg, var(--ardoise) 25%, transparent 85%);
+		background: linear-gradient(90deg, var(--slate) 25%, transparent 85%);
 		opacity: 0.82;
 	}
-	.bandeau.pale::before {
+	.banner.pale::before {
 		background: linear-gradient(90deg, #fff 40%, transparent 90%);
 	}
-	.fond {
+	.background {
 		position: absolute;
 		inset: 0;
 		z-index: -2;
@@ -144,18 +144,18 @@
 		object-fit: contain;
 		object-position: 0 50%;
 	}
-	.nom {
-		font-family: var(--titre);
+	.name {
+		font-family: var(--title);
 		font-size: 1.35em;
 		line-height: 1;
 	}
-	.sobre {
+	.plain {
 		padding-inline: 0;
 		border-radius: 0;
 		background: none;
 		color: #000;
 	}
-	.sobre::before {
+	.plain::before {
 		display: none;
 	}
 	.date {
@@ -186,7 +186,7 @@
 	table + table {
 		margin-top: 5mm;
 	}
-	.quand {
+	.when {
 		color: #444;
 		font-size: 0.8em;
 		text-align: left;
@@ -202,15 +202,15 @@
 		text-align: left;
 		font-weight: 500;
 	}
-	.l-titre th {
+	.l-title th {
 		border-inline-color: transparent;
 		font-weight: 700;
 		vertical-align: bottom;
 	}
-	.l-calcul th {
+	.l-computed th {
 		font-style: italic;
 	}
-	.l-calcul td {
+	.l-computed td {
 		background: #f1f1f1;
 	}
 	.l-total th,
@@ -234,7 +234,7 @@
 	.parts i + i {
 		border-left: 0.15mm solid #999;
 	}
-	.carre {
+	.square {
 		display: inline-block;
 		width: 3.4mm;
 		height: 3.4mm;
@@ -252,13 +252,13 @@
 		margin-bottom: 0.5mm;
 	}
 	/* Small marks at the edges: the sheet is folded from one to the other. */
-	.pli {
+	.fold {
 		position: absolute;
 		inset-inline: 0;
 		height: 0.2mm;
 		background: linear-gradient(90deg, #000 2.5mm, transparent 0 calc(100% - 2.5mm), #000 0);
 	}
-	.pli.vertical {
+	.fold.vertical {
 		inset: 0 auto;
 		width: 0.2mm;
 		height: auto;

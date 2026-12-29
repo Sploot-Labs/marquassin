@@ -75,15 +75,15 @@
 
 {#if step}
 	<h2 tabindex="-1" bind:this={heading}>Recopiez le code reçu</h2>
-	<p>Nous avons envoyé un code à <strong class="adresse">{step.email}</strong>. Il est valable 10 minutes. Le courriel peut prendre une minute, regardez aussi dans les indésirables.</p>
-	<form class="pile serre" onsubmit={checkCode} novalidate>
-		<div class="champ">
+	<p>Nous avons envoyé un code à <strong class="address">{step.email}</strong>. Il est valable 10 minutes. Le courriel peut prendre une minute, regardez aussi dans les indésirables.</p>
+	<form class="stack tight" onsubmit={checkCode} novalidate>
+		<div class="field">
 			<label for="{id}-code">Code à 6 chiffres</label>
-			<input id="{id}-code" class="chiffres" bind:value={code} inputmode="numeric" autocomplete="one-time-code" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-e` : undefined} />
+			<input id="{id}-code" class="digits" bind:value={code} inputmode="numeric" autocomplete="one-time-code" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-e` : undefined} />
 		</div>
-		{#if error}<p class="erreur" id="{id}-e" role="alert">{error}</p>{/if}
-		<div class="rang">
-			<button class="btn principal" type="submit" aria-disabled={busy}>Continuer</button>
+		{#if error}<p class="error" id="{id}-e" role="alert">{error}</p>{/if}
+		<div class="line">
+			<button class="btn primary" type="submit" aria-disabled={busy}>Continuer</button>
 			<button class="btn" type="button" disabled={waiting > 0 || busy} onclick={() => sendCode(null, step!.email)}>Renvoyer un code{waiting ? ` (${waiting} s)` : ''}</button>
 			<button class="btn" type="button" onclick={changeEmail}>Corriger l'adresse</button>
 		</div>
@@ -91,18 +91,18 @@
 {:else}
 	<h2 tabindex="-1" bind:this={heading}>{title}</h2>
 	{#if help}<p>{help}</p>{/if}
-	<form class="pile serre" onsubmit={(e) => sendCode(e, email)} novalidate>
-		<div class="champ">
+	<form class="stack tight" onsubmit={(e) => sendCode(e, email)} novalidate>
+		<div class="field">
 			<label for="{id}-email">Adresse e-mail</label>
 			<input id="{id}-email" type="email" bind:value={email} autocomplete="email" maxlength="254" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? `${id}-e` : undefined} />
 		</div>
-		{#if error}<p class="erreur" id="{id}-e" role="alert">{error}</p>{/if}
-		<div><button class="btn principal" type="submit" aria-disabled={busy}>{busy ? 'Envoi en cours' : 'Recevoir un code'}</button></div>
+		{#if error}<p class="error" id="{id}-e" role="alert">{error}</p>{/if}
+		<div><button class="btn primary" type="submit" aria-disabled={busy}>{busy ? 'Envoi en cours' : 'Recevoir un code'}</button></div>
 	</form>
 {/if}
 
 <style>
-	.adresse {
+	.address {
 		overflow-wrap: anywhere;
 	}
 </style>

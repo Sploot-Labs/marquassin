@@ -7,13 +7,13 @@
 	let { couleur: color, symbole: symbol, large = false }: { couleur: string; symbole: string; large?: boolean } = $props();
 </script>
 
-<span class={['jeton', { grand: large }]} data-couleur={color}>
+<span class={['token', { large: large }]} data-color={color}>
 	<svg viewBox="-6 -6 76 76" aria-hidden="true" focusable="false"><use href="{drawings}#{avatarOf(symbol)}" /></svg>
-	{#if app.colorBlind}<span class="signe"><Icon name={COLOR_SYMBOLS[color] ?? 'rond'} size={0.7} /></span>{/if}
+	{#if app.colorBlind}<span class="sign"><Icon name={COLOR_SYMBOLS[color] ?? 'rond'} size={0.7} /></span>{/if}
 </span>
 
 <style>
-	.jeton {
+	.token {
 		position: relative;
 		display: inline-block;
 		flex: none;
@@ -21,8 +21,8 @@
 		height: 2.25em;
 		border-radius: 50%;
 		/* On its own colour, the token lets the background show. */
-		background: var(--jeton-fond, var(--joueur, #55626a));
-		box-shadow: 0 0 0 2px var(--jeton-cercle, transparent);
+		background: var(--token-background, var(--player, #55626a));
+		box-shadow: 0 0 0 2px var(--token-ring, transparent);
 		print-color-adjust: exact;
 		/* Touches go to the cell or button that holds it. */
 		pointer-events: none;
@@ -32,10 +32,10 @@
 		width: 100%;
 		height: 100%;
 	}
-	.grand {
+	.large {
 		font-size: 1.5rem;
 	}
-	.signe {
+	.sign {
 		position: absolute;
 		right: -0.25em;
 		bottom: -0.2em;

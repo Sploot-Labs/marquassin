@@ -4,12 +4,12 @@ let themeCount = 0;
 export function applyTheme(name: string, game?: string): () => void {
 	const mine = ++themeCount;
 	const page = document.documentElement.dataset;
-	page.ambiance = name;
-	if (game) page.jeu = game;
-	else delete page.jeu;
+	page.mood = name;
+	if (game) page.game = game;
+	else delete page.game;
 	return () => {
 		if (mine !== themeCount) return;
-		delete page.ambiance;
-		delete page.jeu;
+		delete page.mood;
+		delete page.game;
 	};
 }

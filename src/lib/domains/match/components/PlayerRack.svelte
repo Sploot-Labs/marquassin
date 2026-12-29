@@ -16,26 +16,26 @@
 	const players = $derived(results.participants.filter((x) => !x.participant.retire));
 </script>
 
-<ul class="ratelier" aria-label="Choisir un joueur">
+<ul class="rack" aria-label="Choisir un joueur">
 	{#each players as x (x.participant.id)}
 		{const here = $derived(x.participant.id === activeId)}
 		<li>
-			<button type="button" data-couleur={x.participant.couleur} aria-current={here ? 'true' : undefined} onclick={() => onChoose(x.participant.id)}>
+			<button type="button" data-color={x.participant.couleur} aria-current={here ? 'true' : undefined} onclick={() => onChoose(x.participant.id)}>
 				<Token {...x.participant} />
-				<span class="chiffres">{#if x.total === null}<span class="sr">vide</span>{:else}{formatNumber(x.total)}{/if}</span>
-				<span class="petit-nom">{x.participant.nom}</span>
+				<span class="digits">{#if x.total === null}<span class="sr">vide</span>{:else}{formatNumber(x.total)}{/if}</span>
+				<span class="small-name">{x.participant.nom}</span>
 			</button>
 		</li>
 	{/each}
 </ul>
 
 <style>
-	.ratelier {
+	.rack {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
 		gap: 0.375rem;
 	}
-	.ratelier button {
+	.rack button {
 		width: 100%;
 		height: 100%;
 		min-height: 3.25rem;
@@ -46,23 +46,23 @@
 		padding: 0.4rem 0.5rem;
 		border: 1px solid transparent;
 		border-radius: var(--r1);
-		background: var(--papier);
+		background: var(--paper);
 		font-weight: 750;
 		text-align: right;
 	}
 	/* « −102 » fits on one line, with four players on a small phone. */
-	.ratelier .chiffres {
+	.rack .digits {
 		white-space: nowrap;
 	}
-	.ratelier :global(.jeton) {
+	.rack :global(.token) {
 		font-size: 0.8125rem;
 	}
-	.ratelier button[aria-current] {
-		background: var(--joueur);
+	.rack button[aria-current] {
+		background: var(--player);
 		color: #fff;
-		--jeton-fond: transparent;
+		--token-background: transparent;
 	}
-	.petit-nom {
+	.small-name {
 		grid-column: 1 / -1;
 		font-size: 0.8125rem;
 		font-weight: 500;
@@ -74,16 +74,16 @@
 	}
 	/* A row of low plates: the keypad moves back above the bar. */
 	@media (max-height: 26rem) and (min-width: 30rem) {
-		.ratelier button {
+		.rack button {
 			min-height: 2.75rem;
 			grid-template-columns: auto minmax(0, 1fr) auto;
 			padding-block: 0.1rem;
 		}
-		.petit-nom {
+		.small-name {
 			grid-column: 2;
 			grid-row: 1;
 		}
-		.ratelier .chiffres {
+		.rack .digits {
 			grid-column: 3;
 		}
 	}

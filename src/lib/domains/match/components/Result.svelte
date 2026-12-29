@@ -9,50 +9,50 @@
 	let { match, results }: { match: Match; results: Results } = $props();
 </script>
 
-<div class="ardoise">
-	<div class="haut"><p class="phrase">{resultSentence(match, results)}</p>{#if results.ranking.some((r) => r.winner)}<Boar pose="fete" onDark />{/if}</div>
+<div class="slate">
+	<div class="top"><p class="sentence">{resultSentence(match, results)}</p>{#if results.ranking.some((r) => r.winner)}<Boar pose="fete" onDark />{/if}</div>
 	<ol>
 		{#each results.ranking as r (r.participant.id)}
-			<li class={{ gagnant: r.winner }} data-couleur={r.participant.couleur}>
-				<span class="rang chiffres">{r.rank}<span class="sr">{r.rank === 1 ? 'er' : 'e'}{r.tied ? ' ex aequo' : ''}</span></span>
+			<li class={{ winner: r.winner }} data-color={r.participant.couleur}>
+				<span class="line digits">{r.rank}<span class="sr">{r.rank === 1 ? 'er' : 'e'}{r.tied ? ' ex aequo' : ''}</span></span>
 				<Token {...r.participant} />
-				<span class="nom">{r.participant.nom}</span>
-				<span class="total chiffres">{r.total === null ? 'vide' : formatNumber(r.total)}</span>
+				<span class="name">{r.participant.nom}</span>
+				<span class="total digits">{r.total === null ? 'vide' : formatNumber(r.total)}</span>
 			</li>
 		{/each}
 	</ol>
 	{#if results.emptyCells}
-		<p class="discret">
+		<p class="quiet">
 			{results.emptyCells} case{results.emptyCells > 1 ? 's' : ''} vide{results.emptyCells > 1 ? 's' : ''}, sans effet sur les totaux.
 		</p>
 	{/if}
 </div>
 
 <style>
-	.ardoise {
+	.slate {
 		padding: 1.5rem 1rem;
 		display: grid;
 		gap: 1.25rem;
 	}
 	@media (max-width: 63.99rem) {
-		.ardoise {
-			margin-inline: calc(-1 * var(--gouttiere));
-			padding: 0.75rem var(--gouttiere) 1.5rem;
+		.slate {
+			margin-inline: calc(-1 * var(--gutter));
+			padding: 0.75rem var(--gutter) 1.5rem;
 			border-radius: 0 0 var(--r3) var(--r3);
 		}
-		.ardoise::before {
+		.slate::before {
 			mask: linear-gradient(transparent, #000 3rem);
 		}
 	}
-	.haut {
+	.top {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem;
 	}
-	.phrase {
+	.sentence {
 		min-width: 0;
-		font-family: var(--titre);
+		font-family: var(--title);
 		font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem);
 		line-height: 1.1;
 		text-wrap: balance;
@@ -65,7 +65,7 @@
 		min-height: 3.25rem;
 		padding-inline: 0.75rem;
 	}
-	.nom {
+	.name {
 		overflow-wrap: anywhere;
 		line-height: 1.2;
 		font-size: 1.05rem;
@@ -75,27 +75,27 @@
 		font-weight: 750;
 	}
 	/* Whoever wins takes the whole line, in their colour. */
-	.gagnant {
+	.winner {
 		min-height: 4.25rem;
 		margin-bottom: 0.25rem;
-		background: var(--joueur, var(--ardoise-2));
+		background: var(--player, var(--slate-2));
 		color: #fff;
 		border-radius: var(--r2);
 		font-weight: 750;
-		--jeton-fond: transparent;
+		--token-background: transparent;
 	}
-	.gagnant .nom {
+	.winner .name {
 		font-size: 1.25rem;
 	}
-	.gagnant .total {
+	.winner .total {
 		font-size: 2.2rem;
 		letter-spacing: -0.02em;
 	}
-	.discret {
-		color: var(--craie-2);
+	.quiet {
+		color: var(--chalk-2);
 	}
 	@media (forced-colors: active), print {
-		.gagnant {
+		.winner {
 			border: 2px solid;
 		}
 	}

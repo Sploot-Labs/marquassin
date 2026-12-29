@@ -7,7 +7,7 @@ import { type CellResult, computeScores } from '../../src/lib/domains/match/mode
 import { resultSentence } from '../../src/lib/domains/match/model/text.ts';
 
 export const jeu = (id: string): Sheet =>
-	JSON.parse(readFileSync(join(import.meta.dirname, `../../src/lib/jeux/${id}.json`), 'utf8'));
+	JSON.parse(readFileSync(join(import.meta.dirname, `../../src/lib/domains/games/catalog/${id}/sheet.json`), 'utf8'));
 
 export const participants = (...noms: string[]): Participant[] =>
 	noms.map((nom) => ({
@@ -35,10 +35,10 @@ export interface Exemple {
 	totaux: Record<string, number | null>;
 	gagnants?: string[];
 }
-const dossier = join(import.meta.dirname, 'exemples');
+const dossier = join(import.meta.dirname, '../../src/lib/domains/games/catalog');
 export const exemples = (): Record<string, Exemple[]> =>
 	Object.fromEntries(
-		readdirSync(dossier).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(join(dossier, f), 'utf8'))])
+		readdirSync(dossier).map((f) => [f, JSON.parse(readFileSync(join(dossier, f, 'examples.json'), 'utf8'))])
 	);
 export function partieExemple(quoi: string | Sheet, ex: Exemple): Match {
 	let p = { ...partie(quoi, ...Object.keys(ex.saisies)), manches: ex.manches };

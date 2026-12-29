@@ -100,7 +100,7 @@ test("session expirée : l'appareil se souvient d'Ana, et le compte de Bob ne l'
 	const partie = page.url();
 	/* La saisie ne part pas : la session tombe avant. */
 	await page.context().clearCookies();
-	await page.locator('.pave').getByRole('button', { name: '7', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '7', exact: true }).click();
 	await expect(total(page)).toHaveText('7');
 	await page.goto('compte/');
 	await expect(page.getByRole('heading', { level: 1, name: 'Reconnectez-vous, Ana' })).toBeVisible();

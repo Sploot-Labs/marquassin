@@ -15,14 +15,14 @@
 </script>
 
 {#if computations.length || match.feuille.manches !== 1}
-	<div class="bilan papier">
+	<div class="recap paper">
 		{#if computations.length}
 			<dl>
 				{#each computations as c (c.id)}
 					{const v = $derived(result?.computations[c.id] ?? null)}
 					<div>
 						<dt>{c.libelle}</dt>
-						<dd class="chiffres">{v === null ? 'à venir' : formatNumber(v)}</dd>
+						<dd class="digits">{v === null ? 'à venir' : formatNumber(v)}</dd>
 					</div>
 				{/each}
 			</dl>
@@ -30,14 +30,14 @@
 		{#if match.feuille.manches !== 1}
 			<p class="points">
 				<span>{participant.nom}, {roundName(match.feuille, round).toLowerCase()}</span>
-				<strong class={['chiffres', { rien: result?.score == null }]} data-manche>{result?.score == null ? 'vide' : `${formatNumber(result.score)} ${Math.abs(result.score) > 1 ? 'points' : 'point'}`}</strong>
+				<strong class={['digits', { none: result?.score == null }]} data-round>{result?.score == null ? 'vide' : `${formatNumber(result.score)} ${Math.abs(result.score) > 1 ? 'points' : 'point'}`}</strong>
 			</p>
 		{/if}
 	</div>
 {/if}
 
 <style>
-	.bilan {
+	.recap {
 		padding: 1rem;
 		display: grid;
 		gap: 0.75rem;
@@ -66,19 +66,19 @@
 	}
 	dl + .points {
 		padding-top: 0.75rem;
-		border-top: 1px solid var(--trait-doux);
+		border-top: 1px solid var(--stroke-soft);
 	}
 	.points strong {
-		font-family: var(--chiffres);
+		font-family: var(--digits);
 		font-synthesis: none;
 		font-size: 2.25rem;
 		font-weight: 800;
 		line-height: 1.05;
-		color: var(--bois);
+		color: var(--wood);
 	}
-	.points .rien {
-		font-family: var(--texte);
+	.points .none {
+		font-family: var(--text);
 		font-size: 1.25rem;
-		color: var(--encre-2);
+		color: var(--ink-2);
 	}
 </style>

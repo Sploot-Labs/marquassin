@@ -1,0 +1,73 @@
+{
+	"titre": "Qui a le mieux servi le roi ?",
+	"champs": {
+		"ordre-1": {
+			"icone": "parchemin",
+			"teinte": "rouge"
+		},
+		"ordre-2": {
+			"icone": "parchemin",
+			"teinte": "orange"
+		},
+		"ordre-3": {
+			"icone": "parchemin",
+			"teinte": "brun"
+		},
+		"force": {
+			"icone": "epee",
+			"teinte": "rouge"
+		},
+		"influence": {
+			"icone": "bulle",
+			"teinte": "bleu"
+		},
+		"foi": {
+			"icone": "croix",
+			"teinte": "noir"
+		},
+		"ateliers": {
+			"icone": "maison",
+			"teinte": "vert"
+		},
+		"moines": {
+			"icone": "livreouvert",
+			"teinte": "bleu"
+		},
+		"garnisons": {
+			"icone": "tour",
+			"teinte": "rouge"
+		},
+		"absolutions": {
+			"icone": "vase",
+			"teinte": "turquoise"
+		},
+		"remparts": {
+			"icone": "barriere",
+			"teinte": "gris"
+		},
+		"points-cartes-rempart": {
+			"icone": "medaille",
+			"teinte": "jaune"
+		},
+		"envahisseurs": {
+			"icone": "bouclier",
+			"teinte": "violet"
+		},
+		"dettes-payees": {
+			"icone": "coche",
+			"teinte": "vert"
+		},
+		"dettes-non-payees": {
+			"icone": "x",
+			"teinte": "noir"
+		},
+		"ressources": {
+			"icone": "piece",
+			"teinte": "brun"
+		},
+		"suspicions": {
+			"icone": "masque",
+			"teinte": "violet"
+		}
+	}
+}

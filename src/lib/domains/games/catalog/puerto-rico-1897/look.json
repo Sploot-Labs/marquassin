@@ -1,0 +1,41 @@
+{
+	"titre": "Qui fera prospérer son île ?",
+	"champs": {
+		"jetons": {
+			"icone": "medaille",
+			"teinte": "orange"
+		},
+		"batiments": {
+			"icone": "immeuble",
+			"teinte": "brun"
+		},
+		"petites-productions": {
+			"icone": "usine",
+			"teinte": "vert"
+		},
+		"grandes-productions": {
+			"icone": "usine",
+			"teinte": "rouge"
+		},
+		"terrains": {
+			"icone": "ble",
+			"teinte": "vert"
+		},
+		"ouvriers": {
+			"icone": "bouclier",
+			"teinte": "gris"
+		},
+		"douane": {
+			"icone": "ancre",
+			"teinte": "bleu"
+		},
+		"commerces": {
+			"icone": "colonne",
+			"teinte": "violet"
+		},
+		"reserve": {
+			"icone": "piece",
+			"teinte": "jaune"
+		}
+	}
+}

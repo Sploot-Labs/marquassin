@@ -1,6 +1,6 @@
 <script lang="ts">
-	import emblems from '#lib/emblemes.svg?url';
-	import { catalogue } from '#lib/jeux/catalogue.ts';
+	import emblems from '#lib/generated/emblems.svg?url';
+	import { catalogue } from '#lib/generated/catalogue.ts';
 	import { artworkOf, onImageMissing } from '../services/artwork.ts';
 	import Icon from '#lib/shared/components/Icon.svelte';
 
@@ -29,7 +29,7 @@
 		display: block;
 	}
 	svg {
-		fill: var(--cadre);
+		fill: var(--frame);
 		flex: none;
 		display: block;
 	}

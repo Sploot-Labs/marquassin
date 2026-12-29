@@ -39,30 +39,30 @@
 	const unit = $derived(field.unite ?? `un point à ${field.libelle}`);
 </script>
 
-<div class="tete">
+<div class="head">
 	{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}
 	<div>
-		<h3 class="nom"><FieldName name={field.libelle} short={view.court} /></h3>
-		{#if view.aide && !isLong(view.aide)}<p class="aide" id="{id}-a">{view.aide}</p>{/if}
+		<h3 class="name"><FieldName name={field.libelle} short={view.court} /></h3>
+		{#if view.aide && !isLong(view.aide)}<p class="hint" id="{id}-a">{view.aide}</p>{/if}
 	</div>
 </div>
-{#if isLong(view.aide)}<p class="aide dessous" id="{id}-a">{view.aide}</p>{/if}
-<div class="compteur" role="group" aria-label="{field.libelle} {from}">
+{#if isLong(view.aide)}<p class="hint below" id="{id}-a">{view.aide}</p>{/if}
+<div class="counter" role="group" aria-label="{field.libelle} {from}">
 	{#if value === null}
-		<button class="btn chiffres" type="button" aria-label="0, noter zéro pour {field.libelle} {from}" onclick={() => onSet(0)}>0</button>
+		<button class="btn digits" type="button" aria-label="0, noter zéro pour {field.libelle} {from}" onclick={() => onSet(0)}>0</button>
 	{:else}
 		<button class="btn" type="button" aria-label="Retirer {unit} à {player}" aria-disabled={less === null} onclick={() => less !== null && onSet(less)}><Icon name="moins" /></button>
 	{/if}
-	<div class="milieu">
+	<div class="middle">
 		<TypingBox {id} name="{field.libelle}, {from}" {value} ownKeypad={false} described={[view.aide && `${id}-a`, notice && `${id}-e`]} {onFocus} {onType} {onConfirm} />
 		{#if value !== null}<ClearButton label="{field.libelle} {from}" onClear={() => onSet(null)} />{/if}
 	</div>
 	<button class="btn" type="button" aria-label="Ajouter {unit} à {player}" aria-disabled={more === null} onclick={() => more !== null && onSet(more)}><Icon name="plus" /></button>
 </div>
-{#if notice}<p class="aide erreur large" id="{id}-e">{notice}</p>{/if}
+{#if notice}<p class="hint error wide" id="{id}-e">{notice}</p>{/if}
 
 <style>
-	.compteur {
+	.counter {
 		display: grid;
 		grid-template-columns: 3.25rem 3.25rem 3.25rem;
 		column-gap: 0.25rem;
@@ -70,24 +70,24 @@
 		text-align: center;
 	}
 	/* Height kept for « Vider »: the buttons do not move when it appears. */
-	.milieu {
+	.middle {
 		display: grid;
 		align-content: center;
 		justify-items: center;
 		min-height: 5.5rem;
 	}
-	.compteur > .btn {
+	.counter > .btn {
 		min-width: 44px;
 		min-height: 3.25rem;
 		padding: 0;
 		font-size: 1.15rem;
 	}
-	.large {
+	.wide {
 		grid-column: 1 / -1;
 		max-width: none;
 	}
 	@media (max-width: 21rem) {
-		.compteur {
+		.counter {
 			flex: 1 0 100%;
 			grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
 		}

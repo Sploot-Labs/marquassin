@@ -7,7 +7,7 @@
 	import { themeOf } from '#lib/domains/games/services/catalog.ts';
 	import type { Match } from '#lib/domains/match/model/match.ts';
 	import { replay } from '#lib/domains/match/services/start.ts';
-	import { catalogue } from '#lib/jeux/catalogue.ts';
+	import { catalogue } from '#lib/generated/catalogue.ts';
 	import { joinNames } from '#lib/shared/model/text.ts';
 	import { app } from '#lib/shared/state/app.svelte.ts';
 	import { onDocumentChange } from '#lib/shared/storage/changes.ts';
@@ -56,7 +56,7 @@
 		yours = list.every((j) => j.id === ongoing[0]?.feuille.id || j.id === last?.feuille.id) ? [] : list;
 		const skeleton = [ongoing.length && 'reprise', last && 'rejouer', yours.length && `jeux${yours.length > 2 ? 2 : 1}`].filter(Boolean).join(' ');
 		localSetting('accueil', skeleton);
-		document.documentElement.dataset.accueil = skeleton;
+		document.documentElement.dataset.home = skeleton;
 	}
 	onMount(() => {
 		load().catch(console.error);
@@ -68,19 +68,19 @@
 
 <svelte:head><title>Jouer, Marquassin</title></svelte:head>
 
-<div class="pile ecran">
+<div class="stack screen">
 	<h1>À quoi jouez-vous ?</h1>
 
-	<div class="suite">
-	<div class="reprendre">
+	<div class="next-part">
+	<div class="resume">
 		{#if ongoing[0]}
 			{const p = $derived(ongoing[0])}
-			<a class="ardoise" data-ambiance={themeOf(p.feuille)} data-jeu={p.feuille.id} href={resolve(`/partie?id=${p.id}`)}>
-				<span class="boite"><Cover game={p.feuille.id} symbol={p.feuille.symbole} /></span>
-				<span class="texte">
+			<a class="slate" data-mood={themeOf(p.feuille)} data-game={p.feuille.id} href={resolve(`/partie?id=${p.id}`)}>
+				<span class="box"><Cover game={p.feuille.id} symbol={p.feuille.symbole} /></span>
+				<span class="text">
 					<strong>Reprendre {p.feuille.nom}</strong>
-					<span class="deux-lignes">{names(p)}</span>
-					<span class="une-ligne craie-2">
+					<span class="two-lines">{names(p)}</span>
+					<span class="one-line chalk-2">
 						{#if ongoing.length > 1}
 							{roundName(p.feuille, p.position.manche)}, et {ongoing.length - 1} autre{ongoing.length > 2 ? 's' : ''} en cours
 						{:else}
@@ -91,12 +91,12 @@
 			</a>
 		{/if}
 	</div>
-	<div class="rejouer">
+	<div class="replay">
 		{#if last}
 			{const p = $derived(last)}
 			<button class="btn" type="button" onclick={() => replay(p)}>
-				<span class="vignette" data-ambiance={themeOf(p.feuille)} data-jeu={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
-				<span class="texte"><strong class="une-ligne">Rejouer à {p.feuille.nom}</strong> <span class="une-ligne discret">avec {names(p)}</span></span>
+				<span class="thumbnail" data-mood={themeOf(p.feuille)} data-game={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
+				<span class="text"><strong class="one-line">Rejouer à {p.feuille.nom}</strong> <span class="one-line quiet">avec {names(p)}</span></span>
 				<Icon name="rejouer" />
 			</button>
 		{/if}
@@ -104,13 +104,13 @@
 
 	</div>
 
-	<div class="pile chercher">
-	<form class="filtres" role="search" onsubmit={(e) => e.preventDefault()}>
-		<div class="champ dedans">
+	<div class="stack search">
+	<form class="filters" role="search" onsubmit={(e) => e.preventDefault()}>
+		<div class="field inside">
 			<label for="recherche">Chercher un jeu</label>
 			<input id="recherche" type="search" autocomplete="off" bind:value={query} />
 		</div>
-		<div class="champ dedans">
+		<div class="field inside">
 			<label for="nombre">Joueurs</label>
 			<select id="nombre" bind:value={shownCount}>
 				<option value={0}>Tous</option>
@@ -118,20 +118,20 @@
 			</select>
 		</div>
 	</form>
-	<div class="raccourcis">
+	<div class="shortcuts">
 		<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}><Icon name="crayon" />Feuille libre</a>
 		<a class="btn" href={resolve('/tirage')}><Icon name="de" />Tirer au sort</a>
 	</div>
 	</div>
 
 	{#if !query.trim() && !shownCount}
-		<div class="place-jeux">
+		<div class="games-slot">
 			{#if yours.length}
-				<section class="pile serre vos-jeux" aria-labelledby="vos">
+				<section class="stack tight your-games" aria-labelledby="vos">
 					<h2 id="vos">Vos jeux</h2>
 					<ul>
 						{#each yours as game (game.id)}
-							<li><a class="papier" href={resolve(`/nouvelle?jeu=${game.id}`)}><span class="vignette" data-ambiance={game.ambiance ?? 'table'} data-jeu={game.id}><Emblem game={game.id} symbol={game.symbole} /></span><span class="deux-lignes">{game.nom}</span></a></li>
+							<li><a class="paper" href={resolve(`/nouvelle?jeu=${game.id}`)}><span class="thumbnail" data-mood={game.ambiance ?? 'table'} data-game={game.id}><Emblem game={game.id} symbol={game.symbole} /></span><span class="two-lines">{game.nom}</span></a></li>
 						{/each}
 					</ul>
 				</section>
@@ -140,13 +140,13 @@
 		<Install />
 	{/if}
 
-	<section class="pile" aria-labelledby="jeux">
-		<div class="rang titre-jeux">
+	<section class="stack" aria-labelledby="jeux">
+		<div class="line games-title">
 			<h2 id="jeux">Bibliothèque</h2>
 			<fieldset class="segments">
 				<legend class="sr">Jeux affichés</legend>
 				{#each [['tous', 'Tous'], ['favoris', 'Favoris'], ['recents', 'Récents']] as const as [v, l] (v)}
-					<label class="bascule">
+					<label class="toggle">
 						<input type="radio" name="tri" value={v} bind:group={sort} /><span>{l}</span>
 					</label>
 				{/each}
@@ -154,11 +154,11 @@
 		</div>
 		<p class="sr" role="status">{games.length} {games.length > 1 ? 'jeux affichés' : 'jeu affiché'}</p>
 		{#if games.length}
-			<ul class="jeux">
+			<ul class="games">
 				{#each games as game (game.id)}<GameRow {game} />{/each}
 			</ul>
 		{:else}
-			<div class="papier pile serre">
+			<div class="paper stack tight">
 				{#if sort === 'favoris' && !app.favorites.length}
 					<p>Aucun favori. Touchez l'étoile d'un jeu pour le retrouver ici.</p>
 				{:else if sort === 'recents' && !recent.length}
@@ -166,8 +166,8 @@
 				{:else}
 					<Boar pose="cherche" />
 					<p>Aucun jeu ne correspond. Comptez avec la feuille libre, ou demandez-nous ce jeu.</p>
-					<div class="rang">
-						<a class="btn principal" href={resolve('/nouvelle?jeu=feuille-libre')}>Ouvrir la feuille libre</a>
+					<div class="line">
+						<a class="btn primary" href={resolve('/nouvelle?jeu=feuille-libre')}>Ouvrir la feuille libre</a>
 						<a class="btn" href={resolve(`/demander?jeu=${encodeURIComponent(query.trim().slice(0, 80))}`)}>Demander ce jeu</a>
 						<a class="btn" href={resolve('/feuilles')}>Créer une feuille</a>
 					</div>
@@ -178,17 +178,17 @@
 </div>
 
 <style>
-	.suite {
+	.next-part {
 		display: grid;
 		gap: 0.75rem;
 	}
-	.suite:not(:has(.ardoise, .btn)) {
+	.next-part:not(:has(.slate, .btn)) {
 		display: none;
 	}
-	:global(:is([data-accueil~='reprise'], [data-accueil~='rejouer'])) .suite {
+	:global(:is([data-home~='reprise'], [data-home~='rejouer'])) .next-part {
 		display: grid;
 	}
-	.ardoise {
+	.slate {
 		display: grid;
 		grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr);
 		align-items: center;
@@ -197,94 +197,94 @@
 		padding: 0.75rem;
 		text-decoration: none;
 	}
-	.ardoise:hover strong {
+	.slate:hover strong {
 		text-decoration: underline;
 	}
-	.ardoise strong {
+	.slate strong {
 		font-size: 1.2rem;
 		font-weight: 780;
 		letter-spacing: -0.01em;
 		line-height: 1.15;
 	}
-	.texte {
+	.text {
 		display: grid;
 		gap: 0.15rem;
 		min-width: 0;
 		line-height: 1.3;
 	}
-	.craie-2 {
-		color: var(--craie-2);
+	.chalk-2 {
+		color: var(--chalk-2);
 	}
-	.une-ligne {
+	.one-line {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	.deux-lignes {
+	.two-lines {
 		overflow: hidden;
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 	}
-	.rejouer .btn {
+	.replay .btn {
 		width: 100%;
 		height: 100%;
 		min-height: 5rem;
 		gap: 0.75rem;
 		padding: 0.75rem 1.25rem 0.75rem 0.75rem;
-		background: var(--papier);
+		background: var(--paper);
 		border-radius: var(--r3);
 		text-align: left;
 		font-weight: 400;
 	}
-	.rejouer strong {
+	.replay strong {
 		font-weight: 700;
 	}
-	.rejouer .texte {
+	.replay .text {
 		flex: 1;
 	}
 	/* Heights reserved before the database is read: the home page does not jump. */
-	:global([data-accueil~='reprise']) .reprendre {
+	:global([data-home~='reprise']) .resume {
 		min-height: 8.5rem;
 	}
-	:global([data-accueil~='rejouer']) .rejouer {
+	:global([data-home~='rejouer']) .replay {
 		min-height: 5rem;
 	}
-	.reprendre:empty,
-	.rejouer:empty {
+	.resume:empty,
+	.replay:empty {
 		display: none;
 	}
-	:global([data-accueil~='reprise']) .reprendre:empty,
-	:global([data-accueil~='rejouer']) .rejouer:empty {
+	:global([data-home~='reprise']) .resume:empty,
+	:global([data-home~='rejouer']) .replay:empty {
 		display: block;
 	}
-	.filtres {
+	.filters {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto);
 		gap: 0.75rem;
 	}
-	.chercher {
+	.search {
 		gap: 0.75rem;
 	}
-	.raccourcis {
+	.shortcuts {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
 		gap: 0.75rem;
 		max-width: 34rem;
 	}
-	.raccourcis .btn {
+	.shortcuts .btn {
 		padding-inline: 0.5rem;
 	}
-	.titre-jeux {
+	.games-title {
 		justify-content: space-between;
 	}
-	.vos-jeux ul {
+	.your-games ul {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.5rem;
 	}
-	.vos-jeux a {
+	.your-games a {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: center;
@@ -296,50 +296,50 @@
 		line-height: 1.15;
 		text-decoration: none;
 	}
-	.vos-jeux a:hover {
+	.your-games a:hover {
 		text-decoration: underline;
 	}
-	.vos-jeux .vignette {
+	.your-games .thumbnail {
 		width: 3rem;
 		height: 3rem;
 		border-radius: 0.7rem;
 	}
 	/* Height kept, as for the match to resume. Title, then one or two rows. */
-	:global([data-accueil~='jeux1']) .place-jeux {
+	:global([data-home~='jeux1']) .games-slot {
 		min-height: 5.75rem;
 	}
-	:global([data-accueil~='jeux2']) .place-jeux {
+	:global([data-home~='jeux2']) .games-slot {
 		min-height: 10rem;
 	}
-	:global(html:not([data-accueil*='jeux'])) .place-jeux:empty {
+	:global(html:not([data-home*='jeux'])) .games-slot:empty {
 		display: none;
 	}
-	.jeux {
+	.games {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
 		gap: 1.25rem 0.875rem;
 	}
 	@media (min-width: 48rem) {
-		.suite {
+		.next-part {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.ardoise {
+		.slate {
 			grid-template-columns: 10rem minmax(0, 1fr);
 		}
-		.rejouer .vignette {
+		.replay .thumbnail {
 			width: 5rem;
 			height: 5rem;
 		}
-		.filtres {
+		.filters {
 			grid-template-columns: minmax(0, 25.25rem) 8rem;
 		}
-		.vos-jeux ul {
+		.your-games ul {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:global([data-accueil*='jeux']) .place-jeux {
+		:global([data-home*='jeux']) .games-slot {
 			min-height: 5.75rem;
 		}
-		.jeux {
+		.games {
 			grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
 			gap: 1.75rem 1.25rem;
 		}

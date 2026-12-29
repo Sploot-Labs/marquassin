@@ -24,19 +24,19 @@ test("changer l'animal d'un joueur, il reste après un rechargement", async ({ p
 
 test('le mode daltonien ajoute un symbole, seulement quand on le demande', async ({ page }) => {
 	await demarrer(page, 'skyjo', ['Zoé', 'Max']);
-	await expect(page.locator('.jeton').first()).toBeVisible();
-	await expect(page.locator('.jeton .signe')).toHaveCount(0);
+	await expect(page.locator('.token').first()).toBeVisible();
+	await expect(page.locator('.token .sign')).toHaveCount(0);
 	const partie = page.url();
 	await page.goto('reglages/');
 	const option = page.getByRole('checkbox', { name: /Mode daltonien/ });
 	await expect(option).not.toBeChecked();
 	await option.check();
-	await expect(page.locator('.jeton .signe').first()).toBeVisible();
+	await expect(page.locator('.token .sign').first()).toBeVisible();
 	await page.goto(partie);
-	await expect(page.locator('#joueur-actif .signe')).toBeVisible();
+	await expect(page.locator('#joueur-actif .sign')).toBeVisible();
 	await sansDebordement(page);
 	await page.goto('reglages/');
 	await expect(option).toBeChecked();
 	await option.uncheck();
-	await expect(page.locator('.jeton .signe')).toHaveCount(0);
+	await expect(page.locator('.token .sign')).toHaveCount(0);
 });

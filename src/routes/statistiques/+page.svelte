@@ -4,7 +4,7 @@
 	import type { Match } from '#lib/domains/match/model/match.ts';
 	import { listMatches } from '#lib/domains/match/services/list.ts';
 	import { computeStatistics } from '#lib/domains/stats/model/stats.ts';
-	import { catalogue } from '#lib/jeux/catalogue.ts';
+	import { catalogue } from '#lib/generated/catalogue.ts';
 	import { formatDate, formatNumber, joinNames } from '#lib/shared/model/text.ts';
 	import { app } from '#lib/shared/state/app.svelte.ts';
 	import { onDocumentChange } from '#lib/shared/storage/changes.ts';
@@ -42,19 +42,19 @@
 </script>
 
 <svelte:head><title>Statistiques, Marquassin</title></svelte:head>
-<div class="pile ecran">
+<div class="stack screen">
 	<h1>Statistiques</h1>
 	{#if app.links?.proches.length}<p>Ces chiffres viennent des parties que vous pouvez ouvrir. Pour toutes celles d'un proche, touchez sa carte dans Joueurs.</p>{/if}
 	{#if stats.parties}
-		<div class="rang">
-			<div class="champ dedans">
+		<div class="line">
+			<div class="field inside">
 				<label for="jeu">Jeu</label>
 				<select id="jeu" bind:value={game}>
 					<option value="">Tous</option>
 					{#each stats.jeux as j (j.id)}<option value={j.id}>{j.nom}</option>{/each}
 				</select>
 			</div>
-			<div class="champ dedans">
+			<div class="field inside">
 				<label for="joueur">Avec</label>
 				<select id="joueur" bind:value={player}>
 					<option value="">Tout le monde</option>
@@ -64,26 +64,26 @@
 		</div>
 		<p role="status">{s.parties} partie{s.parties > 1 ? 's' : ''} terminée{s.parties > 1 ? 's' : ''}{playerName ? ` avec ${playerName}` : ''}.</p>
 		{#if s.parties}
-			<section class="pile serre" aria-labelledby="qui">
+			<section class="stack tight" aria-labelledby="qui">
 				<h2 id="qui">Par joueur</h2>
 				<Ranking lines={s.joueurs} caption="Classement des joueurs" {appearances} />
 			</section>
-			<section class="pile serre" aria-labelledby="jeux">
+			<section class="stack tight" aria-labelledby="jeux">
 				<h2 id="jeux">Par jeu</h2>
-				<ul class="jeux">
+				<ul class="games">
 					{#each s.jeux as j (j.id)}
-						<li class="papier">
+						<li class="paper">
 							{const e = $derived(catalogue.find((x) => x.id === j.id))}
-							<div class="titre">
-								<span class="vignette" data-ambiance={e?.ambiance ?? 'table'} data-jeu={j.id}><Emblem game={j.id} symbol={e?.symbole ?? 'crayon'} /></span>
+							<div class="title">
+								<span class="thumbnail" data-mood={e?.ambiance ?? 'table'} data-game={j.id}><Emblem game={j.id} symbol={e?.symbole ?? 'crayon'} /></span>
 								<h3>{j.nom}</h3>
 							</div>
 							<dl>
-								<div><dt>Parties</dt><dd class="chiffres">{j.parties}</dd></div>
-								<div><dt>Score moyen</dt><dd class="chiffres">{j.moyenne === null ? 'aucun' : formatNumber(j.moyenne)}</dd></div>
-								<div><dt>Record{j.sens === 'plus-bas' ? ' (le plus bas)' : ''}</dt><dd class="chiffres">{j.record ? formatNumber(j.record.score) : 'aucun'}</dd></div>
+								<div><dt>Parties</dt><dd class="digits">{j.parties}</dd></div>
+								<div><dt>Score moyen</dt><dd class="digits">{j.moyenne === null ? 'aucun' : formatNumber(j.moyenne)}</dd></div>
+								<div><dt>Record{j.sens === 'plus-bas' ? ' (le plus bas)' : ''}</dt><dd class="digits">{j.record ? formatNumber(j.record.score) : 'aucun'}</dd></div>
 							</dl>
-							{#if j.record}<p class="discret">Par {joinNames(j.record.joueurs)}, {formatDate(j.record.le)}</p>{/if}
+							{#if j.record}<p class="quiet">Par {joinNames(j.record.joueurs)}, {formatDate(j.record.le)}</p>{/if}
 						</li>
 					{/each}
 				</ul>
@@ -91,21 +91,21 @@
 		{:else}<p>Aucune partie ne correspond. Changez le jeu ou le joueur.</p>{/if}
 	{:else if matches}
 		<p>Terminez une première partie pour voir apparaître les records et le classement.</p>
-		<div><a class="btn principal" href={resolve('/')}>Choisir un jeu</a></div>
+		<div><a class="btn primary" href={resolve('/')}>Choisir un jeu</a></div>
 	{:else}<p>Lecture des parties…</p>{/if}
 </div>
 
 <style>
-	.rang .champ {
+	.line .field {
 		flex: 1 1 9rem;
 		max-width: 18rem;
 	}
-	.jeux {
+	.games {
 		display: grid;
 		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
 	}
-	.titre {
+	.title {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;

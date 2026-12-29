@@ -71,28 +71,28 @@
 	}
 </script>
 
-<div class="pave" role="group" aria-label="Pavé numérique, {name}">
+<div class="keypad" role="group" aria-label="Pavé numérique, {name}">
 	{#if shortcuts.length}
-		<div class="raccourcis">
+		<div class="shortcuts">
 			{#each shortcuts as r (r)}
-				<button class="btn chiffres" type="button" aria-label="+{r} à {name}" onclick={() => add(r)}
+				<button class="btn digits" type="button" aria-label="+{r} à {name}" onclick={() => add(r)}
 					>+{formatNumber(r)}</button
 				>
 			{/each}
 		</div>
 	{/if}
 	{#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as n (n)}
-		<button class="btn chiffres" type="button" onclick={() => digit(n)}>{n}</button>
+		<button class="btn digits" type="button" onclick={() => digit(n)}>{n}</button>
 	{/each}
 	{#if negative}
 		<button class="btn" type="button" aria-pressed={value === null || started ? minus : value < 0} aria-label="Nombre négatif" onclick={toggleSign}>+/−</button>
 	{:else}<span></span>{/if}
-	<button class="btn chiffres" type="button" onclick={() => digit(0)}>0</button>
+	<button class="btn digits" type="button" onclick={() => digit(0)}>0</button>
 	<button class="btn" type="button" aria-label="Effacer le dernier chiffre" onclick={erase}><Icon name="effacer" /></button>
 </div>
 
 <style>
-	.pave {
+	.keypad {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -105,28 +105,28 @@
 	}
 	.btn {
 		font-size: 1.5rem;
-		min-height: var(--touche, 3.5rem);
+		min-height: var(--key-size, 3.5rem);
 		min-width: 0;
 		padding: 0.25rem;
 	}
 	.btn[aria-pressed='true'] {
-		background: var(--choisi);
-		border-color: var(--choisi);
-		color: var(--sur-choisi);
+		background: var(--chosen);
+		border-color: var(--chosen);
+		color: var(--on-chosen);
 	}
-	.raccourcis {
+	.shortcuts {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-auto-flow: column;
 		grid-auto-columns: minmax(0, 1fr);
 		gap: 0.375rem;
 	}
-	.raccourcis .btn {
+	.shortcuts .btn {
 		font-size: 1.1rem;
 	}
 	/* Phone on its side: two rows of six. */
 	@media (max-height: 26rem) and (min-width: 30rem) {
-		.pave {
+		.keypad {
 			grid-template-columns: repeat(6, minmax(0, 1fr));
 			padding-top: 0;
 		}

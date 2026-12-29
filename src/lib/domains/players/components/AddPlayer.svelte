@@ -67,8 +67,8 @@
 	}
 </script>
 
-<form class="ajout" onsubmit={async (e) => { e.preventDefault(); if (await add()) input?.focus(); }}>
-	<div class="champ">
+<form class="addition" onsubmit={async (e) => { e.preventDefault(); if (await add()) input?.focus(); }}>
+	<div class="field">
 		<label for="nom">Ajouter un joueur</label>
 		<input
 			id="nom"
@@ -83,18 +83,18 @@
 		/>
 	</div>
 	<button class="btn" type="submit" disabled={!ready}><Icon name="plus" /> Ajouter</button>
-	{#if error}<p id="erreur-nom" class="erreur" role="alert">{error}</p>{/if}
+	{#if error}<p id="erreur-nom" class="error" role="alert">{error}</p>{/if}
 </form>
 
 <style>
-	.ajout {
+	.addition {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 0.5rem;
 		align-items: end;
 		max-width: 34rem;
 	}
-	.ajout .erreur {
+	.addition .error {
 		grid-column: 1 / -1;
 	}
 </style>

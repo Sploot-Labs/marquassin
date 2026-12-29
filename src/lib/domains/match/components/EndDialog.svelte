@@ -30,21 +30,21 @@
 <Dialog title={empty ? 'Aucun point saisi' : 'Il manque des points'} bind:open>
 	{#if empty}
 		<p>Cette partie n'a pas de score. Continuez-la, {received ? 'ou revenez-y plus tard.' : 'ou abandonnez-la : elle ne sera pas gardée.'}</p>
-		<button class="btn principal" type="button" onclick={() => (open = false)}>Continuer la partie</button>
+		<button class="btn primary" type="button" onclick={() => (open = false)}>Continuer la partie</button>
 		{#if !received}<button class="btn danger" type="button" onclick={onDiscard}>Abandonner la partie</button>{/if}
 	{:else}
 		<p>Une manche vide n'ajoute rien au total, ce qui peut changer le gagnant. Touchez-la pour la compléter.</p>
-		<ul class="pile serre">
+		<ul class="stack tight">
 			{#each omissions as o (`${o.participant.id}|${o.round}`)}
-				<li><button class="btn manque" type="button" onclick={() => { open = false; onComplete(o); }}><Token {...o.participant} />{o.participant.nom}, {roundName(match.feuille, o.round).toLowerCase()}</button></li>
+				<li><button class="btn missing" type="button" onclick={() => { open = false; onComplete(o); }}><Token {...o.participant} />{o.participant.nom}, {roundName(match.feuille, o.round).toLowerCase()}</button></li>
 			{/each}
 		</ul>
-		<button class="btn principal" type="button" onclick={onFinish}>Voir le résultat quand même</button>
+		<button class="btn primary" type="button" onclick={onFinish}>Voir le résultat quand même</button>
 	{/if}
 </Dialog>
 
 <style>
-	.manque {
+	.missing {
 		width: 100%;
 		justify-content: flex-start;
 		text-align: left;

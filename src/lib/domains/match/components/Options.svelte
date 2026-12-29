@@ -118,12 +118,12 @@
 
 <VideoLink game={f} />
 
-<section class="pile serre">
+<section class="stack tight">
 	<h3>Joueurs</h3>
 	{#if individual}
-		<ul class="pile serre">
+		<ul class="stack tight">
 			{#each match.participants as p (p.id)}
-				<li class="qui">
+				<li class="who">
 					<Token {...p} /><span>{p.nom}{p.retire ? ' (retiré)' : ''}</span>
 					{#if p.retire}
 						<button class="btn" type="button" aria-label="Remettre {p.nom} dans la partie" onclick={() => setRemoved(p, false)}>Remettre</button>
@@ -134,38 +134,38 @@
 			{/each}
 		</ul>
 		{#if available.length}
-			<div class="rang">
+			<div class="line">
 				{#each available.slice(0, 8) as j (j.id)}
 					<button class="btn" type="button" aria-label="Ajouter {j.nom} à la partie" onclick={() => addParticipant(j)}><Token {...j} />{j.nom}</button>
 				{/each}
 			</div>
 		{/if}
-		<form class="ajout" onsubmit={add}>
-			<div class="champ">
+		<form class="addition" onsubmit={add}>
+			<div class="field">
 				<label for="opt-nom">Ajouter un joueur</label>
 				<input id="opt-nom" bind:value={name} maxlength="40" autocomplete="off" aria-describedby={error ? 'opt-err' : undefined} aria-invalid={error ? 'true' : undefined} />
 			</div>
 			<button class="btn" type="submit">Ajouter</button>
 		</form>
-		{#if error}<p class="erreur" id="opt-err" role="alert">{error}</p>{/if}
-		<p class="discret">Un joueur retiré garde ses points, mais n'est plus classé.</p>
+		{#if error}<p class="error" id="opt-err" role="alert">{error}</p>{/if}
+		<p class="quiet">Un joueur retiré garde ses points, mais n'est plus classé.</p>
 	{:else}
-		<p class="discret">Les équipes sont fixées au départ de la partie.</p>
+		<p class="quiet">Les équipes sont fixées au départ de la partie.</p>
 	{/if}
 </section>
 
-<div class="champ">
+<div class="field">
 	<label for="note">Note</label>
 	<textarea id="note" rows="2" maxlength="2000" value={match.note} oninput={(e) => { const v = e.currentTarget.value; onEdit((x) => changeNote(x, v, noteMergeKey)); }}></textarea>
 </div>
 
-<label class="coche">
+<label class="check">
 	<input type="checkbox" checked={app.keepAwake && 'wakeLock' in navigator} disabled={!('wakeLock' in navigator)} onchange={(e) => app.setSetting('keepAwake', e.currentTarget.checked)} />
 	<span>Garder l'écran allumé{'wakeLock' in navigator ? '' : ' (non permis par ce navigateur)'}</span>
 </label>
 
 {#if received}<p>{shareName(match.partage)}. Vos corrections se voient chez tous ceux qui ont joué.</p>{:else if app.account}
-	<div class="champ">
+	<div class="field">
 		<label for="opt-partage">Enregistrer la partie dans</label>
 		<select id="opt-partage" value={match.partage.type === 'groupe' ? match.partage.id : match.partage.type} onchange={(e) => chooseShare(e.currentTarget.value)}>
 			{#if match.partage.type !== 'groupe'}<option value="appareil">{shareName({ type: 'appareil' })}</option>{/if}
@@ -175,7 +175,7 @@
 	</div>
 {/if}
 
-<div class="rang">
+<div class="line">
 	{#if match.manches > 1}
 		<button class="btn" type="button" onclick={() => { onEdit(removeRound); onClose(); }}>Retirer {roundName(f, match.manches - 1).toLowerCase()}</button>
 	{/if}
@@ -184,9 +184,9 @@
 </div>
 
 {#if confirming}
-	<div class="pile serre" role="alert">
+	<div class="stack tight" role="alert">
 		<p>{#if received}La partie disparaît de votre historique. Elle reste chez les autres, et dans vos statistiques.{:else}Supprimer cette partie efface ses scores pour toujours{match.partage.type === 'appareil' ? '' : ', sur tous les appareils, et chez les proches qui y ont joué'}.{/if}</p>
-		<div class="rang">
+		<div class="line">
 			<button class="btn" type="button" onclick={() => (confirming = false)}>Garder la partie</button>
 			<button class="btn danger" type="button" onclick={deleteMatch}>{received ? 'Retirer' : 'Supprimer définitivement'}</button>
 		</div>
@@ -196,7 +196,7 @@
 {/if}
 
 <style>
-	.qui {
+	.who {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
 		gap: 0.6rem;
@@ -204,7 +204,7 @@
 		min-height: 3rem;
 		overflow-wrap: anywhere;
 	}
-	.ajout {
+	.addition {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 0.5rem;

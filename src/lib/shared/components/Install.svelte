@@ -31,7 +31,7 @@
 	async function install() {
 		const invitation = host.invitation;
 		if (!invitation) {
-			mode = document.documentElement.dataset.installer ?? '';
+			mode = document.documentElement.dataset.install ?? '';
 			help = true;
 			return;
 		}
@@ -41,7 +41,7 @@
 	}
 	function hide() {
 		localSetting('installer', 'non');
-		document.documentElement.dataset.installerMasque = '';
+		document.documentElement.dataset.installHidden = '';
 		messages.say("Vous pourrez l'installer plus tard, depuis les réglages.");
 		const title = document.querySelector<HTMLElement>('main h1');
 		title?.setAttribute('tabindex', '-1');
@@ -49,15 +49,15 @@
 	}
 </script>
 
-<div class={['papier installer', { fixe: always }]}>
+<div class={['paper install', { fixed: always }]}>
 	<img src={asset('favicon.svg')} alt="" width="44" height="44" />
-	<p><strong>Marquassin sur l'écran d'accueil</strong> <span class="discret">Il s'ouvre comme une application, même sans réseau.</span></p>
+	<p><strong>Marquassin sur l'écran d'accueil</strong> <span class="quiet">Il s'ouvre comme une application, même sans réseau.</span></p>
 	<button class="btn" type="button" onclick={install}>Installer</button>
-	{#if !always}<button class="btn nu" type="button" aria-label="Masquer la proposition d'installation" onclick={hide}><Icon name="fermer" /></button>{/if}
+	{#if !always}<button class="btn bare" type="button" aria-label="Masquer la proposition d'installation" onclick={hide}><Icon name="fermer" /></button>{/if}
 </div>
 
 <Dialog title="Installer Marquassin" bind:open={help}>
-	<ol class="gestes">
+	<ol class="gestures">
 		{#each gestures[mode] ?? [] as g (g)}<li>{g}</li>{/each}
 	</ol>
 	{#if mode === 'ios' || mode === 'safari-mac'}
@@ -66,15 +66,15 @@
 </Dialog>
 
 <style>
-	.installer {
+	.install {
 		display: none;
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.75rem;
 	}
-	:global([data-installer]) .fixe,
+	:global([data-install]) .fixed,
 	/* On the home page, after a first finished match: not before it has been useful. */
-	:global([data-installer][data-accueil~='rejouer']:not([data-installer-masque])) .installer {
+	:global([data-install][data-home~='rejouer']:not([data-install-hidden])) .install {
 		display: flex;
 	}
 	img {
@@ -91,7 +91,7 @@
 	span {
 		display: block;
 	}
-	.gestes {
+	.gestures {
 		display: grid;
 		gap: 0.75rem;
 		padding-left: 1.5rem;
@@ -102,16 +102,16 @@
 		img {
 			display: none;
 		}
-		.installer {
+		.install {
 			gap: 0.25rem;
 			padding: 0.5rem 0.25rem 0.5rem 1rem;
 		}
-		.fixe {
+		.fixed {
 			padding-right: 0.75rem;
 		}
 	}
 	@media print {
-		.installer {
+		.install {
 			display: none !important;
 		}
 	}

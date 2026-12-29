@@ -1,0 +1,81 @@
+{
+	"titre": "Qui a gagné la faveur du peuple ?",
+	"champs": {
+		"ateliers": {
+			"icone": "maison",
+			"teinte": "brun"
+		},
+		"comptoirs": {
+			"icone": "tonneau",
+			"teinte": "orange"
+		},
+		"maisons": {
+			"icone": "immeuble",
+			"teinte": "jaune"
+		},
+		"niveau-1": {
+			"icone": "de1",
+			"teinte": "gris"
+		},
+		"niveau-2": {
+			"icone": "de2",
+			"teinte": "gris"
+		},
+		"niveau-3": {
+			"icone": "de3",
+			"teinte": "gris"
+		},
+		"rubans-gris": {
+			"icone": "livreouvert",
+			"teinte": "gris"
+		},
+		"rubans-noirs": {
+			"icone": "livreouvert",
+			"teinte": "noir"
+		},
+		"rubans-jaunes": {
+			"icone": "livreouvert",
+			"teinte": "jaune"
+		},
+		"rubans-bleus": {
+			"icone": "livreouvert",
+			"teinte": "bleu"
+		},
+		"manuscrits": {
+			"icone": "plume",
+			"teinte": "violet"
+		},
+		"maitre": {
+			"icone": "couronne",
+			"teinte": "jaune"
+		},
+		"clerge": {
+			"icone": "temple",
+			"teinte": "violet"
+		},
+		"dettes": {
+			"icone": "parchemin",
+			"teinte": "noir"
+		},
+		"actes-acquis": {
+			"icone": "parchemin",
+			"teinte": "rouge"
+		},
+		"actes-approuves": {
+			"icone": "coche",
+			"teinte": "rouge"
+		},
+		"pauvrete": {
+			"icone": "bas",
+			"teinte": "brun"
+		},
+		"prosperite": {
+			"icone": "haut",
+			"teinte": "vert"
+		},
+		"reste": {
+			"icone": "piece",
+			"teinte": "jaune"
+		}
+	}
+}

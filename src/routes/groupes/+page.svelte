@@ -172,57 +172,57 @@
 </script>
 
 <svelte:head><title>{detail ? `Groupe ${detail.groupe.nom}` : 'Famille et amis'}, Marquassin</title></svelte:head>
-<div class="pile ecran large">
+<div class="stack screen wide">
 	<div><a class="btn" href={resolve('/joueurs')}>Mes joueurs</a></div>
 	<h1>Famille et amis</h1>
-	{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 	{#if ready && !app.account}
 		<p>Un groupe réunit une famille ou des amis : parties, joueurs, feuilles et classement sont communs. Il faut un compte pour en créer un ou en rejoindre un.{#if code} Votre invitation sera à rouvrir ensuite, gardez son lien.{/if}</p>
-		<div><a class="btn principal" href={resolve('/compte')}>Créer un compte ou se connecter</a></div>
+		<div><a class="btn primary" href={resolve('/compte')}>Créer un compte ou se connecter</a></div>
 	{:else if ready}
 		{#if parsed}
-			<section class="papier pile serre" aria-labelledby="inv">
+			<section class="paper stack tight" aria-labelledby="inv">
 				<h2 id="inv">Invitation de {parsed.groupe}</h2>
 				{#if parsed.usage === 'membre'}
 					<p>Vous verrez les parties et les joueurs du groupe. Ses membres verront votre nom et les parties que vous y enregistrez.</p>
 				{:else}
 					<p>Les deux familles compareront leurs records par jeu. Aucun nom de joueur n'est montré à l'autre.</p>
 					{#if managed.length}
-						<div class="champ"><label for="avec">Comparer avec</label><select id="avec" bind:value={partnerId}>{#each managed as g (g.id)}<option value={g.id}>{g.nom}</option>{/each}</select></div>
+						<div class="field"><label for="avec">Comparer avec</label><select id="avec" bind:value={partnerId}>{#each managed as g (g.id)}<option value={g.id}>{g.nom}</option>{/each}</select></div>
 					{:else}<p>Créez d'abord votre propre groupe, puis rouvrez cette invitation.</p>{/if}
 				{/if}
-				<div class="rang">
-					{#if parsed.usage === 'membre' || managed.length}<button class="btn principal" type="button" onclick={acceptInvitation}>Accepter</button>{/if}
+				<div class="line">
+					{#if parsed.usage === 'membre' || managed.length}<button class="btn primary" type="button" onclick={acceptInvitation}>Accepter</button>{/if}
 					<button class="btn" type="button" onclick={() => { parsed = null; code = ''; void openGroup(app.groups[0]?.id ?? ''); }}>Ignorer</button>
 				</div>
 			</section>
 		{/if}
 
 		{#if app.groups.length > 1}
-			<div class="champ"><label for="g">Groupe</label><select id="g" value={chosen} onchange={(e) => openGroup(e.currentTarget.value)}>{#each app.groups as g (g.id)}<option value={g.id}>{g.nom}</option>{/each}</select></div>
+			<div class="field"><label for="g">Groupe</label><select id="g" value={chosen} onchange={(e) => openGroup(e.currentTarget.value)}>{#each app.groups as g (g.id)}<option value={g.id}>{g.nom}</option>{/each}</select></div>
 		{/if}
 
 		{#if detail}
 			{const d = $derived(detail)}
-			<h2 class="nom">{d.groupe.nom}</h2>
+			<h2 class="name">{d.groupe.nom}</h2>
 			{#if unknownSelf}
-				<section class="papier pile serre" aria-labelledby="qui">
+				<section class="paper stack tight" aria-labelledby="qui">
 					<h3 id="qui">Qui êtes-vous dans ce groupe ?</h3>
 					<p>Touchez votre nom : ses parties seront les vôtres. Vous serez relié aux membres qui se sont aussi reconnus, et chacun verra les statistiques de l'autre et les parties jouées ensemble.</p>
-					<div class="rang">
+					<div class="line">
 						{#each unlinked as j (j.id)}<button class="btn" type="button" aria-label="Je suis {j.nom}" onclick={() => markMe(j)}><Token {...j} />{j.nom}</button>{/each}
 						<button class="btn" type="button" onclick={() => markMe(null)}>{unlinked.length ? 'Pas dans la liste, m\'ajouter' : 'M\'ajouter'}</button>
 					</div>
 				</section>
 			{/if}
-			<section class="pile serre" aria-labelledby="cl">
+			<section class="stack tight" aria-labelledby="cl">
 				<h3 id="cl">Classement du groupe</h3>
 				{#if d.classement.joueurs.length}
 					<Ranking lines={d.classement.joueurs} caption="Classement de {d.groupe.nom}, sur {d.classement.parties} partie{d.classement.parties > 1 ? 's' : ''}" />
 					<ul class="records">
 						{#each d.classement.jeux as j (j.id)}
-							{#if j.record}<li class="papier"><strong>{j.nom}</strong><span>Record de {j.record.joueurs.join(', ')} : <b class="chiffres">{formatNumber(j.record.score)}</b></span></li>{/if}
+							{#if j.record}<li class="paper"><strong>{j.nom}</strong><span>Record de {j.record.joueurs.join(', ')} : <b class="digits">{formatNumber(j.record.score)}</b></span></li>{/if}
 						{/each}
 					</ul>
 				{:else}
@@ -230,11 +230,11 @@
 				{/if}
 			</section>
 
-			<section class="papier pile serre" aria-labelledby="me">
+			<section class="paper stack tight" aria-labelledby="me">
 				<h3 id="me">Membres</h3>
-				<ul class="pile serre">
+				<ul class="stack tight">
 					{#each d.membres as m (m.id)}
-						<li class="rang entre"><span>{m.nom}{m.role === 'admin' ? ', responsable' : ''}</span>
+						<li class="line between"><span>{m.nom}{m.role === 'admin' ? ', responsable' : ''}</span>
 							{#if admin && m.id !== app.account?.id}
 								{#if confirming === m.id}<button class="btn danger" type="button" onclick={() => removeMember(m.id)}>Confirmer le retrait de {m.nom}</button>
 								{:else}<button class="btn" type="button" aria-label="Retirer {m.nom} du groupe" onclick={() => (confirming = m.id)}>Retirer</button>{/if}
@@ -246,39 +246,39 @@
 			</section>
 
 			{#if invitation}
-				<section class="papier pile serre" role="alert">
+				<section class="paper stack tight" role="alert">
 					<h3>{invitation.usage === 'ligue' ? 'Code pour une autre famille' : `Code pour rejoindre ${d.groupe.nom}`}</h3>
 					<p class="code">{invitation.code}</p>
 					<p>Valable 7 jours. Quiconque l'a peut {invitation.usage === 'ligue' ? 'se comparer à votre groupe' : 'rejoindre le groupe et voir ses parties'}.</p>
-					<div><button class="btn principal" type="button" onclick={shareInvitation}>Partager le lien</button></div>
+					<div><button class="btn primary" type="button" onclick={shareInvitation}>Partager le lien</button></div>
 				</section>
 			{/if}
-			<section class="papier pile serre" aria-labelledby="jo">
+			<section class="paper stack tight" aria-labelledby="jo">
 				<h3 id="jo">Joueurs du groupe</h3>
-				<p class="discret">Un joueur n'a pas besoin de compte. Les enfants peuvent figurer sous un pseudonyme.</p>
-				<ul class="rang">{#each inGroup as j (j.id)}<li class="rang joueur"><Token {...j} />{j.nom}</li>{:else}<li>Aucun pour l'instant.</li>{/each}</ul>
+				<p class="quiet">Un joueur n'a pas besoin de compte. Les enfants peuvent figurer sous un pseudonyme.</p>
+				<ul class="line">{#each inGroup as j (j.id)}<li class="line player"><Token {...j} />{j.nom}</li>{:else}<li>Aucun pour l'instant.</li>{/each}</ul>
 				{#if otherCards.length}
-					<div class="rang">{#each otherCards as j (j.id)}<button class="btn" type="button" aria-label="Ajouter {j.nom} au groupe" onclick={() => addPlayer(j)}><Token {...j} />Ajouter {j.nom}</button>{/each}</div>
+					<div class="line">{#each otherCards as j (j.id)}<button class="btn" type="button" aria-label="Ajouter {j.nom} au groupe" onclick={() => addPlayer(j)}><Token {...j} />Ajouter {j.nom}</button>{/each}</div>
 				{/if}
 			</section>
 
-			<section class="pile serre" aria-labelledby="li">
+			<section class="stack tight" aria-labelledby="li">
 				<h3 id="li">Entre familles</h3>
 				{#if d.familles.length && d.ligue}
 					{#if d.ligue.classement.length}
-						<ol class="papier pile serre">
-							{#each d.ligue.classement as l (l.groupe)}<li class="ligue"><span class="chiffres">{l.rang}</span><strong>{nameOf(l.groupe)}</strong><span class="chiffres">{l.place} <span class="discret">sur 100, {l.jeux} jeu{l.jeux > 1 ? 'x' : ''}</span></span></li>{/each}
+						<ol class="paper stack tight">
+							{#each d.ligue.classement as l (l.groupe)}<li class="league"><span class="digits">{l.rang}</span><strong>{nameOf(l.groupe)}</strong><span class="digits">{l.place} <span class="quiet">sur 100, {l.jeux} jeu{l.jeux > 1 ? 'x' : ''}</span></span></li>{/each}
 						</ol>
 						{#each d.ligue.jeux as j (j.id)}
-							<div class="papier"><h4>{j.nom}</h4><ol>{#each j.groupes as g (g.groupe)}<li class="ligue"><span class="chiffres">{g.rang}</span><span>{nameOf(g.groupe)}</span><b class="chiffres">{formatNumber(g.record)}</b></li>{/each}</ol></div>
+							<div class="paper"><h4>{j.nom}</h4><ol>{#each j.groupes as g (g.groupe)}<li class="league"><span class="digits">{g.rang}</span><span>{nameOf(g.groupe)}</span><b class="digits">{formatNumber(g.record)}</b></li>{/each}</ol></div>
 						{/each}
 					{:else}<p>Le classement apparaîtra dès que deux familles auront terminé une partie du même jeu.</p>{/if}
-					{#if admin}<div class="rang">{#each d.familles as f (f.id)}<button class="btn" type="button" onclick={() => unlinkPlayer(f.id)}>Ne plus se comparer à {f.nom}</button>{/each}</div>{/if}
+					{#if admin}<div class="line">{#each d.familles as f (f.id)}<button class="btn" type="button" onclick={() => unlinkPlayer(f.id)}>Ne plus se comparer à {f.nom}</button>{/each}</div>{/if}
 				{:else}<p>Reliez une autre famille pour comparer vos records, jeu par jeu.</p>{/if}
 				{#if admin}<div><button class="btn" type="button" onclick={() => inviteTo('ligue')}>Inviter une autre famille</button></div>{/if}
 			</section>
 
-			<div class="rang">
+			<div class="line">
 				{#if confirming === 'quitter'}
 					<p>{d.membres.length === 1 ? 'Vous êtes seul : le groupe et ses parties seront supprimés pour toujours.' : 'Les parties du groupe quitteront cet appareil.'}</p>
 					<button class="btn danger" type="button" onclick={leaveGroup}>Quitter définitivement</button><button class="btn" type="button" onclick={() => (confirming = '')}>Rester</button>
@@ -286,15 +286,15 @@
 			</div>
 		{/if}
 
-		<div class="deux" id="creer">
-			<form class="papier pile serre" onsubmit={createGroup}>
+		<div class="two" id="creer">
+			<form class="paper stack tight" onsubmit={createGroup}>
 				<h2>Créer un groupe</h2>
-				<div class="champ"><label for="nom">Nom du groupe</label><input id="nom" bind:value={name} maxlength="40" autocomplete="off" /></div>
+				<div class="field"><label for="nom">Nom du groupe</label><input id="nom" bind:value={name} maxlength="40" autocomplete="off" /></div>
 				<div><button class="btn" type="submit">Créer le groupe</button></div>
 			</form>
-			<form class="papier pile serre" onsubmit={useCode}>
+			<form class="paper stack tight" onsubmit={useCode}>
 				<h2>J'ai une invitation</h2>
-				<div class="champ"><label for="code">Code d'invitation</label><input id="code" bind:value={code} autocomplete="off" autocapitalize="characters" spellcheck="false" /></div>
+				<div class="field"><label for="code">Code d'invitation</label><input id="code" bind:value={code} autocomplete="off" autocapitalize="characters" spellcheck="false" /></div>
 				<div><button class="btn" type="submit">Voir l'invitation</button></div>
 			</form>
 		</div>
@@ -302,14 +302,14 @@
 </div>
 
 <style>
-	.large {
+	.wide {
 		max-width: 56rem;
 	}
-	.nom {
+	.name {
 		font-size: 1.6rem;
 	}
 	.records,
-	.deux {
+	.two {
 		display: grid;
 		gap: 0.5rem;
 		grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
@@ -317,15 +317,15 @@
 	.records li {
 		display: grid;
 	}
-	.joueur {
+	.player {
 		min-height: 2.5rem;
 		padding-right: 0.75rem;
 	}
-	.entre {
+	.between {
 		justify-content: space-between;
 		min-height: 3rem;
 	}
-	.ligue {
+	.league {
 		display: grid;
 		grid-template-columns: 1.5rem minmax(0, 1fr) auto;
 		gap: 0.75rem;

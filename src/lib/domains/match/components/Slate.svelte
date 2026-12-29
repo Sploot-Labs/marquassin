@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { roundName } from '#lib/domains/games/model/fields.ts';
-	import { lookOf } from '#lib/domains/games/model/look.ts';
+	import { lookOf } from '#lib/domains/games/services/looks.svelte.ts';
 	import type { Round } from '#lib/domains/games/model/sheet.ts';
 	import { formatNumber } from '#lib/shared/model/text.ts';
 	import type { Match, Participant } from '../model/match.ts';
@@ -30,15 +30,15 @@
 	};
 </script>
 
-<div class="ardoise">
-	<h2 id="joueur-actif" tabindex="-1"><Token {...participant} large /><span class="qui">{participant.nom}</span></h2>
+<div class="slate">
+	<h2 id="joueur-actif" tabindex="-1"><Token {...participant} large /><span class="who">{participant.nom}</span></h2>
 	<p class="total">
 		<span>Total</span>
-		<strong class={['chiffres', { rien: total === null }]} data-total>{total === null ? 'vide' : formatNumber(total)}</strong>
+		<strong class={['digits', { none: total === null }]} data-total>{total === null ? 'vide' : formatNumber(total)}</strong>
 	</p>
 	{#if match.feuille.manches !== 1}
 		{const list = $derived(allRounds(match))}
-		<div class="manches" role="group" aria-label="Manche">
+		<div class="rounds" role="group" aria-label="Manche">
 			{#each list as m (m)}
 				{const here = $derived(m === match.position.manche)}
 				{const name = $derived(roundName(match.feuille, m))}
@@ -56,7 +56,7 @@
 </div>
 
 <style>
-	.ardoise {
+	.slate {
 		position: sticky;
 		top: 0;
 		z-index: 5;
@@ -66,14 +66,14 @@
 		align-items: center;
 		padding: 0.5rem 1rem 1rem;
 	}
-	.ardoise h2 {
+	.slate h2 {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
 		min-width: 0;
 		font-size: 1.45rem;
 	}
-	.qui {
+	.who {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		display: -webkit-box;
@@ -86,23 +86,23 @@
 		display: flex;
 		align-items: baseline;
 		gap: 0.5rem;
-		color: var(--craie-2);
+		color: var(--chalk-2);
 	}
 	.total strong {
 		font-size: 3rem;
 		letter-spacing: -0.03em;
 		line-height: 1;
 		font-weight: 800;
-		color: var(--craie);
+		color: var(--chalk);
 	}
-	.total .rien {
+	.total .none {
 		font-size: 1.35rem;
 		letter-spacing: 0;
 		line-height: 3rem;
 		font-weight: 500;
 	}
 	/* The rounds as tabs, with what they change. */
-	.manches {
+	.rounds {
 		grid-column: 1 / -1;
 		position: relative;
 		display: flex;
@@ -112,7 +112,7 @@
 		margin: -4px;
 		padding: 4px;
 	}
-	.manches button {
+	.rounds button {
 		flex: 1 0 auto;
 		min-width: 3rem;
 		min-height: 2.75rem;
@@ -120,46 +120,46 @@
 		place-content: center;
 		justify-items: center;
 		padding: 0.25rem 0.75rem;
-		border: 1.5px solid color-mix(in srgb, var(--craie) 45%, transparent);
+		border: 1.5px solid color-mix(in srgb, var(--chalk) 45%, transparent);
 		border-radius: var(--r1);
-		background: var(--ardoise);
-		color: var(--craie);
+		background: var(--slate);
+		color: var(--chalk);
 		font-weight: 700;
 		line-height: 1.15;
 	}
-	.manches small {
+	.rounds small {
 		font-size: 0.8125rem;
 		font-weight: 450;
 	}
-	.manches [aria-current] {
-		border-color: var(--vif);
-		background: var(--vif);
-		color: var(--ardoise);
+	.rounds [aria-current] {
+		border-color: var(--vivid);
+		background: var(--vivid);
+		color: var(--slate);
 	}
 	/* On a phone, the header of the page and the slate are one, edge to edge. */
 	@media (max-width: 63.99rem) {
-		.ardoise {
-			margin-inline: calc(-1 * var(--gouttiere));
-			padding-inline: var(--gouttiere);
+		.slate {
+			margin-inline: calc(-1 * var(--gutter));
+			padding-inline: var(--gutter);
 			border-radius: 0 0 var(--r3) var(--r3);
 		}
-		.ardoise::before {
+		.slate::before {
 			mask: linear-gradient(transparent, #000 3rem);
 		}
 	}
 	/* Low landscape, or very large text: nothing stays stuck. */
 	@media (max-height: 26rem), (max-width: 18rem) {
-		.ardoise {
+		.slate {
 			position: static;
 		}
 	}
 	@media (max-height: 26rem) and (min-width: 30rem) {
-		.ardoise {
+		.slate {
 			position: sticky;
 			padding-block: 0.1rem;
 			grid-template-columns: minmax(0, 1fr) auto auto;
 		}
-		.manches {
+		.rounds {
 			grid-column: auto;
 			max-width: 45vw;
 		}

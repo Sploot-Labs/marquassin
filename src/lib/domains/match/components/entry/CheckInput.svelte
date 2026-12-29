@@ -21,41 +21,41 @@
 	} = $props();
 </script>
 
-<label class={['coche', { grande: large }]}>
+<label class={['check', { big: large }]}>
 	{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}
-	<span class="texte">
-		<span class="nom">{field.libelle}</span><span class="sr">, {player}</span>
-		{#if view.aide}<span class="aide">{view.aide}</span>{/if}
+	<span class="text">
+		<span class="name">{field.libelle}</span><span class="sr">, {player}</span>
+		{#if view.aide}<span class="hint">{view.aide}</span>{/if}
 	</span>
 	<input type="checkbox" {checked} onchange={(e) => onEnter(e.currentTarget.checked)} />
 </label>
 
 <style>
 	/* A checkbox takes the whole width: it is touched without aiming. */
-	.coche {
+	.check {
 		padding: 0.625rem 0.75rem;
-		border: 1.5px solid var(--trait-doux);
+		border: 1.5px solid var(--stroke-soft);
 		border-radius: var(--r2);
 	}
-	.coche .texte {
+	.check .text {
 		flex: 1;
 		min-width: 0;
 	}
-	.coche:has(input:checked) {
-		border-color: var(--bois);
-		box-shadow: inset 0 0 0 1px var(--bois);
-		background: var(--tapis-creux);
+	.check:has(input:checked) {
+		border-color: var(--wood);
+		box-shadow: inset 0 0 0 1px var(--wood);
+		background: var(--mat-inset);
 	}
-	.grande {
+	.big {
 		min-height: 6rem;
 	}
-	.grande .nom {
-		font-family: var(--lettres);
+	.big .name {
+		font-family: var(--letters);
 		font-synthesis: none;
 		font-size: 1.5rem;
 		font-weight: 400;
 	}
-	.grande :global(.badge) {
+	.big :global(.badge) {
 		width: 3.5rem;
 		height: 3.5rem;
 		font-size: 1.4rem;

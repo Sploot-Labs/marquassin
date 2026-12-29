@@ -1,0 +1,37 @@
+{
+	"titre": "Quelle ville brille le plus ?",
+	"champs": {
+		"base": {
+			"icone": "cartes",
+			"teinte": "vert"
+		},
+		"prosperite": {
+			"icone": "couronne",
+			"teinte": "violet"
+		},
+		"jetons": {
+			"icone": "piece",
+			"teinte": "jaune"
+		},
+		"evenements": {
+			"icone": "medaille",
+			"teinte": "orange"
+		},
+		"nb-evenements": {
+			"icone": "drapeau",
+			"teinte": "orange"
+		},
+		"ressources": {
+			"icone": "feuille",
+			"teinte": "brun"
+		},
+		"cartes-ville": {
+			"icone": "maison",
+			"teinte": "bleu"
+		},
+		"cartes-main": {
+			"icone": "main",
+			"teinte": "turquoise"
+		}
+	}
+}

@@ -42,32 +42,32 @@
 	const below = $derived(!tile && isLong(view.aide));
 </script>
 
-<div class="tete">
+<div class="head">
 	{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}
-	<div class="titre">
-		<label class="nom" for={id}><FieldName name={field.libelle} short={view.court} /><span class="sr">, {from}</span></label>
-		{#if view.aide && !below}<p class={['aide', { sr: narrow }]} id="{id}-a">{view.aide}</p>{/if}
-		{#if notice}<p class="aide erreur" id="{id}-e">{notice}</p>{/if}
+	<div class="title">
+		<label class="name" for={id}><FieldName name={field.libelle} short={view.court} /><span class="sr">, {from}</span></label>
+		{#if view.aide && !below}<p class={['hint', { sr: narrow }]} id="{id}-a">{view.aide}</p>{/if}
+		{#if notice}<p class="hint error" id="{id}-e">{notice}</p>{/if}
 	</div>
-	<div class="efface">{#if value !== null && !active}<ClearButton label="{field.libelle} {from}" {onClear} />{/if}</div>
+	<div class="erase">{#if value !== null && !active}<ClearButton label="{field.libelle} {from}" {onClear} />{/if}</div>
 </div>
-{#if below}<p class="aide dessous" id="{id}-a">{view.aide}</p>{/if}
+{#if below}<p class="hint below" id="{id}-a">{view.aide}</p>{/if}
 <TypingBox {id} {value} {active} ownKeypad described={[view.aide && `${id}-a`, notice && `${id}-e`]} {onFocus} {onType} {onConfirm} />
 
 <style>
-	.titre {
+	.title {
 		flex: 1;
 		min-width: 0;
 	}
-	:global(.tuile) .titre {
+	:global(.tile) .title {
 		grid-row: 2;
 		grid-column: 1 / -1;
 	}
-	.efface {
+	.erase {
 		width: 2.75rem;
 		height: 2.75rem;
 	}
-	:global(.serree) .efface {
+	:global(.dense) .erase {
 		display: none;
 	}
 </style>

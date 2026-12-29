@@ -12,7 +12,7 @@ export function sectionsOf(fields: Field[]): { name: string; fields: Field[] }[]
 	return sections;
 }
 
-export type TileKind = false | 'simple' | 'seule';
+export type TileKind = false | 'simple' | 'alone';
 
 /** Numbers that follow each other become tiles; the last of an odd series takes the row. */
 export function tileKind(fields: Field[], i: number, columns: number): TileKind {
@@ -20,7 +20,7 @@ export function tileKind(fields: Field[], i: number, columns: number): TileKind 
 	if (columns < 2 || !isNumber(i) || (!isNumber(i - 1) && !isNumber(i + 1))) return false;
 	let first = i;
 	while (isNumber(first - 1)) first--;
-	return !isNumber(i + 1) && (i - first) % columns === 0 ? 'seule' : 'simple';
+	return !isNumber(i + 1) && (i - first) % columns === 0 ? 'alone' : 'simple';
 }
 
 /** `null` for an empty input, `undefined` for what is not a number. */

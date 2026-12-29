@@ -38,7 +38,7 @@
 			canvas!,
 			players.map((j, i) => ({
 				nom: j.nom,
-				couleur: getComputedStyle(colorProbe!.children[i]!).getPropertyValue('--joueur').trim() || '#55626a'
+				couleur: getComputedStyle(colorProbe!.children[i]!).getPropertyValue('--player').trim() || '#55626a'
 			})),
 			s,
 			{
@@ -63,20 +63,20 @@
 <dialog bind:this={dialog} aria-labelledby="{id}-t" onclose={() => (open = false)}>
 	{#if open}
 		<canvas bind:this={canvas} aria-hidden="true"></canvas>
-		<div hidden bind:this={colorProbe}>{#each players as j (j.id)}<i data-couleur={j.couleur}></i>{/each}</div>
-		<p class="cri" aria-hidden="true">{shout}</p>
+		<div hidden bind:this={colorProbe}>{#each players as j (j.id)}<i data-color={j.couleur}></i>{/each}</div>
+		<p class="shout" aria-hidden="true">{shout}</p>
 		{#if winner === null}
 			<h2 class="sr" id="{id}-t">Course en cours</h2>
 			<!-- svelte-ignore a11y_autofocus -->
-			<button class="btn passer" type="button" autofocus bind:this={button} onclick={() => race?.skip()}>Passer la course</button>
+			<button class="btn skip" type="button" autofocus bind:this={button} onclick={() => race?.skip()}>Passer la course</button>
 		{:else}
-			<div class="carte pile serre" bind:this={card}>
+			<div class="card stack tight" bind:this={card}>
 				<h2 id="{id}-t" tabindex="-1" bind:this={title}>{players[winner]!.nom} {(players[winner]!.joueurs?.length ?? 1) > 1 ? 'commencent' : 'commence'} !</h2>
 				<p>Ordre du tour : {startWith(players, winner).map((j) => j.nom).join(', ')}.</p>
-				<div class="rang">
-					<button class="btn principal" type="button" onclick={() => (onKeep(winner!), (open = false))}>Garder cet ordre</button>
+				<div class="line">
+					<button class="btn primary" type="button" onclick={() => (onKeep(winner!), (open = false))}>Garder cet ordre</button>
 					<button class="btn" type="button" onclick={restart}>Refaire la course</button>
-					<button class="btn nu" type="button" onclick={() => (open = false)}>Fermer</button>
+					<button class="btn bare" type="button" onclick={() => (open = false)}>Fermer</button>
 				</div>
 			</div>
 		{/if}
@@ -94,7 +94,7 @@
 		border: 0;
 		overflow: hidden;
 		background: #86d0f5;
-		color: var(--encre);
+		color: var(--ink);
 	}
 	canvas {
 		position: absolute;
@@ -102,17 +102,17 @@
 		width: 100%;
 		height: 100%;
 	}
-	.passer {
+	.skip {
 		position: absolute;
 		top: calc(0.5rem + env(safe-area-inset-top));
 		right: 0.75rem;
 	}
-	.cri {
+	.shout {
 		position: absolute;
 		inset: 38% 0 auto;
 		max-width: none;
 		text-align: center;
-		font-family: var(--titre);
+		font-family: var(--title);
 		font-size: clamp(3rem, 14vw, 5.5rem);
 		line-height: 1;
 		color: #fff;
@@ -120,7 +120,7 @@
 		paint-order: stroke fill;
 		pointer-events: none;
 	}
-	.carte {
+	.card {
 		position: absolute;
 		inset: auto 0.75rem calc(0.75rem + env(safe-area-inset-bottom));
 		max-width: 34rem;
@@ -128,16 +128,16 @@
 		overflow: auto;
 		margin-inline: auto;
 		padding: 1.25rem;
-		background: var(--papier);
+		background: var(--paper);
 		border-radius: var(--r3);
 		overflow-wrap: anywhere;
-		animation: monter 0.4s ease-out;
+		animation: rise 0.4s ease-out;
 	}
 	h2 {
-		font-family: var(--titre);
+		font-family: var(--title);
 		font-size: 1.9rem;
 	}
-	@keyframes monter {
+	@keyframes rise {
 		from {
 			opacity: 0;
 			transform: translateY(3rem);

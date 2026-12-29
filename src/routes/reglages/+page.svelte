@@ -54,59 +54,59 @@
 </script>
 
 <svelte:head><title>Réglages, Marquassin</title></svelte:head>
-<div class="pile large">
+<div class="stack wide">
 	<h1>Réglages</h1>
-	<section class="papier pile" aria-labelledby="affichage">
+	<section class="paper stack" aria-labelledby="affichage">
 		<h2 id="affichage">Affichage</h2>
 		<fieldset>
 			<legend>Thème</legend>
 			<div class="segments">
 				{#each [['auto', 'Automatique'], ['clair', 'Clair'], ['sombre', 'Sombre']] as const as [v, l] (v)}
-					<label class="bascule"><input type="radio" name="theme" value={v} checked={app.theme === v} onchange={() => app.chooseTheme(v as Theme)} /><span>{l}</span></label>
+					<label class="toggle"><input type="radio" name="theme" value={v} checked={app.theme === v} onchange={() => app.chooseTheme(v as Theme)} /><span>{l}</span></label>
 				{/each}
 			</div>
 		</fieldset>
-		<label class="coche">
+		<label class="check">
 			<input type="checkbox" checked={app.keepAwake && wakeLockSupported} disabled={!wakeLockSupported || !ready} onchange={(e) => app.setSetting('keepAwake', e.currentTarget.checked)} />
 			<span>Garder l'écran allumé pendant une partie{#if !wakeLockSupported}. Ce navigateur ne le permet pas : allongez la mise en veille dans les réglages du téléphone.{/if}</span>
 		</label>
-		<label class="coche">
+		<label class="check">
 			<input type="checkbox" checked={app.colorBlind} disabled={!ready} onchange={(e) => app.setSetting('colorBlind', e.currentTarget.checked)} />
 			<span>Mode daltonien : un symbole s'ajoute à la couleur de chaque joueur</span>
 		</label>
-		{#if app.colorBlind}<div class="rang" aria-hidden="true">{#each ['rouge', 'bleu', 'vert', 'orange', 'violet'] as c, i (c)}<Token couleur={c} symbole={AVATAR_NAMES[i]!} large />{/each}</div>{/if}
+		{#if app.colorBlind}<div class="line" aria-hidden="true">{#each ['rouge', 'bleu', 'vert', 'orange', 'violet'] as c, i (c)}<Token couleur={c} symbole={AVATAR_NAMES[i]!} large />{/each}</div>{/if}
 	</section>
 
 	<Install always />
 
-	<section class="papier pile" aria-labelledby="donnees">
+	<section class="paper stack" aria-labelledby="donnees">
 		<h2 id="donnees">Vos données</h2>
 		<p>
 			Vos parties sont enregistrées dans ce navigateur. Vider ses données de navigation les efface, et Safari peut le faire seul après sept jours d'utilisation sans visite. Exportez de temps en temps, installez le site sur l'écran d'accueil, ou créez un <a href={resolve('/compte')}>compte</a>.
 		</p>
-		<div class="rang">
-			<button class="btn principal" type="button" onclick={exportData}>Exporter mes données</button>
-			<label class="btn fichier">
+		<div class="line">
+			<button class="btn primary" type="button" onclick={exportData}>Exporter mes données</button>
+			<label class="btn file">
 				<input type="file" accept="application/json,.json" onchange={importData} disabled={busy || !ready} />
 				{busy ? 'Import en cours…' : 'Importer un export'}
 			</label>
 			{#if persisted === false}<button class="btn" type="button" onclick={persistStorage}>Demander une protection</button>{/if}
 		</div>
 		{#if persisted}<p>Le navigateur s'engage à ne pas effacer ces données de lui-même.</p>{/if}
-		<p class="discret">L'import ajoute et complète. Il ne remplace jamais une partie plus récente.</p>
+		<p class="quiet">L'import ajoute et complète. Il ne remplace jamais une partie plus récente.</p>
 		<div role="status">
 			{#if report}
 				<p><strong>Import terminé.</strong> {plural(report.added, 'élément')} en plus, {plural(report.merged, 'élément')} mis à jour, {report.rejected.length} refusé{report.rejected.length > 1 ? 's' : ''}.</p>
 				{#if report.rejected.length}<ul>{#each report.rejected.slice(0, 10) as r, i (i)}<li>{r.name} : {r.reason}</li>{/each}</ul>{/if}
 			{/if}
 		</div>
-		{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</section>
 
-	<section class="papier pile serre" aria-labelledby="plus">
+	<section class="paper stack tight" aria-labelledby="plus">
 		<h2 id="plus">Compte et proches</h2>
 		<p>{app.account ? `Connecté en tant que ${app.account.nom}.` : 'Un compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille.'}</p>
-		<div class="rang">
+		<div class="line">
 			<a class="btn" href={resolve('/compte')}>{app.account ? 'Mon compte' : 'Créer un compte ou se connecter'}</a>
 			{#if app.account}<a class="btn" href={resolve('/joueurs')}>Mes joueurs</a>{/if}
 		</div>
@@ -114,25 +114,25 @@
 </div>
 
 <style>
-	.large {
+	.wide {
 		max-width: 46rem;
 	}
 	legend {
 		padding-bottom: 0.35rem;
 		font-weight: 650;
 	}
-	.fichier {
+	.file {
 		position: relative;
 		overflow: hidden;
 	}
-	.fichier input {
+	.file input {
 		position: absolute;
 		inset: 0;
 		opacity: 0;
 		cursor: pointer;
 		font-size: 0;
 	}
-	.fichier:focus-within {
+	.file:focus-within {
 		outline: 3px solid var(--focus);
 		outline-offset: 2px;
 	}

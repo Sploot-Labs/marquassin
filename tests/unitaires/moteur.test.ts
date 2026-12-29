@@ -25,9 +25,7 @@ describe('exemples de chaque jeu', () => {
 		expect(resultSentence(p, r)).toBe('Victoire de Max : suprématie militaire.');
 	});
 	it('tous les fichiers de jeu sont valides et ont un exemple', () => {
-		const ids = readdirSync(join(import.meta.dirname, '../../src/lib/jeux'))
-			.filter((f) => f.endsWith('.json'))
-			.map((f) => f.slice(0, -5));
+		const ids = readdirSync(join(import.meta.dirname, '../../src/lib/domains/games/catalog'));
 		const connus = exemples();
 		for (const id of ids) {
 			expect(parseSheet(jeu(id)), id).toMatchObject({ ok: true });

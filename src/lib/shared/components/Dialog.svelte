@@ -23,8 +23,8 @@
 	onclose={() => (open = false)}
 	onclick={(e) => e.target === box && (open = false)}
 >
-	<div class="corps pile">
-		<div class="tete">
+	<div class="body stack">
+		<div class="head">
 			<h2 id="{id}-t">{title}</h2>
 			<button class="btn" type="button" aria-label="Fermer" onclick={() => (open = false)}>
 				<Icon name="fermer" />
@@ -43,18 +43,18 @@
 		padding: 0;
 		border: 0;
 		border-radius: var(--r3) var(--r3) 0 0;
-		background: var(--papier);
-		color: var(--encre);
+		background: var(--paper);
+		color: var(--ink);
 		overflow: auto;
 		overscroll-behavior: contain;
 	}
 	dialog::backdrop {
 		background: rgb(8 20 22 / 0.6);
 	}
-	.corps {
+	.body {
 		padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
 	}
-	.tete {
+	.head {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;

@@ -10,16 +10,20 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "jeux": "node outils/ambiances.ts && node outils/catalogue.ts",
-    "prebuild": "npm run jeux",
+    "games": "node scripts/themes.ts && node scripts/catalog.ts",
+    "predev": "npm run games",
+    "precheck": "npm run games",
+    "pretest": "npm run games",
+    "prereference": "npm run games",
+    "prebuild": "npm run games",
     "build": "vite build",
     "preview": "node server/index.ts",
     "start": "node server/index.ts",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "test": "vitest run",
     "reference": "vitest run score-reference --mode reference",
-    "e2e": "sh outils/e2e.sh",
-    "perf": "node outils/perf.ts"
+    "e2e": "sh scripts/e2e.sh",
+    "perf": "node scripts/perf.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

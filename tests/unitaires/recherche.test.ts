@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { catalogue } from '../../src/lib/jeux/catalogue.ts';
+import { catalogue } from '../../src/lib/generated/catalogue.ts';
 import { search } from '../../src/lib/domains/games/model/search.ts';
 
 const noms = (q: string) => search(catalogue, q).map((j) => j.nom);

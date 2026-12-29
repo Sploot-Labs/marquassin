@@ -38,25 +38,27 @@ Sous Windows, `npm run e2e` demande le `sh` fourni avec Git. Sans lui, `npx play
 
 ## Ajouter un jeu
 
-Un jeu est un fichier JSON dans `src/lib/jeux`, jamais du code. Partez d'un jeu proche, puis ajoutez dans `tests/unitaires/exemples`, sous le même nom de fichier, au moins une partie dont le résultat est connu, si possible l'exemple du livret. La commande `npm run jeux` régénère le catalogue. Elle refuse un fichier invalide, sans source ou sans exemple.
+Un jeu est un dossier de fichiers JSON dans `src/lib/domains/games/catalog`, jamais du code. Son nom est l'identifiant du jeu. `sheet.json` est la feuille et son décompte, `examples.json` contient au moins une partie dont le résultat est connu, si possible l'exemple du livret. `look.json` habille l'écran, `emblem.json` donne l'emblème et les couleurs, `box.json` les dimensions de la boîte. `photo.json` est facultatif. Ajouter un jeu ne touche rien d'autre.
+
+La commande `npm run games` vérifie ces dossiers et écrit dans `src/lib/generated` le catalogue, les couleurs et les emblèmes, que Git ne suit pas. Elle se lance seule avant le développement, les contrôles, les tests et la construction. Elle refuse un fichier manquant, inconnu ou invalide.
 
 Une feuille décrit ses champs (`nombre`, `compteur`, `cases`, `case`, `choix`), des calculs intermédiaires, puis le score. Les formules sont des arbres d'opérations prises dans une liste fermée : somme, produit, minimum, maximum, division entière, condition, table de points, comparaison avec les autres joueurs. Rien n'est évalué comme du code. Une case vide n'est pas un zéro. Un calcul dont l'identifiant commence par `interne-` sert au score sans être affiché. Changer une feuille impose d'augmenter `version` : une partie commencée garde celle de son début.
 
-Quand une victoire ne dépend pas des points (finale gagnée, suprématie militaire), `victoires` la désigne : elle passe devant le total et clôt la partie. `node outils/verifier-jeu.ts <id>` contrôle un jeu seul.
+Quand une victoire ne dépend pas des points (finale gagnée, suprématie militaire), `victoires` la désigne : elle passe devant le total et clôt la partie. `node scripts/check-game.ts <id>` contrôle un jeu seul.
 
 Le créateur du site produit exactement ce format, sans `victoires`.
 
 ## Ambiances
 
-Chaque feuille peut citer une ambiance, décrite dans `src/lib/ambiances.json` : couleurs claires et sombres, motif de fond, paysage au pied de l'écran et police des titres. Il y en a treize : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer`, `antiquite`, `nuit-etoilee`, `prairie`, `jungle`, `fete`, `rails`, `metropole` et `galaxie`. Elles sont proposées aussi dans le créateur de feuilles.
+Chaque feuille peut citer une ambiance, décrite dans `src/lib/domains/games/themes.json` : couleurs claires et sombres, motif de fond, paysage au pied de l'écran et police des titres. Il y en a treize : `table`, `sous-bois`, `mosaique`, `salon`, `haute-mer`, `antiquite`, `nuit-etoilee`, `prairie`, `jungle`, `fete`, `rails`, `metropole` et `galaxie`. Elles sont proposées aussi dans le créateur de feuilles.
 
-À l'intérieur d'une ambiance, `src/lib/univers.json` donne à chaque jeu son emblème, ses deux couleurs et, sous `boite`, trois couleurs accordées à sa boîte. Un jeu qui n'y figure pas garde le symbole de sa feuille. `npm run jeux` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
+À l'intérieur d'une ambiance, le fichier `emblem.json` d'un jeu donne son emblème, ses deux couleurs et, sous `boite`, trois couleurs accordées à sa boîte. Une feuille créée par l'utilisateur garde son symbole. `npm run games` écrit la feuille de style et les emblèmes, et refuse un contraste inférieur à 4,5 pour le texte ou à 3 pour les contours.
 
 Le dépôt et l'image Docker ne contiennent aucune image d'éditeur, et n'en accepteront pas : chaque jeu y porte un emblème original.
 
 ### Images des éditeurs
 
-Le serveur peut montrer votre propre pack de logos et d'illustrations. Donnez-lui son dossier dans `VISUELS` ; par défaut il lit `visuels`, à la racine, que Git ignore. Sans pack, rien ne change. Le serveur en lit `visuels.js` et les images `.webp`, et refuse le reste. `python -I outils/visuels.py <dossier>` le fabrique à partir d'un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`), avec Pillow, puis `npm run jeux` écrit `visuels.js`.
+Le serveur peut montrer votre propre pack de logos et d'illustrations. Donnez-lui son dossier dans `VISUELS` ; par défaut il lit `visuels`, à la racine, que Git ignore. Sans pack, rien ne change. Le serveur en lit `visuels.js` et les images `.webp`, et refuse le reste. `python -I scripts/artwork.py <dossier>` le fabrique à partir d'un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`), avec Pillow, puis `npm run games` écrit `visuels.js`.
 
 Ces images appartiennent aux éditeurs. Avant de les montrer sur un site ouvert au public, demandez leur accord.
 
@@ -64,11 +66,11 @@ Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les 
 
 ## Présentation de chaque jeu
 
-`src/lib/presentations.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/domains/games/components/Pictogram.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
+`look.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/domains/games/components/Pictogram.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
 
 ## Règles en vidéo
 
-L'écran de préparation d'un jeu et les options d'une partie proposent un lien vers YouTube, sans lecteur intégré. `src/lib/videos.json` associe l'identifiant d'un jeu à celui de la vidéo choisie, par exemple `"carcassonne": "<les 11 caractères après v=>"`. Sans vidéo choisie, le lien lance une recherche avec le nom du jeu. Avant d'en ajouter une, vérifiez la langue parlée (YouTube traduit les titres), l'édition du jeu et qu'elle explique bien les règles. Les feuilles libres ou créées par l'utilisateur n'ont pas de lien.
+L'écran de préparation d'un jeu et les options d'une partie proposent un lien vers YouTube, sans lecteur intégré. Dans `look.json`, `video` désigne la vidéo choisie : `"video": "<les 11 caractères après v=>"`. Sans vidéo choisie, le lien lance une recherche avec le nom du jeu. Avant d'en ajouter une, vérifiez la langue parlée (YouTube traduit les titres), l'édition du jeu et qu'elle explique bien les règles. Les feuilles libres ou créées par l'utilisateur n'ont pas de lien.
 
 ## Tirer au sort
 
@@ -78,9 +80,9 @@ Le résultat est tiré avant l'animation, dans `src/lib/domains/draw/model/draw.
 
 ## Lecture d'une photo
 
-Pour les jeux qui ont une fiche dans `src/lib/photos`, Claude peut lire la photo d'une aire de jeu et proposer les valeurs d'une manche, avec le détail de ce qu'il a compté. Rien n'est enregistré sans validation. Pixies est le premier jeu concerné. La fonction demande le serveur, un compte autorisé et une clé Anthropic, voir « Mettre en ligne ».
+Pour les jeux qui ont un fichier `photo.json`, Claude peut lire la photo d'une aire de jeu et proposer les valeurs d'une manche, avec le détail de ce qu'il a compté. Rien n'est enregistré sans validation. Pixies est le premier jeu concerné. La fonction demande le serveur, un compte autorisé et une clé Anthropic, voir « Mettre en ligne ».
 
-Une fiche porte le nom de la feuille et ne contient pas de code : `consigne` dit au joueur quoi photographier, `contexte` décrit le matériel, les règles et les pièges, et `champs` dit, pour chaque ligne, ce qu'est un élément et sa valeur. L'application additionne les éléments, puis le site calcule le score. Seules les lignes `nombre`, `compteur` et `cases` se lisent. `npm run jeux` refuse une fiche qui ne suit pas sa feuille. Modifier une fiche ne change pas la `version` de la feuille.
+Cette fiche ne contient pas de code : `consigne` dit au joueur quoi photographier, `contexte` décrit le matériel, les règles et les pièges, et `champs` dit, pour chaque ligne, ce qu'est un élément et sa valeur. L'application additionne les éléments, puis le site calcule le score. Seules les lignes `nombre`, `compteur` et `cases` se lisent. `npm run games` refuse une fiche qui ne suit pas sa feuille. Modifier une fiche ne change pas la `version` de la feuille.
 
 Pour mesurer une fiche, rangez des photos JPEG de 2576 pixels au plus dans un dossier, par exemple `essais-photo`, que Git ignore, avec un fichier `attendu.json` :
 
@@ -88,13 +90,13 @@ Pour mesurer une fiche, rangez des photos JPEG de 2576 pixels au plus dans un do
 { "01.jpg": { "cartes": [1, 5, 7, 8], "spirales": 15, "croix": 4, "zone": 4 } }
 ```
 
-Puis lancez `node --env-file=.env outils/essai-photo.ts pixies essais-photo`, avec `ANTHROPIC_API_KEY` dans `.env`. Chaque photo est envoyée à Anthropic et facturée.
+Puis lancez `node --env-file=.env scripts/photo-trial.ts pixies essais-photo`, avec `ANTHROPIC_API_KEY` dans `.env`. Chaque photo est envoyée à Anthropic et facturée.
 
 ## Feuilles imprimées
 
-L'écran « Imprimer » propose une feuille vierge à la taille de la boîte du jeu. Les dimensions extérieures sont dans `src/lib/boites.json`, avec leur source ; `sur: false` signale celles à mesurer soi-même, et l'écran permet de les corriger. `src/lib/domains/print/model/layout.ts` retire l'épaisseur des parois, puis cherche la feuille la plus simple à préparer : à plat plutôt que pliée, une page A4 entière plutôt qu'une découpe, plusieurs exemplaires par page quand il faut couper.
+L'écran « Imprimer » propose une feuille vierge à la taille de la boîte du jeu. Les dimensions extérieures sont dans `box.json`, avec leur source ; `sur: false` signale celles à mesurer soi-même, et l'écran permet de les corriger. `src/lib/domains/print/model/layout.ts` retire l'épaisseur des parois, puis cherche la feuille la plus simple à préparer : à plat plutôt que pliée, une page A4 entière plutôt qu'une découpe, plusieurs exemplaires par page quand il faut couper.
 
-Après `npm run build`, `node outils/pdf.ts feuilles-pdf` écrit un PDF par jeu et signale tout texte qui sort de sa feuille. Imprimez à 100 %, sans « ajuster à la page ».
+Après `npm run build`, `node scripts/pdf.ts feuilles-pdf` écrit un PDF par jeu et signale tout texte qui sort de sa feuille. Imprimez à 100 %, sans « ajuster à la page ».
 
 ## Jeux fournis
 
@@ -138,7 +140,7 @@ Les livrets de Skyjo, Yahtzee et Skull King ne disent rien des égalités : la v
 
 Le serveur est un seul programme Node, avec une base SQLite dans un fichier. Les clés d'accès exigent HTTPS, donc placez-le derrière un mandataire qui gère le certificat.
 
-Le dossier `deploiement` contient un exemple complet avec Caddy, qui obtient le certificat. Copiez-le sur le serveur, renommez `env.exemple` en `.env`, renseignez l'adresse et la version, puis lancez `docker compose up -d`.
+Le dossier `deploy` contient un exemple complet avec Caddy, qui obtient le certificat. Copiez-le sur le serveur, renommez `env.example` en `.env`, renseignez l'adresse et la version, puis lancez `docker compose up -d`.
 
 `ORIGINE` est l'adresse publique exacte, sans chemin ni barre finale : le serveur refuse de démarrer sinon. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
 

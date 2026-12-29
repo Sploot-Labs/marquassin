@@ -11,7 +11,7 @@
 	const logo = $derived(missing ? null : artwork?.logo);
 </script>
 
-<div class={['ardoise enseigne', { illustree: artwork, pale: logo && !logo.clair, ecrite: artwork && !logo }]}>
+<div class={['slate signboard', { illustrated: artwork, pale: logo && !logo.clair, written: artwork && !logo }]}>
 	{#if logo}
 		<h1>
 			<img
@@ -31,20 +31,20 @@
 
 <style>
 	/* Edge to edge, under the header: the artwork opens the screen. */
-	.enseigne {
+	.signboard {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		gap: 1rem;
 		align-items: center;
 		height: 11rem;
-		margin: calc(-3.75rem - max(0.5rem, env(safe-area-inset-top))) calc(-1 * var(--gouttiere)) 0;
+		margin: calc(-3.75rem - max(0.5rem, env(safe-area-inset-top))) calc(-1 * var(--gutter)) 0;
 		padding: 4rem 1.25rem 1.25rem;
 		overflow: hidden;
 		border-radius: 0 0 var(--r3) var(--r3);
 	}
 	@media (min-width: 48rem) {
-		.enseigne {
-			--haut-logo: 9rem;
+		.signboard {
+			--logo-height: 9rem;
 			height: 20rem;
 			margin: 0;
 			padding: 1.25rem;
@@ -52,65 +52,65 @@
 		}
 	}
 	/* The scene, at the foot of the sign. */
-	.enseigne::after {
+	.signboard::after {
 		content: '';
 		position: absolute;
 		inset: auto 0 0;
 		z-index: -1;
 		height: 5rem;
-		background: var(--cadre);
+		background: var(--frame);
 		opacity: 0.22;
 		mask: var(--scene) 0 100% / auto 100% repeat-x;
 		pointer-events: none;
 	}
 	h1 {
-		font-family: var(--lettres);
+		font-family: var(--letters);
 		font-synthesis: none;
 		font-size: clamp(1.5rem, 1rem + 3vw, 2.5rem);
 		overflow-wrap: anywhere;
 	}
 	/* The artwork of the box, darkened in the centre under the logo. */
-	.illustree {
+	.illustrated {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.illustree::before {
-		background: var(--image, var(--ardoise)) 50% 35% / cover;
+	.illustrated::before {
+		background: var(--image, var(--slate)) 50% 35% / cover;
 		mask: none;
 	}
-	.illustree::after {
+	.illustrated::after {
 		inset: 0;
 		height: auto;
-		background: linear-gradient(var(--ardoise) 2.25rem, transparent 6.5rem), radial-gradient(60% 60% at 50% 58%, var(--ardoise) 35%, transparent);
+		background: linear-gradient(var(--slate) 2.25rem, transparent 6.5rem), radial-gradient(60% 60% at 50% 58%, var(--slate) 35%, transparent);
 		opacity: 0.8;
 		mask: none;
 	}
-	.illustree h1 {
+	.illustrated h1 {
 		display: grid;
 		place-items: center;
 		text-align: center;
 	}
 	/* Same area for a wide logo or a square one. */
 	img {
-		width: min(100%, 26rem, var(--haut-logo, 5.75rem) * var(--r));
+		width: min(100%, 26rem, var(--logo-height, 5.75rem) * var(--r));
 		height: auto;
 		filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.6));
 	}
 	/* A dark logo sits on a light halo. */
 	.pale::after {
-		background: linear-gradient(var(--ardoise) 2.25rem, transparent 6.5rem), radial-gradient(60% 60% at 50% 58%, #fff 35%, transparent);
+		background: linear-gradient(var(--slate) 2.25rem, transparent 6.5rem), radial-gradient(60% 60% at 50% 58%, #fff 35%, transparent);
 		opacity: 0.85;
 	}
 	/* A written name needs an even background along its whole length. */
-	.ecrite::after {
-		background: var(--ardoise);
+	.written::after {
+		background: var(--slate);
 		opacity: 0.84;
 	}
 	.pale img {
 		filter: none;
 	}
 	@media (forced-colors: active), (prefers-contrast: more), print {
-		.enseigne::before,
-		.enseigne::after {
+		.signboard::before,
+		.signboard::after {
 			display: none;
 		}
 	}

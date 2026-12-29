@@ -8,7 +8,7 @@ Une partie se joue, se calcule et s'enregistre sur l'appareil. On joue souvent s
 
 ## D2. Un jeu est une donnée
 
-Une feuille est un fichier JSON, avec des formules prises dans une liste fermée d'opérations. On peut ajouter un jeu sans savoir programmer, importer la feuille d'un inconnu sans danger, et vérifier toutes les feuilles de la même façon. Un décompte qui demande une opération nouvelle attend qu'elle soit ajoutée au moteur.
+Un jeu est un dossier de fichiers JSON, avec des formules prises dans une liste fermée d'opérations. On peut ajouter un jeu sans savoir programmer, importer la feuille d'un inconnu sans danger, et vérifier toutes les feuilles de la même façon. Un décompte qui demande une opération nouvelle attend qu'elle soit ajoutée au moteur.
 
 ## D3. La partie emporte sa feuille
 

@@ -1,5 +1,5 @@
 <svelte:head><title>Confidentialité, Marquassin</title></svelte:head>
-<div class="pile">
+<div class="stack">
 	<h1>Confidentialité</h1>
 	<p>Le site n'utilise ni traceur, ni mesure d'audience. Quatre services tiers peuvent intervenir, et seulement si vous le demandez : Brevo pour vous envoyer un code de connexion, Anthropic pour lire une photo, GitHub pour recevoir une demande de jeu, YouTube pour montrer les règles en vidéo.</p>
 	<h2>Sans compte</h2>

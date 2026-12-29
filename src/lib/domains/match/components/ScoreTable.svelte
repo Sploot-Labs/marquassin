@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { fieldsOf, formatValue, hasFinalRound, roundName } from '#lib/domains/games/model/fields.ts';
-	import { fieldLook, lookOf } from '#lib/domains/games/model/look.ts';
+	import { fieldLook } from '#lib/domains/games/model/look.ts';
 	import type { Field, Round } from '#lib/domains/games/model/sheet.ts';
+	import { lookOf } from '#lib/domains/games/services/looks.svelte.ts';
 	import { formatNumber } from '#lib/shared/model/text.ts';
 	import type { Match } from '../model/match.ts';
 	import { readEntry } from '../model/play.ts';
@@ -46,11 +47,11 @@
 	{#each fieldsOf(f, m) as c (c.id)}
 		{const x = $derived(fieldLook(look, c, m))}
 		<tr>
-			<th scope="row" class="fixe"><span class="qui">{#if x.icone}<Badge icon={x.icone} tint={x.teinte} small />{/if}<span>{x.tableau}</span></span></th>
+			<th scope="row" class="fixed"><span class="who">{#if x.icone}<Badge icon={x.icone} tint={x.teinte} small />{/if}<span>{x.tableau}</span></span></th>
 			{#each players as r (r.participant.id)}
 				{const v = $derived(readEntry(match, m, r.participant.id, c.id))}
-				<td class={{ ici: isCurrent(r, m) }}>
-					<button type="button" class="chiffres" aria-label="{c.libelle} de {r.participant.nom} : {formatValue(c, v) || 'vide'}. Corriger" onclick={() => onCorrect(r.participant.id, m)}
+				<td class={{ here: isCurrent(r, m) }}>
+					<button type="button" class="digits" aria-label="{c.libelle} de {r.participant.nom} : {formatValue(c, v) || 'vide'}. Corriger" onclick={() => onCorrect(r.participant.id, m)}
 						>{#if c.type === 'case'}{#if v === true}<Pictogram name="coche" size={1.2} />{/if}{:else}{shortText(c, v)}{/if}</button
 					>
 				</td>
@@ -60,17 +61,17 @@
 {/snippet}
 
 {#snippet scoreRow(m: Round, title: string)}
-	<tr class={{ somme: detailed }}>
-		<th scope="row" class="fixe">{title}</th>
+	<tr class={{ sum: detailed }}>
+		<th scope="row" class="fixed">{title}</th>
 		{#each players as r (r.participant.id)}
 			{const x = $derived(cellOf(r, m))}
 			{const partial = $derived(isIncomplete(x))}
-			<td class={{ ici: !detailed && isCurrent(r, m) }}>
+			<td class={{ here: !detailed && isCurrent(r, m) }}>
 				<button
 					type="button"
-					class="chiffres"
+					class="digits"
 					aria-label="{roundName(f, m)} de {r.participant.nom} : {x?.score == null ? 'vide' : formatNumber(x.score)}{partial ? ', incomplet' : ''}. Corriger"
-					onclick={() => onCorrect(r.participant.id, m)}>{x?.score == null ? '' : formatNumber(x.score)}{#if partial}<span class="partiel">…</span>{/if}</button
+					onclick={() => onCorrect(r.participant.id, m)}>{x?.score == null ? '' : formatNumber(x.score)}{#if partial}<span class="partial">…</span>{/if}</button
 				>
 			</td>
 		{/each}
@@ -79,18 +80,18 @@
 
 <!-- An area that scrolls must be able to receive keyboard focus. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class={['defile', { simple: !detailed }]} role="region" aria-labelledby="{uid}-l" tabindex="0">
+<div class={['scroller', { simple: !detailed }]} role="region" aria-labelledby="{uid}-l" tabindex="0">
 	<table>
 		<caption id="{uid}-l">
-			<span class="legende">Scores de {f.nom}. Touchez une case pour la corriger.</span>
+			<span class="caption">Scores de {f.nom}. Touchez une case pour la corriger.</span>
 		</caption>
 		<thead>
 			<tr>
-				<th scope="col" class="fixe">{f.mode === 'equipes' ? 'Équipes' : 'Joueurs'}</th>
+				<th scope="col" class="fixed">{f.mode === 'equipes' ? 'Équipes' : 'Joueurs'}</th>
 				{#each players as r (r.participant.id)}
 					{const p = $derived(r.participant)}
-					<th scope="col" class={['joueur', { retire: p.retire }]}>
-						<Token {...p} /><span class="nom">{p.nom}{#if p.retire}<small> (retiré)</small>{/if}</span>
+					<th scope="col" class={['player', { removed: p.retire }]}>
+						<Token {...p} /><span class="name">{p.nom}{#if p.retire}<small> (retiré)</small>{/if}</span>
 					</th>
 				{/each}
 			</tr>
@@ -99,9 +100,9 @@
 			{#each rounds as m (m)}
 				<tbody>
 					{#if !singleRound}
-						<tr class="manche">
+						<tr class="round">
 							<th scope="rowgroup" colspan={players.length + 1}>
-								<span class="legende-manche">{roundName(f, m)}{#if m !== 'F' && look.regles?.[m]}<small>, {look.regles[m]!.toLowerCase()}</small>{/if}</span>
+								<span class="round-caption">{roundName(f, m)}{#if m !== 'F' && look.regles?.[m]}<small>, {look.regles[m]!.toLowerCase()}</small>{/if}</span>
 							</th>
 						</tr>
 					{/if}
@@ -115,17 +116,17 @@
 			</tbody>
 		{/if}
 		<tfoot>
-			<tr class="partie">
-				<th scope="row" class="fixe">Partie</th>
+			<tr class="match">
+				<th scope="row" class="fixed">Partie</th>
 				{#each players as r (r.participant.id)}
-					<td class={['chiffres', { retire: r.participant.retire }]}>{#if r.total === null}<span class="sr">aucun score</span>{:else}{formatNumber(r.total)}{/if}</td>
+					<td class={['digits', { removed: r.participant.retire }]}>{#if r.total === null}<span class="sr">aucun score</span>{:else}{formatNumber(r.total)}{/if}</td>
 				{/each}
 			</tr>
 			{#if players.length > 1}
-				<tr class="rang-ligne">
-					<th scope="row" class="fixe">Rang</th>
+				<tr class="line-row">
+					<th scope="row" class="fixed">Rang</th>
 					{#each players as r (r.participant.id)}
-						<td class="chiffres">{#if r.participant.retire || r.total === null}<span class="sr">non classé</span>{:else}{r.rank}{#if r.tied}<small> ex.</small>{/if}{/if}</td>
+						<td class="digits">{#if r.participant.retire || r.total === null}<span class="sr">non classé</span>{:else}{r.rank}{#if r.tied}<small> ex.</small>{/if}{/if}</td>
 					{/each}
 				</tr>
 			{/if}
@@ -133,14 +134,14 @@
 	</table>
 </div>
 {#if !singleRound && players.some((r) => rounds.some((m) => isIncomplete(cellOf(r, m))))}
-	<p class="discret note">Les points de suspension signalent une manche incomplète.</p>
+	<p class="quiet note">Les points de suspension signalent une manche incomplète.</p>
 {/if}
 
 <style>
-	.defile {
+	.scroller {
 		position: relative;
 		overflow-x: auto;
-		background: var(--papier);
+		background: var(--paper);
 		border-radius: var(--r2);
 		padding-bottom: 0.5rem;
 	}
@@ -151,15 +152,15 @@
 	}
 	caption {
 		text-align: left;
-		color: var(--encre-2);
+		color: var(--ink-2);
 	}
 	/* Stays fully readable when the table is larger than the screen. */
-	.legende {
+	.caption {
 		display: inline-block;
 		position: sticky;
 		left: 0;
 		padding: 0.75rem 0.75rem 0.25rem;
-		max-width: calc(100vw - 2 * var(--gouttiere));
+		max-width: calc(100vw - 2 * var(--gutter));
 		font-size: 0.9rem;
 	}
 	th,
@@ -167,12 +168,12 @@
 		padding: 0.25rem;
 		text-align: center;
 	}
-	.fixe {
+	.fixed {
 		padding-left: 0.75rem;
 		position: sticky;
 		left: 0;
 		z-index: 1;
-		background: var(--papier);
+		background: var(--paper);
 		text-align: left;
 		width: 9rem;
 		min-width: 7.5rem;
@@ -185,15 +186,15 @@
 	thead th {
 		vertical-align: bottom;
 		padding-bottom: 0.5rem;
-		border-bottom: 2px solid var(--encre);
+		border-bottom: 2px solid var(--ink);
 	}
-	.joueur {
+	.player {
 		min-width: 3.75rem;
 	}
-	.joueur :global(.jeton) {
+	.player :global(.token) {
 		margin-inline: auto;
 	}
-	.nom {
+	.name {
 		font-size: 0.875rem;
 		line-height: 1.15;
 		overflow-wrap: anywhere;
@@ -204,27 +205,27 @@
 		overflow: hidden;
 		padding-top: 0.25rem;
 	}
-	.qui {
+	.who {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 	}
-	.manche th {
+	.round th {
 		padding: 0.9rem 0.75rem 0.15rem;
 		text-align: left;
 		font-size: 1.05rem;
 		font-weight: 780;
 	}
-	.legende-manche {
+	.round-caption {
 		position: sticky;
 		left: 0.75rem;
 	}
-	.manche small {
-		color: var(--encre-2);
+	.round small {
+		color: var(--ink-2);
 	}
-	.somme th,
-	.somme td {
-		border-top: 1px solid var(--trait-doux);
+	.sum th,
+	.sum td {
+		border-top: 1px solid var(--stroke-soft);
 		font-weight: 800;
 	}
 	td:has(button) {
@@ -249,42 +250,42 @@
 		width: 0.25rem;
 		height: 0.25rem;
 		border-radius: 50%;
-		background: var(--trait);
+		background: var(--stroke);
 	}
 	button:hover {
-		border-color: var(--trait);
+		border-color: var(--stroke);
 	}
-	td.ici button {
-		background: var(--tapis-creux);
+	td.here button {
+		background: var(--mat-inset);
 	}
-	:not(.somme) > td {
+	:not(.sum) > td {
 		font-weight: 600;
 	}
 	/* The total of the match, in the colour of the game. */
-	.partie th,
-	.partie td {
-		background: var(--bois);
-		color: var(--sur-bois);
+	.match th,
+	.match td {
+		background: var(--wood);
+		color: var(--on-wood);
 		padding-block: 0.6rem;
 	}
-	.partie td {
-		font-family: var(--chiffres);
+	.match td {
+		font-family: var(--digits);
 		font-synthesis: none;
 		font-size: 1.6rem;
 		font-weight: 800;
 		line-height: 1.1;
 	}
-	.partie th {
+	.match th {
 		font-weight: 800;
 	}
-	.partie td:last-child {
+	.match td:last-child {
 		border-radius: 0 var(--r1) var(--r1) 0;
 	}
-	.rang-ligne > * {
+	.line-row > * {
 		padding-top: 0.5rem;
 	}
-	.retire .nom,
-	td.retire {
+	.removed .name,
+	td.removed {
 		text-decoration: line-through;
 	}
 	small {
@@ -292,31 +293,31 @@
 	}
 	/* Four players without scrolling on a small phone. */
 	@media (max-width: 29.99rem) {
-		.fixe {
+		.fixed {
 			width: 7rem;
 			min-width: 7rem;
 			padding-left: 0.5rem;
 		}
-		.simple .fixe {
+		.simple .fixed {
 			width: 6rem;
 			min-width: 6rem;
 		}
-		.qui {
+		.who {
 			gap: 0.375rem;
 		}
-		.joueur {
+		.player {
 			min-width: 3.25rem;
 		}
 		th,
 		td {
 			padding-inline: 0.125rem;
 		}
-		.partie td {
+		.match td {
 			font-size: 1.35rem;
 		}
 	}
 	@media (min-width: 64rem) {
-		.defile {
+		.scroller {
 			min-width: min(28rem, 100%);
 			max-width: 100%;
 		}

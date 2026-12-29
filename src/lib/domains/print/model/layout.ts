@@ -3,7 +3,7 @@ import { fieldsOf, hasFinalRound, isShown, roundName } from '#lib/domains/games/
 import type { Computation, Sheet } from '#lib/domains/games/model/sheet.ts';
 
 export interface Line {
-	kind: 'titre' | 'champ' | 'calcul' | 'score' | 'total';
+	kind: 'title' | 'field' | 'computed' | 'score' | 'total';
 	label: string;
 	/** One checkbox per column; `null` when the cell is written by hand. */
 	checkboxes?: boolean[];
@@ -78,7 +78,7 @@ export function sheetContent(f: Sheet, columns: number): SheetContent {
 	/* Cooperative game with several rounds: a log, one line per round and one column per thing to write. */
 	if (f.mode === 'cooperatif' && f.manches !== 1) {
 		const line = (n: number): Line => ({
-			kind: 'champ',
+			kind: 'field',
 			label: roundName(f, n),
 			checkboxes: [...fields.map((c) => c.type === 'case'), false],
 			block: n
@@ -95,8 +95,8 @@ export function sheetContent(f: Sheet, columns: number): SheetContent {
 	const everywhere = (yes: boolean) => Array.from({ length: columns }, () => yes);
 	const final: Line[] = hasFinalRound(f)
 		? [
-				...fieldsOf(f, 'F').map((c): Line => ({ kind: 'champ', label: c.libelle, checkboxes: everywhere(c.type === 'case'), block: -1 })),
-				...computations.filter((c) => c.portee === 'partie').map((c): Line => ({ kind: 'calcul', label: c.libelle, block: -1 }))
+				...fieldsOf(f, 'F').map((c): Line => ({ kind: 'field', label: c.libelle, checkboxes: everywhere(c.type === 'case'), block: -1 })),
+				...computations.filter((c) => c.portee === 'partie').map((c): Line => ({ kind: 'computed', label: c.libelle, block: -1 }))
 			]
 		: [];
 	/* A cooperative game in one round: one column per match played. */
@@ -108,7 +108,7 @@ export function sheetContent(f: Sheet, columns: number): SheetContent {
 		/* Points given by default, like the starting point of Dune, keep their line. */
 		const start = (f.calculs ?? [])
 			.filter((c) => !computations.includes(c) && JSON.stringify(f.score).includes(`"${c.id}"`))
-			.map((c): Line => ({ kind: 'champ', label: c.libelle, block: -2 }));
+			.map((c): Line => ({ kind: 'field', label: c.libelle, block: -2 }));
 		const line = (n: number): Line => ({
 			kind: 'score',
 			label: roundName(f, n),
@@ -127,19 +127,19 @@ export function sheetContent(f: Sheet, columns: number): SheetContent {
 
 	const lines: Line[] = [];
 	for (let m = 0; m < f.manches; m++) {
-		if (f.manches > 1) lines.push({ kind: 'titre', label: roundName(f, m), block });
+		if (f.manches > 1) lines.push({ kind: 'title', label: roundName(f, m), block });
 		let section: string | undefined;
 		for (const c of fields) {
 			if (f.manches === 1) {
 				block++;
-				if (c.section && c.section !== section) lines.push({ kind: 'titre', label: c.section, block });
+				if (c.section && c.section !== section) lines.push({ kind: 'title', label: c.section, block });
 				section = c.section;
 			}
-			lines.push({ kind: 'champ', label: c.libelle, checkboxes: everywhere(c.type === 'case'), block });
+			lines.push({ kind: 'field', label: c.libelle, checkboxes: everywhere(c.type === 'case'), block });
 		}
 		for (const c of computations.filter((c) => c.portee !== 'partie')) {
 			if (f.manches === 1) block++;
-			lines.push({ kind: 'calcul', label: c.libelle, block });
+			lines.push({ kind: 'computed', label: c.libelle, block });
 		}
 		if (f.manches > 1) lines.push({ kind: 'score', label: 'Score', block });
 		block++;
@@ -179,8 +179,8 @@ function fill(c: SheetContent, l: number, h: number, margin: number, e: Scale) {
 	const lineHeight = e.font * PT * 1.15;
 	const top = (x: Line) =>
 		Math.max(
-			x.kind === 'titre' ? lineHeight + 1 : x.parts ? e.line * 1.7 : x.kind === 'total' ? e.line * 1.2 : e.line,
-			textLines(x.label, (x.kind === 'titre' ? width : label) - 2.5, e.font) * lineHeight + 1
+			x.kind === 'title' ? lineHeight + 1 : x.parts ? e.line * 1.7 : x.kind === 'total' ? e.line * 1.2 : e.line,
+			textLines(x.label, (x.kind === 'title' ? width : label) - 2.5, e.font) * lineHeight + 1
 		);
 	const sum = (x: Line[]) => x.reduce((s, y) => s + top(y), 0);
 	const room = h - 2 * margin - e.banner - names - 1;
@@ -228,7 +228,7 @@ function fill(c: SheetContent, l: number, h: number, margin: number, e: Scale) {
 			const times = faces.length > 1 || c.round ? 1 : Math.min(8, 1 + Math.max(0, Math.floor((remaining - 1.5) / grid)));
 			remaining -= (times - 1) * grid;
 			const plus = Math.min(4, Math.max(0, remaining - 1.5) / (lines.length * times));
-			return { times, lines, heights: lines.map((x) => top(x) + (x.kind === 'titre' ? 0 : plus)), notes: here };
+			return { times, lines, heights: lines.map((x) => top(x) + (x.kind === 'title' ? 0 : plus)), notes: here };
 		})
 	};
 }

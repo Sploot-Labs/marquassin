@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { type Browser, expect, type Page, test } from '@playwright/test';
+import { catalogue } from '../../src/lib/generated/catalogue.ts';
 import { demarrer, sansDebordement, suivant, total } from './aides.ts';
 
 /* Les images des éditeurs ne sont pas dans le dépôt public. */
@@ -22,7 +23,7 @@ test('jouer une partie complète de Pixies, corriger, annuler, puis rejouer', as
 	await page.getByRole('button', { name: 'Ajouter une croix à Zoé' }).click();
 	for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
 	await expect(total(page)).toHaveText('40');
-	await expect(page.locator('[data-annonce]')).toHaveText('Plus grande zone : 4. Total de Zoé : 40.');
+	await expect(page.locator('[data-announcement]')).toHaveText('Plus grande zone : 4. Total de Zoé : 40.');
 
 	await page.getByRole('button', { name: 'Annuler' }).click();
 	await expect(total(page)).toHaveText('38');
@@ -56,7 +57,7 @@ test('jouer une partie complète de Pixies, corriger, annuler, puis rejouer', as
 	await expect(page.getByText('Victoire de Zoé avec 46 points.')).toBeVisible();
 	await page.getByRole('button', { name: 'Rejouer avec les mêmes joueurs' }).click();
 	await expect(total(page)).toHaveText('vide');
-	await expect(page.locator('.ratelier li')).toHaveCount(2);
+	await expect(page.locator('.rack li')).toHaveCount(2);
 });
 
 test('un prénom écrit sans toucher « Ajouter » entre dans la partie', async ({ page }) => {
@@ -75,12 +76,12 @@ test('un prénom écrit sans toucher « Ajouter » entre dans la partie', async 
 	await champ.fill('Max');
 	await page.getByRole('button', { name: /^Commencer/ }).click();
 	await expect(page).toHaveURL(/partie\/\?id=/);
-	await expect(page.locator('.ratelier li')).toHaveCount(2);
+	await expect(page.locator('.rack li')).toHaveCount(2);
 });
 
 test('pavé numérique : négatif, remplacement, égalité et doublement au Skyjo', async ({ page }) => {
 	await demarrer(page, 'skyjo', ['Ana', 'Bob']);
-	const pave = page.locator('.pave');
+	const pave = page.locator('.keypad');
 	await pave.getByRole('button', { name: '1', exact: true }).click();
 	await pave.getByRole('button', { name: '2', exact: true }).click();
 	await expect(total(page)).toHaveText('12');
@@ -90,7 +91,7 @@ test('pavé numérique : négatif, remplacement, égalité et doublement au Skyj
 	await page.getByRole('checkbox', { name: /A terminé la manche/ }).check();
 	await suivant(page).click();
 	await page.getByLabel('Points de la manche, de Bob').pressSequentially('12');
-	await expect(page.locator('.ratelier li').first()).toContainText('24');
+	await expect(page.locator('.rack li').first()).toContainText('24');
 	/* Entrée passe au tour suivant. */
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('group', { name: 'Manche' }).locator('[aria-current]')).toContainText('Manche 2');
@@ -108,10 +109,10 @@ test('ajouter et retirer un joueur en cours de partie', async ({ page }) => {
 	await d.getByLabel('Note').fill('Chez Bob');
 	await page.keyboard.press('Escape');
 	await expect(page.getByRole('button', { name: 'Options' })).toBeFocused();
-	await expect(page.locator('.ratelier li')).toHaveCount(2);
-	await expect(page.locator('.ratelier')).toContainText('Cléo');
+	await expect(page.locator('.rack li')).toHaveCount(2);
+	await expect(page.locator('.rack')).toContainText('Cléo');
 	for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Annuler', exact: true }).click();
-	await expect(page.locator('.ratelier')).toContainText('Ana');
+	await expect(page.locator('.rack')).toContainText('Ana');
 });
 
 test('reprendre après fermeture, puis sans réseau', async ({ page, context }) => {
@@ -139,9 +140,9 @@ test('reprendre après fermeture, puis sans réseau', async ({ page, context }) 
 
 test('historique, statistiques et suppression', async ({ page }) => {
 	await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
-	await page.locator('.pave').getByRole('button', { name: '9', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '9', exact: true }).click();
 	await suivant(page).click();
-	await page.locator('.pave').getByRole('button', { name: '9', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '9', exact: true }).click();
 	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 	await page.goto('statistiques/');
 	await expect(page.getByRole('row', { name: /Ana/ })).toContainText('50');
@@ -168,7 +169,7 @@ test('créer une feuille, y jouer et la modifier sans toucher aux parties', asyn
 	await page.getByLabel('Saisie de Capot').selectOption('bonus');
 	await page.getByLabel('Points du bonus, Capot').fill('100');
 	await page.getByRole('button', { name: 'Ajouter un point à Plis à Exemple' }).click();
-	await expect(page.locator('[data-essai]')).toHaveText('3');
+	await expect(page.locator('[data-trial]')).toHaveText('3');
 	await sansDebordement(page);
 	await page.getByRole('button', { name: 'Enregistrer la feuille' }).click();
 	await page.getByRole('link', { name: 'Jouer à Mon jeu <b>' }).click();
@@ -222,7 +223,7 @@ test('imprimer une feuille vierge et une partie', async ({ page }) => {
 	await page.goto('imprimer/?jeu=skyjo');
 	await page.getByLabel('Papier').selectOption('A4');
 	await page.getByLabel('Joueurs').selectOption('8');
-	await expect(page.locator('.feuille thead th')).toHaveCount(9);
+	await expect(page.locator('.sheet thead th')).toHaveCount(9);
 	await expect(page.getByLabel('Orientation')).toHaveValue('landscape');
 	await page.getByLabel('Orientation').selectOption('portrait');
 	await page.getByLabel('Papier').selectOption('A5');
@@ -235,10 +236,10 @@ test('imprimer une feuille vierge et une partie', async ({ page }) => {
 	expect(pdf.toString('latin1')).toMatch(/MediaBox \[0 0 4(19|20)[\d.]* 59[45]/);
 	await page.emulateMedia({ media: 'screen' });
 	await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
-	await page.locator('.pave').getByRole('button', { name: '7', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '7', exact: true }).click();
 	await page.getByRole('button', { name: 'Options' }).click();
 	await page.getByRole('link', { name: 'Imprimer' }).click();
-	await expect(page.locator('.feuille .total')).toContainText('7');
+	await expect(page.locator('.sheet .total')).toContainText('7');
 });
 
 test('quitter la page juste après une saisie ne perd rien', async ({ page }) => {
@@ -257,6 +258,8 @@ test('quitter la page juste après une saisie ne perd rien', async ({ page }) =>
 test.describe('sans page hors ligne', () => {
 	/* Installée à temps, elle fournirait le logo que le test bloque. */
 	test.use({ serviceWorkers: 'block' });
+	/* Files may still be on their way when a test ends. */
+	test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
 
 	test('le logo du jeu porte son nom, et le nom s\'écrit si le logo manque', async ({ page }) => {
 		test.skip(!pack, "Le pack d'images n'est pas installé.");
@@ -275,7 +278,7 @@ test('le nom d\'un joueur choisi se lit sur le fond de sa case', async ({ page }
 	await page.getByLabel('Ajouter un joueur').fill('Zoé');
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('checkbox', { name: 'Zoé' })).toBeChecked();
-	const nom = page.locator('.bascule .nom', { hasText: 'Zoé' });
+	const nom = page.locator('.toggle .name', { hasText: 'Zoé' });
 	await expect(nom).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
@@ -283,12 +286,12 @@ test('une couverture absente laisse place à la vignette', async ({ page }) => {
 	test.skip(!pack, "Le pack d'images n'est pas installé.");
 	await page.route(/-couverture\.[^/]*webp$/, (r) => r.abort());
 	await page.goto('');
-	await expect(page.locator('.jeux img').first()).toHaveAttribute('src', /-vignette\./);
+	await expect(page.locator('.games img').first()).toHaveAttribute('src', /-vignette\./);
 });
 
 test('imprimer une feuille à la taille de la boîte', async ({ page }) => {
 	await page.goto('imprimer/?jeu=small-world');
-	const fiches = page.locator('.fiche');
+	const fiches = page.locator('.box-sheet');
 	await expect(fiches).toHaveCount(4);
 	await expect(page.getByRole('status').filter({ hasText: 'par page A4' })).toBeVisible();
 	await sansDebordement(page);
@@ -311,7 +314,7 @@ test('les manches à venir ont leur onglet, avec leur règle', async ({ page }) 
 	await expect(manches.locator('[aria-current]')).toContainText('Zone × 4');
 	/* 2 cartes de zone, à 4 points chacune dans la troisième manche. */
 	await page.getByRole('button', { name: 'Ajouter une carte de zone à Zoé' }).click();
-	await expect(page.locator('[data-manche]')).toHaveText('8 points');
+	await expect(page.locator('[data-round]')).toHaveText('8 points');
 	await expect(total(page)).toHaveText('8');
 	await sansDebordement(page);
 });
@@ -323,7 +326,7 @@ test('un compteur se règle avec − et +, ou au clavier', async ({ page }) => {
 	await spirales.click();
 	/* Le clavier numérique du téléphone, pas le pavé du site. */
 	await expect(spirales).toHaveAttribute('inputmode', 'numeric');
-	await expect(page.locator('.pave')).toHaveCount(0);
+	await expect(page.locator('.keypad')).toHaveCount(0);
 	await page.keyboard.type('12');
 	await expect(total(page)).toHaveText('12');
 	await page.getByRole('button', { name: 'Ajouter une spirale à Zoé' }).click();
@@ -357,20 +360,20 @@ test('toucher un nombre en bas de l\'écran amène le pavé au-dessus de la barr
 	await page.setViewportSize({ width: 390, height: 700 });
 	await demarrer(page, '7-wonders', ['Ana', 'Bob', 'Cléo']);
 	const place = (s: string) => page.locator(s).evaluate((e) => { const { top, bottom } = e.getBoundingClientRect(); return { top, bottom }; });
-	const barre = (await place('.barre')).top;
+	const barre = (await place('.bar')).top;
 	/* Le dernier nombre visible. Un vrai toucher : click() ferait défiler la page avant d'appuyer. */
-	const milieux = await page.locator('.nombre').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2, bas: r.bottom })));
+	const milieux = await page.locator('.number').evaluateAll((l) => l.map((e) => e.getBoundingClientRect()).map((r) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2, bas: r.bottom })));
 	const bas = milieux.filter((m) => m.bas < barre).at(-1)!;
 	expect(barre - bas.bas).toBeLessThan(200);
 	await page.mouse.click(bas.x, bas.y);
-	await expect.poll(async () => (await place('.pave')).bottom - (await place('.barre')).top).toBeLessThanOrEqual(0);
-	expect((await place('.nombre.active')).top).toBeGreaterThanOrEqual((await place('.ardoise')).bottom);
-	await page.locator('.pave').getByRole('button', { name: '7', exact: true }).click();
-	await expect(page.locator('.nombre.active')).toHaveValue('7');
+	await expect.poll(async () => (await place('.keypad')).bottom - (await place('.bar')).top).toBeLessThanOrEqual(0);
+	expect((await place('.number.active')).top).toBeGreaterThanOrEqual((await place('.slate')).bottom);
+	await page.locator('.keypad').getByRole('button', { name: '7', exact: true }).click();
+	await expect(page.locator('.number.active')).toHaveValue('7');
 });
 
 test.describe("installer sur l'écran d'accueil", () => {
-	const carte = (page: Page) => page.locator('.installer');
+	const carte = (page: Page) => page.locator('.install');
 	const ouvrir = async (browser: Browser, baseURL: string | undefined, userAgent: string) => {
 		const page = await (await browser.newContext({ baseURL, userAgent, viewport: { width: 360, height: 740 } })).newPage();
 		/* Dans les réglages, la proposition est là dès le départ. */
@@ -396,7 +399,7 @@ test.describe("installer sur l'écran d'accueil", () => {
 
 	test('Chrome ouvre sa fenêtre, et masquer dure', async ({ page }) => {
 		await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
-		await page.locator('.pave').getByRole('button', { name: '9', exact: true }).click();
+		await page.locator('.keypad').getByRole('button', { name: '9', exact: true }).click();
 		await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 		await page.getByRole('button', { name: 'Voir le résultat quand même' }).click();
 		await expect(page.locator('#titre-partie')).toContainText('résultat');
@@ -435,4 +438,75 @@ test('un nom ajouté avant que la page soit prête ne perd ni le nom, ni le jeu'
 	await page.getByRole('button', { name: 'Ajouter', exact: true }).click();
 	await expect(page.getByRole('checkbox', { name: 'Ana', exact: true })).toBeChecked();
 	await expect(page).toHaveURL(/jeu=yahtzee/);
+});
+
+test.describe('look of a game', () => {
+	/* The service worker would answer from its cache. */
+	test.use({ serviceWorkers: 'block' });
+	/* Files may still be on their way when a test ends. */
+	test.afterEach(({ page }) => page.unrouteAll({ behavior: 'ignoreErrors' }));
+	/** Holds back the file of a game, recognised by a sentence of its look. */
+	async function holdGame(page: Page, sentence: string, then: 'late' | 'never') {
+		const held = { asked: false };
+		await page.route('**/_app/immutable/chunks/*.js', async (route) => {
+			const r = await route.fetch();
+			if (!(await r.text()).includes(sentence)) return route.fulfill({ response: r });
+			held.asked = true;
+			if (then === 'never') return route.abort();
+			await new Promise((ok) => setTimeout(ok, 4000));
+			return route.fulfill({ response: r }).catch(() => {});
+		});
+		return held;
+	}
+	test('a match opens without its look, which comes later', async ({ page }) => {
+		await demarrer(page, 'pixies', ['Zoé', 'Max']);
+		await expect(page.getByText('Touchez chaque chiffre validé')).toBeVisible();
+		await holdGame(page, 'À vous de compter', 'late');
+		await page.reload();
+		await page.getByRole('checkbox', { name: '5', exact: true }).click();
+		await expect(total(page)).toHaveText('5');
+		await expect(page.getByText('Touchez chaque chiffre validé')).toBeHidden();
+		await expect(page.getByText('Touchez chaque chiffre validé')).toBeVisible();
+		await expect(total(page)).toHaveText('5');
+	});
+	test('a match opens without a network for its look', async ({ page }) => {
+		await demarrer(page, 'pixies', ['Zoé', 'Max']);
+		await holdGame(page, 'À vous de compter', 'never');
+		await page.reload();
+		await page.getByRole('checkbox', { name: '5', exact: true }).click();
+		await expect(total(page)).toHaveText('5');
+	});
+	test('undoing while the look is on its way leaves no ghost in the history', async ({ page }) => {
+		await demarrer(page, 'pixies', ['Zoé', 'Max']);
+		await holdGame(page, 'À vous de compter', 'late');
+		await page.reload();
+		await page.getByRole('checkbox', { name: '5', exact: true }).click();
+		await expect(total(page)).toHaveText('5');
+		/* Long enough to be stored and read again, shorter than the wait for the look. */
+		await page.waitForTimeout(600);
+		await page.getByRole('button', { name: 'Annuler' }).click();
+		await page.getByRole('checkbox', { name: '7', exact: true }).click();
+		await expect(total(page)).toHaveText('7');
+		await expect(page.getByText('Touchez chaque chiffre validé')).toBeVisible();
+		await page.getByRole('button', { name: 'Annuler' }).click();
+		await expect(total(page)).toHaveText('vide');
+		await expect(page.getByRole('button', { name: 'Annuler' })).toBeDisabled();
+	});
+	test('a slow sheet to print does not replace the one chosen since', async ({ page }) => {
+		const pixies = await holdGame(page, 'À vous de compter', 'late');
+		const late = page.waitForResponse(async (r) => r.url().endsWith('.js') && (await r.text().catch(() => '')).includes('À vous de compter'));
+		await page.goto('imprimer/?jeu=pixies');
+		await expect.poll(() => pixies.asked).toBe(true);
+		await page.getByLabel('Jeu', { exact: true }).selectOption('skyjo');
+		await expect(page).toHaveTitle(/Imprimer Skyjo/);
+		await late;
+		await page.waitForTimeout(500);
+		await expect(page).toHaveTitle(/Imprimer Skyjo/);
+	});
+});
+
+test('a game is one file to download', async () => {
+	const files = (await readdir('build/_app/immutable', { recursive: true })).filter((f) => f.endsWith('.js'));
+	/* One per game, and about 75 for the code. */
+	expect(files.length).toBeLessThan(catalogue.length + 120);
 });

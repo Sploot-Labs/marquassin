@@ -57,11 +57,13 @@ Anthropic, GitHub et Brevo sont facultatifs et éteints par défaut. Rien ne par
 
 ## Les feuilles de jeu
 
-Un jeu est un fichier JSON dans `src/lib/jeux`, jamais du code. Il décrit les champs à saisir, des calculs intermédiaires et le score, sous forme d'arbres d'opérations pris dans une liste fermée. Rien n'est évalué comme du code. Par exemple, le score de Pixies :
+Un jeu est un dossier de fichiers JSON dans `src/lib/domains/games/catalog`, jamais du code. `sheet.json` décrit les champs à saisir, des calculs intermédiaires et le score, sous forme d'arbres d'opérations pris dans une liste fermée. Rien n'est évalué comme du code. Par exemple, le score de Pixies :
 
 ```json
 "score": { "somme": ["cartes", "spirales", { "oppose": "croix" }, "points-zone"] }
 ```
+
+Les autres fichiers du dossier l'habillent et l'éprouvent : l'écran, l'emblème, la boîte, les parties d'exemple. `npm run games` vérifie tout et écrit dans `src/lib/generated` le catalogue, les couleurs, les emblèmes et un module par jeu. Le site télécharge ce module à l'ouverture du jeu. Une partie s'affiche même si l'habillage tarde ou manque.
 
 Les types complets sont dans `src/lib/domains/games/model/sheet.ts`, la validation dans `sheet-schema.ts`, à côté.
 

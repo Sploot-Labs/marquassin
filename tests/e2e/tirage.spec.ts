@@ -28,7 +28,7 @@ async function preparer(page: Page, jeu: string, noms: string[]) {
 		await expect(page.getByRole('checkbox', { name: nom, exact: true })).toBeChecked();
 	}
 }
-const ordre = (page: Page) => page.locator('.ordre li .place > span:last-child').allTextContents();
+const ordre = (page: Page) => page.locator('.order li .place > span:last-child').allTextContents();
 async function axe(page: Page) {
 	/* Une carte en plein fondu fausserait le contraste. */
 	await page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).map((a) => a.finished)));
@@ -211,7 +211,7 @@ test('les deux tirages marchent sans réseau, et sans animation', async ({ page,
 	await page.evaluate(async () => void (await navigator.serviceWorker.ready));
 	await page.reload();
 	await context.setOffline(true);
-	for (const nom of ['Zoé', 'Max']) await page.locator('.tuile', { hasText: nom }).click();
+	for (const nom of ['Zoé', 'Max']) await page.locator('.tile', { hasText: nom }).click();
 	await page.getByRole('button', { name: 'Qui commence ?' }).click();
 	/* Le résultat vient tout de suite. */
 	await expect(page.getByRole('heading', { name: / commence !$/ })).toBeVisible({ timeout: 3000 });
@@ -224,7 +224,7 @@ test('une partie relancée propose « Qui commence ? » sous la main', async ({ 
 	const noms = ['Zoé', 'Max', 'Lou'];
 	await demarrer(page, 'skyjo', noms);
 	const bouton = page.getByRole('button', { name: 'Qui commence ?' });
-	const pave = page.locator('.pave');
+	const pave = page.locator('.keypad');
 	await pave.getByRole('button', { name: '8', exact: true }).click();
 	/* Dès la première action, « Annuler » reprend sa place. */
 	await expect(bouton).toHaveCount(0);
@@ -250,10 +250,10 @@ test('une partie relancée propose « Qui commence ? » sous la main', async ({ 
 	await expect(page.locator('#joueur-actif')).toBeFocused();
 	const i = noms.indexOf(gagnant);
 	const attendu = [...noms.slice(i), ...noms.slice(0, i)];
-	await expect(page.locator('.ratelier .petit-nom')).toHaveText(attendu);
+	await expect(page.locator('.rack .small-name')).toHaveText(attendu);
 	await expect(bouton).toHaveCount(0);
 	await page.reload();
-	await expect(page.locator('.ratelier .petit-nom')).toHaveText(attendu);
+	await expect(page.locator('.rack .small-name')).toHaveText(attendu);
 	await suivant(page).click();
 	await expect(page.locator('#joueur-actif')).toContainText(attendu[1]!);
 });
@@ -267,5 +267,5 @@ test('dans la feuille, les équipes courent ensemble', async ({ page }) => {
 	expect(['Ana et Cléo', 'Bob et Dan']).toContain(gagnant);
 	await page.getByRole('button', { name: 'Garder cet ordre' }).click();
 	await expect(page.locator('#joueur-actif')).toContainText(gagnant);
-	await expect(page.locator('.ratelier .petit-nom').first()).toHaveText(gagnant);
+	await expect(page.locator('.rack .small-name').first()).toHaveText(gagnant);
 });

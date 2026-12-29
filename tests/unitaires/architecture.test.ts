@@ -9,7 +9,7 @@ const under = (folder: string) => new RegExp(`^src/lib/${folder}/`);
 const MODELS = ['shared/model', ...['games', 'players', 'draw', 'match', 'stats', 'print'].map((d) => `domains/${d}/model`)];
 const MODEL = /^src\/lib\/(shared|domains\/\w+)\/model\//;
 /** Game data, and the catalogue made from it. */
-const DATA = /^src\/lib\/([\w/]+\.json|jeux\/catalogue\.ts)$/;
+const DATA = /^src\/lib\/(domains\/games\/[\w/*-]+\.json|generated\/catalogue\.ts)$/;
 
 const RULES: { from: RegExp; allow: RegExp[] }[] = [
 	/* Models are pure functions, shared with the server. Each one only knows those before it. */
@@ -100,7 +100,9 @@ it.each([
 });
 it.each(readdirSync(join(root, 'src/lib/domains')))('the site domain %s has rules for each of its folders', (domain) => {
 	const folder = `src/lib/domains/${domain}`;
-	expect(['model', 'services', 'components']).toEqual(expect.arrayContaining(readdirSync(join(root, folder))));
+	/* `catalog` and the themes are data: readGames refuses anything else there. */
+	const folders = readdirSync(join(root, folder)).filter((x) => x !== 'catalog' && !x.endsWith('.json'));
+	expect(['model', 'services', 'components']).toEqual(expect.arrayContaining(folders));
 	expect(violations(`${folder}/model/x.ts`, `import '../services/x.ts';`)).not.toEqual([]);
 	expect(violations(`${folder}/services/x.ts`, `import '../components/X.svelte';`)).not.toEqual([]);
 });

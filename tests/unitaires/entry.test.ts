@@ -17,10 +17,10 @@ describe('tiles', () => {
 	const l = [field('a', 'nombre'), field('b', 'nombre'), field('c', 'nombre'), field('d', 'case'), field('e', 'nombre')];
 	const kinds = (columns: number) => l.map((_, i) => tileKind(l, i, columns));
 	it('puts numbers that follow each other side by side, the odd one takes the row', () =>
-		expect(kinds(2)).toEqual(['simple', 'simple', 'seule', false, false]));
+		expect(kinds(2)).toEqual(['simple', 'simple', 'alone', false, false]));
 	it('counts the columns from the first number, not from the first field', () => {
 		const after = [field('a', 'case'), field('b', 'nombre'), field('c', 'nombre'), field('d', 'nombre')];
-		expect(after.map((_, i) => tileKind(after, i, 2))).toEqual([false, 'simple', 'simple', 'seule']);
+		expect(after.map((_, i) => tileKind(after, i, 2))).toEqual([false, 'simple', 'simple', 'alone']);
 	});
 	it('fills three columns', () => expect(kinds(3)).toEqual(['simple', 'simple', 'simple', false, false]));
 	it('has no tile in one column', () => expect(kinds(1)).toEqual([false, false, false, false, false]));

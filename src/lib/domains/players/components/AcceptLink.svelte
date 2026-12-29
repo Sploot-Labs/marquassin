@@ -108,8 +108,8 @@
 
 {#if invitation}
 	{const i = $derived(invitation)}
-	<form class="pile" onsubmit={accept}>
-		<div class="tete">
+	<form class="stack" onsubmit={accept}>
+		<div class="head">
 			<div class="duo">
 				{#if i.cible === null}
 					{#each i.joueurs as j (j.id)}<Token {...j} large />{/each}
@@ -123,12 +123,12 @@
 					{#if i.cible !== null}Vous êtes <strong>{i.cible}</strong>.{/if}
 					{#if followed.length}{' '}Vous suivrez <strong>{joinNames(followed)}</strong> ensemble.{/if}
 				</p>
-				{#if added.length}<p class="discret">{added.length > 1 ? 'Nouveaux dans votre liste' : 'Nouveau dans votre liste'} : {joinNames(added)}.</p>{/if}
+				{#if added.length}<p class="quiet">{added.length > 1 ? 'Nouveaux dans votre liste' : 'Nouveau dans votre liste'} : {joinNames(added)}.</p>{/if}
 			{/if}
 		</div>
 		{#if adjusting}
 			{#each lines as l (l.key)}
-				<div class="champ">
+				<div class="field">
 					<label for="{id}-{l.key}">{l.text}</label>
 					<select id="{id}-{l.key}" bind:value={choice[l.key]}>
 						<option value={NEW}>{l.name}, à ajouter à ma liste</option>
@@ -138,26 +138,26 @@
 				</div>
 			{/each}
 		{/if}
-		{#if error}<p class="erreur" role="alert">{error}</p>{/if}
-		<button class="btn principal" type="submit" aria-disabled={busy}>{busy ? 'Un instant' : "C'est bon"}</button>
-		<div class="rang suite">
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
+		<button class="btn primary" type="submit" aria-disabled={busy}>{busy ? 'Un instant' : "C'est bon"}</button>
+		<div class="line next-part">
 			{#if !adjusting}<button class="btn" type="button" onclick={() => (adjusting = true)}>Ce n'est pas ça, corriger</button>{/if}
 			<button class="btn" type="button" onclick={dismiss}>Ignorer</button>
 		</div>
 		{#if i.cible !== null}
-			<p class="discret">Chacun retrouvera les parties où il a joué, et verra les statistiques de l'autre, même pour les parties jouées sans lui. Les autres joueurs n'y sont jamais nommés.</p>
-			{#if i.aussi.length}<p class="discret">Vous serez aussi relié à {joinNames(i.aussi)}, qui {i.aussi.length > 1 ? 'suivent' : 'suit'} déjà vos parties.</p>{/if}
-		{:else}<p class="discret">Vous compterez ses parties ensemble. Il ou elle n'a pas besoin de compte.</p>{/if}
+			<p class="quiet">Chacun retrouvera les parties où il a joué, et verra les statistiques de l'autre, même pour les parties jouées sans lui. Les autres joueurs n'y sont jamais nommés.</p>
+			{#if i.aussi.length}<p class="quiet">Vous serez aussi relié à {joinNames(i.aussi)}, qui {i.aussi.length > 1 ? 'suivent' : 'suit'} déjà vos parties.</p>{/if}
+		{:else}<p class="quiet">Vous compterez ses parties ensemble. Il ou elle n'a pas besoin de compte.</p>{/if}
 	</form>
 {:else if error}
-	<p class="erreur" role="alert">{error}</p>
+	<p class="error" role="alert">{error}</p>
 	<div><button class="btn" type="button" onclick={onDone}>Voir mes joueurs</button></div>
 {:else}
 	<p>Lecture de l'invitation…</p>
 {/if}
 
 <style>
-	.tete {
+	.head {
 		display: grid;
 		justify-items: center;
 		gap: 0.5rem;
@@ -166,14 +166,14 @@
 	.duo {
 		display: flex;
 	}
-	.duo :global(.jeton) {
+	.duo :global(.token) {
 		font-size: 2.75rem;
 	}
-	.duo :global(.jeton + .jeton) {
+	.duo :global(.token + .token) {
 		margin-left: -0.35em;
-		box-shadow: 0 0 0 4px var(--papier);
+		box-shadow: 0 0 0 4px var(--paper);
 	}
-	.suite {
+	.next-part {
 		justify-content: center;
 	}
 </style>

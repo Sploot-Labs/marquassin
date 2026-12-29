@@ -1,5 +1,5 @@
 /** Claude reads the photo of a table. The only part that knows Anthropic. */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import Anthropic from '@anthropic-ai/sdk';
 import { fieldsOf } from '../../../src/lib/domains/games/model/fields.ts';
@@ -24,17 +24,19 @@ export class ReadingFailure extends Error {
 	}
 }
 
-const data = join(import.meta.dirname, '../../../src/lib');
+const catalog = join(import.meta.dirname, '../../../src/lib/domains/games/catalog');
 export function loadPhotoGames(): Map<string, PhotoGame> {
-	const read = (folder: string, f: string): unknown => JSON.parse(readFileSync(join(data, folder, f), 'utf8'));
+	const read = (id: string, f: string): unknown => JSON.parse(readFileSync(join(catalog, id, f), 'utf8'));
 	return new Map(
-		readdirSync(join(data, 'photos')).map((f) => {
-			const feuille = parseSheet(read('jeux', f));
-			if (!feuille.ok) throw new Error(`${f} : ${feuille.message}`);
-			const fiche = parsePhotoSheet(read('photos', f), feuille.value);
-			if (!fiche.ok) throw new Error(`photos/${f} : ${fiche.message}`);
-			return [feuille.value.id, { feuille: feuille.value, fiche: fiche.value }];
-		})
+		readdirSync(catalog)
+			.filter((id) => existsSync(join(catalog, id, 'photo.json')))
+			.map((id) => {
+				const feuille = parseSheet(read(id, 'sheet.json'));
+				if (!feuille.ok) throw new Error(`${id} : ${feuille.message}`);
+				const fiche = parsePhotoSheet(read(id, 'photo.json'), feuille.value);
+				if (!fiche.ok) throw new Error(`${id}, photo.json : ${fiche.message}`);
+				return [id, { feuille: feuille.value, fiche: fiche.value }];
+			})
 	);
 }
 

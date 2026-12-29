@@ -38,18 +38,18 @@
 </script>
 
 <svelte:head><title>Historique, Marquassin</title></svelte:head>
-<div class="pile">
+<div class="stack">
 	<h1>Historique</h1>
 	{#if matches?.length}
-		<div class="rang filtres">
-			<div class="champ dedans">
+		<div class="line filters">
+			<div class="field inside">
 				<label for="jeu">Jeu</label>
 				<select id="jeu" bind:value={game}>
 					<option value="">Tous</option>
 					{#each games as [id, name] (id)}<option value={id}>{name}</option>{/each}
 				</select>
 			</div>
-			<div class="champ dedans">
+			<div class="field inside">
 				<label for="joueur">Joueur</label>
 				<select id="joueur" bind:value={player}>
 					<option value="">Tous</option>
@@ -58,14 +58,14 @@
 			</div>
 		</div>
 		<p role="status">{visible.length} partie{visible.length > 1 ? 's' : ''}</p>
-		<ul class="liste">
+		<ul class="list">
 			{#each visible.slice(0, limit) as p (p.id)}
 				<li>
-					<a class="papier" href={resolve(`/partie?id=${p.id}`)}>
-						<span class="vignette" data-ambiance={themeOf(p.feuille)} data-jeu={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
+					<a class="paper" href={resolve(`/partie?id=${p.id}`)}>
+						<span class="thumbnail" data-mood={themeOf(p.feuille)} data-game={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
 						<strong>{p.feuille.nom}</strong>
 						<span>{p.statut === 'terminee' ? resultSentence(p) : 'En cours, à reprendre.'}</span>
-						<span class="discret">
+						<span class="quiet">
 							{formatDate(p.creeLe)}, {joinNames(p.participants.map((x) => x.nom))}{#if app.account}. {shareName(p.partage)}{/if}
 						</span>
 					</a>
@@ -77,23 +77,23 @@
 		{/if}
 	{:else if matches}
 		<p>Aucune partie pour l'instant. Vos scores apparaîtront ici dès la première case remplie.</p>
-		<div><a class="btn principal" href={resolve('/')}>Choisir un jeu</a></div>
+		<div><a class="btn primary" href={resolve('/')}>Choisir un jeu</a></div>
 	{:else}
 		<p>Lecture des parties…</p>
 	{/if}
 </div>
 
 <style>
-	.filtres .champ {
+	.filters .field {
 		flex: 1 1 9rem;
 		max-width: 18rem;
 	}
-	.liste {
+	.list {
 		display: grid;
 		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
 	}
-	a.papier {
+	a.paper {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: 1rem;
@@ -103,18 +103,18 @@
 		line-height: 1.35;
 		text-decoration: none;
 	}
-	.vignette {
+	.thumbnail {
 		grid-row: 1 / span 3;
 		width: 5rem;
 		height: 5rem;
 	}
-	a.papier > :not(.vignette) {
+	a.paper > :not(.thumbnail) {
 		grid-column: 2;
 	}
-	a.papier strong {
+	a.paper strong {
 		font-size: 1.1rem;
 	}
-	a.papier .discret {
+	a.paper .quiet {
 		font-size: 0.9rem;
 	}
 	a:hover strong {

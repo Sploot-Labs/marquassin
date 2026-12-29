@@ -7,14 +7,14 @@
 		if (t === 'clair' || t === 'sombre') h.dataset.theme = t;
 		/* Une partie rechargée retrouve ses couleurs sans clignoter. */
 		if (/\/partie\/?$/.test(location.pathname)) {
-			h.dataset.ambiance = localStorage.getItem('ambiance') || 'table';
+			h.dataset.mood = localStorage.getItem('ambiance') || 'table';
 			var j = localStorage.getItem('jeu');
-			if (j) h.dataset.jeu = j;
+			if (j) h.dataset.game = j;
 		}
 		/* Une feuille libre n'a pas de vidéo de règles : aucune place à garder. */
 		if (/\/nouvelle\/?$/.test(location.pathname) && /^(feuille-libre|$)/.test(new URLSearchParams(location.search).get('jeu') || ''))
-			h.dataset.sansVideo = '';
-		h.dataset.accueil = localStorage.getItem('accueil') || '';
+			h.dataset.noVideo = '';
+		h.dataset.home = localStorage.getItem('accueil') || '';
 	} catch (e) {
 		/* Stockage bloqué : le thème du système s'applique. */
 	}
@@ -32,9 +32,9 @@
 		: /Chrome\//.test(u) ? 'chrome'
 		: /Macintosh.*Safari\//.test(u) ? 'safari-mac' : '';
 	if (!mode || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
-	h.dataset.installer = mode;
+	h.dataset.install = mode;
 	try {
-		if (localStorage.getItem('installer') === 'non') h.dataset.installerMasque = '';
+		if (localStorage.getItem('installer') === 'non') h.dataset.installHidden = '';
 	} catch (e) {
 		/* Stockage bloqué : la proposition reste. */
 	}
@@ -44,7 +44,7 @@
 		self.invitation = e;
 	});
 	addEventListener('appinstalled', function () {
-		delete h.dataset.installer;
+		delete h.dataset.install;
 	});
 })();
 
@@ -56,14 +56,14 @@
 	try {
 		var dossier = new URL('visuels/', document.currentScript.src).href;
 		var css = jeux.map(function (id) {
-			var s = "[data-jeu='" + id + "']";
+			var s = "[data-game='" + id + "']";
 			var image = "url('" + dossier + id + "-fond.webp')";
-			/* 74% et 0.1 : outils/ambiances.ts calcule les contrastes avec ces valeurs. */
+			/* 74% et 0.1 : scripts/themes.ts calcule les contrastes avec ces valeurs. */
 			return (
 				s + s + s + '{--image:' + image +
-				';--fond-ardoise:linear-gradient(color-mix(in srgb,var(--ardoise) 74%,transparent) 0 0),' + image + ' 50% 35%/cover' +
-				';--masque:none;--motif-page:none;--fond-page:' + image + ' 50% 30%/cover' +
-				';--masque-page:linear-gradient(to top,#000 35%,transparent);--opacite-page:0.1;--haut-page:70vh}'
+				';--slate-background:linear-gradient(color-mix(in srgb,var(--slate) 74%,transparent) 0 0),' + image + ' 50% 35%/cover' +
+				';--mask:none;--page-pattern:none;--page-background:' + image + ' 50% 30%/cover' +
+				';--page-mask:linear-gradient(to top,#000 35%,transparent);--page-opacity:0.1;--page-height:70vh}'
 			);
 		});
 		var feuille = new CSSStyleSheet();
@@ -76,8 +76,8 @@
 		var jeu = new URLSearchParams(location.search).get('jeu');
 		if (jeu && self.visuels[jeu] && self.visuels[jeu].logo) charger(jeu, 'logo');
 		document.addEventListener('DOMContentLoaded', function () {
-			var boites = document.querySelectorAll('[data-couverture]');
-			for (var i = 0; i < boites.length && i < 4; i++) charger(boites[i].dataset.couverture, 'couverture');
+			var boites = document.querySelectorAll('[data-cover]');
+			for (var i = 0; i < boites.length && i < 4; i++) charger(boites[i].dataset.cover, 'couverture');
 		});
 	} catch (e) {
 		/* Navigateur ancien : le jeu garde les couleurs de son ambiance. */

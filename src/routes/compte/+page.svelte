@@ -156,32 +156,32 @@
 </script>
 
 <svelte:head><title>Compte, Marquassin</title></svelte:head>
-<div class="pile large">
+<div class="stack wide">
 	<h1>{!app.account ? 'Compte' : sync.status === 'deconnecte' ? `Reconnectez-vous, ${app.account.nom}` : app.account.nom}</h1>
 
 	{#if app.offline}
-		<div class="reseau"><Boar pose="endormie" /><p>Pas de réseau. Vos parties continuent de s'enregistrer sur cet appareil.</p></div>
+		<div class="network"><Boar pose="endormie" /><p>Pas de réseau. Vos parties continuent de s'enregistrer sur cet appareil.</p></div>
 	{/if}
 
 	{#if recoveryCode}
-		<section class="papier pile serre" aria-labelledby="code" role="alert">
+		<section class="paper stack tight" aria-labelledby="code" role="alert">
 			<h2 id="code">Notez votre code de secours</h2>
 			<p>Il ouvre votre compte si vous perdez votre appareil. Il ne sera plus affiché, et un ancien code ne marche plus.</p>
 			<p class="code">{recoveryCode}</p>
-			<div class="rang">
+			<div class="line">
 				<button class="btn" type="button" onclick={() => navigator.clipboard.writeText(recoveryCode).then(() => messages.say('Code copié.'), () => messages.say('Copie refusée. Recopiez le code à la main.'))}>Copier</button>
-				<button class="btn principal" type="button" onclick={() => { recoveryCode = ''; if (localSetting('invitation')) void goto(resolve('/relier')); }}>C'est noté</button>
+				<button class="btn primary" type="button" onclick={() => { recoveryCode = ''; if (localSetting('invitation')) void goto(resolve('/relier')); }}>C'est noté</button>
 			</div>
 		</section>
 	{/if}
-	{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 	{#if status === 'charge'}
 		<p>Lecture du compte…</p>
 	{:else if status === 'sans-serveur'}
 		<p>Vous pouvez jouer sans compte. Pour garder vos parties ailleurs, utilisez l'export dans les <a href={resolve('/reglages')}>réglages</a>.</p>
 	{:else if app.account && sync.status !== 'deconnecte'}
-		<section class="papier pile serre" aria-labelledby="sync">
+		<section class="paper stack tight" aria-labelledby="sync">
 			<h2 id="sync">Synchronisation</h2>
 			<p role="status">
 				{#if app.offline}Hors ligne. Vos parties partiront au retour du réseau.
@@ -191,64 +191,64 @@
 			</p>
 			{#if localCount}
 				<p>{localCount} élément{localCount > 1 ? 's sont' : ' est'} seulement sur cet appareil : parties, joueurs ou feuilles.</p>
-				<div><button class="btn principal" type="button" disabled={busy} onclick={addLocalData}>Tout ajouter à mon compte</button></div>
+				<div><button class="btn primary" type="button" disabled={busy} onclick={addLocalData}>Tout ajouter à mon compte</button></div>
 			{/if}
-			<div class="rang">
+			<div class="line">
 				<button class="btn" type="button" onclick={() => sync.launch()}>Synchroniser maintenant</button>
 			</div>
 		</section>
-		<section class="papier pile serre" aria-labelledby="proches">
+		<section class="paper stack tight" aria-labelledby="proches">
 			<h2 id="proches">Proches</h2>
-			{#if app.links}<p>Votre identifiant : <strong class="identifiant">{app.links.identifiant}</strong></p>{/if}
+			{#if app.links}<p>Votre identifiant : <strong class="identifier">{app.links.identifiant}</strong></p>{/if}
 			<p>{app.links?.proches.length ? `Relié à ${joinNames(app.links.proches.map((p) => p.nom))}.` : 'Invitez un proche depuis sa carte de joueur : chacun retrouve les parties jouées ensemble.'}</p>
 			<div><a class="btn" href={resolve('/joueurs')}>Mes joueurs</a></div>
 		</section>
-		<section class="papier pile serre" aria-labelledby="acces">
+		<section class="paper stack tight" aria-labelledby="acces">
 			<h2 id="acces">Accès et données</h2>
 			<Access {byEmail} {version} {busy} onNewKey={newKey} onNewCode={newCode} />
-			<div class="rang">
+			<div class="line">
 				<button class="btn" type="button" disabled={busy} onclick={exportAccount}>Exporter mon compte</button>
 				<button class="btn" type="button" onclick={() => (leaving = true)}>Se déconnecter</button>
 				<button class="btn" type="button" onclick={() => (everywhere = true)}>Déconnecter tous mes appareils</button>
 				<button class="btn danger" type="button" onclick={() => (erasing = true)}>Supprimer le compte</button>
 			</div>
 			{#if photos}
-				<p>Identifiant du compte, à donner à la personne qui gère ce site pour lire des photos : <span class="identifiant">{app.account.id}</span></p>
+				<p>Identifiant du compte, à donner à la personne qui gère ce site pour lire des photos : <span class="identifier">{app.account.id}</span></p>
 				<div><button class="btn" type="button" onclick={() => copyText(app.account!.id, 'Identifiant copié.', "La copie a été refusée par le navigateur. Recopiez l'identifiant à la main.")}>Copier l'identifiant</button></div>
 			{/if}
 		</section>
 	{:else}
 		{#if !app.account}<p>Le compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille.{#if !byEmail} Pas de mot de passe : votre empreinte, votre visage ou le code de votre appareil suffit.{/if}</p>{/if}
 		{#snippet existing()}
-				<div><button class="btn principal" type="button" disabled={busy} onclick={signIn}>{byEmail ? "Entrer avec une clé d'accès" : 'Se connecter'}</button></div>
+				<div><button class="btn primary" type="button" disabled={busy} onclick={signIn}>{byEmail ? "Entrer avec une clé d'accès" : 'Se connecter'}</button></div>
 				<details>
 					<summary>Utiliser un code de secours</summary>
-					<form class="pile serre" onsubmit={useRecoveryCode}>
-						<div class="champ"><label for="secours">Code de secours</label><input id="secours" bind:value={code} autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" /></div>
+					<form class="stack tight" onsubmit={useRecoveryCode}>
+						<div class="field"><label for="secours">Code de secours</label><input id="secours" bind:value={code} autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" /></div>
 						<div><button class="btn" type="submit" disabled={busy}>Ouvrir mon compte</button></div>
 					</form>
 				</details>
 		{/snippet}
 		{#snippet registration()}
-					<form class="pile serre" onsubmit={register}>
-						<div class="champ">
+					<form class="stack tight" onsubmit={register}>
+						<div class="field">
 							<label for="nom">Nom ou pseudonyme</label>
 							<input id="nom" bind:value={name} maxlength="40" autocomplete="nickname" aria-describedby="nom-aide" />
-							<p class="discret" id="nom-aide">Visible seulement par les membres de vos groupes.</p>
+							<p class="quiet" id="nom-aide">Visible seulement par les membres de vos groupes.</p>
 						</div>
-						<div><button class={['btn', { principal: !byEmail }]} type="submit" disabled={busy}>Créer mon compte{byEmail ? ' sans e-mail' : ''}</button></div>
+						<div><button class={['btn', { primary: !byEmail }]} type="submit" disabled={busy}>Créer mon compte{byEmail ? ' sans e-mail' : ''}</button></div>
 					</form>
 		{/snippet}
 		{#if byEmail}
 			<SignIn known={Boolean(app.account)} onSignIn={onSignedIn} {existing} withoutEmail={registration} />
 		{:else}
-			<div class="deux">
-				<section class="papier pile serre" aria-labelledby="connexion">
+			<div class="two">
+				<section class="paper stack tight" aria-labelledby="connexion">
 					<h2 id="connexion">J'ai un compte</h2>
 					{@render existing()}
 				</section>
 				{#if !app.account}
-					<section class="papier pile serre" aria-labelledby="inscription">
+					<section class="paper stack tight" aria-labelledby="inscription">
 						<h2 id="inscription">Créer un compte</h2>
 						{@render registration()}
 					</section>
@@ -262,37 +262,37 @@
 
 <Dialog title="Se déconnecter" bind:open={leaving}>
 	<p>Voulez-vous garder une copie de vos parties sur cet appareil ? Sur un téléphone prêté, retirez-les.</p>
-	{#if error}<p class="erreur" role="alert">{error}</p>{/if}
-	<button class="btn principal" type="button" disabled={busy} onclick={() => leave(true)}>Garder une copie ici</button>
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
+	<button class="btn primary" type="button" disabled={busy} onclick={() => leave(true)}>Garder une copie ici</button>
 	<button class="btn" type="button" disabled={busy} onclick={() => leave(false)}>Retirer de cet appareil</button>
 </Dialog>
 <Dialog title="Déconnecter tous mes appareils" bind:open={everywhere}>
 	<p>Il faudra se reconnecter sur chaque appareil, celui-ci compris. Les parties déjà présentes sur un appareil y restent.</p>
-	{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<button class="btn" type="button" onclick={() => (everywhere = false)}>Rester connecté</button>
-	<button class="btn principal" type="button" disabled={busy} onclick={signOutEverywhere}>Tout déconnecter</button>
+	<button class="btn primary" type="button" disabled={busy} onclick={signOutEverywhere}>Tout déconnecter</button>
 </Dialog>
 <Dialog title="Supprimer le compte" bind:open={erasing}>
 	<p>Le compte, ses parties et ses clés seront effacés du serveur pour toujours. Les parties partagées dans un groupe y restent, et celles que voient vos proches passent à l'un d'eux. Une copie de tout reste sur cet appareil.</p>
-	{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<button class="btn" type="button" onclick={() => (erasing = false)}>Garder mon compte</button>
 	<button class="btn danger" type="button" disabled={busy} onclick={deleteAccount}>Supprimer définitivement</button>
 </Dialog>
 
 <style>
-	.reseau {
+	.network {
 		display: flex;
 		align-items: center;
 		gap: 1rem;
 	}
-	.identifiant {
+	.identifier {
 		overflow-wrap: anywhere;
 		font-variant-numeric: tabular-nums;
 	}
-	.large {
+	.wide {
 		max-width: 56rem;
 	}
-	.deux {
+	.two {
 		display: grid;
 		gap: 1rem;
 		grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));

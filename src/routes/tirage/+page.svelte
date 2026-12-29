@@ -16,7 +16,7 @@
 	let canvas: HTMLCanvasElement;
 	let surface: HTMLElement;
 	let tracker: ReturnType<typeof trackFingers> | undefined;
-	const done = $derived(status.phase === 'premier' || status.phase === 'groupes');
+	const done = $derived(status.phase === 'first' || status.phase === 'groups');
 
 	onMount(() => {
 		touch = navigator.maxTouchPoints > 0;
@@ -48,14 +48,14 @@
 
 <svelte:head><title>Tirer au sort, Marquassin</title></svelte:head>
 
-<div class={['tirage', status.phase]}>
+<div class={['draw', status.phase]}>
 	<div class="surface" bind:this={surface}><canvas bind:this={canvas} aria-hidden="true"></canvas></div>
-	<div class="tete">
-		<a class="btn nu" href={resolve('/')} aria-label="Retour à l'accueil"><Icon name="retour" /></a>
+	<div class="head">
+		<a class="btn bare" href={resolve('/')} aria-label="Retour à l'accueil"><Icon name="retour" /></a>
 		<h1>Tirer au sort</h1>
 	</div>
-	<div class={['mot', { haut: status.atTop }]}>
-		{#if status.phase === 'repos'}<Boar pose="fete" onDark />{/if}
+	<div class={['word', { top: status.atTop }]}>
+		{#if status.phase === 'idle'}<Boar pose="fete" onDark />{/if}
 		{#if touch}
 			<p class="message" role="status">{status.message}</p>
 			{#if status.help}<p>{status.help}</p>{/if}
@@ -64,35 +64,35 @@
 			<p>Un premier joueur ou des groupes, selon le nombre de personnes. Sur un téléphone ou une tablette, on tire avec les doigts.</p>
 		{/if}
 	</div>
-	{#if status.phase === 'repos'}
-		<div class="choix">
+	{#if status.phase === 'idle'}
+		<div class="choices">
 			<fieldset class="segments">
 				<legend class="sr">Que tirer au sort ?</legend>
 				{#each [[0, 'Premier joueur'], [2, '2 groupes'], [3, '3 groupes'], [4, '4 groupes']] as const as [v, l] (v)}
-					<label class="bascule"><input type="radio" name="groupes" value={v} bind:group={groups} /><span>{l}</span></label>
+					<label class="toggle"><input type="radio" name="groupes" value={v} bind:group={groups} /><span>{l}</span></label>
 				{/each}
 			</fieldset>
-			<button class={['btn', touch ? 'nu' : 'lancer']} type="button" onclick={() => ((result = []), (withoutFingers = true))}>{touch ? 'Tirer sans les doigts' : 'Tirer au sort'}</button>
+			<button class={['btn', touch ? 'bare' : 'launch']} type="button" onclick={() => ((result = []), (withoutFingers = true))}>{touch ? 'Tirer sans les doigts' : 'Tirer au sort'}</button>
 		</div>
 	{:else if done}
-		<div class="choix"><button class="btn" type="button" onclick={() => tracker?.restart()}>Recommencer</button></div>
+		<div class="choices"><button class="btn" type="button" onclick={() => tracker?.restart()}>Recommencer</button></div>
 	{/if}
 </div>
 
 <Dialog title={groups ? `Former ${groups} groupes` : 'Tirer le premier joueur'} bind:open={withoutFingers}>
-	<div class="champ">
+	<div class="field">
 		<label for="personnes">Nombre de joueurs</label>
 		<select id="personnes" bind:value={people}>
 			{#each { length: 21 - minimum }, i}<option value={i + minimum}>{i + minimum}</option>{/each}
 		</select>
 	</div>
 	<p>Comptez les joueurs autour de la table, dans l'ordre que vous voulez.</p>
-	<div role="status" class="resultat">{#each result as r (r)}<p>{r}</p>{/each}</div>
-	<button class="btn principal" type="button" onclick={drawLots}>{result.length ? 'Tirer encore' : 'Tirer au sort'}</button>
+	<div role="status" class="result">{#each result as r (r)}<p>{r}</p>{/each}</div>
+	<button class="btn primary" type="button" onclick={drawLots}>{result.length ? 'Tirer encore' : 'Tirer au sort'}</button>
 </Dialog>
 
 <style>
-	.tirage {
+	.draw {
 		position: fixed;
 		inset: 0;
 		overflow: hidden;
@@ -102,11 +102,11 @@
 		-webkit-user-select: none;
 		-webkit-touch-callout: none;
 	}
-	.tirage :global(:focus-visible),
-	.choix .bascule input:focus-visible + span {
-		outline-color: var(--focus-ardoise);
+	.draw :global(:focus-visible),
+	.choices .toggle input:focus-visible + span {
+		outline-color: var(--slate-focus);
 	}
-	.premier {
+	.first {
 		color: #24130b;
 	}
 	.surface,
@@ -117,7 +117,7 @@
 		height: 100%;
 		touch-action: none;
 	}
-	.tete {
+	.head {
 		position: absolute;
 		inset: 0 auto auto 0;
 		display: flex;
@@ -125,21 +125,21 @@
 		gap: 0.25rem;
 		padding: calc(0.25rem + env(safe-area-inset-top)) 0.25rem;
 	}
-	.tete .btn,
-	.choix .btn.nu {
+	.head .btn,
+	.choices .btn.bare {
 		color: inherit;
 	}
 	h1 {
 		font-size: 1.25rem;
 	}
 	/* Under the fingers, only the message matters. */
-	.attente .tete,
-	.tirage.tirage:is(.attente, .premier, .groupes) h1 {
+	.waiting .head,
+	.draw.draw:is(.waiting, .first, .groups) h1 {
 		visibility: hidden;
 	}
-	.mot {
+	.word {
 		position: absolute;
-		inset: 40% var(--gouttiere) auto;
+		inset: 40% var(--gutter) auto;
 		transform: translateY(-50%);
 		display: grid;
 		justify-items: center;
@@ -147,40 +147,40 @@
 		text-align: center;
 		pointer-events: none;
 	}
-	.mot p {
+	.word p {
 		max-width: 34ch;
 	}
-	.mot .message {
-		font-family: var(--titre);
+	.word .message {
+		font-family: var(--title);
 		font-size: clamp(2rem, 9vw, 3.25rem);
 		line-height: 1.05;
 		text-wrap: balance;
 	}
-	.premier .mot {
+	.first .word {
 		top: 72%;
 	}
-	.premier .mot.haut {
+	.first .word.top {
 		top: 20%;
 	}
-	:is(.attente, .groupes) .mot,
-	.tirage:not(.repos, .premier) .mot {
+	:is(.waiting, .groups) .word,
+	.draw:not(.idle, .first) .word {
 		top: 3.25rem;
 	}
-	.tirage:not(.repos, .premier) .message {
+	.draw:not(.idle, .first) .message {
 		font-size: 1.6rem;
 	}
-	.choix {
+	.choices {
 		position: absolute;
-		inset: auto var(--gouttiere) calc(1rem + env(safe-area-inset-bottom));
+		inset: auto var(--gutter) calc(1rem + env(safe-area-inset-bottom));
 		display: grid;
 		justify-items: center;
 		gap: 0.5rem;
 		pointer-events: none;
 	}
-	.choix > * {
+	.choices > * {
 		pointer-events: auto;
 	}
-	.lancer {
+	.launch {
 		min-height: 3.75rem;
 		padding-inline: 2rem;
 		background: #f2b33d;
@@ -189,17 +189,17 @@
 	}
 	.segments {
 		justify-content: center;
-		color: var(--encre);
+		color: var(--ink);
 	}
-	.resultat {
+	.result {
 		font-size: 1.2rem;
 		font-weight: 700;
 	}
 	@media (max-height: 30rem) {
-		.repos .mot :global(svg) {
+		.idle .word :global(svg) {
 			display: none;
 		}
-		.repos .mot {
+		.idle .word {
 			top: 34%;
 		}
 	}

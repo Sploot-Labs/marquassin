@@ -37,26 +37,26 @@
 </script>
 
 {#if access && byEmail && !access.email && invite}
-	<div class="invite">
+	<div class="prompt">
 		<p>Ajoutez votre e-mail pour retrouver votre compte plus facilement.</p>
-		<div class="rang">
-			<button class="btn principal" type="button" onclick={() => (editing = true)}>Ajouter mon e-mail</button>
+		<div class="line">
+			<button class="btn primary" type="button" onclick={() => (editing = true)}>Ajouter mon e-mail</button>
 			<button class="btn" type="button" onclick={() => { invite = false; localSetting('invite-email', 'non'); }}>Plus tard</button>
 		</div>
 	</div>
 {/if}
-<ul class="moyens">
+<ul class="methods">
 	{#if byEmail || access?.email}
 		<li>
-			<span><strong>E-mail</strong> <span class="valeur">{access ? (access.email ?? 'aucun') : ''}</span></span>
+			<span><strong>E-mail</strong> <span class="value">{access ? (access.email ?? 'aucun') : ''}</span></span>
 			{#if byEmail}<button class="btn" type="button" aria-label={access?.email ? "Changer l'e-mail" : 'Ajouter un e-mail'} onclick={() => (editing = true)}>{access?.email ? 'Changer' : 'Ajouter'}</button>{/if}
 		</li>
 	{/if}
-	<li><span><strong>Clés d'accès</strong> <span class="valeur">{access?.cles ?? ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewKey}>Ajouter une clé pour cet appareil</button></li>
-	<li><span><strong>Code de secours</strong> <span class="valeur">{access ? (access.secours ? 'créé' : 'aucun') : ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewCode}>Nouveau code de secours</button></li>
+	<li><span><strong>Clés d'accès</strong> <span class="value">{access?.cles ?? ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewKey}>Ajouter une clé pour cet appareil</button></li>
+	<li><span><strong>Code de secours</strong> <span class="value">{access ? (access.secours ? 'créé' : 'aucun') : ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewCode}>Nouveau code de secours</button></li>
 </ul>
 {#if access?.email && !access.cles && !access.secours}
-	<p class="discret">Si vous perdez cette boîte e-mail, vous perdez ce compte. Une clé ou un code de secours l'évite.</p>
+	<p class="quiet">Si vous perdez cette boîte e-mail, vous perdez ce compte. Une clé ou un code de secours l'évite.</p>
 {/if}
 
 <Dialog title="Votre e-mail" bind:open={editing}>
@@ -64,10 +64,10 @@
 </Dialog>
 
 <style>
-	.moyens {
+	.methods {
 		display: grid;
 	}
-	.moyens li {
+	.methods li {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -75,14 +75,14 @@
 		gap: 0.5rem 1rem;
 		padding-block: 0.5rem;
 	}
-	.moyens li + li {
-		border-top: 1px solid var(--trait);
+	.methods li + li {
+		border-top: 1px solid var(--stroke);
 	}
-	.valeur {
+	.value {
 		margin-left: 0.5rem;
 		overflow-wrap: anywhere;
 	}
-	.invite {
+	.prompt {
 		display: grid;
 		gap: 0.75rem;
 	}

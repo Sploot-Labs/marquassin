@@ -9,7 +9,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div class="defile papier" role="region" aria-label={caption} tabindex="0">
+<div class="scroller paper" role="region" aria-label={caption} tabindex="0">
 	<table>
 		<caption>{caption}</caption>
 		<thead><tr><th scope="col">Joueur</th><th scope="col">Place</th><th scope="col">Victoires</th><th scope="col">Parties</th></tr></thead>
@@ -17,21 +17,21 @@
 			{#each lines as l (l.id)}
 				{const a = $derived(appearances?.get(l.id))}
 				<tr>
-					<th scope="row"><span class="qui">{#if a}<Token {...a} />{/if}<span>{l.nom}</span></span></th>
-					<td class="chiffres fort">{#if l.place === null}<span class="sr">sans objet</span>{:else}{l.place}{#if l.classees < MIN_MATCHES}<small>provisoire</small>{/if}{/if}</td>
-					<td class="chiffres">{l.victoires}</td>
-					<td class="chiffres">{l.parties}</td>
+					<th scope="row"><span class="who">{#if a}<Token {...a} />{/if}<span>{l.nom}</span></span></th>
+					<td class="digits strong">{#if l.place === null}<span class="sr">sans objet</span>{:else}{l.place}{#if l.classees < MIN_MATCHES}<small>provisoire</small>{/if}{/if}</td>
+					<td class="digits">{l.victoires}</td>
+					<td class="digits">{l.parties}</td>
 				</tr>
 			{/each}
 		</tbody>
 	</table>
 </div>
-<p class="discret">
+<p class="quiet">
 	La place va de 0, toujours dernier, à 100, toujours premier. Elle compare des parties de jeux et de tailles différents. Elle reste provisoire avant {MIN_MATCHES} parties.
 </p>
 
 <style>
-	.defile {
+	.scroller {
 		position: relative;
 		overflow-x: auto;
 		padding: 0.25rem 0.75rem;
@@ -49,7 +49,7 @@
 	td {
 		text-align: right;
 		padding: 0.5rem 0.4rem;
-		border-top: 1px solid var(--trait-doux);
+		border-top: 1px solid var(--stroke-soft);
 	}
 	th:first-child {
 		text-align: left;
@@ -60,12 +60,12 @@
 		border-top: 0;
 		font-size: 0.9rem;
 	}
-	.qui {
+	.who {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
 	}
-	.fort {
+	.strong {
 		font-size: 1.25rem;
 		font-weight: 800;
 	}

@@ -53,7 +53,7 @@ jobs:
       - name: Rédiger
         env:
           ANTHROPIC_API_KEY: ${{ secrets.JEUX_ANTHROPIC_API_KEY }}
-        run: node outils/demande/ecrire.ts demande.json resultat.json
+        run: node scripts/game-request/write.ts demande.json resultat.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: resultat, path: resultat.json, retention-days: 7 }
 
@@ -80,21 +80,21 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: resultat, path: recu }
       - id: ranger
-        run: node outils/demande/controler.ts recu/resultat.json
+        run: node scripts/game-request/check.ts recu/resultat.json
       - name: Contrôles du dépôt
         if: steps.ranger.outputs.statut == 'pret'
         env:
           ID: ${{ steps.ranger.outputs.id }}
         run: |
-          npm run jeux
-          node outils/verifier-jeu.ts "$ID"
+          npm run games
+          node scripts/check-game.ts "$ID"
           npm run check
           npm test
           npm run build
       - name: Préparer le patch
         if: steps.ranger.outputs.statut == 'pret'
         run: |
-          git add src tests
+          git add src
           git diff --cached --binary > jeu.patch
       - if: steps.ranger.outputs.statut == 'pret'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -144,9 +144,7 @@ jobs:
         run: |
           [[ "$ID" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
           git apply --index recu/jeu.patch
-          printf '%s\n' "A src/lib/jeux/$ID.json" "A tests/unitaires/exemples/$ID.json" \
-            'M src/ambiances.css' 'M src/lib/boites.json' 'M src/lib/emblemes.svg' 'M src/lib/jeux/catalogue.ts' \
-            'M src/lib/presentations.json' 'M src/lib/univers.json' | sort > permis
+          printf "A src/lib/domains/games/catalog/$ID/%s.json\n" box emblem examples look sheet | sort > permis
           git diff --cached --name-status --no-renames | tr '\t' ' ' | sort > touches
           diff permis touches
           [ -z "$(git diff --cached --summary | grep -E 'mode (change|120000|100755)')" ]

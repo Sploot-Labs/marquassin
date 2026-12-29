@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { fieldsOf } from '#lib/domains/games/model/fields.ts';
-	import { fieldLook, lookOf } from '#lib/domains/games/model/look.ts';
+	import { fieldLook } from '#lib/domains/games/model/look.ts';
 	import type { Field, NumberField, Value } from '#lib/domains/games/model/sheet.ts';
+	import { lookOf } from '#lib/domains/games/services/looks.svelte.ts';
 	import { newId } from '#lib/shared/model/id.ts';
 	import { sectionsOf, tileKind } from '../model/entry.ts';
 	import type { Match, Participant } from '../model/match.ts';
@@ -67,7 +68,7 @@
 	/** Near the bottom of the screen, the keypad would open behind the bar: the page scrolls just enough. */
 	function scrollToKeypad(c: Field) {
 		requestAnimationFrame(() => {
-			document.getElementById(idOf(c))?.closest('.lignes')?.querySelector('.pave')?.scrollIntoView({
+			document.getElementById(idOf(c))?.closest('.rows')?.querySelector('.keypad')?.scrollIntoView({
 				block: 'nearest',
 				behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
 			});
@@ -90,15 +91,15 @@
 </script>
 
 {#each sectionsOf(fields) as s, i (s.name + i)}
-	<section class="papier" aria-labelledby={s.name ? `${uid}-s${i}` : undefined} aria-label={s.name ? undefined : `Points ${from}`}>
+	<section class="paper" aria-labelledby={s.name ? `${uid}-s${i}` : undefined} aria-label={s.name ? undefined : `Points ${from}`}>
 		{#if s.name}<h2 id="{uid}-s{i}">{s.name}</h2>{/if}
-		<div class={['lignes', { doffice: keypadBelow }]} style:--n={columns}>
+		<div class={['rows', { docked: keypadBelow }]} style:--n={columns}>
 		{#each s.fields as c, rank (c.id)}
 			{const value = $derived(valueOf(c))}
 			{const view = $derived(fieldLook(look, c, round))}
 			{const tile = $derived(tileKind(s.fields, rank, columns))}
 			{const typing = $derived({ id: idOf(c), onFocus: () => focusField(c), onType: (n: number | null) => onEnter(c, n, mergeKey), onConfirm: () => confirmField(c) })}
-			<div class={['ligne', { 'cote-nom': c.type === 'compteur' || (c.type === 'nombre' && !tile), tuile: tile, seule: tile === 'seule', serree: tile && columns > 2, ouverte: tile && openId === c.id }]} data-teinte={view.teinte}>
+			<div class={['row', { 'beside-name': c.type === 'compteur' || (c.type === 'nombre' && !tile), tile, alone: tile === 'alone', dense: tile && columns > 2, open: tile && openId === c.id }]} data-tint={view.teinte}>
 				{#if c.type === 'cases'}
 					<CellsInput field={c} {view} {value} {from} onEnter={(v) => onEnter(c, v)} onClear={() => set(c, null)} />
 				{:else if c.type === 'compteur'}
@@ -142,17 +143,17 @@
 	section h2 {
 		padding-bottom: 0.75rem;
 	}
-	.lignes {
+	.rows {
 		display: grid;
 		grid-template-columns: repeat(var(--n), minmax(0, 1fr));
 		/* An open tile pushes its keypad below: the next one moves up beside it. */
 		grid-auto-flow: dense;
 		gap: 1rem 0.5rem;
 	}
-	.tuile {
+	.tile {
 		margin-bottom: -0.5rem;
 	}
-	.ligne {
+	.row {
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
@@ -161,45 +162,45 @@
 		min-width: 0;
 	}
 	/* The input goes below its name when a word would not fit beside it. */
-	.ligne.cote-nom {
+	.row.beside-name {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
 	}
-	.cote-nom > :global(.tete) {
+	.beside-name > :global(.head) {
 		flex: 1 1 min-content;
 	}
-	.cote-nom :global(.nom) {
+	.beside-name :global(.name) {
 		overflow-wrap: break-word;
 		hyphens: manual;
 	}
-	.cote-nom > :global(.aide) {
+	.beside-name > :global(.hint) {
 		order: 1;
 		flex: 1 0 100%;
 	}
-	.lignes > :global(.pave) {
+	.rows > :global(.keypad) {
 		grid-column: 1 / -1;
 	}
-	.ligne > :global(fieldset),
-	.ligne > :global(.coche) {
+	.row > :global(fieldset),
+	.row > :global(.check) {
 		grid-column: 1 / -1;
 	}
-	.ligne > :global(fieldset) {
+	.row > :global(fieldset) {
 		position: relative;
 	}
 	/* What the fields have in common. `:where` leaves each field free to change it. */
-	.ligne :global(:where(.tete)) {
+	.row :global(:where(.head)) {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		min-width: 0;
 	}
-	.ligne :global(:where(.tete > :nth-child(2))) {
+	.row :global(:where(.head > :nth-child(2))) {
 		flex: 1;
 		min-width: 0;
 	}
-	.ligne :global(:where(.nom)) {
-		font-family: var(--texte);
+	.row :global(:where(.name)) {
+		font-family: var(--text);
 		font-size: 1.0625rem;
 		font-weight: 700;
 		line-height: 1.25;
@@ -207,93 +208,93 @@
 		hyphens: auto;
 		hyphenate-limit-chars: 9 3 3;
 	}
-	.ligne :global(:where(.aide)) {
+	.row :global(:where(.hint)) {
 		display: block;
 		font-size: 0.9rem;
 		font-weight: 400;
 		line-height: 1.3;
-		color: var(--encre-2);
+		color: var(--ink-2);
 	}
-	.ligne > :global(:where(.dessous)) {
+	.row > :global(:where(.below)) {
 		grid-row: 2;
 		grid-column: 1 / -1;
 		max-width: none;
 	}
-	.ligne :global(.aide.erreur) {
-		color: var(--alerte);
+	.row :global(.hint.error) {
+		color: var(--warning);
 	}
 	/* Outlined keys, as in a notebook. */
 	section :global(.btn:not([aria-pressed='true'])),
-	section :global(.bascule > span),
-	section :global(.pave .btn:not([aria-pressed='true'])) {
+	section :global(.toggle > span),
+	section :global(.keypad .btn:not([aria-pressed='true'])) {
 		background: transparent;
-		border: 1.5px solid var(--trait-doux);
+		border: 1.5px solid var(--stroke-soft);
 	}
 	section :global(.btn:active),
-	section :global(.pave .btn:active) {
-		background: var(--tapis-creux);
+	section :global(.keypad .btn:active) {
+		background: var(--mat-inset);
 	}
-	.ligne :global(:where(.petit)) {
+	.row :global(:where(.small)) {
 		min-height: 2.75rem;
 		min-width: 2.75rem;
 	}
-	section :global(.btn.nu.petit) {
+	section :global(.btn.bare.small) {
 		padding-inline: 0;
 		border: 0;
 	}
 
 	/* Tiles: the number in large under its name. */
-	.tuile {
+	.tile {
 		grid-column: auto;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: space-between;
 		padding: 0.625rem;
-		border: 1.5px solid var(--trait-doux);
+		border: 1.5px solid var(--stroke-soft);
 		border-radius: var(--r2);
 	}
-	.tuile.seule {
+	.tile.alone {
 		grid-column: 1 / -1;
 	}
-	.tuile.ouverte {
-		border-color: var(--bois);
-		box-shadow: inset 0 0 0 1px var(--bois);
+	.tile.open {
+		border-color: var(--wood);
+		box-shadow: inset 0 0 0 1px var(--wood);
 	}
-	.tuile > :global(.tete) {
+	.tile > :global(.head) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 2.75rem;
 		gap: 0.375rem;
 		align-items: center;
 	}
-	.tuile :global(.nom) {
+	.tile :global(.name) {
 		font-size: 1rem;
 	}
-	.tuile :global(.aide) {
+	.tile :global(.hint) {
 		font-size: 0.8125rem;
 	}
-	.serree {
+	.dense {
 		padding: 0.5rem 0.25rem;
 		text-align: center;
 	}
-	.serree > :global(.tete) {
+	.dense > :global(.head) {
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
 	}
 
-	section :global(.bascule input:checked + span) {
-		background: var(--t, var(--choisi));
-		border-color: var(--encre);
-		color: var(--t-encre, var(--sur-choisi));
+	section :global(.toggle input:checked + span) {
+		background: var(--t, var(--chosen));
+		border-color: var(--ink);
+		color: var(--t-ink, var(--on-chosen));
 	}
 	/* Points, cell and keypad together on the screen of a small phone. */
 	@media (max-height: 48rem) and (max-width: 63.99rem) {
-		.doffice {
+		.docked {
 			row-gap: 0.5rem;
-			--touche: 2.9rem;
+			--key-size: 2.9rem;
 		}
-		.doffice :global(.coche) {
+		.docked :global(.check) {
 			padding-block: 0.25rem;
 		}
-		.doffice :global(.coche .aide) {
+		.docked :global(.check .hint) {
 			position: absolute;
 			width: 1px;
 			height: 1px;
@@ -306,28 +307,28 @@
 		section {
 			padding: 0.5rem 0.75rem;
 		}
-		.doffice {
+		.docked {
 			grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr);
 			align-items: start;
 			column-gap: 1rem;
 		}
-		.doffice .ligne {
+		.docked .row {
 			grid-column: 1;
 		}
-		.doffice > :global(.pave) {
+		.docked > :global(.keypad) {
 			grid-column: 2;
 			grid-row: 1 / span 3;
 		}
-		.doffice :global(.aide.dessous),
-		.doffice :global(.badge) {
+		.docked :global(.hint.below),
+		.docked :global(.badge) {
 			display: none;
 		}
 	}
 	@media (max-width: 24rem) {
-		.ligne {
+		.row {
 			column-gap: 0.5rem;
 		}
-		.ligne :global(:where(.tete)) {
+		.row :global(:where(.head)) {
 			gap: 0.5rem;
 		}
 	}
@@ -335,7 +336,7 @@
 		section {
 			padding-inline: 0.75rem;
 		}
-		.ligne:not(.tuile) {
+		.row:not(.tile) {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}

@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { limitNotice } from '../../src/lib/domains/games/model/fields.ts';
@@ -113,15 +113,14 @@ describe('réponse de Claude', () => {
 });
 
 describe('fiches', () => {
-	const dossier = join(import.meta.dirname, '../../src/lib/photos');
-	const pixies = () => JSON.parse(readFileSync(join(dossier, 'pixies.json'), 'utf8'));
+	const dossier = join(import.meta.dirname, '../../src/lib/domains/games/catalog');
+	const pixies = () => JSON.parse(readFileSync(join(dossier, 'pixies/photo.json'), 'utf8'));
 	test('chaque fiche fournie est valide', () => {
-		const fichiers = readdirSync(dossier);
-		expect(fichiers).toContain('pixies.json');
-		for (const x of fichiers) {
-			const id = x.replace('.json', '');
-			const r = parsePhotoSheet(JSON.parse(readFileSync(join(dossier, x), 'utf8')), jeu(id));
-			expect(r, x).toMatchObject({ ok: true, value: { jeu: id } });
+		const fichiers = readdirSync(dossier).filter((id) => existsSync(join(dossier, id, 'photo.json')));
+		expect(fichiers).toContain('pixies');
+		for (const id of fichiers) {
+			const r = parsePhotoSheet(JSON.parse(readFileSync(join(dossier, id, 'photo.json'), 'utf8')), jeu(id));
+			expect(r, id).toMatchObject({ ok: true, value: { jeu: id } });
 		}
 	});
 	test('refuse un champ oublié, inconnu, ou un autre jeu', () => {

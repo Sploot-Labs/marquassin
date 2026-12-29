@@ -156,21 +156,21 @@
 </script>
 
 <svelte:head><title>Joueurs, Marquassin</title></svelte:head>
-<div class="pile">
+<div class="stack">
 	<h1>Joueurs</h1>
 	{#each app.links?.demandes ?? [] as d (d.id)}
-		<div class="papier rang demande">
+		<div class="paper line request">
 			<p>{d.relier ? `${d.de} veut relier son compte au vôtre.` : `${d.de} partage un joueur avec vous.`}</p>
-			<button class="btn principal" type="button" onclick={() => { incoming = d; answering = true; }}>Répondre à {d.de}</button>
+			<button class="btn primary" type="button" onclick={() => { incoming = d; answering = true; }}>Répondre à {d.de}</button>
 		</div>
 	{/each}
 	{#if duplicate}
-		<section class="papier pile serre" aria-labelledby="double">
+		<section class="paper stack tight" aria-labelledby="double">
 			<h2 id="double">{duplicate[0].nom} a deux cartes</h2>
 			<p>Une dans {whereIs(duplicate[0])}, une dans {whereIs(duplicate[1])}. Si c'est la même personne, ses parties et ses statistiques seront réunies. Vous pourrez séparer les cartes.</p>
-			{#if duplicateError}<p class="erreur" role="alert">{duplicateError}</p>{/if}
-			<div class="rang">
-				<button class="btn principal" type="button" aria-disabled={busy} onclick={() => answerDuplicate(true)}>C'est la même personne</button>
+			{#if duplicateError}<p class="error" role="alert">{duplicateError}</p>{/if}
+			<div class="line">
+				<button class="btn primary" type="button" aria-disabled={busy} onclick={() => answerDuplicate(true)}>C'est la même personne</button>
 				<button class="btn" type="button" onclick={() => answerDuplicate(false)}>Ce sont deux personnes</button>
 			</div>
 		</section>
@@ -178,11 +178,11 @@
 	{#if players?.length === 0}
 		<p>Aucun joueur enregistré. Ajoutez les habitués de votre table, ils seront proposés à chaque partie.</p>
 	{/if}
-	<ul class="liste">
+	<ul class="list">
 		{#each list ?? [] as j (j.id)}
 			{const b = $derived(records.get(j.id))}
 			<li>
-				<button class="carte" type="button" data-couleur={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => openEditor(j)}>
+				<button class="card" type="button" data-color={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => openEditor(j)}>
 					<Token {...j} large />
 					<span id="m-{j.id}" hidden>Fiche de</span>
 					<strong id="n-{j.id}">{j.nom}</strong>
@@ -194,14 +194,14 @@
 			</li>
 		{/each}
 	</ul>
-	<div><button class="btn principal" type="button" onclick={() => openEditor(null)}><Icon name="plus" />Ajouter un joueur</button></div>
+	<div><button class="btn primary" type="button" onclick={() => openEditor(null)}><Icon name="plus" />Ajouter un joueur</button></div>
 	{#if app.account && players}
-		<section class="pile serre" aria-labelledby="familles">
+		<section class="stack tight" aria-labelledby="familles">
 			<h2 id="familles">Famille et amis</h2>
 			{#each familyCards as g (g.id)}
-				<div class="papier pile serre">
+				<div class="paper stack tight">
 					<h3>{g.nom}</h3>
-					{#if g.players.length}<div class="rang visages" role="img" aria-label={joinNames(g.players.map((x) => x.nom))}>{#each g.players as x (x.id)}<Token {...x} large />{/each}</div>{/if}
+					{#if g.players.length}<div class="line faces" role="img" aria-label={joinNames(g.players.map((x) => x.nom))}>{#each g.players as x (x.id)}<Token {...x} large />{/each}</div>{/if}
 					<div><a class="btn" href="{resolve('/groupes')}?id={g.id}" aria-label="Voir le classement de {g.nom}">Voir le classement</a></div>
 				</div>
 			{:else}<p>Un groupe réunit une famille ou des amis : mêmes joueurs, mêmes parties, un seul classement.</p>{/each}
@@ -216,11 +216,11 @@
 
 <Dialog title={!editing?.player ? 'Nouveau joueur' : view === 'inviter' ? `Inviter ${editing.player.nom}` : view === 'modifier' ? 'Nom et avatar' : editing.player.nom} bind:open>
 	{#if editing}
-		<div class="pile" bind:this={dialogBody} tabindex="-1">
+		<div class="stack" bind:this={dialogBody} tabindex="-1">
 			{#if editing.player && view !== 'fiche'}<div><button class="btn" type="button" onclick={() => goTo('fiche')}>Retour</button></div>{/if}
 			{#if view !== 'inviter'}
 				{const b = $derived(editing.player && records.get(editing.player.id))}
-				<div class="visage">
+				<div class="face">
 					<Token couleur={editing.color} symbole={editing.symbol} large />
 					{#if view === 'modifier'}<strong>{editing.name || 'Joueur'}</strong>
 					{:else}
@@ -234,9 +234,9 @@
 				{#key j.id}
 					<LinkPlayer player={j} players={players ?? []} {matches} inviting={view === 'inviter'} {goTo} onInvited={() => void rememberInvite(j.id)} onDone={() => (open = false)}>
 						{#if confirming}
-							<div class="pile serre" role="alert">
+							<div class="stack tight" role="alert">
 								<p>Supprimer {j.nom} de la liste ? Ses parties passées gardent son nom.{app.links?.fiches[j.id] ? ' Son partage s\'arrête aussi.' : ''}</p>
-								<div class="rang">
+								<div class="line">
 									<button class="btn" type="button" onclick={() => (confirming = false)}>Garder</button>
 									<button class="btn danger" type="button" onclick={deletePlayer}>Supprimer définitivement</button>
 								</div>
@@ -246,38 +246,38 @@
 				{/key}
 			{/if}
 			{#if view === 'modifier'}
-				<form class="pile" onsubmit={save} novalidate>
-					<div class="champ">
+				<form class="stack" onsubmit={save} novalidate>
+					<div class="field">
 						<label for="nom">Nom</label>
 						<input id="nom" bind:value={editing.name} maxlength="40" autocomplete="off" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'e-nom' : undefined} />
-						{#if error}<p class="erreur" id="e-nom" role="alert">{error}</p>{/if}
+						{#if error}<p class="error" id="e-nom" role="alert">{error}</p>{/if}
 					</div>
 					<fieldset>
 						<legend><strong>Couleur</strong></legend>
-						<div class="choix couleurs">
+						<div class="choices colors">
 							{#each COLORS as c (c)}
-								<label class="bascule" data-couleur={c}><input type="radio" name="couleur" value={c} bind:group={editing.color} /><span><i>{#if app.colorBlind}<Icon name={COLOR_SYMBOLS[c] ?? 'rond'} size={1} />{/if}</i>{c}</span></label>
+								<label class="toggle" data-color={c}><input type="radio" name="couleur" value={c} bind:group={editing.color} /><span><i>{#if app.colorBlind}<Icon name={COLOR_SYMBOLS[c] ?? 'rond'} size={1} />{/if}</i>{c}</span></label>
 							{/each}
 						</div>
 					</fieldset>
 					<fieldset>
 						<legend><strong>Animal</strong></legend>
-						<div class="choix animaux" data-couleur={editing.color}>
+						<div class="choices animals" data-color={editing.color}>
 							{#each AVATAR_NAMES as a (a)}
-								<label class="bascule"><input type="radio" name="animal" value={a} aria-label={AVATARS[a]} bind:group={editing.symbol} /><span><Token couleur={editing.color} symbole={a} large /></span></label>
+								<label class="toggle"><input type="radio" name="animal" value={a} aria-label={AVATARS[a]} bind:group={editing.symbol} /><span><Token couleur={editing.color} symbole={a} large /></span></label>
 							{/each}
 						</div>
 					</fieldset>
-					<button class="btn principal" type="submit">Enregistrer</button>
+					<button class="btn primary" type="submit">Enregistrer</button>
 				</form>
 			{/if}
 			{#if view === 'fiche'}
 				{#if editing.player}
 					{const b = $derived(records.get(editing.player.id))}
 					{#if b?.parties}
-						<section class="pile serre" aria-labelledby="ses-jeux">
+						<section class="stack tight" aria-labelledby="ses-jeux">
 							<h3 id="ses-jeux">Ses jeux</h3>
-							<ul class="pile serre">
+							<ul class="stack tight">
 								{#each b.jeux as x (x.id)}
 									<li><strong>{x.nom}</strong><br />{x.victoires} victoire{x.victoires > 1 ? 's' : ''} sur {x.parties} partie{x.parties > 1 ? 's' : ''}{#if x.record}, record {formatNumber(x.record.score)} le {formatDate(x.record.le)}{/if}</li>
 								{/each}
@@ -291,34 +291,34 @@
 </Dialog>
 
 <style>
-	.demande {
+	.request {
 		justify-content: space-between;
 	}
-	.visages {
+	.faces {
 		gap: 0.4rem;
 	}
-	.visage {
+	.face {
 		display: grid;
 		justify-items: center;
 		gap: 0.5rem;
 		text-align: center;
 	}
-	.visage :global(.jeton) {
+	.face :global(.token) {
 		font-size: 3rem;
 	}
 	[tabindex='-1']:focus {
 		outline: none;
 	}
-	.liste {
+	.list {
 		display: grid;
 		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
 	}
-	.liste li {
+	.list li {
 		display: grid;
 	}
 	/* A card in the colour of the player, with their animal in large. */
-	.carte {
+	.card {
 		position: relative;
 		isolation: isolate;
 		overflow: hidden;
@@ -331,15 +331,15 @@
 		padding: 0.9rem;
 		border: 1px solid transparent;
 		border-radius: var(--r2);
-		background: var(--joueur);
+		background: var(--player);
 		color: #fff;
 		text-align: center;
 		overflow-wrap: anywhere;
 		hyphens: auto;
 		hyphenate-limit-chars: 13 4 4;
-		--jeton-fond: transparent;
+		--token-background: transparent;
 	}
-	.carte strong {
+	.card strong {
 		margin-top: auto;
 		padding-top: 0.25rem;
 		font-size: 1.25rem;
@@ -347,49 +347,49 @@
 		letter-spacing: -0.01em;
 		line-height: 1.15;
 	}
-	button.carte {
+	button.card {
 		grid-template-rows: auto 1fr auto;
 	}
-	button.carte strong {
+	button.card strong {
 		align-self: end;
 	}
-	button.carte:active {
+	button.card:active {
 		transform: scale(0.98);
 	}
 	small {
 		font-size: 0.875rem;
 		line-height: 1.3;
 	}
-	.carte :global(.jeton) {
+	.card :global(.token) {
 		font-size: 2.5rem;
 	}
-	.choix {
+	.choices {
 		display: grid;
 		gap: 0.375rem;
 		grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
 	}
-	.animaux {
+	.animals {
 		grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
 	}
 	/* The symbol tells the colour, the same for all 36. */
-	.animaux :global(.signe) {
+	.animals :global(.sign) {
 		display: none;
 	}
-	.animaux .bascule > span {
+	.animals .toggle > span {
 		padding: 0.2rem;
 		border-radius: 50%;
 		justify-self: center;
-		--jeton-fond: transparent;
+		--token-background: transparent;
 	}
-	.couleurs .bascule > span {
+	.colors .toggle > span {
 		flex-direction: column;
 		gap: 0.3rem;
 		padding: 0.6rem 0.1rem 0.45rem;
 		font-size: 0.875rem;
 		font-weight: 600;
 	}
-	.choix input:checked + span {
-		background: var(--joueur);
+	.choices input:checked + span {
+		background: var(--player);
 		color: #fff;
 	}
 	i {
@@ -399,17 +399,17 @@
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: 50%;
-		background: var(--joueur);
+		background: var(--player);
 	}
 	input:checked + span i {
 		background: #fff;
-		color: var(--joueur);
+		color: var(--player);
 	}
 	legend {
 		padding-bottom: 0.35rem;
 	}
 	@media (min-width: 48rem) {
-		.liste {
+		.list {
 			grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
 		}
 	}

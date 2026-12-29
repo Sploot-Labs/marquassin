@@ -19,20 +19,20 @@
 	} = $props();
 </script>
 
-<section class="pile serre" aria-labelledby="ordre">
+<section class="stack tight" aria-labelledby="ordre">
 	<h2 id="ordre">{mode === 'equipes' ? 'Équipes' : 'Ordre du tour'}</h2>
 	{#if mode === 'equipes'}
-		<div class="rang">
+		<div class="line">
 			<label for="nb">Nombre d'équipes</label>
 			<select id="nb" class="btn" bind:value={teams.count}>
 				{#each [2, 3, 4] as n (n)}<option value={n}>{n}</option>{/each}
 			</select>
 		</div>
 	{/if}
-	<ol class="ordre papier">
+	<ol class="order paper">
 		{#each players as j, i (j.id)}
 			<li>
-				<span class="place"><span class="chiffres discret">{i + 1}</span><Token {...j} /><span>{j.nom}</span></span>
+				<span class="place"><span class="digits quiet">{i + 1}</span><Token {...j} /><span>{j.nom}</span></span>
 				{#if mode === 'equipes'}
 					<select
 						class="btn"
@@ -53,11 +53,11 @@
 </section>
 
 <style>
-	.ordre {
+	.order {
 		max-width: 34rem;
 		padding-block: 0.25rem;
 	}
-	.ordre li {
+	.order li {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -65,8 +65,8 @@
 		min-height: 3.75rem;
 		overflow-wrap: anywhere;
 	}
-	.ordre li + li {
-		border-top: 1px solid var(--trait-doux);
+	.order li + li {
+		border-top: 1px solid var(--stroke-soft);
 	}
 	.place {
 		display: grid;

@@ -38,6 +38,6 @@ Les exigences EX-01 à EX-08 sont couvertes par les tests du moteur, de la parti
 
 ## Écarts connus
 
-Le budget de 100 Ko de JavaScript n'est pas tenu. Mesurés le 28 décembre 2026, l'accueil charge environ 107 Ko, la préparation d'une partie 111 Ko et la partie elle-même 163 Ko. L'intégration continue ne contrôle pas ce budget.
+Le budget de 100 Ko de JavaScript n'est pas tenu. Mesurés le 29 décembre 2026, l'accueil charge environ 107 Ko, la préparation d'une partie 110 Ko et la partie elle-même 134 Ko. L'intégration continue ne contrôle pas ce budget.
 
 Les parcours n'utilisent que Chromium. Ni Safari ni Firefox ne sont testés, alors que beaucoup de téléphones utilisent Safari. Aucun audit d'accessibilité, de sécurité ou de charge n'a eu lieu. Les essais à faire à la main sont listés dans le [README](../../README.md#tests-manuels-à-faire).

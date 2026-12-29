@@ -1,13 +1,16 @@
-import { catalogue } from '#lib/jeux/catalogue.ts';
+import { catalogue } from '#lib/generated/catalogue.ts';
 import { app } from '#lib/shared/state/app.svelte.ts';
+import type { Box, GameFile } from '../model/game-file.ts';
+import type { Look } from '../model/look.ts';
 import type { Sheet } from '../model/sheet.ts';
 
-/* One file per game, downloaded when first opened. */
-const files = import.meta.glob<Sheet>('../../../jeux/*.json', { import: 'default' });
+/** Everything a screen shows of a game, in one file downloaded when the game is first opened. */
+const games = import.meta.glob<GameFile>('../../../generated/games/*.ts');
+const fileOf = async (id: string): Promise<GameFile | undefined> => games[`../../../generated/games/${id}.ts`]?.();
 
-export async function loadGame(id: string): Promise<Sheet | null> {
-	return (await files[`../../../jeux/${id}.json`]?.()) ?? null;
-}
+export const loadGame = async (id: string): Promise<Sheet | null> => (await fileOf(id))?.sheet ?? null;
+export const loadLookFile = async (id: string): Promise<Look | null> => (await fileOf(id))?.look ?? null;
+export const loadBox = async (id: string): Promise<Box | null> => (await fileOf(id))?.box ?? null;
 
 /** The sheet of a game we provide, or one made by the user. */
 export async function loadSheet(id: string): Promise<Sheet | null> {

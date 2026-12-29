@@ -5,7 +5,7 @@
 	let { icon, tint, small = false }: { icon: string; tint?: string; small?: boolean } = $props();
 </script>
 
-<span class={['badge', { petit: small }]} data-teinte={tint} aria-hidden="true"><Pictogram name={icon} /></span>
+<span class={['badge', { small: small }]} data-tint={tint} aria-hidden="true"><Pictogram name={icon} /></span>
 
 <style>
 	.badge {
@@ -15,11 +15,11 @@
 		width: 2.375rem;
 		height: 2.375rem;
 		border-radius: 0.7rem;
-		background: var(--t, var(--bois));
-		color: var(--t-encre, var(--sur-bois));
+		background: var(--t, var(--wood));
+		color: var(--t-ink, var(--on-wood));
 		font-size: 1rem;
 	}
-	.petit {
+	.small {
 		width: 1.5rem;
 		height: 1.5rem;
 		border-radius: 0.45rem;

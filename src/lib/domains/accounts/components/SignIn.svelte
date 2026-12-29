@@ -63,7 +63,7 @@
 	}
 </script>
 
-<section class="papier pile serre" aria-label={known ? 'Se reconnecter' : 'Entrer'}>
+<section class="paper stack tight" aria-label={known ? 'Se reconnecter' : 'Entrer'}>
 	{#if !proof}
 		<CodeForm path="/entrer" title="Entrer avec votre e-mail" help={known ? undefined : 'Pour ouvrir votre compte ou en créer un. Pas de mot de passe : vous recevez un code.'} onDone={onProven} />
 	{:else if known || hasAccount}
@@ -73,15 +73,15 @@
 		<div><button class="btn" type="button" onclick={hasAccount ? () => ((hasAccount = false), focusHeading()) : resume}>{hasAccount ? 'Retour' : 'Essayer une autre adresse'}</button></div>
 	{:else}
 		<h2 tabindex="-1" bind:this={heading}>Comment vous appelez-vous ?</h2>
-		<form class="pile serre" onsubmit={createAccount} novalidate>
-			<div class="champ">
+		<form class="stack tight" onsubmit={createAccount} novalidate>
+			<div class="field">
 				<label for="nom-neuf">Nom ou pseudonyme</label>
 				<input id="nom-neuf" bind:value={name} maxlength="40" autocomplete="nickname" aria-describedby="nom-neuf-aide" />
-				<p class="discret" id="nom-neuf-aide">Visible seulement par les personnes avec qui vous partagez vos parties.</p>
+				<p class="quiet" id="nom-neuf-aide">Visible seulement par les personnes avec qui vous partagez vos parties.</p>
 			</div>
-			{#if error}<p class="erreur" role="alert">{error}</p>{/if}
-			<div class="rang">
-				<button class="btn principal" type="submit" aria-disabled={busy}>Créer mon compte</button>
+			{#if error}<p class="error" role="alert">{error}</p>{/if}
+			<div class="line">
+				<button class="btn primary" type="submit" aria-disabled={busy}>Créer mon compte</button>
 				<button class="btn" type="button" onclick={() => ((hasAccount = true), focusHeading())}>J'ai déjà un compte</button>
 				<button class="btn" type="button" onclick={resume}>Changer d'adresse</button>
 			</div>
@@ -89,9 +89,9 @@
 	{/if}
 </section>
 {#if !proof}
-	<details class="papier">
+	<details class="paper">
 		<summary>Autres moyens : clé d'accès, code de secours{known ? '' : ', compte sans e-mail'}</summary>
-		<div class="pile">
+		<div class="stack">
 			{@render existing()}
 			{#if !known}{@render withoutEmail()}{/if}
 		</div>

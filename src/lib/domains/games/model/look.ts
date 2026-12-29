@@ -1,6 +1,5 @@
 /** Look of the sheet of each game: data, never code specific to a game. */
 import type { Field, Round } from './sheet.ts';
-import data from '#lib/presentations.json' with { type: 'json' };
 
 export const TINTS = ['rouge', 'bleu', 'vert', 'jaune', 'violet', 'orange', 'gris', 'brun', 'rose', 'turquoise', 'noir', 'blanc'];
 
@@ -22,11 +21,9 @@ export interface Look {
 	/** What changes in each round, under its tab. */
 	regles?: string[];
 	champs?: Record<string, FieldLook>;
+	/** Id of the chosen YouTube video of the rules. */
+	video?: string;
 }
-const all = data as Record<string, Look>;
-const NONE: Look = {};
-
-export const lookOf = (game: string): Look => (Object.hasOwn(all, game) ? all[game]! : NONE);
 
 /** No « : » or « ! » alone at the start of a line. */
 const keepTogether = (t?: string) => t?.replace(/ (?=[:;!?»])/g, '\u00a0').replace(/« /g, '«\u00a0');

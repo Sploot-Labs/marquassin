@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head><title>Plan du site, Marquassin</title></svelte:head>
-<div class="pile">
+<div class="stack">
 	<h1>Plan du site</h1>
 	<ul>
 		{#each pages as [route, name, what] (route)}<li><a href={resolve(route)}>{name}</a> : {what}</li>{/each}

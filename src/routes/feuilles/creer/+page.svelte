@@ -13,7 +13,7 @@
 	import { app } from '#lib/shared/state/app.svelte.ts';
 	import { messages } from '#lib/shared/state/messages.svelte.ts';
 	import { shareName } from '#lib/shared/state/share-name.ts';
-	import themes from '#lib/ambiances.json';
+	import themes from '#lib/domains/games/themes.json';
 	import Icon from '#lib/shared/components/Icon.svelte';
 	import Entry from '#lib/domains/match/components/Entry.svelte';
 
@@ -107,42 +107,42 @@
 <svelte:head><title>{original ? 'Modifier une feuille' : 'Créer une feuille'}, Marquassin</title></svelte:head>
 
 {#snippet fieldError(field: string)}
-	{#if errorOf(field)}<p class="erreur" id="e-{field}">{errorOf(field)}</p>{/if}
+	{#if errorOf(field)}<p class="error" id="e-{field}">{errorOf(field)}</p>{/if}
 {/snippet}
 
 {#if notFound}
-	<div class="pile">
+	<div class="stack">
 		<h1>Feuille introuvable</h1>
 		<p>Elle a été supprimée, ou elle n'a pas été faite avec le créateur.</p>
-		<div><a class="btn principal" href={resolve('/feuilles')}>Voir mes feuilles</a></div>
+		<div><a class="btn primary" href={resolve('/feuilles')}>Voir mes feuilles</a></div>
 	</div>
 {:else}
-<form class="pile page" onsubmit={save} novalidate>
+<form class="stack page" onsubmit={save} novalidate>
 	<h1>{original ? 'Modifier la feuille' : 'Créer une feuille'}</h1>
-	{#if errors.length}<p class="erreur" role="alert">{errors.length} réglage{errors.length > 1 ? 's' : ''} à corriger. Le premier est sélectionné.</p>{/if}
+	{#if errors.length}<p class="error" role="alert">{errors.length} réglage{errors.length > 1 ? 's' : ''} à corriger. Le premier est sélectionné.</p>{/if}
 
-	<div class="colonnes">
-		<div class="pile">
-			<div class="champ">
+	<div class="columns">
+		<div class="stack">
+			<div class="field">
 				<label for="nom">Nom du jeu</label>
 				<input id="nom" bind:value={m.nom} maxlength="60" autocomplete="off" aria-invalid={errorOf('nom') ? 'true' : undefined} aria-describedby={errorOf('nom') ? 'e-nom' : undefined} />
 				{@render fieldError('nom')}
 			</div>
 			<fieldset>
 				<legend>Ambiance</legend>
-				<div class="rang">
+				<div class="line">
 					{#each Object.entries(themes) as [v, a] (v)}
-						<label class="bascule"><input type="radio" name="ambiance" checked={(m.ambiance ?? 'table') === v} onchange={() => (m.ambiance = v)} /><span><i class="pastille" data-ambiance={v}></i>{a.nom}</span></label>
+						<label class="toggle"><input type="radio" name="ambiance" checked={(m.ambiance ?? 'table') === v} onchange={() => (m.ambiance = v)} /><span><i class="dot" data-mood={v}></i>{a.nom}</span></label>
 					{/each}
 				</div>
 			</fieldset>
-			<div class="deux">
-				<div class="champ">
+			<div class="two">
+				<div class="field">
 					<label for="min">Joueurs, au moins</label>
 					<input id="min" type="number" inputmode="numeric" min="1" max="20" bind:value={m.min} aria-describedby={errorOf('min') ? 'e-min' : undefined} />
 					{@render fieldError('min')}
 				</div>
-				<div class="champ">
+				<div class="field">
 					<label for="max">Au plus</label>
 					<input id="max" type="number" inputmode="numeric" min="1" max="20" bind:value={m.max} aria-describedby={errorOf('max') ? 'e-max' : undefined} />
 					{@render fieldError('max')}
@@ -150,30 +150,30 @@
 			</div>
 			<fieldset>
 				<legend>Qui marque des points ?</legend>
-				<div class="rang">
+				<div class="line">
 					{#each [['individuel', 'Chaque joueur'], ['equipes', 'Des équipes'], ['cooperatif', 'Tous ensemble']] as const as [v, l] (v)}
-						<label class="bascule"><input type="radio" name="mode" value={v} bind:group={m.mode} /><span>{l}</span></label>
+						<label class="toggle"><input type="radio" name="mode" value={v} bind:group={m.mode} /><span>{l}</span></label>
 					{/each}
 				</div>
 			</fieldset>
 			<fieldset>
 				<legend>Qui gagne ?</legend>
-				<div class="rang">
-					<label class="bascule"><input type="radio" name="gagnant" value="plus-haut" bind:group={m.gagnant} /><span>Le plus haut score</span></label>
-					<label class="bascule"><input type="radio" name="gagnant" value="plus-bas" bind:group={m.gagnant} /><span>Le plus bas score</span></label>
+				<div class="line">
+					<label class="toggle"><input type="radio" name="gagnant" value="plus-haut" bind:group={m.gagnant} /><span>Le plus haut score</span></label>
+					<label class="toggle"><input type="radio" name="gagnant" value="plus-bas" bind:group={m.gagnant} /><span>Le plus bas score</span></label>
 				</div>
 			</fieldset>
-			<div class="deux">
-				<div class="champ">
-					<label class="coche"><input type="checkbox" checked={m.manches !== null} onchange={(e) => (m.manches = e.currentTarget.checked ? 3 : null)} />Nombre de manches fixe</label>
+			<div class="two">
+				<div class="field">
+					<label class="check"><input type="checkbox" checked={m.manches !== null} onchange={(e) => (m.manches = e.currentTarget.checked ? 3 : null)} />Nombre de manches fixe</label>
 					{#if m.manches !== null}
 						<input id="manches" type="number" inputmode="numeric" min="1" max="100" aria-label="Nombre de manches" bind:value={() => m.manches, (v) => (m.manches = v ?? 0)} aria-describedby={errorOf('manches') ? 'e-manches' : undefined} />
 					{/if}
 					{@render fieldError('manches')}
 				</div>
 				{#if m.manches !== 1}
-					<div class="champ">
-						<label class="coche"><input type="checkbox" checked={m.seuil !== null} onchange={(e) => (m.seuil = e.currentTarget.checked ? 100 : null)} />Fin à un certain total</label>
+					<div class="field">
+						<label class="check"><input type="checkbox" checked={m.seuil !== null} onchange={(e) => (m.seuil = e.currentTarget.checked ? 100 : null)} />Fin à un certain total</label>
 						{#if m.seuil !== null}
 							<input id="seuil" type="number" inputmode="numeric" aria-label="Total qui arrête la partie" bind:value={() => m.seuil, (v) => (m.seuil = v ?? NaN)} aria-describedby={errorOf('seuil') ? 'e-seuil' : undefined} />
 						{/if}
@@ -183,17 +183,17 @@
 			</div>
 
 			<h2>Catégories de points</h2>
-			<ol class="pile serre">
+			<ol class="stack tight">
 				{#each m.categories as c, i (c.id)}
 					{const name = $derived(c.nom || `catégorie ${i + 1}`)}
-					<li class="papier pile serre">
-						<div class="champ">
+					<li class="paper stack tight">
+						<div class="field">
 							<label for="{c.id}-nom">Catégorie {i + 1}</label>
 							<input id="{c.id}-nom" bind:value={c.nom} maxlength="60" autocomplete="off" aria-invalid={errorOf(`${c.id}-nom`) ? 'true' : undefined} aria-describedby={errorOf(`${c.id}-nom`) ? `e-${c.id}-nom` : undefined} />
 							{@render fieldError(`${c.id}-nom`)}
 						</div>
-						<div class="deux">
-							<div class="champ">
+						<div class="two">
+							<div class="field">
 								<label for="{c.id}-type">Saisie <span class="sr">de {name}</span></label>
 								<select id="{c.id}-type" bind:value={c.type}>
 									<option value="nombre">Pavé numérique</option>
@@ -201,18 +201,18 @@
 									<option value="bonus">Bonus à cocher</option>
 								</select>
 							</div>
-							<div class="champ">
+							<div class="field">
 								<label for="{c.id}-points">{c.type === 'bonus' ? 'Points du bonus' : 'Multiplié par'}<span class="sr">, {name}</span></label>
 								<input id="{c.id}-points" type="number" inputmode="numeric" min="1" bind:value={c.points} aria-describedby={errorOf(`${c.id}-points`) ? `e-${c.id}-points` : undefined} />
 								{@render fieldError(`${c.id}-points`)}
 							</div>
 						</div>
-						<label class="coche"><input type="checkbox" bind:checked={c.negatif} />Fait perdre des points<span class="sr">, {name}</span></label>
+						<label class="check"><input type="checkbox" bind:checked={c.negatif} />Fait perdre des points<span class="sr">, {name}</span></label>
 						{#if m.manches !== 1}
-							<label class="coche"><input id="{c.id}-fin" type="checkbox" bind:checked={c.finDePartie} />Comptée une seule fois, à la fin<span class="sr">, {name}</span></label>
+							<label class="check"><input id="{c.id}-fin" type="checkbox" bind:checked={c.finDePartie} />Comptée une seule fois, à la fin<span class="sr">, {name}</span></label>
 							{@render fieldError(`${c.id}-fin`)}
 						{/if}
-						<div class="rang">
+						<div class="line">
 							{#if i > 0}<button class="btn" type="button" aria-label="Monter {name}" onclick={() => moveCategory(i, -1)}><Icon name="haut" /></button>{/if}
 							{#if i < m.categories.length - 1}<button class="btn" type="button" aria-label="Descendre {name}" onclick={() => moveCategory(i, 1)}><Icon name="bas" /></button>{/if}
 							{#if m.categories.length > 1}<button class="btn" type="button" aria-label="Retirer {name}" onclick={() => removeCategory(i)}>Retirer</button>{/if}
@@ -222,8 +222,8 @@
 			</ol>
 			{#if m.categories.length < 30}<div><button class="btn" type="button" onclick={addCategory}><Icon name="plus" />Ajouter une catégorie</button></div>{/if}
 
-			<div class="deux">
-				<div class="champ">
+			<div class="two">
+				<div class="field">
 					<label for="departage">En cas d'égalité</label>
 					<select id="departage" value={m.departage?.categorie ?? ''} onchange={(e) => { const v = e.currentTarget.value; m.departage = v ? { categorie: v, sens: m.departage?.sens ?? 'plus-haut' } : null; }}>
 						<option value="">Victoire partagée</option>
@@ -231,14 +231,14 @@
 					</select>
 				</div>
 				{#if m.departage}
-					<div class="champ">
+					<div class="field">
 						<label for="sens">L'emporte</label>
 						<select id="sens" bind:value={m.departage.sens}><option value="plus-haut">Le plus</option><option value="plus-bas">Le moins</option></select>
 					</div>
 				{/if}
 			</div>
 			{#if app.account}
-				<div class="champ">
+				<div class="field">
 					<label for="ou">Enregistrer la feuille dans</label>
 					<select id="ou" bind:value={where}>
 						{#if original?.partage.type !== 'groupe'}<option value="appareil">{shareName({ type: 'appareil' })}</option>{/if}
@@ -247,8 +247,8 @@
 					</select>
 				</div>
 			{/if}
-			<div class="rang">
-				<button class="btn principal" type="submit">Enregistrer la feuille</button>
+			<div class="line">
+				<button class="btn primary" type="submit">Enregistrer la feuille</button>
 				<a class="btn" href={resolve('/feuilles')}>Abandonner</a>
 				{#if original}
 					{#if confirming}
@@ -259,10 +259,10 @@
 			</div>
 		</div>
 
-		<section class="essai pile serre" aria-labelledby="essai">
+		<section class="trial stack tight" aria-labelledby="essai">
 			<h2 id="essai">Essayer</h2>
 			{#if trial && trialResult}
-				<p>Score : <strong class="chiffres" data-essai>{trialResult.total ?? 'vide'}</strong></p>
+				<p>Score : <strong class="digits" data-trial>{trialResult.total ?? 'vide'}</strong></p>
 				{#each trialRounds as round (round)}
 					{#if round === 'F'}<h3>En fin de partie</h3>{/if}
 					<Entry
@@ -280,12 +280,12 @@
 {/if}
 
 <style>
-	.colonnes {
+	.columns {
 		display: grid;
 		gap: 2rem;
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.deux {
+	.two {
 		display: grid;
 		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
@@ -294,25 +294,25 @@
 	legend {
 		font-weight: 650;
 	}
-	.pastille {
+	.dot {
 		width: 1.25rem;
 		height: 1.25rem;
 		flex: none;
-		background: linear-gradient(135deg, var(--ardoise) 50%, var(--cadre) 50%);
+		background: linear-gradient(135deg, var(--slate) 50%, var(--frame) 50%);
 		border: 1px solid currentColor;
 		border-radius: 0.2rem;
 	}
-	label.coche {
+	label.check {
 		font-weight: 400;
 	}
-	.essai strong {
+	.trial strong {
 		font-size: 1.6rem;
 	}
 	@media (min-width: 60rem) {
-		.colonnes {
+		.columns {
 			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 		}
-		.essai {
+		.trial {
 			position: sticky;
 			top: 1rem;
 			align-self: start;

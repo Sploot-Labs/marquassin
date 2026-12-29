@@ -179,14 +179,14 @@
 </script>
 
 {#if inviting}
-	<section class="pile" aria-label="Inviter {player.nom}">
+	<section class="stack" aria-label="Inviter {player.nom}">
 		{#if sent}
 			<p role="status"><strong>Invitation envoyée.</strong> {player.nom} n'a plus qu'à toucher le lien. Vous n'avez rien d'autre à faire.</p>
-			<button class="btn principal" type="button" onclick={onDone}>C'est fait</button>
+			<button class="btn primary" type="button" onclick={onDone}>C'est fait</button>
 		{:else}
 			<p>{player.nom} retrouvera les parties jouées avec vous. Chacun verra les statistiques de l'autre.</p>
 			{#if !links?.moi && !namesake && unlinked.length}
-				<div class="champ">
+				<div class="field">
 					<label for="{id}-moi">Et vous, qui êtes-vous dans cette liste ?</label>
 					<select id="{id}-moi" bind:value={me} onchange={resetLink}>
 						<option value={NEW}>Pas dans la liste, m'ajouter</option>
@@ -198,19 +198,19 @@
 				<fieldset onchange={resetLink}>
 					<legend>Suivre aussi ensemble, sans compte pour eux</legend>
 					{#each unlinked.filter((j) => j.id !== me) as j (j.id)}
-						<label class="coche"><input type="checkbox" value={j.id} bind:group={shared} /><span>{j.nom}</span></label>
+						<label class="check"><input type="checkbox" value={j.id} bind:group={shared} /><span>{j.nom}</span></label>
 					{/each}
 				</fieldset>
 			{/if}
-			<button class="btn principal" type="button" aria-disabled={busy} onclick={bySms}>{busy ? 'Un instant' : 'Envoyer par message'}</button>
+			<button class="btn primary" type="button" aria-disabled={busy} onclick={bySms}>{busy ? 'Un instant' : 'Envoyer par message'}</button>
 			{#if showChannels && link}
-				<div class="pile serre" role="status">
-					<div class="rang">
+				<div class="stack tight" role="status">
+					<div class="line">
 						<a class="btn" href="https://wa.me/?text={encodeURIComponent(text)}" target="_blank" rel="noreferrer" onclick={onInvited}>WhatsApp</a>
 						<a class="btn" href="sms:?&body={encodeURIComponent(text)}" onclick={onInvited}>SMS</a>
 						<button class="btn" type="button" onclick={() => (onInvited(), copyText(link, 'Lien copié. Collez-le dans un message.', 'Copie refusée. Recopiez le lien à la main.'))}>Copier le lien</button>
 					</div>
-					<p class="lien">{link}</p>
+					<p class="link">{link}</p>
 				</div>
 			{/if}
 			{#if qrPath}
@@ -219,27 +219,27 @@
 					<p>{player.nom} ouvre l'appareil photo de son téléphone et vise ce code.</p>
 				</div>
 			{:else}<button class="btn" type="button" aria-disabled={busy} onclick={showQr}>À côté de vous ? Montrer un code</button>{/if}
-			<p class="discret">L'invitation vaut 7 jours, pour une seule personne.</p>
+			<p class="quiet">L'invitation vaut 7 jours, pour une seule personne.</p>
 			<details>
 				<summary>J'ai son identifiant</summary>
 				{#if asking}
 					<p role="status">Si cet identifiant existe, la demande est partie. {player.nom} la trouvera en haut de sa page Joueurs.</p>
 				{:else}
-					<form class="pile serre" onsubmit={submit}>
-						<div class="champ">
+					<form class="stack tight" onsubmit={submit}>
+						<div class="field">
 							<label for="{id}-qui">Son identifiant</label>
 							<input id="{id}-qui" bind:value={identifier} maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="{id}-aide" />
-							<p class="discret" id="{id}-aide">Par exemple Léa#2075. Il est affiché sur sa page Compte.</p>
+							<p class="quiet" id="{id}-aide">Par exemple Léa#2075. Il est affiché sur sa page Compte.</p>
 						</div>
 						<button class="btn" type="submit" aria-disabled={busy}>Envoyer la demande</button>
 					</form>
 				{/if}
 			</details>
 		{/if}
-		{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</section>
 {:else}
-	<section class="pile serre" aria-labelledby="{id}-t">
+	<section class="stack tight" aria-labelledby="{id}-t">
 		{#if !app.account}
 			<h3 id="{id}-t">Jouer à plusieurs</h3>
 			<p>Avec un compte, vous pouvez inviter {player.nom} : chacun retrouve les parties jouées ensemble.</p>
@@ -253,38 +253,38 @@
 		{:else if linkInfo?.compte}
 			<h3 id="{id}-t">{player.nom} a son compte</h3>
 			<p>Reliez-vous pour suivre vos parties communes.</p>
-			<button class="btn principal" type="button" onclick={() => goTo('inviter')}>Inviter {player.nom}</button>
+			<button class="btn primary" type="button" onclick={() => goTo('inviter')}>Inviter {player.nom}</button>
 		{:else}
 			<h3 id="{id}-t">Qui est-ce ?</h3>
-			<div class="pile serre" role="radiogroup" aria-labelledby="{id}-t">
+			<div class="stack tight" role="radiogroup" aria-labelledby="{id}-t">
 				{#each [['proche', 'Un proche', 'Il ou elle retrouve ses parties sur son téléphone'], ['moi', "C'est moi", 'Ses parties deviennent les vôtres'], ['sans', 'Un joueur sans compte', "Un enfant, un invité : rien à faire de son côté"]] as const as [v, t, d] (v)}
-					<label class="role"><input type="radio" name="{id}-role" value={v} bind:group={answer} aria-describedby="{id}-{v}" aria-labelledby="{id}-{v}-t" /><strong id="{id}-{v}-t">{t}</strong><span class="discret" id="{id}-{v}">{d}</span></label>
+					<label class="role"><input type="radio" name="{id}-role" value={v} bind:group={answer} aria-describedby="{id}-{v}" aria-labelledby="{id}-{v}-t" /><strong id="{id}-{v}-t">{t}</strong><span class="quiet" id="{id}-{v}">{d}</span></label>
 				{/each}
 			</div>
 			{#if answer === 'proche'}
-				<button class="btn principal" type="button" onclick={() => goTo('inviter')}>Inviter {player.nom}</button>
+				<button class="btn primary" type="button" onclick={() => goTo('inviter')}>Inviter {player.nom}</button>
 			{:else if answer === 'moi'}
 				{#if player.partage.type === 'groupe'}<p>Vous serez relié aux membres du groupe qui se sont aussi reconnus : chacun verra les statistiques de l'autre et les parties jouées ensemble.</p>{/if}
-				<button class="btn principal" type="button" aria-disabled={busy} onclick={markMe}>Oui, c'est moi</button>
+				<button class="btn primary" type="button" aria-disabled={busy} onclick={markMe}>Oui, c'est moi</button>
 			{:else}
 				{#if linkInfo?.avec.length}<p>Vous suivez {player.nom} avec {joinNames(linkInfo.avec)}.</p>{/if}
 				{#each shareable as p (p.id)}<button class="btn" type="button" disabled={busy} onclick={() => shareWithFriend(p)}>Suivre {player.nom} avec {p.nom}</button>{/each}
 				{#if !shareable.length && !linkInfo?.avec.length}<p>Rien d'autre à faire : ses parties comptent déjà ici.</p>{/if}
 			{/if}
 		{/if}
-		{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</section>
 	<details>
 		<summary>Plus d'options</summary>
-		<div class="pile">
+		<div class="stack">
 			{#if app.account}
 				{#if player.partage.type === 'groupe'}<p>{shareName(player.partage)}.</p>{/if}
 				{#if isMe}<div><button class="btn" type="button" disabled={busy} onclick={() => separate(player)}>Ce n'est pas moi</button></div>{/if}
 				{#each merged as j (j.id)}
-					<div class="rang"><span>Réuni avec {j.nom}, {whereIs(j)}</span><button class="btn" type="button" aria-label="Séparer {j.nom}, {whereIs(j)}" disabled={busy} onclick={() => separate(j)}>Séparer</button></div>
+					<div class="line"><span>Réuni avec {j.nom}, {whereIs(j)}</span><button class="btn" type="button" aria-label="Séparer {j.nom}, {whereIs(j)}" disabled={busy} onclick={() => separate(j)}>Séparer</button></div>
 				{/each}
 				{#if mergeable.length}
-					<div class="champ">
+					<div class="field">
 						<label for="{id}-autre">{player.nom} a une autre carte ?</label>
 						<select id="{id}-autre" bind:value={other}>
 							<option value="">Choisir</option>
@@ -292,15 +292,15 @@
 						</select>
 					</div>
 					{#if other}
-						<p class="discret">Leurs parties et leurs statistiques seront réunies. Aucune partie n'est modifiée, et vous pourrez les séparer.</p>
+						<p class="quiet">Leurs parties et leurs statistiques seront réunies. Aucune partie n'est modifiée, et vous pourrez les séparer.</p>
 						<div><button class="btn" type="button" aria-disabled={busy} onclick={mergeWithOther}>Réunir les deux cartes</button></div>
 					{/if}
 				{/if}
 				{#if friend || linkInfo?.avec.length}
 					{#if unlinking}
-						<div class="pile serre" role="alert">
+						<div class="stack tight" role="alert">
 							<p>Les nouvelles parties et les statistiques ne passeront plus{friend ? ', même celles des joueurs que vous partagez ensemble' : ''}. Chacun garde les feuilles déjà reçues.</p>
-							<div class="rang">
+							<div class="line">
 								<button class="btn" type="button" onclick={() => (unlinking = false)}>Continuer le partage</button>
 								<button class="btn danger" type="button" disabled={busy} onclick={stop}>Arrêter</button>
 							</div>
@@ -314,7 +314,7 @@
 {/if}
 
 <style>
-	.lien {
+	.link {
 		overflow-wrap: anywhere;
 		user-select: all;
 		font-size: 0.875rem;
@@ -325,22 +325,22 @@
 		align-items: center;
 		gap: 0 0.75rem;
 		padding: 0.7rem 0.9rem;
-		border: 2px solid var(--trait-doux);
+		border: 2px solid var(--stroke-soft);
 		border-radius: var(--r2);
 		cursor: pointer;
 	}
 	.role:has(:checked) {
-		border-color: var(--encre);
-		background: var(--tapis-creux);
+		border-color: var(--ink);
+		background: var(--mat-inset);
 	}
 	.role input {
 		grid-row: span 2;
 		width: 1.4rem;
 		height: 1.4rem;
 		margin: 0;
-		accent-color: var(--encre);
+		accent-color: var(--ink);
 	}
-	.role .discret {
+	.role .quiet {
 		font-size: 0.9375rem;
 	}
 	.scan {

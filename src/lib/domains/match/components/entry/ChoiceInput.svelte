@@ -17,32 +17,32 @@
 </script>
 
 <fieldset>
-	<legend class="nom avec">{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}{field.libelle}<span class="sr">, {from}</span></legend>
-	{#if value !== null}<div class="coin"><ClearButton label="{field.libelle} {from}" {onClear} /></div>{/if}
-	{#if view.aide}<p class="aide">{view.aide}</p>{/if}
-	<div class={['options', { mots: field.options.some((o) => (o.libelle?.length ?? 0) > 3) }]}>
+	<legend class="name with-badge">{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}{field.libelle}<span class="sr">, {from}</span></legend>
+	{#if value !== null}<div class="corner"><ClearButton label="{field.libelle} {from}" {onClear} /></div>{/if}
+	{#if view.aide}<p class="hint">{view.aide}</p>{/if}
+	<div class={['options', { words: field.options.some((o) => (o.libelle?.length ?? 0) > 3) }]}>
 		{#each field.options as o (o.valeur)}
-			<label class="bascule">
+			<label class="toggle">
 				<input type="radio" name={id} checked={value === o.valeur} onchange={() => onEnter(o.valeur)} />
-				<span class="chiffres">{o.libelle ?? formatNumber(o.valeur)}</span>
+				<span class="digits">{o.libelle ?? formatNumber(o.valeur)}</span>
 			</label>
 		{/each}
 	</div>
 </fieldset>
 
 <style>
-	.avec {
+	.with-badge {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		padding-right: 3.25rem;
 	}
-	.coin {
+	.corner {
 		position: absolute;
 		top: -0.2rem;
 		right: 0;
 	}
-	.options .bascule > span {
+	.options .toggle > span {
 		font-size: 1.15rem;
 		min-width: 0;
 		min-height: 3rem;
@@ -54,7 +54,7 @@
 		gap: 0.375rem;
 		padding-top: 0.375rem;
 	}
-	.options.mots {
+	.options.words {
 		grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
 	}
 </style>

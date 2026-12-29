@@ -23,18 +23,18 @@
 	const p = $derived(poses[pose]);
 </script>
 
-<svg viewBox="0 0 96 80" class={{ 'sur-sombre': onDark }} aria-hidden="true" focusable="false">
-	<path class="corps" transform={p.tail} stroke-width="3.4" fill="none" d="M5 42Q-2 40-1 33" />
+<svg viewBox="0 0 96 80" class={{ 'on-dark': onDark }} aria-hidden="true" focusable="false">
+	<path class="body" transform={p.tail} stroke-width="3.4" fill="none" d="M5 42Q-2 40-1 33" />
 	{#if pose === 'fete'}
-		<path class="eclats" d="M13 17h.01M88 40h.01M29 6h.01M80 9h.01" />
+		<path class="sparks" d="M13 17h.01M88 40h.01M29 6h.01M80 9h.01" />
 	{:else if pose === 'cherche'}
-		<path class="corps" stroke-width="3.8" d="M80 71h.01M87 71h.01" />
+		<path class="body" stroke-width="3.8" d="M80 71h.01M87 71h.01" />
 	{/if}
 	<g transform={p.place}>
-		<path class="corps" stroke-width="7" d={p.legs} />
-		<path class="corps robe" stroke-width="4" d="M4 50C4 31 13 20 26 19Q25 12 28 9 38 14 41 22 46 31 55 36L59 35Q61 42 59 49 52 49 46 53H7Q4 53 4 50z" />
-		<path class="rayures" d="M11 41Q16 30 28 28.5M16 48.5Q21 39 32 37.5" />
-		{#if p.eye}<path class="oeil" d={p.eye} />{:else}<path class="oeil rond" d="M43 35.5h.01" />{/if}
+		<path class="body" stroke-width="7" d={p.legs} />
+		<path class="body coat" stroke-width="4" d="M4 50C4 31 13 20 26 19Q25 12 28 9 38 14 41 22 46 31 55 36L59 35Q61 42 59 49 52 49 46 53H7Q4 53 4 50z" />
+		<path class="stripes" d="M11 41Q16 30 28 28.5M16 48.5Q21 39 32 37.5" />
+		{#if p.eye}<path class="eye" d={p.eye} />{:else}<path class="eye circle" d="M43 35.5h.01" />{/if}
 	</g>
 </svg>
 
@@ -50,29 +50,29 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
-	.sur-sombre {
+	.on-dark {
 		--c: #f2b33d;
 		--r: #4a2817;
 		--o: #1c120c;
 	}
-	.corps {
+	.body {
 		stroke: var(--c);
 	}
-	.robe {
+	.coat {
 		fill: var(--c);
 	}
-	.rayures {
+	.stripes {
 		stroke: var(--r);
 		stroke-width: 4.6;
 	}
-	.oeil {
+	.eye {
 		stroke: var(--o);
 		stroke-width: 2.6;
 	}
-	.rond {
+	.circle {
 		stroke-width: 6.4;
 	}
-	.eclats {
+	.sparks {
 		stroke: #fff;
 		stroke-width: 5;
 	}

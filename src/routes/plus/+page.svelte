@@ -18,14 +18,14 @@
 </script>
 
 <svelte:head><title>Plus, Marquassin</title></svelte:head>
-<div class="pile ecran">
+<div class="stack screen">
 	<h1>Plus</h1>
 	{#each matches as [title, links] (title)}
-		<section class="pile serre">
+		<section class="stack tight">
 			<h2>{title}</h2>
-			<ul class="papier">
+			<ul class="paper">
 				{#each links as [route, name, what, icon] (route)}
-					<li><a href={resolve(route)}><span class="rond"><Icon name={icon} /></span><span><strong>{name}</strong> <span class="discret">{what}</span></span><span class="fleche"><Icon name="retour" size={1.1} /></span></a></li>
+					<li><a href={resolve(route)}><span class="circle"><Icon name={icon} /></span><span><strong>{name}</strong> <span class="quiet">{what}</span></span><span class="arrow"><Icon name="retour" size={1.1} /></span></a></li>
 				{/each}
 			</ul>
 		</section>
@@ -40,7 +40,7 @@
 		padding: 0.25rem 1rem;
 	}
 	li + li {
-		border-top: 1px solid var(--trait-doux);
+		border-top: 1px solid var(--stroke-soft);
 	}
 	a {
 		display: grid;
@@ -56,22 +56,22 @@
 		text-decoration: underline;
 	}
 	strong,
-	.discret {
+	.quiet {
 		display: block;
 	}
-	.discret {
+	.quiet {
 		font-size: 0.9rem;
 	}
-	.rond {
+	.circle {
 		display: grid;
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
 		border-radius: var(--r1);
-		background: var(--tapis-creux);
+		background: var(--mat-inset);
 	}
-	.fleche {
+	.arrow {
 		rotate: 180deg;
-		color: var(--encre-2);
+		color: var(--ink-2);
 	}
 </style>

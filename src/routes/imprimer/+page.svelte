@@ -2,17 +2,17 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { fieldsOf, formatValue, hasFinalRound, isShown, roundName } from '#lib/domains/games/model/fields.ts';
+	import type { Box } from '#lib/domains/games/model/game-file.ts';
 	import type { Round, Sheet } from '#lib/domains/games/model/sheet.ts';
-	import { loadSheet } from '#lib/domains/games/services/catalog.ts';
+	import { loadBox, loadSheet } from '#lib/domains/games/services/catalog.ts';
 	import type { Match } from '#lib/domains/match/model/match.ts';
 	import { readEntry } from '#lib/domains/match/model/play.ts';
 	import { computeScores } from '#lib/domains/match/model/scoring.ts';
 	import { resultSentence } from '#lib/domains/match/model/text.ts';
 	import { instruction, planLayout, sheetContent } from '#lib/domains/print/model/layout.ts';
-	import { catalogue } from '#lib/jeux/catalogue.ts';
+	import { catalogue } from '#lib/generated/catalogue.ts';
 	import { formatDate, formatNumber } from '#lib/shared/model/text.ts';
 	import { app } from '#lib/shared/state/app.svelte.ts';
-	import boxes from '#lib/boites.json';
 	import BoxSheet from '#lib/domains/print/components/BoxSheet.svelte';
 
 	let match = $state.raw<Match | null>(null);
@@ -34,9 +34,7 @@
 	const orientation = $derived(chosenOrientation ?? ((match ? match.participants.length : players) > 5 ? 'landscape' : 'portrait'));
 	let error = $state('');
 
-	const boxOf = (id: string) =>
-		Object.hasOwn(boxes, id) ? (boxes as Record<string, { mm: number[] | null; sur: boolean }>)[id] : undefined;
-	const box = $derived(sheet && boxOf(sheet.id));
+	let box = $state.raw<Box | null>(null);
 	/** Without dimensions, the A4 page is stored as it is. */
 	const measured = $derived(boxLength !== null && boxWidth !== null && boxLength >= 40 && boxWidth >= 40);
 	const content = $derived(sheet && sheetContent(sheet, players));
@@ -44,14 +42,16 @@
 
 	async function choose(id: string) {
 		error = '';
-		const f = await loadSheet(id).catch(() => null);
+		const [f, b] = await Promise.all([loadSheet(id), loadBox(id)]).catch(() => [null, null]);
+		/* Another game was chosen in the meantime. */
+		if (id !== gameId) return;
 		if (!f) {
 			error = 'Cette feuille ne se charge pas. Choisissez-en une autre, ou réessayez avec le réseau.';
 			return;
 		}
 		sheet = f;
+		box = b;
 		players = f.mode === 'equipes' ? 2 : f.mode === 'cooperatif' ? 5 : Math.min(8, f.joueurs.max);
-		const b = boxOf(f.id);
 		[boxLength, boxWidth] = b?.mm ? [b.mm[0]!, b.mm[1]!] : [null, null];
 	}
 	onMount(async () => {
@@ -102,31 +102,31 @@
 
 <svelte:head><title>{sheet ? `Imprimer ${sheet.nom}` : 'Imprimer une feuille'}, Marquassin</title></svelte:head>
 
-<div class="pile reglages">
+<div class="stack settings">
 	<h1>Imprimer {match ? 'la partie' : 'une feuille vierge'}</h1>
-	{#if error}<p class="erreur" role="alert">{error}</p>{/if}
+	{#if error}<p class="error" role="alert">{error}</p>{/if}
 	<div class="options">
 		{#if !match}
-			<div class="champ">
+			<div class="field">
 				<label for="jeu">Jeu</label>
 				<select id="jeu" bind:value={gameId} onchange={() => choose(gameId)}>
 					{#each [...catalogue, ...custom] as j (j.id)}<option value={j.id}>{j.nom}</option>{/each}
 				</select>
 			</div>
-			{#if !(inBox && sheet?.mode === 'cooperatif' && sheet.manches !== 1)}<div class="champ">
+			{#if !(inBox && sheet?.mode === 'cooperatif' && sheet.manches !== 1)}<div class="field">
 				<label for="joueurs">{sheet?.mode === 'equipes' ? 'Équipes' : sheet?.mode === 'cooperatif' ? 'Parties' : 'Joueurs'}</label>
 				<select id="joueurs" bind:value={players}>
 					{#each { length: sheet?.mode === 'cooperatif' ? 8 : (sheet?.joueurs.max ?? 8) }, i}<option value={i + 1}>{i + 1}</option>{/each}
 				</select>
 			</div>{/if}
 			{#if sheet?.manches === null && !inBox}
-				<div class="champ">
+				<div class="field">
 					<label for="manches">Manches</label>
 					<select id="manches" bind:value={rounds}>{#each [5, 10, 15, 20] as n (n)}<option value={n}>{n}</option>{/each}</select>
 				</div>
 			{/if}
 		{/if}
-		<div class="champ">
+		<div class="field">
 			<label for="papier">Papier</label>
 			<select id="papier" bind:value={() => (match ? paper : paperChoice), (v) => (paperChoice = v)}>
 				{#if !match}<option value="boite">Boîte du jeu</option>{/if}
@@ -134,21 +134,21 @@
 			</select>
 		</div>
 		{#if inBox}
-			<div class="champ">
+			<div class="field">
 				<label for="longueur">Longueur, en mm</label>
 				<input id="longueur" type="number" inputmode="numeric" min="40" max="700" bind:value={boxLength} />
 			</div>
-			<div class="champ">
+			<div class="field">
 				<label for="largeur">Largeur, en mm</label>
 				<input id="largeur" type="number" inputmode="numeric" min="40" max="700" bind:value={boxWidth} />
 			</div>
-		{:else}<div class="champ">
+		{:else}<div class="field">
 			<label for="sens">Orientation</label>
 			<select id="sens" bind:value={() => orientation, (v) => (chosenOrientation = v)}><option value="portrait">Portrait</option><option value="landscape">Paysage</option></select>
 		</div>{/if}
 	</div>
 	{#if inBox}
-		<label class="coche"><input type="checkbox" bind:checked={plain} /> Économiser l'encre, sans illustration</label>
+		<label class="check"><input type="checkbox" bind:checked={plain} /> Économiser l'encre, sans illustration</label>
 		<div role="status">
 			{#if layout}<p>{instruction(layout)}</p>
 			{:else if sheet}<p>Cette boîte est trop petite pour autant de colonnes. Choisissez moins de joueurs, ou le papier A4.</p>{/if}
@@ -156,9 +156,9 @@
 			{:else if box && !box.sur}<p>Les dimensions de cette boîte sont à vérifier : mesurez la vôtre avant de couper.</p>{/if}
 		</div>
 	{/if}
-	<div class="rang">
-		<button class="btn principal" type="button" disabled={!sheet || (inBox && !layout)} onclick={() => print()}>Imprimer</button>
-		<p class="discret">Pour un fichier PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.{inBox ? " Gardez l'échelle à 100 %." : ''}</p>
+	<div class="line">
+		<button class="btn primary" type="button" disabled={!sheet || (inBox && !layout)} onclick={() => print()}>Imprimer</button>
+		<p class="quiet">Pour un fichier PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.{inBox ? " Gardez l'échelle à 100 %." : ''}</p>
 	</div>
 	<h2>Aperçu</h2>
 </div>
@@ -166,17 +166,17 @@
 {#if sheet}
 	{const f = $derived(sheet)}
 	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-	<div class="apercu" role="region" aria-label="Aperçu de la feuille" tabindex="0" bind:clientWidth={frameWidth}>
+	<div class="preview" role="region" aria-label="Aperçu de la feuille" tabindex="0" bind:clientWidth={frameWidth}>
 		{#if inBox}
 			{#if layout && content}
 				<!-- Shrunk to the width of the screen; the paper keeps the real size. -->
-				<div class="echelle" style:zoom={frameWidth ? Math.min(1, (frameWidth - 24) / (layout.page[0] * 3.7796)) : 1}>
+				<div class="scale" style:zoom={frameWidth ? Math.min(1, (frameWidth - 24) / (layout.page[0] * 3.7796)) : 1}>
 					<BoxSheet sheet={f} {content} {layout} {plain} />
 				</div>
 			{/if}
-		{:else}<article class="feuille" data-papier={paper} data-sens={orientation}>
-			<div class="entete">
-				<p class="titre">{f.nom}</p>
+		{:else}<article class="sheet" data-paper={paper} data-orientation={orientation}>
+			<div class="header">
+				<p class="title">{f.nom}</p>
 				<p>{match ? formatDate(match.termineeLe ?? match.creeLe) : 'Date :'}</p>
 			</div>
 			{#if match?.statut === 'terminee'}<p>{resultSentence(match)}</p>{/if}
@@ -192,21 +192,21 @@
 					<tbody>
 						{#if !single}
 							{#if f.manches !== 1}
-								<tr class="manche"><th scope="rowgroup" colspan={names.length + 1}>{roundName(f, m)}</th></tr>
+								<tr class="round"><th scope="rowgroup" colspan={names.length + 1}>{roundName(f, m)}</th></tr>
 							{/if}
 							{#each fieldsOf(f, m) as c, i (c.id)}
 								{#if f.manches === 1 && c.section && c.section !== fieldsOf(f, m)[i - 1]?.section}
-									<tr class="manche"><th scope="rowgroup" colspan={names.length + 1}>{c.section}</th></tr>
+									<tr class="round"><th scope="rowgroup" colspan={names.length + 1}>{c.section}</th></tr>
 								{/if}
 								<tr>
 									<th scope="row">{c.libelle}</th>
 									{#each names as _, k (k)}
-										<td>{#if match}{formatValue(c, readEntry(match, m, match.participants[k]!.id, c.id))}{:else if c.type === 'case'}<span class="carre"></span>{/if}</td>
+										<td>{#if match}{formatValue(c, readEntry(match, m, match.participants[k]!.id, c.id))}{:else if c.type === 'case'}<span class="square"></span>{/if}</td>
 									{/each}
 								</tr>
 							{/each}
 							{#each (f.calculs ?? []).filter((c) => isShown(c) && (c.portee ?? 'manche') === (m === 'F' ? 'partie' : 'manche')) as c (c.id)}
-								<tr class="calcul">
+								<tr class="computed">
 									<th scope="row">{c.libelle}</th>
 									{#each names as _, k (k)}<td>{nb(m === 'F' ? r?.participants[k]?.final?.computations[c.id] : r?.participants[k]?.rounds[m]?.computations[c.id])}</td>{/each}
 								</tr>
@@ -229,7 +229,7 @@
 			</table>
 			{#if match?.note}<p>Note : {match.note}</p>{/if}
 			{#if !match}
-				<div class="pied">
+				<div class="foot">
 					{#each f.champs.filter((c) => c.aide) as c (c.id)}<p>{c.libelle} : {c.aide}.</p>{/each}
 					{#each f.remarques ?? [] as x (x)}<p>{x}</p>{/each}
 				</div>
@@ -245,16 +245,16 @@
 		grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
 		max-width: 60rem;
 	}
-	.apercu {
+	.preview {
 		/* Also holds hidden texts, which are positioned absolutely. */
 		position: relative;
 		overflow-x: auto;
 		margin-top: 0.5rem;
 		padding: 0.75rem;
-		background: var(--tapis-creux);
+		background: var(--mat-inset);
 		border-radius: 0.375rem;
 	}
-	.feuille {
+	.sheet {
 		background: #fff;
 		color: #000;
 		width: 210mm;
@@ -262,29 +262,29 @@
 		font-size: 11pt;
 		line-height: 1.25;
 	}
-	.feuille[data-sens='landscape'] {
+	.sheet[data-orientation='landscape'] {
 		width: 297mm;
 	}
-	.feuille[data-papier='A5'] {
+	.sheet[data-paper='A5'] {
 		width: 148mm;
 		padding: 8mm;
 		font-size: 9pt;
 	}
-	.feuille[data-papier='A5'][data-sens='landscape'] {
+	.sheet[data-paper='A5'][data-orientation='landscape'] {
 		width: 210mm;
 	}
-	.entete {
+	.header {
 		display: flex;
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 2em;
 		padding-bottom: 3mm;
 	}
-	.entete p:last-child {
+	.header p:last-child {
 		min-width: 12em;
 	}
-	.titre {
-		font-family: var(--titre);
+	.title {
+		font-family: var(--title);
 		font-size: 1.8em;
 	}
 	table {
@@ -302,8 +302,8 @@
 		overflow-wrap: anywhere;
 		font-variant-numeric: tabular-nums;
 	}
-	[data-papier='A5'] th,
-	[data-papier='A5'] td {
+	[data-paper='A5'] th,
+	[data-paper='A5'] td {
 		height: 6mm;
 	}
 	thead th {
@@ -315,18 +315,18 @@
 		text-align: left;
 		font-weight: 500;
 	}
-	[data-papier='A5'] th:first-child {
+	[data-paper='A5'] th:first-child {
 		width: 34mm;
 	}
 	tbody {
 		break-inside: avoid;
 	}
-	.manche th {
+	.round th {
 		height: 6mm;
 		font-weight: 700;
 		border-inline-color: transparent;
 	}
-	.calcul th {
+	.computed th {
 		font-style: italic;
 	}
 	.score th,
@@ -341,40 +341,40 @@
 		font-size: 1.25em;
 		font-weight: 800;
 	}
-	.carre {
+	.square {
 		display: inline-block;
 		width: 4mm;
 		height: 4mm;
 		border: 0.4mm solid #000;
 		vertical-align: middle;
 	}
-	.pied {
+	.foot {
 		font-size: 0.85em;
 	}
-	.pied p {
+	.foot p {
 		max-width: none;
 	}
-	.coche {
+	.check {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		min-height: 2.75rem;
 	}
 	@media print {
-		.echelle {
+		.scale {
 			zoom: 1 !important;
 		}
-		.reglages {
+		.settings {
 			display: none;
 		}
-		.apercu {
+		.preview {
 			overflow: visible;
 			margin: 0;
 			padding: 0;
 			background: none;
 		}
-		.feuille,
-		.feuille[data-papier][data-sens] {
+		.sheet,
+		.sheet[data-paper][data-orientation] {
 			width: 100%;
 			padding: 0;
 		}

@@ -25,7 +25,7 @@ const synchroniser = async (page: Page) => {
 test('compte : clé, reprise sur un second appareil, coupure et réunion des saisies', async ({ page, context, browser }) => {
 	await demarrer(page, 'feuille-libre', ['Ana', 'Bob']);
 	const partie = page.url();
-	await page.locator('.pave').getByRole('button', { name: '5', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '5', exact: true }).click();
 	await cle(context, page);
 	const code = await inscrire(page, 'Ana');
 	await page.getByRole('button', { name: 'Tout ajouter à mon compte' }).click();
@@ -45,9 +45,9 @@ test('compte : clé, reprise sur un second appareil, coupure et réunion des sai
 	await p2.evaluate(async () => void (await navigator.serviceWorker.ready));
 	await autre.setOffline(true);
 	await suivant(p2).click();
-	await p2.locator('.pave').getByRole('button', { name: '8', exact: true }).click();
+	await p2.locator('.keypad').getByRole('button', { name: '8', exact: true }).click();
 	await page.goto(partie);
-	await page.locator('.pave').getByRole('button', { name: '9', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '9', exact: true }).click();
 	await expect(total(page)).toHaveText('9');
 	await synchroniser(page);
 	await autre.setOffline(false);
@@ -55,8 +55,8 @@ test('compte : clé, reprise sur un second appareil, coupure et réunion des sai
 	await synchroniser(page);
 	for (const p of [page, p2]) {
 		await p.goto(partie);
-		await expect(p.locator('.ratelier li').nth(0)).toContainText('9');
-		await expect(p.locator('.ratelier li').nth(1)).toContainText('8');
+		await expect(p.locator('.rack li').nth(0)).toContainText('9');
+		await expect(p.locator('.rack li').nth(1)).toContainText('8');
 	}
 
 	/* Se déconnecter en retirant les données, puis revenir avec la clé. */
@@ -70,7 +70,7 @@ test('compte : clé, reprise sur un second appareil, coupure et réunion des sai
 	await page.getByRole('button', { name: 'Se connecter' }).click();
 	await expect(page.getByRole('heading', { name: 'Ana' })).toBeVisible();
 	await page.goto(partie);
-	await expect(page.locator('.ratelier li').nth(1)).toContainText('8');
+	await expect(page.locator('.rack li').nth(1)).toContainText('8');
 
 	/* Tout déconnecter : les deux appareils demandent une reconnexion et gardent leurs parties. */
 	await page.goto('compte/');
@@ -80,7 +80,7 @@ test('compte : clé, reprise sur un second appareil, coupure et réunion des sai
 	for (const p of [page, p2]) {
 		await expect(p.getByRole('heading', { name: 'Reconnectez-vous, Ana' })).toBeVisible();
 		await p.goto(partie);
-		await expect(p.locator('.ratelier li').nth(1)).toContainText('8');
+		await expect(p.locator('.rack li').nth(1)).toContainText('8');
 	}
 	await page.goto('compte/');
 	await page.getByRole('button', { name: 'Se connecter' }).click();
@@ -105,9 +105,9 @@ test('groupe : invitation, partie commune et classement', async ({ page, context
 		await expect(page.getByRole('checkbox', { name: n })).toBeChecked();
 	}
 	await page.getByRole('button', { name: 'Commencer à 2' }).click();
-	await page.locator('.pave').getByRole('button', { name: '6', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '6', exact: true }).click();
 	await suivant(page).click();
-	await page.locator('.pave').getByRole('button', { name: '2', exact: true }).click();
+	await page.locator('.keypad').getByRole('button', { name: '2', exact: true }).click();
 	await page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 	await expect(page.getByText('Victoire de Mamie avec 6 points.')).toBeVisible();
 	await synchroniser(page);
