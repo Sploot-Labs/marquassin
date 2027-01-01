@@ -142,7 +142,7 @@ const bloc = (c: Couleurs) => Object.entries(c).map(([k, v]) => `\t--${k}: ${v};
 const image = ({ taille: t, trait, svg }: Ambiance['motif']) =>
 	`url("data:image/svg+xml,${encodeURIComponent(
 		`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${t} ${t}' width='${t}' height='${t}' fill='none' stroke='#000' stroke-width='${trait}' stroke-linecap='round'>${svg}</svg>`
-	).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%2F/g, '/').replace(/%3A/g, ':').replace(/'/g, "'")}")`;
+	).replace(/%20/g, ' ').replace(/%3D/g, '=').replace(/%2F/g, '/').replace(/%3A/g, ':')}")`;
 
 const scene = (svg: string) => image({ taille: 480, trait: 0, svg }).replace("viewBox='0 0 480 480' width='480' height='480' fill='none' stroke='%23000' stroke-width='0'", "viewBox='0 0 480 120' width='480' height='120'");
 let css = '/* Written by « npm run games ». Do not edit. */\n';
