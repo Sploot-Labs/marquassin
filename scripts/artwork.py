@@ -77,10 +77,11 @@ def preparer(dossier):
         taille = list(lo.size)
     c = f['couleurs']
     visuel = {'sombre': c['sombre'], 'accent': c['accent'], 'fond': c['fond'], 'logo': taille, 'clair': (f.get('logo') or {}).get('clair', True)}
-    if f.get('credit'):
+    # L'application affiche le crédit exigé par une licence, {texte, url}. Un simple texte reste dans les sources.
+    if isinstance(f.get('credit'), dict):
         visuel['credit'] = f['credit']
     couverture(jeu, visuel)
-    return jeu, visuel, {k: f.get(k) for k in ('edition', 'logo', 'fond', 'style', 'reserve') if f.get(k)}
+    return jeu, visuel, {k: f.get(k) for k in ('edition', 'logo', 'fond', 'style', 'reserve', 'credit') if f.get(k)}
 
 
 if __name__ == '__main__':
