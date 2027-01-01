@@ -816,6 +816,31 @@ export const catalogue: EntreeCatalogue[] = [
 		"manches": 1
 	},
 	{
+		"id": "belote",
+		"nom": "Belote",
+		"symbole": "cartes",
+		"ambiance": "salon",
+		"motsCles": [
+			"cartes",
+			"plis",
+			"atout",
+			"classique",
+			"équipes",
+			"32 cartes",
+			"dix de der",
+			"capot",
+			"rebelote",
+			"traditionnel"
+		],
+		"joueurs": {
+			"min": 4,
+			"max": 4
+		},
+		"mode": "equipes",
+		"gagnant": "plus-haut",
+		"manches": null
+	},
+	{
 		"id": "beyond-the-horizon",
 		"nom": "Beyond the Horizon",
 		"symbole": "hexagone",
