@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé, égalité tranchée par la nourriture inutilisée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité tranchée par la nourriture inutilisée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oiseaux": 45,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 87,
 			"B": 87
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oiseaux": 30,
@@ -72,20 +72,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 45,
 			"B": 45,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "seul, sans nourriture restante saisie",
-		"manches": 1,
-		"saisies": {
+		"name": "seul, sans nourriture restante saisie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oiseaux": 40,
@@ -97,10 +97,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 72
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "luxor",
 	"version": 1,
-	"nom": "Luxor",
-	"motsCles": [
+	"name": "Luxor",
+	"keywords": [
 		"luxor",
 		"queen games",
 		"rüdiger dorn",
@@ -16,97 +16,97 @@
 		"temple",
 		"forgotten treasures"
 	],
-	"symbole": "colonne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "column",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Sarcophage de plus grande valeur",
-			"valeur": "interne-sarcophages",
-			"sens": "plus-haut"
+			"label": "Sarcophage de plus grande valeur",
+			"value": "interne-sarcophages",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de scores",
-			"aide": "Relevés avant le décompte final : les points des tuiles Trésor prises pendant la partie",
-			"type": "nombre",
+			"label": "Points sur la piste de scores",
+			"help": "Relevés avant le décompte final : les points des tuiles Trésor prises pendant la partie",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "aventuriers",
-			"libelle": "Position des aventuriers",
-			"aide": "Total des nombres inscrits au mur près de vos 5 aventuriers. 0 sur l'escalier ou couché devant Anubis",
+			"label": "Position des aventuriers",
+			"help": "Total des nombres inscrits au mur près de vos 5 aventuriers. 0 sur l'escalier ou couché devant Anubis",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 65
 		},
 		{
 			"id": "sarcophage-5",
-			"libelle": "Sarcophage de valeur 5",
-			"aide": "Pour le premier aventurier entré dans la chambre funéraire",
+			"label": "Sarcophage de valeur 5",
+			"help": "Pour le premier aventurier entré dans la chambre funéraire",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		},
 		{
 			"id": "sarcophage-3",
-			"libelle": "Sarcophage de valeur 3",
-			"aide": "Pour le deuxième aventurier entré. La même personne peut avoir les deux",
+			"label": "Sarcophage de valeur 3",
+			"help": "Pour le deuxième aventurier entré. La même personne peut avoir les deux",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 3,
 			"exclusive": true
 		},
 		{
 			"id": "cles",
-			"libelle": "Clés restantes",
-			"unite": "une clé",
-			"aide": "1 point par clé non défaussée",
+			"label": "Clés restantes",
+			"unit": "une clé",
+			"help": "1 point par clé non défaussée",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "series",
-			"libelle": "Séries de tuiles Trésor",
-			"unite": "une série",
-			"aide": "Un vase, une statue et un bijou, avec 2 jokers au plus : 3, 7, 12, 18, 25, 33, 42 points, puis 52 dès 8 séries",
+			"label": "Séries de tuiles Trésor",
+			"unit": "une série",
+			"help": "Un vase, une statue et un bijou, avec 2 jokers au plus : 3, 7, 12, 18, 25, 33, 42 points, puis 52 dès 8 séries",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "scarabees",
-			"libelle": "Points des scarabées",
-			"aide": "Total des nombres inscrits sur vos tuiles Scarabée, 0 sans tuile",
+			"label": "Points des scarabées",
+			"help": "Total des nombres inscrits sur vos tuiles Scarabée, 0 sans tuile",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-series",
-			"libelle": "Points des séries",
-			"valeur": {
+			"label": "Points des séries",
+			"value": {
 				"table": {
-					"valeur": {
+					"value": {
 						"min": [
 							"series",
 							8
@@ -128,17 +128,17 @@
 		},
 		{
 			"id": "interne-sarcophages",
-			"libelle": "Points des sarcophages",
-			"valeur": {
-				"somme": [
+			"label": "Points des sarcophages",
+			"value": {
+				"sum": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"sarcophage-5",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"sarcophage-3",
 							0
 						]
@@ -148,7 +148,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"aventuriers",
 			"interne-sarcophages",
@@ -158,12 +158,12 @@
 		]
 	},
 	"source": {
-		"titre": "Luxor, règle du jeu, Queen Games, 2018",
+		"title": "Luxor, règle du jeu, Queen Games, 2018",
 		"url": "https://cdn.1j1ju.com/medias/9f/01/6a-luxor-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret chiffre trois postes du décompte, pas de score complet. Les valeurs des sarcophages, des clés et des séries en viennent ; les maximums de saisie de la piste et des scarabées sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret chiffre trois postes du décompte, pas de score complet. Les valeurs des sarcophages, des clés et des séries en viennent ; les maximums de saisie de la piste et des scarabées sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le sarcophage de plus grande valeur l'emporte. Si personne à égalité n'en a, la victoire est partagée.",
 		"Une tuile Trésor joker qui ne complète aucune série ne rapporte rien.",
 		"Les extensions ne sont pas prises en compte."

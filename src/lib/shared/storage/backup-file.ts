@@ -9,29 +9,29 @@ const MAX_DOCUMENTS = 20_000;
 
 export interface Backup {
 	application: 'marquassin';
-	format: 1;
-	exporteLe: string;
-	joueurs: unknown[];
-	feuilles: unknown[];
-	parties: unknown[];
-	favoris: string[];
+	format: 2;
+	exportedAt: string;
+	players: unknown[];
+	sheets: unknown[];
+	matches: unknown[];
+	favorites: string[];
 }
 
 export async function exportBackup(store: Store): Promise<Backup> {
 	const [players, sheets, matches, unreadable] = await Promise.all([
-		store.list('joueur'),
-		store.list('feuille'),
-		store.list('partie'),
+		store.list('player'),
+		store.list('sheet'),
+		store.list('match'),
 		store.unreadable()
 	]);
 	return {
 		application: 'marquassin',
-		format: 1,
-		exporteLe: new Date().toISOString(),
-		joueurs: players,
-		feuilles: sheets,
-		parties: [...matches, ...unreadable],
-		favoris: (await store.getSetting<string[]>('favoris')) ?? []
+		format: 2,
+		exportedAt: new Date().toISOString(),
+		players,
+		sheets,
+		matches: [...matches, ...unreadable],
+		favorites: (await store.getSetting<string[]>('favorites')) ?? []
 	};
 }
 
@@ -43,7 +43,8 @@ export interface ImportReport {
 
 function describe(d: unknown): string {
 	if (!isObject(d)) return 'Élément sans nom';
-	const f = isObject(d.feuille) ? d.feuille.nom : d.nom;
+	const sheet = d.sheet ?? d.feuille;
+	const f = isObject(sheet) ? (sheet.name ?? sheet.nom) : (d.name ?? d.nom);
 	return typeof f === 'string' ? f.slice(0, 60) : 'Élément sans nom';
 }
 
@@ -59,11 +60,12 @@ export async function importBackup(store: Store, text: string): Promise<ImportRe
 	/* « ardoise »: first name of the site, its exports stay readable. */
 	if (!isObject(raw) || !['marquassin', 'ardoise'].includes(raw.application as string))
 		throw new Error("Ce fichier ne vient pas de Marquassin. Choisissez un export du site.");
-	if (raw.format !== 1)
+	if (raw.format !== 1 && raw.format !== 2)
 		throw new Error("Cet export vient d'une version plus récente. Mettez le site à jour, puis réessayez.");
 
 	const report: ImportReport = { added: 0, merged: 0, rejected: [] };
-	const listNames = { joueur: 'joueurs', feuille: 'feuilles', partie: 'parties' } as const;
+	/* The lists of the exports of format 1 had French names. */
+	const listNames = raw.format === 1 ? { player: 'joueurs', sheet: 'feuilles', match: 'parties' } : { player: 'players', sheet: 'sheets', match: 'matches' };
 	let count = 0;
 	for (const type of TYPES) {
 		const list = raw[listNames[type]];
@@ -77,8 +79,8 @@ export async function importBackup(store: Store, text: string): Promise<ImportRe
 			}
 			const existing = await store.get(type, parsed.value.id);
 			/* A file cannot send data to an account or a group. */
-			const share = existing?.partage ?? { type: 'appareil' as const };
-			const doc = { ...parsed.value, partage: share };
+			const share = existing?.share ?? { type: 'device' as const };
+			const doc = { ...parsed.value, share };
 			if (existing) {
 				const merged = merge(type, existing, doc);
 				if (JSON.stringify(merged) === JSON.stringify(existing)) continue;
@@ -87,10 +89,11 @@ export async function importBackup(store: Store, text: string): Promise<ImportRe
 			await store.save(type, doc);
 		}
 	}
-	if (Array.isArray(raw.favoris)) {
-		const received = raw.favoris.filter((x) => typeof x === 'string' && x.length < 65).slice(0, 500);
-		const current = (await store.getSetting<string[]>('favoris')) ?? [];
-		await store.setSetting('favoris', [...new Set([...current, ...received])]);
+	const favorites = raw.format === 1 ? raw.favoris : raw.favorites;
+	if (Array.isArray(favorites)) {
+		const received = favorites.filter((x) => typeof x === 'string' && x.length < 65).slice(0, 500);
+		const current = (await store.getSetting<string[]>('favorites')) ?? [];
+		await store.setSetting('favorites', [...new Set([...current, ...received])]);
 	}
 	return report;
 }

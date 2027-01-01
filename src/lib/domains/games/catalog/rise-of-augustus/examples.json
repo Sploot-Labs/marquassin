@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 5 : Paolo, 64 points, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 5 : Paolo, 64 points, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Paolo": {
 				"0": {
 					"recompenses": 15,
@@ -18,18 +18,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Paolo": 64,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"Paolo"
 		]
 	},
 	{
-		"nom": "inventé : six objectifs « ? » contre aucun",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : six objectifs « ? » contre aucun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"recompenses": 10,
@@ -56,19 +56,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 52,
 			"C": 60
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux sénateurs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux sénateurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"recompenses": 12,
@@ -85,11 +85,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 42
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

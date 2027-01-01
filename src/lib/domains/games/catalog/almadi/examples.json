@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 10 : Juliette, 83 points (score d'Annette inventé, sauf son groupe de 3 Oasis et ses 6 rubis)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 10 : Juliette, 83 points (score d'Annette inventé, sauf son groupe de 3 Oasis et ses 6 rubis)",
+		"rounds": 1,
+		"entries": {
 			"Juliette": {
 				"0": {
 					"oasis": 5,
@@ -32,18 +32,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Juliette": 83,
 			"Annette": 65
 		},
-		"gagnants": [
+		"winners": [
 			"Juliette"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, avec les rubis de l'exemple page 9 (5, 5 et 4 rubis donnent 12, 12 et 4 points)",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, avec les rubis de l'exemple page 9 (5, 5 et 4 rubis donnent 12, 12 et 4 points)",
+		"rounds": 1,
+		"entries": {
 			"Bernard": {
 				"0": {
 					"oasis": 4,
@@ -87,19 +87,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Bernard": 57,
 			"Laurent": 44,
 			"Annette": 42
 		},
-		"gagnants": [
+		"winners": [
 			"Bernard"
 		]
 	},
 	{
-		"nom": "inventé : cinq personnes, égalité au deuxième rang des rubis, Oasis isolées, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cinq personnes, égalité au deuxième rang des rubis, Oasis isolées, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oasis": 0,
@@ -171,22 +171,22 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22,
 			"C": 16,
 			"D": -4,
 			"E": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : cinq personnes, cinq rangs différents aux rubis",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cinq personnes, cinq rangs différents aux rubis",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oasis": 0,
@@ -258,21 +258,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 2,
 			"C": 4,
 			"D": 8,
 			"E": 12
 		},
-		"gagnants": [
+		"winners": [
 			"E"
 		]
 	},
 	{
-		"nom": "inventé : variante Personnages, les rubis valent 1 point la paire",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : variante Personnages, les rubis valent 1 point la paire",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oasis": 2,
@@ -304,11 +304,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 41
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

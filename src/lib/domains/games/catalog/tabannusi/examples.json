@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 21, quartier 3 seul : A (rouge) marque 16, B n'y a aucun bâtiment ; le reste, non chiffré, est à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 21, quartier 3 seul : A (rouge) marque 16, B n'y a aucun bâtiment ; le reste, non chiffré, est à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "livret page 21, port seul : A (orange) 6, B (violet) 1, C (noir) 0 ; le reste, non chiffré, est à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 21, port seul : A (orange) 6, B (violet) 1, C (noir) 0 ; le reste, non chiffré, est à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -72,19 +72,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 1,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : partie complète, l'or ne compte pas dans le total",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, l'or ne compte pas dans le total",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -134,20 +134,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 129,
 			"B": 115,
 			"C": 117,
 			"D": 95
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'or",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -173,18 +173,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 110,
 			"B": 110
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité de points et d'or, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de points et d'or, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -210,11 +210,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 110,
 			"B": 110
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

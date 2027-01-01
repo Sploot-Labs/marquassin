@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16 pour A (bleu), adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16 pour A (bleu), adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 154,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 201,
 			"B": 140
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : cinq tuiles, marqueurs en haut, en bas ou non renseignés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cinq tuiles, marqueurs en haut, en bas ou non renseignés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -58,18 +58,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 166,
 			"B": 165
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée sur la piste Cerdà",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée sur la piste Cerdà",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -89,18 +89,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 100
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à la Sagrada Família, puis aux bâtiments",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à la Sagrada Família, puis aux bâtiments",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -132,19 +132,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 100,
 			"C": 100
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -166,11 +166,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 100
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,69 +1,69 @@
 {
-	"titre": "Qui fait tourner l'usine ?",
-	"champs": {
+	"title": "Qui fait tourner l'usine ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"objectif": {
-			"icone": "drapeaufin",
-			"teinte": "rouge"
+			"icon": "finish-flag",
+			"tint": "red"
 		},
 		"rotations": {
-			"icone": "retour",
-			"teinte": "orange"
+			"icon": "back",
+			"tint": "orange"
 		},
 		"jetons": {
-			"icone": "bulle",
-			"teinte": "turquoise"
+			"icon": "bubble",
+			"tint": "turquoise"
 		},
 		"citadines": {
-			"icone": "roue",
-			"teinte": "vert"
+			"icon": "wheel",
+			"tint": "green"
 		},
 		"suv": {
-			"icone": "roue",
-			"teinte": "bleu"
+			"icon": "wheel",
+			"tint": "blue"
 		},
 		"pickups": {
-			"icone": "roue",
-			"teinte": "gris"
+			"icon": "wheel",
+			"tint": "gray"
 		},
 		"sportives": {
-			"icone": "roue",
-			"teinte": "rouge"
+			"icon": "wheel",
+			"tint": "red"
 		},
 		"concepts": {
-			"icone": "roue",
-			"teinte": "noir"
+			"icon": "wheel",
+			"tint": "black"
 		},
 		"designs": {
-			"icone": "hexagone",
-			"teinte": "rose"
+			"icon": "hexagon",
+			"tint": "pink"
 		},
 		"nb-designs": {
-			"icone": "hexagone",
-			"teinte": "gris"
+			"icon": "hexagon",
+			"tint": "gray"
 		},
 		"formation-conception": {
-			"icone": "losange",
-			"teinte": "bleu"
+			"icon": "diamond",
+			"tint": "blue"
 		},
 		"formation-logistique": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"formation-assemblage": {
-			"icone": "usine",
-			"teinte": "orange"
+			"icon": "factory",
+			"tint": "orange"
 		},
 		"formation-recherche": {
-			"icone": "eclair",
-			"teinte": "vert"
+			"icon": "bolt",
+			"tint": "green"
 		},
 		"formation-administration": {
-			"icone": "parchemin",
-			"teinte": "gris"
+			"icon": "scroll",
+			"tint": "gray"
 		}
 	}
 }

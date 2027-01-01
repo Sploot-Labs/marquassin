@@ -1,6 +1,6 @@
 # Données
 
-Les noms de champs, de tables et de types sont en français dans tout ce qui est enregistré. Ce choix d'origine sera changé en une seule fois, voir les [décisions](./decisions.md).
+Les noms de champs, de tables et de types sont en anglais dans tout ce qui est enregistré. Ils étaient en français au format 1, voir [plus bas](#le-format-1-en-français).
 
 ## Les documents
 
@@ -8,50 +8,50 @@ Les noms de champs, de tables et de types sont en français dans tout ce qui est
 classDiagram
   class Document {
     id
-    partage
-    creeLe
-    modifieLe
-    supprimeLe
+    share
+    createdAt
+    updatedAt
+    deletedAt
   }
-  class Joueur {
-    nom
-    couleur
-    symbole
+  class Player {
+    name
+    color
+    symbol
   }
-  class FeuillePerso {
-    feuille
+  class CustomSheet {
+    sheet
   }
-  class Partie {
+  class Match {
     format
-    feuille
+    sheet
     participants
-    manches
-    saisies
+    rounds
+    entries
     note
-    statut
+    status
     dates
-    journal
-    refaire
+    log
+    redo
     position
   }
-  Document <|-- Joueur
-  Document <|-- FeuillePerso
-  Document <|-- Partie
-  Partie *-- Feuille : copie
-  FeuillePerso *-- Feuille
+  Document <|-- Player
+  Document <|-- CustomSheet
+  Document <|-- Match
+  Match *-- Sheet : copie
+  CustomSheet *-- Sheet
 ```
 
 Un document supprimé n'a plus que les champs communs : cette trace apprend la suppression aux autres appareils. Un document jamais partagé est effacé tout de suite, sans trace.
 
-`partage` vaut `appareil`, `compte` ou `groupe`, avec l'identifiant du compte ou du groupe. Côté serveur il devient une portée, par exemple `groupe:3f2a...`, qui décide de qui peut lire et écrire.
+`share` vaut `device`, `account` ou `group`, avec l'identifiant du compte ou du groupe. Côté serveur il devient une portée, par exemple `group:3f2a...`, qui décide de qui peut lire et écrire.
 
 ## La partie
 
-`feuille` est une copie complète de la feuille du jeu, prise au début. `participants` contient des joueurs, ou des équipes qui listent leurs joueurs.
+`sheet` est une copie complète de la feuille du jeu, prise au début. `participants` contient des joueurs, ou des équipes qui listent leurs joueurs.
 
-`saisies` associe à chaque case sa valeur `v` et sa date `t`. Une case effacée garde une entrée, avec `v` à `null` : sans elle, une fusion ferait revenir l'ancienne valeur. `dates` joue le même rôle pour les propriétés simples, comme la note ou le statut.
+`entries` associe à chaque case sa valeur `v` et sa date `t`. Une case effacée garde une entrée, avec `v` à `null` : sans elle, une fusion ferait revenir l'ancienne valeur. `dates` joue le même rôle pour les propriétés simples, comme la note ou le statut.
 
-`journal` et `refaire` contiennent les actions, avec la valeur d'avant et d'après. C'est ce qui permet d'annuler, même après une fermeture. Le journal garde les 300 dernières.
+`log` et `redo` contiennent les actions, avec la valeur d'avant et d'après. C'est ce qui permet d'annuler, même après une fermeture. Le journal garde les 300 dernières.
 
 Les totaux ne sont jamais enregistrés. `computeScores` les recalcule à partir des saisies et de la feuille.
 
@@ -65,26 +65,36 @@ Pour un joueur ou une feuille personnelle, la copie la plus récente l'emporte e
 
 ## Dans le navigateur
 
-La base IndexedDB s'appelle `ardoise`, premier nom du site. La renommer ferait disparaître les parties enregistrées. Elle a cinq magasins : `partie`, `joueur`, `feuille`, `reglage` pour les réglages et les curseurs de synchronisation, et `envoi` pour la file des documents à envoyer.
+La base IndexedDB s'appelle `marquassin`. Elle a cinq magasins : `match`, `player`, `sheet`, `setting` pour les réglages et les curseurs de synchronisation, et `outgoing` pour la file des documents à envoyer.
 
 `src/lib/shared/storage/store.ts` décrit la seule porte vers ces données. Le reste du site ignore qu'il s'agit d'IndexedDB.
 
-`localStorage` contient quelques réglages lus avant l'affichage, comme le thème, et les copies de secours des parties sous `secours:<id>`.
+`localStorage` contient quelques réglages lus avant l'affichage, comme le thème, et les copies de secours des parties sous `draft:<id>`.
 
 ## Sur le serveur
 
 La base SQLite est décrite étape par étape dans `server/shared/database.ts`. `PRAGMA user_version` donne la dernière étape appliquée. Les tables se lisent par domaine.
 
-Les comptes occupent `comptes`, `cles` (clés d'accès), `secours`, `sessions`, `defis`, `adresses`, `codes`, `preuves` et `compteurs`. Les groupes occupent `groupes`, `membres`, `invitations` et `liens` (familles reliées).
+Les comptes occupent `accounts`, `passkeys`, `recovery_codes`, `sessions`, `challenges`, `addresses`, `codes`, `proofs` et `counters`. Les groupes occupent `groups`, `members`, `invitations` et `group_links` (familles reliées).
 
-La synchronisation occupe `documents`, `retraits` et `sequence`. Chaque écriture prend un numéro croissant dans `sequence` : un appareil demande ce qui a changé depuis le dernier numéro qu'il connaît. `retraits` signale qu'un document a quitté une portée.
+La synchronisation occupe `documents`, `withdrawals` et `sequence`. Chaque écriture prend un numéro croissant dans `sequence` : un appareil demande ce qui a changé depuis le dernier numéro qu'il connaît. `withdrawals` signale qu'un document a quitté une portée.
 
-Les joueurs reliés entre comptes occupent `personnes`, `fiches`, `identifiants`, `proches`, `propositions`, `presences`, `vues` et `souvenirs`. Une personne réunit les fiches d'un même joueur dans plusieurs listes, et `vues` dit quelles parties des autres un compte reçoit.
+Les joueurs reliés entre comptes occupent `people`, `cards`, `identifiers`, `relatives`, `proposals`, `presences`, `views` et `memories`. Une personne réunit les fiches d'un même joueur dans plusieurs listes, et `views` dit quelles parties des autres un compte reçoit.
 
-`photos` et `demandes` comptent l'usage des services facultatifs.
+`photos` et `game_requests` comptent l'usage des services facultatifs.
 
 Effacer un compte efface en cascade ce qui en dépend. Les parties laissées dans un groupe y restent, sans auteur.
 
 ## Faire évoluer un format
 
 Dans le navigateur et sur le serveur, on ajoute une étape à la fin de `STEPS`, sans toucher aux précédentes. Pour un document, on augmente `MATCH_FORMAT` ou `SHEET_FORMAT` et on ajoute la fonction correspondante dans `src/lib/shared/documents/migrations.ts`. Un document plus récent que le site est refusé avec un message qui invite à mettre à jour.
+
+## Le format 1, en français
+
+Les noms des deux formats sont dans une seule table, `src/lib/shared/documents/names.ts`, lue dans les deux sens par `convert.ts`. Ce convertisseur reste pour toujours : un vieux fichier d'export doit encore s'ouvrir. L'ordre des clés ne change pas, pour que le départage d'une fusion donne le même résultat avant et après. Chaque document est converti puis reconverti, et n'est accepté que si l'on retrouve l'original.
+
+Sur un appareil, l'ancienne base s'appelle `ardoise`. `src/lib/legacy` la reconnaît sans la créer, montre un bouton, puis écrit tout dans la nouvelle base en une seule transaction. L'ancienne n'est pas effacée : elle sert si l'on revient au site précédent, et garde les documents impossibles à convertir. La préférence `conversion` dit ce qui a été fait. Les copies de secours laissées par un onglet resté sur l'ancien site sont reprises à chaque démarrage.
+
+Sur le serveur, l'étape 7 convertit la base au démarrage. Elle est d'abord copiée et vérifiée dans `marquassin.db.format-1`, gardée 7 jours. Si la copie échoue, le serveur ne démarre pas et la base reste intacte. Un document impossible à convertir va dans la table `unconverted`.
+
+Tout ce qui parle à l'ancien site est dans `server/legacy` et `src/lib/legacy`, pour pouvoir être supprimé d'un coup.

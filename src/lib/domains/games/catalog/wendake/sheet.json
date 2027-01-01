@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "wendake",
 	"version": 1,
-	"nom": "Wendake",
-	"motsCles": [
+	"name": "Wendake",
+	"keywords": [
 		"wendat",
 		"hurons",
 		"tribus",
@@ -16,106 +16,106 @@
 		"renegade",
 		"danilo sabia"
 	],
-	"symbole": "feu",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "fire",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place dans l'ordre du tour",
-			"valeur": {
-				"siVide": [
+			"label": "Place dans l'ordre du tour",
+			"value": {
+				"ifEmpty": [
 					"ordre",
 					9
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "haut-a",
-			"libelle": "Premier duo, une piste",
-			"aide": "Position finale de votre marqueur, points des tuiles Tortues compris. 25 au plus",
+			"label": "Premier duo, une piste",
+			"help": "Position finale de votre marqueur, points des tuiles Tortues compris. 25 au plus",
 			"section": "Premier duo de pistes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "haut-b",
-			"libelle": "Premier duo, l'autre piste",
-			"aide": "La piste collée à la précédente. Seule la plus faible des deux compte",
+			"label": "Premier duo, l'autre piste",
+			"help": "La piste collée à la précédente. Seule la plus faible des deux compte",
 			"section": "Premier duo de pistes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "bas-a",
-			"libelle": "Second duo, une piste",
-			"aide": "Position finale de votre marqueur, points des tuiles Tortues compris. 25 au plus",
+			"label": "Second duo, une piste",
+			"help": "Position finale de votre marqueur, points des tuiles Tortues compris. 25 au plus",
 			"section": "Second duo de pistes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "bas-b",
-			"libelle": "Second duo, l'autre piste",
-			"aide": "La piste collée à la précédente. Seule la plus faible des deux compte",
+			"label": "Second duo, l'autre piste",
+			"help": "La piste collée à la précédente. Seule la plus faible des deux compte",
 			"section": "Second duo de pistes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "jetons",
-			"libelle": "Échange de tuiles non utilisé",
-			"unite": "un jeton",
-			"aide": "1 point par jeton encore en votre possession. Un seul jeton par personne, deux pour la tribu Seneca",
+			"label": "Échange de tuiles non utilisé",
+			"unit": "un jeton",
+			"help": "1 point par jeton encore en votre possession. Un seul jeton par personne, deux pour la tribu Seneca",
 			"section": "Bonus",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 2
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "Seulement en cas d'égalité : la personne la plus proche de la première place l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "Seulement en cas d'égalité : la personne la plus proche de la première place l'emporte",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "premier-duo",
-			"libelle": "Points du premier duo",
-			"valeur": {
+			"label": "Points du premier duo",
+			"value": {
 				"min": [
 					"haut-a",
 					"haut-b"
@@ -124,8 +124,8 @@
 		},
 		{
 			"id": "second-duo",
-			"libelle": "Points du second duo",
-			"valeur": {
+			"label": "Points du second duo",
+			"value": {
 				"min": [
 					"bas-a",
 					"bas-b"
@@ -134,19 +134,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"premier-duo",
 			"second-duo",
 			"jetons"
 		]
 	},
 	"source": {
-		"titre": "Wendake, livret de règles français, Placentia Games, 2017, 16 pages",
+		"title": "Wendake, livret de règles français, Placentia Games, 2017, 16 pages",
 		"url": "https://cdn.1j1ju.com/medias/32/14/26-wendake-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et exemple page 13, formation des duos page 4, tribu Seneca page 16. Dans l'exemple, les valeurs qui ne comptent pas et l'ordre du tour ont été lus sur l'image. Mode solo et extension non couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et exemple page 13, formation des duos page 4, tribu Seneca page 16. Dans l'exemple, les valeurs qui ne comptent pas et l'ordre du tour ont été lus sur l'image. Mode solo et extension non couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de saisir, révélez vos tuiles Tortues et avancez vos marqueurs sur les pistes indiquées.",
 		"Les duos sont formés au hasard à la mise en place, parmi Économie, Guerre, Rituels et Masques. Tout le monde saisit les pistes dans le même ordre.",
 		"Égalité : la personne la plus proche de la première place dans l'ordre du tour l'emporte."

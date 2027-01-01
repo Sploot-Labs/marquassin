@@ -1,53 +1,53 @@
 {
-	"titre": "Qui a le plus beau parc d'attractions ?",
-	"champs": {
+	"title": "Qui a le plus beau parc d'attractions ?",
+	"fields": {
 		"attraction-1": {
-			"icone": "roue",
-			"teinte": "rouge"
+			"icon": "wheel",
+			"tint": "red"
 		},
 		"attraction-2": {
-			"icone": "ballon",
-			"teinte": "orange"
+			"icon": "ball",
+			"tint": "orange"
 		},
 		"attraction-3": {
-			"icone": "artifice",
-			"teinte": "violet"
+			"icon": "firework",
+			"tint": "purple"
 		},
 		"attraction-4": {
-			"icone": "fauteuil",
-			"teinte": "bleu"
+			"icon": "armchair",
+			"tint": "blue"
 		},
 		"attraction-5": {
-			"icone": "etoile",
-			"teinte": "rose"
+			"icon": "star",
+			"tint": "pink"
 		},
 		"objectifs": {
-			"icone": "parchemin",
-			"teinte": "bleu"
+			"icon": "scroll",
+			"tint": "blue"
 		},
 		"objectifs-rates": {
-			"icone": "x",
-			"teinte": "rouge"
+			"icon": "x",
+			"tint": "red"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"personnel": {
-			"icone": "joueurs",
-			"teinte": "brun"
+			"icon": "players",
+			"tint": "brown"
 		},
 		"recompense": {
-			"icone": "medaille",
-			"teinte": "vert"
+			"icon": "medal",
+			"tint": "green"
 		},
 		"etoiles": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"nombre-objectifs": {
-			"icone": "coche",
-			"teinte": "turquoise"
+			"icon": "tick",
+			"tint": "turquoise"
 		}
 	}
 }

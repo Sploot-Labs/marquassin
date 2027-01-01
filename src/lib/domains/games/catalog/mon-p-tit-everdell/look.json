@@ -1,17 +1,17 @@
 {
-	"titre": "Qui mènera la plus belle parade ?",
-	"champs": {
+	"title": "Qui mènera la plus belle parade ?",
+	"fields": {
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"defiles": {
-			"icone": "drapeau",
-			"teinte": "violet"
+			"icon": "flag",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

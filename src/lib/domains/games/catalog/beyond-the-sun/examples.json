@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie complète à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tech-1": 4,
@@ -46,19 +46,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 41,
 			"C": 26
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux disques de production restants",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux disques de production restants",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tech-1": 4,
@@ -94,18 +94,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 26
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : disques à égalité, départage aux cubes Population",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : disques à égalité, départage aux cubes Population",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tech-1": 1,
@@ -141,18 +141,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : dernier départage aux cristaux de minerai",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : dernier départage aux cristaux de minerai",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tech-1": 1,
@@ -188,11 +188,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

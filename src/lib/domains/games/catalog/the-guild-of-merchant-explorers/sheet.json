@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "the-guild-of-merchant-explorers",
 	"version": 1,
-	"nom": "La Guilde des Expéditions Marchandes",
-	"motsCles": [
+	"name": "La Guilde des Expéditions Marchandes",
+	"keywords": [
 		"the guild of merchant explorers",
 		"guild of merchant explorers",
 		"exploration",
@@ -15,85 +15,85 @@
 		"aeg",
 		"origames"
 	],
-	"symbole": "boussole",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "compass",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Tours d'Observation",
-			"valeur": "tours",
-			"sens": "plus-haut"
+			"label": "Tours d'Observation",
+			"value": "tours",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Villages",
-			"valeur": "villages",
-			"sens": "plus-haut"
+			"label": "Villages",
+			"value": "villages",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "pieces",
-			"libelle": "Pièces gagnées",
-			"aide": "Valeur totale de vos pièces à la fin de l'Âge IV, avant de compter les cartes Trésor",
-			"type": "nombre",
+			"label": "Pièces gagnées",
+			"help": "Valeur totale de vos pièces à la fin de l'Âge IV, avant de compter les cartes Trésor",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "vases",
-			"libelle": "Cartes Vase",
-			"unite": "un vase",
-			"aide": "Nombre de cartes : 1, 4, 9 puis 16 pièces, et 4 par vase au-delà de 4",
+			"label": "Cartes Vase",
+			"unit": "un vase",
+			"help": "Nombre de cartes : 1, 4, 9 puis 16 pièces, et 4 par vase au-delà de 4",
 			"section": "Cartes Trésor",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "autres-tresors",
-			"libelle": "Autres cartes Trésor",
-			"aide": "Pièces données par vos cartes gardées. Selon la carte : 1 par village du terrain montré, 1 pour 2 villages ou 1 par tour",
+			"label": "Autres cartes Trésor",
+			"help": "Pièces données par vos cartes gardées. Selon la carte : 1 par village du terrain montré, 1 pour 2 villages ou 1 par tour",
 			"section": "Cartes Trésor",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "tours",
-			"libelle": "Tours d'Observation",
-			"unite": "une tour",
-			"aide": "Tours posées sur votre mappe. Elles ne servent ici qu'à départager",
+			"label": "Tours d'Observation",
+			"unit": "une tour",
+			"help": "Tours posées sur votre mappe. Elles ne servent ici qu'à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "villages",
-			"libelle": "Villages",
-			"unite": "un village",
-			"aide": "Villages posés sur votre mappe. Ils départagent si les tours sont à égalité",
+			"label": "Villages",
+			"unit": "un village",
+			"help": "Villages posés sur votre mappe. Ils départagent si les tours sont à égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 13
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-vases",
-			"libelle": "Pièces des vases",
-			"valeur": {
+			"label": "Pièces des vases",
+			"value": {
 				"table": {
-					"valeur": "vases",
+					"value": "vases",
 					"points": [
 						0,
 						1,
@@ -114,19 +114,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"pieces",
 			"points-vases",
 			"autres-tresors"
 		]
 	},
 	"source": {
-		"titre": "Livret La Guilde des Expéditions Marchandes, Origames, français, 12 pages",
+		"title": "Livret La Guilde des Expéditions Marchandes, Origames, français, 12 pages",
 		"url": "https://www.origames.fr/wp-content/uploads/2023/01/La-Guilde-des-Expeditions-Marchandes-Regles.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Fin de partie, départage et solo page 8, cartes Trésor page 10. Les valeurs 1, 4 et 9 des vases sont lues sur l'image de la carte. Le maximum de 13 villages et de 16 tours vient du matériel, page 2. Les autres maximums sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Fin de partie, départage et solo page 8, cartes Trésor page 10. Les valeurs 1, 4 et 9 des vases sont lues sur l'image de la carte. Le maximum de 13 villages et de 16 tours vient du matériel, page 2. Les autres maximums sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de Tours d'Observation l'emporte, puis le plus de villages. Si l'égalité persiste, la victoire est partagée.",
 		"Les villages, les tours, les routes commerciales et les objectifs sont payés en pièces pendant la partie : ne les recomptez pas.",
 		"Les cartes Trésor à effet immédiat (2 pièces ou un cube à placer) sont déjà résolues et ne comptent plus à la fin.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "trésors et longues-vues",
-		"manches": 1,
-		"saisies": {
+		"name": "trésors et longues-vues",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tresors": 48,
@@ -21,19 +21,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 52,
 			"B": 51,
 			"C": 2
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tresors": 50,
@@ -47,11 +47,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 52,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

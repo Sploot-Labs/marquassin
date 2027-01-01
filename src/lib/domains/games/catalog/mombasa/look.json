@@ -1,49 +1,49 @@
 {
-	"titre": "Qui a le mieux investi ?",
-	"champs": {
+	"title": "Qui a le mieux investi ?",
+	"fields": {
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"valeur-mombasa": {
-			"icone": "maison",
-			"teinte": "noir"
+			"icon": "house",
+			"tint": "black"
 		},
 		"parts-mombasa": {
-			"icone": "parchemin",
-			"teinte": "noir"
+			"icon": "scroll",
+			"tint": "black"
 		},
 		"valeur-cape-town": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"parts-cape-town": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"valeur-saint-louis": {
-			"icone": "maison",
-			"teinte": "blanc"
+			"icon": "house",
+			"tint": "white"
 		},
 		"parts-saint-louis": {
-			"icone": "parchemin",
-			"teinte": "blanc"
+			"icon": "scroll",
+			"tint": "white"
 		},
 		"valeur-caire": {
-			"icone": "maison",
-			"teinte": "orange"
+			"icon": "house",
+			"tint": "orange"
 		},
 		"parts-caire": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"diamants": {
-			"icone": "losange",
-			"teinte": "turquoise"
+			"icon": "diamond",
+			"tint": "turquoise"
 		},
 		"comptes": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		}
 	}
 }

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "age-de-pierre",
 	"version": 1,
-	"nom": "L'Âge de pierre",
-	"motsCles": [
+	"name": "L'Âge de pierre",
+	"keywords": [
 		"stone age",
 		"hans im glück",
 		"z-man",
@@ -12,160 +12,160 @@
 		"michael tummelhofer",
 		"préhistoire"
 	],
-	"symbole": "feu",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "fire",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Agriculture, outils et figurines",
-			"valeur": {
-				"somme": [
+			"label": "Agriculture, outils et figurines",
+			"value": {
+				"sum": [
 					"agriculture",
 					"outils",
 					"figurines"
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Votre total avant le décompte final ; les bâtiments y sont déjà comptés",
-			"type": "nombre",
+			"label": "Piste de score",
+			"help": "Votre total avant le décompte final ; les bâtiments y sont déjà comptés",
+			"type": "number",
 			"min": -200,
 			"max": 500
 		},
 		{
 			"id": "serie1",
-			"libelle": "Symboles différents",
-			"unite": "un symbole",
-			"aide": "Le nombre est multiplié par lui-même",
+			"label": "Symboles différents",
+			"unit": "un symbole",
+			"help": "Le nombre est multiplié par lui-même",
 			"section": "Cartes Civilisation à fond vert",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "serie2",
-			"libelle": "Symboles en double",
-			"unite": "un symbole en double",
-			"aide": "Vos doubles forment une deuxième série, comptée de la même façon",
+			"label": "Symboles en double",
+			"unit": "un symbole en double",
+			"help": "Vos doubles forment une deuxième série, comptée de la même façon",
 			"section": "Cartes Civilisation à fond vert",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "paysans",
-			"libelle": "Paysans",
-			"unite": "un paysan",
-			"aide": "Paysans dessinés sur vos cartes, multipliés par le niveau d'agriculture",
+			"label": "Paysans",
+			"unit": "un paysan",
+			"help": "Paysans dessinés sur vos cartes, multipliés par le niveau d'agriculture",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "agriculture",
-			"libelle": "Niveau d'agriculture",
-			"unite": "un niveau",
+			"label": "Niveau d'agriculture",
+			"unit": "un niveau",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "fabricants",
-			"libelle": "Fabricants d'outils",
-			"unite": "un fabricant",
-			"aide": "Multipliés par la valeur des outils",
+			"label": "Fabricants d'outils",
+			"unit": "un fabricant",
+			"help": "Multipliés par la valeur des outils",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "outils",
-			"libelle": "Valeur des tuiles Outil",
-			"unite": "un point d'outil",
-			"aide": "Additionnez la valeur de vos tuiles",
+			"label": "Valeur des tuiles Outil",
+			"unit": "un point d'outil",
+			"help": "Additionnez la valeur de vos tuiles",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "constructeurs",
-			"libelle": "Constructeurs",
-			"unite": "un constructeur",
-			"aide": "Multipliés par le nombre de tuiles Bâtiment",
+			"label": "Constructeurs",
+			"unit": "un constructeur",
+			"help": "Multipliés par le nombre de tuiles Bâtiment",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "batiments",
-			"libelle": "Tuiles Bâtiment",
-			"unite": "un bâtiment",
+			"label": "Tuiles Bâtiment",
+			"unit": "un bâtiment",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 28
 		},
 		{
 			"id": "chamanes",
-			"libelle": "Chamanes",
-			"unite": "un chamane",
-			"aide": "Multipliés par le nombre de figurines",
+			"label": "Chamanes",
+			"unit": "un chamane",
+			"help": "Multipliés par le nombre de figurines",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "figurines",
-			"libelle": "Figurines",
-			"unite": "une figurine",
-			"aide": "Toutes vos figurines, 5 au départ",
+			"label": "Figurines",
+			"unit": "une figurine",
+			"help": "Toutes vos figurines, 5 au départ",
 			"section": "Cartes à fond sable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 5,
 			"max": 10
 		},
 		{
 			"id": "ressources",
-			"libelle": "Matières premières restantes",
-			"unite": "une ressource",
-			"aide": "1 point chacune ; la nourriture ne compte pas",
+			"label": "Matières premières restantes",
+			"unit": "une ressource",
+			"help": "1 point chacune ; la nourriture ne compte pas",
 			"section": "Réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 68
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "vertes",
-			"libelle": "Points des cartes vertes",
-			"valeur": {
-				"somme": [
+			"label": "Points des cartes vertes",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"serie1",
 							"serie1"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"serie2",
 							"serie2"
 						]
@@ -175,29 +175,29 @@
 		},
 		{
 			"id": "sable",
-			"libelle": "Points des cartes sable",
-			"valeur": {
-				"somme": [
+			"label": "Points des cartes sable",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"paysans",
 							"agriculture"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"fabricants",
 							"outils"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"constructeurs",
 							"batiments"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"chamanes",
 							"figurines"
 						]
@@ -207,7 +207,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"vertes",
 			"sable",
@@ -215,12 +215,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle L'Âge de pierre, Filosofia et Hans im Glück, 2008",
+		"title": "Règle L'Âge de pierre, Filosofia et Hans im Glück, 2008",
 		"url": "https://cdn.1j1ju.com/medias/b8/8f/79-lage-de-pierre-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, comparée au livret anglais Z-Man de 2013. La fiche résumé des cartes n'a pas pu être lue : les maximums de symboles et de personnages, les deux séries vertes au plus et le sort des outils à usage unique restent à confirmer."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, comparée au livret anglais Z-Man de 2013. La fiche résumé des cartes n'a pas pu être lue : les maximums de symboles et de personnages, les deux séries vertes au plus et le sort des outils à usage unique restent à confirmer."
 	},
-	"remarques": [
+	"notes": [
 		"Ne pas nourrir sa tribu coûte 10 points : la piste peut descendre sous zéro.",
 		"Égalité : comparez la somme de l'agriculture, des outils et des figurines, puis la victoire est partagée."
 	]

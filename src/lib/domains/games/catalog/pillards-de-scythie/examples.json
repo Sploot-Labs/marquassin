@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : toutes les lignes, bétail impair",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : toutes les lignes, bétail impair",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 38,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 76,
 			"B": 66
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée au nombre de cartes",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée au nombre de cartes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -69,18 +69,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 57
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée à la réserve",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée à la réserve",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -110,18 +110,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 57
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -151,11 +151,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 57
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

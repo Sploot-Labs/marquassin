@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "maracaibo",
 	"version": 1,
-	"nom": "Maracaibo",
-	"motsCles": [
+	"name": "Maracaibo",
+	"keywords": [
 		"super meeple",
 		"game's up",
 		"pfister",
@@ -13,114 +13,114 @@
 		"explorateur",
 		"influence"
 	],
-	"symbole": "ancre",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "anchor",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final. Comptez les jetons 100 et 200, les 5 points de la case 22 et les 2 points pris à la place d'un achat",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final. Comptez les jetons 100 et 200, les 5 points de la case 22 et les 2 points pris à la place d'un achat",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "projets",
-			"libelle": "Cartes Projet et bâtiments de prestige",
-			"aide": "Cartes achetées et bâtiments où vous avez investi. Rien pour la main ni la Zone de planification",
-			"type": "nombre",
+			"label": "Cartes Projet et bâtiments de prestige",
+			"help": "Cartes achetées et bâtiments où vous avez investi. Rien pour la main ni la Zone de planification",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "revenu-points",
-			"libelle": "Piste Revenu des points de victoire",
-			"aide": "Points indiqués par votre cube",
+			"label": "Piste Revenu des points de victoire",
+			"help": "Points indiqués par votre cube",
 			"section": "Revenus",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "revenu-doublons",
-			"libelle": "Points de la piste Revenu des doublons",
-			"aide": "Seulement les points de victoire indiqués par votre cube, pas les doublons",
+			"label": "Points de la piste Revenu des doublons",
+			"help": "Seulement les points de victoire indiqués par votre cube, pas les doublons",
 			"section": "Revenus",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "influence-france",
-			"libelle": "Influence, France",
-			"aide": "Numéro de la case de votre marqueur, de 0 à 12. Le rang de noblesse et les 3 points de tête sont calculés",
+			"label": "Influence, France",
+			"help": "Numéro de la case de votre marqueur, de 0 à 12. Le rang de noblesse et les 3 points de tête sont calculés",
 			"section": "Influence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "influence-espagne",
-			"libelle": "Influence, Espagne",
-			"aide": "Numéro de la case de votre marqueur, de 0 à 12. Le rang de noblesse et les 3 points de tête sont calculés",
+			"label": "Influence, Espagne",
+			"help": "Numéro de la case de votre marqueur, de 0 à 12. Le rang de noblesse et les 3 points de tête sont calculés",
 			"section": "Influence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "influence-angleterre",
-			"libelle": "Influence, Angleterre",
-			"aide": "Numéro de la case de votre marqueur, de 0 à 12. Le rang de noblesse et les 3 points de tête sont calculés",
+			"label": "Influence, Angleterre",
+			"help": "Numéro de la case de votre marqueur, de 0 à 12. Le rang de noblesse et les 3 points de tête sont calculés",
 			"section": "Influence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "multiplicateur-france",
-			"libelle": "Multiplicateur, France",
-			"aide": "Le même pour tout le monde : cases vides de la réserve, plus le bonus de majorité (2, 1 ou 0)",
+			"label": "Multiplicateur, France",
+			"help": "Le même pour tout le monde : cases vides de la réserve, plus le bonus de majorité (2, 1 ou 0)",
 			"section": "Multiplicateurs des nations",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "multiplicateur-espagne",
-			"libelle": "Multiplicateur, Espagne",
-			"aide": "Le même pour tout le monde : cases vides de la réserve, plus le bonus de majorité (2, 1 ou 0)",
+			"label": "Multiplicateur, Espagne",
+			"help": "Le même pour tout le monde : cases vides de la réserve, plus le bonus de majorité (2, 1 ou 0)",
 			"section": "Multiplicateurs des nations",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "multiplicateur-angleterre",
-			"libelle": "Multiplicateur, Angleterre",
-			"aide": "Le même pour tout le monde : cases vides de la réserve, plus le bonus de majorité (2, 1 ou 0)",
+			"label": "Multiplicateur, Angleterre",
+			"help": "Le même pour tout le monde : cases vides de la réserve, plus le bonus de majorité (2, 1 ou 0)",
 			"section": "Multiplicateurs des nations",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 9
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "noblesse-france",
-			"libelle": "Points de noblesse, France",
-			"valeur": {
-				"produit": [
+			"label": "Points de noblesse, France",
+			"value": {
+				"product": [
 					{
 						"table": {
-							"valeur": "influence-france",
+							"value": "influence-france",
 							"points": [
 								0,
 								1,
@@ -144,10 +144,10 @@
 		},
 		{
 			"id": "interne-tete-france",
-			"libelle": "Tête d'Influence, France",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Tête d'Influence, France",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"influence-france",
@@ -160,27 +160,27 @@
 								"influence-france",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "influence-france"
+										"value": "influence-france"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "noblesse-espagne",
-			"libelle": "Points de noblesse, Espagne",
-			"valeur": {
-				"produit": [
+			"label": "Points de noblesse, Espagne",
+			"value": {
+				"product": [
 					{
 						"table": {
-							"valeur": "influence-espagne",
+							"value": "influence-espagne",
 							"points": [
 								0,
 								1,
@@ -204,10 +204,10 @@
 		},
 		{
 			"id": "interne-tete-espagne",
-			"libelle": "Tête d'Influence, Espagne",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Tête d'Influence, Espagne",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"influence-espagne",
@@ -220,27 +220,27 @@
 								"influence-espagne",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "influence-espagne"
+										"value": "influence-espagne"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "noblesse-angleterre",
-			"libelle": "Points de noblesse, Angleterre",
-			"valeur": {
-				"produit": [
+			"label": "Points de noblesse, Angleterre",
+			"value": {
+				"product": [
 					{
 						"table": {
-							"valeur": "influence-angleterre",
+							"value": "influence-angleterre",
 							"points": [
 								0,
 								1,
@@ -264,10 +264,10 @@
 		},
 		{
 			"id": "interne-tete-angleterre",
-			"libelle": "Tête d'Influence, Angleterre",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Tête d'Influence, Angleterre",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"influence-angleterre",
@@ -280,22 +280,22 @@
 								"influence-angleterre",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "influence-angleterre"
+										"value": "influence-angleterre"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"projets",
 			"revenu-points",
@@ -309,12 +309,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Maracaibo, Super Meeple, troisième édition française, jeu de base",
+		"title": "Règle Maracaibo, Super Meeple, troisième édition française, jeu de base",
 		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/FR_3rdEd_Maracaibo_Manual_compressed.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final page 11, égalité page 12. Le livret de la première édition française donne le même décompte. L'exemple du livret ne montre qu'une personne et ne parle ni des points déjà marqués ni des 3 points de tête d'Influence. Le mode solo contre Jeanne n'est pas couvert."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final page 11, égalité page 12. Le livret de la première édition française donne le même décompte. L'exemple du livret ne montre qu'une personne et ne parle ni des points déjà marqués ni des 3 points de tête d'Influence. Le mode solo contre Jeanne n'est pas couvert."
 	},
-	"remarques": [
+	"notes": [
 		"Bonus de majorité : comptez les cubes Possession de chaque nation sur le plateau, tuiles Héritage comprises. La première nation reçoit 2, la suivante 1, la dernière 0.",
 		"Si deux nations sont en tête à égalité, elles reçoivent 2 et la troisième rien. Si les trois sont à égalité, chacune reçoit 2.",
 		"La plus grande Influence auprès d'une nation rapporte 3 points, à chaque personne en cas d'égalité, sauf sur la case 0.",

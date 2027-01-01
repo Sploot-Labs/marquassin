@@ -17,14 +17,14 @@
 </script>
 
 <fieldset>
-	<legend class="name with-badge">{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}{field.libelle}<span class="sr">, {from}</span></legend>
-	{#if value !== null}<div class="corner"><ClearButton label="{field.libelle} {from}" {onClear} /></div>{/if}
-	{#if view.aide}<p class="hint">{view.aide}</p>{/if}
-	<div class={['options', { words: field.options.some((o) => (o.libelle?.length ?? 0) > 3) }]}>
-		{#each field.options as o (o.valeur)}
+	<legend class="name with-badge">{#if view.icon}<Badge icon={view.icon} tint={view.tint} />{/if}{field.label}<span class="sr">, {from}</span></legend>
+	{#if value !== null}<div class="corner"><ClearButton label="{field.label} {from}" {onClear} /></div>{/if}
+	{#if view.help}<p class="hint">{view.help}</p>{/if}
+	<div class={['options', { words: field.options.some((o) => (o.label?.length ?? 0) > 3) }]}>
+		{#each field.options as o (o.value)}
 			<label class="toggle">
-				<input type="radio" name={id} checked={value === o.valeur} onchange={() => onEnter(o.valeur)} />
-				<span class="digits">{o.libelle ?? formatNumber(o.valeur)}</span>
+				<input type="radio" name={id} checked={value === o.value} onchange={() => onEnter(o.value)} />
+				<span class="digits">{o.label ?? formatNumber(o.value)}</span>
 			</label>
 		{/each}
 	</div>

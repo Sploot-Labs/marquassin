@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 20 : la quête complète de la Reine rouge vaut 9 points (A) ; reste à zéro et adversaire B inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 20 : la quête complète de la Reine rouge vaut 9 points (A) ; reste à zéro et adversaire B inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 9,
 			"B": 3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, châteaux à 3, 5 et 6 points",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, châteaux à 3, 5 et 6 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 42,
@@ -64,19 +64,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 68,
 			"B": 53,
 			"C": 78
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : à deux, châteaux à 7 points et total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, châteaux à 7 points et total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -97,18 +97,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": -5
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, le moins d'éclats l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, le moins d'éclats l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -130,18 +130,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité de points et d'éclats, les unités départagent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de points et d'éclats, les unités départagent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -165,11 +165,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

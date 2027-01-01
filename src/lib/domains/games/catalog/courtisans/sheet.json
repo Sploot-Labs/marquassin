@@ -1,59 +1,59 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "courtisans",
   "version": 1,
-  "nom": "Courtisans",
-  "symbole": "couronne",
-  "ambiance": "salon",
-  "motsCles": [
+  "name": "Courtisans",
+  "symbol": "crown",
+  "theme": "parlour",
+  "keywords": [
     "cartes",
     "reine",
     "banquet",
     "familles",
     "catch up games"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "fields": [
     {
       "id": "lumiere",
-      "type": "compteur",
-      "libelle": "Dans la lumière",
-      "unite": "une carte dans la lumière",
+      "type": "counter",
+      "label": "Dans la lumière",
+      "unit": "une carte dans la lumière",
       "min": 0,
       "max": 60,
-      "aide": "Cartes de votre domaine, 1 point chacune, un noble compte pour deux"
+      "help": "Cartes de votre domaine, 1 point chacune, un noble compte pour deux"
     },
     {
       "id": "disgrace",
-      "type": "compteur",
-      "libelle": "En disgrâce",
-      "unite": "une carte en disgrâce",
+      "type": "counter",
+      "label": "En disgrâce",
+      "unit": "une carte en disgrâce",
       "min": 0,
       "max": 60,
-      "aide": "Cartes de votre domaine, 1 point perdu chacune, un noble compte pour deux"
+      "help": "Cartes de votre domaine, 1 point perdu chacune, un noble compte pour deux"
     },
     {
       "id": "missions",
-      "type": "compteur",
-      "libelle": "Missions réussies",
-      "unite": "une mission",
+      "type": "counter",
+      "label": "Missions réussies",
+      "unit": "une mission",
       "min": 0,
       "max": 2,
-      "aide": "3 points par mission"
+      "help": "3 points par mission"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "points-missions",
-      "libelle": "Points de mission",
-      "valeur": {
-        "produit": [
+      "label": "Points de mission",
+      "value": {
+        "product": [
           3,
           "missions"
         ]
@@ -61,21 +61,21 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "lumiere",
       {
-        "oppose": "disgrace"
+        "negate": "disgrace"
       },
       "points-missions"
     ]
   },
   "source": {
-    "titre": "Livret de règles Courtisans, Catch Up Games",
+    "title": "Livret de règles Courtisans, Catch Up Games",
     "url": "https://catchupgames.com/courtisans/",
-    "consulteLe": "2026-12-25",
-    "remarque": "Livret français téléchargé depuis la page du jeu chez l'éditeur."
+    "checkedOn": "2026-12-25",
+    "note": "Livret français téléchargé depuis la page du jeu chez l'éditeur."
   },
-  "remarques": [
+  "notes": [
     "Les familles neutres, à égalité au-dessus et au-dessous de la table de la reine, ne comptent pas.",
     "En cas d'égalité, la victoire est partagée."
   ]

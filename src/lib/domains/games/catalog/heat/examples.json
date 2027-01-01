@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "fiche de score du livret après deux courses",
-		"manches": 2,
-		"saisies": {
+		"name": "fiche de score du livret après deux courses",
+		"rounds": 2,
+		"entries": {
 			"Jaune": {
 				"0": {
 					"place": 2
@@ -36,20 +36,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jaune": 10,
 			"Bleu": 6,
 			"Vert": 13,
 			"Rouge": 15
 		},
-		"gagnants": [
+		"winners": [
 			"Rouge"
 		]
 	},
 	{
-		"nom": "course seule à six",
-		"manches": 1,
-		"saisies": {
+		"name": "course seule à six",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"place": 6
@@ -81,7 +81,7 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1,
 			"B": 2,
 			"C": 3,
@@ -89,14 +89,14 @@
 			"E": 6,
 			"F": 9
 		},
-		"gagnants": [
+		"winners": [
 			"F"
 		]
 	},
 	{
-		"nom": "championnat à égalité, départagé à la dernière course",
-		"manches": 3,
-		"saisies": {
+		"name": "championnat à égalité, départagé à la dernière course",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"place": 1
@@ -140,12 +140,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 19,
 			"B": 19,
 			"C": 19
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

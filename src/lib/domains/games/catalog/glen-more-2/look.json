@@ -1,41 +1,41 @@
 {
-	"titre": "Quel clan domine les Highlands ?",
-	"champs": {
+	"title": "Quel clan domine les Highlands ?",
+	"fields": {
 		"ecossais": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"lieux": {
-			"icone": "carte",
-			"teinte": "vert"
+			"icon": "card",
+			"tint": "green"
 		},
 		"tonneaux": {
-			"icone": "tonneau",
-			"teinte": "brun"
+			"icon": "barrel",
+			"tint": "brown"
 		},
 		"personnages": {
-			"icone": "main",
-			"teinte": "violet"
+			"icon": "hand",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"tuiles": {
-			"icone": "grille",
-			"teinte": "vert"
+			"icon": "grid",
+			"tint": "green"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"armadale": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"ressources": {
-			"icone": "ble",
-			"teinte": "gris"
+			"icon": "wheat",
+			"tint": "gray"
 		}
 	}
 }

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "vraiment-tres-fute",
 	"version": 1,
-	"nom": "Vraiment très futé !",
-	"motsCles": [
+	"name": "Vraiment très futé !",
+	"keywords": [
 		"dés",
 		"twice as clever",
 		"doppelt so clever",
@@ -13,19 +13,19 @@
 		"roll and write",
 		"renard"
 	],
-	"symbole": "de",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "die",
+	"theme": "starry-night",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Meilleure zone de couleur",
-			"valeur": {
+			"label": "Meilleure zone de couleur",
+			"value": {
 				"max": [
 					"argent",
 					"jaune",
@@ -34,66 +34,66 @@
 					"rose"
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "argent",
-			"libelle": "Zone argent",
-			"aide": "Pour chacune des 4 lignes, étoile qui correspond au nombre de croix, puis faites la somme",
-			"type": "nombre",
+			"label": "Zone argent",
+			"help": "Pour chacune des 4 lignes, étoile qui correspond au nombre de croix, puis faites la somme",
+			"type": "number",
 			"min": 0,
 			"max": 88
 		},
 		{
 			"id": "jaune",
-			"libelle": "Zone jaune",
-			"aide": "Étoile qui correspond au nombre de cases cochées. Une case seulement entourée ne compte pas",
-			"type": "nombre",
+			"label": "Zone jaune",
+			"help": "Étoile qui correspond au nombre de cases cochées. Une case seulement entourée ne compte pas",
+			"type": "number",
 			"min": 0,
 			"max": 165
 		},
 		{
 			"id": "bleu",
-			"libelle": "Zone bleue",
-			"aide": "Étoile au-dessus de votre dernière case remplie",
-			"type": "nombre",
+			"label": "Zone bleue",
+			"help": "Étoile au-dessus de votre dernière case remplie",
+			"type": "number",
 			"min": 0,
 			"max": 78
 		},
 		{
 			"id": "vert",
-			"libelle": "Zone verte",
-			"aide": "Somme des étoiles vertes, peut être négative. Un calcul dont la seconde case est vide vaut 0",
-			"type": "nombre",
+			"label": "Zone verte",
+			"help": "Somme des étoiles vertes, peut être négative. Un calcul dont la seconde case est vide vaut 0",
+			"type": "number",
 			"min": -43,
 			"max": 92
 		},
 		{
 			"id": "rose",
-			"libelle": "Zone rose",
-			"aide": "Somme des nombres inscrits",
-			"type": "nombre",
+			"label": "Zone rose",
+			"help": "Somme des nombres inscrits",
+			"type": "number",
 			"min": 0,
 			"max": 72
 		},
 		{
 			"id": "renards",
-			"libelle": "Renards",
-			"unite": "un renard",
-			"aide": "Chacun rapporte autant que votre zone la plus faible, c'est calculé pour vous",
-			"type": "compteur",
+			"label": "Renards",
+			"unit": "un renard",
+			"help": "Chacun rapporte autant que votre zone la plus faible, c'est calculé pour vous",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-renards",
-			"libelle": "Points des renards",
-			"valeur": {
-				"produit": [
+			"label": "Points des renards",
+			"value": {
+				"product": [
 					"renards",
 					{
 						"min": [
@@ -109,7 +109,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"argent",
 			"jaune",
 			"bleu",
@@ -119,12 +119,12 @@
 		]
 	},
 	"source": {
-		"titre": "Twice as Clever!, règle du jeu en anglais, Schmidt Spiele, réf. 88234",
+		"title": "Twice as Clever!, règle du jeu en anglais, Schmidt Spiele, réf. 88234",
 		"url": "https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88234_Twice_as_clever_GB.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français (réf. 88227) introuvable en ligne, c'est le livret anglais de l'éditeur qui a été lu. Son exemple donne les cinq zones sans les renards ni le total. Maximums déduits de la feuille de jeu. Une zone verte négative rend les renards négatifs : lecture littérale, le livret ne traite que le cas de 0."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français (réf. 88227) introuvable en ligne, c'est le livret anglais de l'éditeur qui a été lu. Son exemple donne les cinq zones sans les renards ni le total. Maximums déduits de la feuille de jeu. Une zone verte négative rend les renards négatifs : lecture littérale, le livret ne traite que le cas de 0."
 	},
-	"remarques": [
+	"notes": [
 		"Une zone à 0 point ramène tous les renards à 0. Si la zone verte est négative, chaque renard retire des points.",
 		"La partie dure 4 tours à quatre, 5 à trois, 6 à un ou deux.",
 		"Égalité : la meilleure zone de couleur l'emporte, puis la victoire est partagée."

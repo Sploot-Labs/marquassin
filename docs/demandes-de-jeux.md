@@ -14,7 +14,7 @@ Rien ne tourne tant que ces réglages manquent.
 
 - [ ] Créer l'étiquette `jeu` dans le dépôt.
 - [ ] Protéger `main` : PR obligatoire, contrôles `quality`, `e2e` et `image` exigés.
-- [ ] Créer un jeton GitHub limité à ce dépôt, avec le seul droit d'écrire des issues. Le donner au serveur dans `DEMANDES_JETON`.
+- [ ] Créer un jeton GitHub limité à ce dépôt, avec le seul droit d'écrire des issues. Le donner au serveur dans `REQUESTS_TOKEN`.
 - [ ] Créer une clé Anthropic réservée à cet usage, avec un plafond de dépense. La mettre dans le secret `JEUX_ANTHROPIC_API_KEY`.
 - [ ] Créer l'environnement GitHub `publication`, limité à `main`. Y mettre `PUBLICATION_JETON`, un jeton limité à ce dépôt avec les droits d'écriture sur le contenu et les PR, et la lecture des contrôles.
 - [ ] Passer la variable `JEUX_ACTIF` à `oui`. L'automate ouvre alors des PR.

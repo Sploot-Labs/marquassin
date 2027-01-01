@@ -1,18 +1,18 @@
 {
-	"titre": "Qui a coulé le meilleur acier ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Qui a coulé le meilleur acier ?",
+	"columns": 2,
+	"fields": {
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"cartes": {
-			"icone": "usine",
-			"teinte": "gris"
+			"icon": "factory",
+			"tint": "gray"
 		},
 		"ressources": {
-			"icone": "tonneau",
-			"teinte": "noir"
+			"icon": "barrel",
+			"tint": "black"
 		}
 	},
 	"video": "W7c0FJ0z3kI"

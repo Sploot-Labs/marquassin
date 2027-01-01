@@ -42,7 +42,7 @@ Le jeton GitHub ne doit avoir que le droit d'écrire des issues.
 
 ## À la charge de l'hébergeur
 
-Servir le site en HTTPS, donner à `ORIGINE` l'adresse exacte, n'activer `MANDATAIRE` que derrière un mandataire de confiance, et sauvegarder ailleurs que sur le serveur. La base et ses copies ne sont pas chiffrées : leur accès se limite au niveau du système.
+Servir le site en HTTPS, donner à `ORIGIN` l'adresse exacte, n'activer `TRUST_PROXY` que derrière un mandataire de confiance, et sauvegarder ailleurs que sur le serveur. La base et ses copies ne sont pas chiffrées : leur accès se limite au niveau du système.
 
 ## Ce qui n'est pas couvert
 

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "zoo dessiné dans le livret pour A (total imprimé 30, somme réelle 31), zoo inventé pour B",
-		"manches": 1,
-		"saisies": {
+		"name": "zoo dessiné dans le livret pour A (total imprimé 30, somme réelle 31), zoo inventé pour B",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"foret": 3,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 31,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "face hiver, pyramide pleine et partielle",
-		"manches": 1,
-		"saisies": {
+		"name": "face hiver, pyramide pleine et partielle",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bois": 3,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 41,
 			"B": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée au nombre de T. rex",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée au nombre de T. rex",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"plaine": 4,
@@ -86,11 +86,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 13,
 			"B": 13
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

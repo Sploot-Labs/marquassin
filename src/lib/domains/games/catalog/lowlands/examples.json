@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : à trois, repère resté au milieu, cartes impaires",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, repère resté au milieu, cartes impaires",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"extensions": 5,
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 65,
 			"B": 64,
 			"C": 51
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, digue rompue, pièces négatives, égalité départagée par la digue",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, digue rompue, pièces négatives, égalité départagée par la digue",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"extensions": 0,
@@ -73,18 +73,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à quatre, digue solide, égalité départagée par la place du marqueur",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à quatre, digue solide, égalité départagée par la place du marqueur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"extensions": 0,
@@ -131,13 +131,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 57,
 			"C": 40,
 			"D": 15
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "tea-garden",
 	"version": 1,
-	"nom": "Tea Garden",
-	"motsCles": [
+	"name": "Tea Garden",
+	"keywords": [
 		"tea garden",
 		"cajova zahrada",
 		"jardin de thé",
@@ -14,151 +14,151 @@
 		"albi",
 		"grail games"
 	],
-	"symbole": "feuille",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "leaf",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Feuilles de thé sur votre plateau",
-			"valeur": {
-				"siVide": [
+			"label": "Feuilles de thé sur votre plateau",
+			"value": {
+				"ifEmpty": [
 					"feuilles",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Feuilles fermentées",
-			"valeur": {
-				"siVide": [
+			"label": "Feuilles fermentées",
+			"value": {
+				"ifEmpty": [
 					"fermentees",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre score sur le plateau avant le décompte final",
+			"label": "Points sur la piste",
+			"help": "Votre score sur le plateau avant le décompte final",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "action",
-			"libelle": "Cartes Action",
-			"aide": "Total des valeurs imprimées sur les cartes Action que vous avez achetées",
+			"label": "Cartes Action",
+			"help": "Total des valeurs imprimées sur les cartes Action que vous avez achetées",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "empereur",
-			"libelle": "Cartes Empereur",
-			"aide": "Total des points donnés par les conditions de vos cartes Empereur",
+			"label": "Cartes Empereur",
+			"help": "Total des points donnés par les conditions de vos cartes Empereur",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "fleuve",
-			"libelle": "Fleuve",
-			"aide": "Points du segment où se trouve votre bateau",
+			"label": "Fleuve",
+			"help": "Points du segment où se trouve votre bateau",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "centre",
-			"libelle": "Ouvriers au centre",
-			"unite": "un ouvrier",
-			"aide": "Nombre de vos ouvriers au centre du cercle : 10 points chacun",
+			"label": "Ouvriers au centre",
+			"unit": "un ouvrier",
+			"help": "Nombre de vos ouvriers au centre du cercle : 10 points chacun",
 			"section": "Université du thé",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "cercle",
-			"libelle": "Ouvrier sur le cercle",
-			"aide": "Points imprimés à l'endroit où se trouve votre ouvrier sur le cercle extérieur",
+			"label": "Ouvrier sur le cercle",
+			"help": "Points imprimés à l'endroit où se trouve votre ouvrier sur le cercle extérieur",
 			"section": "Université du thé",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "sommet",
-			"libelle": "Sommet de la piste de l'Empereur",
-			"aide": "10 points si votre ouvrier est sur la rangée la plus haute. Plusieurs personnes peuvent y être",
+			"label": "Sommet de la piste de l'Empereur",
+			"help": "10 points si votre ouvrier est sur la rangée la plus haute. Plusieurs personnes peuvent y être",
 			"section": "Fin de partie",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 10
 		},
 		{
 			"id": "raccords",
-			"libelle": "Raccords de tasses",
-			"unite": "un raccord",
-			"aide": "Nombre de raccords de même couleur, toutes rangées réunies : 1, 2, 4, 7, 11, 16 puis 22 points",
+			"label": "Raccords de tasses",
+			"unit": "un raccord",
+			"help": "Nombre de raccords de même couleur, toutes rangées réunies : 1, 2, 4, 7, 11, 16 puis 22 points",
 			"section": "Fin de partie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 39
 		},
 		{
 			"id": "restes",
-			"libelle": "Parchemins et jetons Empereur",
-			"unite": "un reste",
-			"aide": "Nombre de parchemins et de jetons Empereur non utilisés : 1 point chacun",
+			"label": "Parchemins et jetons Empereur",
+			"unit": "un reste",
+			"help": "Nombre de parchemins et de jetons Empereur non utilisés : 1 point chacun",
 			"section": "Fin de partie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 54
 		},
 		{
 			"id": "feuilles",
-			"libelle": "Feuilles de thé",
-			"aide": "Nombre de feuilles sur votre plateau, fraîches et fermentées. Ne rapporte rien, sert à départager",
+			"label": "Feuilles de thé",
+			"help": "Nombre de feuilles sur votre plateau, fraîches et fermentées. Ne rapporte rien, sert à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "fermentees",
-			"libelle": "Dont feuilles fermentées",
-			"aide": "Nombre de feuilles côté brun. Ne rapporte rien, sert à départager",
+			"label": "Dont feuilles fermentées",
+			"help": "Nombre de feuilles côté brun. Ne rapporte rien, sert à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 80
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-universite",
-			"libelle": "Points de l'université",
-			"valeur": {
-				"somme": [
+			"label": "Points de l'université",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							10,
 							"centre"
 						]
@@ -169,11 +169,11 @@
 		},
 		{
 			"id": "points-tasses",
-			"libelle": "Points des tasses",
-			"valeur": {
-				"paliers": {
-					"valeur": "raccords",
-					"seuils": [
+			"label": "Points des tasses",
+			"value": {
+				"tiers": {
+					"value": "raccords",
+					"thresholds": [
 						[
 							0,
 							0
@@ -212,7 +212,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"action",
 			"empereur",
@@ -224,12 +224,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Čajová zahrada (Tea Garden), Albi, 2024, livret tchèque",
+		"title": "Règle Čajová zahrada (Tea Garden), Albi, 2024, livret tchèque",
 		"url": "https://albi.cz/data/files/products/55594/1728382897-albi-cajova-zahrada-pravidla-hry.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 9, cartes Empereur page 11. Livret français de Grail Games non trouvé : les termes français sont à vérifier. Le livret s'arrête à 7 raccords de tasses, la feuille garde 22 points au-delà. Plafonds de la piste, des cartes, du fleuve et du cercle choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 9, cartes Empereur page 11. Livret français de Grail Games non trouvé : les termes français sont à vérifier. Le livret s'arrête à 7 raccords de tasses, la feuille garde 22 points au-delà. Plafonds de la piste, des cartes, du fleuve et du cercle choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Les cartes Empereur comptent toutes les cartes de votre paquet : pioche, défausse, main et cartes sous votre plateau.",
 		"Une carte Empereur qui compte des éléments a un maximum : 4, 6 ou 9 selon la carte.",
 		"Un raccord entre deux couleurs différentes ne rapporte pas de points en fin de partie.",

@@ -7,7 +7,7 @@
 	/** The emblem drawn for the game, otherwise the symbol of its sheet. */
 	let { game, symbol, size = 2.25 }: { game: string; symbol: string; size?: number } = $props();
 	const drawn = $derived(catalogue.some((j) => j.id === game));
-	const thumbnail = $derived(artworkOf(game)?.vignette);
+	const thumbnail = $derived(artworkOf(game)?.thumbnail);
 	let missing = $state(false);
 </script>
 

@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "terraforming-mars",
   "version": 1,
-  "nom": "Terraforming Mars",
-  "symbole": "hexagone",
-  "ambiance": "galaxie",
-  "motsCles": [
+  "name": "Terraforming Mars",
+  "symbol": "hexagon",
+  "theme": "galaxy",
+  "keywords": [
     "fryxgames",
     "intrafin",
     "jacob fryxelius",
@@ -14,127 +14,127 @@
     "corporations",
     "nt"
   ],
-  "joueurs": {
+  "players": {
     "min": 1,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Mégacrédits",
-      "valeur": "megacredits",
-      "sens": "plus-haut"
+      "label": "Mégacrédits",
+      "value": "megacredits",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "nt",
-      "type": "nombre",
-      "libelle": "Niveau de terraformation",
+      "type": "number",
+      "label": "Niveau de terraformation",
       "min": 14,
       "max": 100,
-      "aide": "Le NT atteint à la fin de la partie"
+      "help": "Le NT atteint à la fin de la partie"
     },
     {
       "id": "objectifs",
-      "type": "compteur",
-      "libelle": "Objectifs réclamés",
+      "type": "counter",
+      "label": "Objectifs réclamés",
       "min": 0,
       "max": 3,
-      "aide": "5 points chacun, 3 au plus pour toute la table",
+      "help": "5 points chacun, 3 au plus pour toute la table",
       "section": "Objectifs et récompenses",
-      "unite": "un objectif"
+      "unit": "un objectif"
     },
     {
       "id": "premieres",
-      "type": "compteur",
-      "libelle": "Récompenses, première place",
+      "type": "counter",
+      "label": "Récompenses, première place",
       "min": 0,
       "max": 3,
-      "aide": "5 points chacune, même à égalité et quel que soit le financeur",
+      "help": "5 points chacune, même à égalité et quel que soit le financeur",
       "section": "Objectifs et récompenses",
-      "unite": "une première place"
+      "unit": "une première place"
     },
     {
       "id": "secondes",
-      "type": "compteur",
-      "libelle": "Récompenses, seconde place",
+      "type": "counter",
+      "label": "Récompenses, seconde place",
       "min": 0,
       "max": 3,
-      "aide": "2 points chacune, rien à deux joueurs ni derrière une première place partagée",
+      "help": "2 points chacune, rien à deux joueurs ni derrière une première place partagée",
       "section": "Objectifs et récompenses",
-      "facultatif": true,
-      "unite": "une seconde place"
+      "optional": true,
+      "unit": "une seconde place"
     },
     {
       "id": "verdures",
-      "type": "compteur",
-      "libelle": "Tuiles verdure",
+      "type": "counter",
+      "label": "Tuiles verdure",
       "min": 0,
       "max": 40,
-      "aide": "1 point par tuile possédée",
+      "help": "1 point par tuile possédée",
       "section": "Plateau et cartes",
-      "unite": "une tuile verdure"
+      "unit": "une tuile verdure"
     },
     {
       "id": "cites",
-      "type": "nombre",
-      "libelle": "Points des cités",
+      "type": "number",
+      "label": "Points des cités",
       "min": 0,
       "max": 60,
-      "aide": "Pour chaque cité, 1 point par verdure adjacente, à qui qu'elle soit",
+      "help": "Pour chaque cité, 1 point par verdure adjacente, à qui qu'elle soit",
       "section": "Plateau et cartes"
     },
     {
       "id": "cartes",
-      "type": "nombre",
-      "libelle": "Points des cartes",
+      "type": "number",
+      "label": "Points des cartes",
       "min": -10,
       "max": 120,
-      "aide": "Ressources posées sur les cartes et événements joués compris",
+      "help": "Ressources posées sur les cartes et événements joués compris",
       "section": "Plateau et cartes"
     },
     {
       "id": "megacredits",
-      "type": "nombre",
-      "libelle": "Mégacrédits restants",
+      "type": "number",
+      "label": "Mégacrédits restants",
       "min": 0,
       "max": 500,
-      "aide": "Sert seulement à départager une égalité",
+      "help": "Sert seulement à départager une égalité",
       "section": "Départage",
-      "facultatif": true
+      "optional": true
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "recompenses",
-      "libelle": "Points des récompenses",
-      "valeur": {
-        "somme": [
+      "label": "Points des récompenses",
+      "value": {
+        "sum": [
           {
-            "produit": [
+            "product": [
               5,
               "premieres"
             ]
           },
           {
-            "si": {
+            "if": {
               "compare": [
                 {
-                  "nombreJoueurs": true
+                  "playerCount": true
                 },
                 "<=",
                 2
               ]
             },
-            "alors": 0,
-            "sinon": {
-              "produit": [
+            "then": 0,
+            "else": {
+              "product": [
                 2,
                 {
-                  "siVide": [
+                  "ifEmpty": [
                     "secondes",
                     0
                   ]
@@ -147,10 +147,10 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "nt",
       {
-        "produit": [
+        "product": [
           5,
           "objectifs"
         ]
@@ -162,12 +162,12 @@
     ]
   },
   "source": {
-    "titre": "Livret français Terraforming Mars, FryxGames, 2016",
+    "title": "Livret français Terraforming Mars, FryxGames, 2016",
     "url": "https://cdn.1j1ju.com/medias/0a/b5/53-terraforming-mars-regle.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Copie hébergée par 1jour-1jeu, comparée au livret anglais publié par FryxGames."
+    "checkedOn": "2026-12-25",
+    "note": "Copie hébergée par 1jour-1jeu, comparée au livret anglais publié par FryxGames."
   },
-  "remarques": [
+  "notes": [
     "Si plusieurs personnes partagent la première place d'une récompense, chacune gagne 5 points et la seconde place ne rapporte rien.",
     "À deux joueurs, la seconde place d'une récompense ne rapporte rien : elle est ignorée dans le calcul.",
     "Égalité : le plus de mégacrédits l'emporte. Le livret ne prévoit rien au-delà : la victoire est alors partagée ici.",

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "planet-unknown",
 	"version": 1,
-	"nom": "Planet Unknown",
-	"motsCles": [
+	"name": "Planet Unknown",
+	"keywords": [
 		"origames",
 		"adam's apple games",
 		"ryan lambert",
@@ -15,115 +15,115 @@
 		"terraformation",
 		"station spatiale"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 1,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cases libres sur la planète",
-			"valeur": {
-				"siVide": [
+			"label": "Cases libres sur la planète",
+			"value": {
+				"ifEmpty": [
 					"libres",
 					0
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Météorites restées sur la planète",
-			"valeur": {
-				"siVide": [
+			"label": "Météorites restées sur la planète",
+			"value": {
+				"ifEmpty": [
 					"restantes",
 					0
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "planete",
-			"libelle": "Planète",
-			"aide": "Lignes et colonnes complètes, sans météorite ni case vide, et l'effet des villes si votre planète en a",
+			"label": "Planète",
+			"help": "Lignes et colonnes complètes, sans météorite ni case vide, et l'effet des villes si votre planète en a",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": -20,
 			"max": 100
 		},
 		{
 			"id": "pistes",
-			"libelle": "Pistes de ressource",
-			"aide": "Pour chaque piste, la plus haute médaille atteinte ou dépassée. Additionnez les pistes",
+			"label": "Pistes de ressource",
+			"help": "Pour chaque piste, la plus haute médaille atteinte ou dépassée. Additionnez les pistes",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "modules",
-			"libelle": "Modules de survie",
-			"aide": "En général, 1 médaille par module récupéré",
+			"label": "Modules de survie",
+			"help": "En général, 1 médaille par module récupéré",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "meteorites",
-			"libelle": "Météorites",
-			"aide": "Des médailles : en général, 1 par lot complet de 3 météorites récupérées",
+			"label": "Météorites",
+			"help": "Des médailles : en général, 1 par lot complet de 3 météorites récupérées",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "civ",
-			"libelle": "Cartes Civ",
-			"aide": "Médailles de vos cartes de fin de partie",
+			"label": "Cartes Civ",
+			"help": "Médailles de vos cartes de fin de partie",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs",
-			"aide": "Partagés avec vos voisins, et privés si vous en jouez",
+			"label": "Objectifs",
+			"help": "Partagés avec vos voisins, et privés si vous en jouez",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "libres",
-			"libelle": "Cases libres",
-			"aide": "Premier départage : le moins l'emporte. À remplir pour toutes les personnes à égalité",
+			"label": "Cases libres",
+			"help": "Premier départage : le moins l'emporte. À remplir pour toutes les personnes à égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "restantes",
-			"libelle": "Météorites restantes",
-			"aide": "Second départage : sur votre planète, le moins l'emporte",
+			"label": "Météorites restantes",
+			"help": "Second départage : sur votre planète, le moins l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"planete",
 			"pistes",
 			"modules",
@@ -133,12 +133,12 @@
 		]
 	},
 	"source": {
-		"titre": "Planet Unknown, livret de règles en français, Origames, 2023",
+		"title": "Planet Unknown, livret de règles en français, Origames, 2023",
 		"url": "https://www.origames.fr/wp-content/uploads/2023/11/Planet_Unknown_Regles_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Jeu de base seul, sans l'extension Supermoon. Les plafonds de saisie sont larges : le livret ne les donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Jeu de base seul, sans l'extension Supermoon. Les plafonds de saisie sont larges : le livret ne les donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le moins de cases libres sur sa planète, puis le moins de météorites restées dessus.",
 		"Certaines corporations et cartes Civ changent la valeur des modules et des météorites : saisissez les médailles, pas le nombre de jetons.",
 		"En solo, l'objectif est de 60 médailles, ajusté selon la pioche Événement. Cet objectif n'est pas calculé ici."

@@ -21,9 +21,9 @@ describe('one folder per game', () => {
 		const games = readGames(folder);
 		expect(games.map((g) => g.id)).toEqual(['feuille-libre', 'pixies', 'skyjo']);
 		const pixies = games[1]!;
-		expect(pixies.sheet.nom).toBe('Pixies');
-		expect(pixies.look?.titre).toBeTruthy();
-		expect(pixies.photo?.jeu).toBe('pixies');
+		expect(pixies.sheet.name).toBe('Pixies');
+		expect(pixies.look?.title).toBeTruthy();
+		expect(pixies.photo?.game).toBe('pixies');
 		expect(games[0]!.look).toBeUndefined();
 	});
 	it.each<[string, () => void, RegExp]>([
@@ -35,18 +35,18 @@ describe('one folder per game', () => {
 		['a folder with another name', () => renameSync(join(folder, 'skyjo'), join(folder, 'skijo')), /skijo : l'identifiant de la feuille est skyjo/],
 		['a file beside the folders', () => writeFileSync(join(folder, 'catan.json'), '{}'), /catan\.json : un dossier par jeu/],
 		['a file that is not JSON', () => writeFileSync(join(folder, 'skyjo/box.json'), '{'), /skyjo : box\.json illisible/],
-		['an invalid sheet', () => change('skyjo/sheet.json', (d) => delete d.champs), /skyjo : /],
+		['an invalid sheet', () => change('skyjo/sheet.json', (d) => delete d.fields), /skyjo : /],
 		['a game without a source', () => change('skyjo/sheet.json', (d) => delete d.source), /skyjo : source absente/],
-		['an unknown theme', () => change('skyjo/sheet.json', (d) => (d.ambiance = 'lune')), /skyjo : ambiance inconnue/],
+		['an unknown theme', () => change('skyjo/sheet.json', (d) => (d.theme = 'lune')), /skyjo : ambiance inconnue/],
 		['examples that are not a list', () => writeFileSync(join(folder, 'skyjo/examples.json'), 'null'), /skyjo : aucun exemple/],
-		['an empty emblem', () => writeFileSync(join(folder, 'skyjo/emblem.json'), '{}'), /skyjo : emblem\.json, ardoise/],
+		['an empty emblem', () => writeFileSync(join(folder, 'skyjo/emblem.json'), '{}'), /skyjo : emblem\.json, slate/],
 		['a colour by its name', () => change('skyjo/emblem.json', (d) => (d.accent = 'rouge')), /skyjo : emblem\.json, accent/],
-		['code in a drawing', () => change('skyjo/emblem.json', (d) => (d.forme = 'M0 0"/><script>')), /skyjo : emblem\.json, forme/],
+		['code in a drawing', () => change('skyjo/emblem.json', (d) => (d.lightShape = 'M0 0"/><script>')), /skyjo : emblem\.json, lightShape/],
 		['a look that is a list', () => writeFileSync(join(folder, 'skyjo/look.json'), '[]'), /skyjo : look\.json, /],
 		['a misspelt key in a look', () => change('skyjo/look.json', (d) => (d.vidéo = 'abcdefghi_-')), /skyjo : look\.json, vidéo/],
-		['an unknown tint', () => change('skyjo/look.json', (d) => (Object.values(d.champs as object)[0].teinte = 'mauve')), /skyjo : look\.json, champs\..*teinte/],
+		['an unknown tint', () => change('skyjo/look.json', (d) => (Object.values(d.fields as object)[0].tint = 'mauve')), /skyjo : look\.json, fields\..*tint/],
 		['an empty box', () => writeFileSync(join(folder, 'skyjo/box.json'), '{}'), /skyjo : box\.json, mm/],
-		['a photo sheet that does not follow its game', () => change('pixies/photo.json', (d) => delete d.champs.zone), /pixies : photo\.json, /]
+		['a photo sheet that does not follow its game', () => change('pixies/photo.json', (d) => delete d.fields.zone), /pixies : photo\.json, /]
 	])('refuses %s', (_, spoil, message) => {
 		spoil();
 		expect(() => readGames(folder)).toThrow(message);

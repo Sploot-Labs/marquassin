@@ -2,7 +2,7 @@ import { app } from '#lib/shared/state/app.svelte.ts';
 import { saveDraft } from '#lib/shared/storage/rescue.ts';
 import type { Match } from '../model/match.ts';
 
-const write = async (match: Match): Promise<unknown> => (await app.store()).save('partie', match);
+const write = async (match: Match): Promise<unknown> => (await app.store()).save('match', match);
 
 /** Saves follow each other, in order, without blocking the screen. */
 export class MatchSaver {

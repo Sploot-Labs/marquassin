@@ -1,21 +1,21 @@
 {
-	"titre": "Qui portera le bonnet rouge ?",
-	"champs": {
+	"title": "Qui portera le bonnet rouge ?",
+	"fields": {
 		"fleurs": {
-			"icone": "pot",
-			"teinte": "rose"
+			"icon": "pot",
+			"tint": "pink"
 		},
 		"anneaux": {
-			"icone": "anneau",
-			"teinte": "vert"
+			"icon": "ring",
+			"tint": "green"
 		},
 		"tresors": {
-			"icone": "cle",
-			"teinte": "violet"
+			"icon": "key",
+			"tint": "purple"
 		},
 		"champignons": {
-			"icone": "legume",
-			"teinte": "rouge"
+			"icon": "vegetable",
+			"tint": "red"
 		}
 	}
 }

@@ -1,25 +1,25 @@
 {
-	"titre": "Qui fera briller Paris ?",
-	"champs": {
+	"title": "Qui fera briller Paris ?",
+	"fields": {
 		"eclaires": {
-			"icone": "eclair",
-			"teinte": "jaune"
+			"icon": "bolt",
+			"tint": "yellow"
 		},
 		"groupe": {
-			"icone": "immeuble",
-			"teinte": "orange"
+			"icon": "building",
+			"tint": "orange"
 		},
 		"non-construits": {
-			"icone": "barriere",
-			"teinte": "rouge"
+			"icon": "fence",
+			"tint": "red"
 		},
 		"cartes": {
-			"icone": "enveloppe",
-			"teinte": "bleu"
+			"icon": "envelope",
+			"tint": "blue"
 		},
 		"visibles": {
-			"icone": "grille",
-			"teinte": "gris"
+			"icon": "grid",
+			"tint": "gray"
 		}
 	}
 }

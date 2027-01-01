@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "goblin-vaults",
 	"version": 1,
-	"nom": "Goblin Vaults",
-	"motsCles": [
+	"name": "Goblin Vaults",
+	"keywords": [
 		"goblin vaults",
 		"gobelins",
 		"coffres",
@@ -18,96 +18,96 @@
 		"thunderworks",
 		"gen x"
 	],
-	"symbole": "cle",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "key",
+	"theme": "table",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jetons Engrenage",
-			"valeur": "jetons",
-			"sens": "plus-haut"
+			"label": "Jetons Engrenage",
+			"value": "jetons",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "jetons",
-			"libelle": "Jetons Engrenage",
-			"unite": "un jeton Engrenage",
-			"aide": "Gear Tokens. Nombre de jetons : 1 point chacun. Départage aussi les égalités",
+			"label": "Jetons Engrenage",
+			"unit": "un jeton Engrenage",
+			"help": "Gear Tokens. Nombre de jetons : 1 point chacun. Départage aussi les égalités",
 			"section": "Coffre",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 26
 		},
 		{
 			"id": "etages",
-			"libelle": "Icônes d'étage",
-			"aide": "Tier Icons. Seulement si la carte est à l'étage de son icône : 1 point à l'étage 1, 2 à l'étage 2, 3 à l'étage 3",
+			"label": "Icônes d'étage",
+			"help": "Tier Icons. Seulement si la carte est à l'étage de son icône : 1 point à l'étage 1, 2 à l'étage 2, 3 à l'étage 3",
 			"section": "Coffre",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "factions",
-			"libelle": "Icônes de votre faction",
-			"unite": "une icône de faction",
-			"aide": "Faction Icons. Nombre d'icônes identiques à votre carte Faction, où qu'elles soient : 2 points chacune",
+			"label": "Icônes de votre faction",
+			"unit": "une icône de faction",
+			"help": "Faction Icons. Nombre d'icônes identiques à votre carte Faction, où qu'elles soient : 2 points chacune",
 			"section": "Coffre",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "objectif-base",
-			"libelle": "Objectif de base",
-			"aide": "Collection : 4 points par colonne avec 2 cartes de même valeur, 9 avec 3. Cluster : 9 points par colonne de 3 cartes qui se suivent",
+			"label": "Objectif de base",
+			"help": "Collection : 4 points par colonne avec 2 cartes de même valeur, 9 avec 3. Cluster : 9 points par colonne de 3 cartes qui se suivent",
 			"section": "Objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "objectif-1",
-			"libelle": "Premier objectif de couleur",
-			"aide": "Suit Goal. Points indiqués sur la carte. Si elle parle de la plus haute ou de la plus basse valeur, une égalité ne rapporte rien",
+			"label": "Premier objectif de couleur",
+			"help": "Suit Goal. Points indiqués sur la carte. Si elle parle de la plus haute ou de la plus basse valeur, une égalité ne rapporte rien",
 			"section": "Objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "objectif-2",
-			"libelle": "Deuxième objectif de couleur",
-			"aide": "Suit Goal. Points indiqués sur la carte, comme pour le premier",
+			"label": "Deuxième objectif de couleur",
+			"help": "Suit Goal. Points indiqués sur la carte, comme pour le premier",
 			"section": "Objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "objectifs-avances",
-			"libelle": "Objectifs supplémentaires",
-			"aide": "Total des autres objectifs de couleur, si vous jouez avec la mise en place avancée",
+			"label": "Objectifs supplémentaires",
+			"help": "Total des autres objectifs de couleur, si vous jouez avec la mise en place avancée",
 			"section": "Objectifs",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-factions",
-			"libelle": "Points de faction",
-			"valeur": {
-				"produit": [
+			"label": "Points de faction",
+			"value": {
+				"product": [
 					"factions",
 					2
 				]
@@ -115,7 +115,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"jetons",
 			"etages",
 			"points-factions",
@@ -126,12 +126,12 @@
 		]
 	},
 	"source": {
-		"titre": "Goblin Vaults, livret anglais, Thunderworks Games, 2022",
+		"title": "Goblin Vaults, livret anglais, Thunderworks Games, 2022",
 		"url": "https://c.tabletopia.com/games/goblin-vaults/rules/gv-rulebook-v18-reduced/en",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 10, carnet page 3, solo pages 11 et 12. Pas d'édition française trouvée : les noms français sont les nôtres. Copie du livret hébergée par Tabletopia. Plafonds des objectifs de couleur choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 10, carnet page 3, solo pages 11 et 12. Pas d'édition française trouvée : les noms français sont les nôtres. Copie du livret hébergée par Tabletopia. Plafonds des objectifs de couleur choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Une carte face cachée ne compte pour rien.",
 		"Égalité au total : le plus de jetons Engrenage l'emporte, puis la victoire est partagée.",
 		"À deux, Glavrun ne marque pas de points. En solo, son score suit un autre barème, à calculer à part avec le livret : vous gagnez si votre total est plus élevé que le sien."

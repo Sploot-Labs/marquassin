@@ -1,33 +1,33 @@
 {
-	"titre": "Qui atteindra la tombe du pharaon ?",
-	"champs": {
+	"title": "Qui atteindra la tombe du pharaon ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"aventuriers": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"sarcophage-5": {
-			"icone": "masque",
-			"teinte": "jaune"
+			"icon": "mask",
+			"tint": "yellow"
 		},
 		"sarcophage-3": {
-			"icone": "masque",
-			"teinte": "vert"
+			"icon": "mask",
+			"tint": "green"
 		},
 		"cles": {
-			"icone": "cle",
-			"teinte": "gris"
+			"icon": "key",
+			"tint": "gray"
 		},
 		"series": {
-			"icone": "vase",
-			"teinte": "turquoise"
+			"icon": "vase",
+			"tint": "turquoise"
 		},
 		"scarabees": {
-			"icone": "luciole",
-			"teinte": "bleu"
+			"icon": "firefly",
+			"tint": "blue"
 		}
 	}
 }

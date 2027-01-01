@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "darwins-journey",
 	"version": 1,
-	"nom": "Darwin's Journey",
-	"motsCles": [
+	"name": "Darwin's Journey",
+	"keywords": [
 		"darwin",
 		"journey",
 		"voyage de darwin",
@@ -15,162 +15,162 @@
 		"mangone",
 		"ouvriers"
 	],
-	"symbole": "boussole",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "compass",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Avancée sur la piste Théorie de l'Évolution",
-			"valeur": "position",
-			"sens": "plus-haut"
+			"label": "Avancée sur la piste Théorie de l'Évolution",
+			"value": "position",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Pièces restantes",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Pièces restantes",
+			"value": "pieces",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après le cinquième tour, avant le décompte final. Objectifs Beagle compris",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après le cinquième tour, avant le décompte final. Objectifs Beagle compris",
 			"section": "Plateau principal",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "argentes",
-			"libelle": "Points des objectifs argentés",
-			"aide": "Total des cases remplies. De gauche à droite : 1, 2, 1, 2 et 5",
+			"label": "Points des objectifs argentés",
+			"help": "Total des cases remplies. De gauche à droite : 1, 2, 1, 2 et 5",
 			"section": "Objectifs et campements",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "dores",
-			"libelle": "Points des objectifs dorés",
-			"aide": "Total des cases remplies. De gauche à droite : 3, 4, 2, 4 et 8",
+			"label": "Points des objectifs dorés",
+			"help": "Total des cases remplies. De gauche à droite : 3, 4, 2, 4 et 8",
 			"section": "Objectifs et campements",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 21
 		},
 		{
 			"id": "colonne",
-			"libelle": "Dernière colonne complète",
-			"aide": "Objectifs argenté et doré accomplis tout à droite de votre plateau",
+			"label": "Dernière colonne complète",
+			"help": "Objectifs argenté et doré accomplis tout à droite de votre plateau",
 			"section": "Objectifs et campements",
-			"type": "case",
+			"type": "check",
 			"points": 4
 		},
 		{
 			"id": "tentes",
-			"libelle": "Vos 5 tentes sont placées",
-			"aide": "Toutes sur des cases Campement",
+			"label": "Vos 5 tentes sont placées",
+			"help": "Toutes sur des cases Campement",
 			"section": "Objectifs et campements",
-			"type": "case",
+			"type": "check",
 			"points": 5
 		},
 		{
 			"id": "cinq",
-			"libelle": "Ouvriers avec 5 cachets",
-			"unite": "un ouvrier",
-			"aide": "5 cachets exactement : 3 points chacun",
+			"label": "Ouvriers avec 5 cachets",
+			"unit": "un ouvrier",
+			"help": "5 cachets exactement : 3 points chacun",
 			"section": "Cachets de cire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "six",
-			"libelle": "Ouvriers avec 6 cachets",
-			"unite": "un ouvrier",
-			"aide": "10 points chacun, à ne pas compter aussi au-dessus",
+			"label": "Ouvriers avec 6 cachets",
+			"unit": "un ouvrier",
+			"help": "10 points chacun, à ne pas compter aussi au-dessus",
 			"section": "Cachets de cire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "rangees",
-			"libelle": "Rangées complètes du Musée",
-			"unite": "une rangée",
-			"aide": "Rangées de 4 tuiles, le même nombre pour tout le monde",
+			"label": "Rangées complètes du Musée",
+			"unit": "une rangée",
+			"help": "Rangées de 4 tuiles, le même nombre pour tout le monde",
 			"section": "Théorie de l'Évolution",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "livres",
-			"libelle": "Livres atteints sur la piste",
-			"aide": "Dernier multiplicateur atteint ou dépassé par votre marqueur, 0 sinon",
+			"label": "Livres atteints sur la piste",
+			"help": "Dernier multiplicateur atteint ou dépassé par votre marqueur, 0 sinon",
 			"section": "Théorie de l'Évolution",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "livre-bonus",
-			"libelle": "Objectif « +1 livre » accompli",
-			"aide": "Quatrième case argentée : un livre de plus avant la multiplication",
+			"label": "Objectif « +1 livre » accompli",
+			"help": "Quatrième case argentée : un livre de plus avant la multiplication",
 			"section": "Théorie de l'Évolution",
-			"type": "case",
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces restantes",
-			"aide": "Leur valeur totale : 1 point par lot de 5",
+			"label": "Pièces restantes",
+			"help": "Leur valeur totale : 1 point par lot de 5",
 			"section": "Restes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "savoir",
-			"libelle": "Jetons Savoir Temporaire",
-			"unite": "un jeton",
-			"aide": "1 point par jeton restant",
+			"label": "Jetons Savoir Temporaire",
+			"unit": "un jeton",
+			"help": "1 point par jeton restant",
 			"section": "Restes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "position",
-			"libelle": "Case de votre marqueur Évolution",
-			"aide": "Numéro de la case ; le plus avancé l'emporte, puis le plus de pièces",
+			"label": "Case de votre marqueur Évolution",
+			"help": "Numéro de la case ; le plus avancé l'emporte, puis le plus de pièces",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-ouvriers",
-			"libelle": "Points des cachets de cire",
-			"valeur": {
-				"somme": [
+			"label": "Points des cachets de cire",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							3,
 							"cinq"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"six"
 						]
@@ -180,9 +180,9 @@
 		},
 		{
 			"id": "points-evolution",
-			"libelle": "Points de la Théorie de l'Évolution",
-			"valeur": {
-				"produit": [
+			"label": "Points de la Théorie de l'Évolution",
+			"value": {
+				"product": [
 					{
 						"difference": [
 							"rangees",
@@ -193,7 +193,7 @@
 						"difference": [
 							"livres",
 							{
-								"oppose": "livre-bonus"
+								"negate": "livre-bonus"
 							}
 						]
 					}
@@ -202,8 +202,8 @@
 		},
 		{
 			"id": "points-pieces",
-			"libelle": "Points des pièces",
-			"valeur": {
+			"label": "Points des pièces",
+			"value": {
 				"quotient": [
 					"pieces",
 					5
@@ -212,7 +212,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"argentes",
 			"dores",
@@ -225,12 +225,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Darwin's Journey, ThunderGryph Games, livret français, jeu de base",
+		"title": "Règle Darwin's Journey, ThunderGryph Games, livret français, jeu de base",
 		"url": "https://thundergryph.com/wp-content/uploads/2023/02/fr_darwins_journey_rulebook_Guido-NV-15-9.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 25, objectifs page 21. Les points de chaque case Objectif sont lus sur l'image du plateau, page 6. Le livret ne chiffre pas de partie complète. Le mode solo et les extensions ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 25, objectifs page 21. Les points de chaque case Objectif sont lus sur l'image du plateau, page 6. Le livret ne chiffre pas de partie complète. Le mode solo et les extensions ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Les points des objectifs Beagle, pénalités de retard comprises, sont déjà sur la piste de score à la fin du cinquième tour.",
 		"Chaque livre vaut 2 points, plus 1 par rangée complète du Musée.",
 		"À égalité de points, d'avancée et de pièces, la victoire est partagée."

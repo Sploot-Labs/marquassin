@@ -18,20 +18,20 @@
 		onChoose: (chosen: string[]) => void;
 	} = $props();
 
-	const nameOf = (id: string) => offered.find((j) => j.id === id)?.nom ?? '';
+	const nameOf = (id: string) => offered.find((j) => j.id === id)?.name ?? '';
 	const toggle = (id: string) => onChoose(chosen.includes(id) ? chosen.filter((x) => x !== id) : [...chosen, id]);
 </script>
 
 <fieldset>
 	<legend><h2>Qui joue ?</h2></legend>
 	{#if lastPlayers.length}
-		<button class="btn same-table" type="button" onclick={() => onChoose(lastPlayers)}><Icon name="rejouer" /><span>Comme la dernière fois : {joinNames(lastPlayers.map(nameOf))}</span></button>
+		<button class="btn same-table" type="button" onclick={() => onChoose(lastPlayers)}><Icon name="replay" /><span>Comme la dernière fois : {joinNames(lastPlayers.map(nameOf))}</span></button>
 	{/if}
 	{#if offered.length}
 		<ul class="players">
 			{#each offered as j (j.id)}
 				<li>
-					<label class="toggle tile" data-color={j.couleur}>
+					<label class="toggle tile" data-color={j.color}>
 						<input
 							type="checkbox"
 							checked={chosen.includes(j.id)}
@@ -39,7 +39,7 @@
 						/>
 						<span>
 							<Token {...j} large />
-							<span class="name">{j.nom}</span>
+							<span class="name">{j.name}</span>
 							{#if chosen.includes(j.id)}<b class="turn digits" aria-hidden="true">{chosen.indexOf(j.id) + 1}</b>{/if}
 						</span>
 					</label>

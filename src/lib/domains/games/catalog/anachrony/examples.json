@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie complète, séries de Découvertes, Anomalie et Moral négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, séries de Découvertes, Anomalie et Moral négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 9,
@@ -49,19 +49,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 44,
 			"C": 37
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à l'Eau",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à l'Eau",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 5,
@@ -97,18 +97,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même Eau, égalité départagée aux Ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même Eau, égalité départagée aux Ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 5,
@@ -144,18 +144,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 13,
 			"B": 13
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 0,
@@ -187,11 +187,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -20,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

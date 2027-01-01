@@ -1,61 +1,61 @@
 {
-	"titre": "Qui tient la meilleure table de Paris ?",
-	"champs": {
+	"title": "Qui tient la meilleure table de Paris ?",
+	"fields": {
 		"friteries": {
-			"icone": "legume",
-			"teinte": "vert"
+			"icon": "vegetable",
+			"tint": "green"
 		},
 		"taille-3": {
-			"icone": "poisson",
-			"teinte": "turquoise"
+			"icon": "fish",
+			"tint": "turquoise"
 		},
 		"taille-4": {
-			"icone": "viande",
-			"teinte": "rouge"
+			"icon": "meat",
+			"tint": "red"
 		},
 		"brasseries": {
-			"icone": "cocktail",
-			"teinte": "brun"
+			"icon": "cocktail",
+			"tint": "brown"
 		},
 		"gastronomique": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"t-friteries": {
-			"icone": "carre",
-			"teinte": "vert"
+			"icon": "square",
+			"tint": "green"
 		},
 		"t-taille-3": {
-			"icone": "carre",
-			"teinte": "turquoise"
+			"icon": "square",
+			"tint": "turquoise"
 		},
 		"t-taille-4": {
-			"icone": "carre",
-			"teinte": "rouge"
+			"icon": "square",
+			"tint": "red"
 		},
 		"t-taille-5": {
-			"icone": "carre",
-			"teinte": "brun"
+			"icon": "square",
+			"tint": "brown"
 		},
 		"majorite-1": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"majorite-2": {
-			"icone": "couronne",
-			"teinte": "orange"
+			"icon": "crown",
+			"tint": "orange"
 		},
 		"majorite-3": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"objectifs": {
-			"icone": "carte",
-			"teinte": "violet"
+			"icon": "card",
+			"tint": "purple"
 		},
 		"objectifs-manques": {
-			"icone": "x",
-			"teinte": "gris"
+			"icon": "x",
+			"tint": "gray"
 		}
 	}
 }

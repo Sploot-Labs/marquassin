@@ -21,24 +21,24 @@
 			<article
 				class={['box-sheet', { cut: layout.cut }]}
 				aria-hidden={k > 0}
-				data-mood={sheet.ambiance ?? 'table'}
+				data-mood={sheet.theme ?? 'table'}
 				data-game={sheet.id}
 				style:width="{layout.size[0]}mm"
 				style:height="{layout.size[1] - (layout.cut ? 0 : 0.5)}mm"
 				style:padding="{layout.margin}mm"
 				style:font-size="{layout.font}pt"
 			>
-				<div class={['banner', { plain: !background, pale: logo && !logo.clair }]} style:height="{layout.banner}mm">
+				<div class={['banner', { plain: !background, pale: logo && !logo.light }]} style:height="{layout.banner}mm">
 					{#if background}<img class="background" src={background} alt="" />{/if}
 					{#if logo}
-						<img class="logo" src={logo.src} alt={sheet.nom} {@attach onImageMissing(() => (missing = true))} />
+						<img class="logo" src={logo.src} alt={sheet.name} {@attach onImageMissing(() => (missing = true))} />
 					{:else}
-						<p class="name">{sheet.nom}</p>
+						<p class="name">{sheet.name}</p>
 					{/if}
 					{#if face.times === 1}<p class="date">{layout.faces.length > 1 ? (f ? 'Verso, ' : 'Recto, ') : ''}{layout.faces.length > 1 ? 'date' : 'Date'}</p>{/if}
 				</div>
 				{#each { length: face.times }, t (t)}<table aria-hidden={t > 0}>
-					<caption class="sr">Feuille de scores de {sheet.nom}</caption>
+					<caption class="sr">Feuille de scores de {sheet.name}</caption>
 					<colgroup><col style:width="{layout.label}mm" />{#each content.columns as _, i (i)}<col />{/each}</colgroup>
 					<thead>
 						<tr style:height="{layout.names}mm">

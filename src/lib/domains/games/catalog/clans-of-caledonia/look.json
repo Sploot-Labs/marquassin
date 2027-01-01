@@ -1,53 +1,53 @@
 {
-	"titre": "Quel clan fait la fierté de l'Écosse ?",
-	"champs": {
+	"title": "Quel clan fait la fierté de l'Écosse ?",
+	"fields": {
 		"gloire": {
-			"icone": "laurier",
-			"teinte": "vert"
+			"icon": "laurel",
+			"tint": "green"
 		},
 		"base": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"transformes": {
-			"icone": "tonneau",
-			"teinte": "brun"
+			"icon": "barrel",
+			"tint": "brown"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"houblon": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"coton": {
-			"icone": "plante",
-			"teinte": "blanc"
+			"icon": "plant",
+			"tint": "white"
 		},
 		"tabac": {
-			"icone": "epi",
-			"teinte": "orange"
+			"icon": "grain",
+			"tint": "orange"
 		},
 		"canne": {
-			"icone": "legume",
-			"teinte": "turquoise"
+			"icon": "vegetable",
+			"tint": "turquoise"
 		},
 		"contrats": {
-			"icone": "parchemin",
-			"teinte": "rose"
+			"icon": "scroll",
+			"tint": "pink"
 		},
 		"villages": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		},
 		"enchere": {
-			"icone": "moins",
-			"teinte": "rouge"
+			"icon": "minus",
+			"tint": "red"
 		},
 		"fixes": {
-			"icone": "coche",
-			"teinte": "rouge"
+			"icon": "tick",
+			"tint": "red"
 		}
 	}
 }

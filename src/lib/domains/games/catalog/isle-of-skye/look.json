@@ -1,21 +1,21 @@
 {
-	"titre": "Qui régnera sur l'île ?",
-	"champs": {
+	"title": "Qui régnera sur l'île ?",
+	"fields": {
 		"tuiles": {
-			"icone": "tablette",
-			"teinte": "vert"
+			"icon": "tablet",
+			"tint": "green"
 		},
 		"parchemins-ouverts": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"parchemins-fermes": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

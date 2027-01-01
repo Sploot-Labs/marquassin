@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "gnome-hollow",
 	"version": 1,
-	"nom": "Gnome Hollow",
-	"motsCles": [
+	"name": "Gnome Hollow",
+	"keywords": [
 		"gnome hollow",
 		"gnomes",
 		"champignons",
@@ -15,70 +15,70 @@
 		"the op",
 		"usaopoly"
 	],
-	"symbole": "pot",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "pot",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Champignons invendus",
-			"valeur": "champignons",
-			"sens": "plus-haut"
+			"label": "Champignons invendus",
+			"value": "champignons",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "fleurs",
-			"libelle": "Fleurs",
-			"unite": "une Fleur",
-			"aide": "Nombre de jetons Fleur en haut de votre plateau",
+			"label": "Fleurs",
+			"unit": "une Fleur",
+			"help": "Nombre de jetons Fleur en haut de votre plateau",
 			"section": "Plateau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "anneaux",
-			"libelle": "Marqueurs d'anneau déplacés",
-			"unite": "un marqueur d'anneau",
-			"aide": "Nombre d'espaces vides sur la piste du haut. Un grand anneau peut en vider deux",
+			"label": "Marqueurs d'anneau déplacés",
+			"unit": "un marqueur d'anneau",
+			"help": "Nombre d'espaces vides sur la piste du haut. Un grand anneau peut en vider deux",
 			"section": "Plateau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "tresors",
-			"libelle": "Trésors",
-			"aide": "Valeur totale : capsule 1, bouton 2, plume 3, cristal 5, clé 10",
+			"label": "Trésors",
+			"help": "Valeur totale : capsule 1, bouton 2, plume 3, cristal 5, clé 10",
 			"section": "Marché",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "champignons",
-			"libelle": "Champignons invendus",
-			"aide": "Ne rapportent rien, ne servent qu'en cas d'égalité",
+			"label": "Champignons invendus",
+			"help": "Ne rapportent rien, ne servent qu'en cas d'égalité",
 			"section": "Égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-fleurs",
-			"libelle": "Points des Fleurs",
-			"valeur": {
+			"label": "Points des Fleurs",
+			"value": {
 				"table": {
-					"valeur": "fleurs",
+					"value": "fleurs",
 					"points": [
 						0,
 						1,
@@ -95,10 +95,10 @@
 		},
 		{
 			"id": "points-anneaux",
-			"libelle": "Points des anneaux",
-			"valeur": {
+			"label": "Points des anneaux",
+			"value": {
 				"table": {
-					"valeur": "anneaux",
+					"value": "anneaux",
 					"points": [
 						0,
 						1,
@@ -115,19 +115,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-fleurs",
 			"points-anneaux",
 			"tresors"
 		]
 	},
 	"source": {
-		"titre": "Gnome Hollow Field Guide, The Op (USAopoly), 2024, livret anglais",
+		"title": "Gnome Hollow Field Guide, The Op (USAopoly), 2024, livret anglais",
 		"url": "https://www.rulespal.com/rulebooks/gnome-hollow.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 15. Valeurs de la piste lues sur l'image du plateau, pages 5 et 15. Copie du livret hébergée par RulesPal. Aucune édition française trouvée, termes traduits par nos soins. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 15. Valeurs de la piste lues sur l'image du plateau, pages 5 et 15. Copie du livret hébergée par RulesPal. Aucune édition française trouvée, termes traduits par nos soins. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Après le dernier tour, chacun a encore une action de Gnome, par exemple pour vendre ses champignons.",
 		"Le barème est le même avec la face avancée du plateau.",
 		"Égalité : le plus de champignons invendus l'emporte. Si l'égalité demeure, le livret ne dit rien et la feuille partage la victoire."

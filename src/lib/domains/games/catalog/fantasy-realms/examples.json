@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "les deux mains du livret, pages 4 (A) et 5 (B), réunies dans une même partie",
-		"manches": 1,
-		"saisies": {
+		"name": "les deux mains du livret, pages 4 (A) et 5 (B), réunies dans une même partie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base-1": 9,
@@ -40,18 +40,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 260,
 			"B": 380
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, la plus petite force de base gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, la plus petite force de base gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base-1": 10,
@@ -89,18 +89,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : carte masquée, malus et huitième carte",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : carte masquée, malus et huitième carte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base-1": 30,
@@ -133,11 +133,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 66,
 			"B": 28
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

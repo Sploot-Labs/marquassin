@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle tribu passera l'hiver ?",
-	"champs": {
+	"title": "Quelle tribu passera l'hiver ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"offrande": {
-			"icone": "main",
-			"teinte": "orange"
+			"icon": "hand",
+			"tint": "orange"
 		},
 		"ressources": {
-			"icone": "viande",
-			"teinte": "rouge"
+			"icon": "meat",
+			"tint": "red"
 		},
 		"honneur": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"enterrees": {
-			"icone": "crane",
-			"teinte": "gris"
+			"icon": "skull",
+			"tint": "gray"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"animaux": {
-			"icone": "patte",
-			"teinte": "brun"
+			"icon": "paw",
+			"tint": "brown"
 		},
 		"ordre": {
-			"icone": "drapeau",
-			"teinte": "turquoise"
+			"icon": "flag",
+			"tint": "turquoise"
 		}
 	}
 }

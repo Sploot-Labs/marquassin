@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "first-giants",
 	"version": 1,
-	"nom": "First Giants",
-	"motsCles": [
+	"name": "First Giants",
+	"keywords": [
 		"dinosaures",
 		"fossiles",
 		"paléontologue",
@@ -14,79 +14,79 @@
 		"brett gilbert",
 		"space cowboys"
 	],
-	"symbole": "dino",
-	"ambiance": "jungle",
-	"joueurs": {
+	"symbol": "dino",
+	"theme": "jungle",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "journaux-famille",
-			"libelle": "Journaux de Famille",
-			"unite": "un journal de Famille",
-			"aide": "3 points chacun",
+			"label": "Journaux de Famille",
+			"unit": "un journal de Famille",
+			"help": "3 points chacun",
 			"section": "Jetons Journal",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "journaux-taille",
-			"libelle": "Journaux de Taille",
-			"unite": "un journal de Taille",
-			"aide": "5 points chacun",
+			"label": "Journaux de Taille",
+			"unit": "un journal de Taille",
+			"help": "5 points chacun",
 			"section": "Jetons Journal",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "jetons-incomplets",
-			"libelle": "Sur collections incomplètes",
-			"unite": "un jeton",
-			"aide": "Comptez les jetons, pas les cartes : 2 points chacun",
+			"label": "Sur collections incomplètes",
+			"unit": "un jeton",
+			"help": "Comptez les jetons, pas les cartes : 2 points chacun",
 			"section": "Jetons Collection",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 33
 		},
 		{
 			"id": "jetons-complets",
-			"libelle": "Sur collections complètes",
-			"unite": "un jeton",
-			"aide": "Comptez les jetons, pas les cartes : 3 points chacun",
+			"label": "Sur collections complètes",
+			"unit": "un jeton",
+			"help": "Comptez les jetons, pas les cartes : 3 points chacun",
 			"section": "Jetons Collection",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 33
 		},
 		{
 			"id": "points",
-			"libelle": "Points gagnés en jeu",
-			"aide": "Total de vos jetons Point de victoire",
-			"type": "nombre",
+			"label": "Points gagnés en jeu",
+			"help": "Total de vos jetons Point de victoire",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "total-journaux",
-			"libelle": "Points des journaux",
-			"valeur": {
-				"somme": [
+			"label": "Points des journaux",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"journaux-famille",
 							3
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"journaux-taille",
 							5
 						]
@@ -96,17 +96,17 @@
 		},
 		{
 			"id": "total-collections",
-			"libelle": "Points des collections",
-			"valeur": {
-				"somme": [
+			"label": "Points des collections",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"jetons-incomplets",
 							2
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"jetons-complets",
 							3
 						]
@@ -116,19 +116,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"total-journaux",
 			"total-collections",
 			"points"
 		]
 	},
 	"source": {
-		"titre": "Règles First Giants, Space Cowboys, français, 8 pages",
+		"title": "Règles First Giants, Space Cowboys, français, 8 pages",
 		"url": "https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2026/02/FG_RULES_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 7. Le livret dit que les journaux valent 3 ou 5 points : la répartition (3 pour les Familles, 5 pour les Tailles) est lue sur les images des jetons. La boîte contient 33 jetons Collection (dos de la boîte). Le maximum des points gagnés est choisi large."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 7. Le livret dit que les journaux valent 3 ou 5 points : la répartition (3 pour les Familles, 5 pour les Tailles) est lue sur les images des jetons. La boîte contient 33 jetons Collection (dos de la boîte). Le maximum des points gagnés est choisi large."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la victoire est partagée.",
 		"Une collection Famille est complète à 3 cartes, une collection Taille à 5 cartes.",
 		"La première carte d'une collection ne donne pas de jeton : une collection Famille complète porte 2 jetons, une collection Taille complète en porte 4.",

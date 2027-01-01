@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "yedo",
 	"version": 1,
-	"nom": "Yedo",
-	"motsCles": [
+	"name": "Yedo",
+	"keywords": [
 		"yedo",
 		"yedo deluxe master set",
 		"edo",
@@ -17,123 +17,123 @@
 		"iello",
 		"board&dice"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Clan Fortuné",
-			"valeur": {
-				"siVide": [
+			"label": "Clan Fortuné",
+			"value": {
+				"ifEmpty": [
 					"fortune",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Place dans l'ordre du tour",
-			"valeur": {
-				"siVide": [
+			"label": "Place dans l'ordre du tour",
+			"value": {
+				"ifEmpty": [
 					"rang",
 					9
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre Prestige sur la piste, avant le décompte final",
+			"label": "Points sur la piste",
+			"help": "Votre Prestige sur la piste, avant le décompte final",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "bonus",
-			"libelle": "Cartes Bonus",
-			"aide": "Total de vos cartes Bonus réussies, 2 cartes au plus. Valeur entre parenthèses si une autre personne remplit aussi l'objectif",
+			"label": "Cartes Bonus",
+			"help": "Total de vos cartes Bonus réussies, 2 cartes au plus. Valeur entre parenthèses si une autre personne remplit aussi l'objectif",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "chantage",
-			"libelle": "Cartes Chantage",
-			"unite": "une carte Chantage",
-			"aide": "Cartes encore en votre possession, reçues par échange comprises : 2 points chacune",
+			"label": "Cartes Chantage",
+			"unit": "une carte Chantage",
+			"help": "Cartes encore en votre possession, reçues par échange comprises : 2 points chacune",
 			"section": "Fin de partie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "mon",
-			"libelle": "Mon restants",
-			"aide": "Votre argent : 1 point pour 10. Édition de 2012 : écrivez 0, l'argent n'y rapporte rien",
+			"label": "Mon restants",
+			"help": "Votre argent : 1 point pour 10. Édition de 2012 : écrivez 0, l'argent n'y rapporte rien",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "personnages",
-			"libelle": "Personnages",
-			"aide": "Avec la Maison de thé : points indiqués sur vos Personnages, après avoir défaussé celui qui est actif et inutilisé",
+			"label": "Personnages",
+			"help": "Avec la Maison de thé : points indiqués sur vos Personnages, après avoir défaussé celui qui est actif et inutilisé",
 			"section": "Modules de l'édition Deluxe",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "annexes",
-			"libelle": "Annexes du clan Généreux",
-			"unite": "une Annexe",
-			"aide": "Seulement pour qui a ce Pouvoir de clan : 2 points par Annexe",
+			"label": "Annexes du clan Généreux",
+			"unit": "une Annexe",
+			"help": "Seulement pour qui a ce Pouvoir de clan : 2 points par Annexe",
 			"section": "Modules de l'édition Deluxe",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "rang",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "1 pour la première place. Ne rapporte rien, sert à départager",
+			"label": "Place dans l'ordre du tour",
+			"help": "1 pour la première place. Ne rapporte rien, sert à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 1,
 			"max": 5
 		},
 		{
 			"id": "fortune",
-			"libelle": "Clan Fortuné",
-			"aide": "Avec les Pouvoirs de clan : ce clan gagne toutes les égalités. Ne rapporte aucun point",
+			"label": "Clan Fortuné",
+			"help": "Avec les Pouvoirs de clan : ce clan gagne toutes les égalités. Ne rapporte aucun point",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-chantage",
-			"libelle": "Points des cartes Chantage",
-			"valeur": {
-				"produit": [
+			"label": "Points des cartes Chantage",
+			"value": {
+				"product": [
 					2,
 					"chantage"
 				]
@@ -141,8 +141,8 @@
 		},
 		{
 			"id": "points-mon",
-			"libelle": "Points des Mon",
-			"valeur": {
+			"label": "Points des Mon",
+			"value": {
 				"quotient": [
 					"mon",
 					10
@@ -151,12 +151,12 @@
 		},
 		{
 			"id": "interne-annexes",
-			"libelle": "Points des Annexes",
-			"valeur": {
-				"produit": [
+			"label": "Points des Annexes",
+			"value": {
+				"product": [
 					2,
 					{
-						"siVide": [
+						"ifEmpty": [
 							"annexes",
 							0
 						]
@@ -166,13 +166,13 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"bonus",
 			"points-chantage",
 			"points-mon",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"personnages",
 					0
 				]
@@ -181,12 +181,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Yedo: Deluxe Master Set, Board&Dice, 2020, livret anglais, deuxième impression",
+		"title": "Règle Yedo: Deluxe Master Set, Board&Dice, 2020, livret anglais, deuxième impression",
 		"url": "https://nastol.io/storage/games/files/yedo_deluxe_master_set/664727/Yedo_rules_EN_2nd-print.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 25, Pouvoirs de clan page 31, jeu solo et coopératif page 39. Livret français de l'édition IELLO de 2013 non trouvé : les termes français sont à vérifier. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 25, Pouvoirs de clan page 31, jeu solo et coopératif page 39. Livret français de l'édition IELLO de 2013 non trouvé : les termes français sont à vérifier. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Édition de 2012 et 2013 : même décompte sans les points de l'argent ni les modules. Écrivez 0 dans « Mon restants ».",
 		"La partie dure 6, 8 ou 11 tours. Elle s'arrête plus tôt, à la fin du tour, si quelqu'un réussit la mission la plus difficile, tuer le Shogun.",
 		"Égalité : la personne la mieux placée dans l'ordre du tour gagne, sauf si le clan Fortuné est à égalité, qui l'emporte alors.",

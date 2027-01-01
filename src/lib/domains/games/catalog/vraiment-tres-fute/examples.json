@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "zones de Felix dans le livret, un renard et total ajoutés",
-		"manches": 1,
-		"saisies": {
+		"name": "zones de Felix dans le livret, un renard et total ajoutés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 43,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 137
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée à la meilleure zone",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée à la meilleure zone",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 40,
@@ -46,18 +46,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 119,
 			"B": 119
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : zone verte négative, et zone à 0 qui annule les renards",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : zone verte négative, et zone à 0 qui annule les renards",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 22,
@@ -79,11 +79,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 56,
 			"B": 113
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,33 +1,33 @@
 {
-	"titre": "Qui régnera sur le pays des merveilles ?",
-	"champs": {
+	"title": "Qui régnera sur le pays des merveilles ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"chateaux": {
-			"icone": "tour",
-			"teinte": "violet"
+			"icon": "tower",
+			"tint": "purple"
 		},
 		"valeur-chateau": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"quetes-moitie": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"quetes-entieres": {
-			"icone": "trophee",
-			"teinte": "vert"
+			"icon": "trophy",
+			"tint": "green"
 		},
 		"eclats": {
-			"icone": "losange",
-			"teinte": "turquoise"
+			"icon": "diamond",
+			"tint": "turquoise"
 		},
 		"unites": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		}
 	}
 }

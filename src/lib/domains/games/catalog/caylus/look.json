@@ -1,21 +1,21 @@
 {
-	"titre": "Quel bâtisseur a la faveur du Roi ?",
-	"champs": {
+	"title": "Quel bâtisseur a la faveur du Roi ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "bleu"
+			"icon": "laurel",
+			"tint": "blue"
 		},
 		"or": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		},
 		"cubes": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"deniers": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		}
 	}
 }

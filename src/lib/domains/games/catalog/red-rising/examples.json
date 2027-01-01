@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : Influence à l'Institut, page 7 (seule cette ligne est chiffrée)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : Influence à l'Institut, page 7 (seule cette ligne est chiffrée)",
+		"rounds": 1,
+		"entries": {
 			"Jamey": {
 				"0": {
 					"influence": 10
@@ -24,21 +24,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jamey": 40,
 			"Megan": 40,
 			"Biddy": 10,
 			"Walter": 2
 		},
-		"gagnants": [
+		"winners": [
 			"Jamey",
 			"Megan"
 		]
 	},
 	{
-		"nom": "inventé : partie complète à trois, dont une main de 9 cartes comme dans l'exemple du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète à trois, dont une main de 9 cartes comme dans l'exemple du livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 180,
@@ -68,19 +68,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 270,
 			"B": 206,
 			"C": 201
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, les jetons neutres prennent la deuxième place",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, les jetons neutres prennent la deuxième place",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 100,
@@ -100,18 +100,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 120,
 			"B": 126
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à deux, les jetons neutres en tête, égalité départagée par le jeton Souverain",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, les jetons neutres en tête, égalité départagée par le jeton Souverain",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 107,
@@ -132,18 +132,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 111,
 			"B": 111
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à deux, égalité avec les jetons neutres et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, égalité avec les jetons neutres et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 90,
@@ -163,11 +163,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 108,
 			"B": 108
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

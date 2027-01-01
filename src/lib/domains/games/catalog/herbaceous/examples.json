@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : biscuit et herbes restantes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : biscuit et herbes restantes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"grand-pot": 6,
@@ -25,18 +25,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 59,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au bocal",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au bocal",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"grand-pot": 4,
@@ -58,18 +58,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : récipients pleins, jardinière à une seule carte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : récipients pleins, jardinière à une seule carte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"grand-pot": 7,
@@ -91,11 +91,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

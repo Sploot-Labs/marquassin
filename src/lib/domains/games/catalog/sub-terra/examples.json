@@ -1,8 +1,8 @@
 [
   {
-    "nom": "médaille d'or, aucun spéléo abandonné",
-    "manches": 1,
-    "saisies": {
+    "name": "médaille d'or, aucun spéléo abandonné",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "abandonnes": 0,
@@ -10,14 +10,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 3
     }
   },
   {
-    "nom": "argent, un spéléo abandonné",
-    "manches": 1,
-    "saisies": {
+    "name": "argent, un spéléo abandonné",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "abandonnes": 1,
@@ -25,14 +25,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 2
     }
   },
   {
-    "nom": "bronze, deux spéléos abandonnés",
-    "manches": 1,
-    "saisies": {
+    "name": "bronze, deux spéléos abandonnés",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "abandonnes": 2,
@@ -40,14 +40,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 1
     }
   },
   {
-    "nom": "défaite, trois spéléos abandonnés",
-    "manches": 1,
-    "saisies": {
+    "name": "défaite, trois spéléos abandonnés",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "abandonnes": 3,
@@ -55,14 +55,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 0
     }
   },
   {
-    "nom": "défaite, toute l'équipe de six perdue",
-    "manches": 1,
-    "saisies": {
+    "name": "défaite, toute l'équipe de six perdue",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "abandonnes": 6,
@@ -70,21 +70,21 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 0
     }
   },
   {
-    "nom": "difficulté non précisée",
-    "manches": 1,
-    "saisies": {
+    "name": "difficulté non précisée",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "abandonnes": 1
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 2
     }
   }

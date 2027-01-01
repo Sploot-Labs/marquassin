@@ -1,21 +1,21 @@
 {
-	"titre": "Quel jardin fleurit le mieux ?",
-	"champs": {
+	"title": "Quel jardin fleurit le mieux ?",
+	"fields": {
 		"bleues": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"vertes": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"grises": {
-			"icone": "montagne",
-			"teinte": "gris"
+			"icon": "mountain",
+			"tint": "gray"
 		},
 		"roses": {
-			"icone": "arbre",
-			"teinte": "rose"
+			"icon": "tree",
+			"tint": "pink"
 		}
 	}
 }

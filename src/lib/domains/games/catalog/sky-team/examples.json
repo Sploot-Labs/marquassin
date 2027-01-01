@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "trois vols, deux réussis",
-		"manches": 3,
-		"saisies": {
+		"name": "trois vols, deux réussis",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"reussite": true
@@ -12,21 +12,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2
 		}
 	},
 	{
-		"nom": "une seule réussite",
-		"manches": 1,
-		"saisies": {
+		"name": "une seule réussite",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reussite": true
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1
 		}
 	}

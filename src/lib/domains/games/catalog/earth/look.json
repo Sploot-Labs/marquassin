@@ -1,57 +1,57 @@
 {
-	"titre": "Quelle île est la plus florissante ?",
-	"champs": {
+	"title": "Quelle île est la plus florissante ?",
+	"fields": {
 		"base": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"evenements": {
-			"icone": "eclair",
-			"teinte": "jaune"
+			"icon": "bolt",
+			"tint": "yellow"
 		},
 		"compost": {
-			"icone": "pelle",
-			"teinte": "gris"
+			"icon": "shovel",
+			"tint": "gray"
 		},
 		"germes": {
-			"icone": "cube",
-			"teinte": "vert"
+			"icon": "cube",
+			"tint": "green"
 		},
 		"croissance": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"terrains": {
-			"icone": "montagne",
-			"teinte": "orange"
+			"icon": "mountain",
+			"tint": "orange"
 		},
 		"eco-perso": {
-			"icone": "ile",
-			"teinte": "turquoise"
+			"icon": "island",
+			"tint": "turquoise"
 		},
 		"eco-1": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"eco-2": {
-			"icone": "vague",
-			"teinte": "violet"
+			"icon": "wave",
+			"tint": "purple"
 		},
 		"faune": {
-			"icone": "patte",
-			"teinte": "rouge"
+			"icon": "paw",
+			"tint": "red"
 		},
 		"sol": {
-			"icone": "triangle",
-			"teinte": "brun"
+			"icon": "triangle",
+			"tint": "brown"
 		},
 		"main": {
-			"icone": "main",
-			"teinte": "bleu"
+			"icon": "hand",
+			"tint": "blue"
 		},
 		"pions": {
-			"icone": "pion",
-			"teinte": "orange"
+			"icon": "pawn",
+			"tint": "orange"
 		}
 	}
 }

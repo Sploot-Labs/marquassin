@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle galaxie brille le plus ?",
-	"champs": {
+	"title": "Quelle galaxie brille le plus ?",
+	"fields": {
 		"soleils": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"planetes": {
-			"icone": "planete",
-			"teinte": "bleu"
+			"icon": "planet",
+			"tint": "blue"
 		},
 		"lunes": {
-			"icone": "lune",
-			"teinte": "gris"
+			"icon": "moon",
+			"tint": "gray"
 		},
 		"recherche": {
-			"icone": "drapeau",
-			"teinte": "violet"
+			"icon": "flag",
+			"tint": "purple"
 		},
 		"jetons-fusee": {
-			"icone": "medaille",
-			"teinte": "rose"
+			"icon": "medal",
+			"tint": "pink"
 		},
 		"asteroides": {
-			"icone": "feu",
-			"teinte": "turquoise"
+			"icon": "fire",
+			"tint": "turquoise"
 		},
 		"symboles-fusee": {
-			"icone": "haut",
-			"teinte": "orange"
+			"icon": "up",
+			"tint": "orange"
 		}
 	}
 }

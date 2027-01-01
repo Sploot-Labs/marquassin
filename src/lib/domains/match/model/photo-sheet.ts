@@ -6,7 +6,7 @@ import { parse, type ParseResult } from '#lib/shared/model/parse.ts';
 import type { PhotoReading, PhotoSheet } from './photo-reading.ts';
 
 const MAX_ITEMS = 60;
-const READABLE = ['nombre', 'compteur', 'cases'];
+const READABLE = ['number', 'counter', 'cells'];
 
 const sentence = (max: number) => v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(max));
 /** An object with exactly one entry per line of the sheet. */
@@ -18,10 +18,10 @@ export function parsePhotoSheet(d: unknown, sheet: Sheet): ParseResult<PhotoShee
 	if (unreadable) return { ok: false, message: `${unreadable.id} : une ligne de type « ${unreadable.type} » ne se lit pas sur une photo.` };
 	return parse<PhotoSheet>(
 		v.strictObject({
-			jeu: v.literal(sheet.id),
-			consigne: sentence(300),
-			contexte: sentence(6000),
-			champs: byField(sheet, () => sentence(1000))
+			game: v.literal(sheet.id),
+			instruction: sentence(300),
+			context: sentence(6000),
+			fields: byField(sheet, () => sentence(1000))
 		}),
 		d
 	);
@@ -36,20 +36,20 @@ const shortText = v.pipe(
 export function parseReading(d: unknown, sheet: Sheet): ParseResult<PhotoReading> {
 	return parse<PhotoReading>(
 		v.strictObject({
-			lisible: v.boolean(),
-			probleme: shortText,
-			champs: byField(sheet, (c) => {
+			readable: v.boolean(),
+			problem: shortText,
+			fields: byField(sheet, (c) => {
 				/* Crosses returned as a negative number would be added to the score. */
 				const min = 'min' in c && c.min !== undefined ? Math.min(0, c.min) : 0;
 				return v.strictObject({
-					lu: v.boolean(),
-					doute: shortText,
-					elements: v.pipe(
+					read: v.boolean(),
+					doubt: shortText,
+					items: v.pipe(
 						v.array(
 							v.strictObject({
-								libelle: shortText,
-								valeur: v.pipe(v.number(), v.integer(), v.minValue(min), v.maxValue(10_000)),
-								sur: v.boolean()
+								label: shortText,
+								value: v.pipe(v.number(), v.integer(), v.minValue(min), v.maxValue(10_000)),
+								certain: v.boolean()
 							})
 						),
 						v.maxLength(MAX_ITEMS)
@@ -70,23 +70,23 @@ const strictObject = (properties: Record<string, unknown>) => ({
 /** Shape imposed on Claude. Bounds are checked afterwards by `parseReading`. */
 export function readingJsonSchema(sheet: Sheet): Record<string, unknown> {
 	const line = (c: Field) => ({
-		description: c.libelle,
+		description: c.label,
 		...strictObject({
-			lu: { type: 'boolean', description: "Faux si la ligne n'a pas pu être comptée." },
-			doute: { type: 'string', description: 'Une phrase courte si un élément a pu échapper, sinon vide.' },
-			elements: {
+			read: { type: 'boolean', description: "Faux si la ligne n'a pas pu être comptée." },
+			doubt: { type: 'string', description: 'Une phrase courte si un élément a pu échapper, sinon vide.' },
+			items: {
 				type: 'array',
 				items: strictObject({
-					libelle: { type: 'string', description: 'Ce qui est compté, en quelques mots.' },
-					valeur: { type: 'integer' },
-					sur: { type: 'boolean', description: 'Faux au moindre doute.' }
+					label: { type: 'string', description: 'Ce qui est compté, en quelques mots.' },
+					value: { type: 'integer' },
+					certain: { type: 'boolean', description: 'Faux au moindre doute.' }
 				})
 			}
 		})
 	});
 	return strictObject({
-		lisible: { type: 'boolean' },
-		probleme: { type: 'string', description: 'Ce qui empêche la lecture, sinon vide.' },
-		champs: strictObject(Object.fromEntries(fieldsOf(sheet, 0).map((c) => [c.id, line(c)])))
+		readable: { type: 'boolean' },
+		problem: { type: 'string', description: 'Ce qui empêche la lecture, sinon vide.' },
+		fields: strictObject(Object.fromEntries(fieldsOf(sheet, 0).map((c) => [c.id, line(c)])))
 	});
 }

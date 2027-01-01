@@ -4,25 +4,25 @@ services:
     image: ghcr.io/sploot-labs/marquassin:${VERSION:?à renseigner dans .env}
     restart: unless-stopped
     environment:
-      ORIGINE: https://${ADRESSE:?à renseigner dans .env}
-      MANDATAIRE: '1'
-      SOUS_DOSSIER: ${SOUS_DOSSIER:-}
+      ORIGIN: https://${ADRESSE:?à renseigner dans .env}
+      TRUST_PROXY: '1'
+      SUBFOLDER: ${SUBFOLDER:-${SOUS_DOSSIER:-}}
       # Lecture des photos, facultative, voir README.md.
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      PHOTO_COMPTES: ${PHOTO_COMPTES:-}
-      PHOTO_LIMITE: ${PHOTO_LIMITE:-50}
+      PHOTO_ACCOUNTS: ${PHOTO_ACCOUNTS:-${PHOTO_COMPTES:-}}
+      PHOTO_LIMIT: ${PHOTO_LIMIT:-${PHOTO_LIMITE:-50}}
       # Entrée par e-mail, facultative, voir README.md.
-      BREVO_CLE: ${BREVO_CLE:-}
-      MAIL_DE: ${MAIL_DE:-}
-      MAIL_LIMITE: ${MAIL_LIMITE:-250}
+      BREVO_KEY: ${BREVO_KEY:-${BREVO_CLE:-}}
+      MAIL_FROM: ${MAIL_FROM:-${MAIL_DE:-}}
+      MAIL_LIMIT: ${MAIL_LIMIT:-${MAIL_LIMITE:-250}}
       # Demandes de jeux, facultatives, voir README.md.
-      DEMANDES_JETON: ${DEMANDES_JETON:-}
-      DEMANDES_DEPOT: ${DEMANDES_DEPOT:-Sploot-Labs/marquassin}
-      DEMANDES_LIMITE: ${DEMANDES_LIMITE:-10}
+      REQUESTS_TOKEN: ${REQUESTS_TOKEN:-${DEMANDES_JETON:-}}
+      REQUESTS_REPOSITORY: ${REQUESTS_REPOSITORY:-${DEMANDES_DEPOT:-Sploot-Labs/marquassin}}
+      REQUESTS_LIMIT: ${REQUESTS_LIMIT:-${DEMANDES_LIMITE:-10}}
     volumes:
       - donnees:/donnees
       # Pack d'images facultatif, voir README.md. Sans dossier indiqué, un volume vide.
-      - ${VISUELS:-visuels}:/visuels:ro
+      - ${VISUALS:-${VISUELS:-visuels}}:/visuels:ro
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped

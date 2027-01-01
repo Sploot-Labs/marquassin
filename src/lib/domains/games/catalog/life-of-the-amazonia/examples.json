@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 17 : bloc de scores, joueurs A et B",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 17 : bloc de scores, joueurs A et B",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pics": 8,
@@ -39,18 +39,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 112,
 			"B": 99
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au nombre d'animaux",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au nombre d'animaux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pics": 8,
@@ -89,18 +89,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 85,
 			"B": 85
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité qui persiste, victoire partagée, bouts de piste et maximum de graines",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité qui persiste, victoire partagée, bouts de piste et maximum de graines",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pics": 0,
@@ -138,11 +138,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 59,
 			"B": 59
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

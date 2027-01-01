@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { beforeEach, expect, it } from 'vitest';
 import { createApi } from '../../server/api.ts';
 import { STEPS, openDatabase } from '../../server/shared/database.ts';
+import { english } from '../../server/shared/steps/english.ts';
 
 const ORIGIN = 'https://scores.exemple.fr';
 const A = 'a'.repeat(32);
@@ -18,52 +19,53 @@ const FROZEN_STEPS = [
 	'ae165769af563603bb0f503d9df145c6fde11826477deb358a4b8cccc13fd61f'
 ];
 const PUBLIC_ROUTES = [
-	['GET', '/etat'],
-	['GET', '/demandes'],
-	['POST', '/demandes'],
-	['POST', '/inscription'],
-	['POST', '/inscription/verifier'],
-	['POST', '/connexion'],
-	['POST', '/connexion/verifier'],
-	['POST', '/connexion/secours'],
-	['POST', '/entrer'],
-	['POST', '/entrer/verifier'],
-	['POST', '/entrer/creer']
+	['GET', '/status'],
+	['GET', '/game-requests'],
+	['POST', '/game-requests'],
+	['POST', '/sign-up'],
+	['POST', '/sign-up/verify'],
+	['POST', '/sign-in'],
+	['POST', '/sign-in/verify'],
+	['POST', '/sign-in/recovery'],
+	['POST', '/email-sign-in'],
+	['POST', '/email-sign-in/verify'],
+	['POST', '/email-sign-in/create']
 ];
 const PRIVATE_ROUTES = [
-	['GET', '/moi'],
-	['POST', '/photo'],
-	['POST', '/deconnexion'],
-	['POST', '/deconnexion/partout'],
-	['POST', '/cles'],
-	['POST', '/cles/verifier'],
-	['POST', '/secours'],
-	['GET', '/compte/export'],
-	['DELETE', '/compte'],
-	['POST', '/synchro'],
-	['POST', '/groupes'],
-	['GET', `/groupes/${A}`],
-	['POST', `/groupes/${A}/invitations`],
-	['POST', '/invitations/lire'],
-	['POST', '/invitations/accepter'],
-	['DELETE', `/groupes/${A}/familles/${B}`],
-	['DELETE', `/groupes/${A}/membres/${B}`],
-	['GET', '/acces'],
-	['POST', '/acces/email'],
-	['POST', '/acces/email/verifier'],
-	['POST', '/acces/rattacher'],
-	['GET', '/liens'],
-	['GET', '/bilans'],
-	['POST', '/liens/demander'],
-	['POST', '/liens/partager'],
-	['POST', '/liens/lire'],
-	['POST', '/liens/accepter'],
-	['POST', '/liens/ignorer'],
-	['POST', '/liens/moi'],
-	['POST', '/liens/reunir'],
-	['POST', '/liens/separer'],
-	['POST', '/liens/groupe'],
-	['DELETE', '/liens/joueurs/j-1']
+	['GET', '/me'],
+	['POST', '/photo/read'],
+	['POST', '/sign-out'],
+	['POST', '/sign-out/everywhere'],
+	['POST', '/passkeys'],
+	['POST', '/passkeys/verify'],
+	['POST', '/recovery-code'],
+	['GET', '/account/export'],
+	['DELETE', '/account'],
+	['POST', '/sync'],
+	['POST', '/client'],
+	['POST', '/groups'],
+	['GET', `/groups/${A}`],
+	['POST', `/groups/${A}/invitations`],
+	['POST', '/invitations/read'],
+	['POST', '/invitations/accept'],
+	['DELETE', `/groups/${A}/families/${B}`],
+	['DELETE', `/groups/${A}/members/${B}`],
+	['GET', '/access'],
+	['POST', '/access/email'],
+	['POST', '/access/email/verify'],
+	['POST', '/access/attach'],
+	['GET', '/links'],
+	['GET', '/records'],
+	['POST', '/links/request'],
+	['POST', '/links/share'],
+	['POST', '/links/read'],
+	['POST', '/links/accept'],
+	['POST', '/links/ignore'],
+	['POST', '/links/me'],
+	['POST', '/links/merge'],
+	['POST', '/links/detach'],
+	['POST', '/links/group'],
+	['DELETE', '/links/players/j-1']
 ];
 
 let api: ReturnType<typeof createApi>;
@@ -72,22 +74,24 @@ beforeEach(() => {
 });
 const call = async (method: string, path: string) => {
 	const r = await api({ method, path, origin: ORIGIN, ip: '192.0.2.1', body: {} });
-	return { statut: r.status, corps: r.body };
+	return { status: r.status, corps: r.body };
 };
 
 it('published SQL steps never change', () => {
-	expect(STEPS.map((s) => createHash('sha256').update(s).digest('hex'))).toEqual(FROZEN_STEPS);
+	const sql = STEPS.filter((s) => typeof s === 'string').map((s) => createHash('sha256').update(s).digest('hex'));
+	expect(sql.slice(0, FROZEN_STEPS.length)).toEqual(FROZEN_STEPS);
+	expect(STEPS[FROZEN_STEPS.length]).toBe(english);
 });
 it.each(PRIVATE_ROUTES)('%s %s asks for a session', async (methode, chemin) => {
-	expect((await call(methode!, chemin!)).statut).toBe(401);
+	expect((await call(methode!, chemin!)).status).toBe(401);
 });
 it.each(PUBLIC_ROUTES)('%s %s exists', async (methode, chemin) => {
 	expect((await call(methode!, chemin!)).corps).not.toEqual({ message: 'Adresse inconnue.' });
 });
 it('an unknown address is refused', async () => {
-	expect(await call('POST', '/inconnue')).toEqual({ statut: 404, corps: { message: 'Adresse inconnue.' } });
+	expect(await call('POST', '/inconnue')).toEqual({ status: 404, corps: { message: 'Adresse inconnue.' } });
 });
 it('passkeys and e-mail codes share one brake', async () => {
-	for (let i = 0; i < 30; i++) expect((await call('POST', '/connexion')).statut).toBe(200);
-	expect((await call('POST', '/entrer/creer')).statut).toBe(429);
+	for (let i = 0; i < 30; i++) expect((await call('POST', '/sign-in')).status).toBe(200);
+	expect((await call('POST', '/email-sign-in/create')).status).toBe(429);
 });

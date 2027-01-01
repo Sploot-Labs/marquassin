@@ -1,45 +1,45 @@
 {
-	"titre": "Qui fleurit la plus belle rue ?",
-	"champs": {
+	"title": "Qui fleurit la plus belle rue ?",
+	"fields": {
 		"maison-1": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"maison-2": {
-			"icone": "maison",
-			"teinte": "jaune"
+			"icon": "house",
+			"tint": "yellow"
 		},
 		"maison-3": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		},
 		"maison-4": {
-			"icone": "maison",
-			"teinte": "rose"
+			"icon": "house",
+			"tint": "pink"
 		},
 		"maison-5": {
-			"icone": "maison",
-			"teinte": "orange"
+			"icon": "house",
+			"tint": "orange"
 		},
 		"boutiques": {
-			"icone": "etoile",
-			"teinte": "vert"
+			"icon": "star",
+			"tint": "green"
 		},
 		"jetons": {
-			"icone": "losange",
-			"teinte": "turquoise"
+			"icon": "diamond",
+			"tint": "turquoise"
 		},
 		"fenetres": {
-			"icone": "x",
-			"teinte": "brun"
+			"icon": "x",
+			"tint": "brown"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		},
 		"chats": {
-			"icone": "patte",
-			"teinte": "noir"
+			"icon": "paw",
+			"tint": "black"
 		}
 	}
 }

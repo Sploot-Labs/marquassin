@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "la finale va au deuxième, malgré moins de fans",
-		"manches": 1,
-		"saisies": {
+		"name": "la finale va au deuxième, malgré moins de fans",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fans": 10,
@@ -26,19 +26,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 24,
 			"C": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "à deux, sans finale, le plus de fans gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "à deux, sans finale, le plus de fans gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fans": 9,
@@ -52,18 +52,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité de fans et de trophées avant la finale",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité de fans et de trophées avant la finale",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fans": 10,
@@ -88,12 +88,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

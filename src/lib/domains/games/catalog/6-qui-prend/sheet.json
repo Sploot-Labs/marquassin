@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "6-qui-prend",
   "version": 1,
-  "nom": "6 qui prend !",
-  "symbole": "cartes",
-  "ambiance": "prairie",
-  "motsCles": [
+  "name": "6 qui prend !",
+  "symbol": "cards",
+  "theme": "meadow",
+  "keywords": [
     "cartes",
     "gigamic",
     "têtes de boeuf",
@@ -13,39 +13,39 @@
     "6 nimmt",
     "kramer"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 10
   },
-  "mode": "individuel",
-  "manches": null,
-  "seuilFin": 67,
-  "gagnant": "plus-bas",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "endThreshold": 67,
+  "winner": "lowest",
+  "fields": [
     {
       "id": "tetes",
-      "type": "nombre",
-      "libelle": "Têtes de boeuf",
+      "type": "number",
+      "label": "Têtes de boeuf",
       "min": 0,
       "max": 100,
-      "raccourcis": [
+      "shortcuts": [
         1,
         2,
         3,
         5,
         7
       ],
-      "aide": "5 par doublet, 3 par dizaine, 2 si la carte finit par 5, 7 pour le 55, 1 pour les autres"
+      "help": "5 par doublet, 3 par dizaine, 2 si la carte finit par 5, 7 pour le 55, 1 pour les autres"
     }
   ],
   "score": "tetes",
   "source": {
-    "titre": "Livret de règles 6 qui prend !, Gigamic",
+    "title": "Livret de règles 6 qui prend !, Gigamic",
     "url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/6-qui-prend-regle-de-jeu.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Copie du livret de 2012 hébergée par une boutique."
+    "checkedOn": "2026-12-25",
+    "note": "Copie du livret de 2012 hébergée par une boutique."
   },
-  "remarques": [
+  "notes": [
     "La partie s'arrête à la fin de la manche où quelqu'un dépasse 66 têtes de boeuf, donc à partir de 67.",
     "Le livret permet de convenir d'un autre total ou d'un nombre de manches.",
     "Le livret ne dit rien des égalités : la victoire est partagée ici."

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 9 et 15 : A est Tom (Soldats, faveurs) ; ses couronnes sur la piste et B sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 9 et 15 : A est Tom (Soldats, faveurs) ; ses couronnes sur la piste et B sont inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"couronnes": 70,
@@ -18,18 +18,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 82,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"couronnes": 88,
@@ -53,20 +53,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 110,
 			"B": 110,
 			"C": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : plus de 100 couronnes, personne n'a la faveur des esprits",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : plus de 100 couronnes, personne n'a la faveur des esprits",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"couronnes": 104,
@@ -98,13 +98,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 118,
 			"B": 125,
 			"C": 103,
 			"D": 118
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

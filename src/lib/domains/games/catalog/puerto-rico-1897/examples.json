@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : bonus repris des exemples chiffrés de la page 11 du livret, réunis en deux scores",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : bonus repris des exemples chiffrés de la page 11 du livret, réunis en deux scores",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 30,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 65,
 			"B": 53
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : seuils de la résidence et arrondis vers le bas",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : seuils de la résidence et arrondis vers le bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 15,
@@ -53,18 +53,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux pièces et marchandises",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux pièces et marchandises",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 24,
@@ -80,11 +80,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 39
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

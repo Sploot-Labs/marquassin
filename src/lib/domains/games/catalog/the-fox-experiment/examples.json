@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 22 et 23, Rouge et Bleu",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 22 et 23, Rouge et Bleu",
+		"rounds": 1,
+		"entries": {
 			"Rouge": {
 				"0": {
 					"etudes": 24,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Rouge": 65,
 			"Bleu": 64
 		},
-		"gagnants": [
+		"winners": [
 			"Rouge"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée sur la piste des fournitures",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée sur la piste des fournitures",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"etudes": 20,
@@ -70,19 +70,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46,
 			"C": 5
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans place notée, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans place notée, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"etudes": 10,
@@ -104,11 +104,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 18
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

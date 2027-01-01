@@ -1,41 +1,41 @@
 {
-	"titre": "Quelle nation brille à l'Exposition ?",
-	"champs": {
+	"title": "Quelle nation brille à l'Exposition ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"buzz": {
-			"icone": "bulle",
-			"teinte": "rouge"
+			"icon": "bubble",
+			"tint": "red"
 		},
 		"marche-1": {
-			"icone": "pion",
-			"teinte": "vert"
+			"icon": "pawn",
+			"tint": "green"
 		},
 		"marche-2": {
-			"icone": "pion",
-			"teinte": "turquoise"
+			"icon": "pawn",
+			"tint": "turquoise"
 		},
 		"marche-3": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		},
 		"objectif": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"prets-rembourses": {
-			"icone": "coche",
-			"teinte": "brun"
+			"icon": "tick",
+			"tint": "brown"
 		},
 		"prets-en-cours": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"cases-vides": {
-			"icone": "grille",
-			"teinte": "brun"
+			"icon": "grid",
+			"tint": "brown"
 		}
 	}
 }

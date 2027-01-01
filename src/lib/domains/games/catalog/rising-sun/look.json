@@ -1,33 +1,33 @@
 {
-	"titre": "Quel clan régnera sur le Japon ?",
-	"champs": {
+	"title": "Quel clan régnera sur le Japon ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"merite": {
-			"icone": "carte",
-			"teinte": "turquoise"
+			"icon": "card",
+			"tint": "turquoise"
 		},
 		"printemps": {
-			"icone": "feuille",
-			"teinte": "rose"
+			"icon": "leaf",
+			"tint": "pink"
 		},
 		"ete": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"automne": {
-			"icone": "arbre",
-			"teinte": "orange"
+			"icon": "tree",
+			"tint": "orange"
 		},
 		"provinces": {
-			"icone": "montagne",
-			"teinte": "vert"
+			"icon": "mountain",
+			"tint": "green"
 		},
 		"honneur": {
-			"icone": "medaille",
-			"teinte": "violet"
+			"icon": "medal",
+			"tint": "purple"
 		}
 	}
 }

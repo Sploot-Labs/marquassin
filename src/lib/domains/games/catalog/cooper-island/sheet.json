@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "cooper-island",
 	"version": 1,
-	"nom": "Cooper Island",
-	"motsCles": [
+	"name": "Cooper Island",
+	"keywords": [
 		"ode",
 		"odendahl",
 		"frosted games",
@@ -16,109 +16,109 @@
 		"tuiles",
 		"exploration"
 	],
-	"symbole": "ile",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "island",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cases inexplorées",
-			"valeur": "inexplores",
-			"sens": "plus-bas"
+			"label": "Cases inexplorées",
+			"value": "inexplores",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "livres",
-			"libelle": "Jetons journal de bord",
-			"unite": "un journal de bord",
-			"aide": "5 points chacun. En cas de doute, vous devriez en avoir un pour 5 points de gouvernail gagnés",
+			"label": "Jetons journal de bord",
+			"unit": "un journal de bord",
+			"help": "5 points chacun. En cas de doute, vous devriez en avoir un pour 5 points de gouvernail gagnés",
 			"section": "Points de gouvernail",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "pas-une-voile",
-			"libelle": "Pas du navire à une voile",
-			"unite": "un pas du navire à une voile",
-			"aide": "Nombre de pas depuis le dernier port ou la dernière baie qu'il a atteint",
+			"label": "Pas du navire à une voile",
+			"unit": "un pas du navire à une voile",
+			"help": "Nombre de pas depuis le dernier port ou la dernière baie qu'il a atteint",
 			"section": "Points de gouvernail",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "pas-deux-voiles",
-			"libelle": "Pas du navire à deux voiles",
-			"unite": "un pas du navire à deux voiles",
-			"aide": "Nombre de pas depuis le dernier port ou la dernière baie qu'il a atteint",
+			"label": "Pas du navire à deux voiles",
+			"unit": "un pas du navire à deux voiles",
+			"help": "Nombre de pas depuis le dernier port ou la dernière baie qu'il a atteint",
 			"section": "Points de gouvernail",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "ordres",
-			"libelle": "Points des ordres royaux",
-			"aide": "Pour chaque carte où se trouve un de vos ouvriers, seulement le palier atteint : le plus souvent 3, 5 ou 8 points",
+			"label": "Points des ordres royaux",
+			"help": "Pour chaque carte où se trouve un de vos ouvriers, seulement le palier atteint : le plus souvent 3, 5 ou 8 points",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "batiments",
-			"libelle": "Points des cartes bâtiment",
-			"aide": "Vos cartes face visible marquées d'un drapeau, si leur objectif est rempli",
+			"label": "Points des cartes bâtiment",
+			"help": "Vos cartes face visible marquées d'un drapeau, si leur objectif est rempli",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "restes",
-			"libelle": "Restes",
-			"unite": "un reste",
-			"aide": "Pièces et cubes sur vos emplacements de stockage, pas restants sur votre piste de cartographe, tuiles paysage doubles en réserve. 5 restes donnent 1 point",
+			"label": "Restes",
+			"unit": "un reste",
+			"help": "Pièces et cubes sur vos emplacements de stockage, pas restants sur votre piste de cartographe, tuiles paysage doubles en réserve. 5 restes donnent 1 point",
 			"section": "Restes et ancres",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "ancres",
-			"libelle": "Jetons ancre",
-			"unite": "un jeton ancre",
-			"aide": "Ceux qui sont sous vos deux navires. Chacun retire 1 point",
+			"label": "Jetons ancre",
+			"unit": "un jeton ancre",
+			"help": "Ceux qui sont sous vos deux navires. Chacun retire 1 point",
 			"section": "Restes et ancres",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "inexplores",
-			"libelle": "Cases inexplorées",
-			"unite": "une case inexplorée",
-			"aide": "Cases de votre péninsule sans tuile paysage, avec ou sans ruines. Ne change pas le total, le plus petit nombre l'emporte",
+			"label": "Cases inexplorées",
+			"unit": "une case inexplorée",
+			"help": "Cases de votre péninsule sans tuile paysage, avec ou sans ruines. Ne change pas le total, le plus petit nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-livres",
-			"libelle": "Points des journaux de bord",
-			"valeur": {
-				"produit": [
+			"label": "Points des journaux de bord",
+			"value": {
+				"product": [
 					"livres",
 					5
 				]
@@ -126,8 +126,8 @@
 		},
 		{
 			"id": "points-restes",
-			"libelle": "Points des restes",
-			"valeur": {
+			"label": "Points des restes",
+			"value": {
 				"quotient": [
 					"restes",
 					5
@@ -136,7 +136,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-livres",
 			"pas-une-voile",
 			"pas-deux-voiles",
@@ -144,17 +144,17 @@
 			"batiments",
 			"points-restes",
 			{
-				"oppose": "ancres"
+				"negate": "ancres"
 			}
 		]
 	},
 	"source": {
-		"titre": "Règle Cooper Island, Frosted Games et Capstone Games, livret anglais",
+		"title": "Règle Cooper Island, Frosted Games et Capstone Games, livret anglais",
 		"url": "https://frostedgames.de/wp-content/uploads/2019/09/Cooper_Island_rules_US_LR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 24, cartes pages 26 et 27, comparé au livret allemand de l'éditeur. Aucun livret français trouvé : les noms du matériel sont traduits par nos soins. Extensions et mode solo non pris en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 24, cartes pages 26 et 27, comparé au livret allemand de l'éditeur. Aucun livret français trouvé : les noms du matériel sont traduits par nos soins. Extensions et mode solo non pris en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne qui a le moins de cases inexplorées l'emporte, puis la victoire est partagée.",
 		"Avant de compter les restes, vous pouvez encore utiliser vos actions gratuites, par exemple pour ranger des cubes laissés sur le paysage.",
 		"L'ordre royal qui copie celui d'une autre personne rapporte 1 point de moins que la carte copiée, ou 0 si son premier palier n'est pas atteint."

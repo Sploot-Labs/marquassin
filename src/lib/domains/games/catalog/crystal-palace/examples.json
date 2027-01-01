@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 24 : Bleu, 3 + 4 - 5 - 8. Rouge, 3 au Black Market. Piste, Buzz et reste de Rouge inventés, totaux déduits",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 24 : Bleu, 3 + 4 - 5 - 8. Rouge, 3 au Black Market. Piste, Buzz et reste de Rouge inventés, totaux déduits",
+		"rounds": 1,
+		"entries": {
 			"Bleu": {
 				"0": {
 					"piste": 0,
@@ -27,18 +27,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Bleu": -6,
 			"Rouge": 3
 		},
-		"gagnants": [
+		"winners": [
 			"Rouge"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes, deux à égalité en tête du Buzz (5 chacune), prêts en cours",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, deux à égalité en tête du Buzz (5 chacune), prêts en cours",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 72,
@@ -83,20 +83,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75,
 			"B": 65,
 			"C": 53,
 			"D": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -121,11 +121,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 53,
 			"B": 53
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

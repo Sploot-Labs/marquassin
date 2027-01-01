@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "red-rising",
 	"version": 1,
-	"nom": "Red Rising",
-	"motsCles": [
+	"name": "Red Rising",
+	"keywords": [
 		"stonemaier",
 		"matagot",
 		"stegmaier",
@@ -15,83 +15,83 @@
 		"mars",
 		"hélium"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jeton Souverain",
-			"valeur": "souverain",
-			"sens": "plus-haut"
+			"label": "Jeton Souverain",
+			"value": "souverain",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "cartes",
-			"libelle": "Points des cartes en main",
-			"aide": "Valeur de base de chaque carte, plus ou moins ses points de fin de partie. Ne retirez rien pour les cartes en trop",
-			"type": "nombre",
+			"label": "Points des cartes en main",
+			"help": "Valeur de base de chaque carte, plus ou moins ses points de fin de partie. Ne retirez rien pour les cartes en trop",
+			"type": "number",
 			"min": -300,
 			"max": 999
 		},
 		{
 			"id": "flotte",
-			"libelle": "Case sur la piste de flotte",
-			"aide": "De 0 à 10 : le numéro de la case, pas ses points",
-			"type": "nombre",
+			"label": "Case sur la piste de flotte",
+			"help": "De 0 à 10 : le numéro de la case, pas ses points",
+			"type": "number",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "helium",
-			"libelle": "Jetons Hélium",
-			"unite": "un jeton Hélium",
-			"aide": "3 points par jeton",
-			"type": "compteur",
+			"label": "Jetons Hélium",
+			"unit": "un jeton Hélium",
+			"help": "3 points par jeton",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "souverain",
-			"libelle": "Jeton Souverain",
-			"aide": "10 points, et l'avantage en cas d'égalité",
-			"facultatif": true,
-			"type": "case",
+			"label": "Jeton Souverain",
+			"help": "10 points, et l'avantage en cas d'égalité",
+			"optional": true,
+			"type": "check",
 			"points": 10,
 			"exclusive": true
 		},
 		{
 			"id": "influence",
-			"libelle": "Influence à l'Institut",
-			"unite": "un jeton Influence",
-			"aide": "4 points par jeton pour la plus forte présence, 2 pour la deuxième, 1 pour les autres. Les égalités partagent le même rang",
-			"type": "compteur",
+			"label": "Influence à l'Institut",
+			"unit": "un jeton Influence",
+			"help": "4 points par jeton pour la plus forte présence, 2 pour la deuxième, 1 pour les autres. Les égalités partagent le même rang",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "main",
-			"libelle": "Nombre de cartes en main",
-			"unite": "une carte",
-			"aide": "10 points perdus par carte au-delà de la septième",
-			"type": "compteur",
+			"label": "Nombre de cartes en main",
+			"unit": "une carte",
+			"help": "10 points perdus par carte au-delà de la septième",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-flotte",
-			"libelle": "Points de flotte",
-			"valeur": {
+			"label": "Points de flotte",
+			"value": {
 				"table": {
-					"valeur": "flotte",
+					"value": "flotte",
 					"points": [
 						0,
 						1,
@@ -110,9 +110,9 @@
 		},
 		{
 			"id": "points-helium",
-			"libelle": "Points d'Hélium",
-			"valeur": {
-				"produit": [
+			"label": "Points d'Hélium",
+			"value": {
+				"product": [
 					3,
 					"helium"
 				]
@@ -120,39 +120,39 @@
 		},
 		{
 			"id": "interne-neutre",
-			"libelle": "Influence neutre à deux",
-			"valeur": {
-				"si": {
+			"label": "Influence neutre à deux",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						2
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-tete",
-			"libelle": "Plus forte Influence",
-			"valeur": {
+			"label": "Plus forte Influence",
+			"value": {
 				"max": [
 					"interne-neutre",
 					{
-						"siVide": [
+						"ifEmpty": [
 							"influence",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "influence"
+									"value": "influence"
 								}
 							},
 							0
@@ -163,12 +163,12 @@
 		},
 		{
 			"id": "interne-sous-tete",
-			"libelle": "Influence hors première place",
-			"valeur": {
-				"si": {
+			"label": "Influence hors première place",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"siVide": [
+							"ifEmpty": [
 								"influence",
 								0
 							]
@@ -177,71 +177,71 @@
 						"interne-tete"
 					]
 				},
-				"alors": {
-					"siVide": [
+				"then": {
+					"ifEmpty": [
 						"influence",
 						0
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-seconde",
-			"libelle": "Deuxième Influence",
-			"valeur": {
+			"label": "Deuxième Influence",
+			"value": {
 				"max": [
 					"interne-sous-tete",
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "interne-sous-tete"
+									"value": "interne-sous-tete"
 								}
 							},
 							0
 						]
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-neutre",
 								"<",
 								"interne-tete"
 							]
 						},
-						"alors": "interne-neutre",
-						"sinon": 0
+						"then": "interne-neutre",
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-influence",
-			"libelle": "Points d'Influence",
-			"valeur": {
-				"produit": [
+			"label": "Points d'Influence",
+			"value": {
+				"product": [
 					"influence",
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"influence",
 								"=",
 								"interne-tete"
 							]
 						},
-						"alors": 4,
-						"sinon": {
-							"si": {
+						"then": 4,
+						"else": {
+							"if": {
 								"compare": [
 									"influence",
 									"=",
 									"interne-seconde"
 								]
 							},
-							"alors": 2,
-							"sinon": 1
+							"then": 2,
+							"else": 1
 						}
 					}
 				]
@@ -249,17 +249,17 @@
 		},
 		{
 			"id": "malus-main",
-			"libelle": "Cartes en trop",
-			"valeur": {
-				"si": {
+			"label": "Cartes en trop",
+			"value": {
+				"if": {
 					"compare": [
 						"main",
 						">",
 						7
 					]
 				},
-				"alors": {
-					"produit": [
+				"then": {
+					"product": [
 						-10,
 						{
 							"difference": [
@@ -269,12 +269,12 @@
 						}
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"cartes",
 			"points-flotte",
 			"points-helium",
@@ -284,12 +284,12 @@
 		]
 	},
 	"source": {
-		"titre": "Red Rising Rulebook, Stonemaier Games, jeu de base (2021, en anglais)",
+		"title": "Red Rising Rulebook, Stonemaier Games, jeu de base (2021, en anglais)",
 		"url": "https://cdn.1j1ju.com/medias/f1/7a/36-red-rising-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 6 et 7, texte identique à celui de la version r17 de l'éditeur. Livret français de Matagot introuvable : les noms français des éléments sont traduits et restent à vérifier. Le mode solo n'est pas couvert."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte pages 6 et 7, texte identique à celui de la version r17 de l'éditeur. Livret français de Matagot introuvable : les noms français des éléments sont traduits et restent à vérifier. Le mode solo n'est pas couvert."
 	},
-	"remarques": [
+	"notes": [
 		"Appliquez d'abord les capacités « en fin de partie » des cartes, en commençant par la personne qui a le jeton premier joueur, puis comptez.",
 		"À deux, les 3 jetons Influence neutres comptent comme ceux d'une troisième maison : l'application les prend en compte dans le classement.",
 		"Si aucune des personnes à égalité n'a le jeton Souverain, la victoire est partagée."

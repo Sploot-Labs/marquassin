@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : les quatre boutiques, avec l'usine de jus",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les quatre boutiques, avec l'usine de jus",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 74,
 			"B": 71,
 			"C": 76
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité, le dernier à jouer l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, le dernier à jouer l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -75,19 +75,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70,
 			"C": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : boutiques laissées vides, piste au-delà de 100",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : boutiques laissées vides, piste au-delà de 100",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 104
@@ -100,18 +100,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 104,
 			"B": 100
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : solo, l'égalité revient à Ananas",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, l'égalité revient à Ananas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 72,
@@ -129,11 +129,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"Ananas": 80
 		},
-		"gagnants": [
+		"winners": [
 			"Ananas"
 		]
 	}

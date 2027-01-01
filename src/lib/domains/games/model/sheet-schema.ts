@@ -10,29 +10,29 @@ const expr: v.GenericSchema<Expr> = v.lazy(() =>
 	v.union([
 		number,
 		identifier,
-		v.strictObject({ somme: list(expr, 1, 40) }),
-		v.strictObject({ produit: list(expr, 1, 10) }),
-		v.strictObject({ oppose: expr }),
+		v.strictObject({ sum: list(expr, 1, 40) }),
+		v.strictObject({ product: list(expr, 1, 10) }),
+		v.strictObject({ negate: expr }),
 		v.strictObject({ difference: v.strictTuple([expr, expr]) }),
-		v.strictObject({ absolu: expr }),
+		v.strictObject({ absolute: expr }),
 		v.strictObject({ min: list(expr, 1, 20) }),
 		v.strictObject({ max: list(expr, 1, 20) }),
 		v.strictObject({ quotient: v.strictTuple([expr, expr]) }),
-		v.strictObject({ parManche: list(number, 1, 100) }),
-		v.strictObject({ numeroManche: v.literal(true) }),
-		v.strictObject({ nombreJoueurs: v.literal(true) }),
+		v.strictObject({ perRound: list(number, 1, 100) }),
+		v.strictObject({ roundNumber: v.literal(true) }),
+		v.strictObject({ playerCount: v.literal(true) }),
 		v.strictObject({ total: v.literal(true) }),
-		v.strictObject({ siVide: v.strictTuple([expr, expr]) }),
-		v.strictObject({ si: condition, alors: expr, sinon: expr }),
-		v.strictObject({ table: v.strictObject({ valeur: expr, points: list(number, 1, 200) }) }),
+		v.strictObject({ ifEmpty: v.strictTuple([expr, expr]) }),
+		v.strictObject({ if: condition, then: expr, else: expr }),
+		v.strictObject({ table: v.strictObject({ value: expr, points: list(number, 1, 200) }) }),
 		v.strictObject({
-			paliers: v.strictObject({
-				valeur: expr,
-				seuils: list(v.strictTuple([number, number]), 1, 50)
+			tiers: v.strictObject({
+				value: expr,
+				thresholds: list(v.strictTuple([number, number]), 1, 50)
 			})
 		}),
 		v.strictObject({
-			autres: v.strictObject({ operation: v.picklist(['min', 'max', 'somme']), valeur: expr })
+			others: v.strictObject({ operation: v.picklist(['min', 'max', 'sum']), value: expr })
 		})
 	])
 );
@@ -41,71 +41,71 @@ const condition: v.GenericSchema<Condition> = v.lazy(() =>
 		v.strictObject({
 			compare: v.strictTuple([expr, v.picklist(['=', '!=', '<', '<=', '>', '>=']), expr])
 		}),
-		v.strictObject({ et: list(condition, 1, 10) }),
-		v.strictObject({ ou: list(condition, 1, 10) }),
-		v.strictObject({ non: condition })
+		v.strictObject({ and: list(condition, 1, 10) }),
+		v.strictObject({ or: list(condition, 1, 10) }),
+		v.strictObject({ not: condition })
 	])
 );
 const fieldBase = {
 	id: identifier,
-	libelle: name(60),
-	unite: v.optional(text(60)),
-	aide: v.optional(text(200)),
+	label: name(60),
+	unit: v.optional(text(60)),
+	help: v.optional(text(200)),
 	section: v.optional(text(60)),
-	portee: v.optional(v.picklist(['manche', 'partie'])),
-	facultatif: v.optional(v.boolean())
+	scope: v.optional(v.picklist(['round', 'match'])),
+	optional: v.optional(v.boolean())
 };
 const field = v.variant('type', [
 	v.strictObject({
 		...fieldBase,
-		type: v.literal('nombre'),
+		type: v.literal('number'),
 		min: v.optional(number),
 		max: v.optional(number),
-		raccourcis: v.optional(list(number, 1, 6))
+		shortcuts: v.optional(list(number, 1, 6))
 	}),
 	v.strictObject({
 		...fieldBase,
-		type: v.literal('compteur'),
+		type: v.literal('counter'),
 		min: v.optional(number),
 		max: v.optional(number),
-		valeurs: v.optional(list(number, 1, 100))
+		values: v.optional(list(number, 1, 100))
 	}),
-	v.strictObject({ ...fieldBase, type: v.literal('cases'), valeurs: list(number, 1, 30) }),
+	v.strictObject({ ...fieldBase, type: v.literal('cells'), values: list(number, 1, 30) }),
 	v.strictObject({
 		...fieldBase,
-		type: v.literal('case'),
+		type: v.literal('check'),
 		points: number,
 		exclusive: v.optional(v.boolean())
 	}),
 	v.strictObject({
 		...fieldBase,
-		type: v.literal('choix'),
-		options: list(v.strictObject({ valeur: number, libelle: v.optional(text(30)) }), 1, 12)
+		type: v.literal('choice'),
+		options: list(v.strictObject({ value: number, label: v.optional(text(30)) }), 1, 12)
 	})
 ]);
-const direction = v.picklist(['plus-haut', 'plus-bas']);
-const mode = v.picklist(['individuel', 'equipes', 'cooperatif']);
+const direction = v.picklist(['highest', 'lowest']);
+const mode = v.picklist(['individual', 'teams', 'cooperative']);
 
 /* An imported address becomes a link: only https is accepted. */
 const url = v.pipe(v.string(), v.maxLength(500), v.regex(/^https:\/\//, 'Adresse https attendue'));
 const editorModel = v.strictObject({
-	nom: name(60),
-	ambiance: v.optional(identifier),
+	name: name(60),
+	theme: v.optional(identifier),
 	min: integer(1, 20),
 	max: integer(1, 20),
 	mode,
-	manches: v.nullable(integer(1, 100)),
-	gagnant: direction,
-	seuil: v.nullable(number),
-	departage: v.nullable(v.strictObject({ categorie: identifier, sens: direction })),
+	rounds: v.nullable(integer(1, 100)),
+	winner: direction,
+	threshold: v.nullable(number),
+	tieBreak: v.nullable(v.strictObject({ category: identifier, direction })),
 	categories: list(
 		v.strictObject({
 			id: identifier,
-			nom: name(60),
-			type: v.picklist(['nombre', 'compteur', 'bonus']),
+			name: name(60),
+			type: v.picklist(['number', 'counter', 'bonus']),
 			points: number,
-			negatif: v.boolean(),
-			finDePartie: v.boolean()
+			negative: v.boolean(),
+			endOfMatch: v.boolean()
 		}),
 		1,
 		30
@@ -113,11 +113,11 @@ const editorModel = v.strictObject({
 });
 
 /** Children of an expression or a condition, to walk through it. */
-function* nodes(e: unknown, depth = 0): Generator<{ noeud: unknown; profondeur: number }> {
-	yield { noeud: e, profondeur: depth };
+function* nodes(e: unknown, depth = 0): Generator<{ node: unknown; depth: number }> {
+	yield { node: e, depth };
 	if (depth > MAX_DEPTH * 3 || typeof e !== 'object' || e === null) return;
 	for (const [k, x] of Object.entries(e)) {
-		if (['points', 'seuils', 'parManche', 'operation'].includes(k)) continue;
+		if (['points', 'thresholds', 'perRound', 'operation'].includes(k)) continue;
 		if (k === 'compare' && Array.isArray(x)) {
 			yield* nodes(x[0], depth + 1);
 			yield* nodes(x[2], depth + 1);
@@ -128,40 +128,40 @@ function* nodes(e: unknown, depth = 0): Generator<{ noeud: unknown; profondeur: 
 /** Checks that the shape alone does not guarantee. Returns a message, or `null`. */
 export function findInconsistency(f: Sheet): string | null {
 	const known = new Set<string>();
-	for (const c of f.champs) {
+	for (const c of f.fields) {
 		if (known.has(c.id)) return `L'identifiant « ${c.id} » est utilisé deux fois.`;
 		known.add(c.id);
 	}
 	const examine = (e: Expr, where: string, final: boolean): string | null => {
 		let n = 0;
 		let comparisons = 0;
-		for (const { noeud: node, profondeur: depth } of nodes(e)) {
+		for (const { node, depth } of nodes(e)) {
 			if (++n > MAX_NODES || depth > MAX_DEPTH) return `Calcul trop complexe : ${where}.`;
 			if (typeof node === 'string' && !known.has(node))
 				return `« ${node} » est inconnu dans ${where}.`;
 			if (typeof node === 'object' && node !== null) {
-				if ('autres' in node && ++comparisons > 2) return `Trop de comparaisons : ${where}.`;
+				if ('others' in node && ++comparisons > 2) return `Trop de comparaisons : ${where}.`;
 				if ('total' in node && !final) return `« total » n'est permis qu'en fin de partie.`;
 			}
 		}
 		return null;
 	};
-	for (const c of f.calculs ?? []) {
+	for (const c of f.computations ?? []) {
 		if (known.has(c.id)) return `L'identifiant « ${c.id} » est utilisé deux fois.`;
-		const problem = examine(c.valeur, c.libelle, c.portee === 'partie');
+		const problem = examine(c.value, c.label, c.scope === 'match');
 		if (problem) return problem;
 		known.add(c.id);
 	}
 	for (const [e, where, final] of [
 		[f.score, 'le score', false],
 		[f.final, 'la fin de partie', true],
-		...(f.departage ?? []).map((d) => [d.valeur, 'le départage', true] as const)
+		...(f.tieBreaks ?? []).map((d) => [d.value, 'le départage', true] as const)
 	] as const) {
 		const problem = e === undefined ? null : examine(e, where, final);
 		if (problem) return problem;
 	}
-	if (f.joueurs.min > f.joueurs.max) return 'Le minimum de joueurs dépasse le maximum.';
-	if (!f.champs.some((c) => c.portee !== 'partie')) return 'Il faut au moins une case par manche.';
+	if (f.players.min > f.players.max) return 'Le minimum de joueurs dépasse le maximum.';
+	if (!f.fields.some((c) => c.scope !== 'match')) return 'Il faut au moins une case par manche.';
 	return null;
 }
 export const sheetSchema = v.pipe(
@@ -169,26 +169,26 @@ export const sheetSchema = v.pipe(
 		format: v.literal(SHEET_FORMAT),
 		id: identifier,
 		version: integer(1, 1e6),
-		nom: name(60),
-		motsCles: v.optional(list(text(40), 0, 20)),
-		symbole: identifier,
-		ambiance: v.optional(identifier),
-		joueurs: v.strictObject({ min: integer(1, 20), max: integer(1, 20) }),
+		name: name(60),
+		keywords: v.optional(list(text(40), 0, 20)),
+		symbol: identifier,
+		theme: v.optional(identifier),
+		players: v.strictObject({ min: integer(1, 20), max: integer(1, 20) }),
 		mode,
-		manches: v.nullable(integer(1, 100)),
-		nomManche: v.optional(text(30)),
-		seuilFin: v.optional(number),
-		gagnant: direction,
-		victoires: v.optional(list(v.strictObject({ libelle: name(60), valeur: expr }), 0, 5)),
-		departage: v.optional(list(v.strictObject({ libelle: name(60), valeur: expr, sens: direction }), 0, 5)),
-		champs: list(field, 1, 40),
-		calculs: v.optional(
+		rounds: v.nullable(integer(1, 100)),
+		roundName: v.optional(text(30)),
+		endThreshold: v.optional(number),
+		winner: direction,
+		victories: v.optional(list(v.strictObject({ label: name(60), value: expr }), 0, 5)),
+		tieBreaks: v.optional(list(v.strictObject({ label: name(60), value: expr, direction }), 0, 5)),
+		fields: list(field, 1, 40),
+		computations: v.optional(
 			list(
 				v.strictObject({
 					id: identifier,
-					libelle: name(60),
-					valeur: expr,
-					portee: v.optional(v.picklist(['manche', 'partie']))
+					label: name(60),
+					value: expr,
+					scope: v.optional(v.picklist(['round', 'match']))
 				}),
 				0,
 				20
@@ -198,14 +198,14 @@ export const sheetSchema = v.pipe(
 		final: v.optional(expr),
 		source: v.optional(
 			v.strictObject({
-				titre: text(200),
+				title: text(200),
 				url: v.optional(url),
-				consulteLe: text(20),
-				remarque: v.optional(text(500))
+				checkedOn: text(20),
+				note: v.optional(text(500))
 			})
 		),
-		remarques: v.optional(list(text(300), 0, 10)),
-		createur: v.optional(editorModel)
+		notes: v.optional(list(text(300), 0, 10)),
+		editor: v.optional(editorModel)
 	}),
 	v.rawCheck(({ dataset, addIssue }) => {
 		if (!dataset.typed) return;
@@ -213,6 +213,6 @@ export const sheetSchema = v.pipe(
 		if (problem) addIssue({ message: problem });
 	})
 );
-export const customSheetSchema = v.strictObject({ ...document, feuille: sheetSchema });
+export const customSheetSchema = v.strictObject({ ...document, sheet: sheetSchema });
 export const parseSheet = (d: unknown) => parse<Sheet>(sheetSchema, d);
 export const parseCustomSheet = (d: unknown) => parse<CustomSheet>(customSheetSchema, d);

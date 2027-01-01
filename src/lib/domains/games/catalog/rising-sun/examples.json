@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois clans, 5, 3 et 2 provinces, une carte Mérite",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois clans, 5, 3 et 2 provinces, une carte Mérite",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 18,
@@ -32,19 +32,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 38,
 			"C": 24
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : bords des paliers, 6, 7 et 8 provinces",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : bords des paliers, 6, 7 et 8 provinces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -73,19 +73,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 55,
 			"C": 57
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité, le rang d'Honneur départage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, le rang d'Honneur départage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -118,19 +118,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 36,
 			"C": 15
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité entre alliés, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité entre alliés, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 25,
@@ -161,12 +161,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30,
 			"C": 21
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

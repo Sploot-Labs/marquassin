@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : or impair, quêtes contre bâtiments",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : or impair, quêtes contre bâtiments",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 118,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 147,
 			"B": 150
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée à l'or",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée à l'or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -49,18 +49,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 122,
 			"B": 122
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : même total et même or, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : même total et même or, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 90,
@@ -78,11 +78,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 104,
 			"B": 104
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, avec les deux calculs de parts du livret chez A : Mombasa 8 x 4 = 32 (page 10) et Cape Town 6 x 7 = 42 (page 3)",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, avec les deux calculs de parts du livret chez A : Mombasa 8 x 4 = 32 (page 10) et Cape Town 6 x 7 = 42 (page 3)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 13,
@@ -34,18 +34,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 143,
 			"B": 122
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité au total, victoire partagée, une compagnie sans valeur et une à 12",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité au total, victoire partagée, une compagnie sans valeur et une à 12",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 10,
@@ -92,12 +92,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70,
 			"C": 64
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

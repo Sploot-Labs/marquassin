@@ -88,7 +88,7 @@
 		<button class="btn" type="button" aria-pressed={value === null || started ? minus : value < 0} aria-label="Nombre négatif" onclick={toggleSign}>+/−</button>
 	{:else}<span></span>{/if}
 	<button class="btn digits" type="button" onclick={() => digit(0)}>0</button>
-	<button class="btn" type="button" aria-label="Effacer le dernier chiffre" onclick={erase}><Icon name="effacer" /></button>
+	<button class="btn" type="button" aria-label="Effacer le dernier chiffre" onclick={erase}><Icon name="erase" /></button>
 </div>
 
 <style>

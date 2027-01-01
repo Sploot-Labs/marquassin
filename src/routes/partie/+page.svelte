@@ -55,19 +55,19 @@
 	const results = $derived(match && computeScores(match));
 	const position = $derived(match?.position);
 	const active = $derived(
-		match?.participants.find((p) => p.id === position?.participant && !p.retire) ??
-			match?.participants.find((p) => !p.retire)
+		match?.participants.find((p) => p.id === position?.participant && !p.removed) ??
+			match?.participants.find((p) => !p.removed)
 	);
 	const activeResult = $derived(results?.participants.find((x) => x.participant.id === active?.id));
-	const activeCell = $derived(position?.manche === 'F' ? activeResult?.final : activeResult?.rounds[position?.manche ?? 0]);
-	const finished = $derived(match?.statut === 'terminee');
+	const activeCell = $derived(position?.round === 'F' ? activeResult?.final : activeResult?.rounds[position?.round ?? 0]);
+	const finished = $derived(match?.status === 'finished');
 	const next = $derived(match && results ? nextStep(match, results.endReached) : null);
-	const gameId = $derived(match?.feuille.id);
+	const gameId = $derived(match?.sheet.id);
 
 	const omissions = $derived(match && results && !finished ? findOmissions(match, results) : []);
 	/** Only the round that just ended is recalled during entry. The others wait for the end. */
 	const recentOmissions = $derived(
-		omissions.filter((o) => o.round === (position?.manche === 'F' ? (match?.manches ?? 0) : (position?.manche ?? 0)) - 1)
+		omissions.filter((o) => o.round === (position?.round === 'F' ? (match?.rounds ?? 0) : (position?.round ?? 0)) - 1)
 	);
 
 	let optionsOpen = $state(false);
@@ -77,19 +77,19 @@
 	let race = $state<RaceLauncher>();
 	let photo = $state<PhotoLauncher>();
 
-	const theme = $derived(match ? themeOf(match.feuille) : status === 'absente' ? 'table' : null);
+	const theme = $derived(match ? themeOf(match.sheet) : status === 'absente' ? 'table' : null);
 	$effect(() => {
 		if (!theme) return;
-		localSetting('ambiance', theme);
-		localSetting('jeu', gameId ?? '');
+		localSetting('mood', theme);
+		localSetting('game', gameId ?? '');
 		return applyTheme(theme, gameId);
 	});
 	/* The home page keeps the place of this match from the first return. */
 	$effect(() => {
 		if (!match) return;
-		const previous = localSetting('accueil') ?? '';
-		const games = /jeux\d/.exec(previous)?.[0] ?? '';
-		localSetting('accueil', `${finished ? 'rejouer' : previous.includes('rejouer') ? 'reprise rejouer' : 'reprise'} ${games}`.trim());
+		const previous = localSetting('home') ?? '';
+		const games = /games\d/.exec(previous)?.[0] ?? '';
+		localSetting('home', `${finished ? 'replay' : previous.includes('replay') ? 'resume replay' : 'resume'} ${games}`.trim());
 	});
 	$effect(() => (app.keepAwake && match && !finished ? keepScreenOn() : undefined));
 
@@ -97,12 +97,12 @@
 	async function load() {
 		const requested = id();
 		const store = await app.store();
-		let loaded = await store.get('partie', requested);
+		let loaded = await store.get('match', requested);
 		/* The look comes with the match, but a slow network does not hold the points back. */
 		if (loaded && !match) {
-			await Promise.race([loadLook(loaded.feuille.id), new Promise((r) => setTimeout(r, 1500))]);
+			await Promise.race([loadLook(loaded.sheet.id), new Promise((r) => setTimeout(r, 1500))]);
 			/* The match may have changed or gone during the wait. */
-			loaded = await store.get('partie', requested);
+			loaded = await store.get('match', requested);
 		}
 		if (requested !== id()) return;
 		/* Something may have been typed while reading: merge. */
@@ -124,7 +124,7 @@
 	});
 	onMount(() =>
 		onDocumentChange((type, who) => {
-			if (type === 'partie' && who === id()) void load();
+			if (type === 'match' && who === id()) void load();
 		})
 	);
 
@@ -143,40 +143,40 @@
 	function announce(what: string) {
 		announcer.soon(() => {
 			const t = activeResult?.total;
-			return `${what}. Total de ${active?.nom} : ${t == null ? 'vide' : formatNumber(t)}.`;
+			return `${what}. Total de ${active?.name} : ${t == null ? 'vide' : formatNumber(t)}.`;
 		});
 	}
 
 	function enter(field: Field, v: Value | null, mergeKey?: string) {
 		if (!active || !position) return;
 		const { id: who } = active;
-		const { manche: round } = position;
+		const { round } = position;
 		edit((m) => enterValue(m, round, who, field.id, v, mergeKey));
 		const text = v === null ? 'vide' : Array.isArray(v) ? v.join(', ') || 'aucune' : v === true ? 'oui' : v === false ? 'non' : formatNumber(v);
-		announce(`${field.libelle} : ${text}`);
+		announce(`${field.label} : ${text}`);
 	}
 	function stepBack(step: typeof undo, verb: string) {
-		const action = step === undo ? match?.journal.at(-1) : match?.refaire.at(-1);
+		const action = step === undo ? match?.log.at(-1) : match?.redo.at(-1);
 		if (!action) return;
 		edit((m) => showChange(step(m), action));
-		announcer.now(`${verb} : ${action.libelle}.`);
+		announcer.now(`${verb} : ${action.label}.`);
 	}
 	function correct(participant: string, round: Round) {
-		if (match?.participants.find((p) => p.id === participant)?.retire) {
+		if (match?.participants.find((p) => p.id === participant)?.removed) {
 			messages.say('Ce joueur est retiré. Remettez-le depuis les options pour corriger ses points.');
 			return;
 		}
-		edit((m) => moveTo(openRound(finished ? reopenMatch(m) : m, round), { participant, manche: round, vue: 'saisie' }));
+		edit((m) => moveTo(openRound(finished ? reopenMatch(m) : m, round), { participant, round, view: 'entry' }));
 		void focusOn('#joueur-actif');
 	}
 	function advance() {
 		if (!next) return;
-		if (next.type === 'terminer') return finish();
+		if (next.type === 'finish') return finish();
 		const step = next;
-		edit((m) => (step.type === 'nouvelle-manche' ? addAndOpenRound(m, step.participant) : moveTo(m, { participant: step.participant, manche: step.round })));
+		edit((m) => (step.type === 'new-round' ? addAndOpenRound(m, step.participant) : moveTo(m, { participant: step.participant, round: step.round })));
 		scrollTo({ top: 0 });
 		const p = match?.participants.find((x) => x.id === step.participant);
-		announcer.now(`${p?.nom}, ${roundName(match!.feuille, match!.position.manche).toLowerCase()}.`);
+		announcer.now(`${p?.name}, ${roundName(match!.sheet, match!.position.round).toLowerCase()}.`);
 	}
 
 	/** Games this account can read from a photo, with the version of their sheet. */
@@ -189,19 +189,19 @@
 		void loadPhotoGames().then((games) => !done && (photoGames = games));
 		return () => (done = true);
 	});
-	const canPhotograph = $derived(!!match && position?.manche !== 'F' && photoGames[match.feuille.id] === match.feuille.version);
+	const canPhotograph = $derived(!!match && position?.round !== 'F' && photoGames[match.sheet.id] === match.sheet.version);
 	function takePhoto() {
-		if (active && typeof position?.manche === 'number') void photo?.start({ participant: active, round: position.manche });
+		if (active && typeof position?.round === 'number') void photo?.start({ participant: active, round: position.round });
 	}
-	function keepPhoto(target: { participant: { id: string; nom: string }; round: number }, values: Record<string, Value | null>) {
+	function keepPhoto(target: { participant: { id: string; name: string }; round: number }, values: Record<string, Value | null>) {
 		/* Another device may have finished the match meanwhile. As for a correction, it is reopened: the reading is not lost. */
 		if (finished) messages.say('La partie était terminée. Elle est rouverte avec les points de cette photo.');
 		edit((m) => enterPhoto(finished ? reopenMatch(m) : m, target.round, target.participant.id, values));
-		announce(`Photo de ${target.participant.nom} enregistrée`);
+		announce(`Photo de ${target.participant.name} enregistrée`);
 	}
 
-	const untouched = $derived(!!match && !match.journal.length && !match.refaire.length);
-	const runners = $derived(match?.participants.filter((p) => !p.retire) ?? []);
+	const untouched = $derived(!!match && !match.log.length && !match.redo.length);
+	const runners = $derived(match?.participants.filter((p) => !p.removed) ?? []);
 	function keepOrder(winner: number) {
 		const first = runners[winner];
 		if (!first) return;
@@ -221,7 +221,7 @@
 		if (!match) return;
 		const { id: discardedId } = match;
 		await saver.settled();
-		await (await app.store()).delete('partie', discardedId);
+		await (await app.store()).delete('match', discardedId);
 		await goto(resolve('/'), { replaceState: true });
 		messages.say("Partie abandonnée. Elle n'apparaît pas dans l'historique.");
 	}
@@ -239,7 +239,7 @@
 
 <svelte:window onkeydown={onKeydown} />
 <svelte:head>
-	<title>{match ? `${finished ? 'Résultat de' : 'Partie de'} ${match.feuille.nom}` : 'Partie'}, Marquassin</title>
+	<title>{match ? `${finished ? 'Résultat de' : 'Partie de'} ${match.sheet.name}` : 'Partie'}, Marquassin</title>
 </svelte:head>
 
 {#if status === 'absente'}
@@ -255,8 +255,8 @@
 	<div class="stack empty"><h1>Partie</h1><p>Lecture de la partie…</p></div>
 {:else}
 	<div class="head">
-		<a class="btn bare" href={resolve('/')} aria-label="Quitter la partie, elle reste enregistrée"><Icon name="retour" /></a>
-		<h1 id="titre-partie" tabindex="-1">{match.feuille.nom}{#if finished}<span class="sr">, résultat</span>{/if}</h1>
+		<a class="btn bare" href={resolve('/')} aria-label="Quitter la partie, elle reste enregistrée"><Icon name="back" /></a>
+		<h1 id="titre-partie" tabindex="-1">{match.sheet.name}{#if finished}<span class="sr">, résultat</span>{/if}</h1>
 		<button class="btn bare" type="button" onclick={() => (optionsOpen = true)}><Icon name="options" />Options</button>
 	</div>
 
@@ -269,12 +269,12 @@
 	{#if finished}
 		<FinishedMatch {match} {results} onReopen={() => { edit((m) => reopenMatch(m)); void focusOn('#joueur-actif'); }} onCorrect={correct} />
 	{:else}
-		<div class="board" data-view={position.vue}>
+		<div class="board" data-view={position.view}>
 			<Slate
 				{match}
 				participant={active}
 				total={activeResult?.total ?? null}
-				onRound={(m) => edit((x) => moveTo(openRound(x, m), { manche: m }))}
+				onRound={(m) => edit((x) => moveTo(openRound(x, m), { round: m }))}
 				onNewRound={() => edit((x) => addAndOpenRound(x))}
 			/>
 
@@ -287,14 +287,14 @@
 				{/if}
 				{#if recentOmissions[0]}
 					<div class="paper line between forgotten" role="status">
-						<p>{roundName(match.feuille, recentOmissions[0].round)} : {joinNames(recentOmissions.map((o) => o.participant.nom))} {recentOmissions.length > 1 ? "n'ont" : "n'a"} pas de points.</p>
+						<p>{roundName(match.sheet, recentOmissions[0].round)} : {joinNames(recentOmissions.map((o) => o.participant.name))} {recentOmissions.length > 1 ? "n'ont" : "n'a"} pas de points.</p>
 						<button class="btn" type="button" onclick={() => correct(recentOmissions[0]!.participant.id, recentOmissions[0]!.round)}>Compléter</button>
 					</div>
 				{/if}
 				<Entry {match} participant={active} result={activeCell} onEnter={enter} onNext={advance} />
 				{#if results.endReached}
 					<div class="paper line between">
-						<p>{match.feuille.seuilFin !== undefined && match.feuille.manches === null ? `Un total a atteint ${match.feuille.seuilFin} : la partie peut s'arrêter.` : 'Tout est rempli.'}</p>
+						<p>{match.sheet.endThreshold !== undefined && match.sheet.rounds === null ? `Un total a atteint ${match.sheet.endThreshold} : la partie peut s'arrêter.` : 'Tout est rempli.'}</p>
 						<button class="btn" type="button" onclick={() => finish()}>Voir le résultat</button>
 					</div>
 				{:else}
@@ -305,7 +305,7 @@
 			</div>
 
 			<section class="grid" aria-labelledby="t-tableau">
-				<h2 id="t-tableau" tabindex="-1">{lookOf(match.feuille.id).titre ?? 'Tableau des scores'}</h2>
+				<h2 id="t-tableau" tabindex="-1">{lookOf(match.sheet.id).title ?? 'Tableau des scores'}</h2>
 				<ScoreTable {match} {results} onCorrect={correct} />
 			</section>
 		</div>
@@ -317,7 +317,7 @@
 			onDraw={() => void race?.start()}
 			onUndo={() => stepBack(undo, 'Annulé')}
 			onRedo={() => stepBack(redo, 'Rétabli')}
-			onView={(vue) => { edit((m) => moveTo(m, { vue })); void focusOn(vue === 'tableau' ? '#t-tableau' : '#joueur-actif'); }}
+			onView={(vue) => { edit((m) => moveTo(m, { view: vue })); void focusOn(vue === 'table' ? '#t-tableau' : '#joueur-actif'); }}
 			onNext={advance}
 		/>
 	{/if}
@@ -360,7 +360,7 @@
 			outline-color: var(--slate-focus);
 			outline-offset: -2px;
 		}
-		[data-view='tableau'] {
+		[data-view='table'] {
 			padding-top: 0.75rem;
 		}
 	}
@@ -410,9 +410,9 @@
 	}
 
 	@media (max-width: 63.99rem) {
-		[data-view='saisie'] .grid,
-		[data-view='tableau'] .entry,
-		[data-view='tableau'] > :global(.slate) {
+		[data-view='entry'] .grid,
+		[data-view='table'] .entry,
+		[data-view='table'] > :global(.slate) {
 			display: none;
 		}
 	}

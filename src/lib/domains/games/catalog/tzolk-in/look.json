@@ -1,37 +1,37 @@
 {
-	"titre": "Qui a gagné la faveur des dieux ?",
-	"champs": {
+	"title": "Qui a gagné la faveur des dieux ?",
+	"fields": {
 		"piste": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"mais": {
-			"icone": "epi",
-			"teinte": "jaune"
+			"icon": "grain",
+			"tint": "yellow"
 		},
 		"bois": {
-			"icone": "arbre",
-			"teinte": "brun"
+			"icon": "tree",
+			"tint": "brown"
 		},
 		"pierre": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		},
 		"cranes": {
-			"icone": "crane",
-			"teinte": "turquoise"
+			"icon": "skull",
+			"tint": "turquoise"
 		},
 		"monuments": {
-			"icone": "temple",
-			"teinte": "violet"
+			"icon": "temple",
+			"tint": "purple"
 		},
 		"ouvriers": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"or": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		}
 	}
 }

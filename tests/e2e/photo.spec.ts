@@ -4,49 +4,49 @@ import { demarrer, sansDebordement, suivant, total } from './aides.ts';
 
 test.use({ serviceWorkers: 'block' });
 
-type Element = { libelle: string; valeur: number; sur: boolean };
-const el = (libelle: string, valeur: number, sur = true): Element => ({ libelle, valeur, sur });
-const ligne = (...elements: Element[]) => ({ lu: true, doute: '', elements });
+type Element = { label: string; value: number; certain: boolean };
+const el = (libelle: string, valeur: number, sur = true): Element => ({ label: libelle, value: valeur, certain: sur });
+const ligne = (...elements: Element[]) => ({ read: true, doubt: '', items: elements });
 /** L'exemple du livret : 40 points. */
 const livret = () => ({
-	lisible: true,
-	probleme: '',
-	champs: {
+	readable: true,
+	problem: '',
+	fields: {
 		cartes: ligne(el('carte 1', 1), el('carte 5', 5), el('carte 7', 7), el('carte 8', 8)),
 		spirales: ligne(el('carte 1', 4), el('carte 4', 6), el('carte 2, spéciale bleue : 1, 2, 3, 4, 8', 5)),
 		croix: ligne(el('carte 5', 1), el('carte 8', 3)),
 		zone: ligne(el('carte 1, bleue', 1), el('carte 2, bleue', 1), el('carte 3, bleue', 1), el('carte 4, bleue', 1))
 	}
 });
-const COMPTE = { id: 'c'.repeat(32), nom: 'Ana' };
+const COMPTE = { id: 'c'.repeat(32), name: 'Ana' };
 
 /** Pose un compte sur l'appareil et simule le serveur. */
-async function preparer(page: Page, o: { jeu?: string; photos?: object | null; repondre?: (r: Route) => unknown } = {}) {
+async function preparer(page: Page, o: { game?: string; photos?: object | null; repondre?: (r: Route) => unknown } = {}) {
 	const envois: Record<string, unknown>[] = [];
-	await page.route('**/api/moi', (r) => r.fulfill({ json: { compte: COMPTE, groupes: [], photos: o.photos === undefined ? { pixies: 1 } : o.photos } }));
-	await page.route('**/api/synchro', (r) => r.fulfill({ json: { compte: COMPTE, groupes: [], documents: [], retraits: [], curseurs: {}, encore: false, refuses: [] } }));
-	await page.route('**/api/photo', async (r) => {
+	await page.route('**/api/me', (r) => r.fulfill({ json: { account: COMPTE, groups: [], photos: o.photos === undefined ? { pixies: 1 } : o.photos } }));
+	await page.route('**/api/sync', (r) => r.fulfill({ json: { account: COMPTE, groups: [], documents: [], withdrawals: [], cursors: {}, more: false, rejected: [] } }));
+	await page.route('**/api/photo/read', async (r) => {
 		envois.push(r.request().postDataJSON());
 		await (o.repondre ?? ((x) => x.fulfill({ json: livret() })))(r);
 	});
-	await demarrer(page, o.jeu ?? 'pixies', ['Ana', 'Bob']);
+	await demarrer(page, o.game ?? 'pixies', ['Ana', 'Bob']);
 	await page.evaluate(async (compte) => {
 		const [{ name }] = (await indexedDB.databases()) as [{ name: string }];
 		await new Promise<void>((ok, ko) => {
 			const d = indexedDB.open(name);
 			d.onerror = ko;
 			d.onsuccess = () => {
-				const tx = d.result.transaction('reglage', 'readwrite');
-				tx.objectStore('reglage').put(compte, 'compte');
+				const tx = d.result.transaction('setting', 'readwrite');
+				tx.objectStore('setting').put(compte, 'account');
 				tx.oncomplete = () => (d.result.close(), ok());
 				tx.onerror = ko;
 			};
 		});
 	}, COMPTE);
-	const moi = page.waitForResponse('**/api/moi', { timeout: 3000 }).catch(() => null);
+	const moi = page.waitForResponse('**/api/me', { timeout: 3000 }).catch(() => null);
 	await page.reload();
 	await expect(page.locator('#joueur-actif')).toContainText('Ana');
-	if (!o.jeu) await moi;
+	if (!o.game) await moi;
 	return envois;
 }
 const bouton = (page: Page) => page.getByRole('button', { name: 'Compter avec une photo' });
@@ -81,7 +81,7 @@ test("l'exemple du livret : prévenir, montrer le détail, enregistrer, annuler"
 	await rang(page, 'Spirales').locator('summary').click();
 	await expect(rang(page, 'Spirales').getByText('carte 2, spéciale bleue : 1, 2, 3, 4, 8')).toBeVisible();
 
-	expect(Object.keys(envois[0]!).sort()).toEqual(['image', 'jeu', 'version']);
+	expect(Object.keys(envois[0]!).sort()).toEqual(['game', 'image', 'version']);
 	const cote = await page.evaluate(async (b64) => {
 		const i = new Image();
 		i.src = `data:image/jpeg;base64,${b64}`;
@@ -103,7 +103,7 @@ test("l'exemple du livret : prévenir, montrer le détail, enregistrer, annuler"
 
 test('corriger une ligne recalcule, un doublon bloque', async ({ page }) => {
 	const l = livret();
-	l.champs.cartes.elements[3] = el('carte 8', 5);
+	l.fields.cartes.items[3] = el('carte 8', 5);
 	await preparer(page, { repondre: (r) => r.fulfill({ json: l }) });
 	await photographier(page);
 	const enregistrer = boite(page).getByRole('button', { name: 'Enregistrer' });
@@ -124,8 +124,8 @@ test('corriger une ligne recalcule, un doublon bloque', async ({ page }) => {
 
 test('une ligne non lue ou douteuse se signale et ne devient pas un zéro', async ({ page }) => {
 	const l = livret();
-	l.champs.croix = { lu: false, doute: 'Le haut des cartes est coupé.', elements: [] };
-	l.champs.spirales.elements[0]!.sur = false;
+	l.fields.croix = { read: false, doubt: 'Le haut des cartes est coupé.', items: [] };
+	l.fields.spirales.items[0]!.certain = false;
 	await preparer(page, { repondre: (r) => r.fulfill({ json: l }) });
 	await photographier(page);
 	await expect(rang(page, 'Croix').locator('summary')).toContainText('à vérifier');
@@ -147,8 +147,8 @@ test('une ligne non lue ou douteuse se signale et ne devient pas un zéro', asyn
 
 test('une ligne non lue mais entamée se corrige ou se confirme', async ({ page }) => {
 	const l = livret();
-	l.probleme = 'La rangée du bas est un peu coupée.';
-	l.champs.croix = { lu: false, doute: '', elements: [el('carte 5', 2, false)] };
+	l.problem = 'La rangée du bas est un peu coupée.';
+	l.fields.croix = { read: false, doubt: '', items: [el('carte 5', 2, false)] };
 	await preparer(page, { repondre: (r) => r.fulfill({ json: l }) });
 	await photographier(page);
 	await expect(boite(page).getByText('La rangée du bas est un peu coupée.')).toBeVisible();
@@ -209,7 +209,7 @@ test("fermer pendant la lecture ignore la réponse, et deux gestes ne font qu'un
 	await expect(boite(page)).toBeHidden();
 	await suivant(page).click();
 	await expect(page.locator('#joueur-actif')).toContainText('Bob');
-	const arrivee = page.waitForResponse('**/api/photo');
+	const arrivee = page.waitForResponse('**/api/photo/read');
 	liberer();
 	await arrivee;
 	await page.waitForTimeout(300);
@@ -223,7 +223,7 @@ test("fermer pendant la lecture ignore la réponse, et deux gestes ne font qu'un
 test('les échecs se disent et laissent recommencer', async ({ page }) => {
 	const reponses = [
 		{ status: 429, json: { message: 'La limite de photos du jour est atteinte.' } },
-		{ json: { ...livret(), lisible: false, probleme: 'Deux aires de jeu sont visibles.' } },
+		{ json: { ...livret(), readable: false, problem: 'Deux aires de jeu sont visibles.' } },
 		{ json: livret() }
 	];
 	const envois = await preparer(page, { repondre: (r) => r.fulfill(reponses.shift()!) });
@@ -259,7 +259,7 @@ for (const [cas, o] of [
 	['compte non autorisé', { photos: {} }],
 	['fonction éteinte', { photos: null }],
 	['autre version de la feuille', { photos: { pixies: 2 } }],
-	['jeu sans fiche', { jeu: 'uno' }]
+	['jeu sans fiche', { game: 'uno' }]
 ] as const)
 	test(`pas de bouton : ${cas}`, async ({ page }) => {
 		await preparer(page, o);
@@ -276,7 +276,7 @@ test("la page Compte donne l'identifiant seulement si le serveur lit les photos"
 	await preparer(page, { photos: {} });
 	await page.goto('compte/');
 	await expect(page.getByText(COMPTE.id)).toBeVisible();
-	await page.route('**/api/moi', (r) => r.fulfill({ json: { compte: COMPTE, groupes: [], photos: null } }));
+	await page.route('**/api/me', (r) => r.fulfill({ json: { account: COMPTE, groups: [], photos: null } }));
 	await page.reload();
 	await expect(page.getByRole('heading', { name: 'Accès et données' })).toBeVisible();
 	await page.waitForLoadState('networkidle');

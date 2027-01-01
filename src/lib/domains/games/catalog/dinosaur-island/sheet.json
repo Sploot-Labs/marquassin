@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "dinosaur-island",
 	"version": 1,
-	"nom": "Dinosaur Island",
-	"motsCles": [
+	"name": "Dinosaur Island",
+	"keywords": [
 		"dinosaures",
 		"parc",
 		"adn",
@@ -13,69 +13,69 @@
 		"pandasaurus",
 		"jurassique"
 	],
-	"symbole": "dino",
-	"ambiance": "jungle",
-	"joueurs": {
+	"symbol": "dino",
+	"theme": "jungle",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Argent restant",
-			"valeur": "argent",
-			"sens": "plus-haut"
+			"label": "Argent restant",
+			"value": "argent",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Position de votre cube, avec les 10 points de départ. Un tour complet de piste vaut 50 points",
+			"label": "Piste de score",
+			"help": "Position de votre cube, avec les 10 points de départ. Un tour complet de piste vaut 50 points",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": -50,
 			"max": 500
 		},
 		{
 			"id": "attractions",
-			"libelle": "Attractions",
-			"aide": "Total des points indiqués sur vos tuiles Attraction",
+			"label": "Attractions",
+			"help": "Total des points indiqués sur vos tuiles Attraction",
 			"section": "Votre parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "dinosaures",
-			"libelle": "Dinosaures",
-			"aide": "Pour chaque espèce, multipliez les points de sa tuile par le nombre de dinosaures de son enclos, puis additionnez",
+			"label": "Dinosaures",
+			"help": "Pour chaque espèce, multipliez les points de sa tuile par le nombre de dinosaures de son enclos, puis additionnez",
 			"section": "Votre parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "enclos-vides",
-			"libelle": "Enclos vides",
-			"unite": "un enclos vide",
-			"aide": "Espèces de votre parc sans aucun dinosaure : 10 points perdus chacune",
+			"label": "Enclos vides",
+			"unit": "un enclos vide",
+			"help": "Espèces de votre parc sans aucun dinosaure : 10 points perdus chacune",
 			"section": "Votre parc",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs",
-			"aide": "Total des cartes Objectif portant votre jeton, de 6 à 8 points chacune. En solo : 10 si vous n'avez défaussé aucun objectif, sinon 0",
+			"label": "Objectifs",
+			"help": "Total des cartes Objectif portant votre jeton, de 6 à 8 points chacune. En solo : 10 si vous n'avez défaussé aucun objectif, sinon 0",
 			"section": "Bilan",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100,
-			"raccourcis": [
+			"shortcuts": [
 				6,
 				7,
 				8
@@ -83,20 +83,20 @@
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent restant",
-			"aide": "Montant en dollars : 1 point pour 5 dollars",
+			"label": "Argent restant",
+			"help": "Montant en dollars : 1 point pour 5 dollars",
 			"section": "Bilan",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "penalite",
-			"libelle": "Pénalité des enclos vides",
-			"valeur": {
-				"produit": [
+			"label": "Pénalité des enclos vides",
+			"value": {
+				"product": [
 					"enclos-vides",
 					-10
 				]
@@ -104,8 +104,8 @@
 		},
 		{
 			"id": "points-argent",
-			"libelle": "Points de l'argent",
-			"valeur": {
+			"label": "Points de l'argent",
+			"value": {
 				"quotient": [
 					"argent",
 					5
@@ -114,7 +114,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"attractions",
 			"dinosaures",
@@ -124,12 +124,12 @@
 		]
 	},
 	"source": {
-		"titre": "Dinosaur Island, livret anglais, Pandasaurus Games, 2017",
+		"title": "Dinosaur Island, livret anglais, Pandasaurus Games, 2017",
 		"url": "https://cdn.1j1ju.com/medias/fd/22/6d-dinosaur-island-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 16, solo pages 18 et 19, pages lues sur des images. Livret français non trouvé : les termes français sont traduits. Le livret ne chiffre aucun score complet. Cartes Rebondissement et extensions non vérifiées. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 16, solo pages 18 et 19, pages lues sur des images. Livret français non trouvé : les termes français sont traduits. Le livret ne chiffre aucun score complet. Cartes Rebondissement et extensions non vérifiées. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Les points des visiteurs et les visiteurs mangés sont déjà comptés sur la piste de score.",
 		"Égalité : le plus d'argent restant l'emporte. Ensuite, la victoire est partagée.",
 		"En solo, les objectifs se marquent sur la piste à la fin de chaque manche."

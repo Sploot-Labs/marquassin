@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 : 48 partout, départage au niveau de Fort. Détail de A dans le livret, détail de B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : 48 partout, départage au niveau de Fort. Détail de A dans le livret, détail de B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 17,
@@ -19,18 +19,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 48
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois joueurs, égalité tranchée par le niveau de Fort",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois joueurs, égalité tranchée par le niveau de Fort",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 25,
@@ -52,19 +52,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 36,
 			"C": 21
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée, et un Fort resté au niveau 0",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée, et un Fort resté au niveau 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 14,
@@ -85,12 +85,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 28,
 			"C": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

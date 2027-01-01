@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret p. 9, partiels réunis par nous : panorama de Jaune (6 + 2), une structure de Fritz Lang en quartier blanc (6)",
-		"manches": 2,
-		"saisies": {
+		"name": "livret p. 9, partiels réunis par nous : panorama de Jaune (6 + 2), une structure de Fritz Lang en quartier blanc (6)",
+		"rounds": 2,
+		"entries": {
 			"Jaune": {
 				"0": {
 					"panorama": 8
@@ -15,18 +15,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jaune": 8,
 			"Fritz Lang": 6
 		},
-		"gagnants": [
+		"winners": [
 			"Jaune"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, petite clé, commandes et surplus",
-		"manches": 2,
-		"saisies": {
+		"name": "inventé : trois personnes, petite clé, commandes et surplus",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"iles": 2,
@@ -109,19 +109,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 110,
 			"C": 112
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : deux personnes, pas de petite clé, égalité départagée par la fin de construction",
-		"manches": 2,
-		"saisies": {
+		"name": "inventé : deux personnes, pas de petite clé, égalité départagée par la fin de construction",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"iles": 2,
@@ -177,11 +177,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 115,
 			"B": 115
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,45 +1,45 @@
 {
-	"titre": "Quelle petite ville est la plus prospère ?",
-	"champs": {
+	"title": "Quelle petite ville est la plus prospère ?",
+	"fields": {
 		"chaumieres-nourries": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		},
 		"gris": {
-			"icone": "goutte",
-			"teinte": "gris"
+			"icon": "drop",
+			"tint": "gray"
 		},
 		"orange": {
-			"icone": "temple",
-			"teinte": "orange"
+			"icon": "temple",
+			"tint": "orange"
 		},
 		"vert": {
-			"icone": "tonneau",
-			"teinte": "vert"
+			"icon": "barrel",
+			"tint": "green"
 		},
 		"jaune": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"noir": {
-			"icone": "usine",
-			"teinte": "noir"
+			"icon": "factory",
+			"tint": "black"
 		},
 		"monument": {
-			"icone": "colonne",
-			"teinte": "violet"
+			"icon": "column",
+			"tint": "purple"
 		},
 		"vides": {
-			"icone": "grille",
-			"teinte": "brun"
+			"icon": "grid",
+			"tint": "brown"
 		},
 		"tours-batisseur": {
-			"icone": "couronne",
-			"teinte": "rose"
+			"icon": "crown",
+			"tint": "pink"
 		},
 		"chaumieres-total": {
-			"icone": "immeuble",
-			"teinte": "turquoise"
+			"icon": "building",
+			"tint": "turquoise"
 		}
 	}
 }

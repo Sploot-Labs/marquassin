@@ -1,53 +1,53 @@
 {
-	"titre": "Qui fera avancer la science ?",
-	"champs": {
+	"title": "Qui fera avancer la science ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"cartes-maitre": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"potions": {
-			"icone": "goutte",
-			"teinte": "rose"
+			"icon": "drop",
+			"tint": "pink"
 		},
 		"bonus": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		},
 		"universites": {
-			"icone": "colonne",
-			"teinte": "bleu"
+			"icon": "column",
+			"tint": "blue"
 		},
 		"terres": {
-			"icone": "temple",
-			"teinte": "noir"
+			"icon": "temple",
+			"tint": "black"
 		},
 		"etudiants": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"maitres": {
-			"icone": "plume",
-			"teinte": "violet"
+			"icon": "feather",
+			"tint": "purple"
 		},
 		"tuiles": {
-			"icone": "livreouvert",
-			"teinte": "orange"
+			"icon": "open-book",
+			"tint": "orange"
 		},
 		"volumes": {
-			"icone": "livreouvert",
-			"teinte": "vert"
+			"icon": "open-book",
+			"tint": "green"
 		},
 		"actions": {
-			"icone": "cartes",
-			"teinte": "turquoise"
+			"icon": "cards",
+			"tint": "turquoise"
 		}
 	}
 }

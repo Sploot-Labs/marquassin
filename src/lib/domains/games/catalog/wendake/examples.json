@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 13 (A : Paul, B : George, C : Ringo, D : John)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 13 (A : Paul, B : George, C : Ringo, D : John)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"haut-a": 19,
@@ -44,20 +44,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38,
 			"C": 36,
 			"D": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : pistes au maximum, deux jetons de la tribu Seneca, et une piste restée à zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pistes au maximum, deux jetons de la tribu Seneca, et une piste restée à zéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"haut-a": 25,
@@ -77,11 +77,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 52,
 			"B": 9
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

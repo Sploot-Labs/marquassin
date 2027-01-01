@@ -1,53 +1,53 @@
 {
-	"titre": "Quel clan dominera le Monde ?",
-	"champs": {
+	"title": "Quel clan dominera le Monde ?",
+	"fields": {
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"trophees": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"nomades": {
-			"icone": "roue",
-			"teinte": "brun"
+			"icon": "wheel",
+			"tint": "brown"
 		},
 		"navires": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"marchands": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"montagnards": {
-			"icone": "patte",
-			"teinte": "gris"
+			"icon": "paw",
+			"tint": "gray"
 		},
 		"villes": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"temples": {
-			"icone": "temple",
-			"teinte": "violet"
+			"icon": "temple",
+			"tint": "purple"
 		},
 		"plaines": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"mers": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"forets": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"montagnes": {
-			"icone": "montagne",
-			"teinte": "gris"
+			"icon": "mountain",
+			"tint": "gray"
 		}
 	}
 }

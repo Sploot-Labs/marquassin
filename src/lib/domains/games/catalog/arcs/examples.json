@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : égalité en Abondance, Mikah et Dane",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : égalité en Abondance, Mikah et Dane",
+		"rounds": 1,
+		"entries": {
 			"Mikah": {
 				"0": {
 					"ambitions": 3,
@@ -16,19 +16,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Mikah": 3,
 			"Dane": 3
 		},
-		"gagnants": [
+		"winners": [
 			"Mikah",
 			"Dane"
 		]
 	},
 	{
-		"nom": "inventé : seuil de 27 dépassé à 4 joueurs",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : seuil de 27 dépassé à 4 joueurs",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"ambitions": 5,
@@ -87,20 +87,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 15,
 			"C": 5,
 			"D": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité après 5 chapitres, ordre du tour",
-		"manches": 5,
-		"saisies": {
+		"name": "inventé : égalité après 5 chapitres, ordre du tour",
+		"rounds": 5,
+		"entries": {
 			"A": {
 				"0": {
 					"ambitions": 5
@@ -162,12 +162,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20,
 			"C": 10
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

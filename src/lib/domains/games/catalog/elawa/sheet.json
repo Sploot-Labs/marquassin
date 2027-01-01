@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "elawa",
 	"version": 1,
-	"nom": "Elawa",
-	"motsCles": [
+	"name": "Elawa",
+	"keywords": [
 		"bombyx",
 		"goupy",
 		"lebrat",
@@ -13,78 +13,78 @@
 		"ressources",
 		"feu"
 	],
-	"symbole": "feu",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "fire",
+	"theme": "starry-night",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ressources disponibles",
-			"valeur": {
-				"siVide": [
+			"label": "Ressources disponibles",
+			"value": {
+				"ifEmpty": [
 					"ressources",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "personnages",
-			"libelle": "Hommes et femmes",
-			"aide": "Total des points des cartes avec une main, posées devant vous",
+			"label": "Hommes et femmes",
+			"help": "Total des points des cartes avec une main, posées devant vous",
 			"section": "Tribu",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "huttes",
-			"libelle": "Huttes",
-			"aide": "Pour chaque hutte : ses points, multipliés par le nombre de cartes de la couleur indiquée dans votre tribu",
+			"label": "Huttes",
+			"help": "Pour chaque hutte : ses points, multipliés par le nombre de cartes de la couleur indiquée dans votre tribu",
 			"section": "Tribu",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "outils",
-			"libelle": "Outils",
-			"aide": "Pour chaque outil : ses points, multipliés par le nombre de cartes du type indiqué dans votre tribu",
+			"label": "Outils",
+			"help": "Pour chaque outil : ses points, multipliés par le nombre de cartes du type indiqué dans votre tribu",
 			"section": "Tribu",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "reserves",
-			"libelle": "Réserves",
-			"aide": "Pour chaque réserve : ses points par ressource posée dessus, ou par sorte différente si la carte porte le signe ≠",
+			"label": "Réserves",
+			"help": "Pour chaque réserve : ses points par ressource posée dessus, ou par sorte différente si la carte porte le signe ≠",
 			"section": "Tribu",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources disponibles",
-			"unite": "une ressource",
-			"aide": "Seulement en cas d'égalité : ressources à gauche de votre chef ou cheffe. Elles ne rapportent aucun point",
+			"label": "Ressources disponibles",
+			"unit": "une ressource",
+			"help": "Seulement en cas d'égalité : ressources à gauche de votre chef ou cheffe. Elles ne rapportent aucun point",
 			"section": "Égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"personnages",
 			"huttes",
 			"outils",
@@ -92,12 +92,12 @@
 		]
 	},
 	"source": {
-		"titre": "Elawa, livret français, Bombyx, 2023",
+		"title": "Elawa, livret français, Bombyx, 2023",
 		"url": "https://studiobombyx.com/assets/ELAWA_rulebook_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte aux pages 8 et 9 du fichier, détail des cartes page 10. Le livret ne donne pas de carnet de score : le regroupement par type de carte suit son exemple. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte aux pages 8 et 9 du fichier, détail des cartes page 10. Le livret ne donne pas de carnet de score : le regroupement par type de carte suit son exemple. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de ressources disponibles l'emporte, puis la victoire est partagée.",
 		"Seules les cartes posées devant vous comptent. Les cartes restées en main ne rapportent rien."
 	]

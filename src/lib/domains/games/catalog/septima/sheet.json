@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "septima",
 	"version": 1,
-	"nom": "Septima",
-	"motsCles": [
+	"name": "Septima",
+	"keywords": [
 		"sorcières",
 		"sorcière",
 		"couvent",
@@ -17,128 +17,128 @@
 		"hegedus",
 		"hegedűs"
 	],
-	"symbole": "lune",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "moon",
+	"theme": "starry-night",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Sorcières du couvent",
-			"valeur": "sorcieres",
-			"sens": "plus-haut"
+			"label": "Sorcières du couvent",
+			"value": "sorcieres",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "fideles",
-			"libelle": "Fidèles en fin de partie",
-			"unite": "un fidèle",
-			"aide": "Après les derniers procès, dans la foule et les tribunaux. 3 ou 4 donnent 3 points, 5 ou 6 en donnent 7",
-			"type": "compteur",
+			"label": "Fidèles en fin de partie",
+			"unit": "un fidèle",
+			"help": "Après les derniers procès, dans la foule et les tribunaux. 3 ou 4 donnent 3 points, 5 ou 6 en donnent 7",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons Sagesse",
-			"aide": "Total des jetons gagnés en cours de partie, sans ceux que vous donnent vos fidèles à la fin",
-			"type": "nombre",
+			"label": "Jetons Sagesse",
+			"help": "Total des jetons gagnés en cours de partie, sans ceux que vous donnent vos fidèles à la fin",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Livre de divinations",
-			"aide": "Points des objectifs remplis. Un objectif au plus par sorcière de votre couvent",
-			"type": "nombre",
+			"label": "Livre de divinations",
+			"help": "Points des objectifs remplis. Un objectif au plus par sorcière de votre couvent",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "aveugle",
-			"libelle": "Patients aveugles",
-			"unite": "une case",
-			"aide": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
+			"label": "Patients aveugles",
+			"unit": "une case",
+			"help": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
 			"section": "Pistes Patient",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "paralyse",
-			"libelle": "Patients paralysés",
-			"unite": "une case",
-			"aide": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
+			"label": "Patients paralysés",
+			"unit": "une case",
+			"help": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
 			"section": "Pistes Patient",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "infecte",
-			"libelle": "Patients infectés",
-			"unite": "une case",
-			"aide": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
+			"label": "Patients infectés",
+			"unit": "une case",
+			"help": "Case atteinte, de 1 à 5 en partant du bas. 0 si le marqueur est resté au départ",
 			"section": "Pistes Patient",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "porte-bonheur",
-			"libelle": "Porte-bonheur",
-			"unite": "un porte-bonheur",
-			"aide": "Ceux qui vous restent, 2 points chacun",
+			"label": "Porte-bonheur",
+			"unit": "un porte-bonheur",
+			"help": "Ceux qui vous restent, 2 points chacun",
 			"section": "Inventaire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "potions",
-			"libelle": "Potions",
-			"unite": "une potion",
-			"aide": "Celles qui vous restent, 1 point chacune",
+			"label": "Potions",
+			"unit": "une potion",
+			"help": "Celles qui vous restent, 1 point chacune",
 			"section": "Inventaire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 56
 		},
 		{
 			"id": "ressources",
-			"libelle": "Cristaux et ingrédients",
-			"unite": "un cristal ou un ingrédient",
-			"aide": "Tous ceux qui vous restent, additionnés. 1 point par paire, identiques ou non",
+			"label": "Cristaux et ingrédients",
+			"unit": "un cristal ou un ingrédient",
+			"help": "Tous ceux qui vous restent, additionnés. 1 point par paire, identiques ou non",
 			"section": "Inventaire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 98
 		},
 		{
 			"id": "sorcieres",
-			"libelle": "Sorcières du couvent",
-			"unite": "une sorcière",
-			"aide": "Ne rapporte rien, départage une égalité",
+			"label": "Sorcières du couvent",
+			"unit": "une sorcière",
+			"help": "Ne rapporte rien, départage une égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-fideles",
-			"libelle": "Points des fidèles",
-			"valeur": {
-				"paliers": {
-					"valeur": "fideles",
-					"seuils": [
+			"label": "Points des fidèles",
+			"value": {
+				"tiers": {
+					"value": "fideles",
+					"thresholds": [
 						[
 							0,
 							0
@@ -157,12 +157,12 @@
 		},
 		{
 			"id": "points-patients",
-			"libelle": "Points des pistes Patient",
-			"valeur": {
-				"somme": [
+			"label": "Points des pistes Patient",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "aveugle",
+							"value": "aveugle",
 							"points": [
 								0,
 								1,
@@ -175,7 +175,7 @@
 					},
 					{
 						"table": {
-							"valeur": "paralyse",
+							"value": "paralyse",
 							"points": [
 								0,
 								1,
@@ -188,7 +188,7 @@
 					},
 					{
 						"table": {
-							"valeur": "infecte",
+							"value": "infecte",
 							"points": [
 								0,
 								1,
@@ -204,9 +204,9 @@
 		},
 		{
 			"id": "bonus-patients",
-			"libelle": "Niveaux atteints sur les trois pistes",
-			"valeur": {
-				"produit": [
+			"label": "Niveaux atteints sur les trois pistes",
+			"value": {
+				"product": [
 					6,
 					{
 						"min": [
@@ -220,8 +220,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des cristaux et ingrédients",
-			"valeur": {
+			"label": "Points des cristaux et ingrédients",
+			"value": {
 				"quotient": [
 					"ressources",
 					2
@@ -230,14 +230,14 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-fideles",
 			"jetons",
 			"objectifs",
 			"points-patients",
 			"bonus-patients",
 			{
-				"produit": [
+				"product": [
 					"porte-bonheur",
 					2
 				]
@@ -247,12 +247,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Septima, Super Meeple, livret français de 40 pages",
+		"title": "Règle Septima, Super Meeple, livret français de 40 pages",
 		"url": "https://www.supermeeple.com/wp-content/uploads/2023/09/SEPTIMA_Retail-Deluxe_rule_40pp_FR_compress%C3%A9.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 23. Valeurs des pistes Patient lues sur les images du plateau Joueur, pages 9 et 25. Les maximums des jetons Sagesse et du Livre de divinations sont choisis larges, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 23. Valeurs des pistes Patient lues sur les images du plateau Joueur, pages 9 et 25. Les maximums des jetons Sagesse et du Livre de divinations sont choisis larges, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne qui a le plus de sorcières dans son couvent l'emporte. Si l'égalité persiste, la victoire est partagée.",
 		"Chaque niveau atteint sur les trois pistes Patient à la fois rapporte 6 points de plus.",
 		"Le mode solo se gagne en remplissant des tribulations contre la Veuve Noire, pas au plus haut score : cette feuille ne le couvre pas."

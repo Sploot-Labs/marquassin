@@ -1,41 +1,41 @@
 {
-	"titre": "Qui fait fortune dans la cité ?",
-	"champs": {
+	"title": "Qui fait fortune dans la cité ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"ville": {
-			"icone": "maison",
-			"teinte": "orange"
+			"icon": "house",
+			"tint": "orange"
 		},
 		"mine": {
-			"icone": "etoile",
-			"teinte": "brun"
+			"icon": "star",
+			"tint": "brown"
 		},
 		"revenus": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"reputation": {
-			"icone": "drapeau",
-			"teinte": "turquoise"
+			"icon": "flag",
+			"tint": "turquoise"
 		},
 		"permis": {
-			"icone": "parchemin",
-			"teinte": "bleu"
+			"icon": "scroll",
+			"tint": "blue"
 		},
 		"parcelles": {
-			"icone": "arbre",
-			"teinte": "rose"
+			"icon": "tree",
+			"tint": "pink"
 		},
 		"pelicans": {
-			"icone": "bouclier",
-			"teinte": "violet"
+			"icon": "shield",
+			"tint": "purple"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		}
 	}
 }

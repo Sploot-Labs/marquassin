@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "monopoly",
   "version": 1,
-  "nom": "Monopoly",
-  "symbole": "immeuble",
-  "ambiance": "metropole",
-  "motsCles": [
+  "name": "Monopoly",
+  "symbol": "building",
+  "theme": "metropolis",
+  "keywords": [
     "hasbro",
     "parker",
     "classique",
@@ -13,34 +13,34 @@
     "faillite",
     "hôtel"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 8
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "fields": [
     {
       "id": "derniere",
-      "type": "case",
-      "libelle": "Dernière personne en jeu",
+      "type": "check",
+      "label": "Dernière personne en jeu",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
+      "optional": true,
       "section": "Victoire par faillite",
-      "aide": "Tout le monde a fait faillite sauf elle"
+      "help": "Tout le monde a fait faillite sauf elle"
     },
     {
       "id": "billets",
-      "type": "nombre",
-      "libelle": "Billets",
+      "type": "number",
+      "label": "Billets",
       "min": 0,
       "max": 1000000,
-      "aide": "Argent en main",
+      "help": "Argent en main",
       "section": "Fortune finale",
-      "facultatif": false,
-      "raccourcis": [
+      "optional": false,
+      "shortcuts": [
         1,
         5,
         10,
@@ -51,50 +51,50 @@
     },
     {
       "id": "proprietes",
-      "type": "nombre",
-      "libelle": "Propriétés",
+      "type": "number",
+      "label": "Propriétés",
       "min": 0,
       "max": 1000000,
-      "aide": "Prix imprimés sur le plateau, sans les hypothéquées",
+      "help": "Prix imprimés sur le plateau, sans les hypothéquées",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     },
     {
       "id": "hypotheques",
-      "type": "nombre",
-      "libelle": "Propriétés hypothéquées",
+      "type": "number",
+      "label": "Propriétés hypothéquées",
       "min": 0,
       "max": 1000000,
-      "aide": "Prix imprimés sur le plateau, la moitié est calculée pour vous",
+      "help": "Prix imprimés sur le plateau, la moitié est calculée pour vous",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     },
     {
       "id": "maisons",
-      "type": "nombre",
-      "libelle": "Maisons",
+      "type": "number",
+      "label": "Maisons",
       "min": 0,
       "max": 1000000,
-      "aide": "Prix d'achat total",
+      "help": "Prix d'achat total",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     },
     {
       "id": "hotels",
-      "type": "nombre",
-      "libelle": "Hôtels",
+      "type": "number",
+      "label": "Hôtels",
       "min": 0,
       "max": 1000000,
-      "aide": "Prix d'achat total, avec celui des bâtiments échangés",
+      "help": "Prix d'achat total, avec celui des bâtiments échangés",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "moitie",
-      "libelle": "Hypothèques comptées à moitié",
-      "valeur": {
+      "label": "Hypothèques comptées à moitié",
+      "value": {
         "quotient": [
           "hypotheques",
           2
@@ -103,7 +103,7 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "billets",
       "proprietes",
       "moitie",
@@ -111,19 +111,19 @@
       "hotels"
     ]
   },
-  "victoires": [
+  "victories": [
     {
-      "libelle": "Dernière personne en jeu",
-      "valeur": "derniere"
+      "label": "Dernière personne en jeu",
+      "value": "derniere"
     }
   ],
   "source": {
-    "titre": "Règles du jeu officielles du Monopoly, parties courte et limitée dans le temps",
+    "title": "Règles du jeu officielles du Monopoly, parties courte et limitée dans le temps",
     "url": "https://cdn.1j1ju.com/medias/6a/06/1d-monopoly-regle.pdf",
-    "consulteLe": "2026-12-26",
-    "remarque": "Texte français d'une ancienne édition en francs, hébergé par 1jour-1jeu. Le livret de votre boîte n'a pas été trouvé en français. Un livret Monopoly récent, lu en français, ne prévoit que la victoire par faillite."
+    "checkedOn": "2026-12-26",
+    "note": "Texte français d'une ancienne édition en francs, hébergé par 1jour-1jeu. Le livret de votre boîte n'a pas été trouvé en français. Un livret Monopoly récent, lu en français, ne prévoit que la victoire par faillite."
   },
-  "remarques": [
+  "notes": [
     "Partie complète : cochez seulement la dernière personne en jeu, la fortune ne compte plus.",
     "Partie courte : on compte dès la deuxième faillite. Partie limitée : on compte à l'heure convenue, après la fin du tour en cours.",
     "Une personne en faillite pendant une partie courte ou limitée note 0 en billets.",

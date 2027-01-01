@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : à trois en Écosse, sans égalité, Stirling ne compte pas",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois en Écosse, sans égalité, Stirling ne compte pas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 112,
@@ -29,19 +29,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 139,
 			"B": 149,
 			"C": 137
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité en Écosse, départagée par Édimbourg, Stirling à une autre personne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité en Écosse, départagée par Édimbourg, Stirling à une autre personne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -69,19 +69,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 120,
 			"B": 120,
 			"C": 88
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité en Écosse sans Édimbourg, Stirling gagne sans être en tête",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité en Écosse sans Édimbourg, Stirling gagne sans être en tête",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -109,19 +109,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 120,
 			"B": 120,
 			"C": 98
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité en Irlande sans Blarney, Tara gagne sans être en tête",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité en Irlande sans Blarney, Tara gagne sans être en tête",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 130,
@@ -150,19 +150,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 142,
 			"B": 142,
 			"C": 133
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité en Irlande sans Blarney, égalité à Tara entre les personnes en tête",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité en Irlande sans Blarney, égalité à Tara entre les personnes en tête",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 130,
@@ -191,12 +191,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 142,
 			"B": 142,
 			"C": 133
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

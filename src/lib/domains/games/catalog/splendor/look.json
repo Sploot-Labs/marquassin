@@ -1,17 +1,17 @@
 {
-	"titre": "Qui a le plus de prestige ?",
-	"champs": {
+	"title": "Qui a le plus de prestige ?",
+	"fields": {
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"nobles": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"achetees": {
-			"icone": "compte",
-			"teinte": "gris"
+			"icon": "account",
+			"tint": "gray"
 		}
 	}
 }

@@ -1,37 +1,37 @@
 {
-	"titre": "Qui sera nommé Vizir ?",
-	"champs": {
+	"title": "Qui sera nommé Vizir ?",
+	"fields": {
 		"zone-jaune": {
-			"icone": "cle",
-			"teinte": "jaune"
+			"icon": "key",
+			"tint": "yellow"
 		},
 		"zone-bleue": {
-			"icone": "patte",
-			"teinte": "bleu"
+			"icon": "paw",
+			"tint": "blue"
 		},
 		"zone-turquoise": {
-			"icone": "plume",
-			"teinte": "turquoise"
+			"icon": "feather",
+			"tint": "turquoise"
 		},
 		"zone-verte": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"zone-rouge": {
-			"icone": "loupe",
-			"teinte": "rouge"
+			"icon": "magnifier",
+			"tint": "red"
 		},
 		"zone-brune": {
-			"icone": "masque",
-			"teinte": "brun"
+			"icon": "mask",
+			"tint": "brown"
 		},
 		"recouvrements": {
-			"icone": "cartes",
-			"teinte": "gris"
+			"icon": "cards",
+			"tint": "gray"
 		},
 		"meilleur-etage": {
-			"icone": "pyramide",
-			"teinte": "orange"
+			"icon": "pyramid",
+			"tint": "orange"
 		}
 	}
 }

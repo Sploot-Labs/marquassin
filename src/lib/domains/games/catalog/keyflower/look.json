@@ -1,29 +1,29 @@
 {
-	"titre": "Quel village a le mieux grandi ?",
-	"champs": {
+	"title": "Quel village a le mieux grandi ?",
+	"fields": {
 		"village": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"depots": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"tour": {
-			"icone": "hexagone",
-			"teinte": "violet"
+			"icon": "hexagon",
+			"tint": "purple"
 		},
 		"hiver": {
-			"icone": "etoile",
-			"teinte": "bleu"
+			"icon": "star",
+			"tint": "blue"
 		},
 		"bateau": {
-			"icone": "ancre",
-			"teinte": "turquoise"
+			"icon": "anchor",
+			"tint": "turquoise"
 		},
 		"or": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		}
 	}
 }

@@ -19,30 +19,30 @@ export function teamOf({ choices, count }: Teams, player: string, rank: number):
 
 /** Who scores: each player, each team, or the whole group. `players` is in the order of the turn. */
 export function buildParticipants(sheet: Pick<Sheet, 'mode'>, players: Player[], teams: Teams): Participant[] {
-	const members = (l: Player[]) => l.map((j) => ({ id: j.id, nom: j.nom }));
-	if (sheet.mode === 'cooperatif')
-		return [{ id: newId(), nom: 'Le groupe', couleur: 'bleu', symbole: 'marcassin', joueurs: members(players) }];
-	if (sheet.mode === 'equipes') {
+	const members = (l: Player[]) => l.map((j) => ({ id: j.id, name: j.name }));
+	if (sheet.mode === 'cooperative')
+		return [{ id: newId(), name: 'Le groupe', color: 'blue', symbol: 'boarlet', players: members(players) }];
+	if (sheet.mode === 'teams') {
 		const list: Participant[] = [];
 		for (let n = 0; n < teams.count; n++) {
 			const l = players.filter((j, i) => teamOf(teams, j.id, i) === n);
 			list.push({
 				id: newId(),
-				nom: l.map((j) => j.nom).join(' et ').slice(0, 40) || `Équipe ${n + 1}`,
+				name: l.map((j) => j.name).join(' et ').slice(0, 40) || `Équipe ${n + 1}`,
 				...pickAppearance(list),
-				joueurs: members(l)
+				players: members(l)
 			});
 		}
 		/* The team of the first player opens the turn. */
 		return players[0] ? startWith(list, teamOf(teams, players[0].id, 0)) : list;
 	}
-	return players.map(({ id, nom, couleur, symbole }) => ({ id, nom, couleur, symbole, joueurs: [{ id, nom }] }));
+	return players.map(({ id, name, color, symbol }) => ({ id, name, color, symbol, players: [{ id, name }] }));
 }
 
 /** What prevents the match from starting, in words for the screen. Empty if all is well. */
-export function setupError(sheet: Pick<Sheet, 'joueurs'>, count: number, participants: Participant[]): string {
-	const { min, max } = sheet.joueurs;
+export function setupError(sheet: Pick<Sheet, 'players'>, count: number, participants: Participant[]): string {
+	const { min, max } = sheet.players;
 	if (count < min) return `Il faut au moins ${min} joueur${min > 1 ? 's' : ''}. Ajoutez-en ${min - count}.`;
 	if (count > max) return `Cette feuille accepte ${max} joueurs au plus. Retirez-en ${count - max}.`;
-	return participants.some((p) => p.joueurs.length === 0) ? 'Une équipe est vide. Placez au moins un joueur dans chacune.' : '';
+	return participants.some((p) => p.players.length === 0) ? 'Une équipe est vide. Placez au moins un joueur dans chacune.' : '';
 }

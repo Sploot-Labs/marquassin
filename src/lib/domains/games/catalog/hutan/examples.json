@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 7 : Kim en mode standard, avec un adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 7 : Kim en mode standard, avec un adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"arbres": 15,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : mode Avancé, égalité départagée par l'ordre du dernier round",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : mode Avancé, égalité départagée par l'ordre du dernier round",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"arbres": 14,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 105,
 			"B": 105
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : total négatif et plateau sans arbre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : total négatif et plateau sans arbre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"arbres": 0,
@@ -90,11 +90,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -10,
 			"B": 2
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

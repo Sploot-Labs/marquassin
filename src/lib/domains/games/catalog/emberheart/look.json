@@ -1,37 +1,37 @@
 {
-	"titre": "Qui deviendra Émissaire Dragon ?",
-	"champs": {
+	"title": "Qui deviendra Émissaire Dragon ?",
+	"fields": {
 		"dragons": {
-			"icone": "dino",
-			"teinte": "rouge"
+			"icon": "dino",
+			"tint": "red"
 		},
 		"force": {
-			"icone": "patte",
-			"teinte": "rouge"
+			"icon": "paw",
+			"tint": "red"
 		},
 		"perception": {
-			"icone": "loupe",
-			"teinte": "bleu"
+			"icon": "magnifier",
+			"tint": "blue"
 		},
 		"vitesse": {
-			"icone": "eclair",
-			"teinte": "vert"
+			"icon": "bolt",
+			"tint": "green"
 		},
 		"heros": {
-			"icone": "epee",
-			"teinte": "violet"
+			"icon": "sword",
+			"tint": "purple"
 		},
 		"garnison": {
-			"icone": "bouclier",
-			"teinte": "turquoise"
+			"icon": "shield",
+			"tint": "turquoise"
 		},
 		"ecart": {
-			"icone": "feu",
-			"teinte": "orange"
+			"icon": "fire",
+			"tint": "orange"
 		},
 		"cartes-dragon": {
-			"icone": "cartes",
-			"teinte": "gris"
+			"icon": "cards",
+			"tint": "gray"
 		}
 	}
 }

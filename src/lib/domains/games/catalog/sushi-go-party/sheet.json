@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "sushi-go-party",
 	"version": 1,
-	"nom": "Sushi Go Party!",
-	"motsCles": [
+	"name": "Sushi Go Party!",
+	"keywords": [
 		"cocktail games",
 		"gamewright",
 		"cartes",
@@ -12,36 +12,36 @@
 		"menu",
 		"maki"
 	],
-	"symbole": "poisson",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "fish",
+	"theme": "parlour",
+	"players": {
 		"min": 2,
 		"max": 8
 	},
-	"mode": "individuel",
-	"manches": 3,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 3,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cartes Dessert",
-			"valeur": {
-				"siVide": [
+			"label": "Cartes Dessert",
+			"value": {
+				"ifEmpty": [
 					"cartes-dessert",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "sushis",
-			"libelle": "Points des sushis",
-			"aide": "Omelette 1, saumon 2, calamar 3 ; sur un wasabi : 3, 6 ou 9",
-			"type": "nombre",
+			"label": "Points des sushis",
+			"help": "Omelette 1, saumon 2, calamar 3 ; sur un wasabi : 3, 6 ou 9",
+			"type": "number",
 			"min": 0,
 			"max": 45,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				2,
 				3,
@@ -51,12 +51,12 @@
 		},
 		{
 			"id": "makis",
-			"libelle": "Points des makis",
-			"aide": "Makis saumon, California ou Temaki, selon votre menu ; barèmes dans les remarques",
-			"type": "nombre",
+			"label": "Points des makis",
+			"help": "Makis saumon, California ou Temaki, selon votre menu ; barèmes dans les remarques",
+			"type": "number",
 			"min": -4,
 			"max": 16,
-			"raccourcis": [
+			"shortcuts": [
 				2,
 				3,
 				4,
@@ -66,12 +66,12 @@
 		},
 		{
 			"id": "hors-d-oeuvre",
-			"libelle": "Points des hors-d'oeuvre",
-			"aide": "Additionnez les trois sortes de votre menu ; une anguille seule fait perdre 3 points",
-			"type": "nombre",
+			"label": "Points des hors-d'oeuvre",
+			"help": "Additionnez les trois sortes de votre menu ; une anguille seule fait perdre 3 points",
+			"type": "number",
 			"min": -3,
 			"max": 60,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				3,
 				5,
@@ -81,13 +81,13 @@
 		},
 		{
 			"id": "supplements",
-			"libelle": "Points des suppléments",
-			"aide": "Sauce soja, thé et cartes mises en boîte ; laissez vide s'il n'y en a pas",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Points des suppléments",
+			"help": "Sauce soja, thé et cartes mises en boîte ; laissez vide s'il n'y en a pas",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				2,
 				4
@@ -95,13 +95,13 @@
 		},
 		{
 			"id": "desserts",
-			"libelle": "Points des desserts",
-			"aide": "Une seule fois, après la troisième manche ; peut être négatif",
-			"portee": "partie",
-			"type": "nombre",
+			"label": "Points des desserts",
+			"help": "Une seule fois, après la troisième manche ; peut être négatif",
+			"scope": "match",
+			"type": "number",
 			"min": -6,
 			"max": 60,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				3,
 				6,
@@ -111,18 +111,18 @@
 		},
 		{
 			"id": "cartes-dessert",
-			"libelle": "Cartes Dessert",
-			"unite": "un dessert",
-			"aide": "Seulement pour départager une égalité",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"label": "Cartes Dessert",
+			"unit": "un dessert",
+			"help": "Seulement pour départager une égalité",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"sushis",
 			"makis",
 			"hors-d-oeuvre",
@@ -131,12 +131,12 @@
 	},
 	"final": "desserts",
 	"source": {
-		"titre": "Règles du jeu Sushi Go Party!, Cocktail Games",
+		"title": "Règles du jeu Sushi Go Party!, Cocktail Games",
 		"url": "https://www.cocktailgames.com/wp-content/uploads/2022/01/Sushi_go_party_regles.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne donne pas de maximum par famille de cartes : les limites des cases sont larges. Il ne dit rien d'une égalité qui persiste après les desserts."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne donne pas de maximum par famille de cartes : les limites des cases sont larges. Il ne dit rien d'une égalité qui persiste après les desserts."
 	},
-	"remarques": [
+	"notes": [
 		"Le menu change à chaque partie : comptez les points de chaque famille sur la table, la feuille les additionne.",
 		"Makis saumon : 6 points au plus grand nombre de symboles, 3 au deuxième. De 6 à 8 joueurs : 6, 4 et 2 points. California : 8 points au premier qui réunit 10 symboles, 6 à la deuxième fois, puis 2 points à qui en a le plus en fin de manche.",
 		"Temaki : 4 points à qui en a le plus, 4 de moins à qui en a le moins, même aucun. À 2 joueurs, personne ne perd de points.",

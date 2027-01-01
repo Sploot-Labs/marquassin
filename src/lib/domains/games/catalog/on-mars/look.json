@@ -1,53 +1,53 @@
 {
-	"titre": "Qui fera vivre la colonie ?",
-	"champs": {
+	"title": "Qui fera vivre la colonie ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "orange"
+			"icon": "laurel",
+			"tint": "orange"
 		},
 		"progres": {
-			"icone": "cube",
-			"teinte": "turquoise"
+			"icon": "cube",
+			"tint": "turquoise"
 		},
 		"vaisseaux": {
-			"icone": "soucoupe",
-			"teinte": "gris"
+			"icon": "saucer",
+			"tint": "gray"
 		},
 		"colons": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"technologies": {
-			"icone": "hexagone",
-			"teinte": "bleu"
+			"icon": "hexagon",
+			"tint": "blue"
 		},
 		"plans-1": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"plans-3": {
-			"icone": "immeuble",
-			"teinte": "vert"
+			"icon": "building",
+			"tint": "green"
 		},
 		"rates-1": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"rates-3": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"scientifiques": {
-			"icone": "adn",
-			"teinte": "violet"
+			"icon": "dna",
+			"tint": "purple"
 		},
 		"contrats": {
-			"icone": "planete",
-			"teinte": "bleu"
+			"icon": "planet",
+			"tint": "blue"
 		},
 		"cristaux": {
-			"icone": "losange",
-			"teinte": "turquoise"
+			"icon": "diamond",
+			"tint": "turquoise"
 		}
 	}
 }

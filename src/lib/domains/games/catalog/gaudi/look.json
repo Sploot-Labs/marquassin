@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle œuvre trouvera son équilibre ?",
-	"champs": {
+	"title": "Quelle œuvre trouvera son équilibre ?",
+	"fields": {
 		"nature": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"catalogne": {
-			"icone": "bouclier",
-			"teinte": "rouge"
+			"icon": "shield",
+			"tint": "red"
 		},
 		"religion": {
-			"icone": "temple",
-			"teinte": "bleu"
+			"icon": "temple",
+			"tint": "blue"
 		},
 		"groupe2": {
-			"icone": "losange",
-			"teinte": "orange"
+			"icon": "diamond",
+			"tint": "orange"
 		},
 		"groupe3": {
-			"icone": "hexagone",
-			"teinte": "turquoise"
+			"icon": "hexagon",
+			"tint": "turquoise"
 		},
 		"expert": {
-			"icone": "options",
-			"teinte": "gris"
+			"icon": "options",
+			"tint": "gray"
 		}
 	}
 }

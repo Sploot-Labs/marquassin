@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "arcs",
 	"version": 1,
-	"nom": "Arcs",
-	"motsCles": [
+	"name": "Arcs",
+	"keywords": [
 		"guerre et déclin dans les confins",
 		"conflict and collapse in the reach",
 		"leder games",
@@ -12,106 +12,106 @@
 		"espace",
 		"plis"
 	],
-	"symbole": "soucoupe",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "saucer",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 5,
-	"nomManche": "Chapitre",
-	"seuilFin": 33,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 5,
+	"roundName": "Chapitre",
+	"endThreshold": 33,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "ambitions",
-			"libelle": "Pouvoir des ambitions",
-			"aide": "1re place : grande valeur de chaque marqueur. 2e place ou égalité pour la 1re : petite valeur. 0 si rien",
-			"type": "nombre",
+			"label": "Pouvoir des ambitions",
+			"help": "1re place : grande valeur de chaque marqueur. 2e place ou égalité pour la 1re : petite valeur. 0 si rien",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "remportees",
-			"libelle": "Ambitions remportées",
-			"unite": "une ambition remportée",
-			"aide": "1res places sans égalité ; une ambition compte une fois, même avec plusieurs marqueurs",
-			"facultatif": true,
-			"type": "compteur",
+			"label": "Ambitions remportées",
+			"unit": "une ambition remportée",
+			"help": "1res places sans égalité ; une ambition compte une fois, même avec plusieurs marqueurs",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "cites",
-			"libelle": "Bonus des cités découverts",
-			"aide": "Emplacements « par ambition remportée » visibles sur votre plateau",
-			"facultatif": true,
-			"type": "choix",
+			"label": "Bonus des cités découverts",
+			"help": "Emplacements « par ambition remportée » visibles sur votre plateau",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Aucun"
+					"value": 0,
+					"label": "Aucun"
 				},
 				{
-					"valeur": 2,
-					"libelle": "+2"
+					"value": 2,
+					"label": "+2"
 				},
 				{
-					"valeur": 5,
-					"libelle": "+2 et +3"
+					"value": 5,
+					"label": "+2 et +3"
 				}
 			]
 		},
 		{
 			"id": "autre",
-			"libelle": "Autre Pouvoir",
-			"aide": "Pouvoir gagné ou perdu par une carte pendant ce chapitre",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Autre Pouvoir",
+			"help": "Pouvoir gagné ou perdu par une carte pendant ce chapitre",
+			"optional": true,
+			"type": "number",
 			"min": -60,
 			"max": 60
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "À remplir seulement en cas d'égalité : 1 pour qui a l'initiative, puis dans le sens horaire",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "choix",
+			"label": "Place dans l'ordre du tour",
+			"help": "À remplir seulement en cas d'égalité : 1 pour qui a l'initiative, puis dans le sens horaire",
+			"scope": "match",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "bonus",
-			"libelle": "Bonus des cités",
-			"valeur": {
-				"produit": [
+			"label": "Bonus des cités",
+			"value": {
+				"product": [
 					"remportees",
 					"cites"
 				]
@@ -119,19 +119,19 @@
 		},
 		{
 			"id": "seuil",
-			"libelle": "Total qui met fin à la partie",
-			"valeur": {
-				"si": {
+			"label": "Total qui met fin à la partie",
+			"value": {
+				"if": {
 					"compare": [
 						"ambitions",
 						">=",
 						0
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": {
-							"nombreJoueurs": true
+						"value": {
+							"playerCount": true
 						},
 						"points": [
 							33,
@@ -142,24 +142,24 @@
 						]
 					}
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"ambitions",
 			"bonus",
 			"autre"
 		]
 	},
 	"source": {
-		"titre": "Arcs, livret de règles français (août 2024)",
+		"title": "Arcs, livret de règles français (août 2024)",
 		"url": "https://ipa-gameshop.com/en/index.php?controller=attachment&id_attachment=9",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par une boutique. Les cartes n'ont pas été lues : leur Pouvoir éventuel va dans « Autre Pouvoir »."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par une boutique. Les cartes n'ont pas été lues : leur Pouvoir éventuel va dans « Autre Pouvoir »."
 	},
-	"remarques": [
+	"notes": [
 		"La partie s'arrête à la fin du chapitre où quelqu'un atteint 27 points de Pouvoir à 4 joueurs, 30 à 3 joueurs ou 33 à 2 joueurs, et au plus tard après le 5e chapitre.",
 		"À 3 ou 4 joueurs, l'application ne signale la fin qu'à 33 : dès que votre seuil est atteint, touchez « Terminer la partie maintenant ».",
 		"À 2 joueurs, les ressources posées sur les cases d'ambitions comptent comme celles d'une troisième personne, qui peut vous prendre une place.",

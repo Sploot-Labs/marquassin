@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "kingdomino-origins",
 	"version": 1,
-	"nom": "Kingdomino Origins",
-	"motsCles": [
+	"name": "Kingdomino Origins",
+	"keywords": [
 		"dominos",
 		"préhistoire",
 		"blue orange",
@@ -13,250 +13,250 @@
 		"totem",
 		"cro-magnon"
 	],
-	"symbole": "feu",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "fire",
+	"theme": "undergrowth",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Région la plus étendue",
-			"valeur": "plus-grand",
-			"sens": "plus-haut"
+			"label": "Région la plus étendue",
+			"value": "plus-grand",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Feux",
-			"valeur": "feux",
-			"sens": "plus-haut"
+			"label": "Feux",
+			"value": "feux",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "desert",
-			"libelle": "Déserts",
-			"aide": "Pour chaque région : cases x feux, imprimés ou sur jetons. Additionnez les régions du même paysage. Sans feu : 0",
+			"label": "Déserts",
+			"help": "Pour chaque région : cases x feux, imprimés ou sur jetons. Additionnez les régions du même paysage. Sans feu : 0",
 			"section": "Régions",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "steppe",
-			"libelle": "Steppes",
+			"label": "Steppes",
 			"section": "Régions",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "lac",
-			"libelle": "Lacs",
+			"label": "Lacs",
 			"section": "Régions",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "jungle",
-			"libelle": "Jungles",
+			"label": "Jungles",
 			"section": "Régions",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "carriere",
-			"libelle": "Carrières",
+			"label": "Carrières",
 			"section": "Régions",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "totem-mammouth",
-			"libelle": "Totem mammouth",
-			"aide": "3 points. Mode Totem seulement",
+			"label": "Totem mammouth",
+			"help": "3 points. Mode Totem seulement",
 			"section": "Mode Totem",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 3,
 			"exclusive": true
 		},
 		{
 			"id": "totem-poisson",
-			"libelle": "Totem poisson",
-			"aide": "4 points. Mode Totem seulement",
+			"label": "Totem poisson",
+			"help": "4 points. Mode Totem seulement",
 			"section": "Mode Totem",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 4,
 			"exclusive": true
 		},
 		{
 			"id": "totem-champignon",
-			"libelle": "Totem champignon",
-			"aide": "5 points. Mode Totem seulement",
+			"label": "Totem champignon",
+			"help": "5 points. Mode Totem seulement",
 			"section": "Mode Totem",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		},
 		{
 			"id": "totem-silex",
-			"libelle": "Totem silex",
-			"aide": "6 points. Mode Totem seulement",
+			"label": "Totem silex",
+			"help": "6 points. Mode Totem seulement",
 			"section": "Mode Totem",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 6,
 			"exclusive": true
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"unite": "une ressource",
-			"aide": "1 point par ressource en bois sur vos dominos. Mode Totem seulement : en mode Tribu, elles ne rapportent rien",
+			"label": "Ressources restantes",
+			"unit": "une ressource",
+			"help": "1 point par ressource en bois sur vos dominos. Mode Totem seulement : en mode Tribu, elles ne rapportent rien",
 			"section": "Mode Totem",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 49
 		},
 		{
 			"id": "chasseur",
-			"libelle": "Mammouths près des chasseurs",
-			"unite": "un mammouth",
-			"aide": "3 points par mammouth sur les 8 cases autour de chaque chasseur",
+			"label": "Mammouths près des chasseurs",
+			"unit": "un mammouth",
+			"help": "3 points par mammouth sur les 8 cases autour de chaque chasseur",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "pecheuse",
-			"libelle": "Poissons près des pêcheuses",
-			"unite": "un poisson",
-			"aide": "3 points par poisson sur les 8 cases autour de chaque pêcheuse",
+			"label": "Poissons près des pêcheuses",
+			"unit": "un poisson",
+			"help": "3 points par poisson sur les 8 cases autour de chaque pêcheuse",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "cueilleuse",
-			"libelle": "Champignons près des cueilleuses",
-			"unite": "un champignon",
-			"aide": "4 points par champignon sur les 8 cases autour de chaque cueilleuse",
+			"label": "Champignons près des cueilleuses",
+			"unit": "un champignon",
+			"help": "4 points par champignon sur les 8 cases autour de chaque cueilleuse",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "sculptrice",
-			"libelle": "Silex près des sculptrices",
-			"unite": "un silex",
-			"aide": "5 points par silex sur les 8 cases autour de chaque sculptrice",
+			"label": "Silex près des sculptrices",
+			"unit": "un silex",
+			"help": "5 points par silex sur les 8 cases autour de chaque sculptrice",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "peintre",
-			"libelle": "Ressources près des peintres",
-			"unite": "une ressource",
-			"aide": "2 points par ressource, de tout type, sur les 8 cases autour de chaque peintre",
+			"label": "Ressources près des peintres",
+			"unit": "une ressource",
+			"help": "2 points par ressource, de tout type, sur les 8 cases autour de chaque peintre",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "dame-feu",
-			"libelle": "Feux près des dames du feu",
-			"unite": "un feu",
-			"aide": "1 point par feu sur les 8 cases autour de chaque dame du feu",
+			"label": "Feux près des dames du feu",
+			"unit": "un feu",
+			"help": "1 point par feu sur les 8 cases autour de chaque dame du feu",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 48
 		},
 		{
 			"id": "shaman",
-			"libelle": "Cro-magnons près des shamans",
-			"unite": "un cro-magnon",
-			"aide": "2 points par tuile Cro-magnon sur les 8 cases autour de chaque shaman",
+			"label": "Cro-magnons près des shamans",
+			"unit": "un cro-magnon",
+			"help": "2 points par tuile Cro-magnon sur les 8 cases autour de chaque shaman",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "guerriers",
-			"libelle": "Points des guerriers",
-			"aide": "Pour chaque horde de guerriers qui se touchent par un côté : nombre de guerriers x total de leurs puissances. Additionnez les hordes",
+			"label": "Points des guerriers",
+			"help": "Pour chaque horde de guerriers qui se touchent par un côté : nombre de guerriers x total de leurs puissances. Additionnez les hordes",
 			"section": "Mode Tribu",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 104
 		},
 		{
 			"id": "empire-feu",
-			"libelle": "Empire du feu",
-			"aide": "10 points : hutte au centre du territoire, si vous jouez avec cette règle",
+			"label": "Empire du feu",
+			"help": "10 points : hutte au centre du territoire, si vous jouez avec cette règle",
 			"section": "Règles optionnelles",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 10
 		},
 		{
 			"id": "homo-habilis",
-			"libelle": "Homo Habilis",
-			"aide": "5 points : territoire complet, aucun domino défaussé, si vous jouez avec cette règle",
+			"label": "Homo Habilis",
+			"help": "5 points : territoire complet, aucun domino défaussé, si vous jouez avec cette règle",
 			"section": "Règles optionnelles",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5
 		},
 		{
 			"id": "plus-grand",
-			"libelle": "Cases de la plus grande région",
-			"unite": "une case",
-			"aide": "Avec ou sans feu. Sert seulement à départager une égalité",
+			"label": "Cases de la plus grande région",
+			"unit": "une case",
+			"help": "Avec ou sans feu. Sert seulement à départager une égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 48
 		},
 		{
 			"id": "feux",
-			"libelle": "Feux du territoire",
-			"unite": "un feu",
-			"aide": "Imprimés et sur jetons. Sert seulement à départager une seconde égalité",
+			"label": "Feux du territoire",
+			"unit": "un feu",
+			"help": "Imprimés et sur jetons. Sert seulement à départager une seconde égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"desert",
 			"steppe",
 			"lac",
@@ -268,38 +268,38 @@
 			"totem-silex",
 			"ressources",
 			{
-				"produit": [
+				"product": [
 					"chasseur",
 					3
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"pecheuse",
 					3
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"cueilleuse",
 					4
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"sculptrice",
 					5
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"peintre",
 					2
 				]
 			},
 			"dame-feu",
 			{
-				"produit": [
+				"product": [
 					"shaman",
 					2
 				]
@@ -310,12 +310,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles de Kingdomino Origins, Blue Orange, 2021",
+		"title": "Règles de Kingdomino Origins, Blue Orange, 2021",
 		"url": "https://blueorangegames.eu/wp-content/uploads/2021/06/KingdominoOrigins-Rules-FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne donne pas de maximum : les limites des régions et des feux sont larges. Son seul score complet est en mode Découverte."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne donne pas de maximum : les limites des régions et des feux sont larges. Son seul score complet est en mode Découverte."
 	},
-	"remarques": [
+	"notes": [
 		"Mode Découverte : remplissez les régions seulement. Mode Totem : ajoutez les totems et les ressources. Mode Tribu : ajoutez les cro-magnons, sans totem ni point pour les ressources restantes.",
 		"Une région est un groupe de cases du même paysage qui se touchent par un côté. Les volcans ne rapportent rien.",
 		"Un élément voisin de deux cro-magnons compte pour chacun. Seules les ressources en bois comptent, pas les symboles imprimés.",

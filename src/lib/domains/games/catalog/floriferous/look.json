@@ -1,33 +1,33 @@
 {
-	"titre": "Qui cueille le plus beau jardin ?",
-	"champs": {
+	"title": "Qui cueille le plus beau jardin ?",
+	"fields": {
 		"compositions": {
-			"icone": "vase",
-			"teinte": "rose"
+			"icon": "vase",
+			"tint": "pink"
 		},
 		"desirs": {
-			"icone": "coeur",
-			"teinte": "rouge"
+			"icon": "heart",
+			"tint": "red"
 		},
 		"primes": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"sculptures": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"pierres": {
-			"icone": "pepite",
-			"teinte": "bleu"
+			"icon": "nugget",
+			"tint": "blue"
 		},
 		"the": {
-			"icone": "pot",
-			"teinte": "orange"
+			"icon": "pot",
+			"tint": "orange"
 		},
 		"position": {
-			"icone": "pion",
-			"teinte": "vert"
+			"icon": "pawn",
+			"tint": "green"
 		}
 	}
 }

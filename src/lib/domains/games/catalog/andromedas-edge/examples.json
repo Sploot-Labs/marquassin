@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 25, A est le joueur jaune : 165 points. B est un adversaire inventé, avec règles optionnelles",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 25, A est le joueur jaune : 165 points. B est un adversaire inventé, avec règles optionnelles",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -45,18 +45,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 165,
 			"B": 164
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes à égalité, les modules puis les ressources départagent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes à égalité, les modules puis les ressources départagent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -118,19 +118,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 84,
 			"B": 84,
 			"C": 84
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : seuils des pistes juste avant et juste à la case",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : seuils des pistes juste avant et juste à la case",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -170,11 +170,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 67,
 			"B": 86
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

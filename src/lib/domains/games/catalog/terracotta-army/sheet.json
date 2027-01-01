@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "terracotta-army",
 	"version": 1,
-	"nom": "Terracotta Army : L'Armée de terre cuite",
-	"motsCles": [
+	"name": "Terracotta Army : L'Armée de terre cuite",
+	"keywords": [
 		"terracotta army",
 		"armée de terre cuite",
 		"fornal",
@@ -17,99 +17,99 @@
 		"statues",
 		"argile"
 	],
-	"symbole": "pot",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "pot",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place dans l'Ordre du Tour",
-			"valeur": {
-				"siVide": [
+			"label": "Place dans l'Ordre du Tour",
+			"value": {
+				"ifEmpty": [
 					"ordre",
 					9
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final, avec les jetons +100 et +200",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final, avec les jetons +100 et +200",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "serviteurs",
-			"libelle": "Serviteurs",
-			"aide": "Par Serviteur, selon vos Guerriers sur les 8 cases autour : 8 points pour la Domination, 2 pour la Présence. Additionnez",
+			"label": "Serviteurs",
+			"help": "Par Serviteur, selon vos Guerriers sur les 8 cases autour : 8 points pour la Domination, 2 pour la Présence. Additionnez",
 			"section": "Mausolée",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "groupes",
-			"libelle": "Groupes de Guerriers",
-			"aide": "Par groupe : vos Guerriers multipliés par le nombre de couleurs présentes. S'il y a au moins 2 couleurs, ajoutez 5 points pour la Domination ou 2 pour la Présence",
+			"label": "Groupes de Guerriers",
+			"help": "Par groupe : vos Guerriers multipliés par le nombre de couleurs présentes. S'il y a au moins 2 couleurs, ajoutez 5 points pour la Domination ou 2 pour la Présence",
 			"section": "Mausolée",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "archers",
-			"libelle": "Archers Agenouillés face à vos Guerriers",
-			"unite": "un Archer Agenouillé",
-			"aide": "Nombre d'Archers : 2 points chacun",
+			"label": "Archers Agenouillés face à vos Guerriers",
+			"unit": "un Archer Agenouillé",
+			"help": "Nombre d'Archers : 2 points chacun",
 			"section": "Mausolée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "argiles",
-			"libelle": "Argiles restantes",
-			"aide": "Humides et Sèches ensemble. Argiles et Pièces réunies : 1 point pour 2",
+			"label": "Argiles restantes",
+			"help": "Humides et Sèches ensemble. Argiles et Pièces réunies : 1 point pour 2",
 			"section": "Réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces restantes",
-			"aide": "Nombre de Pièces, ajouté aux Argiles avant de diviser par 2",
+			"label": "Pièces restantes",
+			"help": "Nombre de Pièces, ajouté aux Argiles avant de diviser par 2",
 			"section": "Réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'Ordre du Tour",
-			"aide": "Ne rapporte rien : en cas d'égalité, la personne la plus tôt dans l'ordre l'emporte. 1 pour la première place",
+			"label": "Place dans l'Ordre du Tour",
+			"help": "Ne rapporte rien : en cas d'égalité, la personne la plus tôt dans l'ordre l'emporte. 1 pour la première place",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 1,
 			"max": 4
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-archers",
-			"libelle": "Points des Archers Agenouillés",
-			"valeur": {
-				"produit": [
+			"label": "Points des Archers Agenouillés",
+			"value": {
+				"product": [
 					"archers",
 					2
 				]
@@ -117,11 +117,11 @@
 		},
 		{
 			"id": "points-reserve",
-			"libelle": "Points des Argiles et des Pièces",
-			"valeur": {
+			"label": "Points des Argiles et des Pièces",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"argiles",
 							"pieces"
 						]
@@ -132,7 +132,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"serviteurs",
 			"groupes",
@@ -141,12 +141,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Terracotta Army : L'Armée de terre cuite, Board&Dice et Pixie Games, livret français",
+		"title": "Règle Terracotta Army : L'Armée de terre cuite, Board&Dice et Pixie Games, livret français",
 		"url": "https://cdn.1j1ju.com/medias/25/e3/b0-terracotta-army-larmee-de-terre-cuite-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final page 19, exemple pages 20 et 21, Domination et Présence page 10. Les maximums des cases sont des choix larges, absents du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final page 19, exemple pages 20 et 21, Domination et Présence page 10. Les maximums des cases sont des choix larges, absents du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Un groupe réunit au moins 2 figurines du même type, côte à côte sans compter les diagonales. Un Archer Agenouillé compte dans le groupe du Guerrier qu'il regarde, mais ne rapporte pas de points comme Guerrier.",
 		"Domination : avoir seul le plus de Guerriers. En cas d'égalité, un Archer Agenouillé peut trancher, sinon personne n'a la Domination et chaque personne à égalité a la Présence. Domination et Présence ne se cumulent pas.",
 		"Les Inspecteurs, les Musiciens et les tuiles Décompte sont déjà sur la piste de score.",

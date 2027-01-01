@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle expédition révèle Tikal ?",
-	"champs": {
+	"title": "Quelle expédition révèle Tikal ?",
+	"fields": {
 		"temples": {
-			"icone": "pyramide",
-			"teinte": "vert"
+			"icon": "pyramid",
+			"tint": "green"
 		},
 		"seuls": {
-			"icone": "masque",
-			"teinte": "jaune"
+			"icon": "mask",
+			"tint": "yellow"
 		},
 		"paires": {
-			"icone": "masque",
-			"teinte": "orange"
+			"icon": "mask",
+			"tint": "orange"
 		},
 		"brelans": {
-			"icone": "masque",
-			"teinte": "rouge"
+			"icon": "mask",
+			"tint": "red"
 		},
 		"encheres": {
-			"icone": "retour",
-			"teinte": "gris"
+			"icon": "back",
+			"tint": "gray"
 		},
 		"gardien": {
-			"icone": "bouclier",
-			"teinte": "bleu"
+			"icon": "shield",
+			"tint": "blue"
 		},
 		"jetons": {
-			"icone": "medaille",
-			"teinte": "brun"
+			"icon": "medal",
+			"tint": "brown"
 		}
 	}
 }

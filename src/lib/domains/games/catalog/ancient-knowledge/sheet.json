@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "ancient-knowledge",
 	"version": 1,
-	"nom": "Ancient Knowledge",
-	"motsCles": [
+	"name": "Ancient Knowledge",
+	"keywords": [
 		"monuments",
 		"civilisation",
 		"savoir",
@@ -15,76 +15,76 @@
 		"iello",
 		"mathieu"
 	],
-	"symbole": "pyramide",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "pyramid",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Moins de savoir perdu",
-			"valeur": "savoir-perdu",
-			"sens": "plus-bas"
+			"label": "Moins de savoir perdu",
+			"value": "savoir-perdu",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "monuments",
-			"libelle": "Monuments du Passé",
-			"aide": "Points imprimés sur vos cartes monument du Passé, inclinées ou non",
-			"type": "nombre",
+			"label": "Monuments du Passé",
+			"help": "Points imprimés sur vos cartes monument du Passé, inclinées ou non",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "effets",
-			"libelle": "Effets des monuments",
-			"aide": "Points donnés au décompte final par les effets de vos monuments du Passé",
-			"type": "nombre",
+			"label": "Effets des monuments",
+			"help": "Points donnés au décompte final par les effets de vos monuments du Passé",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "connaissances",
-			"libelle": "Connaissances de niveau II",
-			"aide": "Points de vos cartes Connaissance de niveau II",
-			"type": "nombre",
+			"label": "Connaissances de niveau II",
+			"help": "Points de vos cartes Connaissance de niveau II",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "frise",
-			"libelle": "Monuments sur la Frise",
-			"unite": "un monument",
-			"aide": "Monuments encore sur votre Frise : 1 point chacun, sans compter leurs points ni leur savoir",
-			"type": "compteur",
+			"label": "Monuments sur la Frise",
+			"unit": "un monument",
+			"help": "Monuments encore sur votre Frise : 1 point chacun, sans compter leurs points ni leur savoir",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "savoir-perdu",
-			"libelle": "Savoir perdu",
-			"aide": "Valeur de vos jetons savoir perdu : 1 pour un gris, 5 pour un doré. Chaque unité retire 1 point, notez-la sans signe moins",
-			"type": "nombre",
+			"label": "Savoir perdu",
+			"help": "Valeur de vos jetons savoir perdu : 1 pour un gris, 5 pour un doré. Chaque unité retire 1 point, notez-la sans signe moins",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-perdus",
-			"libelle": "Points du savoir perdu",
-			"valeur": {
-				"oppose": "savoir-perdu"
+			"label": "Points du savoir perdu",
+			"value": {
+				"negate": "savoir-perdu"
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"monuments",
 			"effets",
 			"connaissances",
@@ -93,12 +93,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Ancient Knowledge, IELLO, livret français",
+		"title": "Règle Ancient Knowledge, IELLO, livret français",
 		"url": "https://iello.fr/wp-content/uploads/2023/09/Ancient-Knowledge_Rulebook_FR_Light.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte, égalités et exemple page 13, lus sur l'image de la page. Les maximums de saisie sont choisis larges, le livret n'en donne pas. L'extension Héritage n'a pas été vérifiée."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte, égalités et exemple page 13, lus sur l'image de la page. Les maximums de saisie sont choisis larges, le livret n'en donne pas. L'extension Héritage n'a pas été vérifiée."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le moins de savoir perdu l'emporte, puis la personne la plus âgée.",
 		"Le savoir encore posé sur les monuments de votre Frise ne retire rien.",
 		"Variante en équipe, à 4 : additionnez les totaux des deux partenaires. En cas d'égalité, le meilleur total individuel fait gagner son équipe."

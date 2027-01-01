@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple du livret, Rouge +9 et Bleu -4",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple du livret, Rouge +9 et Bleu -4",
+    "rounds": 1,
+    "entries": {
       "Rouge": {
         "0": {
           "attrait": 79,
@@ -16,18 +16,18 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "Rouge": 9,
       "Bleu": -4
     },
-    "gagnants": [
+    "winners": [
       "Rouge"
     ]
   },
   {
-    "nom": "zones de part et d'autre de 10 en conservation",
-    "manches": 1,
-    "saisies": {
+    "name": "zones de part et d'autre de 10 en conservation",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "attrait": 94,
@@ -53,20 +53,20 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 0,
       "B": 3,
       "C": -2,
       "D": -84
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   },
   {
-    "nom": "égalité départagée aux projets soutenus",
-    "manches": 1,
-    "saisies": {
+    "name": "égalité départagée aux projets soutenus",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "attrait": 70,
@@ -82,11 +82,11 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 6,
       "B": 6
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   }

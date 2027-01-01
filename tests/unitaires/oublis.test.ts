@@ -5,7 +5,7 @@ import { addRound, finishMatch, lastTable, renamePlayers } from '../../src/lib/d
 import { computeScores, findOmissions, noPoints, nothingEntered } from '../../src/lib/domains/match/model/scoring.ts';
 import { computeStatistics } from '../../src/lib/domains/stats/model/stats.ts';
 
-const oublis = (p: Match) => findOmissions(p, computeScores(p)).map((o) => [o.participant.nom, o.round]);
+const oublis = (p: Match) => findOmissions(p, computeScores(p)).map((o) => [o.participant.name, o.round]);
 
 describe('manches oubliées', () => {
 	it('nomme le joueur resté vide dans une manche où un autre a des points', () => {
@@ -21,12 +21,12 @@ describe('manches oubliées', () => {
 	});
 	it('ignore un joueur retiré', () => {
 		const p = avec(partie('skyjo', 'Zoé', 'Max'), [0, 'Max', 'points', 20]);
-		expect(oublis({ ...p, participants: p.participants.map((x) => (x.nom === 'Zoé' ? { ...x, retire: true } : x)) })).toEqual([]);
+		expect(oublis({ ...p, participants: p.participants.map((x) => (x.name === 'Zoé' ? { ...x, removed: true } : x)) })).toEqual([]);
 	});
 	it('n’attend plus rien après une victoire désignée', () => {
 		const p = partie('7-wonders-duel', 'Zoé', 'Max');
-		const champ = p.feuille.champs.find((c) => p.feuille.victoires!.some((v) => JSON.stringify(v.valeur).includes(`"${c.id}"`)))!;
-		expect(oublis(avec(p, [champ.portee === 'partie' ? 'F' : 0, 'Zoé', champ.id, true]))).toEqual([]);
+		const champ = p.sheet.fields.find((c) => p.sheet.victories!.some((v) => JSON.stringify(v.value).includes(`"${c.id}"`)))!;
+		expect(oublis(avec(p, [champ.scope === 'match' ? 'F' : 0, 'Zoé', champ.id, true]))).toEqual([]);
 	});
 });
 
@@ -38,7 +38,7 @@ describe('partie sans aucun point', () => {
 	});
 	it('reste différente d’une partie où quelque chose est déjà saisi', () => {
 		const p = partie('skull-king', 'Zoé', 'Max');
-		const champ = p.feuille.champs.find((c) => c.type === 'compteur')!;
+		const champ = p.sheet.fields.find((c) => c.type === 'counter')!;
 		const annoncee = avec(p, [0, 'Zoé', champ.id, 1]);
 		expect(nothingEntered(p)).toBe(true);
 		expect(noPoints(computeScores(annoncee))).toBe(true);
@@ -47,12 +47,12 @@ describe('partie sans aucun point', () => {
 	});
 	it('n’entre pas dans les statistiques', () => {
 		const s = computeStatistics([finishMatch(partie('skyjo', 'Zoé', 'Max'))]);
-		expect(s).toEqual({ parties: 0, joueurs: [], jeux: [] });
+		expect(s).toEqual({ matches: 0, players: [], games: [] });
 	});
 });
 
 describe('la tablée de la dernière fois', () => {
-	const le = (creeLe: number, ...noms: string[]) => ({ ...partie('skyjo', ...noms), creeLe });
+	const le = (creeLe: number, ...noms: string[]) => ({ ...partie('skyjo', ...noms), createdAt: creeLe });
 	const connus = ['j-Zoé', 'j-Max', 'j-Lou'];
 	it('reprend les joueurs de la partie la plus récente, dans leur ordre', () => {
 		expect(lastTable([le(1, 'Lou', 'Max'), le(2, 'Max', 'Zoé')], connus, { min: 2, max: 8 })).toEqual(['j-Max', 'j-Zoé']);

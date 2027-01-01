@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "first-rat",
 	"version": 1,
-	"nom": "First Rat",
-	"motsCles": [
+	"name": "First Rat",
+	"keywords": [
 		"first rat",
 		"rat",
 		"rattronaute",
@@ -17,159 +17,159 @@
 		"geronimo",
 		"tribuo"
 	],
-	"symbole": "lune",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "moon",
+	"theme": "starry-night",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Rats dans la fusée",
-			"valeur": "equipage",
-			"sens": "plus-haut"
+			"label": "Rats dans la fusée",
+			"value": "equipage",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "fusee",
-			"libelle": "Fusée complète",
-			"aide": "Total des cases où se trouvent vos marqueurs sur cette piste",
+			"label": "Fusée complète",
+			"help": "Total des cases où se trouvent vos marqueurs sur cette piste",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "cockpit",
-			"libelle": "Cockpit",
-			"aide": "Total des cases où se trouvent vos marqueurs sur cette piste",
+			"label": "Cockpit",
+			"help": "Total des cases où se trouvent vos marqueurs sur cette piste",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "soute",
-			"libelle": "Soute",
-			"aide": "Total des cases où se trouvent vos marqueurs sur cette piste",
+			"label": "Soute",
+			"help": "Total des cases où se trouvent vos marqueurs sur cette piste",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "propulseurs",
-			"libelle": "Propulseurs",
-			"aide": "Total des cases où se trouvent vos marqueurs sur cette piste",
+			"label": "Propulseurs",
+			"help": "Total des cases où se trouvent vos marqueurs sur cette piste",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "provisions",
-			"libelle": "Provisions de fromage",
-			"aide": "Piste des dons de 10 fromages. Total des cases où se trouvent vos marqueurs",
+			"label": "Provisions de fromage",
+			"help": "Piste des dons de 10 fromages. Total des cases où se trouvent vos marqueurs",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "rattronautes",
-			"libelle": "Rattronautes",
-			"aide": "Total des cases où se trouvent vos rats dans la fusée",
+			"label": "Rattronautes",
+			"help": "Total des cases où se trouvent vos rats dans la fusée",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "lumieres",
-			"libelle": "Lumières de chantier",
-			"aide": "Piste de la guirlande, 3 marqueurs au plus. Total des cases où ils se trouvent",
+			"label": "Lumières de chantier",
+			"help": "Piste de la guirlande, 3 marqueurs au plus. Total des cases où ils se trouvent",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "trognons",
-			"libelle": "Réserves de nourriture",
-			"aide": "Piste du terrier, avec le trognon de pomme. Total des cases où se trouvent vos marqueurs",
+			"label": "Réserves de nourriture",
+			"help": "Piste du terrier, avec le trognon de pomme. Total des cases où se trouvent vos marqueurs",
 			"section": "Pistes de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "capsules",
-			"libelle": "Capsules de bouteille",
-			"aide": "Total des points que rapportent vos capsules",
+			"label": "Capsules de bouteille",
+			"help": "Total des points que rapportent vos capsules",
 			"section": "Objets et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "recompenses",
-			"libelle": "Récompenses",
-			"unite": "une récompense",
-			"aide": "3 points chacune",
+			"label": "Récompenses",
+			"unit": "une récompense",
+			"help": "3 points chacune",
 			"section": "Objets et réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "moisis",
-			"libelle": "Fromages moisis",
-			"unite": "un fromage moisi",
-			"aide": "Chacun retire 2 points",
+			"label": "Fromages moisis",
+			"unit": "un fromage moisi",
+			"help": "Chacun retire 2 points",
 			"section": "Objets et réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"aide": "Vinaigre, bicarbonate, boîtes de conserve, calculatrices et fromages, comptés ensemble. 1 point par lot de 4",
+			"label": "Ressources restantes",
+			"help": "Vinaigre, bicarbonate, boîtes de conserve, calculatrices et fromages, comptés ensemble. 1 point par lot de 4",
 			"section": "Objets et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 185
 		},
 		{
 			"id": "equipage",
-			"libelle": "Rats dans la fusée",
-			"unite": "un rat dans la fusée",
-			"aide": "Seulement en cas d'égalité : ne rapporte rien ici",
+			"label": "Rats dans la fusée",
+			"unit": "un rat dans la fusée",
+			"help": "Seulement en cas d'égalité : ne rapporte rien ici",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-recompenses",
-			"libelle": "Récompenses moins fromages moisis",
-			"valeur": {
+			"label": "Récompenses moins fromages moisis",
+			"value": {
 				"difference": [
 					{
-						"produit": [
+						"product": [
 							"recompenses",
 							3
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"moisis",
 							2
 						]
@@ -179,8 +179,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					"ressources",
 					4
@@ -189,7 +189,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"fusee",
 			"cockpit",
 			"soute",
@@ -204,12 +204,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle First Rat, Pegasus Spiele, 2022, livret anglais",
+		"title": "Règle First Rat, Pegasus Spiele, 2022, livret anglais",
 		"url": "https://www.rulespal.com/rulebooks/first-rat.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 10, pistes page 9. Livret français introuvable : les noms des lignes sont traduits par nos soins. Dans l'exemple du livret, la colonne de Gaby est notée 68 alors que ses lignes font 78 : elle n'est pas reprise. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 10, pistes page 9. Livret français introuvable : les noms des lignes sont traduits par nos soins. Dans l'exemple du livret, la colonne de Gaby est notée 68 alors que ses lignes font 78 : elle n'est pas reprise. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne qui a le plus de rats dans la fusée l'emporte, puis la victoire est partagée.",
 		"En solo, ajoutez Greg le Robo-Rat comme deuxième participant : il faut avoir plus de points que lui.",
 		"Avec les pistes variables, le décompte est le même. Une piste absente vaut 0."

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "tiny-towns",
 	"version": 1,
-	"nom": "Tiny Towns",
-	"motsCles": [
+	"name": "Tiny Towns",
+	"keywords": [
 		"petites villes",
 		"cubes",
 		"bâtiments",
@@ -11,136 +11,136 @@
 		"aeg",
 		"alderac"
 	],
-	"symbole": "maison",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "house",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Moins de tours comme maître bâtisseur",
-			"valeur": "tours-batisseur",
-			"sens": "plus-bas"
+			"label": "Moins de tours comme maître bâtisseur",
+			"value": "tours-batisseur",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Moins de cases vides",
-			"valeur": "vides",
-			"sens": "plus-bas"
+			"label": "Moins de cases vides",
+			"value": "vides",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Plus de chaumières",
-			"valeur": "chaumieres-total",
-			"sens": "plus-haut"
+			"label": "Plus de chaumières",
+			"value": "chaumieres-total",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "chaumieres-nourries",
-			"libelle": "Chaumières nourries",
-			"unite": "une chaumière nourrie",
-			"aide": "Bleu. 3 points chacune. Une chaumière non nourrie ne rapporte rien ici",
+			"label": "Chaumières nourries",
+			"unit": "une chaumière nourrie",
+			"help": "Bleu. 3 points chacune. Une chaumière non nourrie ne rapporte rien ici",
 			"section": "Bâtiments",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "gris",
-			"libelle": "Bâtiments gris",
-			"aide": "Puits, fontaine, meule ou remise : total de points selon la carte de la partie",
+			"label": "Bâtiments gris",
+			"help": "Puits, fontaine, meule ou remise : total de points selon la carte de la partie",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "orange",
-			"libelle": "Bâtiments orange",
-			"aide": "Chapelle, abbaye, cloître ou temple : total de points selon la carte de la partie",
+			"label": "Bâtiments orange",
+			"help": "Chapelle, abbaye, cloître ou temple : total de points selon la carte de la partie",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 199
 		},
 		{
 			"id": "vert",
-			"libelle": "Bâtiments verts",
-			"aide": "Taverne, auberge, salle de banquet ou hospice : total de points selon la carte, parfois négatif",
+			"label": "Bâtiments verts",
+			"help": "Taverne, auberge, salle de banquet ou hospice : total de points selon la carte, parfois négatif",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": -20,
 			"max": 99
 		},
 		{
 			"id": "jaune",
-			"libelle": "Bâtiments jaunes",
-			"aide": "Boulangerie, marché, tailleur ou théâtre : total de points selon la carte de la partie",
+			"label": "Bâtiments jaunes",
+			"help": "Boulangerie, marché, tailleur ou théâtre : total de points selon la carte de la partie",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "noir",
-			"libelle": "Bâtiments noirs",
-			"aide": "Entrepôt, usine, banque ou comptoir : total de points selon la carte. Un entrepôt perd 1 point par ressource stockée",
+			"label": "Bâtiments noirs",
+			"help": "Entrepôt, usine, banque ou comptoir : total de points selon la carte. Un entrepôt perd 1 point par ressource stockée",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": -48,
 			"max": 99
 		},
 		{
 			"id": "monument",
-			"libelle": "Monument",
-			"aide": "Points de votre monument. 0 si vous n'en avez pas construit ou si vous jouez sans",
+			"label": "Monument",
+			"help": "Points de votre monument. 0 si vous n'en avez pas construit ou si vous jouez sans",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "vides",
-			"libelle": "Cases vides",
-			"unite": "une case vide",
-			"aide": "Cases sans bâtiment, une fois les cubes retirés. 1 point de moins chacune",
+			"label": "Cases vides",
+			"unit": "une case vide",
+			"help": "Cases sans bâtiment, une fois les cubes retirés. 1 point de moins chacune",
 			"section": "Pénalités",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "tours-batisseur",
-			"libelle": "Tours comme maître bâtisseur",
-			"unite": "un tour de maître bâtisseur",
-			"aide": "Seulement en cas d'égalité, pour toutes les personnes concernées : le moins de tours l'emporte",
+			"label": "Tours comme maître bâtisseur",
+			"unit": "un tour de maître bâtisseur",
+			"help": "Seulement en cas d'égalité, pour toutes les personnes concernées : le moins de tours l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "chaumieres-total",
-			"libelle": "Chaumières construites",
-			"unite": "une chaumière",
-			"aide": "Seulement si l'égalité persiste : nourries ou non, le plus grand nombre l'emporte",
+			"label": "Chaumières construites",
+			"unit": "une chaumière",
+			"help": "Seulement si l'égalité persiste : nourries ou non, le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-chaumieres",
-			"libelle": "Points des chaumières",
-			"valeur": {
-				"produit": [
+			"label": "Points des chaumières",
+			"value": {
+				"product": [
 					3,
 					"chaumieres-nourries"
 				]
@@ -148,14 +148,14 @@
 		},
 		{
 			"id": "points-vides",
-			"libelle": "Pénalité des cases vides",
-			"valeur": {
-				"oppose": "vides"
+			"label": "Pénalité des cases vides",
+			"value": {
+				"negate": "vides"
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-chaumieres",
 			"gris",
 			"orange",
@@ -167,12 +167,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret anglais Tiny Towns, Alderac Entertainment Group, 2019",
+		"title": "Livret anglais Tiny Towns, Alderac Entertainment Group, 2019",
 		"url": "https://cdn.1j1ju.com/medias/88/ec/c7-tiny-towns-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret lu en anglais, aucun livret français trouvé : les noms français des bâtiments sont des traductions libres. Le barème de chaque bâtiment et de chaque monument est sur sa carte. Les maximums des cases sont des garde-fous larges."
+		"checkedOn": "2026-12-27",
+		"note": "Livret lu en anglais, aucun livret français trouvé : les noms français des bâtiments sont des traductions libres. Le barème de chaque bâtiment et de chaque monument est sur sa carte. Les maximums des cases sont des garde-fous larges."
 	},
-	"remarques": [
+	"notes": [
 		"Chaque partie utilise une seule carte par couleur : additionnez les points de tous vos bâtiments de cette couleur et inscrivez le total.",
 		"Les bâtiments rouges (ferme, grenier, serre, verger) nourrissent les chaumières et ne rapportent pas de points.",
 		"Un monument qui annule la pénalité des cases vides : comptez quand même ces cases, puis ajoutez le même nombre de points à la ligne Monument.",

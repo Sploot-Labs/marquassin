@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret pour A (David), adversaires B et C inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret pour A (David), adversaires B et C inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 4,
@@ -43,19 +43,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 125,
 			"B": 120,
 			"C": 89
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : deux Rois des pommes, pas de Reine, départage à la contrebande",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : deux Rois des pommes, pas de Reine, départage à la contrebande",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 5,
@@ -96,19 +96,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 31,
 			"B": 31,
 			"C": 8
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois Rois des pommes, départage aux cartes légales",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois Rois des pommes, départage aux cartes légales",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 3,
@@ -162,13 +162,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38,
 			"C": 16,
 			"D": 10
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

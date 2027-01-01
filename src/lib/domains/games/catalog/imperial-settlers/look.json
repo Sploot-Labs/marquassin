@@ -1,29 +1,29 @@
 {
-	"titre": "Quel empire a le mieux grandi ?",
-	"champs": {
+	"title": "Quel empire a le mieux grandi ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"communs": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"faction": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"bonus": {
-			"icone": "temple",
-			"teinte": "violet"
+			"icon": "temple",
+			"tint": "purple"
 		},
 		"marchandises": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"main": {
-			"icone": "main",
-			"teinte": "bleu"
+			"icon": "hand",
+			"tint": "blue"
 		}
 	}
 }

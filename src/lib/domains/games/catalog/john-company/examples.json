@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : la Compagnie survit, une part vaut 1",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : la Compagnie survit, une part vaut 1",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 9,
@@ -30,19 +30,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 19,
 			"B": 15,
 			"C": 14
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : faillite, une part coûte 2 points et les ateliers rapportent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : faillite, une part coûte 2 points et les ateliers rapportent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 8,
@@ -68,19 +68,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 9,
 			"C": -6
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité aux points et aux fenêtres, départagée par l'ordre du Premier ministre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité aux points et aux fenêtres, départagée par l'ordre du Premier ministre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -107,19 +107,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12,
 			"C": 12
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : Compagnie dérégulée, firmes et part à 3",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Compagnie dérégulée, firmes et part à 3",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 6,
@@ -138,11 +138,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

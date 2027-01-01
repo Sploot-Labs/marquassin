@@ -1,45 +1,45 @@
 {
-	"titre": "Quelle cité émerveille le monde ?",
-	"champs": {
+	"title": "Quelle cité émerveille le monde ?",
+	"fields": {
 		"population": {
-			"icone": "joueurs",
-			"teinte": "gris"
+			"icon": "players",
+			"tint": "gray"
 		},
 		"nourriture": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"poterie": {
-			"icone": "vase",
-			"teinte": "rouge"
+			"icon": "vase",
+			"tint": "red"
 		},
 		"engrenages": {
-			"icone": "roue",
-			"teinte": "bleu"
+			"icon": "wheel",
+			"tint": "blue"
 		},
 		"monuments": {
-			"icone": "temple",
-			"teinte": "jaune"
+			"icon": "temple",
+			"tint": "yellow"
 		},
 		"naturelles": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"quartiers": {
-			"icone": "immeuble",
-			"teinte": "turquoise"
+			"icon": "building",
+			"tint": "turquoise"
 		},
 		"emprunt": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"objectifs": {
-			"icone": "carte",
-			"teinte": "violet"
+			"icon": "card",
+			"tint": "purple"
 		},
 		"nombre-monuments": {
-			"icone": "colonne",
-			"teinte": "brun"
+			"icon": "column",
+			"tint": "brown"
 		}
 	}
 }

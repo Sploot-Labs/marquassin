@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 11 (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 11 (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"soleils": 11,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 55,
 			"B": 48
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : deux premiers ex aequo aux astéroïdes, égalité au total départagée aux symboles fusée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : deux premiers ex aequo aux astéroïdes, égalité au total départagée aux symboles fusée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"soleils": 10,
@@ -72,19 +72,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50,
 			"C": 45
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois deuxièmes ex aequo et personne sans astéroïde",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois deuxièmes ex aequo et personne sans astéroïde",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"soleils": 0,
@@ -136,21 +136,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 2.67,
 			"C": 2.67,
 			"D": 2.67,
 			"E": 18
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre rangs distincts, puis victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre rangs distincts, puis victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"soleils": 0,
@@ -196,13 +196,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 21,
 			"B": 21,
 			"C": 14,
 			"D": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

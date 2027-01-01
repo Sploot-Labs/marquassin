@@ -5,7 +5,7 @@
 		lines,
 		caption,
 		appearances
-	}: { lines: PlayerStats[]; caption: string; appearances?: Map<string, { couleur: string; symbole: string }> } = $props();
+	}: { lines: PlayerStats[]; caption: string; appearances?: Map<string, { color: string; symbol: string }> } = $props();
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -17,10 +17,10 @@
 			{#each lines as l (l.id)}
 				{const a = $derived(appearances?.get(l.id))}
 				<tr>
-					<th scope="row"><span class="who">{#if a}<Token {...a} />{/if}<span>{l.nom}</span></span></th>
-					<td class="digits strong">{#if l.place === null}<span class="sr">sans objet</span>{:else}{l.place}{#if l.classees < MIN_MATCHES}<small>provisoire</small>{/if}{/if}</td>
-					<td class="digits">{l.victoires}</td>
-					<td class="digits">{l.parties}</td>
+					<th scope="row"><span class="who">{#if a}<Token {...a} />{/if}<span>{l.name}</span></span></th>
+					<td class="digits strong">{#if l.place === null}<span class="sr">sans objet</span>{:else}{l.place}{#if l.ranked < MIN_MATCHES}<small>provisoire</small>{/if}{/if}</td>
+					<td class="digits">{l.victories}</td>
+					<td class="digits">{l.matches}</td>
 				</tr>
 			{/each}
 		</tbody>

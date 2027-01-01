@@ -1,37 +1,37 @@
 {
-	"titre": "Quel héros entre dans la légende ?",
-	"champs": {
+	"title": "Quel héros entre dans la légende ?",
+	"fields": {
 		"objectifs": {
-			"icone": "de6",
-			"teinte": "orange"
+			"icon": "die6",
+			"tint": "orange"
 		},
 		"des-classe": {
-			"icone": "de3",
-			"teinte": "rouge"
+			"icon": "die3",
+			"tint": "red"
 		},
 		"alignement": {
-			"icone": "boussole",
-			"teinte": "turquoise"
+			"icon": "compass",
+			"tint": "turquoise"
 		},
 		"antecedents": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"armure": {
-			"icone": "bouclier",
-			"teinte": "gris"
+			"icon": "shield",
+			"tint": "gray"
 		},
 		"ensembles": {
-			"icone": "medaille",
-			"teinte": "bleu"
+			"icon": "medal",
+			"tint": "blue"
 		},
 		"traits": {
-			"icone": "masque",
-			"teinte": "violet"
+			"icon": "mask",
+			"tint": "purple"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

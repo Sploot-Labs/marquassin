@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "destins",
   "version": 1,
-  "nom": "Destins, le jeu de la vie",
-  "symbole": "de",
-  "ambiance": "salon",
-  "motsCles": [
+  "name": "Destins, le jeu de la vie",
+  "symbol": "die",
+  "theme": "parlour",
+  "keywords": [
     "mb",
     "milton bradley",
     "hasbro",
@@ -14,57 +14,57 @@
     "roue",
     "retraite"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 8
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "fields": [
     {
       "id": "argent",
-      "type": "nombre",
-      "libelle": "Argent en main",
+      "type": "number",
+      "label": "Argent en main",
       "min": 0,
       "max": 10000000,
-      "aide": "Une fois les emprunts remboursés"
+      "help": "Une fois les emprunts remboursés"
     },
     {
       "id": "titres",
-      "type": "nombre",
-      "libelle": "Actions et assurance vie",
+      "type": "number",
+      "label": "Actions et assurance vie",
       "min": 0,
       "max": 1000000,
-      "facultatif": true,
+      "optional": true,
       "section": "Selon votre édition",
-      "aide": "Leur valeur, si votre règle leur en donne une"
+      "help": "Leur valeur, si votre règle leur en donne une"
     },
     {
       "id": "jetons",
-      "type": "nombre",
-      "libelle": "Jetons Destins",
+      "type": "number",
+      "label": "Jetons Destins",
       "min": 0,
       "max": 10000000,
-      "facultatif": true,
+      "optional": true,
       "section": "Selon votre édition",
-      "aide": "Somme des montants au dos des jetons"
+      "help": "Somme des montants au dos des jetons"
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "argent",
       "titres",
       "jetons"
     ]
   },
   "source": {
-    "titre": "The Game of Life, règle Milton Bradley de 1977",
+    "title": "The Game of Life, règle Milton Bradley de 1977",
     "url": "https://www.hasbro.com/common/instruct/Life(1977vers).PDF",
-    "consulteLe": "2026-12-25",
-    "remarque": "La notice française de l'ancienne édition n'a pas été trouvée. Décompte établi sur les règles américaines de 1977 et de 1991, publiées par Hasbro ; les jetons viennent de celle de 1991."
+    "checkedOn": "2026-12-25",
+    "note": "La notice française de l'ancienne édition n'a pas été trouvée. Décompte établi sur les règles américaines de 1977 et de 1991, publiées par Hasbro ; les jetons viennent de celle de 1991."
   },
-  "remarques": [
+  "notes": [
     "La plus grosse fortune gagne.",
     "Dans la règle de 1977, qui réussit le pari du magnat au jour du jugement gagne aussitôt, sans compter l'argent : la fiche ne gère pas ce cas.",
     "Le nombre de joueurs dépend de l'édition : 8 au plus en 1977, 6 en 1991.",

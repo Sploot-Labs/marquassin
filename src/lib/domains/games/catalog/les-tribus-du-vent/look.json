@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle tribu fait refleurir la terre ?",
-	"champs": {
+	"title": "Quelle tribu fait refleurir la terre ?",
+	"fields": {
 		"fin": {
-			"icone": "drapeaufin",
-			"teinte": "orange"
+			"icon": "finish-flag",
+			"tint": "orange"
 		},
 		"villages": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"temples": {
-			"icone": "temple",
-			"teinte": "violet"
+			"icon": "temple",
+			"tint": "purple"
 		},
 		"polluees": {
-			"icone": "goutte",
-			"teinte": "rouge"
+			"icon": "drop",
+			"tint": "red"
 		},
 		"tuiles": {
-			"icone": "arbre",
-			"teinte": "brun"
+			"icon": "tree",
+			"tint": "brown"
 		},
 		"cartes": {
-			"icone": "carte",
-			"teinte": "jaune"
+			"icon": "card",
+			"tint": "yellow"
 		},
 		"eau": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		}
 	}
 }

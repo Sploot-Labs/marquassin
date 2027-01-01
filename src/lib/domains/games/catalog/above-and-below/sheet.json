@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "above-and-below",
 	"version": 1,
-	"nom": "Above and Below : les royaumes du dessous",
-	"motsCles": [
+	"name": "Above and Below : les royaumes du dessous",
+	"keywords": [
 		"above and below",
 		"ryan laukat",
 		"red raven",
@@ -14,145 +14,145 @@
 		"exploration",
 		"villageois"
 	],
-	"symbole": "maison",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "house",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pièces restantes",
-			"valeur": "argent",
-			"sens": "plus-haut"
+			"label": "Pièces restantes",
+			"value": "argent",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Villageois",
-			"valeur": "villageois",
-			"sens": "plus-haut"
+			"label": "Villageois",
+			"value": "villageois",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Bâtiments",
-			"valeur": "batiments",
-			"sens": "plus-haut"
+			"label": "Bâtiments",
+			"value": "batiments",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "m1",
-			"libelle": "Marchandises à 1 point",
-			"unite": "une marchandise à 1 point",
-			"aide": "Ronds 1 et 2 de la piste, en partant de la gauche",
+			"label": "Marchandises à 1 point",
+			"unit": "une marchandise à 1 point",
+			"help": "Ronds 1 et 2 de la piste, en partant de la gauche",
 			"section": "Piste de progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "m2",
-			"libelle": "Marchandises à 2 points",
-			"unite": "une marchandise à 2 points",
-			"aide": "Rond 3 de la piste, en partant de la gauche",
+			"label": "Marchandises à 2 points",
+			"unit": "une marchandise à 2 points",
+			"help": "Rond 3 de la piste, en partant de la gauche",
 			"section": "Piste de progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "m3",
-			"libelle": "Marchandises à 3 points",
-			"unite": "une marchandise à 3 points",
-			"aide": "Rond 4 de la piste, en partant de la gauche",
+			"label": "Marchandises à 3 points",
+			"unit": "une marchandise à 3 points",
+			"help": "Rond 4 de la piste, en partant de la gauche",
 			"section": "Piste de progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "m4",
-			"libelle": "Marchandises à 4 points",
-			"unite": "une marchandise à 4 points",
-			"aide": "Ronds 5 et 6 de la piste, en partant de la gauche",
+			"label": "Marchandises à 4 points",
+			"unit": "une marchandise à 4 points",
+			"help": "Ronds 5 et 6 de la piste, en partant de la gauche",
 			"section": "Piste de progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "m5",
-			"libelle": "Marchandises à 5 points",
-			"unite": "une marchandise à 5 points",
-			"aide": "Rond 7 de la piste, en partant de la gauche",
+			"label": "Marchandises à 5 points",
+			"unit": "une marchandise à 5 points",
+			"help": "Rond 7 de la piste, en partant de la gauche",
 			"section": "Piste de progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "m6",
-			"libelle": "Marchandises à 6 points",
-			"unite": "une marchandise à 6 points",
-			"aide": "Rond 8 de la piste, en partant de la gauche",
+			"label": "Marchandises à 6 points",
+			"unit": "une marchandise à 6 points",
+			"help": "Rond 8 de la piste, en partant de la gauche",
 			"section": "Piste de progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments",
-			"unite": "un bâtiment",
-			"aide": "1 point chacun : maisons, y compris celle de départ, et postes avancés. Pas les grottes",
+			"label": "Bâtiments",
+			"unit": "un bâtiment",
+			"help": "1 point chacun : maisons, y compris celle de départ, et postes avancés. Pas les grottes",
 			"section": "Village",
-			"type": "compteur",
+			"type": "counter",
 			"min": 1,
 			"max": 60
 		},
 		{
 			"id": "cartes",
-			"libelle": "Bonus des cartes",
-			"aide": "Points Village imprimés sur vos cartes, y compris ceux qui dépendent de vos objets",
+			"label": "Bonus des cartes",
+			"help": "Points Village imprimés sur vos cartes, y compris ceux qui dépendent de vos objets",
 			"section": "Village",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "place",
-			"libelle": "Place à la réputation",
-			"aide": "À égalité, choisissez la même place. L'application partage le bonus",
+			"label": "Place à la réputation",
+			"help": "À égalité, choisissez la même place. L'application partage le bonus",
 			"section": "Réputation",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		},
 		{
 			"id": "case-reputation",
-			"libelle": "Points de votre case",
-			"unite": "un point de case",
-			"aide": "Nombre imprimé à côté de votre cube, 0 sans nombre",
+			"label": "Points de votre case",
+			"unit": "un point de case",
+			"help": "Nombre imprimé à côté de votre cube, 0 sans nombre",
 			"section": "Réputation",
-			"type": "compteur",
-			"valeurs": [
+			"type": "counter",
+			"values": [
 				-2,
 				-1,
 				0,
@@ -166,252 +166,252 @@
 		},
 		{
 			"id": "argent",
-			"libelle": "Pièces restantes",
-			"aide": "Ne rapportent aucun point",
+			"label": "Pièces restantes",
+			"help": "Ne rapportent aucun point",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 146
 		},
 		{
 			"id": "villageois",
-			"libelle": "Villageois",
-			"unite": "un villageois",
-			"aide": "Ne rapportent aucun point ici",
+			"label": "Villageois",
+			"unit": "un villageois",
+			"help": "Ne rapportent aucun point ici",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 27
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-place-1",
-			"libelle": "Place 1",
-			"valeur": {
-				"si": {
+			"label": "Place 1",
+			"value": {
+				"if": {
 					"compare": [
 						"place",
 						"=",
 						1
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-place-2",
-			"libelle": "Place 2",
-			"valeur": {
-				"si": {
+			"label": "Place 2",
+			"value": {
+				"if": {
 					"compare": [
 						"place",
 						"=",
 						2
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-place-3",
-			"libelle": "Place 3",
-			"valeur": {
-				"si": {
+			"label": "Place 3",
+			"value": {
+				"if": {
 					"compare": [
 						"place",
 						"=",
 						3
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-place-4",
-			"libelle": "Place 4",
-			"valeur": {
-				"si": {
+			"label": "Place 4",
+			"value": {
+				"if": {
 					"compare": [
 						"place",
 						"=",
 						4
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-autres-1",
-			"libelle": "Autres personnes à la place 1",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": "interne-place-1"
+			"label": "Autres personnes à la place 1",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": "interne-place-1"
 				}
 			}
 		},
 		{
 			"id": "interne-autres-2",
-			"libelle": "Autres personnes à la place 2",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": "interne-place-2"
+			"label": "Autres personnes à la place 2",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": "interne-place-2"
 				}
 			}
 		},
 		{
 			"id": "interne-autres-3",
-			"libelle": "Autres personnes à la place 3",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": "interne-place-3"
+			"label": "Autres personnes à la place 3",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": "interne-place-3"
 				}
 			}
 		},
 		{
 			"id": "interne-autres-4",
-			"libelle": "Autres personnes à la place 4",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": "interne-place-4"
+			"label": "Autres personnes à la place 4",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": "interne-place-4"
 				}
 			}
 		},
 		{
 			"id": "interne-devant",
-			"libelle": "Personnes devant",
-			"valeur": {
-				"somme": [
+			"label": "Personnes devant",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"place",
 								">",
 								1
 							]
 						},
-						"alors": "interne-autres-1",
-						"sinon": 0
+						"then": "interne-autres-1",
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"place",
 								">",
 								2
 							]
 						},
-						"alors": "interne-autres-2",
-						"sinon": 0
+						"then": "interne-autres-2",
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"place",
 								">",
 								3
 							]
 						},
-						"alors": "interne-autres-3",
-						"sinon": 0
+						"then": "interne-autres-3",
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "interne-ex-aequo",
-			"libelle": "Autres personnes à la même place",
-			"valeur": {
-				"somme": [
+			"label": "Autres personnes à la même place",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"place",
 								"=",
 								1
 							]
 						},
-						"alors": "interne-autres-1",
-						"sinon": 0
+						"then": "interne-autres-1",
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"place",
 								"=",
 								2
 							]
 						},
-						"alors": "interne-autres-2",
-						"sinon": 0
+						"then": "interne-autres-2",
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"place",
 								"=",
 								3
 							]
 						},
-						"alors": "interne-autres-3",
-						"sinon": 0
+						"then": "interne-autres-3",
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"place",
 								"=",
 								4
 							]
 						},
-						"alors": "interne-autres-4",
-						"sinon": 0
+						"then": "interne-autres-4",
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-marchandises",
-			"libelle": "Points des marchandises",
-			"valeur": {
-				"somme": [
+			"label": "Points des marchandises",
+			"value": {
+				"sum": [
 					"m1",
 					{
-						"produit": [
+						"product": [
 							2,
 							"m2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"m3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"m4"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							5,
 							"m5"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							6,
 							"m6"
 						]
@@ -421,44 +421,44 @@
 		},
 		{
 			"id": "bonus-reputation",
-			"libelle": "Bonus de réputation",
-			"valeur": {
-				"si": {
+			"label": "Bonus de réputation",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						2
 					]
 				},
-				"alors": {
-					"si": {
+				"then": {
+					"if": {
 						"compare": [
 							"interne-devant",
 							">",
 							0
 						]
 					},
-					"alors": 0,
-					"sinon": {
-						"si": {
+					"then": 0,
+					"else": {
+						"if": {
 							"compare": [
 								"interne-ex-aequo",
 								">",
 								0
 							]
 						},
-						"alors": 2,
-						"sinon": 3
+						"then": 2,
+						"else": 3
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": {
-							"somme": [
+						"value": {
+							"sum": [
 								{
-									"produit": [
+									"product": [
 										4,
 										"interne-devant"
 									]
@@ -490,7 +490,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-marchandises",
 			"batiments",
 			"cartes",
@@ -499,12 +499,12 @@
 		]
 	},
 	"source": {
-		"titre": "Above and Below, règle française, « Fin de la partie », page 13",
+		"title": "Above and Below, règle française, « Fin de la partie », page 13",
 		"url": "https://cdn.1j1ju.com/medias/51/9b/b8-above-and-below-les-royaumes-du-dessous-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne chiffre aucun décompte complet : les exemples sont inventés, le premier reprend deux exemples partiels du livret. Les points de la piste de progression et des cases de réputation sont lus sur les images du livret. Le maximum des cartes ne vient pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne chiffre aucun décompte complet : les exemples sont inventés, le premier reprend deux exemples partiels du livret. Les points de la piste de progression et des cases de réputation sont lus sur les images du livret. Le maximum des cartes ne vient pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Le décompte a lieu une seule fois, après 7 manches.",
 		"Réputation : 5 points pour la première place, 3 pour la deuxième, 2 pour la troisième. À deux, 3 points pour la première place seulement.",
 		"À égalité de réputation, les bonus des places occupées sont additionnés puis partagés, en arrondissant vers le haut.",

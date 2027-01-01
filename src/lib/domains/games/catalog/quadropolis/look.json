@@ -1,61 +1,61 @@
 {
-	"titre": "Qui a bâti la plus belle métropole ?",
-	"champs": {
+	"title": "Qui a bâti la plus belle métropole ?",
+	"fields": {
 		"habitations": {
-			"icone": "maison",
-			"teinte": "jaune"
+			"icon": "house",
+			"tint": "yellow"
 		},
 		"commerces": {
-			"icone": "piece",
-			"teinte": "violet"
+			"icon": "coin",
+			"tint": "purple"
 		},
 		"parcs": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"usines": {
-			"icone": "usine",
-			"teinte": "rouge"
+			"icon": "factory",
+			"tint": "red"
 		},
 		"quartiers": {
-			"icone": "colonne",
-			"teinte": "turquoise"
+			"icon": "column",
+			"tint": "turquoise"
 		},
 		"imprimes": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"bureaux": {
-			"icone": "immeuble",
-			"teinte": "gris"
+			"icon": "building",
+			"tint": "gray"
 		},
 		"monuments": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"ligne-ports": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"colonne-ports": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"habitants-perdus": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		},
 		"barils-perdus": {
-			"icone": "tonneau",
-			"teinte": "rouge"
+			"icon": "barrel",
+			"tint": "red"
 		},
 		"habitants-places": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		},
 		"cases-vides": {
-			"icone": "carre",
-			"teinte": "gris"
+			"icon": "square",
+			"tint": "gray"
 		}
 	}
 }

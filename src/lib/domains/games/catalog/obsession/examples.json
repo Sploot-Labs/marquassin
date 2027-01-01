@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "valeurs du livret par catégorie chez A ; mode standard, domestiques, total et adversaire inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "valeurs du livret par catégorie chez A ; mode standard, domestiques, total et adversaire inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ameliorations": 24,
@@ -27,18 +27,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 115,
 			"B": 71
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, la carte Fairchild passe avant la réputation",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, la carte Fairchild passe avant la réputation",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ameliorations": 20,
@@ -63,18 +63,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans carte Fairchild, départagée au niveau de réputation",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans carte Fairchild, départagée au niveau de réputation",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ameliorations": 20,
@@ -98,18 +98,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même niveau, départagé à la position du marqueur",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même niveau, départagé à la position du marqueur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ameliorations": 20,
@@ -135,18 +135,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : mode long, invités aux points négatifs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : mode long, invités aux points négatifs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ameliorations": 30,
@@ -170,11 +170,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 79,
 			"B": 81
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

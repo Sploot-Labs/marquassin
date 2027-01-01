@@ -1,25 +1,25 @@
 {
-	"titre": "Quel savoir survivra au temps ?",
-	"champs": {
+	"title": "Quel savoir survivra au temps ?",
+	"fields": {
 		"monuments": {
-			"icone": "pyramide",
-			"teinte": "vert"
+			"icon": "pyramid",
+			"tint": "green"
 		},
 		"effets": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"connaissances": {
-			"icone": "livreouvert",
-			"teinte": "turquoise"
+			"icon": "open-book",
+			"tint": "turquoise"
 		},
 		"frise": {
-			"icone": "temple",
-			"teinte": "orange"
+			"icon": "temple",
+			"tint": "orange"
 		},
 		"savoir-perdu": {
-			"icone": "tablette",
-			"teinte": "gris"
+			"icon": "tablet",
+			"tint": "gray"
 		}
 	}
 }

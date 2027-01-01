@@ -38,7 +38,7 @@
 	let errorZone = $state<HTMLElement>();
 	let adder = $state<AddPlayer>();
 	let race = $state<RaceLauncher>();
-	const byName = (a: Player, b: Player) => a.nom.localeCompare(b.nom, 'fr');
+	const byName = (a: Player, b: Player) => a.name.localeCompare(b.name, 'fr');
 
 	/** The button can be touched before loading ends: it waits for it. */
 	let loading: Promise<Sheet | null> | undefined;
@@ -49,7 +49,7 @@
 			sheet = await loading;
 			notFound = !sheet;
 			const store = await app.store();
-			const [loadedPlayers, playedMatches] = await Promise.all([store.list('joueur'), listMatches()]);
+			const [loadedPlayers, playedMatches] = await Promise.all([store.list('player'), listMatches()]);
 			matches = playedMatches;
 			/* A player may have been added while reading: they stay chosen. */
 			players = [...loadedPlayers, ...players.filter((j) => !loadedPlayers.some((x) => x.id === j.id))].sort(byName);
@@ -57,7 +57,7 @@
 			const requestedIds = page.url.searchParams.get('joueurs')?.split(',') ?? [];
 			const cardOf = (x: string) => app.links?.alias[x] ?? x;
 			chosen = [...new Set(requestedIds.map(cardOf))].filter((x) => players.some((j) => j.id === x) && !chosen.includes(x)).concat(chosen);
-			dismissed = (await store.getSetting<string[]>('distincts')) ?? [];
+			dismissed = (await store.getSetting<string[]>('distinct')) ?? [];
 		} catch (e) {
 			console.error(e);
 			notFound = !sheet;
@@ -70,22 +70,22 @@
 	let chosenShare = $state<string | null>(null);
 	const usualShare = $derived.by(() => {
 		const p = app.defaultShare;
-		if (p.type === 'groupe' && app.group(p.id)) return p.id;
-		return p.type !== 'appareil' && app.account ? 'compte' : 'appareil';
+		if (p.type === 'group' && app.group(p.id)) return p.id;
+		return p.type !== 'device' && app.account ? 'account' : 'device';
 	});
 	const shareWith = $derived(chosenShare ?? usualShare);
 	const share = $derived<Share>(
-		shareWith === 'appareil'
-			? { type: 'appareil' }
-			: shareWith === 'compte'
-				? { type: 'compte', id: app.account?.id ?? '' }
-				: { type: 'groupe', id: shareWith }
+		shareWith === 'device'
+			? { type: 'device' }
+			: shareWith === 'account'
+				? { type: 'account', id: app.account?.id ?? '' }
+				: { type: 'group', id: shareWith }
 	);
 
 	/* All players, one card per person. In a group, its own first; the others join it by playing. */
 	const inGroup = (j: Player) =>
-		share.type === 'groupe' &&
-		players.some((x) => x.partage.type === 'groupe' && x.partage.id === share.id && (app.links?.alias[x.id] ?? x.id) === j.id);
+		share.type === 'group' &&
+		players.some((x) => x.share.type === 'group' && x.share.id === share.id && (app.links?.alias[x.id] ?? x.id) === j.id);
 	const offered = $derived(visibleCards(players).sort((a, b) => Number(inGroup(b)) - Number(inGroup(a))));
 	let dismissed = $state.raw<string[]>([]);
 	const duplicate = $derived(app.links ? findDuplicate(offered, dismissed) : null);
@@ -94,7 +94,7 @@
 	);
 	/** Offered while nobody is chosen. */
 	const lastPlayers = $derived(
-		sheet && !selection.length ? lastTable(matches, offered.map((j) => j.id), sheet.joueurs) : []
+		sheet && !selection.length ? lastTable(matches, offered.map((j) => j.id), sheet.players) : []
 	);
 
 	function choose(ids: string[]) {
@@ -112,7 +112,7 @@
 	}
 	/** The winner goes first. In teams, everyone is first fixed in their own. */
 	function keepWinner(winner: number) {
-		if (sheet?.mode === 'equipes') teams.choices = Object.fromEntries(selection.map((j, i) => [j.id, teamOf(teams, j.id, i)]));
+		if (sheet?.mode === 'teams') teams.choices = Object.fromEntries(selection.map((j, i) => [j.id, teamOf(teams, j.id, i)]));
 		chosen = startWith(selection.map((j) => j.id), winner);
 	}
 
@@ -139,7 +139,7 @@
 	}
 </script>
 
-<svelte:head><title>{sheet ? `Joueurs pour ${sheet.nom}` : 'Nouvelle partie'}, Marquassin</title></svelte:head>
+<svelte:head><title>{sheet ? `Joueurs pour ${sheet.name}` : 'Nouvelle partie'}, Marquassin</title></svelte:head>
 
 {#if notFound}
 	<div class="stack">
@@ -157,9 +157,9 @@
 			<div class="field inside sharing">
 				<label for="partage">Enregistrer la partie dans</label>
 				<select id="partage" bind:value={() => shareWith, (v) => (chosenShare = v)}>
-					<option value="appareil">{shareName({ type: 'appareil' })}</option>
-					<option value="compte">{shareName({ type: 'compte', id: '' })}</option>
-					{#each app.groups as g (g.id)}<option value={g.id}>Groupe {g.nom}</option>{/each}
+					<option value="device">{shareName({ type: 'device' })}</option>
+					<option value="account">{shareName({ type: 'account', id: '' })}</option>
+					{#each app.groups as g (g.id)}<option value={g.id}>Groupe {g.name}</option>{/each}
 				</select>
 			</div>
 		{/if}
@@ -167,15 +167,15 @@
 		<div class="stack table">
 		<PlayerPicker {offered} {chosen} {lastPlayers} onChoose={choose} />
 		{#if selection.length > 1 && sheet}
-			<button class="btn first" type="button" onclick={() => void race?.start()}><Icon name="patte" />Qui commence ?</button>
+			<button class="btn first" type="button" onclick={() => void race?.start()}><Icon name="paw" />Qui commence ?</button>
 		{/if}
-		{#if duplicate}<p>{duplicate[0].nom} a deux cartes. <a href={resolve('/joueurs')}>Les réunir</a></p>{/if}
+		{#if duplicate}<p>{duplicate[0].name} a deux cartes. <a href={resolve('/joueurs')}>Les réunir</a></p>{/if}
 
 		<AddPlayer
 			bind:this={adder}
 			known={offered}
 			beside={selection.length ? selection : offered}
-			share={share.type === 'appareil' && app.account ? { type: 'compte', id: app.account.id } : share}
+			share={share.type === 'device' && app.account ? { type: 'account', id: app.account.id } : share}
 			onAdd={addPlayer}
 		/>
 		</div>

@@ -1,49 +1,49 @@
 {
-	"titre": "Qui prend la tête de la compagnie ?",
-	"champs": {
+	"title": "Qui prend la tête de la compagnie ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"possessions": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"reputation": {
-			"icone": "etoile",
-			"teinte": "vert"
+			"icon": "star",
+			"tint": "green"
 		},
 		"cubes": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		},
 		"ailes": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"segments": {
-			"icone": "immeuble",
-			"teinte": "bleu"
+			"icon": "building",
+			"tint": "blue"
 		},
 		"cockpits": {
-			"icone": "longuevue",
-			"teinte": "violet"
+			"icon": "spyglass",
+			"tint": "purple"
 		},
 		"non-lances": {
-			"icone": "x",
-			"teinte": "rouge"
+			"icon": "x",
+			"tint": "red"
 		},
 		"developpements": {
-			"icone": "roue",
-			"teinte": "brun"
+			"icon": "wheel",
+			"tint": "brown"
 		},
 		"cubes-total": {
-			"icone": "cube",
-			"teinte": "turquoise"
+			"icon": "cube",
+			"tint": "turquoise"
 		},
 		"ordre": {
-			"icone": "historique",
-			"teinte": "rose"
+			"icon": "history",
+			"tint": "pink"
 		}
 	}
 }

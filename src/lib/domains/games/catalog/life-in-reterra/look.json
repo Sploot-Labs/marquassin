@@ -1,33 +1,33 @@
 {
-	"titre": "Qui rebâtit la plus belle communauté ?",
-	"champs": {
+	"title": "Qui rebâtit la plus belle communauté ?",
+	"fields": {
 		"segments": {
-			"icone": "zone",
-			"teinte": "vert"
+			"icon": "zone",
+			"tint": "green"
 		},
 		"energie": {
-			"icone": "eclair",
-			"teinte": "turquoise"
+			"icon": "bolt",
+			"tint": "turquoise"
 		},
 		"reliques": {
-			"icone": "boussole",
-			"teinte": "violet"
+			"icon": "compass",
+			"tint": "purple"
 		},
 		"habitants": {
-			"icone": "joueurs",
-			"teinte": "brun"
+			"icon": "players",
+			"tint": "brown"
 		},
 		"batiments": {
-			"icone": "immeuble",
-			"teinte": "orange"
+			"icon": "building",
+			"tint": "orange"
 		},
 		"bric": {
-			"icone": "pot",
-			"teinte": "rose"
+			"icon": "pot",
+			"tint": "pink"
 		},
 		"nb-batiments": {
-			"icone": "maison",
-			"teinte": "gris"
+			"icon": "house",
+			"tint": "gray"
 		}
 	}
 }

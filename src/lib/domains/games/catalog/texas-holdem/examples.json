@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple construit, trois personnes, une reprise de jetons",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple construit, trois personnes, une reprise de jetons",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "recus": 1000,
@@ -22,19 +22,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 1350,
       "B": -1350,
       "C": 0
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   },
   {
-    "nom": "exemple construit, une personne à zéro jeton et deux à égalité",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple construit, une personne à zéro jeton et deux à égalité",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "recus": 500,
@@ -54,12 +54,12 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 250,
       "B": 250,
       "C": -500
     },
-    "gagnants": [
+    "winners": [
       "A",
       "B"
     ]

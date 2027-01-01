@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "l-imposteur",
   "version": 1,
-  "nom": "L'Imposteur",
-  "symbole": "loupe",
-  "ambiance": "metropole",
-  "motsCles": [
+  "name": "L'Imposteur",
+  "symbol": "magnifier",
+  "theme": "metropolis",
+  "keywords": [
     "cartes",
     "bluff",
     "mot secret",
@@ -15,68 +15,68 @@
     "oh happy games",
     "gigamic"
   ],
-  "joueurs": {
+  "players": {
     "min": 4,
     "max": 6
   },
-  "mode": "individuel",
-  "manches": null,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "winner": "highest",
+  "fields": [
     {
       "id": "cache",
-      "type": "case",
-      "libelle": "Imposteur, a évité le vote",
+      "type": "check",
+      "label": "Imposteur, a évité le vote",
       "points": 3,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "3 points"
+      "optional": true,
+      "help": "3 points"
     },
     {
       "id": "devine",
-      "type": "case",
-      "libelle": "Imposteur, a deviné le mot",
+      "type": "check",
+      "label": "Imposteur, a deviné le mot",
       "points": 2,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "2 points, après avoir été démasqué"
+      "optional": true,
+      "help": "2 points, après avoir été démasqué"
     },
     {
       "id": "battu",
-      "type": "case",
-      "libelle": "Imposteur, a perdu",
+      "type": "check",
+      "label": "Imposteur, a perdu",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Démasqué sans trouver le mot : les autres marquent 1 point, compté pour vous"
+      "optional": true,
+      "help": "Démasqué sans trouver le mot : les autres marquent 1 point, compté pour vous"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "innocents",
-      "libelle": "Imposteur battu",
-      "valeur": {
-        "autres": {
+      "label": "Imposteur battu",
+      "value": {
+        "others": {
           "operation": "max",
-          "valeur": "battu"
+          "value": "battu"
         }
       }
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "cache",
       "devine",
       "innocents"
     ]
   },
   "source": {
-    "titre": "Règles du jeu L'Imposteur, Oh Happy Games",
+    "title": "Règles du jeu L'Imposteur, Oh Happy Games",
     "url": "https://m.media-amazon.com/images/I/81-Ql0m+-FL.pdf",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret français, copie hébergée par Amazon. Gigamic le propose aussi sur sa fiche du jeu."
+    "checkedOn": "2026-12-26",
+    "note": "Livret français, copie hébergée par Amazon. Gigamic le propose aussi sur sa fiche du jeu."
   },
-  "remarques": [
+  "notes": [
     "Compter les points est facultatif. Le livret conseille 6, 12 ou 18 manches, à choisir avant de jouer.",
     "Cochez une seule case par manche, sur la ligne de l'Imposteur.",
     "En cas d'égalité, votez pour la meilleure imposture de la partie : la feuille laisse la victoire partagée.",

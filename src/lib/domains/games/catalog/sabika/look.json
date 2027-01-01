@@ -1,42 +1,42 @@
 {
-	"titre": "Qui embellit l'Alhambra ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Qui embellit l'Alhambra ?",
+	"columns": 2,
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"poemes": {
-			"icone": "plume",
-			"teinte": "violet"
+			"icon": "feather",
+			"tint": "purple"
 		},
 		"commerce": {
-			"icone": "main",
-			"teinte": "bleu"
+			"icon": "hand",
+			"tint": "blue"
 		},
 		"sceaux": {
-			"icone": "anneau",
-			"teinte": "rouge"
+			"icon": "ring",
+			"tint": "red"
 		},
 		"marchandises": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"marbres": {
-			"icone": "cube",
-			"teinte": "blanc"
+			"icon": "cube",
+			"tint": "white"
 		},
 		"ceramiques": {
-			"icone": "vase",
-			"teinte": "turquoise"
+			"icon": "vase",
+			"tint": "turquoise"
 		},
 		"dinars": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"constructions": {
-			"icone": "temple",
-			"teinte": "brun"
+			"icon": "temple",
+			"tint": "brown"
 		}
 	}
 }

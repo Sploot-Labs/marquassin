@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : tous les éléments, statue payée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : tous les éléments, statue payée",
+		"rounds": 1,
+		"entries": {
 			"Ana": {
 				"0": {
 					"artefacts": 2,
@@ -27,19 +27,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Ana": 10,
 			"Bob": 11,
 			"Cléo": 3
 		},
-		"gagnants": [
+		"winners": [
 			"Bob"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée par l'or qui compte double",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée par l'or qui compte double",
+		"rounds": 1,
+		"entries": {
 			"Ana": {
 				"0": {
 					"artefacts": 3,
@@ -59,18 +59,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Ana": 10,
 			"Bob": 10
 		},
-		"gagnants": [
+		"winners": [
 			"Bob"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"Ana": {
 				"0": {
 					"artefacts": 2,
@@ -90,11 +90,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Ana": 11,
 			"Bob": 11
 		},
-		"gagnants": [
+		"winners": [
 			"Ana",
 			"Bob"
 		]

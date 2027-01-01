@@ -1,41 +1,41 @@
 {
-	"titre": "Qui mènera les plus belles fouilles ?",
-	"champs": {
+	"title": "Qui mènera les plus belles fouilles ?",
+	"fields": {
 		"objets": {
-			"icone": "vase",
-			"teinte": "rouge"
+			"icon": "vase",
+			"tint": "red"
 		},
 		"petites": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"grandes": {
-			"icone": "temple",
-			"teinte": "brun"
+			"icon": "temple",
+			"tint": "brown"
 		},
 		"congres": {
-			"icone": "bulle",
-			"teinte": "turquoise"
+			"icon": "bubble",
+			"tint": "turquoise"
 		},
 		"grece": {
-			"icone": "livreouvert",
-			"teinte": "orange"
+			"icon": "open-book",
+			"tint": "orange"
 		},
 		"crete": {
-			"icone": "livreouvert",
-			"teinte": "violet"
+			"icon": "open-book",
+			"tint": "purple"
 		},
 		"egypte": {
-			"icone": "livreouvert",
-			"teinte": "jaune"
+			"icon": "open-book",
+			"tint": "yellow"
 		},
 		"palestine": {
-			"icone": "livreouvert",
-			"teinte": "vert"
+			"icon": "open-book",
+			"tint": "green"
 		},
 		"mesopotamie": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		}
 	}
 }

@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle expédition rentre couverte de gloire ?",
-	"champs": {
+	"title": "Quelle expédition rentre couverte de gloire ?",
+	"fields": {
 		"recherche": {
-			"icone": "loupe",
-			"teinte": "bleu"
+			"icon": "magnifier",
+			"tint": "blue"
 		},
 		"temple": {
-			"icone": "temple",
-			"teinte": "orange"
+			"icon": "temple",
+			"tint": "orange"
 		},
 		"idoles": {
-			"icone": "masque",
-			"teinte": "violet"
+			"icon": "mask",
+			"tint": "purple"
 		},
 		"gardiens": {
-			"icone": "patte",
-			"teinte": "vert"
+			"icon": "paw",
+			"tint": "green"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"peur": {
-			"icone": "crane",
-			"teinte": "noir"
+			"icon": "skull",
+			"tint": "black"
 		},
 		"tuiles-peur": {
-			"icone": "eclair",
-			"teinte": "rouge"
+			"icon": "bolt",
+			"tint": "red"
 		},
 		"arrivee": {
-			"icone": "drapeaufin",
-			"teinte": "jaune"
+			"icon": "finish-flag",
+			"tint": "yellow"
 		}
 	}
 }

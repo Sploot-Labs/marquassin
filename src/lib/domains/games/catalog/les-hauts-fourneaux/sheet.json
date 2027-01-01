@@ -1,17 +1,17 @@
 {
-  "format": 1, "id": "les-hauts-fourneaux", "version": 1, "nom": "Les Hauts Fourneaux", "symbole": "piece", "ambiance": "rails",
-  "motsCles": ["furnace", "enchères", "industrie", "la boîte de jeu", "hobby world", "ivan lashin"],
-  "joueurs": { "min": 2, "max": 4 }, "mode": "individuel", "manches": 1, "gagnant": "plus-haut",
-  "departage": [
-    { "libelle": "Cartes", "valeur": "cartes", "sens": "plus-haut" },
-    { "libelle": "Ressources", "valeur": "ressources", "sens": "plus-haut" }
+  "format": 2, "id": "les-hauts-fourneaux", "version": 1, "name": "Les Hauts Fourneaux", "symbol": "coin", "theme": "rails",
+  "keywords": ["furnace", "enchères", "industrie", "la boîte de jeu", "hobby world", "ivan lashin"],
+  "players": { "min": 2, "max": 4 }, "mode": "individual", "rounds": 1, "winner": "highest",
+  "tieBreaks": [
+    { "label": "Cartes", "value": "cartes", "direction": "highest" },
+    { "label": "Ressources", "value": "ressources", "direction": "highest" }
   ],
-  "champs": [
-    { "id": "argent", "type": "nombre", "libelle": "Argent", "min": 0, "max": 300, "aide": "Total de vos jetons après le quatrième tour" },
-    { "id": "cartes", "type": "compteur", "libelle": "Cartes", "unite": "une carte", "section": "En cas d'égalité", "min": 0, "max": 32, "facultatif": true, "aide": "Nombre de vos entreprises, utile seulement à argent égal" },
-    { "id": "ressources", "type": "nombre", "libelle": "Ressources restantes", "section": "En cas d'égalité", "min": 0, "max": 75, "facultatif": true, "aide": "Charbon, fer et pétrole, si l'égalité persiste" }
+  "fields": [
+    { "id": "argent", "type": "number", "label": "Argent", "min": 0, "max": 300, "help": "Total de vos jetons après le quatrième tour" },
+    { "id": "cartes", "type": "counter", "label": "Cartes", "unit": "une carte", "section": "En cas d'égalité", "min": 0, "max": 32, "optional": true, "help": "Nombre de vos entreprises, utile seulement à argent égal" },
+    { "id": "ressources", "type": "number", "label": "Ressources restantes", "section": "En cas d'égalité", "min": 0, "max": 75, "optional": true, "help": "Charbon, fer et pétrole, si l'égalité persiste" }
   ],
   "score": "argent",
-  "source": { "titre": "Livret de règles Les Hauts Fourneaux, version 1.1, La Boîte de Jeu", "url": "https://cdn.1j1ju.com/medias/bc/3f/7d-les-hauts-fourneaux-regle.pdf", "consulteLe": "2026-12-25", "remarque": "Copie du livret français hébergée par 1jour-1jeu." },
-  "remarques": ["Égalité : le plus de cartes, puis le plus de ressources. Au-delà, le livret ne dit rien et la victoire est partagée ici."]
+  "source": { "title": "Livret de règles Les Hauts Fourneaux, version 1.1, La Boîte de Jeu", "url": "https://cdn.1j1ju.com/medias/bc/3f/7d-les-hauts-fourneaux-regle.pdf", "checkedOn": "2026-12-25", "note": "Copie du livret français hébergée par 1jour-1jeu." },
+  "notes": ["Égalité : le plus de cartes, puis le plus de ressources. Au-delà, le livret ne dit rien et la victoire est partagée ici."]
 }

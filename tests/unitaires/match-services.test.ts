@@ -18,17 +18,17 @@ afterEach(() => {
 	vi.useRealTimers();
 	vi.restoreAllMocks();
 });
-const version = (n: number): Match => ({ ...partie('feuille-libre', 'A'), id: 'p', modifieLe: n });
+const version = (n: number): Match => ({ ...partie('feuille-libre', 'A'), id: 'p', updatedAt: n });
 
 it('saves one version after the other, even when the first is slow', async () => {
 	const saved: number[] = [];
 	const saver = new MatchSaver(async (m) => {
-		if (m.modifieLe === 1) await new Promise((r) => setTimeout(r, 20));
-		saved.push(m.modifieLe);
+		if (m.updatedAt === 1) await new Promise((r) => setTimeout(r, 20));
+		saved.push(m.updatedAt);
 	});
 	saver.save(version(1));
 	saver.save(version(2));
-	expect([...drafts.keys()]).toEqual(['secours:p']);
+	expect([...drafts.keys()]).toEqual(['draft:p']);
 	await saver.settled();
 	expect(saved).toEqual([1, 2]);
 	expect(drafts.size).toBe(0);
@@ -41,7 +41,7 @@ it('a finished save leaves the draft of the next version in place', async () => 
 	await vi.waitFor(() => expect(waiting).toHaveLength(1));
 	waiting[0]!();
 	await vi.waitFor(() => expect(waiting).toHaveLength(2));
-	expect(JSON.parse(drafts.get('secours:p')!)).toMatchObject({ modifieLe: 2 });
+	expect(JSON.parse(drafts.get('draft:p')!)).toMatchObject({ updatedAt: 2 });
 	waiting[1]!();
 	await saver.settled();
 	expect(drafts.size).toBe(0);

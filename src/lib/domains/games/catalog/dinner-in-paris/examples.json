@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : quatre personnes, première majorité partagée comme dans l'exemple du livret (10, 10, 4, 0)",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, première majorité partagée comme dans l'exemple du livret (10, 10, 4, 0)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"friteries": 2,
@@ -73,20 +73,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 64,
 			"B": 69,
 			"C": 94,
 			"D": 50
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, départagée au nombre de terrasses",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, départagée au nombre de terrasses",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"friteries": 2,
@@ -122,18 +122,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : score négatif, et plateau de terrasses entièrement vidé",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : score négatif, et plateau de terrasses entièrement vidé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"friteries": 0,
@@ -170,11 +170,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -5,
 			"B": 208
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

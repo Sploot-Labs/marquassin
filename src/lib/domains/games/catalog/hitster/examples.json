@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple construit, dix cartes, les jetons ne comptent pas",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple construit, dix cartes, les jetons ne comptent pas",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "cartes": 10,
@@ -21,19 +21,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 10,
       "B": 9,
       "C": 4
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   },
   {
-    "nom": "exemple construit, partie arrêtée avant dix cartes, égalité partagée",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple construit, partie arrêtée avant dix cartes, égalité partagée",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "cartes": 7,
@@ -46,11 +46,11 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 7,
       "B": 7
     },
-    "gagnants": [
+    "winners": [
       "A",
       "B"
     ]

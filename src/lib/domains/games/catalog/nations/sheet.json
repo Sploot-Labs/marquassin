@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "nations",
 	"version": 1,
-	"nom": "Nations",
-	"motsCles": [
+	"name": "Nations",
+	"keywords": [
 		"ystari",
 		"lautapelit",
 		"håkansson",
@@ -14,99 +14,99 @@
 		"livres",
 		"merveilles"
 	],
-	"symbole": "livreouvert",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "open-book",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "pv",
-			"libelle": "Jetons PV",
-			"aide": "Tous vos jetons PV, ceux du départ et ceux des Livres de la dernière manche compris",
-			"type": "nombre",
+			"label": "Jetons PV",
+			"help": "Tous vos jetons PV, ceux du départ et ceux des Livres de la dernière manche compris",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "colonies",
-			"libelle": "Colonies",
-			"aide": "PV indiqués en bas à droite de vos Colonies",
-			"type": "nombre",
+			"label": "Colonies",
+			"help": "PV indiqués en bas à droite de vos Colonies",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "merveilles",
-			"libelle": "Merveilles",
-			"aide": "PV de vos Merveilles construites, avec leurs bonus de décompte",
-			"type": "nombre",
+			"label": "Merveilles",
+			"help": "PV de vos Merveilles construites, avec leurs bonus de décompte",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments et Militaires",
-			"aide": "Un symbole PV par ouvrier déployé, de gauche à droite. Les ouvriers en trop ne rapportent rien",
-			"type": "nombre",
+			"label": "Bâtiments et Militaires",
+			"help": "Un symbole PV par ouvrier déployé, de gauche à droite. Les ouvriers en trop ne rapportent rien",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "ressources",
-			"libelle": "Total des ressources",
-			"aide": "Additionnez or, nourriture, pierre, Livres, Force et Stabilité : 1 PV par dizaine complète",
-			"type": "nombre",
+			"label": "Total des ressources",
+			"help": "Additionnez or, nourriture, pierre, Livres, Force et Stabilité : 1 PV par dizaine complète",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "À la fin de la partie. La place la plus proche du début l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "À la fin de la partie. La place la plus proche du début l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5e"
+					"value": 5,
+					"label": "5e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-ressources",
-			"libelle": "PV des ressources",
-			"valeur": {
+			"label": "PV des ressources",
+			"value": {
 				"quotient": [
 					"ressources",
 					10
@@ -115,7 +115,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"pv",
 			"colonies",
 			"merveilles",
@@ -124,12 +124,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Nations, Ystari Games, 2013",
+		"title": "Règle Nations, Ystari Games, 2013",
 		"url": "https://cdn.1j1ju.com/medias/d9/5a/df-nations-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 20. Les nombres du carnet de l'exemple ont été lus sur une image. Les extensions ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 20. Les nombres du carnet de l'exemple ont été lus sur une image. Les extensions ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"Attribuez d'abord les PV des Livres de la huitième manche : 1 PV par nation qui en a moins que vous. Ils rejoignent vos jetons PV.",
 		"En solo, comparez votre total au tableau d'honneur du livret. La partie est perdue si vos PV passent sous 0."
 	]

@@ -1,8 +1,8 @@
 [
   {
-    "nom": "deux périodes, bonus de marchand et livres impayées",
-    "manches": 2,
-    "saisies": {
+    "name": "deux périodes, bonus de marchand et livres impayées",
+    "rounds": 2,
+    "entries": {
       "A": {
         "0": {
           "liaisons": 14,
@@ -27,18 +27,18 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 133,
       "B": 124
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   },
   {
-    "nom": "égalité départagée au revenu",
-    "manches": 2,
-    "saisies": {
+    "name": "égalité départagée au revenu",
+    "rounds": 2,
+    "entries": {
       "A": {
         "0": {
           "liaisons": 10,
@@ -68,18 +68,18 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 100,
       "B": 100
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   },
   {
-    "nom": "égalité de points et de revenu, départagée à l'argent",
-    "manches": 2,
-    "saisies": {
+    "name": "égalité de points et de revenu, départagée à l'argent",
+    "rounds": 2,
+    "entries": {
       "A": {
         "0": {
           "liaisons": 10,
@@ -109,11 +109,11 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 100,
       "B": 100
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   }

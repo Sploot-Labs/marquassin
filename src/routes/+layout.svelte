@@ -2,10 +2,11 @@
 	import '../app.css';
 	import sansita from '../polices/sansita-700.woff2?url';
 	import atkinson from '../polices/atkinson-next.woff2?url';
-	import { onMount } from 'svelte';
+	import { type Component, onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { type OldData, prepareOldData } from '#lib/legacy/old-database.ts';
 	import Icon from '#lib/shared/components/Icon.svelte';
 	import { app, type Theme } from '#lib/shared/state/app.svelte.ts';
 	import { messages } from '#lib/shared/state/messages.svelte.ts';
@@ -14,10 +15,10 @@
 	let { children } = $props();
 
 	const links = [
-		{ route: '/', name: 'Jouer', icon: 'jouer' },
-		{ route: '/historique', name: 'Historique', icon: 'historique' },
+		{ route: '/', name: 'Jouer', icon: 'play' },
+		{ route: '/historique', name: 'Historique', icon: 'history' },
 		{ route: '/statistiques', name: 'Stats', icon: 'stats' },
-		{ route: '/joueurs', name: 'Joueurs', icon: 'joueurs' },
+		{ route: '/joueurs', name: 'Joueurs', icon: 'players' },
 		{ route: '/plus', name: 'Plus', icon: 'options' }
 	] as const;
 	/** The tab of each screen: « Plus » stays lit on those it contains. */
@@ -25,6 +26,16 @@
 	const isCurrent = (route: string) =>
 		page.route.id === route ? 'page' : route === '/plus' && IN_MORE.includes(page.route.id ?? '') ? 'true' : undefined;
 	const fullScreen = $derived(page.route.id === '/partie' || page.route.id === '/tirage');
+
+	/** Devices filled by the site before the English names: one button converts their data, before anything else. */
+	let conversion = $state.raw<{ Screen: Component<{ data: OldData; onDone: () => void }>; data: OldData; onDone: () => void } | null>(null);
+	/* The pages open the database as soon as they are there: this must be set before them. */
+	app.beforeOpening = () =>
+		prepareOldData(async (data) => {
+			const { default: Screen } = await import('#lib/legacy/ConvertScreen.svelte');
+			await new Promise<void>((ok) => (conversion = { Screen, data, onDone: ok }));
+			conversion = null;
+		});
 
 	let waitingWorker = $state.raw<ServiceWorker | null>(null);
 
@@ -79,11 +90,11 @@
 
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<div class={['frame', { match: fullScreen }]}>
-	{#if !fullScreen}
+<div class={['frame', { match: fullScreen && !conversion }]}>
+	{#if conversion || !fullScreen}
 		<header>
 			<a class="brand" href={resolve('/')}><img src={asset('favicon.svg')} alt="" width="32" height="32" />Marquassin</a>
-			<nav aria-label="Principale">
+			{#if !conversion}<nav aria-label="Principale">
 				<ul>
 					{#each links as l (l.route)}
 						<li>
@@ -94,7 +105,7 @@
 						</li>
 					{/each}
 				</ul>
-			</nav>
+			</nav>{/if}
 		</header>
 	{/if}
 
@@ -106,10 +117,10 @@
 				<button class="btn" type="button" onclick={update}>Mettre à jour</button>
 			</div>
 		{/if}
-		{@render children()}
+		{#if conversion}<conversion.Screen data={conversion.data} onDone={conversion.onDone} />{:else}{@render children()}{/if}
 	</main>
 
-	{#if !fullScreen}
+	{#if !fullScreen && !conversion}
 		<footer>
 			<ul class="line">
 				<li><a href={resolve('/plan')}>Plan du site</a></li>
@@ -134,7 +145,7 @@
 					}}>{m.action.label}</button
 				>
 				<button type="button" aria-label="Fermer le message" onclick={() => messages.close(m.id)}>
-					<Icon name="fermer" />
+					<Icon name="close" />
 				</button>
 			{/if}
 		</div>

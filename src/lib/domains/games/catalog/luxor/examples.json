@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : 31, 12 et 7 points d'Ani ; piste, clés, total et adversaire inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : 31, 12 et 7 points d'Ani ; piste, clés, total et adversaire inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 19,
@@ -23,18 +23,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 69,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : huit séries et plus, les deux sarcophages à la même personne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : huit séries et plus, les deux sarcophages à la même personne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -56,18 +56,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 161,
 			"B": 175
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au sarcophage de plus grande valeur",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au sarcophage de plus grande valeur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -89,18 +89,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63,
 			"B": 63
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans sarcophage, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans sarcophage, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 12,
@@ -120,11 +120,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -11,7 +11,7 @@ const [dossier = 'feuilles-pdf', ...choix] = process.argv.slice(2);
 mkdirSync(dossier, { recursive: true });
 const jeux = catalogue.map((j) => j.id).filter((id) => (choix.length ? choix.includes(id) : !id.startsWith('feuille-libre')));
 const serveur = spawn('node', ['server/index.ts'], {
-	env: { ...process.env, PORT: '4176', BASE_DONNEES: ':memory:' },
+	env: { ...process.env, PORT: '4176', DATABASE: ':memory:' },
 	stdio: 'inherit'
 });
 await new Promise((r) => setTimeout(r, 1000));

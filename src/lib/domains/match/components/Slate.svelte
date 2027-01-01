@@ -22,7 +22,7 @@
 		onNewRound: () => void;
 	} = $props();
 
-	const look = $derived(lookOf(match.feuille.id));
+	const look = $derived(lookOf(match.sheet.id));
 	/** Keeps the tab of the current round visible, without moving the page. */
 	const center = (here: boolean) => (b: HTMLElement) => {
 		const l = b.parentElement;
@@ -31,25 +31,25 @@
 </script>
 
 <div class="slate">
-	<h2 id="joueur-actif" tabindex="-1"><Token {...participant} large /><span class="who">{participant.nom}</span></h2>
+	<h2 id="joueur-actif" tabindex="-1"><Token {...participant} large /><span class="who">{participant.name}</span></h2>
 	<p class="total">
 		<span>Total</span>
 		<strong class={['digits', { none: total === null }]} data-total>{total === null ? 'vide' : formatNumber(total)}</strong>
 	</p>
-	{#if match.feuille.manches !== 1}
+	{#if match.sheet.rounds !== 1}
 		{const list = $derived(allRounds(match))}
 		<div class="rounds" role="group" aria-label="Manche">
 			{#each list as m (m)}
-				{const here = $derived(m === match.position.manche)}
-				{const name = $derived(roundName(match.feuille, m))}
-				{const rule = $derived(m === 'F' ? undefined : look.regles?.[m])}
+				{const here = $derived(m === match.position.round)}
+				{const name = $derived(roundName(match.sheet, m))}
+				{const rule = $derived(m === 'F' ? undefined : look.rules?.[m])}
 				<button type="button" aria-current={here ? 'true' : undefined} onclick={() => onRound(m)} {@attach center(here)}>
 					{#if list.length <= 4 || here || m === 'F'}<span>{name}</span>{:else}<span class="sr">{name}</span><span aria-hidden="true">{m + 1}</span>{/if}
 					{#if rule && (list.length <= 4 || here)}<small>{rule}</small>{/if}
 				</button>
 			{/each}
-			{#if match.feuille.manches === null && canAddRound(match)}
-				<button type="button" aria-label="Ajouter : {roundName(match.feuille, match.manches).toLowerCase()}" onclick={onNewRound}><Icon name="plus" /></button>
+			{#if match.sheet.rounds === null && canAddRound(match)}
+				<button type="button" aria-label="Ajouter : {roundName(match.sheet, match.rounds).toLowerCase()}" onclick={onNewRound}><Icon name="plus" /></button>
 			{/if}
 		</div>
 	{/if}

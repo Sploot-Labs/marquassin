@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 4 : les trois manches de Pascal, 157 points (l'adversaire est inventé)",
-		"manches": 3,
-		"saisies": {
+		"name": "livret page 4 : les trois manches de Pascal, 157 points (l'adversaire est inventé)",
+		"rounds": 3,
+		"entries": {
 			"Pascal": {
 				"0": {
 					"bleues": 4
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Pascal": 157,
 			"Adversaire inventé": 132
 		},
-		"gagnants": [
+		"winners": [
 			"Pascal"
 		]
 	},
 	{
-		"nom": "inventé : 16 cartes roses plafonnées à 120 points, égalité départagée par les roses, et un jardin vide",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : 16 cartes roses plafonnées à 120 points, égalité départagée par les roses, et un jardin vide",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 2
@@ -102,12 +102,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 176,
 			"B": 176,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

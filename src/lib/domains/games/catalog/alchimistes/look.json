@@ -1,45 +1,45 @@
 {
-	"titre": "Qui percera les secrets de l'alchimie ?",
-	"champs": {
+	"title": "Qui percera les secrets de l'alchimie ?",
+	"fields": {
 		"reputation": {
-			"icone": "pouce",
-			"teinte": "vert"
+			"icon": "thumb",
+			"tint": "green"
 		},
 		"miroir": {
-			"icone": "losange",
-			"teinte": "turquoise"
+			"icon": "diamond",
+			"tint": "turquoise"
 		},
 		"artefacts": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"subventions": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"faveurs": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"argent": {
-			"icone": "etoile",
-			"teinte": "gris"
+			"icon": "star",
+			"tint": "gray"
 		},
 		"faux": {
-			"icone": "croix",
-			"teinte": "rouge"
+			"icon": "cross",
+			"tint": "red"
 		},
 		"idole": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"or": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		}
 	}
 }

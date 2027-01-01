@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "décompte complet avec dinars impairs",
-		"manches": 1,
-		"saisies": {
+		"name": "décompte complet avec dinars impairs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 103,
 			"B": 79
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux constructions",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux constructions",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -61,11 +61,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 72,
 			"B": 72
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

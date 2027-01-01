@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "the-fox-experiment",
 	"version": 1,
-	"nom": "The Fox Experiment",
-	"motsCles": [
+	"name": "The Fox Experiment",
+	"keywords": [
 		"fox",
 		"experiment",
 		"renards",
@@ -16,95 +16,95 @@
 		"fraser",
 		"pandasaurus"
 	],
-	"symbole": "patte",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "paw",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place sur la piste des fournitures",
-			"valeur": {
-				"siVide": [
+			"label": "Place sur la piste des fournitures",
+			"value": {
+				"ifEmpty": [
 					"place",
 					99
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "etudes",
-			"libelle": "Études",
-			"aide": "Pour chaque étude, les points du plus haut niveau terminé seulement",
-			"type": "nombre",
+			"label": "Études",
+			"help": "Pour chaque étude, les points du plus haut niveau terminé seulement",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "mecenes",
-			"libelle": "Mécènes",
-			"aide": "Points des cartes Mécène où vous avez un renard",
-			"type": "nombre",
+			"label": "Mécènes",
+			"help": "Points des cartes Mécène où vous avez un renard",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "ameliorations",
-			"libelle": "Améliorations",
-			"aide": "Étoiles imprimées sur les améliorations débloquées de votre plateau",
-			"type": "nombre",
+			"label": "Améliorations",
+			"help": "Étoiles imprimées sur les améliorations débloquées de votre plateau",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "amicalite",
-			"libelle": "Renards les plus amicaux",
-			"aide": "Points au-dessus de chaque case de la piste où vous avez un renard, même partagée",
-			"type": "nombre",
+			"label": "Renards les plus amicaux",
+			"help": "Points au-dessus de chaque case de la piste où vous avez un renard, même partagée",
+			"type": "number",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "jetons-points",
-			"libelle": "Jetons Point et cartes Science",
-			"aide": "1 point par jeton Point et par carte Science non jouée",
+			"label": "Jetons Point et cartes Science",
+			"help": "1 point par jeton Point et par carte Science non jouée",
 			"section": "Réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons Trait et Amical",
-			"aide": "Nombre de jetons restants, tous ensemble, sans ceux posés sur votre plateau : 1 point pour 2",
+			"label": "Jetons Trait et Amical",
+			"help": "Nombre de jetons restants, tous ensemble, sans ceux posés sur votre plateau : 1 point pour 2",
 			"section": "Réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "place",
-			"libelle": "Place sur la piste des fournitures",
-			"unite": "une place",
-			"aide": "1 pour la case la plus proche du début. Ne sert qu'en cas d'égalité",
+			"label": "Place sur la piste des fournitures",
+			"unit": "une place",
+			"help": "1 pour la case la plus proche du début. Ne sert qu'en cas d'égalité",
 			"section": "Égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 1,
 			"max": 5
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-jetons",
-			"libelle": "Points des jetons",
-			"valeur": {
+			"label": "Points des jetons",
+			"value": {
 				"quotient": [
 					"jetons",
 					2
@@ -113,7 +113,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"etudes",
 			"mecenes",
 			"ameliorations",
@@ -123,12 +123,12 @@
 		]
 	},
 	"source": {
-		"titre": "The Fox Experiment Rulebook, version 2, Pandasaurus Games, livret anglais",
+		"title": "The Fox Experiment Rulebook, version 2, Pandasaurus Games, livret anglais",
 		"url": "https://www.rulespal.com/rulebooks/the-fox-experiment.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 22 et 23, mécènes page 35. Copie du livret hébergée par RulesPal. Aucune édition française trouvée, termes traduits par nos soins. Plafonds choisis larges, sauf les 15 points de la piste des renards les plus amicaux."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 22 et 23, mécènes page 35. Copie du livret hébergée par RulesPal. Aucune édition française trouvée, termes traduits par nos soins. Plafonds choisis larges, sauf les 15 points de la piste des renards les plus amicaux."
 	},
-	"remarques": [
+	"notes": [
 		"Une étude ne rapporte que son plus haut niveau terminé : les niveaux ne s'additionnent pas.",
 		"Si plusieurs personnes partagent une case de la piste des renards les plus amicaux, chacune en marque tous les points.",
 		"Égalité : la personne la plus proche du début de la piste des fournitures l'emporte. Notez les places du dernier tour avant de ranger.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte final complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte final complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 112,
@@ -35,19 +35,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 169,
 			"B": 166,
 			"C": 152
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : les six bonus contre aucun",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les six bonus contre aucun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -71,18 +71,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 187,
 			"B": 90
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 110,
@@ -103,11 +103,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 144,
 			"B": 144
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

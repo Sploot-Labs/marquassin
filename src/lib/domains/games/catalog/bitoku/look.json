@@ -1,49 +1,49 @@
 {
-	"titre": "Qui veillera sur la forêt ?",
-	"champs": {
+	"title": "Qui veillera sur la forêt ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"premier": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"bitokus": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"lac": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"iwakura": {
-			"icone": "montagne",
-			"teinte": "gris"
+			"icon": "mountain",
+			"tint": "gray"
 		},
 		"des": {
-			"icone": "de",
-			"teinte": "rouge"
+			"icon": "die",
+			"tint": "red"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "vert"
+			"icon": "cube",
+			"tint": "green"
 		},
 		"visions": {
-			"icone": "longuevue",
-			"teinte": "violet"
+			"icon": "spyglass",
+			"tint": "purple"
 		},
 		"destin": {
-			"icone": "maison",
-			"teinte": "turquoise"
+			"icon": "house",
+			"tint": "turquoise"
 		},
 		"visions-nombre": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"ordre": {
-			"icone": "pion",
-			"teinte": "orange"
+			"icon": "pawn",
+			"tint": "orange"
 		}
 	}
 }

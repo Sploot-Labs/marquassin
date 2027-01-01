@@ -1,38 +1,38 @@
 {
-	"titre": "Mars est habitable ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Mars est habitable ?",
+	"columns": 2,
+	"fields": {
 		"nt": {
-			"icone": "planete",
-			"teinte": "rouge"
+			"icon": "planet",
+			"tint": "red"
 		},
 		"objectifs": {
-			"icone": "drapeaufin",
-			"teinte": "brun"
+			"icon": "finish-flag",
+			"tint": "brown"
 		},
 		"premieres": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"secondes": {
-			"icone": "trophee",
-			"teinte": "gris"
+			"icon": "trophy",
+			"tint": "gray"
 		},
 		"verdures": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"cites": {
-			"icone": "immeuble",
-			"teinte": "gris"
+			"icon": "building",
+			"tint": "gray"
 		},
 		"cartes": {
-			"icone": "main",
-			"teinte": "bleu"
+			"icon": "hand",
+			"tint": "blue"
 		},
 		"megacredits": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	},
 	"video": "r0EwRhyicyo"

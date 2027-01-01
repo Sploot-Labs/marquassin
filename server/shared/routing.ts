@@ -1,12 +1,14 @@
 export interface ApiRequest {
 	method: string;
-	/** Path after /api, for example /synchro. */
+	/** Path after /api, for example /sync. */
 	path: string;
 	body?: unknown;
 	session?: string;
 	/** Origin header. */
 	origin?: string;
 	ip: string;
+	/** Set when the request comes from the site before the English names. */
+	client?: 'old';
 }
 export interface ApiResponse {
 	status: number;
@@ -20,7 +22,7 @@ export interface ApiResponse {
  * it returns `{ session, body }`.
  */
 
-/** By method and path, for example `POST /connexion`. */
+/** By method and path, for example `POST /sign-in`. */
 export type PublicRoutes = Record<string, (r: ApiRequest) => unknown>;
 export type PrivateRoute = [
 	method: string,

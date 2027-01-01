@@ -17,34 +17,34 @@ const colour = v.pipe(v.string(), v.regex(/^#[0-9a-f]{6}$/, 'couleur #rrggbb att
 /* A path ends up in an SVG attribute: nothing but commands and numbers. */
 const path = v.pipe(v.string(), v.maxLength(1500), v.regex(/^[MmLlHhVvCcSsQqTtAaZz0-9 ,.-]*$/, 'tracé SVG invalide'));
 /** Two colours, and a drawing on a grid of 48: a shape in the accent colour, then a light shape in front. */
-export const emblemEntries = { ardoise: colour, accent: colour, plein: path, forme: path };
+export const emblemEntries = { slate: colour, accent: colour, accentShape: path, lightShape: path };
 const emblemSchema = v.strictObject({
 	...emblemEntries,
 	/** Colours taken from the box. */
-	boite: v.optional(v.strictObject({ sombre: colour, accent: colour, fond: colour }))
+	box: v.optional(v.strictObject({ dark: colour, accent: colour, background: colour }))
 });
 export type Emblem = v.InferOutput<typeof emblemSchema>;
 
 const text = v.pipe(v.string(), v.minLength(1));
 const lookSchema = v.strictObject({
-	titre: text,
-	colonnes: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
-	regles: v.optional(v.array(v.string())),
-	champs: v.record(
+	title: text,
+	columns: v.optional(v.pipe(v.number(), v.integer(), v.minValue(1))),
+	rules: v.optional(v.array(v.string())),
+	fields: v.record(
 		v.string(),
 		v.strictObject({
-			icone: text,
-			teinte: v.picklist(TINTS),
-			aide: v.optional(v.union([v.string(), v.array(v.string())])),
-			court: v.optional(text),
-			tableau: v.optional(text)
+			icon: text,
+			tint: v.picklist(TINTS),
+			help: v.optional(v.union([v.string(), v.array(v.string())])),
+			short: v.optional(text),
+			table: v.optional(text)
 		})
 	),
 	video: v.optional(v.pipe(v.string(), v.regex(/^[\w-]{11}$/, 'identifiant YouTube attendu')))
 });
 /** In millimetres, longest first; null if no dimension is published. */
 export const boxSize = v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(10), v.maxValue(1000))), v.length(3)));
-const boxSchema = v.strictObject({ mm: boxSize, sur: v.boolean(), source: v.string(), note: v.optional(v.string()) });
+const boxSchema = v.strictObject({ mm: boxSize, certain: v.boolean(), source: v.string(), note: v.optional(v.string()) });
 const SCHEMAS = { 'emblem.json': emblemSchema, 'look.json': lookSchema, 'box.json': boxSchema };
 
 export interface GameFolder {
@@ -96,7 +96,7 @@ export function readGames(folder = CATALOG): GameFolder[] {
 				const sheet = read.value;
 				if (sheet.id !== id) wrong.push(`l'identifiant de la feuille est ${sheet.id}`);
 				if (!sheet.source && !isFreeSheet(id)) wrong.push('source absente');
-				if (sheet.ambiance && !Object.hasOwn(themes, sheet.ambiance)) wrong.push('ambiance inconnue');
+				if (sheet.theme && !Object.hasOwn(themes, sheet.theme)) wrong.push('ambiance inconnue');
 				if (!Array.isArray(content['examples.json']) || !content['examples.json'].length) wrong.push('aucun exemple');
 				const photo = files.includes('photo.json') ? parsePhotoSheet(content['photo.json'], sheet) : undefined;
 				if (photo?.ok === false) wrong.push(`photo.json, ${photo.message}`);

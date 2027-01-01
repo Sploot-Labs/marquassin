@@ -1,22 +1,22 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "stacking-chairs",
   "version": 1,
-  "nom": "Stacking Chairs",
-  "symbole": "tour",
-  "ambiance": "salon",
-  "motsCles": ["adresse","chaises","empiler","équilibre","chaise sur chaise"],
-  "joueurs": {"min":2,"max":20},
-  "mode": "individuel",
-  "manches": null,
-  "nomManche": "Partie",
-  "gagnant": "plus-haut",
-  "champs": [
-    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Selon la règle de votre boîte"}
+  "name": "Stacking Chairs",
+  "symbol": "tower",
+  "theme": "parlour",
+  "keywords": ["adresse","chaises","empiler","équilibre","chaise sur chaise"],
+  "players": {"min":2,"max":20},
+  "mode": "individual",
+  "rounds": null,
+  "roundName": "Partie",
+  "winner": "highest",
+  "fields": [
+    {"id":"victoire","type":"check","label":"Victoire","points":1,"exclusive":true,"optional":true,"help":"Selon la règle de votre boîte"}
   ],
-  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
-  "source": {"titre":"Règle Chaise sur chaise, Philos-Spiele","url":"https://www.buffalo.nl/media/product_downloads/7105.411/7105.411_spelregels.pdf","consulteLe":"2026-12-25","remarque":"Règle d'un jeu du même principe : celle de la boîte Stacking Chairs n'a pas été trouvée."},
-  "remarques": [
+  "score": {"ifEmpty":["victoire",{"product":[0,{"others":{"operation":"max","value":"victoire"}}]}]},
+  "source": {"title":"Règle Chaise sur chaise, Philos-Spiele","url":"https://www.buffalo.nl/media/product_downloads/7105.411/7105.411_spelregels.pdf","checkedOn":"2026-12-25","note":"Règle d'un jeu du même principe : celle de la boîte Stacking Chairs n'a pas été trouvée."},
+  "notes": [
     "Chez Philos, le gagnant a reçu le moins de pénalités ou, en variante, s'est débarrassé le premier de ses chaises.",
     "Le nombre de joueurs n'a pas pu être vérifié."
   ]

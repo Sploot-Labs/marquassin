@@ -1,26 +1,26 @@
 {
-	"titre": "Qui a gagné le public ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Qui a gagné le public ?",
+	"columns": 2,
+	"fields": {
 		"fans": {
-			"icone": "coeur",
-			"teinte": "rouge"
+			"icon": "heart",
+			"tint": "red"
 		},
 		"fans-trophees": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"trophees": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"manche-trophee": {
-			"icone": "etoile",
-			"teinte": "violet"
+			"icon": "star",
+			"tint": "purple"
 		},
 		"finale": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		}
 	},
 	"video": "NrXvcOT3rqw"

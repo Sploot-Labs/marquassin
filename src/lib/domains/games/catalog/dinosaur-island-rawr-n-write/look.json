@@ -1,50 +1,50 @@
 {
-	"titre": "Quel parc fait rugir les foules ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Quel parc fait rugir les foules ?",
+	"columns": 2,
+	"fields": {
 		"herbivores": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"petits": {
-			"icone": "viande",
-			"teinte": "orange"
+			"icon": "meat",
+			"tint": "orange"
 		},
 		"grands": {
-			"icone": "dino",
-			"teinte": "rouge"
+			"icon": "dino",
+			"tint": "red"
 		},
 		"specialistes": {
-			"icone": "joueurs",
-			"teinte": "bleu"
+			"icon": "players",
+			"tint": "blue"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"sorties": {
-			"icone": "ticket",
-			"teinte": "violet"
+			"icon": "ticket",
+			"tint": "purple"
 		},
 		"fun": {
-			"icone": "ballon",
-			"teinte": "rose"
+			"icon": "ball",
+			"tint": "pink"
 		},
 		"fun-bonus": {
-			"icone": "etoile",
-			"teinte": "rose"
+			"icon": "star",
+			"tint": "pink"
 		},
 		"adn": {
-			"icone": "adn",
-			"teinte": "turquoise"
+			"icon": "dna",
+			"tint": "turquoise"
 		},
 		"pertes": {
-			"icone": "crane",
-			"teinte": "rouge"
+			"icon": "skull",
+			"tint": "red"
 		},
 		"objectifs": {
-			"icone": "drapeaufin",
-			"teinte": "noir"
+			"icon": "finish-flag",
+			"tint": "black"
 		}
 	},
 	"video": "CK9NSqaAeTw"

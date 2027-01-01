@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle tribu règne sur le désert ?",
-	"champs": {
+	"title": "Quelle tribu règne sur le désert ?",
+	"fields": {
 		"jetons": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"avantages": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"identiques": {
-			"icone": "carre",
-			"teinte": "vert"
+			"icon": "square",
+			"tint": "green"
 		},
 		"differentes": {
-			"icone": "losange",
-			"teinte": "turquoise"
+			"icon": "diamond",
+			"tint": "turquoise"
 		},
 		"or": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		},
 		"marchandises": {
-			"icone": "epice",
-			"teinte": "orange"
+			"icon": "spice",
+			"tint": "orange"
 		}
 	}
 }

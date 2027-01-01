@@ -1,33 +1,33 @@
 {
-	"titre": "Qui bâtit la plus belle fontaine ?",
-	"champs": {
+	"title": "Qui bâtit la plus belle fontaine ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"bassins": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"poissons": {
-			"icone": "poisson",
-			"teinte": "rouge"
+			"icon": "fish",
+			"tint": "red"
 		},
 		"nenuphars": {
-			"icone": "trefle",
-			"teinte": "vert"
+			"icon": "clover",
+			"tint": "green"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"algues": {
-			"icone": "feuille",
-			"teinte": "brun"
+			"icon": "leaf",
+			"tint": "brown"
 		},
 		"bonus": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		}
 	}
 }

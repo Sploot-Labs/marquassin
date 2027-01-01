@@ -1,45 +1,45 @@
 {
-	"titre": "Qui fait prospérer Orléans ?",
-	"champs": {
+	"title": "Qui fait prospérer Orléans ?",
+	"fields": {
 		"pieces": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		},
 		"brocart": {
-			"icone": "losange",
-			"teinte": "orange"
+			"icon": "diamond",
+			"tint": "orange"
 		},
 		"laine": {
-			"icone": "mouton",
-			"teinte": "blanc"
+			"icon": "sheep",
+			"tint": "white"
 		},
 		"vin": {
-			"icone": "vase",
-			"teinte": "vert"
+			"icon": "vase",
+			"tint": "green"
 		},
 		"fromage": {
-			"icone": "triangle",
-			"teinte": "jaune"
+			"icon": "triangle",
+			"tint": "yellow"
 		},
 		"cereales": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"comptoirs": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		},
 		"citoyens": {
-			"icone": "pion",
-			"teinte": "brun"
+			"icon": "pawn",
+			"tint": "brown"
 		},
 		"niveau": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"piste": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		}
 	}
 }

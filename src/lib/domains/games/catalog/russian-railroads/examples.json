@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : évaluation de Rouge (A), page 19, avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : évaluation de Rouge (A), page 19, avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"transsiberien": 12,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 14
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple du livret : majorité des conducteurs, page 21 (Rouge A, Jaune B, Bleu C, Vert D), le reste à zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : majorité des conducteurs, page 21 (Rouge A, Jaune B, Bleu C, Vert D), le reste à zéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"transsiberien": 0,
@@ -85,20 +85,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 20,
 			"C": 0,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : partie de 6 manches à deux",
-		"manches": 6,
-		"saisies": {
+		"name": "exemple inventé : partie de 6 manches à deux",
+		"rounds": 6,
+		"entries": {
 			"A": {
 				"0": {
 					"transsiberien": 3,
@@ -187,18 +187,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 343,
 			"B": 361
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"transsiberien": 10,
@@ -224,11 +224,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

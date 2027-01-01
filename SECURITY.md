@@ -14,4 +14,4 @@ En particulier : contournement de la connexion, accès aux données d'un autre c
 
 ## Héberger prudemment
 
-Servez le site en HTTPS et donnez à `ORIGINE` l'adresse publique exacte. N'activez `MANDATAIRE` que si le serveur n'est joignable qu'à travers votre mandataire. Sauvegardez la base ailleurs que sur le serveur.
+Servez le site en HTTPS et donnez à `ORIGIN` l'adresse publique exacte. N'activez `TRUST_PROXY` que si le serveur n'est joignable qu'à travers votre mandataire. Sauvegardez la base ailleurs que sur le serveur.

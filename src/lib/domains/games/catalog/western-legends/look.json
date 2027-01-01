@@ -1,37 +1,37 @@
 {
-	"titre": "Qui deviendra la légende de l'Ouest ?",
-	"champs": {
+	"title": "Qui deviendra la légende de l'Ouest ?",
+	"fields": {
 		"piste": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"marshall": {
-			"icone": "etoile",
-			"teinte": "bleu"
+			"icon": "star",
+			"tint": "blue"
 		},
 		"wanted": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"equipement": {
-			"icone": "epee",
-			"teinte": "brun"
+			"icon": "sword",
+			"tint": "brown"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"blessures": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		},
 		"jetons": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"pepites": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		}
 	}
 }

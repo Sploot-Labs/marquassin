@@ -1,25 +1,25 @@
 {
-	"titre": "Qui a bâti la plus belle colonie ?",
-	"champs": {
+	"title": "Qui a bâti la plus belle colonie ?",
+	"fields": {
 		"tuiles": {
-			"icone": "hexagone",
-			"teinte": "vert"
+			"icon": "hexagon",
+			"tint": "green"
 		},
 		"des": {
-			"icone": "de",
-			"teinte": "violet"
+			"icon": "die",
+			"tint": "purple"
 		},
 		"technologies": {
-			"icone": "livreouvert",
-			"teinte": "rouge"
+			"icon": "open-book",
+			"tint": "red"
 		},
 		"maisons": {
-			"icone": "maison",
-			"teinte": "orange"
+			"icon": "house",
+			"tint": "orange"
 		},
 		"jetons": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		}
 	}
 }

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "woodcraft",
 	"version": 1,
-	"nom": "Woodcraft",
-	"motsCles": [
+	"name": "Woodcraft",
+	"keywords": [
 		"suchy",
 		"arnold",
 		"delicious games",
@@ -16,149 +16,149 @@
 		"myrtilles",
 		"noisettes"
 	],
-	"symbole": "arbre",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "tree",
+	"theme": "undergrowth",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place dans l'ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-haut"
+			"label": "Place dans l'ordre du tour",
+			"value": "ordre",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après la dernière phase de revenu, avant le décompte final. Ajoutez 50, 100 ou 150 si votre jeton y est",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après la dernière phase de revenu, avant le décompte final. Ajoutez 50, 100 ou 150 si votre jeton y est",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "contrats",
-			"libelle": "Points des contrats publics",
-			"aide": "Total des contrats que vous avez pris, même partagés. Ne recomptez pas les 3 ou 4 points déjà marqués en les prenant",
-			"type": "nombre",
+			"label": "Points des contrats publics",
+			"help": "Total des contrats que vous avez pris, même partagés. Ne recomptez pas les 3 ou 4 points déjà marqués en les prenant",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "des",
-			"libelle": "Somme de vos dés restants",
-			"aide": "Valeurs de tous vos dés inutilisés, pots compris. Sans les dés dépensés pour un contrat",
+			"label": "Somme de vos dés restants",
+			"help": "Valeurs de tous vos dés inutilisés, pots compris. Sans les dés dépensés pour un contrat",
 			"section": "Restes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "myrtilles",
-			"libelle": "Myrtilles restantes",
-			"aide": "Toutes les myrtilles qu'il vous reste",
+			"label": "Myrtilles restantes",
+			"help": "Toutes les myrtilles qu'il vous reste",
 			"section": "Restes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons restants",
-			"unite": "un jeton",
-			"aide": "Chutes de bois, colle et lames de scie, un par jeton. Sans les jetons dépensés pour un contrat",
+			"label": "Jetons restants",
+			"unit": "un jeton",
+			"help": "Chutes de bois, colle et lames de scie, un par jeton. Sans les jetons dépensés pour un contrat",
 			"section": "Restes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "commandes",
-			"libelle": "Commandes terminées",
-			"unite": "une commande",
-			"aide": "Toutes les commandes que vous avez terminées pendant la partie",
+			"label": "Commandes terminées",
+			"unit": "une commande",
+			"help": "Toutes les commandes que vous avez terminées pendant la partie",
 			"section": "Commandes et réputation",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "reputation",
-			"libelle": "Points par commande",
-			"aide": "Reculez d'abord de 2 cases par commande non terminée. Puis lisez le dernier nombre atteint ou dépassé sur la piste de réputation",
+			"label": "Points par commande",
+			"help": "Reculez d'abord de 2 cases par commande non terminée. Puis lisez le dernier nombre atteint ou dépassé sur la piste de réputation",
 			"section": "Commandes et réputation",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "Ordre de jeu depuis le premier joueur. La place la plus tardive l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "Ordre de jeu depuis le premier joueur. La place la plus tardive l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-restes",
-			"libelle": "Points des restes",
-			"valeur": {
+			"label": "Points des restes",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"des",
 							"myrtilles",
 							"jetons"
@@ -170,9 +170,9 @@
 		},
 		{
 			"id": "points-commandes",
-			"libelle": "Points des commandes",
-			"valeur": {
-				"produit": [
+			"label": "Points des commandes",
+			"value": {
+				"product": [
 					"commandes",
 					"reputation"
 				]
@@ -180,7 +180,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"contrats",
 			"points-restes",
@@ -188,12 +188,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Woodcraft, Delicious Games, livret anglais (Rulebook FINAL)",
+		"title": "Règle Woodcraft, Delicious Games, livret anglais (Rulebook FINAL)",
 		"url": "https://assets.deliciousgames.org/rules/Woodcraft%20-%20Rulebook-FINAL.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 18, pistes page 17. Contrats publics lus sur la feuille d'aide de l'éditeur. Les valeurs de la piste de réputation sont lues sur les images. Livret français non trouvé : les termes français sont une traduction."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 18, pistes page 17. Contrats publics lus sur la feuille d'aide de l'éditeur. Les valeurs de la piste de réputation sont lues sur les images. Livret français non trouvé : les termes français sont une traduction."
 	},
-	"remarques": [
+	"notes": [
 		"Restes : dés, myrtilles et jetons s'additionnent, puis 10 donnent 1 point, arrondi vers le bas.",
 		"Une commande non terminée ne retire pas de points directement : elle fait reculer votre marqueur de réputation de 2 cases, sans descendre sous la case de départ.",
 		"En solo, le livret juge que 110 points est un bon score et 140 un excellent score."

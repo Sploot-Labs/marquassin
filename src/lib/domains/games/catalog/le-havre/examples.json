@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : bonus et emprunts",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : bonus et emprunts",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 84,
@@ -29,19 +29,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 147,
 			"B": 149,
 			"C": 45
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 0,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -11,
 			"B": 1
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 60,
@@ -90,11 +90,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 100
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

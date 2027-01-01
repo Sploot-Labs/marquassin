@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "starship-captains",
 	"version": 1,
-	"nom": "Starship Captains",
-	"motsCles": [
+	"name": "Starship Captains",
+	"keywords": [
 		"espace",
 		"vaisseau",
 		"capitaine",
@@ -20,71 +20,71 @@
 		"peter b. hoffgaard",
 		"hoffgaard"
 	],
-	"symbole": "soucoupe",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "saucer",
+	"theme": "galaxy",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "missions",
-			"libelle": "Missions",
-			"aide": "Total des points inscrits sur vos missions accomplies",
-			"type": "nombre",
+			"label": "Missions",
+			"help": "Total des points inscrits sur vos missions accomplies",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "factions",
-			"libelle": "Pistes Faction",
-			"aide": "Total de vos trois pistes : 1 à 4 points selon la zone, plus 5 par tour complet",
-			"type": "nombre",
+			"label": "Pistes Faction",
+			"help": "Total de vos trois pistes : 1 à 4 points selon la zone, plus 5 par tour complet",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "omega",
-			"libelle": "Technologies oméga",
-			"aide": "Points de vos technologies oméga. En solo, ajoutez ou retirez ceux de votre passager",
-			"type": "nombre",
+			"label": "Technologies oméga",
+			"help": "Points de vos technologies oméga. En solo, ajoutez ou retirez ceux de votre passager",
+			"type": "number",
 			"min": -50,
 			"max": 100
 		},
 		{
 			"id": "equipage",
-			"libelle": "Commandants, androïdes, pirates",
-			"aide": "Commandants, androïdes et jetons Pirate sur votre vaisseau, comptés ensemble : 1 point chacun",
-			"type": "compteur",
+			"label": "Commandants, androïdes, pirates",
+			"help": "Commandants, androïdes et jetons Pirate sur votre vaisseau, comptés ensemble : 1 point chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "butin",
-			"libelle": "Médailles et artéfacts",
-			"aide": "Nombre de médailles et d'artéfacts sur votre vaisseau, comptés ensemble : un demi-point chacun",
-			"type": "compteur",
+			"label": "Médailles et artéfacts",
+			"help": "Nombre de médailles et d'artéfacts sur votre vaisseau, comptés ensemble : un demi-point chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "degats",
-			"libelle": "Dégâts restants",
-			"aide": "Nombre de jetons Dégât non réparés : 1 point de moins chacun",
-			"type": "compteur",
+			"label": "Dégâts restants",
+			"help": "Nombre de jetons Dégât non réparés : 1 point de moins chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 32
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-butin",
-			"libelle": "Points des médailles et artéfacts",
-			"valeur": {
-				"produit": [
+			"label": "Points des médailles et artéfacts",
+			"value": {
+				"product": [
 					"butin",
 					0.5
 				]
@@ -92,8 +92,8 @@
 		},
 		{
 			"id": "points-degats",
-			"libelle": "Points perdus en dégâts",
-			"valeur": {
+			"label": "Points perdus en dégâts",
+			"value": {
 				"difference": [
 					0,
 					"degats"
@@ -102,7 +102,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"missions",
 			"factions",
 			"omega",
@@ -112,12 +112,12 @@
 		]
 	},
 	"source": {
-		"titre": "Starship Captains, livret de règles français, IELLO et Czech Games Edition",
+		"title": "Starship Captains, livret de règles français, IELLO et Czech Games Edition",
 		"url": "https://iello.fr/wp-content/uploads/2023/02/Starship-Captains_rules_FR_03.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et égalités page 18, pistes Faction page 17, solo page 21. Exemple lu sur l'image de la feuille de score. Les maximums sont choisis larges, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et égalités page 18, pistes Faction page 17, solo page 21. Exemple lu sur l'image de la feuille de score. Les maximums sont choisis larges, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Comptez à la fin des quatre manches.",
 		"Égalité : le livret ne prévoit aucun départage, la victoire est partagée.",
 		"Pour lire votre épilogue dans le livret, ne tenez pas compte du demi-point.",

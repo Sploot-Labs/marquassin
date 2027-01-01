@@ -1,25 +1,25 @@
 {
-	"titre": "Quel réseau traverse le monde ?",
-	"champs": {
+	"title": "Quel réseau traverse le monde ?",
+	"fields": {
 		"piste": {
-			"icone": "train",
-			"teinte": "vert"
+			"icon": "train",
+			"tint": "green"
 		},
 		"obligations": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"baron": {
-			"icone": "carte",
-			"teinte": "violet"
+			"icon": "card",
+			"tint": "purple"
 		},
 		"liaisons": {
-			"icone": "rails",
-			"teinte": "brun"
+			"icon": "rails",
+			"tint": "brown"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

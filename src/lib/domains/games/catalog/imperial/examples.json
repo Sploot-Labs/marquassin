@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 5 : une obligation française, 5 millions d'intérêts au facteur 3, 15 points. Zéros et adversaire B inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 5 : une obligation française, 5 millions d'intérêts au facteur 3, 15 points. Zéros et adversaire B inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"interets-5": 0,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 14
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 61, les crédits dans la nation la plus puissante départagent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 61, les crédits dans la nation la plus puissante départagent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"interets-5": 6,
@@ -70,19 +70,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 61,
 			"B": 61,
 			"C": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 43 et mêmes crédits dans la première nation, la deuxième départage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 43 et mêmes crédits dans la première nation, la deuxième départage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"interets-5": 5,
@@ -108,11 +108,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,25 +1,25 @@
 {
-	"titre": "Quel musée a les plus beaux fossiles ?",
-	"champs": {
+	"title": "Quel musée a les plus beaux fossiles ?",
+	"fields": {
 		"journaux-famille": {
-			"icone": "enveloppe",
-			"teinte": "orange"
+			"icon": "envelope",
+			"tint": "orange"
 		},
 		"journaux-taille": {
-			"icone": "parchemin",
-			"teinte": "gris"
+			"icon": "scroll",
+			"tint": "gray"
 		},
 		"jetons-incomplets": {
-			"icone": "barriere",
-			"teinte": "brun"
+			"icon": "fence",
+			"tint": "brown"
 		},
 		"jetons-complets": {
-			"icone": "temple",
-			"teinte": "jaune"
+			"icon": "temple",
+			"tint": "yellow"
 		},
 		"points": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		}
 	}
 }

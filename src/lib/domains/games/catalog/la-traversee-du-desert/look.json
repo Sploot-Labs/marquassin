@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle caravane règne sur le désert ?",
-	"champs": {
+	"title": "Quelle caravane règne sur le désert ?",
+	"fields": {
 		"caravanes": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"cinq": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"eau3": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"eau2": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"eau1": {
-			"icone": "goutte",
-			"teinte": "gris"
+			"icon": "drop",
+			"tint": "gray"
 		},
 		"zones": {
-			"icone": "hexagone",
-			"teinte": "jaune"
+			"icon": "hexagon",
+			"tint": "yellow"
 		}
 	}
 }

@@ -1,41 +1,41 @@
 {
-	"titre": "Qui sera le plus vénéré du pays ?",
-	"champs": {
+	"title": "Qui sera le plus vénéré du pays ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"voyage": {
-			"icone": "boussole",
-			"teinte": "turquoise"
+			"icon": "compass",
+			"tint": "turquoise"
 		},
 		"avant-postes": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"fermes": {
-			"icone": "ble",
-			"teinte": "orange"
+			"icon": "wheat",
+			"tint": "orange"
 		},
 		"villes": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"fiefs": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"shillings": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		},
 		"chartes": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"soufre": {
-			"icone": "tonneau",
-			"teinte": "vert"
+			"icon": "barrel",
+			"tint": "green"
 		}
 	}
 }

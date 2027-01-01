@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "brazil-imperial",
 	"version": 1,
-	"nom": "Brazil: Imperial",
-	"motsCles": [
+	"name": "Brazil: Imperial",
+	"keywords": [
 		"bresil",
 		"brésil",
 		"super meeple",
@@ -15,114 +15,114 @@
 		"4x",
 		"palais"
 	],
-	"symbole": "couronne",
-	"ambiance": "jungle",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "jungle",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pions Science sur ses bâtiments",
-			"valeur": {
-				"siVide": [
+			"label": "Pions Science sur ses bâtiments",
+			"value": {
+				"ifEmpty": [
 					"science",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "unites",
-			"libelle": "Unités recrutées",
-			"aide": "Lauriers découverts sur votre plateau, unités vaincues comprises",
+			"label": "Unités recrutées",
+			"help": "Lauriers découverts sur votre plateau, unités vaincues comprises",
 			"section": "Votre plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "produits",
-			"libelle": "Produits fabriqués",
-			"aide": "Lauriers découverts sur votre plateau",
+			"label": "Produits fabriqués",
+			"help": "Lauriers découverts sur votre plateau",
 			"section": "Votre plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "tableaux",
-			"libelle": "Tableaux",
-			"aide": "Points imprimés et points gagnés par leurs pouvoirs",
+			"label": "Tableaux",
+			"help": "Points imprimés et points gagnés par leurs pouvoirs",
 			"section": "Cartes et tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "missions",
-			"libelle": "Missions révélées et objectifs III",
-			"aide": "Cartes révélées, plus chaque objectif atteint de l'ère III, même si la carte n'est pas complète",
+			"label": "Missions révélées et objectifs III",
+			"help": "Cartes révélées, plus chaque objectif atteint de l'ère III, même si la carte n'est pas complète",
 			"section": "Cartes et tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "or",
-			"libelle": "Cartes Or",
-			"aide": "Seulement celles qui portent des points et que vous n'avez pas utilisées",
+			"label": "Cartes Or",
+			"help": "Seulement celles qui portent des points et que vous n'avez pas utilisées",
 			"section": "Cartes et tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "exploration",
-			"libelle": "Tuiles Exploration",
-			"aide": "Espèce inconnue : 1, 3 ou 5 points pour 1, 2 ou 3 tuiles. Culture : 2 points",
+			"label": "Tuiles Exploration",
+			"help": "Espèce inconnue : 1, 3 ou 5 points pour 1, 2 ou 3 tuiles. Culture : 2 points",
 			"section": "Cartes et tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "palais",
-			"libelle": "Palais",
-			"aide": "Bonus des palais placés. III : 1 par fonderie. IV : 2 par plantation. V : 1 par produit. VI : 1 par unité déployée",
+			"label": "Palais",
+			"help": "Bonus des palais placés. III : 1 par fonderie. IV : 2 par plantation. V : 1 par produit. VI : 1 par unité déployée",
 			"section": "Empire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments et villes",
-			"aide": "Lauriers des tuiles que vous contrôlez, y compris chez les autres",
+			"label": "Bâtiments et villes",
+			"help": "Lauriers des tuiles que vous contrôlez, y compris chez les autres",
 			"section": "Empire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "science",
-			"libelle": "Pions Science",
-			"unite": "un pion Science",
-			"aide": "Ceux posés sur vos bâtiments. Ils départagent une égalité et ne changent pas le total",
+			"label": "Pions Science",
+			"unit": "un pion Science",
+			"help": "Ceux posés sur vos bâtiments. Ils départagent une égalité et ne changent pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"unites",
 			"produits",
 			"tableaux",
@@ -134,12 +134,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Brazil: Imperial, Super Meeple, livret français",
+		"title": "Règle Brazil: Imperial, Super Meeple, livret français",
 		"url": "https://cdn.1j1ju.com/medias/b8/1d/70-brazil-imperial-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et carnet de score page 21, palais page 20. Le livret ne donne pas d'exemple chiffré. Il ne dit pas dans quelle ligne du carnet ranger les bonus des monarques."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et carnet de score page 21, palais page 20. Le livret ne donne pas d'exemple chiffré. Il ne dit pas dans quelle ligne du carnet ranger les bonus des monarques."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de pions Science sur ses bâtiments l'emporte, sinon la victoire est partagée.",
 		"Un bâtiment ou une ville pris à un adversaire compte pour la personne qui l'occupe à la fin.",
 		"Les bonus des palais III et IV ne valent que pour les fonderies et plantations que vous avez construites et que vous contrôlez encore.",

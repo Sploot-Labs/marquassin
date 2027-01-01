@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "the-mind",
   "version": 1,
-  "nom": "The Mind",
-  "symbole": "cartes",
-  "ambiance": "galaxie",
-  "motsCles": [
+  "name": "The Mind",
+  "symbol": "cards",
+  "theme": "galaxy",
+  "keywords": [
     "cartes",
     "coopératif",
     "silence",
@@ -14,59 +14,59 @@
     "oya",
     "warsch"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 4
   },
-  "mode": "cooperatif",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "victoires": [
+  "mode": "cooperative",
+  "rounds": 1,
+  "winner": "highest",
+  "victories": [
     {
-      "libelle": "Dernier niveau réussi",
-      "valeur": "victoire"
+      "label": "Dernier niveau réussi",
+      "value": "victoire"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "niveaux",
-      "type": "compteur",
-      "libelle": "Niveaux réussis",
+      "type": "counter",
+      "label": "Niveaux réussis",
       "min": 0,
       "max": 12,
-      "aide": "Il y en a 12 à deux, 10 à trois, 8 à quatre"
+      "help": "Il y en a 12 à deux, 10 à trois, 8 à quatre"
     },
     {
       "id": "victoire",
-      "type": "case",
-      "libelle": "Dernier niveau réussi",
+      "type": "check",
+      "label": "Dernier niveau réussi",
       "points": 1,
-      "facultatif": true,
-      "aide": "Niveau 12 à deux, 10 à trois, 8 à quatre"
+      "optional": true,
+      "help": "Niveau 12 à deux, 10 à trois, 8 à quatre"
     },
     {
       "id": "aveugle",
-      "type": "compteur",
-      "libelle": "Niveaux réussis à l'aveugle",
+      "type": "counter",
+      "label": "Niveaux réussis à l'aveugle",
       "min": 0,
       "max": 12,
-      "facultatif": true,
-      "aide": "Seulement si vous continuez après la victoire, cartes posées face cachée"
+      "optional": true,
+      "help": "Seulement si vous continuez après la victoire, cartes posées face cachée"
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "niveaux",
       "aveugle"
     ]
   },
   "source": {
-    "titre": "Règle The Mind, Oya, 2018",
+    "title": "Règle The Mind, Oya, 2018",
     "url": "https://media.play-in.com/pdf/rules_games/the_mind_regles_fr.pdf",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret français de l'éditeur, copie hébergée par une boutique."
+    "checkedOn": "2026-12-26",
+    "note": "Livret français de l'éditeur, copie hébergée par une boutique."
   },
-  "remarques": [
+  "notes": [
     "La partie est gagnée quand le dernier niveau est réussi, perdue quand l'équipe perd sa dernière vie.",
     "Le livret ne donne pas de score : le total est le nombre de niveaux réussis, ceux joués à l'aveugle compris."
   ]

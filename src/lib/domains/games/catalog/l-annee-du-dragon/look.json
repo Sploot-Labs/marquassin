@@ -1,41 +1,41 @@
 {
-	"titre": "Quelle province traverse l'année ?",
-	"champs": {
+	"title": "Quelle province traverse l'année ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"personnages": {
-			"icone": "joueurs",
-			"teinte": "rouge"
+			"icon": "players",
+			"tint": "red"
 		},
 		"moines-1": {
-			"icone": "de1",
-			"teinte": "brun"
+			"icon": "die1",
+			"tint": "brown"
 		},
 		"moines-2": {
-			"icone": "de2",
-			"teinte": "brun"
+			"icon": "die2",
+			"tint": "brown"
 		},
 		"moines-3": {
-			"icone": "de3",
-			"teinte": "brun"
+			"icon": "die3",
+			"tint": "brown"
 		},
 		"yuan": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"riz": {
-			"icone": "ble",
-			"teinte": "vert"
+			"icon": "wheat",
+			"tint": "green"
 		},
 		"artifice": {
-			"icone": "artifice",
-			"teinte": "violet"
+			"icon": "firework",
+			"tint": "purple"
 		},
 		"piste-personnages": {
-			"icone": "drapeau",
-			"teinte": "gris"
+			"icon": "flag",
+			"tint": "gray"
 		}
 	}
 }

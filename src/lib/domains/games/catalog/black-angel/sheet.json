@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "black-angel",
 	"version": 1,
-	"nom": "Black Angel",
-	"motsCles": [
+	"name": "Black Angel",
+	"keywords": [
 		"espace",
 		"vaisseau",
 		"ia",
@@ -17,120 +17,120 @@
 		"o'toole",
 		"dés"
 	],
-	"symbole": "soucoupe",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "saucer",
+	"theme": "galaxy",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste d'évaluation",
-			"aide": "Relevés avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste d'évaluation",
+			"help": "Relevés avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "orange-elements",
-			"libelle": "Éléments comptés par la tuile",
-			"unite": "un élément",
-			"aide": "Ce que montre la tuile Technologie avancée posée ici : 2 points par élément. 0 sans tuile",
+			"label": "Éléments comptés par la tuile",
+			"unit": "un élément",
+			"help": "Ce que montre la tuile Technologie avancée posée ici : 2 points par élément. 0 sans tuile",
 			"section": "Emplacement orange",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "orange-cartes",
-			"libelle": "Cartes récupérées à côté",
-			"unite": "une carte",
-			"aide": "Le maximum de la tuile est de 4 points, plus 2 par carte. 0 sans carte",
+			"label": "Cartes récupérées à côté",
+			"unit": "une carte",
+			"help": "Le maximum de la tuile est de 4 points, plus 2 par carte. 0 sans carte",
 			"section": "Emplacement orange",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "gris-elements",
-			"libelle": "Éléments comptés par la tuile",
-			"unite": "un élément",
-			"aide": "Ce que montre la tuile Technologie avancée posée ici : 2 points par élément. 0 sans tuile",
+			"label": "Éléments comptés par la tuile",
+			"unit": "un élément",
+			"help": "Ce que montre la tuile Technologie avancée posée ici : 2 points par élément. 0 sans tuile",
 			"section": "Emplacement gris",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "gris-cartes",
-			"libelle": "Cartes récupérées à côté",
-			"unite": "une carte",
-			"aide": "Le maximum de la tuile est de 4 points, plus 2 par carte. 0 sans carte",
+			"label": "Cartes récupérées à côté",
+			"unit": "une carte",
+			"help": "Le maximum de la tuile est de 4 points, plus 2 par carte. 0 sans carte",
 			"section": "Emplacement gris",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "vert-elements",
-			"libelle": "Éléments comptés par la tuile",
-			"unite": "un élément",
-			"aide": "Ce que montre la tuile Technologie avancée posée ici : 2 points par élément. 0 sans tuile",
+			"label": "Éléments comptés par la tuile",
+			"unit": "un élément",
+			"help": "Ce que montre la tuile Technologie avancée posée ici : 2 points par élément. 0 sans tuile",
 			"section": "Emplacement vert",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "vert-cartes",
-			"libelle": "Cartes récupérées à côté",
-			"unite": "une carte",
-			"aide": "Le maximum de la tuile est de 4 points, plus 2 par carte. 0 sans carte",
+			"label": "Cartes récupérées à côté",
+			"unit": "une carte",
+			"help": "Le maximum de la tuile est de 4 points, plus 2 par carte. 0 sans carte",
 			"section": "Emplacement vert",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "hors",
-			"libelle": "Autres tuiles avancées",
-			"aide": "Tuiles restées dans votre grille ou expulsées sans emplacement : 2 points par élément, 4 points au plus par tuile",
+			"label": "Autres tuiles avancées",
+			"help": "Tuiles restées dans votre grille ou expulsées sans emplacement : 2 points par élément, 4 points au plus par tuile",
 			"section": "Fin du voyage",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "restes",
-			"libelle": "Robots, ressources et vaisseaux",
-			"aide": "Robots en salle de repos, ressources et vaisseaux de votre stock, additionnés. 2 donnent 1 point. Mettez 0 si le Black Angel n'a pas atteint Spes",
+			"label": "Robots, ressources et vaisseaux",
+			"help": "Robots en salle de repos, ressources et vaisseaux de votre stock, additionnés. 2 donnent 1 point. Mettez 0 si le Black Angel n'a pas atteint Spes",
 			"section": "Fin du voyage",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-orange",
-			"libelle": "Points de l'emplacement orange",
-			"valeur": {
+			"label": "Points de l'emplacement orange",
+			"value": {
 				"min": [
 					{
-						"produit": [
+						"product": [
 							"orange-elements",
 							2
 						]
 					},
 					{
-						"somme": [
+						"sum": [
 							4,
 							{
-								"produit": [
+								"product": [
 									"orange-cartes",
 									2
 								]
@@ -142,20 +142,20 @@
 		},
 		{
 			"id": "points-gris",
-			"libelle": "Points de l'emplacement gris",
-			"valeur": {
+			"label": "Points de l'emplacement gris",
+			"value": {
 				"min": [
 					{
-						"produit": [
+						"product": [
 							"gris-elements",
 							2
 						]
 					},
 					{
-						"somme": [
+						"sum": [
 							4,
 							{
-								"produit": [
+								"product": [
 									"gris-cartes",
 									2
 								]
@@ -167,20 +167,20 @@
 		},
 		{
 			"id": "points-vert",
-			"libelle": "Points de l'emplacement vert",
-			"valeur": {
+			"label": "Points de l'emplacement vert",
+			"value": {
 				"min": [
 					{
-						"produit": [
+						"product": [
 							"vert-elements",
 							2
 						]
 					},
 					{
-						"somme": [
+						"sum": [
 							4,
 							{
-								"produit": [
+								"product": [
 									"vert-cartes",
 									2
 								]
@@ -192,8 +192,8 @@
 		},
 		{
 			"id": "points-restes",
-			"libelle": "Points des éléments restants",
-			"valeur": {
+			"label": "Points des éléments restants",
+			"value": {
 				"quotient": [
 					"restes",
 					2
@@ -202,7 +202,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-orange",
 			"points-gris",
@@ -212,12 +212,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Black Angel, Pearl Games, livret français V4",
+		"title": "Règle Black Angel, Pearl Games, livret français V4",
 		"url": "https://pearlgames.be/wp-content/uploads/2019/11/Black-Angel-Rules-V4_FR_LD.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et exemple page 13, emplacements page 7, tuiles Technologie avancée page A4 de l'annexe, solo dans la section sur Hal. Les maximums de saisie sont choisis larges, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et exemple page 13, emplacements page 7, tuiles Technologie avancée page A4 de l'annexe, solo dans la section sur Hal. Les maximums de saisie sont choisis larges, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la victoire est partagée.",
 		"Avec plusieurs tuiles avancées identiques, un même élément ne compte que pour une seule tuile.",
 		"Les débris posés sur vos tuiles Technologie rejoignent votre stock avant le décompte.",

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "everdell-duo",
 	"version": 1,
-	"nom": "Everdell Duo",
-	"motsCles": [
+	"name": "Everdell Duo",
+	"keywords": [
 		"everdell",
 		"starling games",
 		"matagot",
@@ -13,145 +13,145 @@
 		"lièvre",
 		"tortue"
 	],
-	"symbole": "soleil",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "sun",
+	"theme": "undergrowth",
+	"players": {
 		"min": 2,
 		"max": 2
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Événements réalisés",
-			"valeur": {
-				"siVide": [
+			"label": "Événements réalisés",
+			"value": {
+				"ifEmpty": [
 					"nb-evenements",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Ressources restantes",
-			"valeur": {
-				"siVide": [
+			"label": "Ressources restantes",
+			"value": {
+				"ifEmpty": [
 					"ressources",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Cartes dans la ville",
-			"valeur": {
-				"siVide": [
+			"label": "Cartes dans la ville",
+			"value": {
+				"ifEmpty": [
 					"cartes-ville",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Cartes en main",
-			"valeur": {
-				"siVide": [
+			"label": "Cartes en main",
+			"value": {
+				"ifEmpty": [
 					"cartes-main",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "base",
-			"libelle": "Valeur de base des cartes",
-			"aide": "Points imprimés sur toutes les cartes de votre ville",
+			"label": "Valeur de base des cartes",
+			"help": "Points imprimés sur toutes les cartes de votre ville",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": -10,
 			"max": 150
 		},
 		{
 			"id": "prosperite",
-			"libelle": "Bonus des cartes violettes",
-			"aide": "Sans leur valeur de base, déjà comptée au-dessus",
+			"label": "Bonus des cartes violettes",
+			"help": "Sans leur valeur de base, déjà comptée au-dessus",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons Point",
-			"aide": "Valeur totale de vos jetons 1 et 3",
+			"label": "Jetons Point",
+			"help": "Valeur totale de vos jetons 1 et 3",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				3
 			]
 		},
 		{
 			"id": "evenements",
-			"libelle": "Événements",
-			"aide": "Points de vos tuiles Événement, avec Voyage si vous l'avez gagné",
+			"label": "Événements",
+			"help": "Points de vos tuiles Événement, avec Voyage si vous l'avez gagné",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "nb-evenements",
-			"libelle": "Nombre d'événements réalisés",
-			"unite": "un événement",
-			"aide": "Premier départage, Voyage compris",
+			"label": "Nombre d'événements réalisés",
+			"unit": "un événement",
+			"help": "Premier départage, Voyage compris",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"unite": "une ressource",
-			"aide": "Deuxième départage",
+			"label": "Ressources restantes",
+			"unit": "une ressource",
+			"help": "Deuxième départage",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "cartes-ville",
-			"libelle": "Cartes dans la ville",
-			"unite": "une carte en ville",
-			"aide": "Troisième départage",
+			"label": "Cartes dans la ville",
+			"unit": "une carte en ville",
+			"help": "Troisième départage",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "cartes-main",
-			"libelle": "Cartes en main",
-			"unite": "une carte en main",
-			"aide": "Quatrième départage",
+			"label": "Cartes en main",
+			"unit": "une carte en main",
+			"help": "Quatrième départage",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 80
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"base",
 			"prosperite",
 			"jetons",
@@ -159,12 +159,12 @@
 		]
 	},
 	"source": {
-		"titre": "Everdell Duo, livret de règles en anglais",
+		"title": "Everdell Duo, livret de règles en anglais",
 		"url": "https://desktopgames.com.ua/games/8869/everdell_duo_rules_eng_compresse.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie du livret anglais hébergée par une boutique. Le livret français n'a pas pu être lu : les termes français peuvent différer de ceux de la boîte."
+		"checkedOn": "2026-12-27",
+		"note": "Copie du livret anglais hébergée par une boutique. Le livret français n'a pas pu être lu : les termes français peuvent différer de ceux de la boîte."
 	},
-	"remarques": [
+	"notes": [
 		"Voyage revient à qui a le plus de cartes, main et ville réunies. À égalité, personne ne le gagne.",
 		"Égalité : le plus d'événements, puis de ressources restantes, puis de cartes en ville, puis de cartes en main.",
 		"Cette feuille compte les parties l'un contre l'autre. Le mode coopératif, la campagne, le mode défi et le solo ne sont pas couverts."

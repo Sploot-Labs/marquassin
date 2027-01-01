@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -49,19 +49,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 95,
 			"B": 60,
 			"C": 88
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : paliers du Déshonneur, total négatif possible",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : paliers du Déshonneur, total négatif possible",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -123,20 +123,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -11,
 			"B": 19,
 			"C": 25,
 			"D": 34
 		},
-		"gagnants": [
+		"winners": [
 			"D"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux ennemis vaincus, Trolls compris",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux ennemis vaincus, Trolls compris",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -168,18 +168,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -211,11 +211,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 31,
 			"B": 31
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : Charles marque 19 points (points de B et C inventés)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : Charles marque 19 points (points de B et C inventés)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chene": 9,
@@ -24,19 +24,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 19,
 			"B": 9,
 			"C": 3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée au nombre d'espèces",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée au nombre d'espèces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cassia": 9,
@@ -54,18 +54,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 13,
 			"B": 13
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : sentier parfait de 8 cartes et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : sentier parfait de 8 cartes et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"magnolia": 19,
@@ -87,12 +87,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 19,
 			"B": 19,
 			"C": 5
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

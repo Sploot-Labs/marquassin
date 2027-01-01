@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, blasons de Bleu seuls (17 points) ; les autres cases à 0 et l'adversaire Vert sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, blasons de Bleu seuls (17 points) ; les autres cases à 0 et l'adversaire Vert sont inventés",
+		"rounds": 1,
+		"entries": {
 			"Bleu": {
 				"0": {
 					"piste": 0,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Bleu": 17,
 			"Vert": 8
 		},
-		"gagnants": [
+		"winners": [
 			"Bleu"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes, égalité en tête aux contrats, plus de 13 blasons, piste négative",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, égalité en tête aux contrats, plus de 13 blasons, piste négative",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -83,20 +83,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 112,
 			"B": 95,
 			"C": 103,
 			"D": -3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, rien pour le deuxième aux contrats, égalité départagée aux chameaux",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, rien pour le deuxième aux contrats, égalité départagée aux chameaux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -122,18 +122,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 48
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à trois, deuxième place partagée aux contrats, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, deuxième place partagée aux contrats, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -171,20 +171,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38,
 			"C": 24
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à trois, une seule personne a rempli des contrats",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, une seule personne a rempli des contrats",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -219,12 +219,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 10,
 			"C": 9
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -31,7 +31,7 @@
 		matches: Match[];
 		/** True on the invitation screen. */
 		inviting: boolean;
-		goTo: (view: 'fiche' | 'inviter') => void;
+		goTo: (view: 'card' | 'invite') => void;
 		/** The invitation was sent. */
 		onInvited: () => void;
 		onDone: () => void;
@@ -54,28 +54,28 @@
 	let asking = $state(false);
 
 	const links = $derived(app.links);
-	const linkInfo = $derived(links?.fiches[player.id]);
-	const friend = $derived(linkInfo?.compte ? links?.proches.find((p) => p.id === linkInfo.compte) : undefined);
+	const linkInfo = $derived(links?.cards[player.id]);
+	const friend = $derived(linkInfo?.account ? links?.relatives.find((p) => p.id === linkInfo.account) : undefined);
 	const others = $derived(visibleCards(players).filter((j) => j.id !== player.id));
 	/** The cards merged into this one. */
 	const merged = $derived(players.filter((j) => links?.alias[j.id] === player.id));
-	const isMe = $derived(links?.moi === player.id);
+	const isMe = $derived(links?.me === player.id);
 	/** Two different accounts are two people. */
-	const mergeable = $derived(others.filter((j) => !(linkInfo?.compte && links?.fiches[j.id]?.compte)));
+	const mergeable = $derived(others.filter((j) => !(linkInfo?.account && links?.cards[j.id]?.account)));
 	/** Without an account, so they can be shared. */
-	const unlinked = $derived(others.filter((j) => j.id !== links?.moi && !links?.fiches[j.id]?.compte));
-	const shareable = $derived((links?.proches ?? []).filter((p) => !linkInfo?.avec.includes(p.nom)));
-	const isNamedLikeMe = (j: Player) => sameName(j.nom, app.account?.nom ?? '');
+	const unlinked = $derived(others.filter((j) => j.id !== links?.me && !links?.cards[j.id]?.account));
+	const shareable = $derived((links?.relatives ?? []).filter((p) => !linkInfo?.with.includes(p.name)));
+	const isNamedLikeMe = (j: Player) => sameName(j.name, app.account?.name ?? '');
 	/* The starting answers, to correct if needed. */
 	// svelte-ignore state_referenced_locally
 	const namesake = unlinked.find(isNamedLikeMe);
 	let me = $state(namesake?.id ?? NEW);
 	// svelte-ignore state_referenced_locally
-	let answer = $state<'proche' | 'moi' | 'sans'>(linkInfo?.avec.length ? 'sans' : !links?.moi && isNamedLikeMe(player) ? 'moi' : 'proche');
+	let answer = $state<'proche' | 'me' | 'sans'>(linkInfo?.with.length ? 'sans' : !links?.me && isNamedLikeMe(player) ? 'me' : 'proche');
 	/** From the start, those who already played with this person. */
 	// svelte-ignore state_referenced_locally
 	const playedWith = new Set(
-		matches.map((p) => p.participants.flatMap((x) => x.joueurs.map((j) => j.id))).filter((l) => l.includes(player.id)).flat()
+		matches.map((p) => p.participants.flatMap((x) => x.players.map((j) => j.id))).filter((l) => l.includes(player.id)).flat()
 	);
 	// svelte-ignore state_referenced_locally
 	let shared = $state<string[]>(unlinked.filter((j) => playedWith.has(j.id)).map((j) => j.id));
@@ -95,18 +95,18 @@
 	}
 	async function send(extra: object) {
 		let self = others.find((j) => j.id === me);
-		if (!links?.moi && !self) {
-			self = newPlayer(app.account!.nom, players, newId(), { type: 'compte', id: app.account!.id });
-			await (await app.store()).save('joueur', self);
+		if (!links?.me && !self) {
+			self = newPlayer(app.account!.name, players, newId(), { type: 'account', id: app.account!.id });
+			await (await app.store()).save('player', self);
 			me = self.id;
 		}
 		await addToAccount([player, ...others.filter((j) => j.id === me || shared.includes(j.id))]);
-		return callApi<{ code?: string }>('POST', '/liens/demander', { joueur: player.id, moi: links?.moi ? undefined : me, joueurs: shared.filter((x) => x !== me), ...extra });
+		return callApi<{ code?: string }>('POST', '/links/request', { player: player.id, me: links?.me ? undefined : me, players: shared.filter((x) => x !== me), ...extra });
 	}
 	const submit = (e: SubmitEvent) => {
 		e.preventDefault();
 		return attempt(async () => {
-			await send({ identifiant: identifier });
+			await send({ identifier });
 			asking = true;
 			onInvited();
 		});
@@ -143,54 +143,54 @@
 			side = size;
 			qrPath = data.map((l, y) => l.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : '')).join('')).join('');
 		});
-	const shareWithFriend = (withId: { id: string; nom: string }) =>
+	const shareWithFriend = (withId: { id: string; name: string }) =>
 		attempt(async () => {
 			await addToAccount([player]);
-			await callApi('POST', '/liens/partager', { joueur: player.id, avec: withId.id });
-			messages.say(`${withId.nom} doit maintenant accepter, depuis sa page Joueurs.`);
+			await callApi('POST', '/links/share', { player: player.id, with: withId.id });
+			messages.say(`${withId.name} doit maintenant accepter, depuis sa page Joueurs.`);
 		});
 	const markMe = () =>
 		attempt(async () => {
 			await addToAccount([player]);
-			await saveLinks(await callApi<Links>('POST', '/liens/moi', { joueur: player.id }));
-			messages.say(`${player.nom}, c'est vous.`);
+			await saveLinks(await callApi<Links>('POST', '/links/me', { player: player.id }));
+			messages.say(`${player.name}, c'est vous.`);
 			onDone();
 		});
 	const separate = (j: Player) =>
 		attempt(async () => {
-			await saveLinks(await callApi<Links>('POST', '/liens/separer', { joueur: j.id }));
-			messages.say(j.id === player.id ? "Ce joueur n'est plus vous." : `${j.nom} a de nouveau deux cartes.`);
+			await saveLinks(await callApi<Links>('POST', '/links/detach', { player: j.id }));
+			messages.say(j.id === player.id ? "Ce joueur n'est plus vous." : `${j.name} a de nouveau deux cartes.`);
 		});
 	const mergeWithOther = () =>
 		attempt(async () => {
 			const b = others.find((j) => j.id === other);
 			if (!b) throw new Error('Choisissez la carte à réunir.');
 			await mergePlayers(player, b);
-			messages.say(`${player.nom} et ${b.nom} ne font plus qu'une carte.`);
+			messages.say(`${player.name} et ${b.name} ne font plus qu'une carte.`);
 			onDone();
 		});
-	const whereIs = (j: Player) => (j.partage.type === 'groupe' ? shareName(j.partage) : 'votre liste');
+	const whereIs = (j: Player) => (j.share.type === 'group' ? shareName(j.share) : 'votre liste');
 	const stop = () =>
 		attempt(async () => {
-			await saveLinks(await callApi<Links>('DELETE', `/liens/joueurs/${player.id}`));
+			await saveLinks(await callApi<Links>('DELETE', `/links/players/${player.id}`));
 			unlinking = false;
 			messages.say('Le partage est arrêté.');
 		});
 </script>
 
 {#if inviting}
-	<section class="stack" aria-label="Inviter {player.nom}">
+	<section class="stack" aria-label="Inviter {player.name}">
 		{#if sent}
-			<p role="status"><strong>Invitation envoyée.</strong> {player.nom} n'a plus qu'à toucher le lien. Vous n'avez rien d'autre à faire.</p>
+			<p role="status"><strong>Invitation envoyée.</strong> {player.name} n'a plus qu'à toucher le lien. Vous n'avez rien d'autre à faire.</p>
 			<button class="btn primary" type="button" onclick={onDone}>C'est fait</button>
 		{:else}
-			<p>{player.nom} retrouvera les parties jouées avec vous. Chacun verra les statistiques de l'autre.</p>
-			{#if !links?.moi && !namesake && unlinked.length}
+			<p>{player.name} retrouvera les parties jouées avec vous. Chacun verra les statistiques de l'autre.</p>
+			{#if !links?.me && !namesake && unlinked.length}
 				<div class="field">
 					<label for="{id}-moi">Et vous, qui êtes-vous dans cette liste ?</label>
 					<select id="{id}-moi" bind:value={me} onchange={resetLink}>
 						<option value={NEW}>Pas dans la liste, m'ajouter</option>
-						{#each unlinked as j (j.id)}<option value={j.id}>{j.nom}</option>{/each}
+						{#each unlinked as j (j.id)}<option value={j.id}>{j.name}</option>{/each}
 					</select>
 				</div>
 			{/if}
@@ -198,7 +198,7 @@
 				<fieldset onchange={resetLink}>
 					<legend>Suivre aussi ensemble, sans compte pour eux</legend>
 					{#each unlinked.filter((j) => j.id !== me) as j (j.id)}
-						<label class="check"><input type="checkbox" value={j.id} bind:group={shared} /><span>{j.nom}</span></label>
+						<label class="check"><input type="checkbox" value={j.id} bind:group={shared} /><span>{j.name}</span></label>
 					{/each}
 				</fieldset>
 			{/if}
@@ -215,15 +215,15 @@
 			{/if}
 			{#if qrPath}
 				<div class="scan" role="status">
-					<svg viewBox="0 0 {side} {side}" role="img" aria-label="Code à scanner pour {player.nom}"><path d={qrPath} /></svg>
-					<p>{player.nom} ouvre l'appareil photo de son téléphone et vise ce code.</p>
+					<svg viewBox="0 0 {side} {side}" role="img" aria-label="Code à scanner pour {player.name}"><path d={qrPath} /></svg>
+					<p>{player.name} ouvre l'appareil photo de son téléphone et vise ce code.</p>
 				</div>
 			{:else}<button class="btn" type="button" aria-disabled={busy} onclick={showQr}>À côté de vous ? Montrer un code</button>{/if}
 			<p class="quiet">L'invitation vaut 7 jours, pour une seule personne.</p>
 			<details>
 				<summary>J'ai son identifiant</summary>
 				{#if asking}
-					<p role="status">Si cet identifiant existe, la demande est partie. {player.nom} la trouvera en haut de sa page Joueurs.</p>
+					<p role="status">Si cet identifiant existe, la demande est partie. {player.name} la trouvera en haut de sa page Joueurs.</p>
 				{:else}
 					<form class="stack tight" onsubmit={submit}>
 						<div class="field">
@@ -242,34 +242,34 @@
 	<section class="stack tight" aria-labelledby="{id}-t">
 		{#if !app.account}
 			<h3 id="{id}-t">Jouer à plusieurs</h3>
-			<p>Avec un compte, vous pouvez inviter {player.nom} : chacun retrouve les parties jouées ensemble.</p>
+			<p>Avec un compte, vous pouvez inviter {player.name} : chacun retrouve les parties jouées ensemble.</p>
 			<div><a class="btn" href={resolve('/compte')}>Ouvrir un compte</a></div>
 		{:else if isMe}
 			<h3 id="{id}-t">C'est vous</h3>
 			<p>Vos parties vous suivent sur tous vos appareils.</p>
 		{:else if friend}
 			<h3 id="{id}-t">Vous êtes reliés</h3>
-			<p>C'est {friend.nom}. Vos parties communes arrivent chez vous deux.</p>
-		{:else if linkInfo?.compte}
-			<h3 id="{id}-t">{player.nom} a son compte</h3>
+			<p>C'est {friend.name}. Vos parties communes arrivent chez vous deux.</p>
+		{:else if linkInfo?.account}
+			<h3 id="{id}-t">{player.name} a son compte</h3>
 			<p>Reliez-vous pour suivre vos parties communes.</p>
-			<button class="btn primary" type="button" onclick={() => goTo('inviter')}>Inviter {player.nom}</button>
+			<button class="btn primary" type="button" onclick={() => goTo('invite')}>Inviter {player.name}</button>
 		{:else}
 			<h3 id="{id}-t">Qui est-ce ?</h3>
 			<div class="stack tight" role="radiogroup" aria-labelledby="{id}-t">
-				{#each [['proche', 'Un proche', 'Il ou elle retrouve ses parties sur son téléphone'], ['moi', "C'est moi", 'Ses parties deviennent les vôtres'], ['sans', 'Un joueur sans compte', "Un enfant, un invité : rien à faire de son côté"]] as const as [v, t, d] (v)}
+				{#each [['proche', 'Un proche', 'Il ou elle retrouve ses parties sur son téléphone'], ['me', "C'est moi", 'Ses parties deviennent les vôtres'], ['sans', 'Un joueur sans compte', "Un enfant, un invité : rien à faire de son côté"]] as const as [v, t, d] (v)}
 					<label class="role"><input type="radio" name="{id}-role" value={v} bind:group={answer} aria-describedby="{id}-{v}" aria-labelledby="{id}-{v}-t" /><strong id="{id}-{v}-t">{t}</strong><span class="quiet" id="{id}-{v}">{d}</span></label>
 				{/each}
 			</div>
 			{#if answer === 'proche'}
-				<button class="btn primary" type="button" onclick={() => goTo('inviter')}>Inviter {player.nom}</button>
-			{:else if answer === 'moi'}
-				{#if player.partage.type === 'groupe'}<p>Vous serez relié aux membres du groupe qui se sont aussi reconnus : chacun verra les statistiques de l'autre et les parties jouées ensemble.</p>{/if}
+				<button class="btn primary" type="button" onclick={() => goTo('invite')}>Inviter {player.name}</button>
+			{:else if answer === 'me'}
+				{#if player.share.type === 'group'}<p>Vous serez relié aux membres du groupe qui se sont aussi reconnus : chacun verra les statistiques de l'autre et les parties jouées ensemble.</p>{/if}
 				<button class="btn primary" type="button" aria-disabled={busy} onclick={markMe}>Oui, c'est moi</button>
 			{:else}
-				{#if linkInfo?.avec.length}<p>Vous suivez {player.nom} avec {joinNames(linkInfo.avec)}.</p>{/if}
-				{#each shareable as p (p.id)}<button class="btn" type="button" disabled={busy} onclick={() => shareWithFriend(p)}>Suivre {player.nom} avec {p.nom}</button>{/each}
-				{#if !shareable.length && !linkInfo?.avec.length}<p>Rien d'autre à faire : ses parties comptent déjà ici.</p>{/if}
+				{#if linkInfo?.with.length}<p>Vous suivez {player.name} avec {joinNames(linkInfo.with)}.</p>{/if}
+				{#each shareable as p (p.id)}<button class="btn" type="button" disabled={busy} onclick={() => shareWithFriend(p)}>Suivre {player.name} avec {p.name}</button>{/each}
+				{#if !shareable.length && !linkInfo?.with.length}<p>Rien d'autre à faire : ses parties comptent déjà ici.</p>{/if}
 			{/if}
 		{/if}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -278,17 +278,17 @@
 		<summary>Plus d'options</summary>
 		<div class="stack">
 			{#if app.account}
-				{#if player.partage.type === 'groupe'}<p>{shareName(player.partage)}.</p>{/if}
+				{#if player.share.type === 'group'}<p>{shareName(player.share)}.</p>{/if}
 				{#if isMe}<div><button class="btn" type="button" disabled={busy} onclick={() => separate(player)}>Ce n'est pas moi</button></div>{/if}
 				{#each merged as j (j.id)}
-					<div class="line"><span>Réuni avec {j.nom}, {whereIs(j)}</span><button class="btn" type="button" aria-label="Séparer {j.nom}, {whereIs(j)}" disabled={busy} onclick={() => separate(j)}>Séparer</button></div>
+					<div class="line"><span>Réuni avec {j.name}, {whereIs(j)}</span><button class="btn" type="button" aria-label="Séparer {j.name}, {whereIs(j)}" disabled={busy} onclick={() => separate(j)}>Séparer</button></div>
 				{/each}
 				{#if mergeable.length}
 					<div class="field">
-						<label for="{id}-autre">{player.nom} a une autre carte ?</label>
+						<label for="{id}-autre">{player.name} a une autre carte ?</label>
 						<select id="{id}-autre" bind:value={other}>
 							<option value="">Choisir</option>
-							{#each mergeable as j (j.id)}<option value={j.id}>{j.nom}, {whereIs(j)}</option>{/each}
+							{#each mergeable as j (j.id)}<option value={j.id}>{j.name}, {whereIs(j)}</option>{/each}
 						</select>
 					</div>
 					{#if other}
@@ -296,7 +296,7 @@
 						<div><button class="btn" type="button" aria-disabled={busy} onclick={mergeWithOther}>Réunir les deux cartes</button></div>
 					{/if}
 				{/if}
-				{#if friend || linkInfo?.avec.length}
+				{#if friend || linkInfo?.with.length}
 					{#if unlinking}
 						<div class="stack tight" role="alert">
 							<p>Les nouvelles parties et les statistiques ne passeront plus{friend ? ', même celles des joueurs que vous partagez ensemble' : ''}. Chacun garde les feuilles déjà reçues.</p>

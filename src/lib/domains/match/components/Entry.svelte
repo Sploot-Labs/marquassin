@@ -33,23 +33,23 @@
 
 	const uid = $props.id();
 	const idOf = (c: Field) => `${uid}-${c.id}`;
-	const round = $derived(match.position.manche);
-	const fields = $derived(fieldsOf(match.feuille, round));
-	const look = $derived(lookOf(match.feuille.id));
-	const columns = $derived(look.colonnes ?? 1);
-	const from = $derived(`de ${participant.nom}`);
+	const round = $derived(match.position.round);
+	const fields = $derived(fieldsOf(match.sheet, round));
+	const look = $derived(lookOf(match.sheet.id));
+	const columns = $derived(look.columns ?? 1);
+	const from = $derived(`de ${participant.name}`);
 	const valueOf = (c: Field) => readEntry(match, round, participant.id, c.id);
 
-	const numbers = $derived(fields.filter((c) => c.type === 'nombre'));
+	const numbers = $derived(fields.filter((c) => c.type === 'number'));
 	/** The cells where digits are typed: Enter goes from one to the next. */
-	const typed = $derived(fields.filter((c) => c.type === 'nombre' || c.type === 'compteur'));
+	const typed = $derived(fields.filter((c) => c.type === 'number' || c.type === 'counter'));
 	/** Cell whose keypad is open. If there is only one number, it is open by default. */
 	let activeId = $state<string | null>(null);
 	let mergeKey = $state('');
 	const byDefault = $derived(fields.length <= 2 && numbers.length === 1);
 	const openId = $derived(activeId ?? (byDefault ? numbers[0]!.id : null));
 	/** The keypad that is always open goes below the other cell, otherwise it pushes it off the screen. */
-	const keypadBelow = $derived(byDefault && fields.every((c) => c.type === 'nombre' || c.type === 'case'));
+	const keypadBelow = $derived(byDefault && fields.every((c) => c.type === 'number' || c.type === 'check'));
 
 	/* Changing player or round starts a new input. */
 	$effect(() => {
@@ -60,7 +60,7 @@
 	});
 
 	function focusField(c: Field) {
-		if (c.type === 'nombre') scrollToKeypad(c);
+		if (c.type === 'number') scrollToKeypad(c);
 		if (activeId === c.id && mergeKey) return;
 		activeId = c.id;
 		mergeKey = newId();
@@ -79,7 +79,7 @@
 		if (nextField) document.getElementById(idOf(nextField))?.focus();
 		else {
 			/* Puts away the keyboard of the phone before moving to the next player. */
-			if (c.type === 'compteur') document.getElementById(idOf(c))?.blur();
+			if (c.type === 'counter') document.getElementById(idOf(c))?.blur();
 			onNext();
 		}
 	}
@@ -99,23 +99,23 @@
 			{const view = $derived(fieldLook(look, c, round))}
 			{const tile = $derived(tileKind(s.fields, rank, columns))}
 			{const typing = $derived({ id: idOf(c), onFocus: () => focusField(c), onType: (n: number | null) => onEnter(c, n, mergeKey), onConfirm: () => confirmField(c) })}
-			<div class={['row', { 'beside-name': c.type === 'compteur' || (c.type === 'nombre' && !tile), tile, alone: tile === 'alone', dense: tile && columns > 2, open: tile && openId === c.id }]} data-tint={view.teinte}>
-				{#if c.type === 'cases'}
+			<div class={['row', { 'beside-name': c.type === 'counter' || (c.type === 'number' && !tile), tile, alone: tile === 'alone', dense: tile && columns > 2, open: tile && openId === c.id }]} data-tint={view.tint}>
+				{#if c.type === 'cells'}
 					<CellsInput field={c} {view} {value} {from} onEnter={(v) => onEnter(c, v)} onClear={() => set(c, null)} />
-				{:else if c.type === 'compteur'}
-					<CounterInput {...typing} field={c} {view} {value} player={participant.nom} onSet={(v) => set(c, v)} />
-				{:else if c.type === 'nombre'}
+				{:else if c.type === 'counter'}
+					<CounterInput {...typing} field={c} {view} {value} player={participant.name} onSet={(v) => set(c, v)} />
+				{:else if c.type === 'number'}
 					<NumberInput {...typing} field={c} {view} {value} {from} tile={!!tile} narrow={!!tile && columns > 2} active={openId === c.id} onClear={() => set(c, null)} />
-				{:else if c.type === 'choix'}
+				{:else if c.type === 'choice'}
 					<ChoiceInput id={idOf(c)} field={c} {view} {value} {from} onEnter={(v) => onEnter(c, v)} onClear={() => set(c, null)} />
 				{:else}
-					<CheckInput field={c} {view} checked={value === true} player={participant.nom} large={fields.length === 1} onEnter={(v) => onEnter(c, v)} />
+					<CheckInput field={c} {view} checked={value === true} player={participant.name} large={fields.length === 1} onEnter={(v) => onEnter(c, v)} />
 				{/if}
 			</div>
-			{#if c.type === 'nombre' && openId === c.id && !keypadBelow}{@render keypad(c)}{/if}
+			{#if c.type === 'number' && openId === c.id && !keypadBelow}{@render keypad(c)}{/if}
 		{/each}
 		{#if keypadBelow}
-			{#each s.fields.filter((c) => c.type === 'nombre') as c (c.id)}{@render keypad(c)}{/each}
+			{#each s.fields.filter((c) => c.type === 'number') as c (c.id)}{@render keypad(c)}{/each}
 		{/if}
 		</div>
 	</section>
@@ -126,10 +126,10 @@
 {#snippet keypad(c: NumberField)}
 	{const v = $derived(valueOf(c))}
 	<Keypad
-		name="{c.libelle} {from}"
+		name="{c.label} {from}"
 		value={typeof v === 'number' ? v : null}
 		negative={(c.min ?? -1) < 0}
-		shortcuts={c.raccourcis ?? []}
+		shortcuts={c.shortcuts ?? []}
 		onChange={(n) => onEnter(c, n, mergeKey)}
 		onNewTyping={() => (mergeKey = newId())}
 		target="{participant.id}|{round}|{c.id}"

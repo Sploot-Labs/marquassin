@@ -1,29 +1,29 @@
 {
-	"titre": "Qui prend à cœur ?",
-	"champs": {
+	"title": "Qui prend à cœur ?",
+	"fields": {
 		"preneur": {
-			"icone": "main",
-			"teinte": "bleu"
+			"icon": "hand",
+			"tint": "blue"
 		},
 		"plis": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"belote": {
-			"icone": "coeur",
-			"teinte": "rouge"
+			"icon": "heart",
+			"tint": "red"
 		},
 		"capot": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"annonces": {
-			"icone": "bulle",
-			"teinte": "violet"
+			"icon": "bubble",
+			"tint": "purple"
 		},
 		"litige": {
-			"icone": "eclair",
-			"teinte": "orange"
+			"icon": "bolt",
+			"tint": "orange"
 		}
 	}
 }

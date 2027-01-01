@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "pyramido",
 	"version": 1,
-	"nom": "Pyramido",
-	"motsCles": [
+	"name": "Pyramido",
+	"keywords": [
 		"pyramide",
 		"dominos",
 		"bijoux",
@@ -14,124 +14,124 @@
 		"étages",
 		"synapses games"
 	],
-	"symbole": "pyramide",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "pyramid",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 4,
-	"nomManche": "Étage",
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 4,
+	"roundName": "Étage",
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Moins de cartes de Recouvrement jouées",
-			"valeur": "recouvrements",
-			"sens": "plus-bas"
+			"label": "Moins de cartes de Recouvrement jouées",
+			"value": "recouvrements",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Meilleur étage",
-			"valeur": "meilleur-etage",
-			"sens": "plus-haut"
+			"label": "Meilleur étage",
+			"value": "meilleur-etage",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "zone-jaune",
-			"libelle": "Zone jaune",
-			"unite": "un bijou jaune",
-			"aide": "Icône croix ansée : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
+			"label": "Zone jaune",
+			"unit": "un bijou jaune",
+			"help": "Icône croix ansée : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
 			"section": "Icônes dans vos zones marquées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "zone-bleue",
-			"libelle": "Zone bleue",
-			"unite": "un bijou bleu",
-			"aide": "Icône chat : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
+			"label": "Zone bleue",
+			"unit": "un bijou bleu",
+			"help": "Icône chat : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
 			"section": "Icônes dans vos zones marquées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "zone-turquoise",
-			"libelle": "Zone turquoise",
-			"unite": "un bijou turquoise",
-			"aide": "Icône scarabée ailé : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
+			"label": "Zone turquoise",
+			"unit": "un bijou turquoise",
+			"help": "Icône scarabée ailé : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
 			"section": "Icônes dans vos zones marquées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "zone-verte",
-			"libelle": "Zone verte",
-			"unite": "un bijou vert",
-			"aide": "Icône lotus : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
+			"label": "Zone verte",
+			"unit": "un bijou vert",
+			"help": "Icône lotus : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
 			"section": "Icônes dans vos zones marquées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "zone-rouge",
-			"libelle": "Zone rouge",
-			"unite": "un bijou rouge",
-			"aide": "Icône œil : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
+			"label": "Zone rouge",
+			"unit": "un bijou rouge",
+			"help": "Icône œil : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
 			"section": "Icônes dans vos zones marquées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "zone-brune",
-			"libelle": "Zone brune",
-			"unite": "un bijou brun",
-			"aide": "Icône masque de pharaon : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
+			"label": "Zone brune",
+			"unit": "un bijou brun",
+			"help": "Icône masque de pharaon : 1 point chacune, tous étages reliés compris. 0 si la zone n'a pas de marqueur",
 			"section": "Icônes dans vos zones marquées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "recouvrements",
-			"libelle": "Cartes de Recouvrement jouées",
-			"unite": "une carte jouée",
-			"aide": "Sert seulement à départager une égalité : le moins l'emporte",
+			"label": "Cartes de Recouvrement jouées",
+			"unit": "une carte jouée",
+			"help": "Sert seulement à départager une égalité : le moins l'emporte",
 			"section": "En cas d'égalité",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "meilleur-etage",
-			"libelle": "Meilleur étage",
-			"aide": "Vos points à votre meilleur étage. Utile seulement si l'égalité persiste",
+			"label": "Meilleur étage",
+			"help": "Vos points à votre meilleur étage. Utile seulement si l'égalité persiste",
 			"section": "En cas d'égalité",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "nombre",
+			"scope": "match",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 150
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-plus-petite",
-			"libelle": "Plus petite zone marquée",
-			"valeur": {
+			"label": "Plus petite zone marquée",
+			"value": {
 				"min": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"zone-jaune",
 										0
 									]
@@ -140,14 +140,14 @@
 								0
 							]
 						},
-						"alors": "zone-jaune",
-						"sinon": 999
+						"then": "zone-jaune",
+						"else": 999
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"zone-bleue",
 										0
 									]
@@ -156,14 +156,14 @@
 								0
 							]
 						},
-						"alors": "zone-bleue",
-						"sinon": 999
+						"then": "zone-bleue",
+						"else": 999
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"zone-turquoise",
 										0
 									]
@@ -172,14 +172,14 @@
 								0
 							]
 						},
-						"alors": "zone-turquoise",
-						"sinon": 999
+						"then": "zone-turquoise",
+						"else": 999
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"zone-verte",
 										0
 									]
@@ -188,14 +188,14 @@
 								0
 							]
 						},
-						"alors": "zone-verte",
-						"sinon": 999
+						"then": "zone-verte",
+						"else": 999
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"zone-rouge",
 										0
 									]
@@ -204,14 +204,14 @@
 								0
 							]
 						},
-						"alors": "zone-rouge",
-						"sinon": 999
+						"then": "zone-rouge",
+						"else": 999
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"zone-brune",
 										0
 									]
@@ -220,20 +220,20 @@
 								0
 							]
 						},
-						"alors": "zone-brune",
-						"sinon": 999
+						"then": "zone-brune",
+						"else": 999
 					}
 				]
 			}
 		},
 		{
 			"id": "bonus-mino",
-			"libelle": "Bonus de Mino",
-			"valeur": {
-				"si": {
+			"label": "Bonus de Mino",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"somme": [
+							"sum": [
 								"zone-jaune",
 								"zone-bleue",
 								"zone-turquoise",
@@ -246,13 +246,13 @@
 						0
 					]
 				},
-				"alors": "interne-plus-petite",
-				"sinon": 0
+				"then": "interne-plus-petite",
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"zone-jaune",
 			"zone-bleue",
 			"zone-turquoise",
@@ -263,12 +263,12 @@
 		]
 	},
 	"source": {
-		"titre": "Pyramido, livret de règles français, Jeux Synapses Games, 2023",
+		"title": "Pyramido, livret de règles français, Jeux Synapses Games, 2023",
 		"url": "https://www.dropbox.com/scl/fi/b4n4aklbsblah4wlwvinr/FR-Pyramido-Rulebook_web.pdf?rlkey=5qlkjv1qfk9esf4pdyffa3xdh&dl=0",
-		"consulteLe": "2026-12-27",
-		"remarque": "Pointage pages 8, 10 et 11, égalités page 12. Plafonds choisis larges, le livret n'en donne pas. Le jeu Pyramido : Trésors oubliés n'est pas pris en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Pointage pages 8, 10 et 11, égalités page 12. Plafonds choisis larges, le livret n'en donne pas. Le jeu Pyramido : Trésors oubliés n'est pas pris en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Bonus de Mino : votre plus petite zone marquée compte une seconde fois. L'application l'ajoute, même si vous n'avez qu'une zone marquée.",
 		"Qui a le moins de points à un étage commence le suivant.",
 		"Qui n'a pas assez de cartes de Recouvrement pour remplir ses espaces vides perd la partie : l'application ne le vérifie pas.",

@@ -1,33 +1,33 @@
 {
-	"titre": "Qui bâtira la résidence idéale ?",
-	"champs": {
+	"title": "Qui bâtira la résidence idéale ?",
+	"fields": {
 		"repos": {
-			"icone": "coeur",
-			"teinte": "vert"
+			"icon": "heart",
+			"tint": "green"
 		},
 		"excedent": {
-			"icone": "eclair",
-			"teinte": "jaune"
+			"icon": "bolt",
+			"tint": "yellow"
 		},
 		"logements": {
-			"icone": "immeuble",
-			"teinte": "bleu"
+			"icon": "building",
+			"tint": "blue"
 		},
 		"ressources": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"emprunts": {
-			"icone": "moins",
-			"teinte": "rouge"
+			"icon": "minus",
+			"tint": "red"
 		},
 		"actions": {
-			"icone": "carte",
-			"teinte": "violet"
+			"icon": "card",
+			"tint": "purple"
 		},
 		"tours": {
-			"icone": "spirale",
-			"teinte": "gris"
+			"icon": "spiral",
+			"tint": "gray"
 		}
 	}
 }

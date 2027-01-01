@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16, bonus des pyramides terminées seulement (A Orange, B Bleu, C Violet) ; le reste, non chiffré, est à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16, bonus des pyramides terminées seulement (A Orange, B Bleu, C Violet) ; le reste, non chiffré, est à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -31,20 +31,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 5,
 			"C": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : partie complète à quatre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète à quatre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -82,20 +82,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 132,
 			"B": 116,
 			"C": 112,
 			"D": 110
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la piste de Sacrifices",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la piste de Sacrifices",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -115,18 +115,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 91,
 			"B": 91
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans avancée aux Sacrifices, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans avancée aux Sacrifices, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -155,12 +155,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60,
 			"C": 51
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -42,7 +42,7 @@ Le site ne se met jamais à jour sous une partie ouverte. La personne accepte la
 
 Les noms et les commentaires sont en anglais, pour ouvrir le projet à plus de contributeurs. Les textes affichés et les adresses des pages restent en français.
 
-Les noms de champs enregistrés passeront aussi à l'anglais, dans une livraison à part : un bouton convertira les données de chaque téléphone, et le serveur comprendra l'ancien format pendant 60 jours. Décidé le 28 décembre 2026, pas encore réalisé. D'ici là, le code mélange des noms anglais et des champs français. La conception est dans `docs/superpowers/specs`.
+Les noms enregistrés sont passés à l'anglais eux aussi, en une fois : un bouton convertit les données de chaque appareil, et le serveur comprend l'ancien site pendant 60 jours après la mise en ligne. Garder des champs français aurait évité ce passage, mais laissé deux langues dans chaque fichier pour toujours. Le nombre d'utilisateurs était encore petit, c'était le moment le moins risqué. Les identifiants des jeux et de leurs champs, comme `cartes` ou `points-zone`, restent en français : ce sont des données.
 
 ## D11. Les classes CSS restent en français pour l'instant
 

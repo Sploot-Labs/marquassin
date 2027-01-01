@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte final complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte final complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 88,
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 154,
 			"B": 132,
 			"C": 140
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : marqueur derrière la case départ",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : marqueur derrière la case départ",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": -4,
@@ -73,18 +73,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -1,
 			"B": 19
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au sénat",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au sénat",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -110,11 +110,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 90
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

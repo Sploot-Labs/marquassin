@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "dice-settlers",
 	"version": 1,
-	"nom": "Dice Settlers",
-	"motsCles": [
+	"name": "Dice Settlers",
+	"keywords": [
 		"colons",
 		"dés",
 		"settlers",
@@ -16,65 +16,65 @@
 		"pixie games",
 		"4x"
 	],
-	"symbole": "de",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "die",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "tuiles",
-			"libelle": "Tuiles de carte",
-			"aide": "Le grand nombre si vous contrôlez la tuile, le petit si vous venez juste après",
-			"type": "nombre",
+			"label": "Tuiles de carte",
+			"help": "Le grand nombre si vous contrôlez la tuile, le petit si vous venez juste après",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "des",
-			"libelle": "Dés possédés",
-			"unite": "un dé",
-			"aide": "Tous vos dés, sac compris. 3 points par paire, un dé seul ne vaut rien",
-			"type": "compteur",
+			"label": "Dés possédés",
+			"unit": "un dé",
+			"help": "Tous vos dés, sac compris. 3 points par paire, un dé seul ne vaut rien",
+			"type": "counter",
 			"min": 0,
 			"max": 51
 		},
 		{
 			"id": "technologies",
-			"libelle": "Technologies",
-			"aide": "Total des cartes qui portent encore votre marqueur, effets de fin de partie compris",
-			"type": "nombre",
+			"label": "Technologies",
+			"help": "Total des cartes qui portent encore votre marqueur, effets de fin de partie compris",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "maisons",
-			"libelle": "Maisons sur la carte",
-			"unite": "une maison",
-			"aide": "1 à 5 maisons rapportent 1, 4, 9, 16 ou 25 points",
-			"type": "compteur",
+			"label": "Maisons sur la carte",
+			"unit": "une maison",
+			"help": "1 à 5 maisons rapportent 1, 4, 9, 16 ou 25 points",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons de points",
-			"aide": "Valeur totale des étoiles gagnées pendant la partie",
-			"type": "nombre",
+			"label": "Jetons de points",
+			"help": "Valeur totale des étoiles gagnées pendant la partie",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-des",
-			"libelle": "Points des dés",
-			"valeur": {
-				"produit": [
+			"label": "Points des dés",
+			"value": {
+				"product": [
 					3,
 					{
 						"quotient": [
@@ -87,10 +87,10 @@
 		},
 		{
 			"id": "points-maisons",
-			"libelle": "Points des maisons",
-			"valeur": {
+			"label": "Points des maisons",
+			"value": {
 				"table": {
-					"valeur": "maisons",
+					"value": "maisons",
 					"points": [
 						0,
 						1,
@@ -104,7 +104,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"tuiles",
 			"points-des",
 			"technologies",
@@ -113,12 +113,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret de règles Dice Settlers, NSKN Games, anglais, 24 pages",
+		"title": "Livret de règles Dice Settlers, NSKN Games, anglais, 24 pages",
 		"url": "https://www.rulespal.com/rulebooks/dice-settlers.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 15, matériel pages 2 et 3. Livret français de Pixie Games introuvable, les termes français sont traduits ici. Copie du livret hébergée par un site tiers. Les maximums des tuiles, des technologies et des jetons sont choisis larges, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 15, matériel pages 2 et 3. Livret français de Pixie Games introuvable, les termes français sont traduits ici. Copie du livret hébergée par un site tiers. Les maximums des tuiles, des technologies et des jetons sont choisis larges, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : toutes les personnes à égalité gagnent.",
 		"Tuile de carte : en cas d'égalité pour le contrôle ou pour la place suivante, chaque personne concernée reçoit les points entiers.",
 		"Mode solo : comptez le robot comme un second joueur. Ajoutez à ses technologies 1 point par technologie (2 en mode difficile), et 1 point par ressource qui lui reste."

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, avec les chiffres isolés du livret chez A : Astrogo 32, Minerva 42, stockage 15, recherche 20 + 4",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, avec les chiffres isolés du livret chez A : Astrogo 32, Minerva 42, stockage 15, recherche 20 + 4",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"crypcoins": 12,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 131,
 			"B": 116
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité au total, victoire partagée, une compagnie sans valeur, jetons spéciaux laissés vides",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité au total, victoire partagée, une compagnie sans valeur, jetons spéciaux laissés vides",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"crypcoins": 10,
@@ -94,12 +94,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70,
 			"C": 64
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

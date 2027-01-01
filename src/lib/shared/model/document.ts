@@ -1,12 +1,12 @@
 export type Share =
-	| { type: 'appareil' }
-	| { type: 'compte'; id: string }
-	| { type: 'groupe'; id: string };
+	| { type: 'device' }
+	| { type: 'account'; id: string }
+	| { type: 'group'; id: string };
 
 export interface BaseDocument {
 	id: string;
-	partage: Share;
-	creeLe: number;
-	modifieLe: number;
-	supprimeLe?: number;
+	share: Share;
+	createdAt: number;
+	updatedAt: number;
+	deletedAt?: number;
 }

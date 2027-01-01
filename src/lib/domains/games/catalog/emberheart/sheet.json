@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "emberheart",
 	"version": 1,
-	"nom": "Dragonniers",
-	"motsCles": [
+	"name": "Dragonniers",
+	"keywords": [
 		"emberheart",
 		"dragonniers",
 		"dragons",
@@ -18,111 +18,111 @@
 		"mindclash",
 		"super meeple"
 	],
-	"symbole": "feu",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "fire",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cartes Dragon",
-			"valeur": {
-				"siVide": [
+			"label": "Cartes Dragon",
+			"value": {
+				"ifEmpty": [
 					"cartes-dragon",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "dragons",
-			"libelle": "Dragons",
-			"aide": "Total de la gloire de vos cartes Dragon, liées ou non. Avec la compétence de la face B, ajoutez 1 par dragon qui porte un équipement",
-			"type": "nombre",
+			"label": "Dragons",
+			"help": "Total de la gloire de vos cartes Dragon, liées ou non. Avec la compétence de la face B, ajoutez 1 par dragon qui porte un équipement",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "force",
-			"libelle": "Force",
-			"unite": "un niveau",
-			"aide": "Niveau atteint par le marqueur, de 0 à 7. Les niveaux 2, 4, 6 et 7 donnent 2, 5, 8 et 12 points, sans cumul",
+			"label": "Force",
+			"unit": "un niveau",
+			"help": "Niveau atteint par le marqueur, de 0 à 7. Les niveaux 2, 4, 6 et 7 donnent 2, 5, 8 et 12 points, sans cumul",
 			"section": "Compagnon dragon",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "perception",
-			"libelle": "Perception",
-			"unite": "un niveau",
+			"label": "Perception",
+			"unit": "un niveau",
 			"section": "Compagnon dragon",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "vitesse",
-			"libelle": "Vitesse",
-			"unite": "un niveau",
+			"label": "Vitesse",
+			"unit": "un niveau",
 			"section": "Compagnon dragon",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "heros",
-			"libelle": "Héros",
-			"aide": "Total de la gloire des héros liés à un dragon et dont la condition est remplie",
-			"type": "nombre",
+			"label": "Héros",
+			"help": "Total de la gloire des héros liés à un dragon et dont la condition est remplie",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "garnison",
-			"libelle": "Cartes Garnison",
-			"aide": "Total de la gloire des cartes Garnison complétées",
-			"type": "nombre",
+			"label": "Cartes Garnison",
+			"help": "Total de la gloire des cartes Garnison complétées",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "ecart",
-			"libelle": "Écart de flamme",
-			"unite": "une case",
-			"aide": "Nombre de cases entre votre marqueur et celui le plus à droite, qui note 0. Avant de compter, 3 équipements défaussés font reculer votre flamme de 1",
-			"type": "compteur",
+			"label": "Écart de flamme",
+			"unit": "une case",
+			"help": "Nombre de cases entre votre marqueur et celui le plus à droite, qui note 0. Avant de compter, 3 équipements défaussés font reculer votre flamme de 1",
+			"type": "counter",
 			"min": 0,
 			"max": 19
 		},
 		{
 			"id": "cartes-dragon",
-			"libelle": "Nombre de cartes Dragon",
-			"unite": "une carte Dragon",
-			"aide": "En cas d'égalité seulement",
+			"label": "Nombre de cartes Dragon",
+			"unit": "une carte Dragon",
+			"help": "En cas d'égalité seulement",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 45
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-attributs",
-			"libelle": "Points des attributs",
-			"valeur": {
-				"somme": [
+			"label": "Points des attributs",
+			"value": {
+				"sum": [
 					{
-						"paliers": {
-							"valeur": "force",
-							"seuils": [
+						"tiers": {
+							"value": "force",
+							"thresholds": [
 								[
 									0,
 									0
@@ -147,9 +147,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "perception",
-							"seuils": [
+						"tiers": {
+							"value": "perception",
+							"thresholds": [
 								[
 									0,
 									0
@@ -174,9 +174,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "vitesse",
-							"seuils": [
+						"tiers": {
+							"value": "vitesse",
+							"thresholds": [
 								[
 									0,
 									0
@@ -205,10 +205,10 @@
 		},
 		{
 			"id": "points-flamme",
-			"libelle": "Points de la flamme",
-			"valeur": {
+			"label": "Points de la flamme",
+			"value": {
 				"table": {
-					"valeur": {
+					"value": {
 						"min": [
 							"ecart",
 							10
@@ -232,7 +232,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"dragons",
 			"points-attributs",
 			"heros",
@@ -241,12 +241,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret de règles Dragonniers, Super Meeple, français, 24 pages",
+		"title": "Livret de règles Dragonniers, Super Meeple, français, 24 pages",
 		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/Emberheart-rulebook_final_v2024_FR_comp.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 21, pistes Attribut page 11, héros pages 22 et 23. Le barème de la flamme est lu sur l'image du plateau central, page 5. Les maximums des dragons, des héros et de la garnison sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 21, pistes Attribut page 11, héros pages 22 et 23. Le barème de la flamme est lu sur l'image du plateau central, page 5. Les maximums des dragons, des héros et de la garnison sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne qui a le plus de cartes Dragon l'emporte, puis la victoire est partagée.",
 		"Flamme : un écart de 1 à 4 cases donne autant de points, puis 5 donne 6, 6 donne 8, 7 donne 10, 8 donne 13, 9 donne 16, et 10 ou plus donne 20.",
 		"Les équipements ne se défaussent contre la flamme qu'à la dernière étape, après le décompte des héros."

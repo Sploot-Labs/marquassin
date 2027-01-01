@@ -1,11 +1,11 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "7-wonders-2",
 	"version": 2,
-	"nom": "7 Wonders (édition 2020)",
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"motsCles": [
+	"name": "7 Wonders (édition 2020)",
+	"symbol": "temple",
+	"theme": "antiquity",
+	"keywords": [
 		"cartes",
 		"civilisation",
 		"repos production",
@@ -16,162 +16,162 @@
 		"cities",
 		"armada"
 	],
-	"joueurs": {
+	"players": {
 		"min": 3,
 		"max": 7
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Trésor",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Trésor",
+			"value": "pieces",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "merveille",
-			"type": "nombre",
-			"libelle": "Merveille",
+			"type": "number",
+			"label": "Merveille",
 			"min": 0,
 			"max": 60,
-			"aide": "Étapes construites"
+			"help": "Étapes construites"
 		},
 		{
 			"id": "pieces",
-			"type": "nombre",
-			"libelle": "Pièces du trésor",
+			"type": "number",
+			"label": "Pièces du trésor",
 			"min": 0,
 			"max": 200,
-			"aide": "Nombre de pièces : 1 point pour 3"
+			"help": "Nombre de pièces : 1 point pour 3"
 		},
 		{
 			"id": "conflits",
-			"type": "nombre",
-			"libelle": "Conflits militaires",
+			"type": "number",
+			"label": "Conflits militaires",
 			"min": -12,
 			"max": 36,
-			"aide": "Victoires moins défaites, peut être négatif"
+			"help": "Victoires moins défaites, peut être négatif"
 		},
 		{
 			"id": "bleues",
-			"type": "nombre",
-			"libelle": "Cartes bleues",
+			"type": "number",
+			"label": "Cartes bleues",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "jaunes",
-			"type": "nombre",
-			"libelle": "Cartes jaunes",
+			"type": "number",
+			"label": "Cartes jaunes",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "compas",
-			"type": "compteur",
-			"libelle": "Compas",
-			"unite": "un compas",
+			"type": "counter",
+			"label": "Compas",
+			"unit": "un compas",
 			"min": 0,
 			"max": 15,
 			"section": "Cartes vertes"
 		},
 		{
 			"id": "roues",
-			"type": "compteur",
-			"libelle": "Roues",
-			"unite": "une roue",
+			"type": "counter",
+			"label": "Roues",
+			"unit": "une roue",
 			"min": 0,
 			"max": 15,
 			"section": "Cartes vertes"
 		},
 		{
 			"id": "tablettes",
-			"type": "compteur",
-			"libelle": "Tablettes",
-			"unite": "une tablette",
+			"type": "counter",
+			"label": "Tablettes",
+			"unit": "une tablette",
 			"min": 0,
 			"max": 15,
-			"aide": "Un symbole au choix se compte là où il rapporte le plus",
+			"help": "Un symbole au choix se compte là où il rapporte le plus",
 			"section": "Cartes vertes"
 		},
 		{
 			"id": "violettes",
-			"type": "nombre",
-			"libelle": "Cartes violettes",
+			"type": "number",
+			"label": "Cartes violettes",
 			"min": 0,
 			"max": 100,
 			"section": "Guildes",
-			"aide": "Avec Armada, 10 points au plus par carte"
+			"help": "Avec Armada, 10 points au plus par carte"
 		},
 		{
 			"id": "leaders",
-			"type": "nombre",
-			"libelle": "Leaders",
+			"type": "number",
+			"label": "Leaders",
 			"min": 0,
 			"max": 100,
-			"aide": "Cartes blanches, avec leurs bonus de fin de partie",
+			"help": "Cartes blanches, avec leurs bonus de fin de partie",
 			"section": "Extension Leaders",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "noires",
-			"type": "nombre",
-			"libelle": "Cartes noires",
+			"type": "number",
+			"label": "Cartes noires",
 			"min": 0,
 			"max": 80,
 			"section": "Extension Cities",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "dettes",
-			"type": "compteur",
-			"libelle": "Dettes",
-			"unite": "un point de dette",
+			"type": "counter",
+			"label": "Dettes",
+			"unit": "un point de dette",
 			"min": 0,
 			"max": 99,
-			"aide": "Total des jetons Dette : 1 point perdu chacun, 5 pour les grands",
+			"help": "Total des jetons Dette : 1 point perdu chacun, 5 pour les grands",
 			"section": "Extension Cities",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "conflits-maritimes",
-			"type": "nombre",
-			"libelle": "Conflits maritimes",
+			"type": "number",
+			"label": "Conflits maritimes",
 			"min": -6,
 			"max": 15,
-			"aide": "Victoires moins défaites, peut être négatif",
+			"help": "Victoires moins défaites, peut être négatif",
 			"section": "Extension Armada",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "flotte",
-			"type": "nombre",
-			"libelle": "Flotte bleue et cartes Armada",
+			"type": "number",
+			"label": "Flotte bleue et cartes Armada",
 			"min": 0,
 			"max": 80,
-			"aide": "Une carte Armada se compte ici ou avec sa couleur, pas les deux",
+			"help": "Une carte Armada se compte ici ou avec sa couleur, pas les deux",
 			"section": "Extension Armada",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "iles",
-			"type": "nombre",
-			"libelle": "Îles",
+			"type": "number",
+			"label": "Îles",
 			"min": 0,
 			"max": 80,
-			"aide": "Points des cartes Île",
+			"help": "Points des cartes Île",
 			"section": "Extension Armada",
-			"facultatif": true
+			"optional": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "tresor",
-			"libelle": "Points du trésor",
-			"valeur": {
+			"label": "Points du trésor",
+			"value": {
 				"quotient": [
 					"pieces",
 					3
@@ -180,29 +180,29 @@
 		},
 		{
 			"id": "science",
-			"libelle": "Points de science",
-			"valeur": {
-				"somme": [
+			"label": "Points de science",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"compas",
 							"compas"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"roues",
 							"roues"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"tablettes",
 							"tablettes"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							7,
 							{
 								"min": [
@@ -218,7 +218,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"merveille",
 			"tresor",
 			"conflits",
@@ -229,7 +229,7 @@
 			"leaders",
 			"noires",
 			{
-				"oppose": "dettes"
+				"negate": "dettes"
 			},
 			"conflits-maritimes",
 			"flotte",
@@ -237,12 +237,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret 7 Wonders, édition 2020, Repos Production",
+		"title": "Livret 7 Wonders, édition 2020, Repos Production",
 		"url": "https://cdn.svc.asmodee.net/production-rprod/storage/downloads/games/7wonders/en/sev-en02-rules-1716388903zBEZx.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livrets anglais, les français de cette édition n'ont pas été trouvés. Extensions lues dans les livrets de la nouvelle édition : Leaders (copie sur nastol.io), Cities et Armada (copies sur kubix.com.ua)."
+		"checkedOn": "2026-12-27",
+		"note": "Livrets anglais, les français de cette édition n'ont pas été trouvés. Extensions lues dans les livrets de la nouvelle édition : Leaders (copie sur nastol.io), Cities et Armada (copies sur kubix.com.ua)."
 	},
-	"remarques": [
+	"notes": [
 		"Sans extension, le décompte est le même que dans la première édition.",
 		"Égalité : le plus gros trésor l'emporte, puis la victoire est partagée.",
 		"Comptez avec les cartes vertes les symboles scientifiques apportés par les Leaders, les cartes noires, les cartes Armada et les îles.",

@@ -1,37 +1,37 @@
 {
-	"titre": "Qui sera le Roi des Pirates ?",
-	"champs": {
+	"title": "Qui sera le Roi des Pirates ?",
+	"fields": {
 		"doublons": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"rhums": {
-			"icone": "tonneau",
-			"teinte": "brun"
+			"icon": "barrel",
+			"tint": "brown"
 		},
 		"collection": {
-			"icone": "pot",
-			"teinte": "violet"
+			"icon": "pot",
+			"tint": "purple"
 		},
 		"majorite": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"reliques": {
-			"icone": "anneau",
-			"teinte": "turquoise"
+			"icon": "ring",
+			"tint": "turquoise"
 		},
 		"secrets": {
-			"icone": "enveloppe",
-			"teinte": "rouge"
+			"icon": "envelope",
+			"tint": "red"
 		},
 		"objets": {
-			"icone": "cle",
-			"teinte": "vert"
+			"icon": "key",
+			"tint": "green"
 		},
 		"place": {
-			"icone": "plume",
-			"teinte": "rouge"
+			"icon": "feather",
+			"tint": "red"
 		}
 	}
 }

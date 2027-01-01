@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 7 : Simon, 39 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 7 : Simon, 39 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 11,
@@ -11,17 +11,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux cartes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux cartes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -41,18 +41,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : même nombre de cartes, départage aux Soldats",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même nombre de cartes, départage aux Soldats",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -72,18 +72,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -103,19 +103,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : module Quête, une seule quête finie passe devant le total",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : module Quête, une seule quête finie passe devant le total",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -133,18 +133,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : module Quête, deux quêtes finies, le total décide",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : module Quête, deux quêtes finies, le total décide",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -162,18 +162,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : module Menace, un Géant de Givre et une Vermine non vaincus, total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : module Menace, un Géant de Givre et une Vermine non vaincus, total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 4,
@@ -190,11 +190,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -3,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

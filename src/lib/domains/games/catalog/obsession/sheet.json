@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "obsession",
 	"version": 1,
-	"nom": "Obsession",
-	"motsCles": [
+	"name": "Obsession",
+	"keywords": [
 		"super meeple",
 		"kayenta games",
 		"hallagan",
@@ -14,188 +14,188 @@
 		"domaine",
 		"domestiques"
 	],
-	"symbole": "maison",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "house",
+	"theme": "parlour",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Carte Fairchild",
-			"valeur": {
-				"siVide": [
+			"label": "Carte Fairchild",
+			"value": {
+				"ifEmpty": [
 					"fairchild",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Niveau de réputation",
-			"valeur": "reputation",
-			"sens": "plus-haut"
+			"label": "Niveau de réputation",
+			"value": "reputation",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Position du marqueur Réputation",
-			"valeur": {
-				"siVide": [
+			"label": "Position du marqueur Réputation",
+			"value": {
+				"ifEmpty": [
 					"position",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "ameliorations",
-			"libelle": "Tuiles Amélioration",
-			"aide": "Total des points en bas à droite des tuiles de votre organiseur, monuments compris",
-			"type": "nombre",
+			"label": "Tuiles Amélioration",
+			"help": "Total des points en bas à droite des tuiles de votre organiseur, monuments compris",
+			"type": "number",
 			"min": -50,
 			"max": 300
 		},
 		{
 			"id": "aristocratie",
-			"libelle": "Cartes Aristocratie",
-			"aide": "Toutes vos cartes, main et défausse : famille, invités et Fairchild. Attention aux points négatifs",
-			"type": "nombre",
+			"label": "Cartes Aristocratie",
+			"help": "Toutes vos cartes, main et défausse : famille, invités et Fairchild. Attention aux points négatifs",
+			"type": "number",
 			"min": -50,
 			"max": 300
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Cartes Objectif",
-			"aide": "Total des objectifs remplis seulement",
-			"type": "nombre",
+			"label": "Cartes Objectif",
+			"help": "Total des objectifs remplis seulement",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "reputation",
-			"libelle": "Niveau de réputation",
-			"aide": "Chiffre du compteur de votre plateau. Mode standard : 16 manches ; mode long : 20 manches",
-			"type": "choix",
+			"label": "Niveau de réputation",
+			"help": "Chiffre du compteur de votre plateau. Mode standard : 16 manches ; mode long : 20 manches",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				},
 				{
-					"valeur": 7,
-					"libelle": "Max (standard) ou 7 (long)"
+					"value": 7,
+					"label": "Max (standard) ou 7 (long)"
 				},
 				{
-					"valeur": 8,
-					"libelle": "8 (long)"
+					"value": 8,
+					"label": "8 (long)"
 				},
 				{
-					"valeur": 9,
-					"libelle": "Max (long)"
+					"value": 9,
+					"label": "Max (long)"
 				}
 			]
 		},
 		{
 			"id": "domestiques",
-			"libelle": "Domestiques",
-			"unite": "un domestique",
-			"aide": "2 points chacun, quel que soit leur type",
-			"type": "compteur",
+			"label": "Domestiques",
+			"unit": "un domestique",
+			"help": "2 points chacun, quel que soit leur type",
+			"type": "counter",
 			"min": 0,
 			"max": 33
 		},
 		{
 			"id": "livres",
-			"libelle": "Livres restantes",
-			"aide": "Somme en £ : 1 point pour 200 £, le reste ne compte pas",
-			"type": "nombre",
+			"label": "Livres restantes",
+			"help": "Somme en £ : 1 point pour 200 £, le reste ne compte pas",
+			"type": "number",
 			"min": 0,
 			"max": 20000,
-			"raccourcis": [
+			"shortcuts": [
 				100,
 				500
 			]
 		},
 		{
 			"id": "cartes-pv",
-			"libelle": "Cartes Points de victoire",
-			"aide": "Total des cartes gardées pour leurs points, sans celles jouées pour leur faveur",
-			"type": "nombre",
+			"label": "Cartes Points de victoire",
+			"help": "Total des cartes gardées pour leurs points, sans celles jouées pour leur faveur",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "fairchild",
-			"libelle": "Carte Fairchild",
-			"aide": "Gagnée à la dernière cour. Ne rapporte rien ici, ses points sont déjà dans les cartes Aristocratie",
+			"label": "Carte Fairchild",
+			"help": "Gagnée à la dernière cour. Ne rapporte rien ici, ses points sont déjà dans les cartes Aristocratie",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "position",
-			"libelle": "Position du marqueur Réputation",
-			"aide": "De 1 à 5 autour du compteur, si le niveau de réputation est le même",
+			"label": "Position du marqueur Réputation",
+			"help": "De 1 à 5 autour du compteur, si le niveau de réputation est le même",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-reputation",
-			"libelle": "Points de réputation",
-			"valeur": {
+			"label": "Points de réputation",
+			"value": {
 				"table": {
-					"valeur": "reputation",
+					"value": "reputation",
 					"points": [
 						0,
 						1,
@@ -213,9 +213,9 @@
 		},
 		{
 			"id": "points-domestiques",
-			"libelle": "Points des domestiques",
-			"valeur": {
-				"produit": [
+			"label": "Points des domestiques",
+			"value": {
+				"product": [
 					2,
 					"domestiques"
 				]
@@ -223,8 +223,8 @@
 		},
 		{
 			"id": "points-richesse",
-			"libelle": "Points de richesse",
-			"valeur": {
+			"label": "Points de richesse",
+			"value": {
 				"quotient": [
 					"livres",
 					200
@@ -233,7 +233,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"ameliorations",
 			"aristocratie",
 			"objectifs",
@@ -244,12 +244,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Obsession, Super Meeple, édition 2.3, jeu de base",
+		"title": "Règle Obsession, Super Meeple, édition 2.3, jeu de base",
 		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/FR_Obsession_r%C3%A8gles.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 14, modes standard et long page 7. Le livret chiffre des exemples par catégorie, sans total général. Le mode solo et les extensions ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 14, modes standard et long page 7. Le livret chiffre des exemples par catégorie, sans total général. Le mode solo et les extensions ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la carte Fairchild l'emporte, puis la réputation la plus élevée. Sinon, la victoire est partagée.",
 		"Les cartes de la famille valent 8 points en tout, 9 pour les Asquith. Ne les oubliez pas dans les cartes Aristocratie.",
 		"Une carte Points de victoire dont vous utilisez la faveur ne rapporte plus de points."

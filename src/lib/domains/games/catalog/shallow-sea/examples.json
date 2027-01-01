@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 : exemple de décompte",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : exemple de décompte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"carte-orange": 14,
@@ -17,17 +17,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 160
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux coquillages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux coquillages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"carte-orange": 10,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 143,
 			"B": 143
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"carte-orange": 10,
@@ -98,19 +98,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 143,
 			"B": 143
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo, 6 poissons sur la carte Poisson-lion, soit 8 points de moins",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, 6 poissons sur la carte Poisson-lion, soit 8 points de moins",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"carte-orange": 10,
@@ -126,17 +126,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 135
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : solo, 1 seul poisson sur la carte Poisson-lion, aucun malus",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, 1 seul poisson sur la carte Poisson-lion, aucun malus",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"carte-orange": 10,
@@ -152,10 +152,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 143
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

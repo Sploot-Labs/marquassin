@@ -1,11 +1,11 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "challengers",
 	"version": 1,
-	"nom": "Challengers!",
-	"symbole": "ballon",
-	"ambiance": "fete",
-	"motsCles": [
+	"name": "Challengers!",
+	"symbol": "ball",
+	"theme": "party",
+	"keywords": [
 		"z-man",
 		"1 more time games",
 		"tournoi",
@@ -14,90 +14,90 @@
 		"drapeau",
 		"deck"
 	],
-	"joueurs": {
+	"players": {
 		"min": 1,
 		"max": 8
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Trophées gagnés",
-			"valeur": {
-				"siVide": [
+			"label": "Trophées gagnés",
+			"value": {
+				"ifEmpty": [
 					"trophees",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Trophée de la manche la plus élevée",
-			"valeur": {
-				"siVide": [
+			"label": "Trophée de la manche la plus élevée",
+			"value": {
+				"ifEmpty": [
 					"manche-trophee",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "fans",
-			"type": "nombre",
-			"libelle": "Fans des jetons Fans",
+			"type": "number",
+			"label": "Fans des jetons Fans",
 			"min": 0,
 			"max": 60,
 			"section": "Après la septième manche"
 		},
 		{
 			"id": "fans-trophees",
-			"type": "nombre",
-			"libelle": "Fans des trophées",
+			"type": "number",
+			"label": "Fans des trophées",
 			"min": 0,
 			"max": 60,
 			"section": "Après la septième manche",
-			"aide": "Total au dos de vos jetons Trophée"
+			"help": "Total au dos de vos jetons Trophée"
 		},
 		{
 			"id": "trophees",
-			"type": "compteur",
-			"libelle": "Trophées gagnés",
-			"unite": "un trophée",
+			"type": "counter",
+			"label": "Trophées gagnés",
+			"unit": "un trophée",
 			"min": 0,
 			"max": 7,
 			"section": "En cas d'égalité de fans",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "manche-trophee",
-			"type": "compteur",
-			"libelle": "Manche du trophée le plus élevé",
-			"unite": "une manche",
+			"type": "counter",
+			"label": "Manche du trophée le plus élevé",
+			"unit": "une manche",
 			"min": 0,
 			"max": 7,
 			"section": "En cas d'égalité de fans",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "finale",
-			"type": "case",
-			"libelle": "Finale gagnée",
+			"type": "check",
+			"label": "Finale gagnée",
 			"points": 1,
 			"exclusive": true,
-			"facultatif": true,
+			"optional": true,
 			"section": "Finale",
-			"aide": "Entre les deux premiers au classement, sauf à 2 joueurs"
+			"help": "Entre les deux premiers au classement, sauf à 2 joueurs"
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "total-fans",
-			"libelle": "Total des fans",
-			"valeur": {
-				"somme": [
+			"label": "Total des fans",
+			"value": {
+				"sum": [
 					"fans",
 					"fans-trophees"
 				]
@@ -106,21 +106,21 @@
 	],
 	"score": "total-fans",
 	"source": {
-		"titre": "Livret de règles Challengers!, édition française, Z-Man Games",
+		"title": "Livret de règles Challengers!, édition française, Z-Man Games",
 		"url": "https://www.play-in.com/pdf/rules_games/challengers_regles_fr.pdf",
-		"consulteLe": "2026-12-25",
-		"remarque": "Copie du livret hébergée par une boutique."
+		"checkedOn": "2026-12-25",
+		"note": "Copie du livret hébergée par une boutique."
 	},
-	"remarques": [
+	"notes": [
 		"Qui gagne la finale gagne la partie, même avec moins de fans.",
 		"Tant que la finale n'est pas cochée, les deux premiers au classement sont les finalistes.",
 		"À 2 joueurs ou en solo contre le Robot, il n'y a pas de finale : le plus de fans gagne, et 11 fans d'avance après un match suffisent.",
 		"En solo, ajoutez le Robot comme participant."
 	],
-	"victoires": [
+	"victories": [
 		{
-			"libelle": "Finale gagnée",
-			"valeur": "finale"
+			"label": "Finale gagnée",
+			"value": "finale"
 		}
 	]
 }

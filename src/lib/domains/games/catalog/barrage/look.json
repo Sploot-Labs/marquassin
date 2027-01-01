@@ -1,25 +1,25 @@
 {
-	"titre": "Qui dompte la rivière ?",
-	"champs": {
+	"title": "Qui dompte la rivière ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"objectif": {
-			"icone": "usine",
-			"teinte": "orange"
+			"icon": "factory",
+			"tint": "orange"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"gouttes": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"energie": {
-			"icone": "eclair",
-			"teinte": "violet"
+			"icon": "bolt",
+			"tint": "purple"
 		}
 	}
 }

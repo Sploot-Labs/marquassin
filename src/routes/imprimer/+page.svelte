@@ -17,13 +17,13 @@
 
 	let match = $state.raw<Match | null>(null);
 	let sheet = $state.raw<Sheet | null>(null);
-	let custom = $state.raw<{ id: string; nom: string }[]>([]);
+	let custom = $state.raw<{ id: string; name: string }[]>([]);
 	let gameId = $state('pixies');
 	let players = $state(4);
 	let rounds = $state(10);
-	let paperChoice = $state<'boite' | 'A4' | 'A5'>('boite');
+	let paperChoice = $state<'box' | 'A4' | 'A5'>('box');
 	/** A played match is printed on a whole page; a blank sheet goes in the box. */
-	const inBox = $derived(!match && paperChoice === 'boite');
+	const inBox = $derived(!match && paperChoice === 'box');
 	const paper = $derived(paperChoice === 'A5' ? 'A5' : 'A4');
 	let boxLength = $state<number | null>(null);
 	let boxWidth = $state<number | null>(null);
@@ -51,18 +51,18 @@
 		}
 		sheet = f;
 		box = b;
-		players = f.mode === 'equipes' ? 2 : f.mode === 'cooperatif' ? 5 : Math.min(8, f.joueurs.max);
+		players = f.mode === 'teams' ? 2 : f.mode === 'cooperative' ? 5 : Math.min(8, f.players.max);
 		[boxLength, boxWidth] = b?.mm ? [b.mm[0]!, b.mm[1]!] : [null, null];
 	}
 	onMount(async () => {
 		const q = page.url.searchParams;
 		const store = await app.store();
-		custom = (await store.list('feuille')).map((x) => ({ id: x.id, nom: x.feuille.nom }));
+		custom = (await store.list('sheet')).map((x) => ({ id: x.id, name: x.sheet.name }));
 		const p = q.get('partie');
 		if (p) {
-			match = await store.get('partie', p);
+			match = await store.get('match', p);
 			if (match) {
-				sheet = match.feuille;
+				sheet = match.sheet;
 				return;
 			}
 			error = 'Cette partie est introuvable. Voici une feuille vierge à la place.';
@@ -86,21 +86,21 @@
 	});
 
 	const r = $derived(match && computeScores(match));
-	const names = $derived(match ? match.participants.map((p) => p.nom) : Array.from({ length: players }, () => ''));
+	const names = $derived(match ? match.participants.map((p) => p.name) : Array.from({ length: players }, () => ''));
 	const lines = $derived<Round[]>(
 		sheet
 			? [
-					...Array.from({ length: match ? match.manches : (sheet.manches ?? rounds) }, (_, i) => i),
+					...Array.from({ length: match ? match.rounds : (sheet.rounds ?? rounds) }, (_, i) => i),
 					...(hasFinalRound(sheet) ? (['F'] as const) : [])
 				]
 			: []
 	);
 	/** A single cell per round: the score line is enough. */
-	const single = $derived(sheet !== null && sheet.champs.length === 1);
+	const single = $derived(sheet !== null && sheet.fields.length === 1);
 	const nb = (n: number | null | undefined) => (n == null ? '' : formatNumber(n));
 </script>
 
-<svelte:head><title>{sheet ? `Imprimer ${sheet.nom}` : 'Imprimer une feuille'}, Marquassin</title></svelte:head>
+<svelte:head><title>{sheet ? `Imprimer ${sheet.name}` : 'Imprimer une feuille'}, Marquassin</title></svelte:head>
 
 <div class="stack settings">
 	<h1>Imprimer {match ? 'la partie' : 'une feuille vierge'}</h1>
@@ -110,16 +110,16 @@
 			<div class="field">
 				<label for="jeu">Jeu</label>
 				<select id="jeu" bind:value={gameId} onchange={() => choose(gameId)}>
-					{#each [...catalogue, ...custom] as j (j.id)}<option value={j.id}>{j.nom}</option>{/each}
+					{#each [...catalogue, ...custom] as j (j.id)}<option value={j.id}>{j.name}</option>{/each}
 				</select>
 			</div>
-			{#if !(inBox && sheet?.mode === 'cooperatif' && sheet.manches !== 1)}<div class="field">
-				<label for="joueurs">{sheet?.mode === 'equipes' ? 'Équipes' : sheet?.mode === 'cooperatif' ? 'Parties' : 'Joueurs'}</label>
+			{#if !(inBox && sheet?.mode === 'cooperative' && sheet.rounds !== 1)}<div class="field">
+				<label for="joueurs">{sheet?.mode === 'teams' ? 'Équipes' : sheet?.mode === 'cooperative' ? 'Parties' : 'Joueurs'}</label>
 				<select id="joueurs" bind:value={players}>
-					{#each { length: sheet?.mode === 'cooperatif' ? 8 : (sheet?.joueurs.max ?? 8) }, i}<option value={i + 1}>{i + 1}</option>{/each}
+					{#each { length: sheet?.mode === 'cooperative' ? 8 : (sheet?.players.max ?? 8) }, i}<option value={i + 1}>{i + 1}</option>{/each}
 				</select>
 			</div>{/if}
-			{#if sheet?.manches === null && !inBox}
+			{#if sheet?.rounds === null && !inBox}
 				<div class="field">
 					<label for="manches">Manches</label>
 					<select id="manches" bind:value={rounds}>{#each [5, 10, 15, 20] as n (n)}<option value={n}>{n}</option>{/each}</select>
@@ -129,7 +129,7 @@
 		<div class="field">
 			<label for="papier">Papier</label>
 			<select id="papier" bind:value={() => (match ? paper : paperChoice), (v) => (paperChoice = v)}>
-				{#if !match}<option value="boite">Boîte du jeu</option>{/if}
+				{#if !match}<option value="box">Boîte du jeu</option>{/if}
 				<option>A4</option><option>A5</option>
 			</select>
 		</div>
@@ -153,7 +153,7 @@
 			{#if layout}<p>{instruction(layout)}</p>
 			{:else if sheet}<p>Cette boîte est trop petite pour autant de colonnes. Choisissez moins de joueurs, ou le papier A4.</p>{/if}
 			{#if sheet && !measured}<p>Mesurez l'extérieur de votre boîte et indiquez sa longueur et sa largeur : la feuille prendra sa taille.</p>
-			{:else if box && !box.sur}<p>Les dimensions de cette boîte sont à vérifier : mesurez la vôtre avant de couper.</p>{/if}
+			{:else if box && !box.certain}<p>Les dimensions de cette boîte sont à vérifier : mesurez la vôtre avant de couper.</p>{/if}
 		</div>
 	{/if}
 	<div class="line">
@@ -176,12 +176,12 @@
 			{/if}
 		{:else}<article class="sheet" data-paper={paper} data-orientation={orientation}>
 			<div class="header">
-				<p class="title">{f.nom}</p>
-				<p>{match ? formatDate(match.termineeLe ?? match.creeLe) : 'Date :'}</p>
+				<p class="title">{f.name}</p>
+				<p>{match ? formatDate(match.finishedAt ?? match.createdAt) : 'Date :'}</p>
 			</div>
-			{#if match?.statut === 'terminee'}<p>{resultSentence(match)}</p>{/if}
+			{#if match?.status === 'finished'}<p>{resultSentence(match)}</p>{/if}
 			<table>
-				<caption class="sr">Feuille de scores de {f.nom}</caption>
+				<caption class="sr">Feuille de scores de {f.name}</caption>
 				<thead>
 					<tr>
 						<th scope="col"><span class="sr">Catégorie</span></th>
@@ -191,28 +191,28 @@
 				{#each lines as m (m)}
 					<tbody>
 						{#if !single}
-							{#if f.manches !== 1}
+							{#if f.rounds !== 1}
 								<tr class="round"><th scope="rowgroup" colspan={names.length + 1}>{roundName(f, m)}</th></tr>
 							{/if}
 							{#each fieldsOf(f, m) as c, i (c.id)}
-								{#if f.manches === 1 && c.section && c.section !== fieldsOf(f, m)[i - 1]?.section}
+								{#if f.rounds === 1 && c.section && c.section !== fieldsOf(f, m)[i - 1]?.section}
 									<tr class="round"><th scope="rowgroup" colspan={names.length + 1}>{c.section}</th></tr>
 								{/if}
 								<tr>
-									<th scope="row">{c.libelle}</th>
+									<th scope="row">{c.label}</th>
 									{#each names as _, k (k)}
-										<td>{#if match}{formatValue(c, readEntry(match, m, match.participants[k]!.id, c.id))}{:else if c.type === 'case'}<span class="square"></span>{/if}</td>
+										<td>{#if match}{formatValue(c, readEntry(match, m, match.participants[k]!.id, c.id))}{:else if c.type === 'check'}<span class="square"></span>{/if}</td>
 									{/each}
 								</tr>
 							{/each}
-							{#each (f.calculs ?? []).filter((c) => isShown(c) && (c.portee ?? 'manche') === (m === 'F' ? 'partie' : 'manche')) as c (c.id)}
+							{#each (f.computations ?? []).filter((c) => isShown(c) && (c.scope ?? 'round') === (m === 'F' ? 'match' : 'round')) as c (c.id)}
 								<tr class="computed">
-									<th scope="row">{c.libelle}</th>
+									<th scope="row">{c.label}</th>
 									{#each names as _, k (k)}<td>{nb(m === 'F' ? r?.participants[k]?.final?.computations[c.id] : r?.participants[k]?.rounds[m]?.computations[c.id])}</td>{/each}
 								</tr>
 							{/each}
 						{/if}
-						{#if single || f.manches !== 1}
+						{#if single || f.rounds !== 1}
 							<tr class={{ score: !single }}>
 								<th scope="row">{single ? roundName(f, m) : m === 'F' ? 'Points de fin' : 'Score de la manche'}</th>
 								{#each names as _, k (k)}<td>{nb(m === 'F' ? r?.participants[k]?.final?.score : r?.participants[k]?.rounds[m]?.score)}</td>{/each}
@@ -222,16 +222,16 @@
 				{/each}
 				<tbody>
 					<tr class="total"><th scope="row">Total</th>{#each names as _, k (k)}<td>{nb(r?.participants[k]?.total)}</td>{/each}</tr>
-					{#if r && f.mode !== 'cooperatif'}
-						<tr><th scope="row">Rang</th>{#each r.participants as x (x.participant.id)}<td>{x.participant.retire ? 'Retiré' : x.total === null ? '' : x.rank}</td>{/each}</tr>
+					{#if r && f.mode !== 'cooperative'}
+						<tr><th scope="row">Rang</th>{#each r.participants as x (x.participant.id)}<td>{x.participant.removed ? 'Retiré' : x.total === null ? '' : x.rank}</td>{/each}</tr>
 					{/if}
 				</tbody>
 			</table>
 			{#if match?.note}<p>Note : {match.note}</p>{/if}
 			{#if !match}
 				<div class="foot">
-					{#each f.champs.filter((c) => c.aide) as c (c.id)}<p>{c.libelle} : {c.aide}.</p>{/each}
-					{#each f.remarques ?? [] as x (x)}<p>{x}</p>{/each}
+					{#each f.fields.filter((c) => c.help) as c (c.id)}<p>{c.label} : {c.help}.</p>{/each}
+					{#each f.notes ?? [] as x (x)}<p>{x}</p>{/each}
 				</div>
 			{/if}
 		</article>{/if}

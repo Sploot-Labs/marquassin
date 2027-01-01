@@ -1,8 +1,8 @@
 [
   {
-    "nom": "légendaire, aucun explorateur perdu",
-    "manches": 1,
-    "saisies": {
+    "name": "légendaire, aucun explorateur perdu",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "artefact": true,
@@ -11,14 +11,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 4
     }
   },
   {
-    "nom": "or, un explorateur perdu",
-    "manches": 1,
-    "saisies": {
+    "name": "or, un explorateur perdu",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "artefact": true,
@@ -27,14 +27,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 3
     }
   },
   {
-    "nom": "argent, deux explorateurs perdus",
-    "manches": 1,
-    "saisies": {
+    "name": "argent, deux explorateurs perdus",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "artefact": true,
@@ -43,14 +43,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 2
     }
   },
   {
-    "nom": "bronze, trois explorateurs perdus",
-    "manches": 1,
-    "saisies": {
+    "name": "bronze, trois explorateurs perdus",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "artefact": true,
@@ -59,14 +59,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 1
     }
   },
   {
-    "nom": "bronze, cinq explorateurs perdus",
-    "manches": 1,
-    "saisies": {
+    "name": "bronze, cinq explorateurs perdus",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "artefact": true,
@@ -75,14 +75,14 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 1
     }
   },
   {
-    "nom": "oubliés, artefact non sorti",
-    "manches": 1,
-    "saisies": {
+    "name": "oubliés, artefact non sorti",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "artefact": false,
@@ -91,21 +91,21 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 0
     }
   },
   {
-    "nom": "case de l'artefact laissée vide",
-    "manches": 1,
-    "saisies": {
+    "name": "case de l'artefact laissée vide",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "perdus": 4
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 0
     }
   }

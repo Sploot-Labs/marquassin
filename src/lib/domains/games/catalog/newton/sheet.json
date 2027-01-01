@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "newton",
 	"version": 1,
-	"nom": "Newton",
-	"motsCles": [
+	"name": "Newton",
+	"keywords": [
 		"luciani",
 		"mangone",
 		"cranio creations",
@@ -14,156 +14,156 @@
 		"bibliothèque",
 		"pomme"
 	],
-	"symbole": "livreouvert",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "open-book",
+	"theme": "parlour",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Points gagnés pendant la partie, revenus de la sixième manche compris",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Points gagnés pendant la partie, revenus de la sixième manche compris",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "cartes-maitre",
-			"libelle": "Points inscrits sur les cartes Maître",
-			"aide": "Total des cartes Maître que vous avez jouées, 0 sinon",
-			"type": "nombre",
+			"label": "Points inscrits sur les cartes Maître",
+			"help": "Total des cartes Maître que vous avez jouées, 0 sinon",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces restantes",
-			"unite": "une pièce",
-			"aide": "Seulement si vous avez activé cet objectif. 1 point par pièce, 14 au plus",
+			"label": "Pièces restantes",
+			"unit": "une pièce",
+			"help": "Seulement si vous avez activé cet objectif. 1 point par pièce, 14 au plus",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "potions",
-			"libelle": "Potions restantes",
-			"unite": "une potion",
-			"aide": "Seulement si vous avez activé cet objectif. 2 points par potion, 14 au plus",
+			"label": "Potions restantes",
+			"unit": "une potion",
+			"help": "Seulement si vous avez activé cet objectif. 2 points par potion, 14 au plus",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "bonus",
-			"libelle": "Jetons Bonus ramassés",
-			"unite": "un jeton",
-			"aide": "Seulement si vous avez activé cet objectif. 2 points par jeton, 14 au plus",
+			"label": "Jetons Bonus ramassés",
+			"unit": "un jeton",
+			"help": "Seulement si vous avez activé cet objectif. 2 points par jeton, 14 au plus",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "universites",
-			"libelle": "Universités visitées",
-			"unite": "une université",
-			"aide": "Seulement si vous avez activé cet objectif. 3 points par université, 15 au plus",
+			"label": "Universités visitées",
+			"unit": "une université",
+			"help": "Seulement si vous avez activé cet objectif. 3 points par université, 15 au plus",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "terres",
-			"libelle": "Terres antiques visitées",
-			"unite": "une terre antique",
-			"aide": "Seulement si vous avez activé cet objectif. 5 points par terre antique",
+			"label": "Terres antiques visitées",
+			"unit": "une terre antique",
+			"help": "Seulement si vous avez activé cet objectif. 5 points par terre antique",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "etudiants",
-			"libelle": "Étudiants au bout d'un chemin",
-			"unite": "un étudiant",
-			"aide": "Seulement si vous avez activé cet objectif. 4 points par étudiant arrivé à une fin de chemin de la piste Technologie",
+			"label": "Étudiants au bout d'un chemin",
+			"unit": "un étudiant",
+			"help": "Seulement si vous avez activé cet objectif. 4 points par étudiant arrivé à une fin de chemin de la piste Technologie",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "maitres",
-			"libelle": "Cartes Maître jouées",
-			"unite": "une carte",
-			"aide": "Seulement si vous avez activé cet objectif. 4 points par carte, en plus des points inscrits dessus",
+			"label": "Cartes Maître jouées",
+			"unit": "une carte",
+			"help": "Seulement si vous avez activé cet objectif. 4 points par carte, en plus des points inscrits dessus",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "tuiles",
-			"libelle": "Tuiles posées dans la bibliothèque",
-			"unite": "une tuile",
-			"aide": "Seulement si vous avez activé cet objectif. 4 points toutes les 3 tuiles",
+			"label": "Tuiles posées dans la bibliothèque",
+			"unit": "une tuile",
+			"help": "Seulement si vous avez activé cet objectif. 4 points toutes les 3 tuiles",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "volumes",
-			"libelle": "Trios de volumes différents",
-			"unite": "un trio",
-			"aide": "Seulement si vous avez activé cet objectif. 5 points par trio, 15 au plus. Cartes en main, sur le bureau et cartes Maître, sans celles glissées dessous",
+			"label": "Trios de volumes différents",
+			"unit": "un trio",
+			"help": "Seulement si vous avez activé cet objectif. 5 points par trio, 15 au plus. Cartes en main, sur le bureau et cartes Maître, sans celles glissées dessous",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "actions",
-			"libelle": "Cartes Action hors départ",
-			"unite": "une carte",
-			"aide": "Seulement si vous avez activé cet objectif. 3 points par paire, 15 au plus. Cartes en main et sur le bureau, sans celles glissées dessous",
+			"label": "Cartes Action hors départ",
+			"unit": "une carte",
+			"help": "Seulement si vous avez activé cet objectif. 3 points par paire, 15 au plus. Cartes en main et sur le bureau, sans celles glissées dessous",
 			"section": "Objectifs activés",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-objectifs",
-			"libelle": "Points des objectifs",
-			"valeur": {
-				"somme": [
+			"label": "Points des objectifs",
+			"value": {
+				"sum": [
 					{
 						"min": [
 							14,
 							{
-								"siVide": [
+								"ifEmpty": [
 									{
-										"produit": [
+										"product": [
 											1,
 											"pieces"
 										]
@@ -177,9 +177,9 @@
 						"min": [
 							14,
 							{
-								"siVide": [
+								"ifEmpty": [
 									{
-										"produit": [
+										"product": [
 											2,
 											"potions"
 										]
@@ -193,9 +193,9 @@
 						"min": [
 							14,
 							{
-								"siVide": [
+								"ifEmpty": [
 									{
-										"produit": [
+										"product": [
 											2,
 											"bonus"
 										]
@@ -209,9 +209,9 @@
 						"min": [
 							15,
 							{
-								"siVide": [
+								"ifEmpty": [
 									{
-										"produit": [
+										"product": [
 											3,
 											"universites"
 										]
@@ -222,9 +222,9 @@
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"produit": [
+								"product": [
 									5,
 									"terres"
 								]
@@ -233,9 +233,9 @@
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"produit": [
+								"product": [
 									4,
 									"etudiants"
 								]
@@ -244,9 +244,9 @@
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"produit": [
+								"product": [
 									4,
 									"maitres"
 								]
@@ -255,9 +255,9 @@
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"produit": [
+								"product": [
 									4,
 									{
 										"quotient": [
@@ -274,9 +274,9 @@
 						"min": [
 							15,
 							{
-								"siVide": [
+								"ifEmpty": [
 									{
-										"produit": [
+										"product": [
 											5,
 											"volumes"
 										]
@@ -290,9 +290,9 @@
 						"min": [
 							15,
 							{
-								"siVide": [
+								"ifEmpty": [
 									{
-										"produit": [
+										"product": [
 											3,
 											{
 												"quotient": [
@@ -312,19 +312,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"cartes-maitre",
 			"interne-objectifs"
 		]
 	},
 	"source": {
-		"titre": "Newton Rulebook, Cranio Creations et CMON, jeu de base, en anglais",
+		"title": "Newton Rulebook, Cranio Creations et CMON, jeu de base, en anglais",
 		"url": "https://cdn.1j1ju.com/medias/4f/0e/7b-newton-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 11, objectifs pages 13 et 14. Le livret français n'a pas été trouvé : les noms du matériel sont traduits et peuvent différer de ceux de la boîte. Les extensions ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 11, objectifs pages 13 et 14. Le livret français n'a pas été trouvé : les noms du matériel sont traduits et peuvent différer de ceux de la boîte. Les extensions ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"Un objectif ne compte que si l'une de vos pièces l'occupe : cube Voyage, étudiant ou marqueur. Laissez les autres cases vides. Il y a six objectifs par partie, les mêmes pour tout le monde.",
 		"Égalité : la victoire est partagée.",
 		"En solo, votre score donne un niveau : 40 ou moins, illettré ; 41, scribe ; 51, étudiant ; 61, érudit ; 71, professeur ; 81, doyen ; 91, sommité ; 101, maître du savoir ; 111, génie ; au-delà de 120, légende de la science."

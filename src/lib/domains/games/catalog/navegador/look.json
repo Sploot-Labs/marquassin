@@ -1,61 +1,61 @@
 {
-	"titre": "Quelle dynastie ouvre les mers ?",
-	"champs": {
+	"title": "Quelle dynastie ouvre les mers ?",
+	"fields": {
 		"navires": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"ouvriers": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"colonies": {
-			"icone": "ile",
-			"teinte": "vert"
+			"icon": "island",
+			"tint": "green"
 		},
 		"privileges-colonies": {
-			"icone": "parchemin",
-			"teinte": "vert"
+			"icon": "scroll",
+			"tint": "green"
 		},
 		"fabriques": {
-			"icone": "usine",
-			"teinte": "orange"
+			"icon": "factory",
+			"tint": "orange"
 		},
 		"privileges-fabriques": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"explorateurs": {
-			"icone": "longuevue",
-			"teinte": "turquoise"
+			"icon": "spyglass",
+			"tint": "turquoise"
 		},
 		"privileges-explorateurs": {
-			"icone": "parchemin",
-			"teinte": "turquoise"
+			"icon": "scroll",
+			"tint": "turquoise"
 		},
 		"chantiers": {
-			"icone": "ancre",
-			"teinte": "brun"
+			"icon": "anchor",
+			"tint": "brown"
 		},
 		"privileges-chantiers": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"eglises": {
-			"icone": "temple",
-			"teinte": "gris"
+			"icon": "temple",
+			"tint": "gray"
 		},
 		"privileges-eglises": {
-			"icone": "parchemin",
-			"teinte": "gris"
+			"icon": "scroll",
+			"tint": "gray"
 		},
 		"navegador": {
-			"icone": "carte",
-			"teinte": "violet"
+			"icon": "card",
+			"tint": "purple"
 		}
 	}
 }

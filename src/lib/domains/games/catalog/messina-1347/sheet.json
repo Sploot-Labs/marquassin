@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "messina-1347",
 	"version": 1,
-	"nom": "Messina 1347",
-	"motsCles": [
+	"name": "Messina 1347",
+	"keywords": [
 		"messine",
 		"suchy",
 		"aparicio",
@@ -15,254 +15,254 @@
 		"moyen âge",
 		"ouvriers"
 	],
-	"symbole": "ancre",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "anchor",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Quartiers repeuplés",
-			"valeur": "quartiers",
-			"sens": "plus-haut"
+			"label": "Quartiers repeuplés",
+			"value": "quartiers",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Quartier repeuplé qui vaut le plus",
-			"valeur": "meilleur-quartier",
-			"sens": "plus-haut"
+			"label": "Quartier repeuplé qui vaut le plus",
+			"value": "meilleur-quartier",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés à la fin de la manche VI, avant la pénalité des rats. Ajoutez 50 ou 100 si votre jeton y est",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés à la fin de la manche VI, avant la pénalité des rats. Ajoutez 50 ou 100 si votre jeton y est",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "rats",
-			"libelle": "Jetons rat",
-			"unite": "un jeton rat",
-			"aide": "Tous vos jetons rat. Reculez aussi d'une case par jeton sur le registre de popularité avant de le lire",
-			"type": "compteur",
+			"label": "Jetons rat",
+			"unit": "un jeton rat",
+			"help": "Tous vos jetons rat. Reculez aussi d'une case par jeton sur le registre de popularité avant de le lire",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "registres",
-			"libelle": "Points des trois registres",
-			"aide": "Popularité, Ville et Église : additionnez les points inscrits sur les cases où se trouvent vos pions, après le recul dû aux rats",
+			"label": "Points des trois registres",
+			"help": "Popularité, Ville et Église : additionnez les points inscrits sur les cases où se trouvent vos pions, après le recul dû aux rats",
 			"section": "Registres",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "popularite",
-			"libelle": "Place sur le registre de popularité",
-			"aide": "Égalité : le plus de jetons incendie passe devant, un incendie majeur compte double. En solo, 1re si vous égalez ou dépassez l'adversaire",
+			"label": "Place sur le registre de popularité",
+			"help": "Égalité : le plus de jetons incendie passe devant, un incendie majeur compte double. En solo, 1re si vous égalez ou dépassez l'adversaire",
 			"section": "Registres",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		},
 		{
 			"id": "quartiers",
-			"libelle": "Quartiers repeuplés",
-			"unite": "un quartier",
-			"aide": "Le nombre d'hexagones que vous avez repeuplés",
+			"label": "Quartiers repeuplés",
+			"unit": "un quartier",
+			"help": "Le nombre d'hexagones que vous avez repeuplés",
 			"section": "Quartiers",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "points-quartiers",
-			"libelle": "Points inscrits sur ces quartiers",
-			"aide": "Additionnez les points des hexagones. Sans les 2 points de vos tuiles de repeuplement, déjà marqués pendant la partie",
+			"label": "Points inscrits sur ces quartiers",
+			"help": "Additionnez les points des hexagones. Sans les 2 points de vos tuiles de repeuplement, déjà marqués pendant la partie",
 			"section": "Quartiers",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments construits",
-			"unite": "un bâtiment",
-			"aide": "Ateliers et améliorations de cabane, sans les chariots. L'application n'en compte que 6",
+			"label": "Bâtiments construits",
+			"unit": "un bâtiment",
+			"help": "Ateliers et améliorations de cabane, sans les chariots. L'application n'en compte que 6",
 			"section": "Plateau parchemin",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "valeur-batiments",
-			"libelle": "Points par bâtiment",
-			"aide": "Valeur atteinte sur la première piste. Avec la face b, choisissez 0",
+			"label": "Points par bâtiment",
+			"help": "Valeur atteinte sur la première piste. Avec la face b, choisissez 0",
 			"section": "Plateau parchemin",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				}
 			]
 		},
 		{
 			"id": "bateaux",
-			"libelle": "Tuiles bateau",
-			"unite": "une tuile bateau",
-			"aide": "Toutes les cargaisons que vous avez prises",
+			"label": "Tuiles bateau",
+			"unit": "une tuile bateau",
+			"help": "Toutes les cargaisons que vous avez prises",
 			"section": "Plateau parchemin",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "valeur-bateaux",
-			"libelle": "Points par tuile bateau",
-			"aide": "Valeur atteinte sur la piste centrale. Avec la face b, choisissez 0",
+			"label": "Points par tuile bateau",
+			"help": "Valeur atteinte sur la piste centrale. Avec la face b, choisissez 0",
 			"section": "Plateau parchemin",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "valeur-quartiers",
-			"libelle": "Points par quartier repeuplé",
-			"aide": "Valeur atteinte sur la troisième piste. Avec la face b, choisissez 0",
+			"label": "Points par quartier repeuplé",
+			"help": "Valeur atteinte sur la troisième piste. Avec la face b, choisissez 0",
 			"section": "Plateau parchemin",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 7,
-					"libelle": "7"
+					"value": 7,
+					"label": "7"
 				}
 			]
 		},
 		{
 			"id": "restes",
-			"libelle": "Jetons restants",
-			"unite": "un jeton",
-			"aide": "Pièces, poutres, incendies et incendies majeurs, un par jeton. 3 jetons donnent 1 point",
+			"label": "Jetons restants",
+			"unit": "un jeton",
+			"help": "Pièces, poutres, incendies et incendies majeurs, un par jeton. 3 jetons donnent 1 point",
 			"section": "Restes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "parchemin-b",
-			"libelle": "Points du parchemin, face b",
-			"aide": "Total de vos trois pistes, à calculer selon votre plateau",
+			"label": "Points du parchemin, face b",
+			"help": "Total de vos trois pistes, à calculer selon votre plateau",
 			"section": "Variante avancée et solo",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "majorite",
-			"libelle": "Bonus de repeuplement",
-			"aide": "Variante avancée, pour le plus de quartiers : 10, 7 et 3 points. À deux, 7 pour la première place seulement. En solo, voyez les remarques",
+			"label": "Bonus de repeuplement",
+			"help": "Variante avancée, pour le plus de quartiers : 10, 7 et 3 points. À deux, 7 pour la première place seulement. En solo, voyez les remarques",
 			"section": "Variante avancée et solo",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "meilleur-quartier",
-			"libelle": "Votre quartier qui vaut le plus",
-			"aide": "Les points de votre meilleur hexagone repeuplé. Ne change pas le total",
+			"label": "Votre quartier qui vaut le plus",
+			"help": "Les points de votre meilleur hexagone repeuplé. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "penalite",
-			"libelle": "Pénalité des rats",
-			"valeur": {
-				"oppose": {
+			"label": "Pénalité des rats",
+			"value": {
+				"negate": {
 					"table": {
-						"valeur": {
+						"value": {
 							"min": [
 								"rats",
 								10
@@ -287,20 +287,20 @@
 		},
 		{
 			"id": "points-popularite",
-			"libelle": "Bonus de popularité",
-			"valeur": {
-				"si": {
+			"label": "Bonus de popularité",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"<=",
 						2
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "popularite",
+						"value": "popularite",
 						"points": [
 							0,
 							5,
@@ -310,9 +310,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "popularite",
+						"value": "popularite",
 						"points": [
 							0,
 							10,
@@ -326,9 +326,9 @@
 		},
 		{
 			"id": "points-batiments",
-			"libelle": "Points des bâtiments",
-			"valeur": {
-				"produit": [
+			"label": "Points des bâtiments",
+			"value": {
+				"product": [
 					{
 						"min": [
 							"batiments",
@@ -341,9 +341,9 @@
 		},
 		{
 			"id": "points-bateaux",
-			"libelle": "Points des bateaux",
-			"valeur": {
-				"produit": [
+			"label": "Points des bateaux",
+			"value": {
+				"product": [
 					"bateaux",
 					"valeur-bateaux"
 				]
@@ -351,9 +351,9 @@
 		},
 		{
 			"id": "points-repeuplement",
-			"libelle": "Points du repeuplement",
-			"valeur": {
-				"produit": [
+			"label": "Points du repeuplement",
+			"value": {
+				"product": [
 					"quartiers",
 					"valeur-quartiers"
 				]
@@ -361,8 +361,8 @@
 		},
 		{
 			"id": "points-restes",
-			"libelle": "Points des jetons restants",
-			"valeur": {
+			"label": "Points des jetons restants",
+			"value": {
 				"quotient": [
 					"restes",
 					3
@@ -371,7 +371,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"penalite",
 			"registres",
@@ -382,13 +382,13 @@
 			"points-repeuplement",
 			"points-restes",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"parchemin-b",
 					0
 				]
 			},
 			{
-				"siVide": [
+				"ifEmpty": [
 					"majorite",
 					0
 				]
@@ -396,12 +396,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Messina 1347, Delicious Games, livret français",
+		"title": "Règle Messina 1347, Delicious Games, livret français",
 		"url": "https://deliciousgames.org/image/catalog/rules/Messina%20-%20Rules_FRweb.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 17, variante avancée page 18, solo et exemple du parchemin page 19. La table des rats et les valeurs des trois pistes du parchemin, face a, sont lues sur les images. L'extension à cinq n'est pas prise en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 17, variante avancée page 18, solo et exemple du parchemin page 19. La table des rats et les valeurs des trois pistes du parchemin, face a, sont lues sur les images. L'extension à cinq n'est pas prise en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Le total peut devenir négatif si les rats coûtent plus que vos points.",
 		"Variante avancée : mettez 0 aux trois valeurs du parchemin, puis inscrivez le total de vos pistes de la face b. En cas d'égalité parfaite sur le bonus de repeuplement, les points des places concernées se partagent.",
 		"En solo, le bonus de repeuplement vaut 3 points pour 2 quartiers et 10 pour 4. Pour 3 quartiers, le livret se contredit : 4 dans le texte, 7 sur l'image.",

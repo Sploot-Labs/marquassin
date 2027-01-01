@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "descendance",
 	"version": 1,
-	"nom": "Descendance",
-	"motsCles": [
+	"name": "Descendance",
+	"keywords": [
 		"village",
 		"inka et markus brand",
 		"eggertspiele",
@@ -12,174 +12,174 @@
 		"générations",
 		"moyen âge"
 	],
-	"symbole": "livreouvert",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "open-book",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Clients servis",
-			"valeur": "servis",
-			"sens": "plus-haut"
+			"label": "Clients servis",
+			"value": "servis",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Membres de la famille encore vivants",
-			"valeur": "vivants",
-			"sens": "plus-haut"
+			"label": "Membres de la famille encore vivants",
+			"value": "vivants",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de Prestige",
-			"aide": "Votre position avant le décompte final, après la dernière messe",
-			"type": "nombre",
+			"label": "Piste de Prestige",
+			"help": "Votre position avant le décompte final, après la dernière messe",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cites",
-			"libelle": "Cités visitées",
-			"unite": "une cité",
-			"aide": "Comptez vos marqueurs sur la carte des voyages",
+			"label": "Cités visitées",
+			"unit": "une cité",
+			"help": "Comptez vos marqueurs sur la carte des voyages",
 			"section": "Voyage",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "niveau2",
-			"libelle": "Au 2e niveau",
-			"unite": "un membre au 2e niveau",
-			"aide": "2 points par membre ; le 1er niveau ne rapporte rien",
+			"label": "Au 2e niveau",
+			"unit": "un membre au 2e niveau",
+			"help": "2 points par membre ; le 1er niveau ne rapporte rien",
 			"section": "Chambre du Conseil",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "niveau3",
-			"libelle": "Au 3e niveau",
-			"unite": "un membre au 3e niveau",
-			"aide": "4 points par membre",
+			"label": "Au 3e niveau",
+			"unit": "un membre au 3e niveau",
+			"help": "4 points par membre",
 			"section": "Chambre du Conseil",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "niveau4",
-			"libelle": "Au 4e niveau",
-			"unite": "un membre au 4e niveau",
-			"aide": "6 points par membre",
+			"label": "Au 4e niveau",
+			"unit": "un membre au 4e niveau",
+			"help": "6 points par membre",
 			"section": "Chambre du Conseil",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "fenetre1",
-			"libelle": "Fenêtre la plus à droite",
-			"unite": "un membre à la 1re fenêtre",
-			"aide": "2 points par membre",
+			"label": "Fenêtre la plus à droite",
+			"unit": "un membre à la 1re fenêtre",
+			"help": "2 points par membre",
 			"section": "Église",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "fenetre2",
-			"libelle": "Deuxième fenêtre",
-			"unite": "un membre à la 2e fenêtre",
-			"aide": "3 points par membre, en partant de la droite",
+			"label": "Deuxième fenêtre",
+			"unit": "un membre à la 2e fenêtre",
+			"help": "3 points par membre, en partant de la droite",
 			"section": "Église",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "fenetre3",
-			"libelle": "Troisième fenêtre",
-			"unite": "un membre à la 3e fenêtre",
-			"aide": "4 points par membre, en partant de la droite",
+			"label": "Troisième fenêtre",
+			"unit": "un membre à la 3e fenêtre",
+			"help": "4 points par membre, en partant de la droite",
 			"section": "Église",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "fenetre4",
-			"libelle": "Fenêtre la plus à gauche",
-			"unite": "un membre à la dernière fenêtre",
-			"aide": "6 points par membre",
+			"label": "Fenêtre la plus à gauche",
+			"unit": "un membre à la dernière fenêtre",
+			"help": "6 points par membre",
 			"section": "Église",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "archives",
-			"libelle": "Membres dans les Archives",
-			"unite": "un membre dans les Archives",
-			"aide": "Sans les tombes anonymes ; rien avant le 3e membre",
+			"label": "Membres dans les Archives",
+			"unit": "un membre dans les Archives",
+			"help": "Sans les tombes anonymes ; rien avant le 3e membre",
 			"section": "Archives du Village",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "clients",
-			"libelle": "Tuiles Client",
-			"aide": "Total des points imprimés sur vos tuiles",
+			"label": "Tuiles Client",
+			"help": "Total des points imprimés sur vos tuiles",
 			"section": "Clients et pièces",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"aide": "1 point par pièce restante",
+			"label": "Pièces",
+			"help": "1 point par pièce restante",
 			"section": "Clients et pièces",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "servis",
-			"libelle": "Nombre de clients servis",
-			"unite": "un client",
-			"aide": "Comptez vos tuiles Client",
+			"label": "Nombre de clients servis",
+			"unit": "un client",
+			"help": "Comptez vos tuiles Client",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "vivants",
-			"libelle": "Membres encore vivants",
-			"unite": "un membre vivant",
-			"aide": "Seulement si l'égalité persiste après les clients",
+			"label": "Membres encore vivants",
+			"unit": "un membre vivant",
+			"help": "Seulement si l'égalité persiste après les clients",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "voyage",
-			"libelle": "Points de voyage",
-			"valeur": {
+			"label": "Points de voyage",
+			"value": {
 				"table": {
-					"valeur": "cites",
+					"value": "cites",
 					"points": [
 						0,
 						1,
@@ -194,23 +194,23 @@
 		},
 		{
 			"id": "conseil",
-			"libelle": "Points du Conseil",
-			"valeur": {
-				"somme": [
+			"label": "Points du Conseil",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"niveau2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"niveau3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							6,
 							"niveau4"
 						]
@@ -220,29 +220,29 @@
 		},
 		{
 			"id": "eglise",
-			"libelle": "Points de l'église",
-			"valeur": {
-				"somme": [
+			"label": "Points de l'église",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"fenetre1"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"fenetre2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"fenetre3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							6,
 							"fenetre4"
 						]
@@ -252,11 +252,11 @@
 		},
 		{
 			"id": "chronique",
-			"libelle": "Points des Archives",
-			"valeur": {
-				"paliers": {
-					"valeur": "archives",
-					"seuils": [
+			"label": "Points des Archives",
+			"value": {
+				"tiers": {
+					"value": "archives",
+					"thresholds": [
 						[
 							0,
 							0
@@ -279,7 +279,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"voyage",
 			"conseil",
@@ -290,12 +290,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Descendance (Village), Gigamic et eggertspiele, jeu de base",
+		"title": "Règle Descendance (Village), Gigamic et eggertspiele, jeu de base",
 		"url": "https://cdn.1j1ju.com/medias/73/56/c5-descendance-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, comparée au livret anglais de 2011. Les extensions et la Big Box n'ont pas été vérifiées."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, comparée au livret anglais de 2011. Les extensions et la Big Box n'ont pas été vérifiées."
 	},
-	"remarques": [
+	"notes": [
 		"Les 2 points donnés à chaque messe sont déjà sur la piste de Prestige : ne les comptez pas une seconde fois.",
 		"Les membres restés dans le sac noir et ceux des tombes anonymes ne rapportent rien.",
 		"Si l'égalité persiste après les membres encore vivants, le livret ne prévoit rien de plus."

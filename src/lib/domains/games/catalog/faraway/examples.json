@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "huit Régions et des Sanctuaires, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "huit Régions et des Sanctuaires, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"region-1": 0,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité tranchée par le plus petit numéro",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité tranchée par le plus petit numéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"region-1": 0,
@@ -85,19 +85,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50,
 			"C": 26
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "aucune quête remplie",
-		"manches": 1,
-		"saisies": {
+		"name": "aucune quête remplie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"region-1": 0,
@@ -125,11 +125,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 1
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

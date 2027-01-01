@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "reavers-of-midgard",
 	"version": 1,
-	"nom": "Maraudeurs de Midgard",
-	"motsCles": [
+	"name": "Maraudeurs de Midgard",
+	"keywords": [
 		"reavers of midgard",
 		"reavers",
 		"maraudeurs",
@@ -17,166 +17,166 @@
 		"grey fox",
 		"don't panic games"
 	],
-	"symbole": "epee",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "sword",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jetons de Faveur",
-			"valeur": "faveur",
-			"sens": "plus-haut"
+			"label": "Jetons de Faveur",
+			"value": "faveur",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de Gloire",
-			"aide": "Gloire marquée avant le calcul final, tours complets de la piste compris",
-			"type": "nombre",
+			"label": "Piste de Gloire",
+			"help": "Gloire marquée avant le calcul final, tours complets de la piste compris",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "terreur",
-			"libelle": "Pions de Terreur",
-			"unite": "un pion de Terreur",
-			"aide": "1 à 6 pions font perdre 1, 3, 6, 10, 15 ou 21 points, puis 6 de plus par pion",
-			"type": "compteur",
+			"label": "Pions de Terreur",
+			"unit": "un pion de Terreur",
+			"help": "1 à 6 pions font perdre 1, 3, 6, 10, 15 ou 21 points, puis 6 de plus par pion",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "artefacts",
-			"libelle": "Artefacts",
-			"aide": "Total de la Gloire indiquée sur vos cartes Artefact, plateau et Pile de Gloire réunis",
-			"type": "nombre",
+			"label": "Artefacts",
+			"help": "Total de la Gloire indiquée sur vos cartes Artefact, plateau et Pile de Gloire réunis",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "tresor",
-			"libelle": "Trésor",
-			"unite": "une carte Trésor",
-			"aide": "Nombre de cartes. Une série de 1 à 4 cartes vaut 2, 4, 9 ou 16",
+			"label": "Trésor",
+			"unit": "une carte Trésor",
+			"help": "Nombre de cartes. Une série de 1 à 4 cartes vaut 2, 4, 9 ou 16",
 			"section": "Butin de forteresse",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "art",
-			"libelle": "Objets d'art",
-			"unite": "une carte Objets d'art",
-			"aide": "Nombre de cartes. Une série de 1 à 3 cartes vaut 3, 6 ou 10",
+			"label": "Objets d'art",
+			"unit": "une carte Objets d'art",
+			"help": "Nombre de cartes. Une série de 1 à 3 cartes vaut 3, 6 ou 10",
 			"section": "Butin de forteresse",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "armure",
-			"libelle": "Armure",
-			"unite": "une carte Armure",
-			"aide": "Nombre de cartes. Une série de 1 à 6 cartes vaut 1, 2, 6, 12, 20 ou 30",
+			"label": "Armure",
+			"unit": "une carte Armure",
+			"help": "Nombre de cartes. Une série de 1 à 6 cartes vaut 1, 2, 6, 12, 20 ou 30",
 			"section": "Butin de forteresse",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "gorm",
-			"libelle": "Tapisserie de Gorm",
-			"unite": "une tapisserie de Gorm",
-			"aide": "Les trois tapisseries différentes valent 15. Hors série, chacune vaut 2",
+			"label": "Tapisserie de Gorm",
+			"unit": "une tapisserie de Gorm",
+			"help": "Les trois tapisseries différentes valent 15. Hors série, chacune vaut 2",
 			"section": "Butin de forteresse",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "buigh",
-			"libelle": "Tapisserie de Buigh",
-			"unite": "une tapisserie de Buigh",
+			"label": "Tapisserie de Buigh",
+			"unit": "une tapisserie de Buigh",
 			"section": "Butin de forteresse",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "dearg",
-			"libelle": "Tapisserie de Dearg",
-			"unite": "une tapisserie de Dearg",
+			"label": "Tapisserie de Dearg",
+			"unit": "une tapisserie de Dearg",
 			"section": "Butin de forteresse",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "ferme",
-			"libelle": "Pions de Ferme",
-			"unite": "un pion de Ferme",
-			"aide": "1 à 3 points par pion selon leur nombre. 3 de plus pour qui en a le plus",
+			"label": "Pions de Ferme",
+			"unit": "un pion de Ferme",
+			"help": "1 à 3 points par pion selon leur nombre. 3 de plus pour qui en a le plus",
 			"section": "Pions pillés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "mur",
-			"libelle": "Pions de Mur",
-			"unite": "un pion de Mur",
-			"aide": "2 à 4 points par pion selon leur nombre. 4 de plus pour qui en a le plus",
+			"label": "Pions de Mur",
+			"unit": "un pion de Mur",
+			"help": "2 à 4 points par pion selon leur nombre. 4 de plus pour qui en a le plus",
 			"section": "Pions pillés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "bastion",
-			"libelle": "Pions de Bastion",
-			"unite": "un pion de Bastion",
-			"aide": "3 à 5 points par pion selon leur nombre. 5 de plus pour qui en a le plus",
+			"label": "Pions de Bastion",
+			"unit": "un pion de Bastion",
+			"help": "3 à 5 points par pion selon leur nombre. 5 de plus pour qui en a le plus",
 			"section": "Pions pillés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "propheties",
-			"libelle": "Prophéties",
-			"aide": "Total de la Gloire que donnent vos cartes de Prophétie",
-			"type": "nombre",
+			"label": "Prophéties",
+			"help": "Total de la Gloire que donnent vos cartes de Prophétie",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "faveur",
-			"libelle": "Jetons de Faveur",
-			"unite": "une Faveur",
-			"aide": "Ne rapportent rien, départagent une égalité. Un grand jeton compte pour 5",
+			"label": "Jetons de Faveur",
+			"unit": "une Faveur",
+			"help": "Ne rapportent rien, départagent une égalité. Un grand jeton compte pour 5",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "perte-terreur",
-			"libelle": "Gloire perdue par la Terreur",
-			"valeur": {
-				"oppose": {
-					"somme": [
+			"label": "Gloire perdue par la Terreur",
+			"value": {
+				"negate": {
+					"sum": [
 						{
 							"table": {
-								"valeur": {
+								"value": {
 									"min": [
 										"terreur",
 										6
@@ -194,7 +194,7 @@
 							}
 						},
 						{
-							"produit": [
+							"product": [
 								6,
 								{
 									"max": [
@@ -215,13 +215,13 @@
 		},
 		{
 			"id": "points-butin",
-			"libelle": "Points du Butin de forteresse",
-			"valeur": {
-				"somme": [
+			"label": "Points du Butin de forteresse",
+			"value": {
+				"sum": [
 					{
-						"somme": [
+						"sum": [
 							{
-								"produit": [
+								"product": [
 									16,
 									{
 										"quotient": [
@@ -233,11 +233,11 @@
 							},
 							{
 								"table": {
-									"valeur": {
+									"value": {
 										"difference": [
 											"tresor",
 											{
-												"produit": [
+												"product": [
 													4,
 													{
 														"quotient": [
@@ -260,9 +260,9 @@
 						]
 					},
 					{
-						"somme": [
+						"sum": [
 							{
-								"produit": [
+								"product": [
 									10,
 									{
 										"quotient": [
@@ -274,11 +274,11 @@
 							},
 							{
 								"table": {
-									"valeur": {
+									"value": {
 										"difference": [
 											"art",
 											{
-												"produit": [
+												"product": [
 													3,
 													{
 														"quotient": [
@@ -300,9 +300,9 @@
 						]
 					},
 					{
-						"somme": [
+						"sum": [
 							{
-								"produit": [
+								"product": [
 									30,
 									{
 										"quotient": [
@@ -314,11 +314,11 @@
 							},
 							{
 								"table": {
-									"valeur": {
+									"value": {
 										"difference": [
 											"armure",
 											{
-												"produit": [
+												"product": [
 													6,
 													{
 														"quotient": [
@@ -343,25 +343,25 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							"gorm"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							"buigh"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							"dearg"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							9,
 							{
 								"min": [
@@ -377,16 +377,16 @@
 		},
 		{
 			"id": "points-pions",
-			"libelle": "Points des pions",
-			"valeur": {
-				"somme": [
+			"label": "Points des pions",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"ferme",
 							{
-								"paliers": {
-									"valeur": "ferme",
-									"seuils": [
+								"tiers": {
+									"value": "ferme",
+									"thresholds": [
 										[
 											0,
 											1
@@ -405,12 +405,12 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"mur",
 							{
-								"paliers": {
-									"valeur": "mur",
-									"seuils": [
+								"tiers": {
+									"value": "mur",
+									"thresholds": [
 										[
 											0,
 											2
@@ -429,12 +429,12 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"bastion",
 							{
-								"paliers": {
-									"valeur": "bastion",
-									"seuils": [
+								"tiers": {
+									"value": "bastion",
+									"thresholds": [
 										[
 											0,
 											3
@@ -457,10 +457,10 @@
 		},
 		{
 			"id": "majorite-ferme",
-			"libelle": "Majorité de Ferme",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Majorité de Ferme",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"ferme",
@@ -473,25 +473,25 @@
 								"ferme",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "ferme"
+										"value": "ferme"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "majorite-mur",
-			"libelle": "Majorité de Mur",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Majorité de Mur",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"mur",
@@ -504,25 +504,25 @@
 								"mur",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "mur"
+										"value": "mur"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 4,
-				"sinon": 0
+				"then": 4,
+				"else": 0
 			}
 		},
 		{
 			"id": "majorite-bastion",
-			"libelle": "Majorité de Bastion",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Majorité de Bastion",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"bastion",
@@ -535,22 +535,22 @@
 								"bastion",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "bastion"
+										"value": "bastion"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 5,
-				"sinon": 0
+				"then": 5,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"perte-terreur",
 			"artefacts",
@@ -563,12 +563,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret de règles Maraudeurs de Midgard, Don't Panic Games, français, 20 pages",
+		"title": "Livret de règles Maraudeurs de Midgard, Don't Panic Games, français, 20 pages",
 		"url": "https://www.dontpanicgames.com/static/Maraudeurs-Midgard-regles-vf.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 13, exemples pages 14 et 15, séries du Butin pages 10 et 17. Les maximums de la piste, des Artefacts, des Prophéties, de la Terreur, des cartes et de la Faveur sont choisis larges, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 13, exemples pages 14 et 15, séries du Butin pages 10 et 17. Les maximums de la piste, des Artefacts, des Prophéties, de la Terreur, des cartes et de la Faveur sont choisis larges, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne qui a le plus de Faveur l'emporte. Si l'égalité persiste, la victoire est partagée.",
 		"Majorité de pions : en cas d'égalité, chaque personne concernée reçoit le bonus entier. Il n'est attribué ici qu'à partir d'un pion.",
 		"Au-delà d'une série complète de Butin, une nouvelle série commence : l'application les compte séparément."

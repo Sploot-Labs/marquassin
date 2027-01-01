@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : toutes les lignes, bétail impair",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : toutes les lignes, bétail impair",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 58,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 102,
 			"B": 77
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée par la piste de Valkyrie",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée par la piste de Valkyrie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -55,18 +55,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée par la piste d'armement",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée par la piste d'armement",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -83,11 +83,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

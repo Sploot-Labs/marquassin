@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "five-tribes",
 	"version": 1,
-	"nom": "Five Tribes, Les Djinns de Naqala",
-	"motsCles": [
+	"name": "Five Tribes, Les Djinns de Naqala",
+	"keywords": [
 		"five tribes",
 		"naqala",
 		"djinns",
@@ -12,24 +12,24 @@
 		"days of wonder",
 		"bruno cathala"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "or",
-			"libelle": "Pièces d'or",
-			"aide": "Valeur de vos pièces : 1 point par pièce d'or",
-			"type": "nombre",
+			"label": "Pièces d'or",
+			"help": "Valeur de vos pièces : 1 point par pièce d'or",
+			"type": "number",
 			"min": 0,
 			"max": 288,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				5,
 				10
@@ -37,56 +37,56 @@
 		},
 		{
 			"id": "vizirs",
-			"libelle": "Vizirs (jaunes)",
-			"unite": "un Vizir",
-			"aide": "1 point chacun, plus 10 points par adversaire qui en a strictement moins. Mettez 0 si vous n'en avez pas.",
-			"type": "compteur",
+			"label": "Vizirs (jaunes)",
+			"unit": "un Vizir",
+			"help": "1 point chacun, plus 10 points par adversaire qui en a strictement moins. Mettez 0 si vous n'en avez pas.",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "sages",
-			"libelle": "Sages (blancs)",
-			"unite": "un Sage",
-			"aide": "2 points chacun",
-			"type": "compteur",
+			"label": "Sages (blancs)",
+			"unit": "un Sage",
+			"help": "2 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "djinns",
-			"libelle": "Cartes Djinn",
-			"aide": "Total des points inscrits sur vos cartes Djinn",
-			"type": "nombre",
+			"label": "Cartes Djinn",
+			"help": "Total des points inscrits sur vos cartes Djinn",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "palmiers",
-			"libelle": "Palmiers",
-			"unite": "un palmier",
-			"aide": "Sur les tuiles que vous contrôlez : 3 points chacun",
-			"type": "compteur",
+			"label": "Palmiers",
+			"unit": "un palmier",
+			"help": "Sur les tuiles que vous contrôlez : 3 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "palais",
-			"libelle": "Palais",
-			"unite": "un palais",
-			"aide": "Sur les tuiles que vous contrôlez : 5 points chacun",
-			"type": "compteur",
+			"label": "Palais",
+			"unit": "un palais",
+			"help": "Sur les tuiles que vous contrôlez : 5 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "tuiles",
-			"libelle": "Tuiles contrôlées",
-			"aide": "Total des points inscrits sur les tuiles qui portent un de vos chameaux",
-			"type": "nombre",
+			"label": "Tuiles contrôlées",
+			"help": "Total des points inscrits sur les tuiles qui portent un de vos chameaux",
+			"type": "number",
 			"min": 0,
 			"max": 200,
-			"raccourcis": [
+			"shortcuts": [
 				4,
 				5,
 				6,
@@ -97,86 +97,86 @@
 		},
 		{
 			"id": "serie-1",
-			"libelle": "Première série",
-			"unite": "une carte",
-			"aide": "Nombre de cartes différentes dans votre plus grande série, sans les Fakirs. De 1 à 9 cartes : 1, 3, 7, 13, 21, 30, 40, 50 ou 60 points.",
+			"label": "Première série",
+			"unit": "une carte",
+			"help": "Nombre de cartes différentes dans votre plus grande série, sans les Fakirs. De 1 à 9 cartes : 1, 3, 7, 13, 21, 30, 40, 50 ou 60 points.",
 			"section": "Marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "serie-2",
-			"libelle": "Deuxième série",
-			"unite": "une carte",
-			"aide": "Refaites une série avec les cartes en double",
+			"label": "Deuxième série",
+			"unit": "une carte",
+			"help": "Refaites une série avec les cartes en double",
 			"section": "Marchandises",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "serie-3",
-			"libelle": "Troisième série",
-			"unite": "une carte",
-			"aide": "Puis une autre avec celles qui restent",
+			"label": "Troisième série",
+			"unit": "une carte",
+			"help": "Puis une autre avec celles qui restent",
 			"section": "Marchandises",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "series-suivantes",
-			"libelle": "Séries suivantes",
-			"aide": "Points de vos autres séries, si vous en avez plus de trois",
+			"label": "Séries suivantes",
+			"help": "Points de vos autres séries, si vous en avez plus de trois",
 			"section": "Marchandises",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "jafaar",
-			"libelle": "Djinn Jafaar",
-			"aide": "Vos Vizirs valent 3 points au lieu de 1",
+			"label": "Djinn Jafaar",
+			"help": "Vos Vizirs valent 3 points au lieu de 1",
 			"section": "Djinns qui changent le décompte",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		},
 		{
 			"id": "shamhat",
-			"libelle": "Djinn Shamhat",
-			"aide": "Vos Sages valent 4 points au lieu de 2",
+			"label": "Djinn Shamhat",
+			"help": "Vos Sages valent 4 points au lieu de 2",
 			"section": "Djinns qui changent le décompte",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		},
 		{
 			"id": "haurvatat",
-			"libelle": "Djinn Haurvatat",
-			"aide": "Vos palmiers valent 5 points au lieu de 3",
+			"label": "Djinn Haurvatat",
+			"help": "Vos palmiers valent 5 points au lieu de 3",
 			"section": "Djinns qui changent le décompte",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-bas",
-			"libelle": "Le moins de Vizirs en face",
-			"valeur": {
-				"autres": {
+			"label": "Le moins de Vizirs en face",
+			"value": {
+				"others": {
 					"operation": "min",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"vizirs",
 							99
 						]
@@ -186,12 +186,12 @@
 		},
 		{
 			"id": "interne-haut",
-			"libelle": "Le plus de Vizirs en face",
-			"valeur": {
-				"autres": {
+			"label": "Le plus de Vizirs en face",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"vizirs",
 							99
 						]
@@ -201,14 +201,14 @@
 		},
 		{
 			"id": "interne-milieu",
-			"libelle": "Le nombre du milieu, à quatre",
-			"valeur": {
+			"label": "Le nombre du milieu, à quatre",
+			"value": {
 				"difference": [
 					{
-						"autres": {
-							"operation": "somme",
-							"valeur": {
-								"siVide": [
+						"others": {
+							"operation": "sum",
+							"value": {
+								"ifEmpty": [
 									"vizirs",
 									99
 								]
@@ -216,7 +216,7 @@
 						}
 					},
 					{
-						"somme": [
+						"sum": [
 							"interne-bas",
 							"interne-haut"
 						]
@@ -226,27 +226,27 @@
 		},
 		{
 			"id": "interne-devances",
-			"libelle": "Adversaires qui ont moins de Vizirs",
-			"valeur": {
-				"somme": [
+			"label": "Adversaires qui ont moins de Vizirs",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-bas",
 								"<",
 								"vizirs"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
-							"et": [
+						"if": {
+							"and": [
 								{
 									"compare": [
 										{
-											"nombreJoueurs": true
+											"playerCount": true
 										},
 										">=",
 										3
@@ -261,16 +261,16 @@
 								}
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
-							"et": [
+						"if": {
+							"and": [
 								{
 									"compare": [
 										{
-											"nombreJoueurs": true
+											"playerCount": true
 										},
 										">=",
 										4
@@ -285,22 +285,22 @@
 								}
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-vizirs",
-			"libelle": "Points des Vizirs",
-			"valeur": {
-				"somme": [
+			"label": "Points des Vizirs",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"vizirs",
 							{
-								"somme": [
+								"sum": [
 									1,
 									"jafaar"
 								]
@@ -308,7 +308,7 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"interne-devances"
 						]
@@ -318,12 +318,12 @@
 		},
 		{
 			"id": "points-sages",
-			"libelle": "Points des Sages",
-			"valeur": {
-				"produit": [
+			"label": "Points des Sages",
+			"value": {
+				"product": [
 					"sages",
 					{
-						"somme": [
+						"sum": [
 							2,
 							"shamhat"
 						]
@@ -333,12 +333,12 @@
 		},
 		{
 			"id": "points-palmiers",
-			"libelle": "Points des palmiers",
-			"valeur": {
-				"produit": [
+			"label": "Points des palmiers",
+			"value": {
+				"product": [
 					"palmiers",
 					{
-						"somme": [
+						"sum": [
 							3,
 							"haurvatat"
 						]
@@ -348,9 +348,9 @@
 		},
 		{
 			"id": "points-palais",
-			"libelle": "Points des palais",
-			"valeur": {
-				"produit": [
+			"label": "Points des palais",
+			"value": {
+				"product": [
 					"palais",
 					5
 				]
@@ -358,12 +358,12 @@
 		},
 		{
 			"id": "points-marchandises",
-			"libelle": "Points des marchandises",
-			"valeur": {
-				"somme": [
+			"label": "Points des marchandises",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "serie-1",
+							"value": "serie-1",
 							"points": [
 								0,
 								1,
@@ -380,7 +380,7 @@
 					},
 					{
 						"table": {
-							"valeur": "serie-2",
+							"value": "serie-2",
 							"points": [
 								0,
 								1,
@@ -397,7 +397,7 @@
 					},
 					{
 						"table": {
-							"valeur": "serie-3",
+							"value": "serie-3",
 							"points": [
 								0,
 								1,
@@ -418,7 +418,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"or",
 			"points-vizirs",
 			"points-sages",
@@ -430,12 +430,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret de règles Five Tribes, Days of Wonder, version française 8421",
+		"title": "Livret de règles Five Tribes, Days of Wonder, version française 8421",
 		"url": "https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/8421-FT-Rules-FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret renvoie à l'aide de jeu pour les pouvoirs des Djinns. Ceux de Jafaar, Shamhat et Haurvatat viennent d'une copie multilingue de cette aide (spellenlab.be). Le livret ne donne pas d'exemple de décompte complet."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret renvoie à l'aide de jeu pour les pouvoirs des Djinns. Ceux de Jafaar, Shamhat et Haurvatat viennent d'une copie multilingue de cette aide (spellenlab.be). Le livret ne donne pas d'exemple de décompte complet."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la victoire est partagée.",
 		"Avec le Djinn Al-Amin, deux Fakirs comptent comme une marchandise de votre choix. Ajoutez-la à vos séries avant de compter.",
 		"La feuille couvre le jeu de base, sans extension."

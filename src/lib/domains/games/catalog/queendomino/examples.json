@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "royaume chiffré du livret pour A, avec un adversaire inventé pour B",
-		"manches": 1,
-		"saisies": {
+		"name": "royaume chiffré du livret pour A, avec un adversaire inventé pour B",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 11,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 71,
 			"B": 54
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, le domaine le plus étendu l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, le domaine le plus étendu l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 9,
@@ -83,18 +83,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 48
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 9,
@@ -130,11 +130,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 48
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

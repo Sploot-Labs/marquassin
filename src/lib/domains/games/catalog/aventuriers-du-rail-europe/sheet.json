@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "aventuriers-du-rail-europe",
   "version": 1,
-  "nom": "Les Aventuriers du Rail Europe",
-  "symbole": "train",
-  "ambiance": "rails",
-  "motsCles": [
+  "name": "Les Aventuriers du Rail Europe",
+  "symbol": "train",
+  "theme": "rails",
+  "keywords": [
     "ticket to ride",
     "days of wonder",
     "alan moon",
@@ -14,185 +14,185 @@
     "gares",
     "destinations"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Billets réussis",
-      "valeur": "nombre-billets",
-      "sens": "plus-haut"
+      "label": "Billets réussis",
+      "value": "nombre-billets",
+      "direction": "highest"
     },
     {
-      "libelle": "Moins de gares bâties",
-      "valeur": "gares",
-      "sens": "plus-haut"
+      "label": "Moins de gares bâties",
+      "value": "gares",
+      "direction": "highest"
     },
     {
-      "libelle": "Chemin le plus long",
-      "valeur": "chemin",
-      "sens": "plus-haut"
+      "label": "Chemin le plus long",
+      "value": "chemin",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "routes-1",
-      "type": "compteur",
-      "libelle": "Routes de 1 wagon",
-      "unite": "une route de 1",
+      "type": "counter",
+      "label": "Routes de 1 wagon",
+      "unit": "une route de 1",
       "min": 0,
       "max": 45,
       "section": "Routes posées",
-      "aide": "1 point par route",
-      "facultatif": true
+      "help": "1 point par route",
+      "optional": true
     },
     {
       "id": "routes-2",
-      "type": "compteur",
-      "libelle": "Routes de 2 wagons",
-      "unite": "une route de 2",
+      "type": "counter",
+      "label": "Routes de 2 wagons",
+      "unit": "une route de 2",
       "min": 0,
       "max": 22,
       "section": "Routes posées",
-      "aide": "2 points par route",
-      "facultatif": true
+      "help": "2 points par route",
+      "optional": true
     },
     {
       "id": "routes-3",
-      "type": "compteur",
-      "libelle": "Routes de 3 wagons",
-      "unite": "une route de 3",
+      "type": "counter",
+      "label": "Routes de 3 wagons",
+      "unit": "une route de 3",
       "min": 0,
       "max": 15,
       "section": "Routes posées",
-      "aide": "4 points par route",
-      "facultatif": true
+      "help": "4 points par route",
+      "optional": true
     },
     {
       "id": "routes-4",
-      "type": "compteur",
-      "libelle": "Routes de 4 wagons",
-      "unite": "une route de 4",
+      "type": "counter",
+      "label": "Routes de 4 wagons",
+      "unit": "une route de 4",
       "min": 0,
       "max": 11,
       "section": "Routes posées",
-      "aide": "7 points par route",
-      "facultatif": true
+      "help": "7 points par route",
+      "optional": true
     },
     {
       "id": "routes-6",
-      "type": "compteur",
-      "libelle": "Routes de 6 wagons",
-      "unite": "une route de 6",
+      "type": "counter",
+      "label": "Routes de 6 wagons",
+      "unit": "une route de 6",
       "min": 0,
       "max": 7,
       "section": "Routes posées",
-      "aide": "15 points par route",
-      "facultatif": true
+      "help": "15 points par route",
+      "optional": true
     },
     {
       "id": "routes-8",
-      "type": "compteur",
-      "libelle": "Routes de 8 wagons",
-      "unite": "une route de 8",
+      "type": "counter",
+      "label": "Routes de 8 wagons",
+      "unit": "une route de 8",
       "min": 0,
       "max": 5,
       "section": "Routes posées",
-      "aide": "21 points par route",
-      "facultatif": true
+      "help": "21 points par route",
+      "optional": true
     },
     {
       "id": "billets-reussis",
-      "type": "nombre",
-      "libelle": "Billets réussis",
+      "type": "number",
+      "label": "Billets réussis",
       "min": 0,
       "max": 500,
       "section": "Billets destination",
-      "aide": "Somme des points des billets reliés, gares comprises",
-      "facultatif": true
+      "help": "Somme des points des billets reliés, gares comprises",
+      "optional": true
     },
     {
       "id": "billets-rates",
-      "type": "nombre",
-      "libelle": "Billets ratés",
+      "type": "number",
+      "label": "Billets ratés",
       "min": 0,
       "max": 500,
       "section": "Billets destination",
-      "aide": "Somme des points à retirer, sans signe moins",
-      "facultatif": true
+      "help": "Somme des points à retirer, sans signe moins",
+      "optional": true
     },
     {
       "id": "gares",
-      "type": "compteur",
-      "libelle": "Gares restantes",
-      "unite": "une gare",
+      "type": "counter",
+      "label": "Gares restantes",
+      "unit": "une gare",
       "min": 0,
       "max": 3,
       "section": "Gares et chemin",
-      "aide": "Gares encore en réserve, 4 points chacune"
+      "help": "Gares encore en réserve, 4 points chacune"
     },
     {
       "id": "chemin",
-      "type": "case",
-      "libelle": "Chemin le plus long",
+      "type": "check",
+      "label": "Chemin le plus long",
       "points": 10,
-      "facultatif": true,
+      "optional": true,
       "section": "Gares et chemin",
-      "aide": "À égalité, cochez pour chaque personne concernée. Les gares ne comptent pas"
+      "help": "À égalité, cochez pour chaque personne concernée. Les gares ne comptent pas"
     },
     {
       "id": "nombre-billets",
-      "type": "compteur",
-      "libelle": "Nombre de billets réussis",
-      "unite": "un billet",
+      "type": "counter",
+      "label": "Nombre de billets réussis",
+      "unit": "un billet",
       "min": 0,
       "max": 46,
       "section": "En cas d'égalité",
-      "facultatif": true
+      "optional": true
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "points-routes",
-      "libelle": "Points des routes",
-      "valeur": {
-        "somme": [
+      "label": "Points des routes",
+      "value": {
+        "sum": [
           {
-            "produit": [
+            "product": [
               1,
               "routes-1"
             ]
           },
           {
-            "produit": [
+            "product": [
               2,
               "routes-2"
             ]
           },
           {
-            "produit": [
+            "product": [
               4,
               "routes-3"
             ]
           },
           {
-            "produit": [
+            "product": [
               7,
               "routes-4"
             ]
           },
           {
-            "produit": [
+            "product": [
               15,
               "routes-6"
             ]
           },
           {
-            "produit": [
+            "product": [
               21,
               "routes-8"
             ]
@@ -202,41 +202,41 @@
     },
     {
       "id": "wagons",
-      "libelle": "Wagons posés, sur 45",
-      "valeur": {
-        "somme": [
+      "label": "Wagons posés, sur 45",
+      "value": {
+        "sum": [
           {
-            "produit": [
+            "product": [
               1,
               "routes-1"
             ]
           },
           {
-            "produit": [
+            "product": [
               2,
               "routes-2"
             ]
           },
           {
-            "produit": [
+            "product": [
               3,
               "routes-3"
             ]
           },
           {
-            "produit": [
+            "product": [
               4,
               "routes-4"
             ]
           },
           {
-            "produit": [
+            "product": [
               6,
               "routes-6"
             ]
           },
           {
-            "produit": [
+            "product": [
               8,
               "routes-8"
             ]
@@ -246,14 +246,14 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "points-routes",
       "billets-reussis",
       {
-        "oppose": "billets-rates"
+        "negate": "billets-rates"
       },
       {
-        "produit": [
+        "product": [
           4,
           "gares"
         ]
@@ -262,12 +262,12 @@
     ]
   },
   "source": {
-    "titre": "Livret Les Aventuriers du Rail Europe, Days of Wonder, version française de janvier 2014",
+    "title": "Livret Les Aventuriers du Rail Europe, Days of Wonder, version française de janvier 2014",
     "url": "https://www.magasindejouets.fr/img/cms/regles/asmodee/te_rules_2014-01_fr.pdf",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret français de l'éditeur, copie hébergée par une boutique. Les extensions, dont Europa 1912, ne sont pas prises en compte."
+    "checkedOn": "2026-12-26",
+    "note": "Livret français de l'éditeur, copie hébergée par une boutique. Les extensions, dont Europa 1912, ne sont pas prises en compte."
   },
-  "remarques": [
+  "notes": [
     "Comptez toutes les routes ici, même si vous avez avancé les marqueurs pendant la partie : la feuille remplace la piste.",
     "La ligne « Wagons posés » sert de contrôle : elle ne peut pas dépasser 45.",
     "Égalité : le plus de billets réussis, puis le moins de gares bâties, puis le chemin le plus long. Au-delà, la victoire est partagée.",

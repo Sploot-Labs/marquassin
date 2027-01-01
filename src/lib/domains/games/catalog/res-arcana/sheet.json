@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "res-arcana",
 	"version": 1,
-	"nom": "Res Arcana",
-	"motsCles": [
+	"name": "Res Arcana",
+	"keywords": [
 		"magie",
 		"mage",
 		"artefacts",
@@ -11,103 +11,103 @@
 		"lehmann",
 		"sand castle"
 	],
-	"symbole": "livreouvert",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "open-book",
+	"theme": "starry-night",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Essences en réserve, l'or comptant double",
-			"valeur": "interne-reserve",
-			"sens": "plus-haut"
+			"label": "Essences en réserve, l'or comptant double",
+			"value": "interne-reserve",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "artefacts",
-			"libelle": "Artefacts",
-			"aide": "Points de victoire imprimés sur vos artefacts en jeu, engagés ou non",
-			"type": "nombre",
+			"label": "Artefacts",
+			"help": "Points de victoire imprimés sur vos artefacts en jeu, engagés ou non",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "monuments",
-			"libelle": "Monuments",
-			"aide": "Points de victoire imprimés sur vos monuments, engagés ou non",
-			"type": "nombre",
+			"label": "Monuments",
+			"help": "Points de victoire imprimés sur vos monuments, engagés ou non",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "lieux",
-			"libelle": "Lieux de puissance",
-			"aide": "Points imprimés, plus ceux des essences posées dessus ou des éléments que le lieu fait compter",
-			"type": "nombre",
+			"label": "Lieux de puissance",
+			"help": "Points imprimés, plus ceux des essences posées dessus ou des éléments que le lieu fait compter",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "premier-joueur",
-			"libelle": "Tuile Premier joueur",
-			"aide": "1 point pour qui la possède au moment du contrôle",
-			"facultatif": true,
-			"type": "case",
+			"label": "Tuile Premier joueur",
+			"help": "1 point pour qui la possède au moment du contrôle",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "statue",
-			"libelle": "Pouvoir de la Statue Sacrée",
-			"aide": "Cochez si vous payez 3 Or pendant ce contrôle. Le point imprimé se compte avec les monuments",
-			"facultatif": true,
-			"type": "case",
+			"label": "Pouvoir de la Statue Sacrée",
+			"help": "Cochez si vous payez 3 Or pendant ce contrôle. Le point imprimé se compte avec les monuments",
+			"optional": true,
+			"type": "check",
 			"points": 3,
 			"exclusive": true
 		},
 		{
 			"id": "essences",
-			"libelle": "Essences sans l'or",
-			"aide": "Dans votre réserve seulement, pas celles posées sur vos cartes",
+			"label": "Essences sans l'or",
+			"help": "Dans votre réserve seulement, pas celles posées sur vos cartes",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"aide": "Dans votre réserve, après les paiements. Chaque Or compte double",
+			"label": "Or",
+			"help": "Dans votre réserve, après les paiements. Chaque Or compte double",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-reserve",
-			"libelle": "Réserve",
-			"valeur": {
-				"somme": [
+			"label": "Réserve",
+			"value": {
+				"sum": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"essences",
 							0
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							{
-								"siVide": [
+								"ifEmpty": [
 									"or",
 									0
 								]
@@ -119,7 +119,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"artefacts",
 			"monuments",
 			"lieux",
@@ -128,12 +128,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret de règles Res Arcana, version 3.0, Sand Castle Games",
+		"title": "Livret de règles Res Arcana, version 3.0, Sand Castle Games",
 		"url": "https://sandcastle-games.com/assets/PDFs/ResArcanaRulesFR20200308.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne donne aucun décompte complet : les exemples sont inventés. Il ne dit pas si le pouvoir de la Statue Sacrée peut être payé plusieurs fois pendant un même contrôle. Extensions non prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne donne aucun décompte complet : les exemples sont inventés. Il ne dit pas si le pouvoir de la Statue Sacrée peut être payé plusieurs fois pendant un même contrôle. Extensions non prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Remplissez la feuille quand quelqu'un atteint 10 points lors d'un contrôle de victoire. Si personne n'y arrive, la partie continue.",
 		"Le Manoir de Corail et le Bestiaire du Sorcier permettent un contrôle immédiat, pendant la manche.",
 		"Égalité : la plus grande réserve d'essences l'emporte, l'or comptant double, puis la victoire est partagée."

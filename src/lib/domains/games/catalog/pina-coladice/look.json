@@ -1,29 +1,29 @@
 {
-	"titre": "C'est votre tournée ?",
-	"champs": {
+	"title": "C'est votre tournée ?",
+	"fields": {
 		"combinaison": {
-			"icone": "cocktail",
-			"teinte": "orange"
+			"icon": "cocktail",
+			"tint": "orange"
 		},
 		"voisins": {
-			"icone": "pion",
-			"teinte": "turquoise"
+			"icon": "pawn",
+			"tint": "turquoise"
 		},
 		"depart": {
-			"icone": "drapeau",
-			"teinte": "vert"
+			"icon": "flag",
+			"tint": "green"
 		},
 		"happy-hour": {
-			"icone": "temoin",
-			"teinte": "rose"
+			"icon": "hourglass",
+			"tint": "pink"
 		},
 		"coladice": {
-			"icone": "cocktail",
-			"teinte": "jaune"
+			"icon": "cocktail",
+			"tint": "yellow"
 		},
 		"dernier": {
-			"icone": "pion",
-			"teinte": "noir"
+			"icon": "pawn",
+			"tint": "black"
 		}
 	},
 	"video": "Z50WRwj7YQA"

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, trois manches à trois",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé, trois manches à trois",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"nombres": 0
@@ -42,19 +42,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 15,
 			"C": 32
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé, égalité au plus bas, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, égalité au plus bas, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"nombres": 5
@@ -73,12 +73,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 5,
 			"C": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

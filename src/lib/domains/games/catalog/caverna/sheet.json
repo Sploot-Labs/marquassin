@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "caverna",
 	"version": 1,
-	"nom": "Caverna",
-	"motsCles": [
+	"name": "Caverna",
+	"keywords": [
 		"nains",
 		"grotte",
 		"ouvriers",
@@ -13,221 +13,221 @@
 		"filosofia",
 		"cave farmers"
 	],
-	"symbole": "montagne",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "mountain",
+	"theme": "undergrowth",
+	"players": {
 		"min": 1,
 		"max": 7
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "chiens",
-			"libelle": "Chiens",
-			"unite": "un chien",
-			"aide": "1 point chacun ; ne pas en avoir ne coûte rien",
+			"label": "Chiens",
+			"unit": "un chien",
+			"help": "1 point chacun ; ne pas en avoir ne coûte rien",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "moutons",
-			"libelle": "Moutons",
-			"unite": "un mouton",
-			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"label": "Moutons",
+			"unit": "un mouton",
+			"help": "1 point chacun, 2 points perdus si vous n'en avez aucun",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "anes",
-			"libelle": "Ânes",
-			"unite": "un âne",
-			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"label": "Ânes",
+			"unit": "un âne",
+			"help": "1 point chacun, 2 points perdus si vous n'en avez aucun",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "sangliers",
-			"libelle": "Sangliers",
-			"unite": "un sanglier",
-			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"label": "Sangliers",
+			"unit": "un sanglier",
+			"help": "1 point chacun, 2 points perdus si vous n'en avez aucun",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "boeufs",
-			"libelle": "Bœufs",
-			"unite": "un bœuf",
-			"aide": "1 point chacun, 2 points perdus si vous n'en avez aucun",
+			"label": "Bœufs",
+			"unit": "un bœuf",
+			"help": "1 point chacun, 2 points perdus si vous n'en avez aucun",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "cereales",
-			"libelle": "Céréales",
-			"unite": "une céréale",
-			"aide": "Réserve et champs ; un demi-point chacune, arrondi au-dessus",
+			"label": "Céréales",
+			"unit": "une céréale",
+			"help": "Réserve et champs ; un demi-point chacune, arrondi au-dessus",
 			"section": "Récoltes et clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "legumes",
-			"libelle": "Légumes",
-			"unite": "un légume",
-			"aide": "Réserve et champs ; 1 point chacun",
+			"label": "Légumes",
+			"unit": "un légume",
+			"help": "Réserve et champs ; 1 point chacun",
 			"section": "Récoltes et clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "rubis",
-			"libelle": "Rubis",
-			"unite": "un rubis",
-			"aide": "1 point chacun",
+			"label": "Rubis",
+			"unit": "un rubis",
+			"help": "1 point chacun",
 			"section": "Récoltes et clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "nains",
-			"libelle": "Nains",
-			"unite": "un nain",
-			"aide": "1 point chacun",
+			"label": "Nains",
+			"unit": "un nain",
+			"help": "1 point chacun",
 			"section": "Récoltes et clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "cases-inutilisees",
-			"libelle": "Cases inutilisées",
-			"unite": "une case inutilisée",
-			"aide": "Ni tuile ni étable : 1 point perdu. Une grotte vide compte comme utilisée",
+			"label": "Cases inutilisées",
+			"unit": "une case inutilisée",
+			"help": "Ni tuile ni étable : 1 point perdu. Une grotte vide compte comme utilisée",
 			"section": "Plateau et trésor",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "tuiles",
-			"libelle": "Aménagements, pâturages et mines",
-			"aide": "Points imprimés sur les tuiles. Pâturage : 2 ou 4. Mine : 3 (minerai) ou 4 (rubis)",
+			"label": "Aménagements, pâturages et mines",
+			"help": "Points imprimés sur les tuiles. Pâturage : 2 ou 4. Mine : 3 (minerai) ou 4 (rubis)",
 			"section": "Plateau et trésor",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "bonus",
-			"libelle": "Bonus des aménagements jaunes",
-			"aide": "Total des bonus, sans le Scriptorium",
+			"label": "Bonus des aménagements jaunes",
+			"help": "Total des bonus, sans le Scriptorium",
 			"section": "Plateau et trésor",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "or",
-			"libelle": "Pièces d'or",
-			"aide": "Valeur de vos pièces, une fois les derniers échanges faits",
+			"label": "Pièces d'or",
+			"help": "Valeur de vos pièces, une fois les derniers échanges faits",
 			"section": "Plateau et trésor",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "mendicite",
-			"libelle": "Mendicité",
-			"unite": "un marqueur de mendicité",
-			"aide": "3 points perdus par marqueur",
+			"label": "Mendicité",
+			"unit": "un marqueur de mendicité",
+			"help": "3 points perdus par marqueur",
 			"section": "Plateau et trésor",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "scriptorium",
-			"libelle": "Scriptorium",
-			"aide": "Cochez si vous avez cette tuile : elle annule jusqu'à 7 points perdus",
+			"label": "Scriptorium",
+			"help": "Cochez si vous avez cette tuile : elle annule jusqu'à 7 points perdus",
 			"section": "Plateau et trésor",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "especes-manquantes",
-			"libelle": "Espèces manquantes",
-			"valeur": {
-				"somme": [
+			"label": "Espèces manquantes",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"moutons",
 								"=",
 								0
 							]
 						},
-						"alors": -2,
-						"sinon": 0
+						"then": -2,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"anes",
 								"=",
 								0
 							]
 						},
-						"alors": -2,
-						"sinon": 0
+						"then": -2,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"sangliers",
 								"=",
 								0
 							]
 						},
-						"alors": -2,
-						"sinon": 0
+						"then": -2,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"boeufs",
 								"=",
 								0
 							]
 						},
-						"alors": -2,
-						"sinon": 0
+						"then": -2,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-cereales",
-			"libelle": "Points des céréales",
-			"valeur": {
+			"label": "Points des céréales",
+			"value": {
 				"quotient": [
 					{
 						"difference": [
@@ -241,15 +241,15 @@
 		},
 		{
 			"id": "interne-pertes",
-			"libelle": "Points perdus",
-			"valeur": {
-				"somme": [
+			"label": "Points perdus",
+			"value": {
+				"sum": [
 					"especes-manquantes",
 					{
-						"oppose": "cases-inutilisees"
+						"negate": "cases-inutilisees"
 					},
 					{
-						"produit": [
+						"product": [
 							-3,
 							"mendicite"
 						]
@@ -259,29 +259,29 @@
 		},
 		{
 			"id": "interne-pertes-annulees",
-			"libelle": "Pertes annulées",
-			"valeur": {
-				"si": {
+			"label": "Pertes annulées",
+			"value": {
+				"if": {
 					"compare": [
 						"scriptorium",
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"min": [
 						7,
 						{
-							"oppose": "interne-pertes"
+							"negate": "interne-pertes"
 						}
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"chiens",
 			"moutons",
 			"anes",
@@ -299,12 +299,12 @@
 		]
 	},
 	"source": {
-		"titre": "Caverna, livre de règles en français, pages 6 et 23",
+		"title": "Caverna, livre de règles en français, pages 6 et 23",
 		"url": "https://cdn.1j1ju.com/medias/56/f2/ac-caverna-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret numérisé. L'annexe qui détaille les tuiles Aménagement n'a pas été lue ; l'effet du Scriptorium vient de la tuile montrée page 23."
+		"checkedOn": "2026-12-27",
+		"note": "Livret numérisé. L'annexe qui détaille les tuiles Aménagement n'a pas été lue ; l'effet du Scriptorium vient de la tuile montrée page 23."
 	},
-	"remarques": [
+	"notes": [
 		"En cas d'égalité, la victoire est partagée.",
 		"Avant de compter, faites les derniers échanges contre de l'or permis par la Salle des trophées, la Brasserie, la Forge et la Réserve de pièces."
 	]

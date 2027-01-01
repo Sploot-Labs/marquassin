@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 19 : Bleu, 53 points. Rouge n'a que ses influences, lues sur l'image, et son total est déduit",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 19 : Bleu, 53 points. Rouge n'a que ses influences, lues sur l'image, et son total est déduit",
+		"rounds": 1,
+		"entries": {
 			"Bleu": {
 				"0": {
 					"cites": 2,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Bleu": 53,
 			"Rouge": 3
 		},
-		"gagnants": [
+		"winners": [
 			"Bleu"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, plus de 7 symboles et égalité dans une guilde",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, plus de 7 symboles et égalité dans une guilde",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cites": 3,
@@ -76,19 +76,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 60,
 			"C": 63
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la guilde jaune",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la guilde jaune",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cites": 0,
@@ -116,18 +116,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 13,
 			"B": 13
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cites": 1,
@@ -155,11 +155,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 11,
 			"B": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

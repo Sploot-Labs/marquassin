@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 9, tribu à 50 points ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 9, tribu à 50 points ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Livret": {
 				"0": {
 					"personnages": 25,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Livret": 50,
 			"Adversaire": 43
 		},
-		"gagnants": [
+		"winners": [
 			"Livret"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"personnages": 20,
@@ -60,19 +60,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 42,
 			"C": 36
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"personnages": 22,
@@ -92,11 +92,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

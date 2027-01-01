@@ -1,21 +1,21 @@
 {
-	"titre": "Qui fait rayonner la ville du tsar ?",
-	"champs": {
+	"title": "Qui fait rayonner la ville du tsar ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"nobles": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"roubles": {
-			"icone": "piece",
-			"teinte": "turquoise"
+			"icon": "coin",
+			"tint": "turquoise"
 		},
 		"main": {
-			"icone": "cartes",
-			"teinte": "orange"
+			"icon": "cards",
+			"tint": "orange"
 		}
 	}
 }

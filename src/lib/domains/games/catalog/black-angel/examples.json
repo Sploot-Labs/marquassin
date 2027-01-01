@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 13, A est Noélie : 48 points. B est un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 13, A est Noélie : 48 points. B est un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 34,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : le Black Angel n'a pas atteint Spes, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : le Black Angel n'a pas atteint Spes, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -82,20 +82,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 48,
 			"C": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo, B est Hal, qui ne marque rien au décompte final",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, B est Hal, qui ne marque rien au décompte final",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 41,
@@ -123,11 +123,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

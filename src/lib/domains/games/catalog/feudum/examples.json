@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, trios avec et sans fief, chartes, voyage épique",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, trios avec et sans fief, chartes, voyage épique",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -43,19 +43,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 103,
 			"B": 95,
 			"C": 92
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, le soufre tranche, piste négative",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, le soufre tranche, piste négative",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": -4,
@@ -83,18 +83,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 18
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : trios seulement avec des fiefs, tous les cas de partage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trios seulement avec des fiefs, tous les cas de partage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -148,13 +148,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 18,
 			"C": 6,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

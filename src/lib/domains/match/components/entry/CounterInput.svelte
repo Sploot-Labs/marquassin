@@ -36,26 +36,26 @@
 	const less = $derived(nextAllowed(field, value, -1));
 	const more = $derived(nextAllowed(field, value, 1));
 	const notice = $derived(limitNotice(field, value));
-	const unit = $derived(field.unite ?? `un point à ${field.libelle}`);
+	const unit = $derived(field.unit ?? `un point à ${field.label}`);
 </script>
 
 <div class="head">
-	{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}
+	{#if view.icon}<Badge icon={view.icon} tint={view.tint} />{/if}
 	<div>
-		<h3 class="name"><FieldName name={field.libelle} short={view.court} /></h3>
-		{#if view.aide && !isLong(view.aide)}<p class="hint" id="{id}-a">{view.aide}</p>{/if}
+		<h3 class="name"><FieldName name={field.label} short={view.short} /></h3>
+		{#if view.help && !isLong(view.help)}<p class="hint" id="{id}-a">{view.help}</p>{/if}
 	</div>
 </div>
-{#if isLong(view.aide)}<p class="hint below" id="{id}-a">{view.aide}</p>{/if}
-<div class="counter" role="group" aria-label="{field.libelle} {from}">
+{#if isLong(view.help)}<p class="hint below" id="{id}-a">{view.help}</p>{/if}
+<div class="counter" role="group" aria-label="{field.label} {from}">
 	{#if value === null}
-		<button class="btn digits" type="button" aria-label="0, noter zéro pour {field.libelle} {from}" onclick={() => onSet(0)}>0</button>
+		<button class="btn digits" type="button" aria-label="0, noter zéro pour {field.label} {from}" onclick={() => onSet(0)}>0</button>
 	{:else}
-		<button class="btn" type="button" aria-label="Retirer {unit} à {player}" aria-disabled={less === null} onclick={() => less !== null && onSet(less)}><Icon name="moins" /></button>
+		<button class="btn" type="button" aria-label="Retirer {unit} à {player}" aria-disabled={less === null} onclick={() => less !== null && onSet(less)}><Icon name="minus" /></button>
 	{/if}
 	<div class="middle">
-		<TypingBox {id} name="{field.libelle}, {from}" {value} ownKeypad={false} described={[view.aide && `${id}-a`, notice && `${id}-e`]} {onFocus} {onType} {onConfirm} />
-		{#if value !== null}<ClearButton label="{field.libelle} {from}" onClear={() => onSet(null)} />{/if}
+		<TypingBox {id} name="{field.label}, {from}" {value} ownKeypad={false} described={[view.help && `${id}-a`, notice && `${id}-e`]} {onFocus} {onType} {onConfirm} />
+		{#if value !== null}<ClearButton label="{field.label} {from}" onClear={() => onSet(null)} />{/if}
 	</div>
 	<button class="btn" type="button" aria-label="Ajouter {unit} à {player}" aria-disabled={more === null} onclick={() => more !== null && onSet(more)}><Icon name="plus" /></button>
 </div>

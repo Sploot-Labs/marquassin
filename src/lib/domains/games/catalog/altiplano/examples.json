@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte complet à trois, avec les missions",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois, avec les missions",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bois-pierre-cacao": 9,
@@ -46,19 +46,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 113,
 			"B": 71,
 			"C": 72
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : sans missions, égalité départagée aux pièces",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : sans missions, égalité départagée aux pièces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bois-pierre-cacao": 10,
@@ -88,18 +88,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 42
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité de points et de pièces, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de points et de pièces, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bois-pierre-cacao": 0,
@@ -129,11 +129,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -16,51 +16,52 @@ beforeEach(() => {
 	api = createApi(base, { origin: ORIGINE, gameRequests: { limit: 7, submit: deposer } }, () => maintenant);
 });
 const demander = async (plus = {}, ip = '1', origine = ORIGINE) => {
-	const r = await api({ method: 'POST', path: '/demandes', body: { jeu: 'Wingspan', decompte: 'Des œufs.', ...plus }, origin: origine, ip });
-	return { statut: r.status, corps: r.body };
+	const r = await api({ method: 'POST', path: '/game-requests', body: { game: 'Wingspan', scoring: 'Des œufs.', ...plus }, origin: origine, ip });
+	return { status: r.status, corps: r.body };
 };
 
 test('une demande part sans compte et rend son lien', async () => {
-	expect(await demander({ jeu: '  Wingspan\n 2 ' })).toMatchObject({ statut: 200, corps: { lien: LIEN, deja: false } });
+	expect(await demander({ game: '  Wingspan\n 2 ' })).toMatchObject({ status: 200, corps: { link: LIEN, already: false } });
 	expect(deposer).toHaveBeenCalledWith({ game: 'Wingspan 2', link: '', scoring: 'Des œufs.' });
 });
 test("le même jeu n'ouvre qu'une issue, même en deux envois simultanés", async () => {
-	const [a, b] = await Promise.all([demander(), demander({ jeu: 'WINGSPÂN !' }, '2')]);
-	expect([a.statut, b.statut]).toEqual([200, 409]);
-	expect((await demander({ jeu: 'wingspan' }, '3')).corps).toEqual({ lien: LIEN, deja: true });
+	const [a, b] = await Promise.all([demander(), demander({ game: 'WINGSPÂN !' }, '2')]);
+	expect([a.status, b.status]).toEqual([200, 409]);
+	expect((await demander({ game: 'wingspan' }, '3')).corps).toEqual({ link: LIEN, already: true });
 	expect(deposer).toHaveBeenCalledTimes(1);
 });
 test('refuse un lien douteux, un texte vide ou trop long, et un autre site', async () => {
-	for (const x of [{ lien: 'javascript:alert(1)' }, { lien: 'http://a.fr' }, { lien: 'https://a b' }, { jeu: ' ' }, { jeu: '!!!' }, { jeu: 'x'.repeat(81) }, { decompte: '' }, { decompte: 'x'.repeat(3001) }])
-		expect((await demander(x)).statut, JSON.stringify(x).slice(0, 40)).toBe(400);
-	expect((await demander({}, '1', 'https://pirate.test')).statut).toBe(403);
+	for (const x of [{ link: 'javascript:alert(1)' }, { link: 'http://a.fr' }, { link: 'https://a b' }, { game: ' ' }, { game: '!!!' }, { game: 'x'.repeat(81) }, { scoring: '' }, { scoring: 'x'.repeat(3001) }])
+		expect((await demander(x)).status, JSON.stringify(x).slice(0, 40)).toBe(400);
+	expect((await demander({}, '1', 'https://pirate.test')).status).toBe(403);
 	expect(deposer).not.toHaveBeenCalled();
 });
 test('limite les demandes par personne et par jour', async () => {
 	const statuts: number[] = [];
-	for (let i = 0; i < 6; i++) statuts.push((await demander({ jeu: `Jeu ${i}` })).statut);
+	for (let i = 0; i < 6; i++) statuts.push((await demander({ game: `Jeu ${i}` })).status);
 	expect(statuts).toEqual([200, 200, 200, 200, 200, 429]);
-	for (const i of [6, 7, 8]) statuts.push((await demander({ jeu: `Jeu ${i}` }, `${i}`)).statut);
+	for (const i of [6, 7, 8]) statuts.push((await demander({ game: `Jeu ${i}` }, `${i}`)).status);
 	expect(statuts.slice(6)).toEqual([200, 200, 429]);
 	maintenant += 25 * 3_600_000;
-	expect((await demander({ jeu: 'Jeu 9' })).statut).toBe(200);
+	expect((await demander({ game: 'Jeu 9' })).status).toBe(200);
 });
 test("un envoi raté se recommence et n'expose pas l'erreur", async () => {
 	const muet = vi.spyOn(console, 'error').mockImplementation(() => {});
 	deposer.mockRejectedValueOnce(new Error('GitHub répond 401'));
 	const r = await demander();
-	expect(r.statut).toBe(503);
+	expect(r.status).toBe(503);
 	expect(JSON.stringify(r.corps)).not.toContain('401');
-	expect((await demander()).statut).toBe(200);
+	expect((await demander()).status).toBe(200);
 	muet.mockRestore();
 });
 test('sans jeton, la fonction est éteinte', async () => {
 	api = createApi(base, { origin: ORIGINE });
-	expect((await demander()).statut).toBe(404);
-	expect((await api({ method: 'GET', path: '/demandes', ip: '1' })).body).toEqual({ ouvert: false });
+	expect((await demander()).status).toBe(404);
+	expect((await api({ method: 'GET', path: '/game-requests', ip: '1' })).body).toEqual({ open: false });
 });
 test("le texte ne peut pas sortir de son bloc", () => {
 	const { body, labels } = issue({ game: 'X', link: '', scoring: 'a\n````\n@quelquun ![x](https://a.fr)' });
+	/* The workflow and the issue template use this label. */
 	expect(labels).toEqual(['jeu']);
 	expect(body).toContain('`````text\na\n````\n@quelquun ![x](https://a.fr)\n`````');
 });

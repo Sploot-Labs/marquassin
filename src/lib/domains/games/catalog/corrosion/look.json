@@ -1,21 +1,21 @@
 {
-	"titre": "Quelle usine résiste à la rouille ?",
-	"champs": {
+	"title": "Quelle usine résiste à la rouille ?",
+	"fields": {
 		"verts": {
-			"icone": "hexagone",
-			"teinte": "vert"
+			"icon": "hexagon",
+			"tint": "green"
 		},
 		"speciaux": {
-			"icone": "laurier",
-			"teinte": "blanc"
+			"icon": "laurel",
+			"tint": "white"
 		},
 		"machines": {
-			"icone": "usine",
-			"teinte": "gris"
+			"icon": "factory",
+			"tint": "gray"
 		},
 		"recompenses": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		}
 	}
 }

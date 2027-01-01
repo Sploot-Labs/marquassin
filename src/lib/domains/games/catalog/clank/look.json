@@ -1,29 +1,29 @@
 {
-	"titre": "Qui échappe au Dragon les poches pleines ?",
-	"champs": {
+	"title": "Qui échappe au Dragon les poches pleines ?",
+	"fields": {
 		"destin": {
-			"icone": "drapeaufin",
-			"teinte": "rouge"
+			"icon": "finish-flag",
+			"tint": "red"
 		},
 		"artefact": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"autres-artefacts": {
-			"icone": "vase",
-			"teinte": "brun"
+			"icon": "vase",
+			"tint": "brown"
 		},
 		"jetons": {
-			"icone": "cle",
-			"teinte": "bleu"
+			"icon": "key",
+			"tint": "blue"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		}
 	}
 }

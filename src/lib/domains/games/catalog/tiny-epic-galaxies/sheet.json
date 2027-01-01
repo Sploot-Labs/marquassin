@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "tiny-epic-galaxies",
 	"version": 1,
-	"nom": "Tiny Epic Galaxies",
-	"motsCles": [
+	"name": "Tiny Epic Galaxies",
+	"keywords": [
 		"espace",
 		"galaxie",
 		"planètes",
@@ -17,114 +17,114 @@
 		"scott almes",
 		"almes"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Plus de planètes colonisées",
-			"valeur": "nombre-planetes",
-			"sens": "plus-haut"
+			"label": "Plus de planètes colonisées",
+			"value": "nombre-planetes",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Niveau d'empire le plus élevé",
-			"valeur": "empire",
-			"sens": "plus-haut"
+			"label": "Niveau d'empire le plus élevé",
+			"value": "empire",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Plus d'énergie et de culture réunies",
-			"valeur": "ressources",
-			"sens": "plus-haut"
+			"label": "Plus d'énergie et de culture réunies",
+			"value": "ressources",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "planetes",
-			"libelle": "Planètes colonisées",
-			"aide": "Total des points inscrits sur les cartes glissées sous votre galaxie. Les planètes non colonisées ne comptent pas",
-			"type": "nombre",
+			"label": "Planètes colonisées",
+			"help": "Total des points inscrits sur les cartes glissées sous votre galaxie. Les planètes non colonisées ne comptent pas",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "empire",
-			"libelle": "Niveau de l'empire",
-			"aide": "Case de votre pion sur la piste Empire. Le départ, marqué d'une étoile, est le niveau 1",
-			"type": "choix",
+			"label": "Niveau de l'empire",
+			"help": "Case de votre pion sur la piste Empire. Le départ, marqué d'une étoile, est le niveau 1",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Niveau 1 : 0 point"
+					"value": 0,
+					"label": "Niveau 1 : 0 point"
 				},
 				{
-					"valeur": 1,
-					"libelle": "Niveau 2 : 1 point"
+					"value": 1,
+					"label": "Niveau 2 : 1 point"
 				},
 				{
-					"valeur": 2,
-					"libelle": "Niveau 3 : 2 points"
+					"value": 2,
+					"label": "Niveau 3 : 2 points"
 				},
 				{
-					"valeur": 3,
-					"libelle": "Niveau 4 : 3 points"
+					"value": 3,
+					"label": "Niveau 4 : 3 points"
 				},
 				{
-					"valeur": 5,
-					"libelle": "Niveau 5 : 5 points"
+					"value": 5,
+					"label": "Niveau 5 : 5 points"
 				},
 				{
-					"valeur": 8,
-					"libelle": "Niveau 6 : 8 points"
+					"value": 8,
+					"label": "Niveau 6 : 8 points"
 				}
 			]
 		},
 		{
 			"id": "mission",
-			"libelle": "Mission secrète",
-			"aide": "Bonus indiqué sur votre carte si l'objectif est rempli, sinon 0",
-			"type": "nombre",
+			"label": "Mission secrète",
+			"help": "Bonus indiqué sur votre carte si l'objectif est rempli, sinon 0",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "nombre-planetes",
-			"libelle": "Nombre de planètes",
-			"aide": "Combien de planètes vous avez colonisées. Ne rapporte rien, sert seulement en cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"label": "Nombre de planètes",
+			"help": "Combien de planètes vous avez colonisées. Ne rapporte rien, sert seulement en cas d'égalité",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "ressources",
-			"libelle": "Énergie et culture",
-			"aide": "Énergie et culture additionnées. Ne rapporte rien, sert seulement en cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"label": "Énergie et culture",
+			"help": "Énergie et culture additionnées. Ne rapporte rien, sert seulement en cas d'égalité",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"planetes",
 			"empire",
 			"mission"
 		]
 	},
 	"source": {
-		"titre": "Tiny Epic Galaxies, Rulebook, Gamelyn Games, livret anglais",
+		"title": "Tiny Epic Galaxies, Rulebook, Gamelyn Games, livret anglais",
 		"url": "https://cdn.1j1ju.com/medias/df/5b/79-tiny-epic-galaxies-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et égalités page 9, points de la piste Empire lus sur l'image de la page 8. Copie du livret hébergée par 1jour-1jeu. Le livret de l'édition française de Pixie Games n'a pas été trouvé. Les maximums des planètes et de la mission sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et égalités page 9, points de la piste Empire lus sur l'image de la page 8. Copie du livret hébergée par 1jour-1jeu. Le livret de l'édition française de Pixie Games n'a pas été trouvé. Les maximums des planètes et de la mission sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"La fin de partie se déclenche à 21 points, sans compter les missions secrètes. Terminez le tour de table avant de compter.",
 		"Égalité : le plus de planètes, puis le niveau d'empire le plus élevé, puis le plus de ressources. Si l'égalité persiste, la victoire est partagée.",
 		"Le mode solo se gagne ou se perd sans décompte, cette feuille ne le couvre pas."

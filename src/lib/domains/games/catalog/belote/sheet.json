@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "belote",
   "version": 1,
-  "nom": "Belote",
-  "symbole": "cartes",
-  "ambiance": "salon",
-  "motsCles": [
+  "name": "Belote",
+  "symbol": "cards",
+  "theme": "parlour",
+  "keywords": [
     "cartes",
     "plis",
     "atout",
@@ -17,116 +17,116 @@
     "rebelote",
     "traditionnel"
   ],
-  "joueurs": {
+  "players": {
     "min": 4,
     "max": 4
   },
-  "mode": "equipes",
-  "manches": null,
-  "nomManche": "Donne",
-  "seuilFin": 1000,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "teams",
+  "rounds": null,
+  "roundName": "Donne",
+  "endThreshold": 1000,
+  "winner": "highest",
+  "fields": [
     {
       "id": "preneur",
-      "type": "case",
-      "libelle": "Équipe preneuse",
+      "type": "check",
+      "label": "Équipe preneuse",
       "points": 1,
       "exclusive": true,
-      "aide": "L'équipe qui a choisi l'atout"
+      "help": "L'équipe qui a choisi l'atout"
     },
     {
       "id": "plis",
-      "type": "nombre",
-      "libelle": "Points des plis",
+      "type": "number",
+      "label": "Points des plis",
       "min": 0,
       "max": 162,
-      "facultatif": true,
-      "aide": "Dix de der compris. Une seule équipe suffit, l'autre se calcule"
+      "optional": true,
+      "help": "Dix de der compris. Une seule équipe suffit, l'autre se calcule"
     },
     {
       "id": "belote",
-      "type": "case",
-      "libelle": "Belote et rebelote",
+      "type": "check",
+      "label": "Belote et rebelote",
       "points": 20,
       "exclusive": true,
-      "aide": "Roi et dame d'atout, 20 points"
+      "help": "Roi et dame d'atout, 20 points"
     },
     {
       "id": "capot",
-      "type": "case",
-      "libelle": "Capot",
+      "type": "check",
+      "label": "Capot",
       "points": 252,
       "exclusive": true,
-      "aide": "Les huit plis, 252 points. Laissez les points des plis vides"
+      "help": "Les huit plis, 252 points. Laissez les points des plis vides"
     },
     {
       "id": "annonces",
-      "type": "nombre",
-      "libelle": "Annonces",
+      "type": "number",
+      "label": "Annonces",
       "min": 0,
       "max": 1000,
-      "raccourcis": [
+      "shortcuts": [
         20,
         50,
         100,
         150,
         200
       ],
-      "facultatif": true,
-      "aide": "Si vous jouez avec : tierce 20, cinquante 50, cent 100, carré 100, 150 ou 200"
+      "optional": true,
+      "help": "Si vous jouez avec : tierce 20, cinquante 50, cent 100, carré 100, 150 ou 200"
     },
     {
       "id": "litige",
-      "type": "nombre",
-      "libelle": "Litige remporté",
+      "type": "number",
+      "label": "Litige remporté",
       "min": 0,
       "max": 2000,
-      "raccourcis": [
+      "shortcuts": [
         81,
         91
       ],
-      "facultatif": true,
-      "aide": "Points remis en jeu à la donne précédente, pour qui gagne celle-ci"
+      "optional": true,
+      "help": "Points remis en jeu à la donne précédente, pour qui gagne celle-ci"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "interne-plis",
-      "libelle": "Plis retenus",
-      "valeur": {
-        "si": {
+      "label": "Plis retenus",
+      "value": {
+        "if": {
           "compare": [
             "capot",
             ">",
             0
           ]
         },
-        "alors": 252,
-        "sinon": {
-          "si": {
+        "then": 252,
+        "else": {
+          "if": {
             "compare": [
               {
-                "autres": {
+                "others": {
                   "operation": "max",
-                  "valeur": "capot"
+                  "value": "capot"
                 }
               },
               ">",
               0
             ]
           },
-          "alors": 0,
-          "sinon": {
-            "siVide": [
+          "then": 0,
+          "else": {
+            "ifEmpty": [
               "plis",
               {
                 "difference": [
                   162,
                   {
-                    "autres": {
+                    "others": {
                       "operation": "max",
-                      "valeur": "plis"
+                      "value": "plis"
                     }
                   }
                 ]
@@ -138,23 +138,23 @@
     },
     {
       "id": "interne-annonces",
-      "libelle": "Annonces gardées",
-      "valeur": {
-        "si": {
+      "label": "Annonces gardées",
+      "value": {
+        "if": {
           "compare": [
             {
-              "autres": {
+              "others": {
                 "operation": "max",
-                "valeur": "capot"
+                "value": "capot"
               }
             },
             ">",
             0
           ]
         },
-        "alors": 0,
-        "sinon": {
-          "siVide": [
+        "then": 0,
+        "else": {
+          "ifEmpty": [
             "annonces",
             0
           ]
@@ -163,64 +163,64 @@
     },
     {
       "id": "compte",
-      "libelle": "Points de la donne",
-      "valeur": {
-        "si": {
+      "label": "Points de la donne",
+      "value": {
+        "if": {
           "compare": [
             "interne-plis",
             ">=",
             0
           ]
         },
-        "alors": {
-          "somme": [
+        "then": {
+          "sum": [
             "interne-plis",
             "belote",
             "interne-annonces"
           ]
         },
-        "sinon": 0
+        "else": 0
       }
     },
     {
       "id": "interne-adverse",
-      "libelle": "Points de l'autre équipe",
-      "valeur": {
-        "autres": {
+      "label": "Points de l'autre équipe",
+      "value": {
+        "others": {
           "operation": "max",
-          "valeur": "compte"
+          "value": "compte"
         }
       }
     },
     {
       "id": "interne-chute",
-      "libelle": "Points de la chute",
-      "valeur": {
-        "somme": [
+      "label": "Points de la chute",
+      "value": {
+        "sum": [
           {
-            "si": {
+            "if": {
               "compare": [
                 "capot",
                 ">",
                 0
               ]
             },
-            "alors": 252,
-            "sinon": 162
+            "then": 252,
+            "else": 162
           },
           "belote",
           {
-            "siVide": [
+            "ifEmpty": [
               "annonces",
               0
             ]
           },
           {
-            "siVide": [
+            "ifEmpty": [
               {
-                "autres": {
+                "others": {
                   "operation": "max",
-                  "valeur": "annonces"
+                  "value": "annonces"
                 }
               },
               0
@@ -231,10 +231,10 @@
     },
     {
       "id": "en-jeu",
-      "libelle": "Points remis en jeu",
-      "valeur": {
-        "si": {
-          "et": [
+      "label": "Points remis en jeu",
+      "value": {
+        "if": {
+          "and": [
             {
               "compare": [
                 "preneur",
@@ -251,67 +251,67 @@
             }
           ]
         },
-        "alors": "compte",
-        "sinon": 0
+        "then": "compte",
+        "else": 0
       }
     },
     {
       "id": "interne-marque",
-      "libelle": "Points marqués",
-      "valeur": {
-        "si": {
+      "label": "Points marqués",
+      "value": {
+        "if": {
           "compare": [
             "preneur",
             "=",
             1
           ]
         },
-        "alors": {
-          "si": {
+        "then": {
+          "if": {
             "compare": [
               "compte",
               ">",
               "interne-adverse"
             ]
           },
-          "alors": "compte",
-          "sinon": {
-            "si": {
+          "then": "compte",
+          "else": {
+            "if": {
               "compare": [
                 "compte",
                 "=",
                 "interne-adverse"
               ]
             },
-            "alors": 0,
-            "sinon": "belote"
+            "then": 0,
+            "else": "belote"
           }
         },
-        "sinon": {
-          "si": {
+        "else": {
+          "if": {
             "compare": [
               {
-                "autres": {
+                "others": {
                   "operation": "max",
-                  "valeur": "preneur"
+                  "value": "preneur"
                 }
               },
               "=",
               1
             ]
           },
-          "alors": {
-            "si": {
+          "then": {
+            "if": {
               "compare": [
                 "compte",
                 ">",
                 "interne-adverse"
               ]
             },
-            "alors": "interne-chute",
-            "sinon": "compte"
+            "then": "interne-chute",
+            "else": "compte"
           },
-          "sinon": {
+          "else": {
             "quotient": [
               0,
               0
@@ -322,33 +322,33 @@
     }
   ],
   "score": {
-    "si": {
+    "if": {
       "compare": [
         "interne-marque",
         ">=",
         0
       ]
     },
-    "alors": {
-      "somme": [
+    "then": {
+      "sum": [
         "interne-marque",
         {
-          "siVide": [
+          "ifEmpty": [
             "litige",
             0
           ]
         }
       ]
     },
-    "sinon": 0
+    "else": 0
   },
   "source": {
-    "titre": "Règles de la belote, Règles du Jeu.net",
+    "title": "Règles de la belote, Règles du Jeu.net",
     "url": "https://www.regles-du-jeu.net/regles-de-la-belote/",
-    "consulteLe": "2027-01-01",
-    "remarque": "Jeu traditionnel, sans livret d'éditeur. Décompte recoupé avec pagat.com, d'où vient la partie en 1000 points. Les habitudes changent d'une table à l'autre : à égalité, pagat.com donne le contrat réussi et d'autres règles la chute."
+    "checkedOn": "2027-01-01",
+    "note": "Jeu traditionnel, sans livret d'éditeur. Décompte recoupé avec pagat.com, d'où vient la partie en 1000 points. Les habitudes changent d'une table à l'autre : à égalité, pagat.com donne le contrat réussi et d'autres règles la chute."
   },
-  "remarques": [
+  "notes": [
     "Deux équipes de deux. Ce décompte est celui de la belote classique, pas de la coinche ni de la contrée.",
     "L'équipe preneuse doit faire plus de points que l'autre, belote et annonces comprises. Sinon elle est dedans : l'autre équipe marque 162 points et toutes les annonces. La belote reste à qui la détient.",
     "À égalité, il y a litige : la défense marque ses points, ceux de l'équipe preneuse sont remis en jeu. Notez-les à la donne suivante dans « Litige remporté », pour l'équipe qui la gagne. Deux litiges de suite s'additionnent, c'est un choix du site.",

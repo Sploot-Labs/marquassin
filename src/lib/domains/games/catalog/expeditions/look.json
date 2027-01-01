@@ -1,29 +1,29 @@
 {
-	"titre": "Qui revient le plus riche de Sibérie ?",
-	"champs": {
+	"title": "Qui revient le plus riche de Sibérie ?",
+	"fields": {
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"quetes": {
-			"icone": "parchemin",
-			"teinte": "bleu"
+			"icon": "scroll",
+			"tint": "blue"
 		},
 		"gloire": {
-			"icone": "etoile",
-			"teinte": "orange"
+			"icon": "star",
+			"tint": "orange"
 		},
 		"objets": {
-			"icone": "cle",
-			"teinte": "vert"
+			"icon": "key",
+			"tint": "green"
 		},
 		"corruption": {
-			"icone": "goutte",
-			"teinte": "violet"
+			"icon": "drop",
+			"tint": "purple"
 		},
 		"categories": {
-			"icone": "laurier",
-			"teinte": "gris"
+			"icon": "laurel",
+			"tint": "gray"
 		}
 	}
 }

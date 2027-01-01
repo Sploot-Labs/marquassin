@@ -15,11 +15,11 @@ test("une mise à jour n'interrompt pas la partie", async ({ browser }, info) =>
 	await cp('build', dossier, { recursive: true });
 	const port = Number(process.env.PORT_E2E ?? 4174) + 100 + info.parallelIndex;
 	const serveur = spawn('node', ['server/index.ts'], {
-		env: { ...process.env, PORT: String(port), SITE: dossier, BASE_DONNEES: ':memory:' }
+		env: { ...process.env, PORT: String(port), SITE: dossier, DATABASE: ':memory:' }
 	});
 	try {
 		const baseURL = `http://localhost:${port}/`;
-		await expect.poll(() => fetch(`${baseURL}api/etat`).then((r) => r.ok, () => false), { timeout: 20_000 }).toBe(true);
+		await expect.poll(() => fetch(`${baseURL}api/status`).then((r) => r.ok, () => false), { timeout: 20_000 }).toBe(true);
 		const contexte = await browser.newContext({ baseURL, viewport: info.project.use.viewport });
 		const page = await contexte.newPage();
 		await demarrer(page, 'pixies', ['Zoé', 'Max']);

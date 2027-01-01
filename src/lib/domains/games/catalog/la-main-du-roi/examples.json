@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "partie inventée, quatre bannières à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "partie inventée, quatre bannières à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"stark": true,
@@ -19,18 +19,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité à trois bannières, tranchée par les sept personnages Greyjoy, situation citée par le livret",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité à trois bannières, tranchée par les sept personnages Greyjoy, situation citée par le livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"greyjoy": true,
@@ -51,19 +51,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 3,
 			"C": 1
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "une personne sans aucune bannière",
-		"manches": 1,
-		"saisies": {
+		"name": "une personne sans aucune bannière",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"stark": true,
@@ -79,11 +79,11 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 7,
 			"B": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

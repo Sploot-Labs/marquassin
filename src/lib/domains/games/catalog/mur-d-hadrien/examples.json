@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 22",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 22",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"renommee": 6,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : pistes pleines, dédain au-delà de 9 et score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pistes pleines, dédain au-delà de 9 et score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"renommee": 25,
@@ -56,19 +56,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 118,
 			"B": -16,
 			"C": 48
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au dédain",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au dédain",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"renommee": 10,
@@ -90,18 +90,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 47
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : même dédain, égalité départagée aux cartes Chemin",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même dédain, égalité départagée aux cartes Chemin",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"renommee": 10,
@@ -123,11 +123,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 47
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

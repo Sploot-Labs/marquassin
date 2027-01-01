@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : deux périodes, argent arrondi vers le bas et livres impayées",
-		"manches": 2,
-		"saisies": {
+		"name": "exemple inventé : deux périodes, argent arrondi vers le bas et livres impayées",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"liaisons": 14,
@@ -33,18 +33,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 126,
 			"B": 112
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée au revenu, malgré moins d'argent",
-		"manches": 2,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée au revenu, malgré moins d'argent",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"liaisons": 10,
@@ -74,18 +74,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 102,
 			"B": 102
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : même revenu, départage à l'argent",
-		"manches": 2,
-		"saisies": {
+		"name": "exemple inventé : même revenu, départage à l'argent",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"liaisons": 10,
@@ -115,11 +115,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 102,
 			"B": 102
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 14, A est le joueur orange : 73 points. B est inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 14, A est le joueur orange : 73 points. B est inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"printemps": 16,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 73,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à trois, égalité départagée aux fromages fabriqués",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, égalité départagée aux fromages fabriqués",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"printemps": 12,
@@ -85,19 +85,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 48,
 			"C": 36
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à deux, huit commandes, égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, huit commandes, égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"printemps": 9,
@@ -127,11 +127,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

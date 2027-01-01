@@ -1,49 +1,49 @@
 {
-	"titre": "Qui gagnera la faveur des Dieux ?",
-	"champs": {
+	"title": "Qui gagnera la faveur des Dieux ?",
+	"fields": {
 		"dieux": {
-			"icone": "colonne",
-			"teinte": "orange"
+			"icon": "column",
+			"tint": "orange"
 		},
 		"nobles": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"artisans": {
-			"icone": "pinceau",
-			"teinte": "bleu"
+			"icon": "brush",
+			"tint": "blue"
 		},
 		"chambre": {
-			"icone": "pyramide",
-			"teinte": "brun"
+			"icon": "pyramid",
+			"tint": "brown"
 		},
 		"nil-3": {
-			"icone": "vague",
-			"teinte": "turquoise"
+			"icon": "wave",
+			"tint": "turquoise"
 		},
 		"nil-7": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "vert"
+			"icon": "cube",
+			"tint": "green"
 		},
 		"offrandes": {
-			"icone": "main",
-			"teinte": "noir"
+			"icon": "hand",
+			"tint": "black"
 		},
 		"bonus-offrandes": {
-			"icone": "plus",
-			"teinte": "jaune"
+			"icon": "plus",
+			"tint": "yellow"
 		},
 		"pharaon": {
-			"icone": "masque",
-			"teinte": "jaune"
+			"icon": "mask",
+			"tint": "yellow"
 		},
 		"premier": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		}
 	}
 }

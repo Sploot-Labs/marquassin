@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "accessoires du livret page 10 (5 accessoires, 1 point), le reste et l'adversaire inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "accessoires du livret page 10 (5 accessoires, 1 point), le reste et l'adversaire inventés",
+		"rounds": 1,
+		"entries": {
 			"Jaune": {
 				"0": {
 					"piste": 74,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jaune": 78,
 			"Bleu": 75
 		},
-		"gagnants": [
+		"winners": [
 			"Jaune"
 		]
 	},
 	{
-		"nom": "inventé : à quatre, une tuile 100 points et un retournement en fin de partie",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à quatre, une tuile 100 points et un retournement en fin de partie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 104,
@@ -65,20 +65,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 104,
 			"B": 107,
 			"C": 92,
 			"D": 63
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -96,11 +96,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 83,
 			"B": 83
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "premier chapitre réussi, deuxième perdu puis réussi",
-		"manches": 3,
-		"saisies": {
+		"name": "premier chapitre réussi, deuxième perdu puis réussi",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"reussite": true,
@@ -18,14 +18,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2
 		}
 	},
 	{
-		"nom": "les jetons Destin ne rapportent rien",
-		"manches": 1,
-		"saisies": {
+		"name": "les jetons Destin ne rapportent rien",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reussite": true,
@@ -33,7 +33,7 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1
 		}
 	}

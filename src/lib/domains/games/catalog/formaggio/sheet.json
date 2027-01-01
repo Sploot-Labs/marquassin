@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "formaggio",
 	"version": 1,
-	"nom": "Formaggio",
-	"motsCles": [
+	"name": "Formaggio",
+	"keywords": [
 		"formaggio",
 		"fromage",
 		"fromager",
@@ -21,126 +21,126 @@
 		"r2i",
 		"novalis"
 	],
-	"symbole": "tonneau",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "barrel",
+	"theme": "parlour",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Fromages fabriqués",
-			"valeur": "fromages",
-			"sens": "plus-haut"
+			"label": "Fromages fabriqués",
+			"value": "fromages",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "printemps",
-			"libelle": "Printemps",
-			"aide": "Total du lieu placé au printemps, selon sa grille imprimée. Le lieu change selon votre mise en place",
+			"label": "Printemps",
+			"help": "Total du lieu placé au printemps, selon sa grille imprimée. Le lieu change selon votre mise en place",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "ete",
-			"libelle": "Été",
-			"aide": "Total du lieu placé en été, selon sa grille imprimée",
+			"label": "Été",
+			"help": "Total du lieu placé en été, selon sa grille imprimée",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "automne",
-			"libelle": "Automne",
-			"aide": "Total du lieu placé en automne, selon sa grille imprimée",
+			"label": "Automne",
+			"help": "Total du lieu placé en automne, selon sa grille imprimée",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "hiver",
-			"libelle": "Hiver",
-			"aide": "Total du lieu placé en hiver, selon sa grille imprimée",
+			"label": "Hiver",
+			"help": "Total du lieu placé en hiver, selon sa grille imprimée",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments",
-			"aide": "Points donnés en fin de partie par vos bâtiments construits",
+			"label": "Bâtiments",
+			"help": "Points donnés en fin de partie par vos bâtiments construits",
 			"section": "Votre crèmerie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "fruites",
-			"libelle": "Fruits sur les fromages",
-			"unite": "un fromage aux fruits",
-			"aide": "Pions Fruit utilisés pour des fromages aux fruits",
+			"label": "Fruits sur les fromages",
+			"unit": "un fromage aux fruits",
+			"help": "Pions Fruit utilisés pour des fromages aux fruits",
 			"section": "Votre crèmerie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "confitures",
-			"libelle": "Fruits en confiture",
-			"unite": "une confiture",
-			"aide": "Pions Fruit utilisés pour des confitures. Les deux nombres se multiplient",
+			"label": "Fruits en confiture",
+			"unit": "une confiture",
+			"help": "Pions Fruit utilisés pour des confitures. Les deux nombres se multiplient",
 			"section": "Votre crèmerie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "commandes",
-			"libelle": "Commandes terminées",
-			"unite": "une commande",
-			"aide": "Nombre de cartes Commande terminées, à droite de votre plateau Joueur",
+			"label": "Commandes terminées",
+			"unit": "une commande",
+			"help": "Nombre de cartes Commande terminées, à droite de votre plateau Joueur",
 			"section": "Votre crèmerie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources inutilisées",
-			"unite": "une ressource inutilisée",
-			"aide": "Fruits, bétail, bâtiments et commandes non utilisés, tous ensemble : 1 point pour 2",
+			"label": "Ressources inutilisées",
+			"unit": "une ressource inutilisée",
+			"help": "Fruits, bétail, bâtiments et commandes non utilisés, tous ensemble : 1 point pour 2",
 			"section": "Votre crèmerie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "fromages",
-			"libelle": "Fromages fabriqués",
-			"unite": "un fromage",
-			"aide": "Seulement en cas d'égalité : vos pions Fromage posés sur le plateau",
+			"label": "Fromages fabriqués",
+			"unit": "un fromage",
+			"help": "Seulement en cas d'égalité : vos pions Fromage posés sur le plateau",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-fruits",
-			"libelle": "Points des fruits",
-			"valeur": {
-				"produit": [
+			"label": "Points des fruits",
+			"value": {
+				"product": [
 					"fruites",
 					"confitures"
 				]
@@ -148,12 +148,12 @@
 		},
 		{
 			"id": "points-commandes",
-			"libelle": "Points des commandes",
-			"valeur": {
-				"somme": [
+			"label": "Points des commandes",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": {
+							"value": {
 								"min": [
 									"commandes",
 									6
@@ -171,7 +171,7 @@
 						}
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							{
 								"max": [
@@ -191,8 +191,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					"ressources",
 					2
@@ -201,7 +201,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"printemps",
 			"ete",
 			"automne",
@@ -213,12 +213,12 @@
 		]
 	},
 	"source": {
-		"titre": "Formaggio, livret anglais, R2i Games, 2026",
+		"title": "Formaggio, livret anglais, R2i Games, 2026",
 		"url": "https://rulespal.com/rulebooks/formaggio.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 14, lieux pages 10 et 11, ressources pages 12 et 13. Copie du livret hébergée par RulesPal, le site de l'éditeur refusant l'accès automatisé. L'édition française est annoncée pour janvier 2027 : son livret n'a pas été vu, le vocabulaire français est traduit. Les grilles de Venezia et de Vigneto sont lues sur une image."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 14, lieux pages 10 et 11, ressources pages 12 et 13. Copie du livret hébergée par RulesPal, le site de l'éditeur refusant l'accès automatisé. L'édition française est annoncée pour janvier 2027 : son livret n'a pas été vu, le vocabulaire français est traduit. Les grilles de Venezia et de Vigneto sont lues sur une image."
 	},
-	"remarques": [
+	"notes": [
 		"Le carnet de la boîte compte les lieux par saison, car leur place change et ceux de Fromage peuvent s'y mêler.",
 		"Banca : une rangée où vous avez au moins 2 fromages rapporte 2, 5, 9 ou 10 points (bronze, argent, or, platine). Une colonne de 2, 3 ou 4 fromages rapporte 4, 10 ou 18 points. Un fromage platine compte dans les 3 colonnes sous lui.",
 		"Venezia : comptez chaque gondole une fois par fromage à vous qu'elle touche. 2, 4, 6, 8, 10, 12, 14, 16 et 18 donnent 2, 4, 7, 10, 14, 18, 23, 28 et 33 points, puis 3 points par gondole de plus. Entre deux paliers, prenez le plus bas.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 12 : OD marque 41 points (les scores de JB sont inventés)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 12 : OD marque 41 points (les scores de JB sont inventés)",
+		"rounds": 1,
+		"entries": {
 			"OD": {
 				"0": {
 					"segments": 4,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"OD": 41,
 			"JB": 35
 		},
-		"gagnants": [
+		"winners": [
 			"OD"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 30 points, départagée par le nombre de bâtiments",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 30 points, départagée par le nombre de bâtiments",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"segments": 3,
@@ -72,19 +72,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30,
 			"C": 24
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucun segment ni source entourée, le bric-à-brac rend le total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucun segment ni source entourée, le bric-à-brac rend le total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"segments": 0,
@@ -108,11 +108,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -2,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

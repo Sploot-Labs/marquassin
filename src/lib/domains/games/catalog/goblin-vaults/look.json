@@ -1,33 +1,33 @@
 {
-	"titre": "Qui remplit le meilleur coffre ?",
-	"champs": {
+	"title": "Qui remplit le meilleur coffre ?",
+	"fields": {
 		"jetons": {
-			"icone": "roue",
-			"teinte": "orange"
+			"icon": "wheel",
+			"tint": "orange"
 		},
 		"etages": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"factions": {
-			"icone": "drapeau",
-			"teinte": "violet"
+			"icon": "flag",
+			"tint": "purple"
 		},
 		"objectif-base": {
-			"icone": "grille",
-			"teinte": "bleu"
+			"icon": "grid",
+			"tint": "blue"
 		},
 		"objectif-1": {
-			"icone": "medaille",
-			"teinte": "vert"
+			"icon": "medal",
+			"tint": "green"
 		},
 		"objectif-2": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"objectifs-avances": {
-			"icone": "plus",
-			"teinte": "turquoise"
+			"icon": "plus",
+			"tint": "turquoise"
 		}
 	}
 }

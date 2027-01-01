@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, Karine et Céline",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, Karine et Céline",
+		"rounds": 1,
+		"entries": {
 			"Karine": {
 				"0": {
 					"boutons": 14,
@@ -17,18 +17,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Karine": 11,
 			"Céline": 14
 		},
-		"gagnants": [
+		"winners": [
 			"Céline"
 		]
 	},
 	{
-		"nom": "égalité, le premier arrivé au bout gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, le premier arrivé au bout gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"boutons": 20,
@@ -44,18 +44,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "scores négatifs",
-		"manches": 1,
-		"saisies": {
+		"name": "scores négatifs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"boutons": 5,
@@ -70,11 +70,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -35,
 			"B": -27
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

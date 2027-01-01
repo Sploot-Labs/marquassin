@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 7 pour A (140 points), adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 7 pour A (140 points), adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 87,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 140,
 			"B": 124
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : toutes les pièces posées, presque rien, puis un peu de tout",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : toutes les pièces posées, presque rien, puis un peu de tout",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 0,
@@ -97,19 +97,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 209,
 			"B": 4,
 			"C": 97
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité au total, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité au total, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 10,
@@ -143,11 +143,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

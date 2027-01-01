@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "potion-ou-poison",
   "version": 1,
-  "nom": "Potion ou Poison",
-  "symbole": "goutte",
-  "ambiance": "sous-bois",
-  "motsCles": [
+  "name": "Potion ou Poison",
+  "symbol": "drop",
+  "theme": "undergrowth",
+  "keywords": [
     "cartes",
     "ambiance",
     "gobelins",
@@ -14,33 +14,33 @@
     "mal trago",
     "gigamic"
   ],
-  "joueurs": {
+  "players": {
     "min": 4,
     "max": 10
   },
-  "mode": "individuel",
-  "manches": null,
-  "nomManche": "Partie",
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "roundName": "Partie",
+  "winner": "highest",
+  "fields": [
     {
       "id": "victoire",
-      "type": "case",
-      "libelle": "Dernier Gobelin en vie",
+      "type": "check",
+      "label": "Dernier Gobelin en vie",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Si tout le monde finit fantôme, ne cochez personne"
+      "optional": true,
+      "help": "Si tout le monde finit fantôme, ne cochez personne"
     }
   ],
   "score": "victoire",
   "source": {
-    "titre": "Règle Potion ou Poison, Gigamic, 2026",
+    "title": "Règle Potion ou Poison, Gigamic, 2026",
     "url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=718",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret français de l'éditeur."
+    "checkedOn": "2026-12-26",
+    "note": "Livret français de l'éditeur."
   },
-  "remarques": [
+  "notes": [
     "La partie s'arrête quand il ne reste qu'un Gobelin en vie, sauf si un fantôme ressuscite au même moment.",
     "Tous les Gobelins peuvent finir fantômes : personne ne gagne, ne cochez rien.",
     "Le livret ne compte pas de points : le total est le nombre de victoires."

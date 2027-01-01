@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle cité atteindra son apogée ?",
-	"champs": {
+	"title": "Quelle cité atteindra son apogée ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "turquoise"
+			"icon": "star",
+			"tint": "turquoise"
 		},
 		"developpements": {
-			"icone": "immeuble",
-			"teinte": "orange"
+			"icon": "building",
+			"tint": "orange"
 		},
 		"politique": {
-			"icone": "cartes",
-			"teinte": "rouge"
+			"icon": "cards",
+			"tint": "red"
 		},
 		"gloire": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"connaissances": {
-			"icone": "vase",
-			"teinte": "bleu"
+			"icon": "vase",
+			"tint": "blue"
 		},
 		"drachmes": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		}
 	}
 }

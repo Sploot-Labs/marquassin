@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 18 : mouvement Sequentia seul, joueuse bleue (A) et joueur jaune (B), autres cases à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 18 : mouvement Sequentia seul, joueuse bleue (A) et joueur jaune (B), autres cases à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -41,18 +41,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : partie complète à trois, un neutre renverse Sequentia",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète à trois, un neutre renverse Sequentia",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -109,19 +109,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 99,
 			"B": 100,
 			"C": 93
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : un neutre crée l'égalité entre compositeurs, petite valeur",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : un neutre crée l'égalité entre compositeurs, petite valeur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -160,18 +160,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 11,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux cartes Opus",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux cartes Opus",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -211,18 +211,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé d'après le livret page 18 : l'écart des neutres saisi par les deux personnes ne compte qu'une fois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé d'après le livret page 18 : l'écart des neutres saisi par les deux personnes ne compte qu'une fois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -262,11 +262,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

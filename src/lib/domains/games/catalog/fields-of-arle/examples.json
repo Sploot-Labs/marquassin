@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : animaux seuls, 13 et 4 points (les autres lignes à 0 sont ajoutées)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : animaux seuls, 13 et 4 points (les autres lignes à 0 sont ajoutées)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"etoffes": 0,
@@ -50,18 +50,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 13,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : toutes les lignes, demi-point et dépôt, avec les 3 animaux de chaque espèce du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : toutes les lignes, demi-point et dépôt, avec les 3 animaux de chaque espèce du livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"etoffes": 5,
@@ -109,18 +109,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 111.5,
 			"B": 20.5
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par le dixième semestre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par le dixième semestre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"etoffes": 0,
@@ -169,18 +169,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : partie solo, score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie solo, score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"etoffes": 0,
@@ -205,10 +205,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -18
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

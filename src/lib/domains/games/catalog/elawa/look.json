@@ -1,25 +1,25 @@
 {
-	"titre": "Quelle tribu brillera près du feu ?",
-	"champs": {
+	"title": "Quelle tribu brillera près du feu ?",
+	"fields": {
 		"personnages": {
-			"icone": "main",
-			"teinte": "rouge"
+			"icon": "hand",
+			"tint": "red"
 		},
 		"huttes": {
-			"icone": "maison",
-			"teinte": "violet"
+			"icon": "house",
+			"tint": "purple"
 		},
 		"outils": {
-			"icone": "pelle",
-			"teinte": "gris"
+			"icon": "shovel",
+			"tint": "gray"
 		},
 		"reserves": {
-			"icone": "pot",
-			"teinte": "vert"
+			"icon": "pot",
+			"tint": "green"
 		},
 		"ressources": {
-			"icone": "viande",
-			"teinte": "brun"
+			"icon": "meat",
+			"tint": "brown"
 		}
 	}
 }

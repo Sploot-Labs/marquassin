@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 18 : qualité 76, soit 10 + 1 étoiles, avec les autres cases à 0 et un adversaire inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 18 : qualité 76, soit 10 + 1 étoiles, avec les autres cases à 0 et un adversaire inventés",
+		"rounds": 1,
+		"entries": {
 			"Kristin": {
 				"0": {
 					"concours": 0,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Kristin": 11,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"Kristin"
 		]
 	},
 	{
-		"nom": "livret, page 17, meilleurs plats d'Alex et Peter ; qualité et totaux calculés par nos soins, reste à 0 inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 17, meilleurs plats d'Alex et Peter ; qualité et totaux calculés par nos soins, reste à 0 inventé",
+		"rounds": 1,
+		"entries": {
 			"Alex": {
 				"0": {
 					"concours": 0,
@@ -50,18 +50,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Alex": 15,
 			"Peter": 9
 		},
-		"gagnants": [
+		"winners": [
 			"Alex"
 		]
 	},
 	{
-		"nom": "inventé : toutes les cases, seuils de 70 et 71, soupe à égalité",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : toutes les cases, seuils de 70 et 71, soupe à égalité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"concours": 10,
@@ -92,19 +92,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 33,
 			"C": 15
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité d'étoiles et de qualité, départagée à la piste de priorité",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité d'étoiles et de qualité, départagée à la piste de priorité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"concours": 8,
@@ -126,11 +126,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 23,
 			"B": 23
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

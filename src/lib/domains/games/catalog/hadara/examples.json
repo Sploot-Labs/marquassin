@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "décompte du livret, page 10 (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "décompte du livret, page 10 (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"colonies": 26,
@@ -27,18 +27,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 149,
 			"B": 67
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : les trois cartes violettes et deux médailles d'or",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les trois cartes violettes et deux médailles d'or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"colonies": 10,
@@ -68,18 +68,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 140,
 			"B": 133
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux pièces restantes, pas au total des pièces",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux pièces restantes, pas au total des pièces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"colonies": 10,
@@ -103,18 +103,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"colonies": 5,
@@ -138,11 +138,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 29,
 			"B": 29
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

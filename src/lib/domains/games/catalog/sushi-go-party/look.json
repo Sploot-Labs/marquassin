@@ -1,29 +1,29 @@
 {
-	"titre": "Qui a composé le meilleur menu ?",
-	"champs": {
+	"title": "Qui a composé le meilleur menu ?",
+	"fields": {
 		"sushis": {
-			"icone": "poisson",
-			"teinte": "jaune"
+			"icon": "fish",
+			"tint": "yellow"
 		},
 		"makis": {
-			"icone": "spirale",
-			"teinte": "rouge"
+			"icon": "spiral",
+			"tint": "red"
 		},
 		"hors-d-oeuvre": {
-			"icone": "epi",
-			"teinte": "vert"
+			"icon": "grain",
+			"tint": "green"
 		},
 		"supplements": {
-			"icone": "epice",
-			"teinte": "orange"
+			"icon": "spice",
+			"tint": "orange"
 		},
 		"desserts": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		},
 		"cartes-dessert": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		}
 	}
 }

@@ -7,6 +7,7 @@
 	import { messages } from '#lib/shared/state/messages.svelte.ts';
 	import type { ImportReport } from '#lib/shared/storage/backup-file.ts';
 	import Token from '#lib/domains/players/components/Token.svelte';
+	import OldData from '#lib/legacy/OldData.svelte';
 	import Install from '#lib/shared/components/Install.svelte';
 
 	let persisted = $state<boolean | null>(null);
@@ -23,8 +24,16 @@
 	});
 	async function exportData() {
 		const { exportBackup: f } = await import('#lib/shared/storage/backup-file.ts');
-		const s = await f(await app.store());
-		downloadFile(`marquassin-${s.exporteLe.slice(0, 10)}.json`, JSON.stringify(s), 'application/json');
+		const store = await app.store();
+		const s = await f(store);
+		/* What could not be converted from the old site is in the export too. */
+		const conversion = await store.getSetting<{ kept?: number; skipped?: true }>('conversion');
+		if (conversion?.kept || conversion?.skipped) {
+			const { readKept } = await import('#lib/legacy/convert-device.ts');
+			const kept = await readKept(Boolean(conversion.skipped));
+			for (const k of ['matches', 'players', 'sheets'] as const) s[k] = [...s[k], ...kept[k]];
+		}
+		downloadFile(`marquassin-${s.exportedAt.slice(0, 10)}.json`, JSON.stringify(s), 'application/json');
 		messages.say('Export téléchargé. Gardez ce fichier en lieu sûr.');
 	}
 	async function importData(e: Event & { currentTarget: HTMLInputElement }) {
@@ -38,7 +47,7 @@
 			const { importBackup, MAX_SIZE } = await import('#lib/shared/storage/backup-file.ts');
 			if (f.size > MAX_SIZE) throw new Error('Ce fichier dépasse 20 Mo. Choisissez un export du site.');
 			report = await importBackup(await app.store(), await f.text());
-			app.favorites = (await (await app.store()).getSetting<string[]>('favoris')) ?? [];
+			app.favorites = (await (await app.store()).getSetting<string[]>('favorites')) ?? [];
 		} catch (x) {
 			error = x instanceof Error ? x.message : "L'import a échoué. Réessayez.";
 		} finally {
@@ -61,7 +70,7 @@
 		<fieldset>
 			<legend>Thème</legend>
 			<div class="segments">
-				{#each [['auto', 'Automatique'], ['clair', 'Clair'], ['sombre', 'Sombre']] as const as [v, l] (v)}
+				{#each [['auto', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']] as const as [v, l] (v)}
 					<label class="toggle"><input type="radio" name="theme" value={v} checked={app.theme === v} onchange={() => app.chooseTheme(v as Theme)} /><span>{l}</span></label>
 				{/each}
 			</div>
@@ -74,8 +83,10 @@
 			<input type="checkbox" checked={app.colorBlind} disabled={!ready} onchange={(e) => app.setSetting('colorBlind', e.currentTarget.checked)} />
 			<span>Mode daltonien : un symbole s'ajoute à la couleur de chaque joueur</span>
 		</label>
-		{#if app.colorBlind}<div class="line" aria-hidden="true">{#each ['rouge', 'bleu', 'vert', 'orange', 'violet'] as c, i (c)}<Token couleur={c} symbole={AVATAR_NAMES[i]!} large />{/each}</div>{/if}
+		{#if app.colorBlind}<div class="line" aria-hidden="true">{#each ['red', 'blue', 'green', 'orange', 'purple'] as c, i (c)}<Token color={c} symbol={AVATAR_NAMES[i]!} large />{/each}</div>{/if}
 	</section>
+
+	<OldData />
 
 	<Install always />
 
@@ -105,7 +116,7 @@
 
 	<section class="paper stack tight" aria-labelledby="plus">
 		<h2 id="plus">Compte et proches</h2>
-		<p>{app.account ? `Connecté en tant que ${app.account.nom}.` : 'Un compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille.'}</p>
+		<p>{app.account ? `Connecté en tant que ${app.account.name}.` : 'Un compte est facultatif. Il garde vos parties sur plusieurs appareils et ouvre les classements en famille.'}</p>
 		<div class="line">
 			<a class="btn" href={resolve('/compte')}>{app.account ? 'Mon compte' : 'Créer un compte ou se connecter'}</a>
 			{#if app.account}<a class="btn" href={resolve('/joueurs')}>Mes joueurs</a>{/if}

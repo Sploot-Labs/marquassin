@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "l-ile-des-chats",
 	"version": 1,
-	"nom": "L'Île des Chats",
-	"motsCles": [
+	"name": "L'Île des Chats",
+	"keywords": [
 		"the isle of cats",
 		"isle of cats",
 		"chat",
@@ -15,176 +15,176 @@
 		"city of games",
 		"lucky duck games"
 	],
-	"symbole": "ile",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "island",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Poissons restants",
-			"valeur": "poissons",
-			"sens": "plus-haut"
+			"label": "Poissons restants",
+			"value": "poissons",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "rats",
-			"libelle": "Rats visibles",
-			"unite": "un rat",
-			"aide": "Chaque rat non recouvert retire 1 point",
-			"type": "compteur",
+			"label": "Rats visibles",
+			"unit": "un rat",
+			"help": "Chaque rat non recouvert retire 1 point",
+			"type": "counter",
 			"min": 0,
 			"max": 19
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces non remplies",
-			"unite": "une pièce",
-			"aide": "Pièce avec au moins une case libre : 5 points en moins",
-			"type": "compteur",
+			"label": "Pièces non remplies",
+			"unit": "une pièce",
+			"help": "Pièce avec au moins une case libre : 5 points en moins",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "familles-3",
-			"libelle": "Familles de 3 chats",
-			"unite": "une famille de 3",
-			"aide": "8 points par famille ; même couleur, reliés par un côté",
+			"label": "Familles de 3 chats",
+			"unit": "une famille de 3",
+			"help": "8 points par famille ; même couleur, reliés par un côté",
 			"section": "Familles de chats",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "familles-4",
-			"libelle": "Familles de 4 chats",
-			"unite": "une famille de 4",
-			"aide": "11 points par famille",
+			"label": "Familles de 4 chats",
+			"unit": "une famille de 4",
+			"help": "11 points par famille",
 			"section": "Familles de chats",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "familles-5",
-			"libelle": "Familles de 5 chats",
-			"unite": "une famille de 5",
-			"aide": "15 points par famille",
+			"label": "Familles de 5 chats",
+			"unit": "une famille de 5",
+			"help": "15 points par famille",
 			"section": "Familles de chats",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "familles-6",
-			"libelle": "Familles de 6 chats",
-			"unite": "une famille de 6",
-			"aide": "20 points par famille",
+			"label": "Familles de 6 chats",
+			"unit": "une famille de 6",
+			"help": "20 points par famille",
 			"section": "Familles de chats",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "familles-7",
-			"libelle": "Familles de 7 chats ou plus",
-			"unite": "une famille de 7 ou plus",
-			"aide": "25 points par famille ; notez les chats en plus dans la case suivante",
+			"label": "Familles de 7 chats ou plus",
+			"unit": "une famille de 7 ou plus",
+			"help": "25 points par famille ; notez les chats en plus dans la case suivante",
 			"section": "Familles de chats",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 13
 		},
 		{
 			"id": "chats-en-plus",
-			"libelle": "Chats au-delà du septième",
-			"unite": "un chat en plus",
-			"aide": "5 points par chat en plus : 3 pour une famille de 10",
+			"label": "Chats au-delà du septième",
+			"unit": "un chat en plus",
+			"help": "5 points par chat en plus : 3 pour une famille de 10",
 			"section": "Familles de chats",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "tresors",
-			"libelle": "Trésors rares",
-			"unite": "un trésor rare",
-			"aide": "3 points par trésor rare ; les trésors communs ne rapportent rien",
-			"type": "compteur",
+			"label": "Trésors rares",
+			"unit": "un trésor rare",
+			"help": "3 points par trésor rare ; les trésors communs ne rapportent rien",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "traditions",
-			"libelle": "Vos traditions",
-			"aide": "Total des points de vos cartes tradition respectées",
-			"type": "nombre",
+			"label": "Vos traditions",
+			"help": "Total des points de vos cartes tradition respectées",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "publiques",
-			"libelle": "Traditions publiques",
-			"aide": "Total de vos points ; en solo, la moitié arrondie au supérieur",
-			"type": "nombre",
+			"label": "Traditions publiques",
+			"help": "Total de vos points ; en solo, la moitié arrondie au supérieur",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "poissons",
-			"libelle": "Poissons restants",
-			"unite": "un poisson",
-			"aide": "Ne rapportent rien : servent seulement à départager",
+			"label": "Poissons restants",
+			"unit": "un poisson",
+			"help": "Ne rapportent rien : servent seulement à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 130
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-familles",
-			"libelle": "Points des familles",
-			"valeur": {
-				"somme": [
+			"label": "Points des familles",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"familles-3",
 							8
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"familles-4",
 							11
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"familles-5",
 							15
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"familles-6",
 							20
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"familles-7",
 							25
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"chats-en-plus",
 							5
 						]
@@ -194,9 +194,9 @@
 		},
 		{
 			"id": "points-tresors",
-			"libelle": "Points des trésors rares",
-			"valeur": {
-				"produit": [
+			"label": "Points des trésors rares",
+			"value": {
+				"product": [
 					"tresors",
 					3
 				]
@@ -204,13 +204,13 @@
 		},
 		{
 			"id": "pertes",
-			"libelle": "Points perdus",
-			"valeur": {
-				"oppose": {
-					"somme": [
+			"label": "Points perdus",
+			"value": {
+				"negate": {
+					"sum": [
 						"rats",
 						{
-							"produit": [
+							"product": [
 								"pieces",
 								5
 							]
@@ -221,7 +221,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-familles",
 			"points-tresors",
 			"traditions",
@@ -230,12 +230,12 @@
 		]
 	},
 	"source": {
-		"titre": "L'Île des Chats, livret de règles, Lucky Duck Games, version française",
+		"title": "L'Île des Chats, livret de règles, Lucky Duck Games, version française",
 		"url": "https://cdn.1j1ju.com/medias/25/dd/89-lile-des-chats-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français hébergé par 1jour-1jeu. Le mode famille, décrit dans un autre livret, n'a pas été vérifié."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français hébergé par 1jour-1jeu. Le mode famille, décrit dans un autre livret, n'a pas été vérifié."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de poissons restants l'emporte, sinon la victoire est partagée.",
 		"En solo, la feuille compte votre score seulement. Celui de votre sœur se calcule à part, et elle gagne en cas d'égalité.",
 		"Un Oshax compte comme un chat de la couleur choisie."

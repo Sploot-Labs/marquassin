@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle maison régnera sur l'Ombreterre ?",
-	"champs": {
+	"title": "Quelle maison régnera sur l'Ombreterre ?",
+	"fields": {
 		"sites": {
-			"icone": "zone",
-			"teinte": "bleu"
+			"icon": "zone",
+			"tint": "blue"
 		},
 		"controle-total": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"trophees": {
-			"icone": "crane",
-			"teinte": "rouge"
+			"icon": "skull",
+			"tint": "red"
 		},
 		"deck": {
-			"icone": "cartes",
-			"teinte": "turquoise"
+			"icon": "cards",
+			"tint": "turquoise"
 		},
 		"cercle": {
-			"icone": "anneau",
-			"teinte": "violet"
+			"icon": "ring",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "etoile",
-			"teinte": "orange"
+			"icon": "star",
+			"tint": "orange"
 		}
 	}
 }

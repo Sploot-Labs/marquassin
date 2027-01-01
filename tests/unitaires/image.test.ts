@@ -10,6 +10,6 @@ test('réduit le grand côté à 2576 pixels, sans jamais agrandir', () => {
 test('connaît les jeux qui ont une fiche', async () => {
 	expect(hasPhotoSheet('pixies')).toBe(true);
 	expect(hasPhotoSheet('uno')).toBe(false);
-	expect((await loadPhotoSheet('pixies'))?.consigne).toContain('9 emplacements');
+	expect((await loadPhotoSheet('pixies'))?.instruction).toContain('9 emplacements');
 	expect(await loadPhotoSheet('uno')).toBeNull();
 });

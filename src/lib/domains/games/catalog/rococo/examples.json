@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 : statues de Mike (8 + 4), seul élément chiffré, tout le reste mis à 0 par nous, adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : statues de Mike (8 + 4), seul élément chiffré, tout le reste mis à 0 par nous, adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Mike": {
 				"0": {
 					"piste": 0,
@@ -34,18 +34,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Mike": 12,
 			"Adversaire inventé": 1
 		},
-		"gagnants": [
+		"winners": [
 			"Mike"
 		]
 	},
 	{
-		"nom": "livret de 2013, page 7 : exemples partiels réunis, le reste à 0, couleurs transposées, totaux calculés par nous",
-		"manches": 1,
-		"saisies": {
+		"name": "livret de 2013, page 7 : exemples partiels réunis, le reste à 0, couleurs transposées, totaux calculés par nous",
+		"rounds": 1,
+		"entries": {
 			"Mathilde": {
 				"0": {
 					"piste": 0,
@@ -91,19 +91,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Mathilde": 3,
 			"Alice": 41,
 			"José": 14
 		},
-		"gagnants": [
+		"winners": [
 			"Alice"
 		]
 	},
 	{
-		"nom": "inventé : partie complète à quatre, feux d'artifice à 7 et 3",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète à quatre, feux d'artifice à 7 et 3",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 9,
@@ -166,20 +166,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 83,
 			"B": 54,
 			"C": 64,
 			"D": 31
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, la deuxième place des feux ne rapporte rien, égalité au reste des Louis d'or",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, la deuxième place des feux ne rapporte rien, égalité au reste des Louis d'or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -207,11 +207,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 28
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

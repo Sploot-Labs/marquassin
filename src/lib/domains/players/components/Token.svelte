@@ -4,10 +4,10 @@
 	import Icon from '#lib/shared/components/Icon.svelte';
 	import drawings from './avatars.svg?no-inline';
 	/** `couleur` and `symbole` keep the names of the saved player, so that `{...player}` is enough. */
-	let { couleur: color, symbole: symbol, large = false }: { couleur: string; symbole: string; large?: boolean } = $props();
+	let { color, symbol, large = false }: { color: string; symbol: string; large?: boolean } = $props();
 </script>
 
-<span class={['token', { large: large }]} data-color={color}>
+<span class={['token', { large }]} data-color={color}>
 	<svg viewBox="-6 -6 76 76" aria-hidden="true" focusable="false"><use href="{drawings}#{avatarOf(symbol)}" /></svg>
 	{#if app.colorBlind}<span class="sign"><Icon name={COLOR_SYMBOLS[color] ?? 'rond'} size={0.7} /></span>{/if}
 </span>

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 7, A est Charles : 36 points de production, seuls chiffrés par le livret. B est inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 7, A est Charles : 36 points de production, seuls chiffrés par le livret. B est inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"maitre": 13,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à quatre, égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à quatre, égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"maitre": 0,
@@ -69,21 +69,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2,
 			"B": 48,
 			"C": 48,
 			"D": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : à quatre, limites des multiplicateurs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à quatre, limites des multiplicateurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"maitre": 20,
@@ -119,13 +119,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 104,
 			"B": 91,
 			"C": 25,
 			"D": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

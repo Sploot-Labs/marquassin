@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte complet, remboursement plein et réduit",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet, remboursement plein et réduit",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 96,
@@ -25,18 +25,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux éoliennes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux éoliennes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 100,
@@ -68,19 +68,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 90,
 			"C": 76
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 70,
@@ -102,19 +102,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : total négatif, et tuile de réduction sans capital-risque",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : total négatif, et tuile de réduction sans capital-risque",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 10,
@@ -138,11 +138,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -35,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

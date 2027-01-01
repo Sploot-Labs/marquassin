@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "skyrise",
 	"version": 1,
-	"nom": "Skyrise",
-	"motsCles": [
+	"name": "Skyrise",
+	"keywords": [
 		"metropolys",
 		"enchères",
 		"cité",
@@ -16,238 +16,238 @@
 		"roxley",
 		"lucky duck"
 	],
-	"symbole": "immeuble",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "building",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 2,
-	"nomManche": "Ère",
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 2,
+	"roundName": "Ère",
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Première personne à finir de construire",
-			"valeur": "ordre-fin",
-			"sens": "plus-bas"
+			"label": "Première personne à finir de construire",
+			"value": "ordre-fin",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "iles",
-			"libelle": "Îles contrôlées",
-			"unite": "une île",
-			"aide": "5 points par île, l'île centrale comprise. Une île à égalité parfaite compte pour chaque personne à égalité",
+			"label": "Îles contrôlées",
+			"unit": "une île",
+			"help": "5 points par île, l'île centrale comprise. Une île à égalité parfaite compte pour chaque personne à égalité",
 			"section": "Fin de l'ère",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "panorama",
-			"libelle": "Cartes panorama",
-			"aide": "Points des deux cartes, chacune autant de fois que son objectif est rempli",
+			"label": "Cartes panorama",
+			"help": "Points des deux cartes, chacune autant de fois que son objectif est rempli",
 			"section": "Fin de l'ère",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "merveille",
-			"libelle": "Effet de la merveille",
-			"aide": "Points gagnés en la construisant, pendant l'ère 2. À deux, ajoutez vos deux merveilles",
+			"label": "Effet de la merveille",
+			"help": "Points gagnés en la construisant, pendant l'ère 2. À deux, ajoutez vos deux merveilles",
 			"section": "Merveille et objectif",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "nombre",
+			"scope": "match",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "objectif",
-			"libelle": "Objectif secret",
-			"aide": "Points de la carte si l'objectif est rempli, sinon 0",
+			"label": "Objectif secret",
+			"help": "Points de la carte si l'objectif est rempli, sinon 0",
 			"section": "Merveille et objectif",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 30,
-			"raccourcis": [
+			"shortcuts": [
 				10
 			]
 		},
 		{
 			"id": "mecenes",
-			"libelle": "Disques de mécène",
-			"unite": "un disque de mécène",
-			"aide": "Nombre de disques noirs marqués A, B, C ou D",
+			"label": "Disques de mécène",
+			"unit": "un disque de mécène",
+			"help": "Nombre de disques noirs marqués A, B, C ou D",
 			"section": "Sur l'illustration",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "points-mecenes",
-			"libelle": "Points des mécènes",
-			"aide": "Total de vos disques, selon les tuiles A, B, C et D révélées",
+			"label": "Points des mécènes",
+			"help": "Total de vos disques, selon les tuiles A, B, C et D révélées",
 			"section": "Sur l'illustration",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "nombre",
+			"scope": "match",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "surplus",
-			"libelle": "Disques de quartier en surplus",
-			"unite": "un disque en surplus",
-			"aide": "Disques posés sur l'illustration parce que leur ligne était pleine : 10 points chacun",
+			"label": "Disques de quartier en surplus",
+			"unit": "un disque en surplus",
+			"help": "Disques posés sur l'illustration parce que leur ligne était pleine : 10 points chacun",
 			"section": "Sur l'illustration",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "ordre-fin",
-			"libelle": "Ordre de fin de construction",
-			"aide": "Qui a posé en premier sa dernière structure. 1re : grande clé, 10 points. 2e : petite clé, 4 points, sauf à deux",
+			"label": "Ordre de fin de construction",
+			"help": "Qui a posé en premier sa dernière structure. 1re : grande clé, 10 points. 2e : petite clé, 4 points, sauf à deux",
 			"section": "Sur l'illustration",
-			"portee": "partie",
-			"type": "choix",
+			"scope": "match",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re personne"
+					"value": 1,
+					"label": "1re personne"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e personne"
+					"value": 2,
+					"label": "2e personne"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e personne"
+					"value": 3,
+					"label": "3e personne"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e personne"
+					"value": 4,
+					"label": "4e personne"
 				}
 			]
 		},
 		{
 			"id": "commissions",
-			"libelle": "Disques de commande",
-			"unite": "un disque de commande",
-			"aide": "Chacun donne 1 point par mécène, disque en surplus, clé et disque de commande de votre illustration",
+			"label": "Disques de commande",
+			"unit": "un disque de commande",
+			"help": "Chacun donne 1 point par mécène, disque en surplus, clé et disque de commande de votre illustration",
 			"section": "Sur l'illustration",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 2
 		},
 		{
 			"id": "structures-jaune",
-			"libelle": "Structures en quartier jaune",
-			"unite": "une structure en quartier jaune",
-			"aide": "Vos bâtiments et merveilles chez les philosophes, toutes îles confondues",
+			"label": "Structures en quartier jaune",
+			"unit": "une structure en quartier jaune",
+			"help": "Vos bâtiments et merveilles chez les philosophes, toutes îles confondues",
 			"section": "Quartiers jaunes",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "disques-jaune",
-			"libelle": "Disques jaunes collectés",
-			"unite": "un disque jaune",
-			"aide": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
+			"label": "Disques jaunes collectés",
+			"unit": "un disque jaune",
+			"help": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
 			"section": "Quartiers jaunes",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "structures-vert",
-			"libelle": "Structures en quartier vert",
-			"unite": "une structure en quartier vert",
-			"aide": "Vos bâtiments et merveilles chez les naturalistes, toutes îles confondues",
+			"label": "Structures en quartier vert",
+			"unit": "une structure en quartier vert",
+			"help": "Vos bâtiments et merveilles chez les naturalistes, toutes îles confondues",
 			"section": "Quartiers verts",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "disques-vert",
-			"libelle": "Disques verts collectés",
-			"unite": "un disque vert",
-			"aide": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
+			"label": "Disques verts collectés",
+			"unit": "un disque vert",
+			"help": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
 			"section": "Quartiers verts",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "structures-blanc",
-			"libelle": "Structures en quartier blanc",
-			"unite": "une structure en quartier blanc",
-			"aide": "Vos bâtiments et merveilles chez les artistes, toutes îles confondues",
+			"label": "Structures en quartier blanc",
+			"unit": "une structure en quartier blanc",
+			"help": "Vos bâtiments et merveilles chez les artistes, toutes îles confondues",
 			"section": "Quartiers blancs",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "disques-blanc",
-			"libelle": "Disques blancs collectés",
-			"unite": "un disque blanc",
-			"aide": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
+			"label": "Disques blancs collectés",
+			"unit": "un disque blanc",
+			"help": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
 			"section": "Quartiers blancs",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "structures-brun",
-			"libelle": "Structures en quartier brun",
-			"unite": "une structure en quartier brun",
-			"aide": "Vos bâtiments et merveilles chez les inventeurs, toutes îles confondues",
+			"label": "Structures en quartier brun",
+			"unit": "une structure en quartier brun",
+			"help": "Vos bâtiments et merveilles chez les inventeurs, toutes îles confondues",
 			"section": "Quartiers bruns",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "disques-brun",
-			"libelle": "Disques bruns collectés",
-			"unite": "un disque brun",
-			"aide": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
+			"label": "Disques bruns collectés",
+			"unit": "un disque brun",
+			"help": "Sans celui déjà imprimé. Avec 0, 1, 2, 3 ou 4 disques, chaque structure vaut 2, 3, 4, 6 ou 4 points",
 			"section": "Quartiers bruns",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "compteur",
+			"scope": "match",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-iles",
-			"libelle": "Points des îles",
-			"valeur": {
-				"produit": [
+			"label": "Points des îles",
+			"value": {
+				"product": [
 					"iles",
 					5
 				]
@@ -255,11 +255,11 @@
 		},
 		{
 			"id": "interne-surplus",
-			"libelle": "Points du surplus",
-			"valeur": {
-				"produit": [
+			"label": "Points du surplus",
+			"value": {
+				"product": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"surplus",
 							0
 						]
@@ -267,24 +267,24 @@
 					10
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-cle",
-			"libelle": "Points de la clé",
-			"valeur": {
-				"si": {
+			"label": "Points de la clé",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						">=",
 						3
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "ordre-fin",
+						"value": "ordre-fin",
 						"points": [
 							0,
 							10,
@@ -294,9 +294,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "ordre-fin",
+						"value": "ordre-fin",
 						"points": [
 							0,
 							10,
@@ -307,24 +307,24 @@
 					}
 				}
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "interne-cle",
-			"libelle": "Clé possédée",
-			"valeur": {
-				"si": {
+			"label": "Clé possédée",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						">=",
 						3
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "ordre-fin",
+						"value": "ordre-fin",
 						"points": [
 							0,
 							1,
@@ -334,9 +334,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "ordre-fin",
+						"value": "ordre-fin",
 						"points": [
 							0,
 							1,
@@ -347,30 +347,30 @@
 					}
 				}
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-commissions",
-			"libelle": "Points des commandes",
-			"valeur": {
-				"produit": [
+			"label": "Points des commandes",
+			"value": {
+				"product": [
 					"commissions",
 					{
-						"somme": [
+						"sum": [
 							{
-								"siVide": [
+								"ifEmpty": [
 									"mecenes",
 									0
 								]
 							},
 							{
-								"siVide": [
+								"ifEmpty": [
 									"surplus",
 									0
 								]
 							},
 							{
-								"siVide": [
+								"ifEmpty": [
 									"interne-cle",
 									0
 								]
@@ -380,18 +380,18 @@
 					}
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-jaune",
-			"libelle": "Points des quartiers jaunes",
-			"valeur": {
-				"produit": [
+			"label": "Points des quartiers jaunes",
+			"value": {
+				"product": [
 					"structures-jaune",
 					{
 						"table": {
-							"valeur": {
-								"siVide": [
+							"value": {
+								"ifEmpty": [
 									"disques-jaune",
 									0
 								]
@@ -407,18 +407,18 @@
 					}
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-vert",
-			"libelle": "Points des quartiers verts",
-			"valeur": {
-				"produit": [
+			"label": "Points des quartiers verts",
+			"value": {
+				"product": [
 					"structures-vert",
 					{
 						"table": {
-							"valeur": {
-								"siVide": [
+							"value": {
+								"ifEmpty": [
 									"disques-vert",
 									0
 								]
@@ -434,18 +434,18 @@
 					}
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-blanc",
-			"libelle": "Points des quartiers blancs",
-			"valeur": {
-				"produit": [
+			"label": "Points des quartiers blancs",
+			"value": {
+				"product": [
 					"structures-blanc",
 					{
 						"table": {
-							"valeur": {
-								"siVide": [
+							"value": {
+								"ifEmpty": [
 									"disques-blanc",
 									0
 								]
@@ -461,18 +461,18 @@
 					}
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-brun",
-			"libelle": "Points des quartiers bruns",
-			"valeur": {
-				"produit": [
+			"label": "Points des quartiers bruns",
+			"value": {
+				"product": [
 					"structures-brun",
 					{
 						"table": {
-							"valeur": {
-								"siVide": [
+							"value": {
+								"ifEmpty": [
 									"disques-brun",
 									0
 								]
@@ -488,26 +488,26 @@
 					}
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-iles",
 			"panorama"
 		]
 	},
 	"final": {
-		"somme": [
+		"sum": [
 			{
-				"siVide": [
+				"ifEmpty": [
 					"merveille",
 					0
 				]
 			},
 			"objectif",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"points-mecenes",
 					0
 				]
@@ -522,12 +522,12 @@
 		]
 	},
 	"source": {
-		"titre": "Skyrise, livret anglais v1.7, Roxley, 2024",
+		"title": "Skyrise, livret anglais v1.7, Roxley, 2024",
 		"url": "https://roxley.com/skyrise-rulebook",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 9, disques page 7. Livret français de Lucky Duck Games non trouvé : les termes français sont traduits par nous. Valeurs des colonnes de disques lues sur une image. Plafonds du panorama, de la merveille, de l'objectif et des mécènes choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 9, disques page 7. Livret français de Lucky Duck Games non trouvé : les termes français sont traduits par nous. Valeurs des colonnes de disques lues sur une image. Plafonds du panorama, de la merveille, de l'objectif et des mécènes choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Les îles et les cartes panorama se comptent à la fin de chacune des deux ères, le reste une seule fois.",
 		"Contrôle d'une île : le plus de grands bâtiments, puis de moyens, puis de petits. Si l'égalité persiste, chaque personne à égalité marque 5 points.",
 		"Une merveille n'a pas de hauteur et ne compte pas pour le contrôle d'une île, sauf si sa carte le dit. Elle compte pour les cartes panorama et pour les quartiers.",

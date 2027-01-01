@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "underwater-cities",
 	"version": 1,
-	"nom": "Underwater Cities",
-	"motsCles": [
+	"name": "Underwater Cities",
+	"keywords": [
 		"cités sous-marines",
 		"villes sous-marines",
 		"suchy",
@@ -15,159 +15,159 @@
 		"tunnels",
 		"réseau"
 	],
-	"symbole": "vague",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "wave",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après la dernière production et une fois les villes nourries",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après la dernière production et une fois les villes nourries",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "metropole",
-			"libelle": "Métropole marron",
-			"aide": "Celle en haut à gauche du plateau, si deux tunnels la connectent à votre réseau. 0 sinon",
-			"type": "nombre",
+			"label": "Métropole marron",
+			"help": "Celle en haut à gauche du plateau, si deux tunnels la connectent à votre réseau. 0 sinon",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes de fin de partie",
-			"aide": "Total de vos cartes de score de fin de partie. Payez d'abord les ressources qu'elles demandent",
-			"type": "nombre",
+			"label": "Cartes de fin de partie",
+			"help": "Total de vos cartes de score de fin de partie. Payez d'abord les ressources qu'elles demandent",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cites-0",
-			"libelle": "Villes sans bâtiment",
-			"unite": "une ville",
-			"aide": "2 points par ville. Une ville non connectée ne compte pas",
+			"label": "Villes sans bâtiment",
+			"unit": "une ville",
+			"help": "2 points par ville. Une ville non connectée ne compte pas",
 			"section": "Villes connectées au réseau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "cites-1",
-			"libelle": "Villes à 1 type de bâtiment",
-			"unite": "une ville",
-			"aide": "3 points par ville, même avec plusieurs bâtiments du même type",
+			"label": "Villes à 1 type de bâtiment",
+			"unit": "une ville",
+			"help": "3 points par ville, même avec plusieurs bâtiments du même type",
 			"section": "Villes connectées au réseau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "cites-2",
-			"libelle": "Villes à 2 types de bâtiments",
-			"unite": "une ville",
-			"aide": "4 points par ville",
+			"label": "Villes à 2 types de bâtiments",
+			"unit": "une ville",
+			"help": "4 points par ville",
 			"section": "Villes connectées au réseau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "cites-3",
-			"libelle": "Villes à 3 types de bâtiments",
-			"unite": "une ville",
-			"aide": "6 points par ville : ferme, usine de dessalement et laboratoire",
+			"label": "Villes à 3 types de bâtiments",
+			"unit": "une ville",
+			"help": "6 points par ville : ferme, usine de dessalement et laboratoire",
 			"section": "Villes connectées au réseau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "biomateriaux",
-			"libelle": "Biomatériaux",
-			"unite": "un biomatériau",
-			"aide": "Chacun se vend 2 crédits",
+			"label": "Biomatériaux",
+			"unit": "un biomatériau",
+			"help": "Chacun se vend 2 crédits",
 			"section": "Ressources restantes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "ressources",
-			"libelle": "Crédits, varechs, sciences et plastaciers",
-			"aide": "Total des quatre sortes, sans les biomatériaux. Comptez la valeur des jetons",
+			"label": "Crédits, varechs, sciences et plastaciers",
+			"help": "Total des quatre sortes, sans les biomatériaux. Comptez la valeur des jetons",
 			"section": "Ressources restantes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "Ordre refait à la fin de la dernière manche, selon la piste Fédération. La première place l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "Ordre refait à la fin de la dernière manche, selon la piste Fédération. La première place l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-cites",
-			"libelle": "Points des villes",
-			"valeur": {
-				"somme": [
+			"label": "Points des villes",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"cites-0"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"cites-1"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"cites-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							6,
 							"cites-3"
 						]
@@ -177,13 +177,13 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							{
-								"produit": [
+								"product": [
 									2,
 									"biomateriaux"
 								]
@@ -197,7 +197,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"metropole",
 			"cartes",
@@ -206,12 +206,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Underwater Cities, Delicious Games, jeu de base, version française",
+		"title": "Règle Underwater Cities, Delicious Games, jeu de base, version française",
 		"url": "https://assets.deliciousgames.org/rules/UnderwaterCities-rules-FR-web.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 17, métropoles page 20. L'exemple du livret donne chaque partie du décompte, sans la piste de score ni le total général. Les extensions ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 17, métropoles page 20. L'exemple du livret donne chaque partie du décompte, sans la piste de score ni le total général. Les extensions ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"Seules les villes reliées à votre ville de départ par des tunnels comptent. La ville de départ compte toujours.",
 		"Les points des productions, des contrats et des effets immédiats sont déjà sur la piste de score.",
 		"En solo, la partie est gagnée avec au moins 7 villes connectées et au moins 100 points : à vérifier vous-même."

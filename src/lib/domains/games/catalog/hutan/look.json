@@ -1,45 +1,45 @@
 {
-	"titre": "Quelle forêt est la plus florissante ?",
-	"champs": {
+	"title": "Quelle forêt est la plus florissante ?",
+	"fields": {
 		"arbres": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"animaux": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"completes": {
-			"icone": "coche",
-			"teinte": "turquoise"
+			"icon": "tick",
+			"tint": "turquoise"
 		},
 		"incompletes": {
-			"icone": "x",
-			"teinte": "rouge"
+			"icon": "x",
+			"tint": "red"
 		},
 		"ordre": {
-			"icone": "drapeaufin",
-			"teinte": "gris"
+			"icon": "finish-flag",
+			"tint": "gray"
 		},
 		"ecosysteme-1": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"ecosysteme-2": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"ecosysteme-3": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"ecosysteme-4": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"ecosysteme-5": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		}
 	}
 }

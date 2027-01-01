@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 25 (Rouge), avec un adversaire inventé (Bleu)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 25 (Rouge), avec un adversaire inventé (Bleu)",
+		"rounds": 1,
+		"entries": {
 			"Rouge": {
 				"0": {
 					"ateliers": 3,
@@ -45,18 +45,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Rouge": 109,
 			"Bleu": 31
 		},
-		"gagnants": [
+		"winners": [
 			"Rouge"
 		]
 	},
 	{
-		"nom": "exemple inventé : total négatif et royaume divisé à 2 joueurs",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : total négatif et royaume divisé à 2 joueurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ateliers": 0,
@@ -98,18 +98,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -7,
 			"B": 85
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux pièces et ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux pièces et ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ateliers": 2,
@@ -151,11 +151,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

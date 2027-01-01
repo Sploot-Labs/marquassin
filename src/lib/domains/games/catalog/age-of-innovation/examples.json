@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 18 : agglomérations de 10, 9, 9 et 9 (autres cases à zéro)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 18 : agglomérations de 10, 9, 9 et 9 (autres cases à zéro)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -48,20 +48,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 6,
 			"C": 6,
 			"D": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple du livret, page 18 : niveaux 11, 9, 9 et 7 en économie (autres cases à zéro)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 18 : niveaux 11, 9, 9 et 7 en économie (autres cases à zéro)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -107,20 +107,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 3,
 			"C": 3,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : partie à deux avec la faction neutre",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : partie à deux avec la faction neutre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 96,
@@ -156,19 +156,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 134,
 			"B": 130,
 			"N": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : cinq joueurs, grandes agglomérations et partages arrondis",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : cinq joueurs, grandes agglomérations et partages arrondis",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -225,21 +225,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 111,
 			"B": 118,
 			"C": 109,
 			"D": 80,
 			"E": 108
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -263,11 +263,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 139,
 			"B": 139
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

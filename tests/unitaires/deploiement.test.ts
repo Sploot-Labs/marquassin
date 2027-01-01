@@ -21,7 +21,7 @@ afterEach(async () => {
 function demarrer(env: Record<string, string>): Promise<string | null> {
 	const p = spawn(process.execPath, ['server/index.ts'], {
 		cwd: racine,
-		env: { ...process.env, PORT, BASE_DONNEES: ':memory:', ...env }
+		env: { ...process.env, PORT, DATABASE: ':memory:', ...env }
 	});
 	return new Promise((ok) => {
 		let erreur = '';
@@ -34,22 +34,22 @@ function demarrer(env: Record<string, string>): Promise<string | null> {
 	});
 }
 
-describe('ORIGINE', () => {
+describe('ORIGIN', () => {
 	it.each(['https://exemple.test/scores', 'https://exemple.test/', 'exemple.test', 'ftp://exemple.test'])(
 		'refuse de démarrer avec %s',
-		async (ORIGINE) => {
-			expect(await demarrer({ ORIGINE })).toContain('ORIGINE doit être');
+		async (ORIGIN) => {
+			expect(await demarrer({ ORIGIN })).toContain('ORIGIN doit être');
 		}
 	);
-	it.each<Record<string, string>>([{ ORIGINE: 'exemple.test' }, { BREVO_CLE: 'k', MAIL_DE: '' }])('checks %o before creating the database', async (env) => {
+	it.each<Record<string, string>>([{ ORIGIN: 'exemple.test' }, { BREVO_KEY: 'k', MAIL_FROM: '' }])('checks %o before creating the database', async (env) => {
 		const folder = mkdtempSync(join(tmpdir(), 'marquassin-'));
-		const error = await demarrer({ ...env, BASE_DONNEES: join(folder, 'data', 'x.db') });
+		const error = await demarrer({ ...env, DATABASE: join(folder, 'data', 'x.db') });
 		expect(error).toBeTruthy();
 		expect(existsSync(join(folder, 'data'))).toBe(false);
 		rmSync(folder, { recursive: true });
 	});
-	it.each(['https://exemple.test', 'http://192.168.1.10:4173'])('accepte %s', async (ORIGINE) => {
-		expect(await demarrer({ ORIGINE })).toBeNull();
+	it.each(['https://exemple.test', 'http://192.168.1.10:4173'])('accepte %s', async (ORIGIN) => {
+		expect(await demarrer({ ORIGIN })).toBeNull();
 	});
 });
 
@@ -58,19 +58,19 @@ describe("sonde de l'image Docker", () => {
 	const sonder = (env: Record<string, string>) =>
 		spawnSync(process.execPath, commande.slice(1), { env: { ...process.env, PORT, ...env } }).status;
 
-	it.each(['', '/scores', '/scores/'])('trouve le serveur avec SOUS_DOSSIER « %s »', async (SOUS_DOSSIER) => {
-		await demarrer({ SOUS_DOSSIER });
-		expect(sonder({ SOUS_DOSSIER })).toBe(0);
+	it.each(['', '/scores', '/scores/'])('trouve le serveur avec SUBFOLDER « %s »', async (SUBFOLDER) => {
+		await demarrer({ SUBFOLDER });
+		expect(sonder({ SUBFOLDER })).toBe(0);
 	});
 	it('signale un serveur absent', () => {
-		expect(sonder({ SOUS_DOSSIER: '' })).toBe(1);
+		expect(sonder({ SUBFOLDER: '' })).toBe(1);
 	});
 });
 
 describe('exemple de déploiement', () => {
 	const variables = [...new Set([...lire('server/config.ts').matchAll(/env\.([A-Z_]+)/g)].map((m) => m[1]!))];
-	/* L'image fixe ces chemins, et VISUELS y est un dossier monté. MAIL_LOCAL ne sert qu'au développement. */
-	const fixees = ['PORT', 'SITE', 'BASE_DONNEES', 'VISUELS', 'MAIL_LOCAL'];
+	/* L'image fixe ces chemins, et VISUALS y est un dossier monté. MAIL_LOCAL ne sert qu'au développement. */
+	const fixees = ['PORT', 'SITE', 'DATABASE', 'VISUALS', 'MAIL_LOCAL'];
 
 	it.each(variables.filter((v) => !fixees.includes(v)))('compose.yaml transmet %s', (v) => {
 		expect(lire('deploy/compose.yaml')).toMatch(new RegExp(`^ {6}${v}: `, 'm'));

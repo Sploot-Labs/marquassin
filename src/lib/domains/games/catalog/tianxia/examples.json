@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, un marqueur neutre classé sur chaque piste Palais",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, un marqueur neutre classé sur chaque piste Palais",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 84,
@@ -43,19 +43,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 130,
 			"C": 132
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, mêmes Tours, les Murs tranchent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, mêmes Tours, les Murs tranchent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 90,
@@ -87,18 +87,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 116,
 			"B": 116
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucun bonus final, les Pièces tranchent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucun bonus final, les Pièces tranchent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -130,11 +130,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 100
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

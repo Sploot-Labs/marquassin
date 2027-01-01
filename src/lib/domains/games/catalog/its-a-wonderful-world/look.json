@@ -1,33 +1,33 @@
 {
-	"titre": "Quel empire dominera le monde ?",
-	"champs": {
+	"title": "Quel empire dominera le monde ?",
+	"fields": {
 		"bruts": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"combos": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"generaux": {
-			"icone": "medaille",
-			"teinte": "rouge"
+			"icon": "medal",
+			"tint": "red"
 		},
 		"bonus-generaux": {
-			"icone": "plus",
-			"teinte": "rouge"
+			"icon": "plus",
+			"tint": "red"
 		},
 		"financiers": {
-			"icone": "piece",
-			"teinte": "bleu"
+			"icon": "coin",
+			"tint": "blue"
 		},
 		"bonus-financiers": {
-			"icone": "plus",
-			"teinte": "bleu"
+			"icon": "plus",
+			"tint": "blue"
 		},
 		"cartes": {
-			"icone": "carte",
-			"teinte": "gris"
+			"icon": "card",
+			"tint": "gray"
 		}
 	}
 }

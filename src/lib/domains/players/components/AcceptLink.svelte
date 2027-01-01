@@ -15,19 +15,19 @@
 	let { invite, onDone }: { invite: { code: string } | { id: string }; onDone: () => void } = $props();
 
 	interface Invitation {
-		de: string;
-		cible: string | null;
-		joueurs: { id: string; nom: string; couleur: string; symbole: string }[];
-		aussi: string[];
+		from: string;
+		target: string | null;
+		players: { id: string; name: string; color: string; symbol: string }[];
+		alsoLinked: string[];
 		/** The person who invites, then me, as the other one sees them. */
-		visages: ({ couleur: string; symbole: string } | null)[];
-		moi: string | null;
+		faces: ({ color: string; symbol: string } | null)[];
+		me: string | null;
 	}
 	const NEW = '+';
 	const id = $props.id();
 	let invitation = $state.raw<Invitation | null>(null);
 	let players = $state.raw<Player[]>([]);
-	/** `de`, `moi`, then the id of each shared player. */
+	/** `from`, `me`, then the id of each shared player. */
 	let choice = $state<Record<string, string>>({});
 	let adjusting = $state(false);
 	let error = $state('');
@@ -36,30 +36,30 @@
 	const lines = $derived(
 		invitation
 			? [
-					...(invitation.cible === null
+					...(invitation.target === null
 						? []
 						: [
-								{ key: 'de', text: `${invitation.de} est`, name: invitation.de, alsoKnownAs: '', canSkip: false },
-								...(invitation.moi ? [] : [{ key: 'moi', text: 'Vous êtes', name: app.account?.nom ?? '', alsoKnownAs: invitation.cible, canSkip: false }])
+								{ key: 'from', text: `${invitation.from} est`, name: invitation.from, alsoKnownAs: '', canSkip: false },
+								...(invitation.me ? [] : [{ key: 'me', text: 'Vous êtes', name: app.account?.name ?? '', alsoKnownAs: invitation.target, canSkip: false }])
 							]),
-					...invitation.joueurs.map((j) => ({ key: j.id, text: `${j.nom} est`, name: j.nom, alsoKnownAs: '', canSkip: true }))
+					...invitation.players.map((j) => ({ key: j.id, text: `${j.name} est`, name: j.name, alsoKnownAs: '', canSkip: true }))
 				]
 			: []
 	);
-	const followed = $derived((invitation?.joueurs ?? []).filter((j) => choice[j.id]).map((j) => j.nom));
+	const followed = $derived((invitation?.players ?? []).filter((j) => choice[j.id]).map((j) => j.name));
 	const added = $derived(lines.filter((l) => choice[l.key] === NEW).map((l) => l.name));
 	const loadPlayers = async () =>
-		(players = (await (await app.store()).list('joueur'))
-			.filter((j) => !app.links?.alias[j.id] && !app.links?.fiches[j.id]?.compte)
-			.sort((a, b) => a.nom.localeCompare(b.nom, 'fr')));
+		(players = (await (await app.store()).list('player'))
+			.filter((j) => !app.links?.alias[j.id] && !app.links?.cards[j.id]?.account)
+			.sort((a, b) => a.name.localeCompare(b.name, 'fr')));
 
 	onMount(async () => {
 		try {
-			const [i] = await Promise.all([callApi<Invitation>('POST', '/liens/lire', invite), loadPlayers()]);
+			const [i] = await Promise.all([callApi<Invitation>('POST', '/links/read', invite), loadPlayers()]);
 			invitation = i;
-			const taken = new Set([i.moi]);
+			const taken = new Set([i.me]);
 			for (const l of lines) {
-				const j = players.find((x) => !taken.has(x.id) && (sameName(x.nom, l.name) || sameName(x.nom, l.alsoKnownAs)));
+				const j = players.find((x) => !taken.has(x.id) && (sameName(x.name, l.name) || sameName(x.name, l.alsoKnownAs)));
 				choice[l.key] = j?.id ?? NEW;
 				if (j) taken.add(j.id);
 			}
@@ -78,15 +78,15 @@
 			const store = await app.store();
 			for (const l of lines)
 				if (choice[l.key] === NEW) {
-					const j = newPlayer(l.name.slice(0, 40), players, newId(), { type: 'compte', id: app.account!.id });
-					await store.save('joueur', j);
+					const j = newPlayer(l.name.slice(0, 40), players, newId(), { type: 'account', id: app.account!.id });
+					await store.save('player', j);
 					players = [...players, j];
 					choice[l.key] = j.id;
 				}
 			await addToAccount(players.filter((j) => Object.values(choice).includes(j.id)));
-			const { de: from, moi: me, ...others } = choice;
-			await saveLinks(await callApi<Links>('POST', '/liens/accepter', { ...invite, de: from, moi: me, joueurs: others }));
-			messages.say(invitation!.cible === null ? 'Joueur partagé.' : `Vous êtes relié à ${invitation!.de}.`);
+			const { from, me, ...others } = choice;
+			await saveLinks(await callApi<Links>('POST', '/links/accept', { ...invite, from, me, players: others }));
+			messages.say(invitation!.target === null ? 'Joueur partagé.' : `Vous êtes relié à ${invitation!.from}.`);
 			onDone();
 		} catch (x) {
 			error = errorText(x);
@@ -97,7 +97,7 @@
 	async function dismiss() {
 		if ('id' in invite)
 			try {
-				await saveLinks(await callApi<Links>('POST', '/liens/ignorer', invite));
+				await saveLinks(await callApi<Links>('POST', '/links/ignore', invite));
 			} catch (x) {
 				error = errorText(x);
 				return;
@@ -111,16 +111,16 @@
 	<form class="stack" onsubmit={accept}>
 		<div class="head">
 			<div class="duo">
-				{#if i.cible === null}
-					{#each i.joueurs as j (j.id)}<Token {...j} large />{/each}
+				{#if i.target === null}
+					{#each i.players as j (j.id)}<Token {...j} large />{/each}
 				{:else}
-					{#each i.visages ?? [] as v, n (n)}{#if v}<Token couleur={v.couleur} symbole={v.symbole} large />{/if}{/each}
+					{#each i.faces ?? [] as v, n (n)}{#if v}<Token color={v.color} symbol={v.symbol} large />{/if}{/each}
 				{/if}
 			</div>
-			<h2>{i.cible === null ? `${i.de} partage un joueur avec vous` : `${i.de} vous invite`}</h2>
+			<h2>{i.target === null ? `${i.from} partage un joueur avec vous` : `${i.from} vous invite`}</h2>
 			{#if !adjusting}
 				<p>
-					{#if i.cible !== null}Vous êtes <strong>{i.cible}</strong>.{/if}
+					{#if i.target !== null}Vous êtes <strong>{i.target}</strong>.{/if}
 					{#if followed.length}{' '}Vous suivrez <strong>{joinNames(followed)}</strong> ensemble.{/if}
 				</p>
 				{#if added.length}<p class="quiet">{added.length > 1 ? 'Nouveaux dans votre liste' : 'Nouveau dans votre liste'} : {joinNames(added)}.</p>{/if}
@@ -132,7 +132,7 @@
 					<label for="{id}-{l.key}">{l.text}</label>
 					<select id="{id}-{l.key}" bind:value={choice[l.key]}>
 						<option value={NEW}>{l.name}, à ajouter à ma liste</option>
-						{#each players.filter((j) => j.id !== i.moi) as j (j.id)}<option value={j.id}>{j.nom}, déjà dans ma liste</option>{/each}
+						{#each players.filter((j) => j.id !== i.me) as j (j.id)}<option value={j.id}>{j.name}, déjà dans ma liste</option>{/each}
 						{#if l.canSkip}<option value="">Ne pas suivre</option>{/if}
 					</select>
 				</div>
@@ -144,9 +144,9 @@
 			{#if !adjusting}<button class="btn" type="button" onclick={() => (adjusting = true)}>Ce n'est pas ça, corriger</button>{/if}
 			<button class="btn" type="button" onclick={dismiss}>Ignorer</button>
 		</div>
-		{#if i.cible !== null}
+		{#if i.target !== null}
 			<p class="quiet">Chacun retrouvera les parties où il a joué, et verra les statistiques de l'autre, même pour les parties jouées sans lui. Les autres joueurs n'y sont jamais nommés.</p>
-			{#if i.aussi.length}<p class="quiet">Vous serez aussi relié à {joinNames(i.aussi)}, qui {i.aussi.length > 1 ? 'suivent' : 'suit'} déjà vos parties.</p>{/if}
+			{#if i.alsoLinked.length}<p class="quiet">Vous serez aussi relié à {joinNames(i.alsoLinked)}, qui {i.alsoLinked.length > 1 ? 'suivent' : 'suit'} déjà vos parties.</p>{/if}
 		{:else}<p class="quiet">Vous compterez ses parties ensemble. Il ou elle n'a pas besoin de compte.</p>{/if}
 	</form>
 {:else if error}

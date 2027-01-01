@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, exemple des bassins (11, 10 et 8 donnent 10, 6 et 3) ; le reste des cases et les totaux sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, exemple des bassins (11, 10 et 8 donnent 10, 6 et 3) ; le reste des cases et les totaux sont inventés",
+		"rounds": 1,
+		"entries": {
 			"Jean": {
 				"0": {
 					"piste": 40,
@@ -28,19 +28,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jean": 62,
 			"Kedric": 61,
 			"Valley": 55
 		},
-		"gagnants": [
+		"winners": [
 			"Jean"
 		]
 	},
 	{
-		"nom": "inventé : à deux, bassins à égalité (7 points chacun), départage aux jetons Algues",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, bassins à égalité (7 points chacun), départage aux jetons Algues",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -62,18 +62,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : cinq personnes, deux à égalité en tête puis deux à égalité derrière, variante avancée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cinq personnes, deux à égalité en tête puis deux à égalité derrière, variante avancée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -120,21 +120,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 76,
 			"B": 74,
 			"C": 70,
 			"D": 64,
 			"E": 70
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : cinq nombres de bassins différents",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cinq nombres de bassins différents",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -176,21 +176,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 34,
 			"C": 37,
 			"D": 31,
 			"E": 33
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes, égalité au deuxième rang, total départagé aux jetons Bonus",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, égalité au deuxième rang, total départagé aux jetons Bonus",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 33,
@@ -232,20 +232,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 51,
 			"C": 47,
 			"D": 48
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo, la Machine saisie comme adversaire",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, la Machine saisie comme adversaire",
+		"rounds": 1,
+		"entries": {
 			"Vous": {
 				"0": {
 					"piste": 46,
@@ -263,11 +263,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vous": 58,
 			"Machine": 54
 		},
-		"gagnants": [
+		"winners": [
 			"Vous"
 		]
 	}

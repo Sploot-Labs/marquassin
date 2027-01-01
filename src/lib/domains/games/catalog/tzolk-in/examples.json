@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, points des temples du dernier Jour de Festin seulement, le reste à zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, points des temples du dernier Jour de Festin seulement, le reste à zéro",
+		"rounds": 1,
+		"entries": {
 			"Rouge": {
 				"0": {
 					"piste": 18,
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Rouge": 18,
 			"Bleu": 15,
 			"Jaune": 7
 		},
-		"gagnants": [
+		"winners": [
 			"Rouge"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet avec quarts de point",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet avec quarts de point",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 48,
@@ -73,18 +73,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 81,
 			"B": 61.75
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : score négatif sur la piste",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : score négatif sur la piste",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": -6,
@@ -108,18 +108,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -2,
 			"B": 5.5
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par les ouvriers sur les rouages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par les ouvriers sur les rouages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -145,11 +145,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 53,
 			"B": 53
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

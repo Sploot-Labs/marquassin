@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "calcul à la main, ressources arrondies vers le bas",
-		"manches": 1,
-		"saisies": {
+		"name": "calcul à la main, ressources arrondies vers le bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 24,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 54,
 			"B": 43,
 			"C": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée au plus haut prix d'expert",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée au plus haut prix d'expert",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 20,
@@ -65,11 +65,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 37
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

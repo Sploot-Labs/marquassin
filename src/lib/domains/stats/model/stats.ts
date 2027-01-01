@@ -4,68 +4,68 @@ import { computeScores, noPoints, type ParticipantResult } from '#lib/domains/ma
 
 export interface PlayerStats {
 	id: string;
-	nom: string;
-	parties: number;
-	victoires: number;
+	name: string;
+	matches: number;
+	victories: number;
 	/** From 0 (always last) to 100 (always first), over ranked matches. */
 	place: number | null;
-	classees: number;
+	ranked: number;
 }
 /** The record of one person, without the names of the others. */
 export interface PlayerRecord {
-	parties: number;
-	victoires: number;
-	jeux: { id: string; nom: string; sens: Direction; parties: number; victoires: number; record: { score: number; le: number } | null }[];
+	matches: number;
+	victories: number;
+	games: { id: string; name: string; direction: Direction; matches: number; victories: number; record: { score: number; le: number } | null }[];
 }
 export interface GameStats {
 	id: string;
-	nom: string;
-	sens: Direction;
-	parties: number;
-	moyenne: number | null;
-	record: { score: number; joueurs: string[]; le: number } | null;
-	dernierLe: number;
+	name: string;
+	direction: Direction;
+	matches: number;
+	average: number | null;
+	record: { score: number; players: string[]; le: number } | null;
+	lastPlayedAt: number;
 }
 export interface Statistics {
-	joueurs: PlayerStats[];
-	jeux: GameStats[];
-	parties: number;
+	players: PlayerStats[];
+	games: GameStats[];
+	matches: number;
 }
 
 /** `ids`: every player that stands for this person, from one list to another. */
 export function playerRecord(matches: Match[], ids: ReadonlySet<string>): PlayerRecord {
-	const games = new Map<string, PlayerRecord['jeux'][number]>();
+	const games = new Map<string, PlayerRecord['games'][number]>();
 	for (const match of matches) {
-		if (match.statut !== 'terminee' || match.supprimeLe) continue;
+		if (match.status !== 'finished' || match.deletedAt) continue;
 		const { ranking } = computeScores(match);
-		const r = ranking.find((x) => x.participant.joueurs.some((j) => ids.has(j.id)));
+		const r = ranking.find((x) => x.participant.players.some((j) => ids.has(j.id)));
 		if (!r) continue;
-		const { id, nom: name, gagnant: direction, mode } = match.feuille;
-		const game = games.get(id) ?? { id, nom: name, sens: direction, parties: 0, victoires: 0, record: null };
+		const { id, name, winner: direction, mode } = match.sheet;
+		const game = games.get(id) ?? { id, name, direction, matches: 0, victories: 0, record: null };
 		games.set(id, game);
-		game.parties++;
-		if (r.winner && mode !== 'cooperatif' && rankPoints(r, ranking) !== null) game.victoires++;
+		game.matches++;
+		if (r.winner && mode !== 'cooperative' && rankPoints(r, ranking) !== null) game.victories++;
 		if (r.total !== null && (!game.record || best(r.total, game.record.score, direction)))
-			game.record = { score: r.total, le: match.termineeLe ?? match.modifieLe };
+			game.record = { score: r.total, le: match.finishedAt ?? match.updatedAt };
 	}
-	return mergeRecords([{ parties: 0, victoires: 0, jeux: [...games.values()] }]);
+	return mergeRecords([{ matches: 0, victories: 0, games: [...games.values()] }]);
 }
 /** Adds up records that do not count the same matches. */
 export function mergeRecords(records: PlayerRecord[]): PlayerRecord {
-	const games = new Map<string, PlayerRecord['jeux'][number]>();
-	for (const j of records.flatMap((b) => b.jeux)) {
+	const games = new Map<string, PlayerRecord['games'][number]>();
+	for (const j of records.flatMap((b) => b.games)) {
 		const x = games.get(j.id);
 		if (!x) {
 			games.set(j.id, { ...j });
 			continue;
 		}
-		x.parties += j.parties;
-		x.victoires += j.victoires;
-		if (j.record && (!x.record || best(j.record.score, x.record.score, x.sens))) x.record = j.record;
+		x.matches += j.matches;
+		x.victories += j.victories;
+		if (j.record && (!x.record || best(j.record.score, x.record.score, x.direction))) x.record = j.record;
 	}
-	const l = [...games.values()].sort((a, b) => b.parties - a.parties || a.nom.localeCompare(b.nom, 'fr'));
-	const total = (k: 'parties' | 'victoires') => l.reduce((n, j) => n + j[k], 0);
-	return { parties: total('parties'), victoires: total('victoires'), jeux: l };
+	const l = [...games.values()].sort((a, b) => b.matches - a.matches || a.name.localeCompare(b.name, 'fr'));
+	const total = (k: 'matches' | 'victories') => l.reduce((n, j) => n + j[k], 0);
+	return { matches: total('matches'), victories: total('victories'), games: l };
 }
 
 /** Below this number of matches, an average place does not mean much. */
@@ -84,136 +84,136 @@ export function rankPoints(r: ParticipantResult, ranking: ParticipantResult[]): 
 }
 
 export function best(a: number, b: number, direction: Direction): boolean {
-	return direction === 'plus-haut' ? a > b : a < b;
+	return direction === 'highest' ? a > b : a < b;
 }
 
 export function computeStatistics(matches: Match[]): Statistics {
 	const finished = matches
-		.filter((p) => p.statut === 'terminee' && !p.supprimeLe)
-		.map((match) => ({ partie: match, resultats: computeScores(match) }))
-		.filter((x) => !noPoints(x.resultats));
-	const players = new Map<string, PlayerStats & { somme: number; vuLe: number }>();
-	const games = new Map<string, GameStats & { somme: number; scores: number }>();
+		.filter((p) => p.status === 'finished' && !p.deletedAt)
+		.map((match) => ({ match, results: computeScores(match) }))
+		.filter((x) => !noPoints(x.results));
+	const players = new Map<string, PlayerStats & { sum: number; seenAt: number }>();
+	const games = new Map<string, GameStats & { sum: number; scores: number }>();
 
-	for (const { partie: match, resultats: results } of finished) {
-		const { feuille: sheet } = match;
-		const at = match.termineeLe ?? match.modifieLe;
+	for (const { match, results } of finished) {
+		const { sheet } = match;
+		const at = match.finishedAt ?? match.updatedAt;
 		const { ranking } = results;
 		const game = games.get(sheet.id) ?? {
 			id: sheet.id,
-			nom: sheet.nom,
-			sens: sheet.gagnant,
-			parties: 0,
-			moyenne: null,
+			name: sheet.name,
+			direction: sheet.winner,
+			matches: 0,
+			average: null,
 			record: null,
-			dernierLe: 0,
-			somme: 0,
+			lastPlayedAt: 0,
+			sum: 0,
 			scores: 0
 		};
 		games.set(sheet.id, game);
-		game.parties++;
-		if (at >= game.dernierLe) Object.assign(game, { dernierLe: at, nom: sheet.nom });
+		game.matches++;
+		if (at >= game.lastPlayedAt) Object.assign(game, { lastPlayedAt: at, name: sheet.name });
 
 		for (const r of ranking) {
 			if (r.total !== null) {
-				game.somme += r.total;
+				game.sum += r.total;
 				game.scores++;
-				if (!game.record || best(r.total, game.record.score, game.sens))
-					game.record = { score: r.total, joueurs: [r.participant.nom], le: at };
-				else if (r.total === game.record.score && !game.record.joueurs.includes(r.participant.nom))
-					game.record.joueurs.push(r.participant.nom);
+				if (!game.record || best(r.total, game.record.score, game.direction))
+					game.record = { score: r.total, players: [r.participant.name], le: at };
+				else if (r.total === game.record.score && !game.record.players.includes(r.participant.name))
+					game.record.players.push(r.participant.name);
 			}
-			const points = sheet.mode === 'cooperatif' ? null : rankPoints(r, ranking);
-			for (const j of r.participant.joueurs) {
+			const points = sheet.mode === 'cooperative' ? null : rankPoints(r, ranking);
+			for (const j of r.participant.players) {
 				const line = players.get(j.id) ?? {
 					id: j.id,
-					nom: j.nom,
-					parties: 0,
-					victoires: 0,
+					name: j.name,
+					matches: 0,
+					victories: 0,
 					place: null,
-					classees: 0,
-					somme: 0,
-					vuLe: 0
+					ranked: 0,
+					sum: 0,
+					seenAt: 0
 				};
 				players.set(j.id, line);
-				line.parties++;
-				if (at >= line.vuLe) Object.assign(line, { vuLe: at, nom: j.nom });
+				line.matches++;
+				if (at >= line.seenAt) Object.assign(line, { seenAt: at, name: j.name });
 				if (points === null) continue;
-				line.classees++;
-				line.somme += points;
-				if (r.winner) line.victoires++;
+				line.ranked++;
+				line.sum += points;
+				if (r.winner) line.victories++;
 			}
 		}
 	}
 
 	return {
-		parties: finished.length,
-		joueurs: [...players.values()]
-			.map(({ somme: sum, vuLe: _, ...l }) => ({
+		matches: finished.length,
+		players: [...players.values()]
+			.map(({ sum, seenAt: _, ...l }) => ({
 				...l,
-				place: l.classees ? Math.round((sum / l.classees) * 100) : null
+				place: l.ranked ? Math.round((sum / l.ranked) * 100) : null
 			}))
 			.sort(
 				(a, b) =>
-					Number(b.classees >= MIN_MATCHES) - Number(a.classees >= MIN_MATCHES) ||
+					Number(b.ranked >= MIN_MATCHES) - Number(a.ranked >= MIN_MATCHES) ||
 					(b.place ?? -1) - (a.place ?? -1) ||
-					b.victoires - a.victoires ||
-					a.nom.localeCompare(b.nom, 'fr')
+					b.victories - a.victories ||
+					a.name.localeCompare(b.name, 'fr')
 			),
-		jeux: [...games.values()]
-			.map(({ somme: sum, scores, ...j }) => ({
+		games: [...games.values()]
+			.map(({ sum, scores, ...j }) => ({
 				...j,
-				moyenne: scores ? Math.round((sum / scores) * 10) / 10 : null
+				average: scores ? Math.round((sum / scores) * 10) / 10 : null
 			}))
-			.sort((a, b) => b.parties - a.parties || a.nom.localeCompare(b.nom, 'fr'))
+			.sort((a, b) => b.matches - a.matches || a.name.localeCompare(b.name, 'fr'))
 	};
 }
 
 export interface LeagueGame {
 	id: string;
-	nom: string;
-	sens: Direction;
+	name: string;
+	direction: Direction;
 	/** From the best record to the worst. No player name is passed on. */
-	groupes: { groupe: string; record: number; rang: number; parties: number }[];
+	groups: { group: string; record: number; rank: number; matches: number }[];
 }
 export interface League {
-	jeux: LeagueGame[];
-	classement: { groupe: string; place: number; jeux: number; rang: number }[];
+	games: LeagueGame[];
+	ranking: { group: string; place: number; games: number; rank: number }[];
 }
 
 /** Compares groups by their records, on the games played by at least two of them. */
-export function league(groups: { id: string; parties: Match[] }[]): League {
+export function league(groups: { id: string; matches: Match[] }[]): League {
 	const byGame = new Map<string, LeagueGame>();
 	for (const g of groups)
-		for (const j of computeStatistics(g.parties).jeux) {
+		for (const j of computeStatistics(g.matches).games) {
 			if (!j.record) continue;
-			const game = byGame.get(j.id) ?? { id: j.id, nom: j.nom, sens: j.sens, groupes: [] };
-			game.groupes.push({ groupe: g.id, record: j.record.score, rang: 0, parties: j.parties });
+			const game = byGame.get(j.id) ?? { id: j.id, name: j.name, direction: j.direction, groups: [] };
+			game.groups.push({ group: g.id, record: j.record.score, rank: 0, matches: j.matches });
 			byGame.set(j.id, game);
 		}
-	const games = [...byGame.values()].filter((j) => j.groupes.length > 1);
-	const totals = new Map<string, { somme: number; jeux: number }>();
+	const games = [...byGame.values()].filter((j) => j.groups.length > 1);
+	const totals = new Map<string, { sum: number; games: number }>();
 	for (const j of games) {
-		j.groupes.sort((a, b) => (j.sens === 'plus-haut' ? b.record - a.record : a.record - b.record));
-		for (const g of j.groupes) g.rang = 1 + j.groupes.findIndex((x) => x.record === g.record);
-		for (const g of j.groupes) {
-			const equal = j.groupes.filter((x) => x.rang === g.rang).length;
-			const n = j.groupes.length;
-			const c = totals.get(g.groupe) ?? { somme: 0, jeux: 0 };
-			c.somme += (n - (g.rang + (equal - 1) / 2)) / (n - 1);
-			c.jeux++;
-			totals.set(g.groupe, c);
+		j.groups.sort((a, b) => (j.direction === 'highest' ? b.record - a.record : a.record - b.record));
+		for (const g of j.groups) g.rank = 1 + j.groups.findIndex((x) => x.record === g.record);
+		for (const g of j.groups) {
+			const equal = j.groups.filter((x) => x.rank === g.rank).length;
+			const n = j.groups.length;
+			const c = totals.get(g.group) ?? { sum: 0, games: 0 };
+			c.sum += (n - (g.rank + (equal - 1) / 2)) / (n - 1);
+			c.games++;
+			totals.set(g.group, c);
 		}
 	}
 	const ranking = [...totals]
 		.map(([group, c]) => ({
-			groupe: group,
-			place: Math.round((c.somme / c.jeux) * 100),
-			jeux: c.jeux,
-			rang: 0
+			group,
+			place: Math.round((c.sum / c.games) * 100),
+			games: c.games,
+			rank: 0
 		}))
-		.sort((a, b) => b.place - a.place || b.jeux - a.jeux);
-	for (const l of ranking) l.rang = 1 + ranking.findIndex((x) => x.place === l.place);
-	games.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
-	return { jeux: games, classement: ranking };
+		.sort((a, b) => b.place - a.place || b.games - a.games);
+	for (const l of ranking) l.rank = 1 + ranking.findIndex((x) => x.place === l.place);
+	games.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+	return { games, ranking };
 }

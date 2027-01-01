@@ -1,37 +1,37 @@
 {
-	"titre": "Quel clan gagnera la faveur du Shogun ?",
-	"champs": {
+	"title": "Quel clan gagnera la faveur du Shogun ?",
+	"fields": {
 		"piste": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"bonus": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"chantage": {
-			"icone": "enveloppe",
-			"teinte": "rouge"
+			"icon": "envelope",
+			"tint": "red"
 		},
 		"mon": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"personnages": {
-			"icone": "masque",
-			"teinte": "rose"
+			"icon": "mask",
+			"tint": "pink"
 		},
 		"annexes": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"rang": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"fortune": {
-			"icone": "couronne",
-			"teinte": "vert"
+			"icon": "crown",
+			"tint": "green"
 		}
 	}
 }

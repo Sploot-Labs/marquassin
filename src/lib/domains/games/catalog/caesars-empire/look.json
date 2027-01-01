@@ -1,41 +1,41 @@
 {
-	"titre": "Qui mènera toutes les routes à Rome ?",
-	"champs": {
+	"title": "Qui mènera toutes les routes à Rome ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "vert"
+			"icon": "laurel",
+			"tint": "green"
 		},
 		"villes": {
-			"icone": "temple",
-			"teinte": "rouge"
+			"icon": "temple",
+			"tint": "red"
 		},
 		"rangee-1": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"rangee-2": {
-			"icone": "vase",
-			"teinte": "orange"
+			"icon": "vase",
+			"tint": "orange"
 		},
 		"rangee-3": {
-			"icone": "viande",
-			"teinte": "rose"
+			"icon": "meat",
+			"tint": "pink"
 		},
 		"rangee-4": {
-			"icone": "perle",
-			"teinte": "turquoise"
+			"icon": "pearl",
+			"tint": "turquoise"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"routes": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"couleurs": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		}
 	}
 }

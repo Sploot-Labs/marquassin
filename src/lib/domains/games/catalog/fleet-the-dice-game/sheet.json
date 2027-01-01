@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "fleet-the-dice-game",
 	"version": 1,
-	"nom": "Fleet: The Dice Game",
-	"motsCles": [
+	"name": "Fleet: The Dice Game",
+	"keywords": [
 		"fleet",
 		"fleet the dice game",
 		"flotte",
@@ -16,101 +16,101 @@
 		"riddle",
 		"eagle-gryphon"
 	],
-	"symbole": "poisson",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "fish",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Poissons pêchés",
-			"valeur": "peche",
-			"sens": "plus-haut"
+			"label": "Poissons pêchés",
+			"value": "peche",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "peche",
-			"libelle": "Pêche",
-			"aide": "1 point par poisson sur tous vos bateaux, crabe royal, barge et Inuits compris",
+			"label": "Pêche",
+			"help": "1 point par poisson sur tous vos bateaux, crabe royal, barge et Inuits compris",
 			"section": "Feuille de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "bateaux",
-			"libelle": "Bateaux",
-			"aide": "Total des points inscrits sous vos bateaux mis à l'eau",
+			"label": "Bateaux",
+			"help": "Total des points inscrits sous vos bateaux mis à l'eau",
 			"section": "Feuille de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "permis",
-			"libelle": "Permis",
-			"aide": "5 points pour le permis de crabe royal, plus vos permis de niveau 3",
+			"label": "Permis",
+			"help": "5 points pour le permis de crabe royal, plus vos permis de niveau 3",
 			"section": "Feuille de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments",
-			"aide": "Points des bâtiments du quai terminés, banque et buffet compris",
+			"label": "Bâtiments",
+			"help": "Points des bâtiments du quai terminés, banque et buffet compris",
 			"section": "Feuille de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "bonus",
-			"libelle": "Bonus du crabe royal",
-			"aide": "Bonus choisi avec le permis de crabe royal, 10 points au plus",
+			"label": "Bonus du crabe royal",
+			"help": "Bonus choisi avec le permis de crabe royal, 10 points au plus",
 			"section": "Feuille de score",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "capitaine",
-			"libelle": "Carte Capitaine",
-			"aide": "Bonus personnel de fin de partie, si vous jouez avec ces cartes",
+			"label": "Carte Capitaine",
+			"help": "Bonus personnel de fin de partie, si vous jouez avec ces cartes",
 			"section": "Modules optionnels",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "trophee-or",
-			"libelle": "Trophée or",
-			"aide": "Pour qui remplit la condition à la fin de la partie",
+			"label": "Trophée or",
+			"help": "Pour qui remplit la condition à la fin de la partie",
 			"section": "Modules optionnels",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		},
 		{
 			"id": "trophee-argent",
-			"libelle": "Trophée argent",
-			"aide": "Pour qui a rempli la condition en premier",
+			"label": "Trophée argent",
+			"help": "Pour qui a rempli la condition en premier",
 			"section": "Modules optionnels",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"peche",
 			"bateaux",
 			"permis",
@@ -122,12 +122,12 @@
 		]
 	},
 	"source": {
-		"titre": "Fleet: The Dice Game, livret de règles en français, Eagle-Gryphon Games, 2020",
+		"title": "Fleet: The Dice Game, livret de règles en français, Eagle-Gryphon Games, 2020",
 		"url": "https://cdn.1j1ju.com/medias/1f/70/71-fleet-the-dice-game-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 6, modules optionnels page 9. Copie du livret hébergée par 1jour-1jeu. Les cartes elles-mêmes n'ont pas été vues. Plafonds choisis larges, sauf celui du bonus."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 6, modules optionnels page 9. Copie du livret hébergée par 1jour-1jeu. Les cartes elles-mêmes n'ont pas été vues. Plafonds choisis larges, sauf celui du bonus."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de poissons pêchés l'emporte, puis la victoire est partagée.",
 		"Les cartes Capitaine et les cartes trophée sont facultatives : laissez leurs cases vides si vous ne les utilisez pas.",
 		"En solo, la partie dure 8 manches et le livret compare votre total à un tableau de réussites."

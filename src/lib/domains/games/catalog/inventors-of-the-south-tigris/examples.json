@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 25 : le seul appareil Robotic Hourglass, le reste laissé vide",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 25 : le seul appareil Robotic Hourglass, le reste laissé vide",
+		"rounds": 1,
+		"entries": {
 			"Rouge": {
 				"0": {
 					"des-test": 0,
@@ -18,18 +18,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Rouge": 5,
 			"Bleu": 6
 		},
-		"gagnants": [
+		"winners": [
 			"Bleu"
 		]
 	},
 	{
-		"nom": "inventé : une partie complète à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : une partie complète à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"guilde-bleue": 4,
@@ -88,19 +88,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 59,
 			"B": 51,
 			"C": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : seuils des royalties et de l'argent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : seuils des royalties et de l'argent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"guilde-bleue": 0,
@@ -140,18 +140,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 17
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par le bateau",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par le bateau",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"guilde-bleue": 4,
@@ -191,11 +191,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 29,
 			"B": 29
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

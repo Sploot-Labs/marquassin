@@ -1,73 +1,73 @@
 {
-	"titre": "Quelle civilisation verra le plus loin ?",
-	"champs": {
+	"title": "Quelle civilisation verra le plus loin ?",
+	"fields": {
 		"objectifs-premier": {
-			"icone": "drapeaufin",
-			"teinte": "jaune"
+			"icon": "finish-flag",
+			"tint": "yellow"
 		},
 		"objectifs-suivants": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"techno-1": {
-			"icone": "roue",
-			"teinte": "gris"
+			"icon": "wheel",
+			"tint": "gray"
 		},
 		"techno-2": {
-			"icone": "parchemin",
-			"teinte": "vert"
+			"icon": "scroll",
+			"tint": "green"
 		},
 		"techno-3": {
-			"icone": "usine",
-			"teinte": "rouge"
+			"icon": "factory",
+			"tint": "red"
 		},
 		"techno-4": {
-			"icone": "robot",
-			"teinte": "violet"
+			"icon": "robot",
+			"tint": "purple"
 		},
 		"bonus-techno-4": {
-			"icone": "etoile",
-			"teinte": "violet"
+			"icon": "star",
+			"tint": "purple"
 		},
 		"villages": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"villes": {
-			"icone": "bouclier",
-			"teinte": "bleu"
+			"icon": "shield",
+			"tint": "blue"
 		},
 		"batiments-premier": {
-			"icone": "immeuble",
-			"teinte": "jaune"
+			"icon": "building",
+			"tint": "yellow"
 		},
 		"batiments-bonus": {
-			"icone": "immeuble",
-			"teinte": "vert"
+			"icon": "building",
+			"tint": "green"
 		},
 		"investissement": {
-			"icone": "cube",
-			"teinte": "turquoise"
+			"icon": "cube",
+			"tint": "turquoise"
 		},
 		"leaders": {
-			"icone": "couronne",
-			"teinte": "rose"
+			"icon": "crown",
+			"tint": "pink"
 		},
 		"gouvernement": {
-			"icone": "colonne",
-			"teinte": "bleu"
+			"icon": "column",
+			"tint": "blue"
 		},
 		"cubes-restants": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		},
 		"population": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		}
 	}
 }

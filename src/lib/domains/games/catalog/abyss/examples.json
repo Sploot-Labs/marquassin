@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : 91 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : 91 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 32,
@@ -12,14 +12,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 91
 		}
 	},
 	{
-		"nom": "deux extensions, égalité départagée aux Perles",
-		"manches": 1,
-		"saisies": {
+		"name": "deux extensions, égalité départagée aux Perles",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 20,
@@ -44,18 +44,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée au Seigneur le plus fort",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée au Seigneur le plus fort",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 10,
@@ -77,11 +77,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

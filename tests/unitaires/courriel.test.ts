@@ -27,7 +27,7 @@ test('un refus ou une panne ne cite ni adresse ni code', async () => {
 	await expect(createBrevo('cle', 'a@b.fr', refus)(codeMail('ana@exemple.fr', '482913'))).rejects.toThrow(/^Brevo répond 400$/);
 	const panne = vi.fn<typeof fetch>(async () => Promise.reject(new Error('ana@exemple.fr')));
 	await expect(createBrevo('cle', 'a@b.fr', panne)(codeMail('ana@exemple.fr', '482913'))).rejects.toThrow(/^Brevo ne répond pas$/);
-	expect(() => createBrevo('cle', 'Marquassin')).toThrow(/MAIL_DE/);
+	expect(() => createBrevo('cle', 'Marquassin')).toThrow(/MAIL_FROM/);
 });
 test("le message dit la durée, et quoi faire si on n'a rien demandé", () => {
 	const m = codeMail('ana@exemple.fr', '482913');

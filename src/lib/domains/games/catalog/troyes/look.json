@@ -1,45 +1,45 @@
 {
-	"titre": "Qui marquera l'histoire de Troyes ?",
-	"champs": {
+	"title": "Qui marquera l'histoire de Troyes ?",
+	"fields": {
 		"jetons": {
-			"icone": "trophee",
-			"teinte": "bleu"
+			"icon": "trophy",
+			"tint": "blue"
 		},
 		"evenements": {
-			"icone": "eclair",
-			"teinte": "rouge"
+			"icon": "bolt",
+			"tint": "red"
 		},
 		"metiers": {
-			"icone": "pion",
-			"teinte": "brun"
+			"icon": "pawn",
+			"tint": "brown"
 		},
 		"niveaux": {
-			"icone": "temple",
-			"teinte": "gris"
+			"icon": "temple",
+			"tint": "gray"
 		},
 		"chretien": {
-			"icone": "plume",
-			"teinte": "rose"
+			"icon": "feather",
+			"tint": "pink"
 		},
 		"urbain": {
-			"icone": "cube",
-			"teinte": "jaune"
+			"icon": "cube",
+			"tint": "yellow"
 		},
 		"thibaut": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"hugues": {
-			"icone": "bouclier",
-			"teinte": "orange"
+			"icon": "shield",
+			"tint": "orange"
 		},
 		"florentin": {
-			"icone": "pinceau",
-			"teinte": "violet"
+			"icon": "brush",
+			"tint": "purple"
 		},
 		"henry": {
-			"icone": "epee",
-			"teinte": "turquoise"
+			"icon": "sword",
+			"tint": "turquoise"
 		}
 	}
 }

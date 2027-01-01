@@ -1,13 +1,13 @@
 {
-	"titre": "Qui monte sur la plus haute marche ?",
-	"champs": {
+	"title": "Qui monte sur la plus haute marche ?",
+	"fields": {
 		"place": {
-			"icone": "drapeaufin",
-			"teinte": "rouge"
+			"icon": "finish-flag",
+			"tint": "red"
 		},
 		"derniere": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		}
 	}
 }

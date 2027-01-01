@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, pages 15 et 16 : Tess, 55 points, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, pages 15 et 16 : Tess, 55 points, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 17,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 55,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux pièces",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux pièces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 10,
@@ -59,18 +59,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité de points et de pièces, départagée aux biens volés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de points et de pièces, départagée aux biens volés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 10,
@@ -94,18 +94,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète sans aucun bien volé, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète sans aucun bien volé, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 10,
@@ -127,11 +127,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

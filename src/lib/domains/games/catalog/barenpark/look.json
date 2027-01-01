@@ -1,33 +1,33 @@
 {
-	"titre": "Quel parc fera le bonheur des ours ?",
-	"champs": {
+	"title": "Quel parc fera le bonheur des ours ?",
+	"fields": {
 		"statues": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"gobi": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"koalas": {
-			"icone": "patte",
-			"teinte": "vert"
+			"icon": "paw",
+			"tint": "green"
 		},
 		"polaires": {
-			"icone": "patte",
-			"teinte": "bleu"
+			"icon": "paw",
+			"tint": "blue"
 		},
 		"pandas": {
-			"icone": "patte",
-			"teinte": "gris"
+			"icon": "paw",
+			"tint": "gray"
 		},
 		"objectifs": {
-			"icone": "medaille",
-			"teinte": "violet"
+			"icon": "medal",
+			"tint": "purple"
 		},
 		"reserve": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		}
 	}
 }

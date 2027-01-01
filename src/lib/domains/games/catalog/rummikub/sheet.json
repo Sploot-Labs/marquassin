@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "rummikub",
   "version": 1,
-  "nom": "Rummikub Chiffres",
-  "symbole": "grille",
-  "ambiance": "table",
-  "motsCles": [
+  "name": "Rummikub Chiffres",
+  "symbol": "grid",
+  "theme": "table",
+  "keywords": [
     "parker",
     "tuiles",
     "joker",
@@ -13,39 +13,39 @@
     "groupes",
     "rummy"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 4
   },
-  "mode": "individuel",
-  "manches": null,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "winner": "highest",
+  "fields": [
     {
       "id": "reste",
-      "type": "nombre",
-      "libelle": "Points restants",
+      "type": "number",
+      "label": "Points restants",
       "min": 0,
       "max": 400,
-      "aide": "Total des tuiles du chevalet, 0 pour qui a tout posé, joker 25 ou 30 selon votre notice"
+      "help": "Total des tuiles du chevalet, 0 pour qui a tout posé, joker 25 ou 30 selon votre notice"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "ecart",
-      "libelle": "Écart avec le plus petit reste",
-      "valeur": {
+      "label": "Écart avec le plus petit reste",
+      "value": {
         "difference": [
           "reste",
           {
             "min": [
               "reste",
               {
-                "siVide": [
+                "ifEmpty": [
                   {
-                    "autres": {
+                    "others": {
                       "operation": "min",
-                      "valeur": "reste"
+                      "value": "reste"
                     }
                   },
                   "reste"
@@ -58,25 +58,25 @@
     }
   ],
   "score": {
-    "si": {
+    "if": {
       "compare": [
         "reste",
         "<",
         {
-          "autres": {
+          "others": {
             "operation": "min",
-            "valeur": "reste"
+            "value": "reste"
           }
         }
       ]
     },
-    "alors": {
-      "autres": {
-        "operation": "somme",
-        "valeur": "ecart"
+    "then": {
+      "others": {
+        "operation": "sum",
+        "value": "ecart"
       }
     },
-    "sinon": {
+    "else": {
       "difference": [
         0,
         "ecart"
@@ -84,12 +84,12 @@
     }
   },
   "source": {
-    "titre": "Notice Rummikub multilingue, version 18, Lemada",
+    "title": "Notice Rummikub multilingue, version 18, Lemada",
     "url": "https://rummikub.com/wp-content/uploads/2019/12/2600-Dutch_German_French_Spanish.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "La notice de l'édition Parker n'a pas été trouvée. Le cas de la pioche vide vient de la notice anglaise de Pressman (2009)."
+    "checkedOn": "2026-12-25",
+    "note": "La notice de l'édition Parker n'a pas été trouvée. Le cas de la pioche vide vient de la notice anglaise de Pressman (2009)."
   },
-  "remarques": [
+  "notes": [
     "La personne qui a tout posé marque la somme des points des autres, qui les perdent.",
     "Un joker gardé vaut 25 points dans la notice française et 30 dans la notice anglaise : suivez celle de votre boîte.",
     "Si la pioche est vide et que personne ne termine, le plus petit reste gagne et seuls les écarts comptent.",

@@ -4,7 +4,7 @@
 
 	/** The box of the game: artwork and logo, otherwise its emblem on the slate. */
 	let { game, symbol }: { game: string; symbol: string } = $props();
-	const src = $derived(artworkOf(game)?.couverture ?? freeSheetCover(game));
+	const src = $derived(artworkOf(game)?.cover ?? freeSheetCover(game));
 	/** Offline, a cover never seen before is missing: the thumbnail is always there. */
 	let missing = $state(false);
 </script>

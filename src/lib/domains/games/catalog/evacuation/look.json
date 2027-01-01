@@ -1,49 +1,49 @@
 {
-	"titre": "Qui bâtit le plus beau Nouveau Monde ?",
-	"champs": {
+	"title": "Qui bâtit le plus beau Nouveau Monde ?",
+	"fields": {
 		"production": {
-			"icone": "usine",
-			"teinte": "orange"
+			"icon": "factory",
+			"tint": "orange"
 		},
 		"objectif1": {
-			"icone": "carte",
-			"teinte": "jaune"
+			"icon": "card",
+			"tint": "yellow"
 		},
 		"objectif2": {
-			"icone": "carte",
-			"teinte": "jaune"
+			"icon": "card",
+			"tint": "yellow"
 		},
 		"objectif3": {
-			"icone": "carte",
-			"teinte": "jaune"
+			"icon": "card",
+			"tint": "yellow"
 		},
 		"sites": {
-			"icone": "immeuble",
-			"teinte": "gris"
+			"icon": "building",
+			"tint": "gray"
 		},
 		"population": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"jetons": {
-			"icone": "x",
-			"teinte": "rouge"
+			"icon": "x",
+			"tint": "red"
 		},
 		"stades": {
-			"icone": "ballon",
-			"teinte": "vert"
+			"icon": "ball",
+			"tint": "green"
 		},
 		"visages": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		},
 		"publics": {
-			"icone": "medaille",
-			"teinte": "turquoise"
+			"icon": "medal",
+			"tint": "turquoise"
 		},
 		"lignes": {
-			"icone": "hexagone",
-			"teinte": "violet"
+			"icon": "hexagon",
+			"tint": "purple"
 		}
 	}
 }

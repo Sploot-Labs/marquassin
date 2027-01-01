@@ -33,38 +33,38 @@
 	let known = $state.raw<Player[]>([]);
 	let confirming = $state(false);
 	const noteMergeKey = newId();
-	const f = $derived(match.feuille);
-	const active = $derived(match.participants.filter((p) => !p.retire));
-	const individual = $derived(f.mode === 'individuel');
+	const f = $derived(match.sheet);
+	const active = $derived(match.participants.filter((p) => !p.removed));
+	const individual = $derived(f.mode === 'individual');
 	/** A friend's match: we correct it, they decide the rest. */
 	const received = $derived(isReceived(match));
-	const present = $derived(new Set(match.participants.flatMap((p) => [app.links?.alias[p.id] ?? p.id, ...p.joueurs.map((j) => app.links?.alias[j.id] ?? j.id)])));
+	const present = $derived(new Set(match.participants.flatMap((p) => [app.links?.alias[p.id] ?? p.id, ...p.players.map((j) => app.links?.alias[j.id] ?? j.id)])));
 	const available = $derived(known.filter((j) => !present.has(j.id)));
 
 	$effect(() => {
 		void app
 			.store()
-			.then((d) => d.list('joueur'))
+			.then((d) => d.list('player'))
 			.then((l) => {
 				known = visibleCards(l);
 			});
 	});
 
 	function addParticipant(j: Player) {
-		if (active.length >= f.joueurs.max) {
-			error = `Cette feuille accepte ${f.joueurs.max} joueurs au plus.`;
+		if (active.length >= f.players.max) {
+			error = `Cette feuille accepte ${f.players.max} joueurs au plus.`;
 			return;
 		}
 		const p: Participant = {
 			id: j.id,
-			nom: j.nom,
-			couleur: j.couleur,
-			symbole: j.symbole,
-			joueurs: [{ id: j.id, nom: j.nom }]
+			name: j.name,
+			color: j.color,
+			symbol: j.symbol,
+			players: [{ id: j.id, name: j.name }]
 		};
 		error = '';
-		onEdit((x) => changeParticipants(x, [...x.participants, p], `Ajout de ${j.nom}`));
-		messages.say(`${j.nom} rejoint la partie.`);
+		onEdit((x) => changeParticipants(x, [...x.participants, p], `Ajout de ${j.name}`));
+		messages.say(`${j.name} rejoint la partie.`);
 	}
 	async function add(e: SubmitEvent) {
 		e.preventDefault();
@@ -73,17 +73,17 @@
 			error = 'Écrivez un nom, par exemple « Zoé ».';
 			return;
 		}
-		const known = available.find((j) => j.nom.toLowerCase() === trimmed.toLowerCase());
-		if (!known && match.participants.some((p) => p.nom.toLowerCase() === trimmed.toLowerCase())) {
+		const known = available.find((j) => j.name.toLowerCase() === trimmed.toLowerCase());
+		if (!known && match.participants.some((p) => p.name.toLowerCase() === trimmed.toLowerCase())) {
 			error = `« ${trimmed} » est déjà dans la partie.`;
 			return;
 		}
-		if (active.length >= f.joueurs.max) {
-			error = `Cette feuille accepte ${f.joueurs.max} joueurs au plus.`;
+		if (active.length >= f.players.max) {
+			error = `Cette feuille accepte ${f.players.max} joueurs au plus.`;
 			return;
 		}
-		const j = known ?? newPlayer(trimmed, match.participants as unknown as Player[], newId(), received ? { type: 'compte', id: app.account!.id } : $state.snapshot(match.partage));
-		if (!known) await (await app.store()).save('joueur', j);
+		const j = known ?? newPlayer(trimmed, match.participants as unknown as Player[], newId(), received ? { type: 'account', id: app.account!.id } : $state.snapshot(match.share));
+		if (!known) await (await app.store()).save('player', j);
 		addParticipant(j);
 		name = '';
 	}
@@ -93,24 +93,24 @@
 				x,
 				x.participants.map((y) => {
 					if (y.id !== p.id) return y;
-					const { retire: _, ...remaining } = y;
-					return removed ? { ...remaining, retire: true } : remaining;
+					const { removed: _, ...remaining } = y;
+					return removed ? { ...remaining, removed: true } : remaining;
 				}),
-				`${removed ? 'Retrait' : 'Retour'} de ${p.nom}`
+				`${removed ? 'Retrait' : 'Retour'} de ${p.name}`
 			)
 		);
 	}
 	function chooseShare(value: string) {
 		const p: Share =
-			value === 'appareil'
-				? { type: 'appareil' }
-				: value === 'compte'
-					? { type: 'compte', id: app.account?.id ?? '' }
-					: { type: 'groupe', id: value };
+			value === 'device'
+				? { type: 'device' }
+				: value === 'account'
+					? { type: 'account', id: app.account?.id ?? '' }
+					: { type: 'group', id: value };
 		onEdit((x) => changeShare(x, p));
 	}
 	async function deleteMatch() {
-		await (await app.store()).delete('partie', match.id);
+		await (await app.store()).delete('match', match.id);
 		await goto(resolve('/historique'), { replaceState: true });
 		messages.say(received ? 'Partie retirée de votre historique.' : 'Partie supprimée.');
 	}
@@ -124,11 +124,11 @@
 		<ul class="stack tight">
 			{#each match.participants as p (p.id)}
 				<li class="who">
-					<Token {...p} /><span>{p.nom}{p.retire ? ' (retiré)' : ''}</span>
-					{#if p.retire}
-						<button class="btn" type="button" aria-label="Remettre {p.nom} dans la partie" onclick={() => setRemoved(p, false)}>Remettre</button>
+					<Token {...p} /><span>{p.name}{p.removed ? ' (retiré)' : ''}</span>
+					{#if p.removed}
+						<button class="btn" type="button" aria-label="Remettre {p.name} dans la partie" onclick={() => setRemoved(p, false)}>Remettre</button>
 					{:else if active.length > 1}
-						<button class="btn" type="button" aria-label="Retirer {p.nom} de la partie" onclick={() => setRemoved(p, true)}>Retirer</button>
+						<button class="btn" type="button" aria-label="Retirer {p.name} de la partie" onclick={() => setRemoved(p, true)}>Retirer</button>
 					{/if}
 				</li>
 			{/each}
@@ -136,7 +136,7 @@
 		{#if available.length}
 			<div class="line">
 				{#each available.slice(0, 8) as j (j.id)}
-					<button class="btn" type="button" aria-label="Ajouter {j.nom} à la partie" onclick={() => addParticipant(j)}><Token {...j} />{j.nom}</button>
+					<button class="btn" type="button" aria-label="Ajouter {j.name} à la partie" onclick={() => addParticipant(j)}><Token {...j} />{j.name}</button>
 				{/each}
 			</div>
 		{/if}
@@ -164,20 +164,20 @@
 	<span>Garder l'écran allumé{'wakeLock' in navigator ? '' : ' (non permis par ce navigateur)'}</span>
 </label>
 
-{#if received}<p>{shareName(match.partage)}. Vos corrections se voient chez tous ceux qui ont joué.</p>{:else if app.account}
+{#if received}<p>{shareName(match.share)}. Vos corrections se voient chez tous ceux qui ont joué.</p>{:else if app.account}
 	<div class="field">
 		<label for="opt-partage">Enregistrer la partie dans</label>
-		<select id="opt-partage" value={match.partage.type === 'groupe' ? match.partage.id : match.partage.type} onchange={(e) => chooseShare(e.currentTarget.value)}>
-			{#if match.partage.type !== 'groupe'}<option value="appareil">{shareName({ type: 'appareil' })}</option>{/if}
-			<option value="compte">{shareName({ type: 'compte', id: '' })}</option>
-			{#each app.groups as g (g.id)}<option value={g.id}>Groupe {g.nom}</option>{/each}
+		<select id="opt-partage" value={match.share.type === 'group' ? match.share.id : match.share.type} onchange={(e) => chooseShare(e.currentTarget.value)}>
+			{#if match.share.type !== 'group'}<option value="device">{shareName({ type: 'device' })}</option>{/if}
+			<option value="account">{shareName({ type: 'account', id: '' })}</option>
+			{#each app.groups as g (g.id)}<option value={g.id}>Groupe {g.name}</option>{/each}
 		</select>
 	</div>
 {/if}
 
 <div class="line">
-	{#if match.manches > 1}
-		<button class="btn" type="button" onclick={() => { onEdit(removeRound); onClose(); }}>Retirer {roundName(f, match.manches - 1).toLowerCase()}</button>
+	{#if match.rounds > 1}
+		<button class="btn" type="button" onclick={() => { onEdit(removeRound); onClose(); }}>Retirer {roundName(f, match.rounds - 1).toLowerCase()}</button>
 	{/if}
 	<a class="btn" href={resolve(`/imprimer?partie=${match.id}`)}>Imprimer</a>
 	<button class="btn" type="button" onclick={() => downloadFile(fileName(match), matchCsv(match), 'text/csv;charset=utf-8')}>Exporter en CSV</button>
@@ -185,7 +185,7 @@
 
 {#if confirming}
 	<div class="stack tight" role="alert">
-		<p>{#if received}La partie disparaît de votre historique. Elle reste chez les autres, et dans vos statistiques.{:else}Supprimer cette partie efface ses scores pour toujours{match.partage.type === 'appareil' ? '' : ', sur tous les appareils, et chez les proches qui y ont joué'}.{/if}</p>
+		<p>{#if received}La partie disparaît de votre historique. Elle reste chez les autres, et dans vos statistiques.{:else}Supprimer cette partie efface ses scores pour toujours{match.share.type === 'device' ? '' : ', sur tous les appareils, et chez les proches qui y ont joué'}.{/if}</p>
 		<div class="line">
 			<button class="btn" type="button" onclick={() => (confirming = false)}>Garder la partie</button>
 			<button class="btn danger" type="button" onclick={deleteMatch}>{received ? 'Retirer' : 'Supprimer définitivement'}</button>

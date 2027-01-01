@@ -1,53 +1,53 @@
 {
-	"titre": "Qui incarne le mieux l'esprit d'Edo ?",
-	"champs": {
+	"title": "Qui incarne le mieux l'esprit d'Edo ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "rose"
+			"icon": "star",
+			"tint": "pink"
 		},
 		"types": {
-			"icone": "joueurs",
-			"teinte": "bleu"
+			"icon": "players",
+			"tint": "blue"
 		},
 		"poissons": {
-			"icone": "poisson",
-			"teinte": "turquoise"
+			"icon": "fish",
+			"tint": "turquoise"
 		},
 		"bonus-poissons": {
-			"icone": "plus",
-			"teinte": "turquoise"
+			"icon": "plus",
+			"tint": "turquoise"
 		},
 		"tabac": {
-			"icone": "feuille",
-			"teinte": "brun"
+			"icon": "leaf",
+			"tint": "brown"
 		},
 		"pipe": {
-			"icone": "feu",
-			"teinte": "brun"
+			"icon": "fire",
+			"tint": "brown"
 		},
 		"batiments": {
-			"icone": "temple",
-			"teinte": "rouge"
+			"icon": "temple",
+			"tint": "red"
 		},
 		"kobans": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"bois": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"mons": {
-			"icone": "anneau",
-			"teinte": "gris"
+			"icon": "ring",
+			"tint": "gray"
 		},
 		"pompiers": {
-			"icone": "goutte",
-			"teinte": "orange"
+			"icon": "drop",
+			"tint": "orange"
 		},
 		"pile": {
-			"icone": "haut",
-			"teinte": "orange"
+			"icon": "up",
+			"tint": "orange"
 		}
 	}
 }

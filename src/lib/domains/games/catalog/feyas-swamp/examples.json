@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : à trois, tuile 100 et or arrondi vers le bas",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, tuile 100 et or arrondi vers le bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 130,
 			"B": 119,
 			"C": 136
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : à deux, égalité et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, égalité et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -73,11 +73,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 121,
 			"B": 121
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

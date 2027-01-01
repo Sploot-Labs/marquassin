@@ -18,20 +18,20 @@
 </script>
 
 <fieldset>
-	<legend class="name">{field.libelle}<span class="sr">, {from}</span></legend>
+	<legend class="name">{field.label}<span class="sr">, {from}</span></legend>
 	<div class="side">
-		{#if view.aide}<p class="hint">{view.aide}</p>{/if}
+		{#if view.help}<p class="hint">{view.help}</p>{/if}
 		<div class="tip">
 			<output class="value sum digits">
 				{#if value === null}<span class="empty">vide</span>{:else}{formatNumber(chosen.reduce((a, b) => a + b, 0))}{/if}
 			</output>
 			{#if value === null}
-				<button class="btn small" type="button" aria-label="{field.libelle} : aucune {from}" onclick={() => onEnter([])}>Aucune</button>
-			{:else}<ClearButton label="{field.libelle} {from}" {onClear} />{/if}
+				<button class="btn small" type="button" aria-label="{field.label} : aucune {from}" onclick={() => onEnter([])}>Aucune</button>
+			{:else}<ClearButton label="{field.label} {from}" {onClear} />{/if}
 		</div>
 	</div>
 	<div class="boxes">
-		{#each field.valeurs as n (n)}
+		{#each field.values as n (n)}
 			<label class="toggle">
 				<input type="checkbox" checked={chosen.includes(n)} onchange={() => toggle(n)} />
 				<span class="digits">{formatNumber(n)}</span>

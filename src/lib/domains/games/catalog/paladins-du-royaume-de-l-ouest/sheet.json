@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "paladins-du-royaume-de-l-ouest",
 	"version": 1,
-	"nom": "Paladins du Royaume de l'Ouest",
-	"motsCles": [
+	"name": "Paladins du Royaume de l'Ouest",
+	"keywords": [
 		"paladins of the west kingdom",
 		"garphill",
 		"pixie games",
@@ -11,205 +11,205 @@
 		"influence",
 		"envahisseurs"
 	],
-	"symbole": "bouclier",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "shield",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Points des ordres du Roi",
-			"valeur": "interne-ordres",
-			"sens": "plus-haut"
+			"label": "Points des ordres du Roi",
+			"value": "interne-ordres",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Cartes Suspicion",
-			"valeur": {
-				"siVide": [
+			"label": "Cartes Suspicion",
+			"value": {
+				"ifEmpty": [
 					"suspicions",
 					0
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "ordre-1",
-			"libelle": "Premier ordre",
-			"aide": "4 points si la condition est remplie",
+			"label": "Premier ordre",
+			"help": "4 points si la condition est remplie",
 			"section": "Ordres du Roi",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 4
 		},
 		{
 			"id": "ordre-2",
-			"libelle": "Deuxième ordre",
-			"aide": "6 points si la condition est remplie",
+			"label": "Deuxième ordre",
+			"help": "6 points si la condition est remplie",
 			"section": "Ordres du Roi",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 6
 		},
 		{
 			"id": "ordre-3",
-			"libelle": "Troisième ordre",
-			"aide": "8 points si la condition est remplie",
+			"label": "Troisième ordre",
+			"help": "8 points si la condition est remplie",
 			"section": "Ordres du Roi",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 8
 		},
 		{
 			"id": "force",
-			"libelle": "Force (rouge)",
-			"unite": "un point de force",
-			"aide": "Case atteinte, de 0 à 12. Le dernier drapeau atteint compte",
+			"label": "Force (rouge)",
+			"unit": "un point de force",
+			"help": "Case atteinte, de 0 à 12. Le dernier drapeau atteint compte",
 			"section": "Pistes d'attribut",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "influence",
-			"libelle": "Influence (bleu)",
-			"unite": "un point d'influence",
-			"aide": "Case atteinte, de 0 à 12. Le dernier drapeau atteint compte",
+			"label": "Influence (bleu)",
+			"unit": "un point d'influence",
+			"help": "Case atteinte, de 0 à 12. Le dernier drapeau atteint compte",
 			"section": "Pistes d'attribut",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "foi",
-			"libelle": "Foi (noir)",
-			"unite": "un point de foi",
-			"aide": "Case atteinte, de 0 à 12. Le dernier drapeau atteint compte",
+			"label": "Foi (noir)",
+			"unit": "un point de foi",
+			"help": "Case atteinte, de 0 à 12. Le dernier drapeau atteint compte",
 			"section": "Pistes d'attribut",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "ateliers",
-			"libelle": "Ateliers développés",
-			"unite": "un atelier",
-			"aide": "1, 3 ou 6 points pour 6, 7 ou 8 ateliers",
+			"label": "Ateliers développés",
+			"unit": "un atelier",
+			"help": "1, 3 ou 6 points pour 6, 7 ou 8 ateliers",
 			"section": "Actions accomplies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "moines",
-			"libelle": "Moines missionnés",
-			"unite": "un moine",
-			"aide": "2, 5 ou 9 points pour 5, 6 ou 7 moines",
+			"label": "Moines missionnés",
+			"unit": "un moine",
+			"help": "2, 5 ou 9 points pour 5, 6 ou 7 moines",
 			"section": "Actions accomplies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "garnisons",
-			"libelle": "Garnisons établies",
-			"unite": "une garnison",
-			"aide": "2, 5 ou 9 points pour 5, 6 ou 7 garnisons",
+			"label": "Garnisons établies",
+			"unit": "une garnison",
+			"help": "2, 5 ou 9 points pour 5, 6 ou 7 garnisons",
 			"section": "Actions accomplies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "absolutions",
-			"libelle": "Absolutions",
-			"unite": "une absolution",
-			"aide": "Jarres déplacées : 1, 3 ou 6 points pour 5, 6 ou 7",
+			"label": "Absolutions",
+			"unit": "une absolution",
+			"help": "Jarres déplacées : 1, 3 ou 6 points pour 5, 6 ou 7",
 			"section": "Actions accomplies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "remparts",
-			"libelle": "Remparts construits",
-			"unite": "un rempart",
-			"aide": "1, 3 ou 6 points pour 5, 6 ou 7 remparts",
+			"label": "Remparts construits",
+			"unit": "un rempart",
+			"help": "1, 3 ou 6 points pour 5, 6 ou 7 remparts",
 			"section": "Actions accomplies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "points-cartes-rempart",
-			"libelle": "Points inscrits sur les remparts",
-			"aide": "Somme des drapeaux jaunes des cartes Rempart",
+			"label": "Points inscrits sur les remparts",
+			"help": "Somme des drapeaux jaunes des cartes Rempart",
 			"section": "Actions accomplies",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "envahisseurs",
-			"libelle": "Envahisseurs convertis",
-			"aide": "Points des cartes placées sous le plateau, pas des cartes attaquées",
+			"label": "Envahisseurs convertis",
+			"help": "Points des cartes placées sous le plateau, pas des cartes attaquées",
 			"section": "Cartes et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "dettes-payees",
-			"libelle": "Dettes payées",
-			"unite": "une dette payée",
-			"aide": "1 point chacune",
+			"label": "Dettes payées",
+			"unit": "une dette payée",
+			"help": "1 point chacune",
 			"section": "Cartes et réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "dettes-non-payees",
-			"libelle": "Dettes non payées",
-			"unite": "une dette non payée",
-			"aide": "3 points perdus chacune",
+			"label": "Dettes non payées",
+			"unit": "une dette non payée",
+			"help": "3 points perdus chacune",
 			"section": "Cartes et réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "ressources",
-			"libelle": "Pièces et provisions",
-			"aide": "Nombre total, les deux réunies : 1 point par lot de 3",
+			"label": "Pièces et provisions",
+			"help": "Nombre total, les deux réunies : 1 point par lot de 3",
 			"section": "Cartes et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 90
 		},
 		{
 			"id": "suspicions",
-			"libelle": "Cartes Suspicion",
-			"unite": "une suspicion",
-			"aide": "Sert seulement à départager : le moins l'emporte",
+			"label": "Cartes Suspicion",
+			"unit": "une suspicion",
+			"help": "Sert seulement à départager : le moins l'emporte",
 			"section": "Cartes et réserve",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-ordres",
-			"libelle": "Points des ordres du Roi",
-			"valeur": {
-				"somme": [
+			"label": "Points des ordres du Roi",
+			"value": {
+				"sum": [
 					"ordre-1",
 					"ordre-2",
 					"ordre-3"
@@ -218,10 +218,10 @@
 		},
 		{
 			"id": "points-force",
-			"libelle": "Points de force",
-			"valeur": {
+			"label": "Points de force",
+			"value": {
 				"table": {
-					"valeur": "force",
+					"value": "force",
 					"points": [
 						0,
 						0,
@@ -242,10 +242,10 @@
 		},
 		{
 			"id": "points-influence",
-			"libelle": "Points d'influence",
-			"valeur": {
+			"label": "Points d'influence",
+			"value": {
 				"table": {
-					"valeur": "influence",
+					"value": "influence",
 					"points": [
 						0,
 						0,
@@ -266,10 +266,10 @@
 		},
 		{
 			"id": "points-foi",
-			"libelle": "Points de foi",
-			"valeur": {
+			"label": "Points de foi",
+			"value": {
 				"table": {
-					"valeur": "foi",
+					"value": "foi",
 					"points": [
 						0,
 						0,
@@ -290,10 +290,10 @@
 		},
 		{
 			"id": "points-ateliers",
-			"libelle": "Points des ateliers",
-			"valeur": {
+			"label": "Points des ateliers",
+			"value": {
 				"table": {
-					"valeur": "ateliers",
+					"value": "ateliers",
 					"points": [
 						0,
 						0,
@@ -310,10 +310,10 @@
 		},
 		{
 			"id": "points-moines",
-			"libelle": "Points des moines",
-			"valeur": {
+			"label": "Points des moines",
+			"value": {
 				"table": {
-					"valeur": "moines",
+					"value": "moines",
 					"points": [
 						0,
 						0,
@@ -329,10 +329,10 @@
 		},
 		{
 			"id": "points-garnisons",
-			"libelle": "Points des garnisons",
-			"valeur": {
+			"label": "Points des garnisons",
+			"value": {
 				"table": {
-					"valeur": "garnisons",
+					"value": "garnisons",
 					"points": [
 						0,
 						0,
@@ -348,10 +348,10 @@
 		},
 		{
 			"id": "points-absolutions",
-			"libelle": "Points des absolutions",
-			"valeur": {
+			"label": "Points des absolutions",
+			"value": {
 				"table": {
-					"valeur": "absolutions",
+					"value": "absolutions",
 					"points": [
 						0,
 						0,
@@ -367,10 +367,10 @@
 		},
 		{
 			"id": "points-remparts",
-			"libelle": "Points des remparts construits",
-			"valeur": {
+			"label": "Points des remparts construits",
+			"value": {
 				"table": {
-					"valeur": "remparts",
+					"value": "remparts",
 					"points": [
 						0,
 						0,
@@ -386,9 +386,9 @@
 		},
 		{
 			"id": "points-dettes-non-payees",
-			"libelle": "Points des dettes non payées",
-			"valeur": {
-				"produit": [
+			"label": "Points des dettes non payées",
+			"value": {
+				"product": [
 					"dettes-non-payees",
 					-3
 				]
@@ -396,8 +396,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des pièces et provisions",
-			"valeur": {
+			"label": "Points des pièces et provisions",
+			"value": {
 				"quotient": [
 					"ressources",
 					3
@@ -406,7 +406,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"interne-ordres",
 			"points-force",
 			"points-influence",
@@ -424,12 +424,12 @@
 		]
 	},
 	"source": {
-		"titre": "Paladins du Royaume de l'Ouest, règle du jeu, Pixie Games",
+		"title": "Paladins du Royaume de l'Ouest, règle du jeu, Pixie Games",
 		"url": "https://cdn.1j1ju.com/medias/cb/a8/f4-paladins-du-royaume-de-louest-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Pages 8, 23, 24, 25 et 35, plateau page 4. Jeu en solo et extensions non pris en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Pages 8, 23, 24, 25 et 35, plateau page 4. Jeu en solo et extensions non pris en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de points gagnés grâce aux ordres du Roi l'emporte, puis le moins de cartes Suspicion. Sinon, la victoire est partagée.",
 		"Comptez les envahisseurs convertis d'après le bas de chaque carte. Un traître réduit la perte due aux dettes non payées : ajoutez ces points avec les envahisseurs."
 	]

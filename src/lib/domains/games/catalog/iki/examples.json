@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 : Anaïs, 100 points. Adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : Anaïs, 100 points. Adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 28,
@@ -31,18 +31,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 91
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la lutte contre le feu, poissons au maximum",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la lutte contre le feu, poissons au maximum",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -87,19 +87,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 108,
 			"B": 108,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même niveau de lutte contre le feu, départage par la pile",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même niveau de lutte contre le feu, départage par la pile",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -130,11 +130,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 56,
 			"B": 56
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

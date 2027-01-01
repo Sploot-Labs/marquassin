@@ -1,29 +1,29 @@
 {
-	"titre": "Quel vitrail capte la lumière ?",
-	"champs": {
+	"title": "Quel vitrail capte la lumière ?",
+	"fields": {
 		"public-1": {
-			"icone": "carte",
-			"teinte": "bleu"
+			"icon": "card",
+			"tint": "blue"
 		},
 		"public-2": {
-			"icone": "carte",
-			"teinte": "vert"
+			"icon": "card",
+			"tint": "green"
 		},
 		"public-3": {
-			"icone": "carte",
-			"teinte": "jaune"
+			"icon": "card",
+			"tint": "yellow"
 		},
 		"prive": {
-			"icone": "enveloppe",
-			"teinte": "violet"
+			"icon": "envelope",
+			"tint": "purple"
 		},
 		"faveurs": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"vides": {
-			"icone": "grille",
-			"teinte": "rouge"
+			"icon": "grid",
+			"tint": "red"
 		}
 	}
 }

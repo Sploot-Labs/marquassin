@@ -10,13 +10,13 @@
 </script>
 
 <div class="slate">
-	<div class="top"><p class="sentence">{resultSentence(match, results)}</p>{#if results.ranking.some((r) => r.winner)}<Boar pose="fete" onDark />{/if}</div>
+	<div class="top"><p class="sentence">{resultSentence(match, results)}</p>{#if results.ranking.some((r) => r.winner)}<Boar pose="celebrating" onDark />{/if}</div>
 	<ol>
 		{#each results.ranking as r (r.participant.id)}
-			<li class={{ winner: r.winner }} data-color={r.participant.couleur}>
+			<li class={{ winner: r.winner }} data-color={r.participant.color}>
 				<span class="line digits">{r.rank}<span class="sr">{r.rank === 1 ? 'er' : 'e'}{r.tied ? ' ex aequo' : ''}</span></span>
 				<Token {...r.participant} />
-				<span class="name">{r.participant.nom}</span>
+				<span class="name">{r.participant.name}</span>
 				<span class="total digits">{r.total === null ? 'vide' : formatNumber(r.total)}</span>
 			</li>
 		{/each}

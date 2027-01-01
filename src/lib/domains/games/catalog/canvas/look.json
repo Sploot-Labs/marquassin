@@ -1,29 +1,29 @@
 {
-	"titre": "Quel peintre remporte le festival ?",
-	"champs": {
+	"title": "Quel peintre remporte le festival ?",
+	"fields": {
 		"rouges": {
-			"icone": "medaille",
-			"teinte": "rouge"
+			"icon": "medal",
+			"tint": "red"
 		},
 		"verts": {
-			"icone": "medaille",
-			"teinte": "vert"
+			"icon": "medal",
+			"tint": "green"
 		},
 		"bleus": {
-			"icone": "medaille",
-			"teinte": "bleu"
+			"icon": "medal",
+			"tint": "blue"
 		},
 		"violets": {
-			"icone": "medaille",
-			"teinte": "violet"
+			"icon": "medal",
+			"tint": "purple"
 		},
 		"bonus": {
-			"icone": "etoile",
-			"teinte": "gris"
+			"icon": "star",
+			"tint": "gray"
 		},
 		"jetons": {
-			"icone": "pinceau",
-			"teinte": "brun"
+			"icon": "brush",
+			"tint": "brown"
 		}
 	}
 }

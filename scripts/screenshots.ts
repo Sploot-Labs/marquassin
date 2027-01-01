@@ -5,7 +5,7 @@ import { demarrer } from '../tests/e2e/aides.ts';
 
 const dossier = process.argv[2]!;
 const s = spawn('node', ['server/index.ts'], {
-	env: { ...process.env, PORT: '4175', BASE_DONNEES: ':memory:' },
+	env: { ...process.env, PORT: '4175', DATABASE: ':memory:' },
 	stdio: 'inherit'
 });
 const limite = setTimeout(() => (s.kill(), process.exit(1)), 55_000);
@@ -41,7 +41,7 @@ const issues = await Promise.allSettled(
 		for (const [n, chemin] of ['', 'historique/', 'statistiques/', 'joueurs/', 'reglages/', 'feuilles/creer/', 'imprimer/?jeu=7-wonders', 'compte/', 'accessibilite/'].entries()) {
 			await page.goto(chemin);
 			await page.waitForTimeout(150);
-			await page.screenshot({ path: `${dossier}/${p}${n + 2}-${chemin.replace(/\W.*/, '') || 'accueil'}.png`, fullPage: true });
+			await page.screenshot({ path: `${dossier}/${p}${n + 2}-${chemin.replace(/\W.*/, '') || 'home'}.png`, fullPage: true });
 		}
 		if (p === 'd') {
 			await page.goto('imprimer/?jeu=pixies');

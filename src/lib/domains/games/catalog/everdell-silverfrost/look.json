@@ -1,45 +1,45 @@
 {
-	"titre": "Quelle ville passera l'hiver ?",
-	"champs": {
+	"title": "Quelle ville passera l'hiver ?",
+	"fields": {
 		"base": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"prosperite": {
-			"icone": "maison",
-			"teinte": "violet"
+			"icon": "house",
+			"tint": "purple"
 		},
 		"quetes": {
-			"icone": "parchemin",
-			"teinte": "vert"
+			"icon": "scroll",
+			"tint": "green"
 		},
 		"jetons": {
-			"icone": "triangle",
-			"teinte": "turquoise"
+			"icon": "triangle",
+			"tint": "turquoise"
 		},
 		"voyage": {
-			"icone": "boussole",
-			"teinte": "bleu"
+			"icon": "compass",
+			"tint": "blue"
 		},
 		"neiges": {
-			"icone": "montagne",
-			"teinte": "gris"
+			"icon": "mountain",
+			"tint": "gray"
 		},
 		"recompense": {
-			"icone": "tablette",
-			"teinte": "gris"
+			"icon": "tablet",
+			"tint": "gray"
 		},
 		"nb-quetes": {
-			"icone": "coche",
-			"teinte": "vert"
+			"icon": "tick",
+			"tint": "green"
 		},
 		"feux": {
-			"icone": "feu",
-			"teinte": "orange"
+			"icon": "fire",
+			"tint": "orange"
 		},
 		"ressources": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		}
 	}
 }

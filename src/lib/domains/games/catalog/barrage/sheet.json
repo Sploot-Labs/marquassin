@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "barrage",
 	"version": 1,
-	"nom": "Barrage",
-	"motsCles": [
+	"name": "Barrage",
+	"keywords": [
 		"cranio creations",
 		"intrafin",
 		"hydroélectrique",
@@ -12,31 +12,31 @@
 		"centrale",
 		"luciani"
 	],
-	"symbole": "goutte",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "drop",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Énergie de la dernière manche",
-			"valeur": "energie",
-			"sens": "plus-haut"
+			"label": "Énergie de la dernière manche",
+			"value": "energie",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre marqueur après le décompte de la cinquième manche, avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste",
+			"help": "Votre marqueur après le décompte de la cinquième manche, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 400,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				5,
 				10
@@ -44,196 +44,196 @@
 		},
 		{
 			"id": "objectif",
-			"libelle": "Éléments pour l'objectif",
-			"aide": "Le nombre de structures ou de bassins que la tuile Objectif vous fait compter. Écrivez 0 si vous n'en avez pas.",
+			"label": "Éléments pour l'objectif",
+			"help": "Le nombre de structures ou de bassins que la tuile Objectif vous fait compter. Écrivez 0 si vous n'en avez pas.",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 19
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources en réserve",
-			"aide": "Excavatrices, bétonnières et crédits additionnés : 1 point par lot de 5. Ce qui reste sur la roue ne compte pas.",
+			"label": "Ressources en réserve",
+			"help": "Excavatrices, bétonnières et crédits additionnés : 1 point par lot de 5. Ce qui reste sur la roue ne compte pas.",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "gouttes",
-			"libelle": "Gouttes retenues",
-			"aide": "Gouttes d'eau derrière vos barrages personnels : 1 point chacune",
+			"label": "Gouttes retenues",
+			"help": "Gouttes d'eau derrière vos barrages personnels : 1 point chacune",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "energie",
-			"libelle": "Énergie de la dernière manche",
-			"aide": "Utile en cas d'égalité seulement : votre position sur la piste d'énergie. Elle ne rapporte rien ici.",
+			"label": "Énergie de la dernière manche",
+			"help": "Utile en cas d'égalité seulement : votre position sur la piste d'énergie. Elle ne rapporte rien ici.",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-haut",
-			"libelle": "Meilleur compte des autres",
-			"valeur": {
-				"autres": {
+			"label": "Meilleur compte des autres",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": "objectif"
+					"value": "objectif"
 				}
 			}
 		},
 		{
 			"id": "interne-bas",
-			"libelle": "Plus petit compte des autres",
-			"valeur": {
-				"si": {
+			"label": "Plus petit compte des autres",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						">=",
 						3
 					]
 				},
-				"alors": {
-					"autres": {
+				"then": {
+					"others": {
 						"operation": "min",
-						"valeur": "objectif"
+						"value": "objectif"
 					}
 				},
-				"sinon": -1
+				"else": -1
 			}
 		},
 		{
 			"id": "interne-tiers",
-			"libelle": "Troisième compte à comparer",
-			"valeur": {
-				"si": {
+			"label": "Troisième compte à comparer",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						4
 					]
 				},
-				"alors": {
+				"then": {
 					"difference": [
 						{
-							"autres": {
-								"operation": "somme",
-								"valeur": "objectif"
+							"others": {
+								"operation": "sum",
+								"value": "objectif"
 							}
 						},
 						{
-							"somme": [
+							"sum": [
 								"interne-haut",
 								"interne-bas"
 							]
 						}
 					]
 				},
-				"sinon": -1
+				"else": -1
 			}
 		},
 		{
 			"id": "interne-devant",
-			"libelle": "Joueurs devant",
-			"valeur": {
-				"somme": [
+			"label": "Joueurs devant",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-haut",
 								">",
 								"objectif"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-bas",
 								">",
 								"objectif"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-tiers",
 								">",
 								"objectif"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "interne-egaux",
-			"libelle": "Joueurs à égalité, vous compris",
-			"valeur": {
-				"somme": [
+			"label": "Joueurs à égalité, vous compris",
+			"value": {
+				"sum": [
 					1,
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-haut",
 								"=",
 								"objectif"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-bas",
 								"=",
 								"objectif"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-tiers",
 								"=",
 								"objectif"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-objectif",
-			"libelle": "Points de l'objectif",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Points de l'objectif",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"objectif",
@@ -244,18 +244,18 @@
 						{
 							"compare": [
 								{
-									"autres": {
-										"operation": "somme",
-										"valeur": {
-											"si": {
+									"others": {
+										"operation": "sum",
+										"value": {
+											"if": {
 												"compare": [
 													"objectif",
 													">=",
 													0
 												]
 											},
-											"alors": 1,
-											"sinon": 0
+											"then": 1,
+											"else": 0
 										}
 									}
 								},
@@ -263,7 +263,7 @@
 								{
 									"difference": [
 										{
-											"nombreJoueurs": true
+											"playerCount": true
 										},
 										1
 									]
@@ -272,16 +272,16 @@
 						}
 					]
 				},
-				"alors": {
+				"then": {
 					"quotient": [
 						{
-							"somme": [
+							"sum": [
 								{
 									"difference": [
 										{
 											"table": {
-												"valeur": {
-													"somme": [
+												"value": {
+													"sum": [
 														"interne-devant",
 														"interne-egaux"
 													]
@@ -297,7 +297,7 @@
 										},
 										{
 											"table": {
-												"valeur": "interne-devant",
+												"value": "interne-devant",
 												"points": [
 													0,
 													15,
@@ -316,7 +316,7 @@
 						"interne-egaux"
 					]
 				},
-				"sinon": {
+				"else": {
 					"quotient": [
 						0,
 						0
@@ -326,8 +326,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					"ressources",
 					5
@@ -336,7 +336,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-objectif",
 			"points-ressources",
@@ -344,12 +344,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret de règles de Barrage, version française, Cranio Creations et Intrafin Games",
+		"title": "Livret de règles de Barrage, version française, Cranio Creations et Intrafin Games",
 		"url": "https://cdn.1j1ju.com/medias/3b/3f/f0-barrage-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte lu pages 20 et 21, tuiles Objectif page 27. Jeu de base seul : ni les extensions, ni le livret de l'Automa. Copie de la règle hébergée par 1jour-1jeu."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte lu pages 20 et 21, tuiles Objectif page 27. Jeu de base seul : ni les extensions, ni le livret de l'Automa. Copie de la règle hébergée par 1jour-1jeu."
 	},
-	"remarques": [
+	"notes": [
 		"Le marqueur de points part de la case 10 : relevez sa position telle quelle.",
 		"L'objectif rapporte 15, 10 et 5 points aux trois premiers. Ses points n'apparaissent qu'une fois le compte de tout le monde rempli.",
 		"À égalité sur l'objectif, les points des places concernées sont partagés et arrondis au supérieur.",

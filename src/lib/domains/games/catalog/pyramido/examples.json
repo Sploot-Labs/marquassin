@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 8 à 12 : Carl marque 24, 23, 29 et 22 (totaux du carnet, zones des autres inventées)",
-		"manches": 4,
-		"saisies": {
+		"name": "livret pages 8 à 12 : Carl marque 24, 23, 29 et 22 (totaux du carnet, zones des autres inventées)",
+		"rounds": 4,
+		"entries": {
 			"Min": {
 				"0": {
 					"zone-jaune": 4,
@@ -140,20 +140,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Min": 89,
 			"Carl": 98,
 			"Jo": 86,
 			"Bru": 83
 		},
-		"gagnants": [
+		"winners": [
 			"Carl"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 80, départagée par les cartes de Recouvrement",
-		"manches": 4,
-		"saisies": {
+		"name": "inventé : égalité à 80, départagée par les cartes de Recouvrement",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"zone-jaune": 4,
@@ -231,18 +231,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même total et mêmes cartes de Recouvrement, le meilleur étage tranche",
-		"manches": 4,
-		"saisies": {
+		"name": "inventé : même total et mêmes cartes de Recouvrement, le meilleur étage tranche",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"zone-jaune": 4,
@@ -320,11 +320,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

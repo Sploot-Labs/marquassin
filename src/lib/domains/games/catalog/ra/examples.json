@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, avec les pharaons, la civilisation, les monuments et les soleils des exemples du livret",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé, avec les pharaons, la civilisation, les monuments et les soleils des exemples du livret",
+		"rounds": 3,
+		"entries": {
 			"Anna": {
 				"0": {
 					"dieux": 0,
@@ -136,20 +136,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Anna": 34,
 			"Bob": 19,
 			"Cathy": 16,
 			"Don": 11
 		},
-		"gagnants": [
+		"winners": [
 			"Anna"
 		]
 	},
 	{
-		"nom": "inventé : égalité partout, départagée au soleil le plus élevé",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : égalité partout, départagée au soleil le plus élevé",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"dieux": 1,
@@ -219,18 +219,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 33
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : un total ne descend jamais sous 0",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : un total ne descend jamais sous 0",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"dieux": 0,
@@ -299,11 +299,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

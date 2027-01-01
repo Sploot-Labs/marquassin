@@ -14,18 +14,18 @@ export function createAliases({ one, all, run }: Context, relatives: Relatives, 
 	function aliasesOf(account: string): Record<string, string> {
 		const mine = people.cardsOf(account);
 		const cards = new Map<string, string>();
-		for (const x of mine) if (!cards.has(x.personne)) cards.set(x.personne, x.joueur);
-		const known = new Map(mine.map((x) => [x.joueur, cards.get(x.personne)!]));
+		for (const x of mine) if (!cards.has(x.person)) cards.set(x.person, x.player);
+		const known = new Map(mine.map((x) => [x.player, cards.get(x.person)!]));
 		const result: Record<string, string> = {};
-		for (const s of all<{ joueur: string; mien: string }>('SELECT joueur, mien FROM souvenirs WHERE compte = ?', account))
-			if (!known.has(s.joueur) && people.findPlayer(account, s.mien)) result[s.joueur] = known.get(s.mien) ?? s.mien;
-		for (const f of all<{ joueur: string; personne: string }>(
-			`SELECT f.joueur, f.personne FROM fiches f
-			 WHERE f.personne IN (SELECT value FROM json_each(?2)) AND EXISTS (SELECT 1 FROM presences p WHERE p.joueur = f.joueur AND ${visibleTo('?1')})`,
+		for (const s of all<{ player: string; mine: string }>('SELECT player, mine FROM memories WHERE account = ?', account))
+			if (!known.has(s.player) && people.findPlayer(account, s.mine)) result[s.player] = known.get(s.mine) ?? s.mine;
+		for (const f of all<{ player: string; person: string }>(
+			`SELECT f.player, f.person FROM cards f
+			 WHERE f.person IN (SELECT value FROM json_each(?2)) AND EXISTS (SELECT 1 FROM presences p WHERE p.player = f.player AND ${visibleTo('?1')})`,
 			account,
 			JSON.stringify([...cards.keys()])
 		))
-			result[f.joueur] = cards.get(f.personne)!;
+			result[f.player] = cards.get(f.person)!;
 		for (const [player, card] of known)
 			if (player === card) delete result[player];
 			else result[player] = card;
@@ -33,25 +33,25 @@ export function createAliases({ one, all, run }: Context, relatives: Relatives, 
 	}
 	/** Keeps, after a separation, who was who on the matches already received. */
 	const remember = (account: string, player: string, mine: string) =>
-		run('INSERT OR REPLACE INTO souvenirs VALUES (?, ?, ?)', account, player, mine);
+		run('INSERT OR REPLACE INTO memories VALUES (?, ?, ?)', account, player, mine);
 
 	/** In the matches of a group a person has a single name: the one of their player in this group. */
 	function unify(group: string, matches: Match[]): Match[] {
-		const rows = all<{ joueur: string; personne: string; contenu: string | null }>(
-			`SELECT f.joueur, f.personne, d.contenu FROM fiches f
-			 LEFT JOIN documents d ON d.type = 'joueur' AND d.id = f.joueur AND d.portee = ?1 AND d.supprime = 0
-			 WHERE f.personne IN (SELECT g.personne FROM presences p JOIN fiches g ON g.joueur = p.joueur WHERE p.auteur = ?1)
-			 ORDER BY d.contenu IS NULL, f.rowid`,
-			`groupe:${group}`
+		const rows = all<{ player: string; person: string; content: string | null }>(
+			`SELECT f.player, f.person, d.content FROM cards f
+			 LEFT JOIN documents d ON d.type = 'player' AND d.id = f.player AND d.scope = ?1 AND d.deleted = 0
+			 WHERE f.person IN (SELECT g.person FROM presences p JOIN cards g ON g.player = p.player WHERE p.author = ?1)
+			 ORDER BY d.content IS NULL, f.rowid`,
+			`group:${group}`
 		);
 		const kept = new Map<string, string>();
 		const names = new Map<string, string>();
 		const to: Record<string, string> = {};
 		for (const x of rows) {
-			if (!kept.has(x.personne)) kept.set(x.personne, x.joueur);
-			const player = kept.get(x.personne)!;
-			if (player !== x.joueur) to[x.joueur] = player;
-			else if (x.contenu) names.set(player, (JSON.parse(x.contenu) as Player).nom);
+			if (!kept.has(x.person)) kept.set(x.person, x.player);
+			const player = kept.get(x.person)!;
+			if (player !== x.player) to[x.player] = player;
+			else if (x.content) names.set(player, (JSON.parse(x.content) as Player).name);
 		}
 		return matches.map((p) => renamePlayers(p, to, names));
 	}
@@ -59,8 +59,8 @@ export function createAliases({ one, all, run }: Context, relatives: Relatives, 
 	/** The record of each of my players who is linked or shared, or was. */
 	function recordsOf(account: string): Record<string, PlayerRecord> {
 		const aliases = aliasesOf(account);
-		const cards = new Map(people.cardsOf(account).filter((f) => !aliases[f.joueur]).map((f) => [f.joueur, f]));
-		const read = (sql: string, ...p: string[]) => all<{ id: string; contenu: string }>(sql, ...p).map((x) => [x.id, x.contenu] as const);
+		const cards = new Map(people.cardsOf(account).filter((f) => !aliases[f.player]).map((f) => [f.player, f]));
+		const read = (sql: string, ...p: string[]) => all<{ id: string; content: string }>(sql, ...p).map((x) => [x.id, x.content] as const);
 		const records: Record<string, PlayerRecord> = {};
 		for (const mine of new Set([...cards.keys(), ...Object.values(aliases)])) {
 			const f = cards.get(mine);
@@ -68,23 +68,23 @@ export function createAliases({ one, all, run }: Context, relatives: Relatives, 
 			/* First the matches this account can open or removed from its history. */
 			const matches = new Map(
 				read(
-					`SELECT DISTINCT d.id, d.contenu FROM presences p JOIN documents d ON d.type = 'partie' AND d.id = p.partie AND d.supprime = 0
-					 WHERE p.joueur IN (SELECT value FROM json_each(?1)) AND ${visibleTo('?2')}`,
+					`SELECT DISTINCT d.id, d.content FROM presences p JOIN documents d ON d.type = 'match' AND d.id = p.match_id AND d.deleted = 0
+					 WHERE p.player IN (SELECT value FROM json_each(?1)) AND ${visibleTo('?2')}`,
 					JSON.stringify([...ids]),
 					account
 				)
 			);
 			/* A player known only through the group sticks to the matches one can open. */
-			const shared = f && (f.compte ? f.compte === account || relatives.areLinked(f.compte, account) : one('SELECT 1 FROM fiches WHERE compte = ? AND personne = ?', account, f.personne));
+			const shared = f && (f.account ? f.account === account || relatives.areLinked(f.account, account) : one('SELECT 1 FROM cards WHERE account = ? AND person = ?', account, f.person));
 			if (f && shared) {
-				for (const x of all<{ joueur: string }>('SELECT joueur FROM fiches WHERE personne = ?', f.personne)) ids.add(x.joueur);
+				for (const x of all<{ player: string }>('SELECT player FROM cards WHERE person = ?', f.person)) ids.add(x.player);
 				for (const [id, content] of read(
-					`SELECT DISTINCT d.id, d.contenu FROM fiches f JOIN presences p ON p.joueur = f.joueur
-					 JOIN documents d ON d.type = 'partie' AND d.id = p.partie AND d.supprime = 0
-					 WHERE f.personne = ? AND (f.compte = p.auteur OR ${linked('f.compte', 'p.auteur')} OR p.auteur = 'groupe:' || f.groupe
-					 OR EXISTS (SELECT 1 FROM membres m WHERE (m.groupe = f.groupe AND m.compte = p.auteur)
-						OR ('groupe:' || m.groupe = p.auteur AND m.compte = f.compte)))`,
-					f.personne
+					`SELECT DISTINCT d.id, d.content FROM cards f JOIN presences p ON p.player = f.player
+					 JOIN documents d ON d.type = 'match' AND d.id = p.match_id AND d.deleted = 0
+					 WHERE f.person = ? AND (f.account = p.author OR ${linked('f.account', 'p.author')} OR p.author = 'group:' || f.group_id
+					 OR EXISTS (SELECT 1 FROM members m WHERE (m.group_id = f.group_id AND m.account = p.author)
+						OR ('group:' || m.group_id = p.author AND m.account = f.account)))`,
+					f.person
 				))
 					matches.set(id, content);
 			}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 25, exemples partiels : plateau (A, 43 + 4 du livre bonus), piste (B, 36), le reste supposé à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 25, exemples partiels : plateau (A, 43 + 4 du livre bonus), piste (B, 36), le reste supposé à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -33,18 +33,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 88,
@@ -88,19 +88,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 150,
 			"B": 175,
 			"C": 121
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à l'avancée sur la piste Évolution",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à l'avancée sur la piste Évolution",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -130,18 +130,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 71,
 			"B": 71
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux pièces restantes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux pièces restantes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -171,11 +171,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63,
 			"B": 63
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

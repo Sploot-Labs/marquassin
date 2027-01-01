@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret pour la ressource la moins produite (8, 9 et 11), autres cases à 0 et adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret pour la ressource la moins produite (8, 9 et 11), autres cases à 0 et adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"population": 0,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 7
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : décompte complet, emprunt et mode avancé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : décompte complet, emprunt et mode avancé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"population": 2,
@@ -75,19 +75,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 32,
 			"C": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée au nombre de monuments",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée au nombre de monuments",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"population": 1,
@@ -113,18 +113,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : victoire partagée et ressource à zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : victoire partagée et ressource à zéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"population": 0,
@@ -151,11 +151,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,33 +1,33 @@
 {
-	"titre": "À qui la plus belle ferme ?",
-	"champs": {
+	"title": "À qui la plus belle ferme ?",
+	"fields": {
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"outillages": {
-			"icone": "pelle",
-			"teinte": "brun"
+			"icon": "shovel",
+			"tint": "brown"
 		},
 		"capacites": {
-			"icone": "drapeaufin",
-			"teinte": "violet"
+			"icon": "finish-flag",
+			"tint": "purple"
 		},
 		"sous": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"nourriture": {
-			"icone": "ble",
-			"teinte": "orange"
+			"icon": "wheat",
+			"tint": "orange"
 		},
 		"chateaux": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"lieux": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		}
 	}
 }

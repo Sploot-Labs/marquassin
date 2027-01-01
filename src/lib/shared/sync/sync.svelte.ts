@@ -12,21 +12,21 @@ import { onDocumentChange } from '../storage/changes.ts';
 import type { Outgoing } from '../storage/store.ts';
 
 interface SyncResponse {
-	compte: Account;
-	groupes: Group[];
-	liens?: Links;
-	documents: { type: DocumentType; contenu: Documents[DocumentType] }[];
-	retraits: { type: DocumentType; id: string; portee: string }[];
-	curseurs: Record<string, number>;
-	encore: boolean;
-	refuses: { motif: string; type: DocumentType; id: string; raison: string; contenu?: Documents[DocumentType] }[];
+	account: Account;
+	groups: Group[];
+	links?: Links;
+	documents: { type: DocumentType; content: Documents[DocumentType] }[];
+	withdrawals: { type: DocumentType; id: string; scope: string }[];
+	cursors: Record<string, number>;
+	more: boolean;
+	rejected: { reason: string; type: DocumentType; id: string; message: string; content?: Documents[DocumentType] }[];
 }
 const BATCH = 50;
 const MAX_BYTES = 3_000_000;
-const scope = (p: Share) => (p.type === 'appareil' ? null : `${p.type}:${p.id}`);
+const scope = (p: Share) => (p.type === 'device' ? null : `${p.type}:${p.id}`);
 
 class Sync {
-	status = $state<'repos' | 'en-cours' | 'erreur' | 'deconnecte'>('repos');
+	status = $state<'idle' | 'in-progress' | 'error' | 'signed-out'>('idle');
 	message = $state('');
 	last = $state<number | null>(null);
 	#active = false;
@@ -65,18 +65,18 @@ class Sync {
 	}
 
 	async #synchronise() {
-		if (!app.account || this.status === 'deconnecte') return;
+		if (!app.account || this.status === 'signed-out') return;
 		if (!navigator.onLine) return;
-		this.status = 'en-cours';
+		this.status = 'in-progress';
 		try {
 			while (await this.#roundTrip());
-			this.status = 'repos';
+			this.status = 'idle';
 			this.message = '';
 			this.last = Date.now();
 		} catch (e) {
 			this.message = errorText(e);
-			this.status = e instanceof ApiError && e.status === 401 ? 'deconnecte' : 'erreur';
-			if (this.status === 'deconnecte')
+			this.status = e instanceof ApiError && e.status === 401 ? 'signed-out' : 'error';
+			if (this.status === 'signed-out')
 				messages.say('Votre session a expiré. Reconnectez-vous depuis la page Compte pour synchroniser.');
 		}
 	}
@@ -86,7 +86,7 @@ class Sync {
 		const account = app.account;
 		if (!account) return false;
 		const store = await app.store();
-		const cursorsKey = `curseurs:${account.id}`;
+		const cursorsKey = `cursors:${account.id}`;
 		const since = (await store.getSetting<Record<string, number>>(cursorsKey)) ?? {};
 
 		const queue = await store.queue();
@@ -97,49 +97,49 @@ class Sync {
 		for (const item of queue) {
 			if (batch.length >= BATCH || bytes > MAX_BYTES) break;
 			const content = await store.toSend(item);
-			batch.push({ ...item, modifieLe: content?.modifieLe ?? item.modifieLe });
+			batch.push({ ...item, updatedAt: content?.updatedAt ?? item.updatedAt });
 			if (!content) continue;
-			if (content.partage.type === 'appareil') removals.push({ type: item.type, id: item.id });
+			if (content.share.type === 'device') removals.push({ type: item.type, id: item.id });
 			else {
-				documents.push({ type: item.type, contenu: content });
+				documents.push({ type: item.type, content });
 				bytes += JSON.stringify(content).length;
 			}
 		}
 
-		const r = await callApi<SyncResponse>('POST', '/synchro', { depuis: since, documents, retraits: removals });
+		const r = await callApi<SyncResponse>('POST', '/sync', { since, documents, withdrawals: removals });
 		if (app.account?.id !== account.id) return false;
 
 		/* Wrong clock: everything stays in the queue until it is set right. */
-		const clockRefusal = r.refuses.find((x) => x.motif === 'horloge');
-		if (clockRefusal) throw new Error(clockRefusal.raison);
-		for (const x of r.refuses) {
-			if (x.contenu) await store.receive(x.type, x.contenu, true);
-			else if (x.motif === 'acces') await this.#keepHere(x.type, x.id);
+		const clockRefusal = r.rejected.find((x) => x.reason === 'clock');
+		if (clockRefusal) throw new Error(clockRefusal.message);
+		for (const x of r.rejected) {
+			if (x.content) await store.receive(x.type, x.content, true);
+			else if (x.reason === 'access') await this.#keepHere(x.type, x.id);
 			messages.say(
-				x.motif === 'acces'
+				x.reason === 'access'
 					? "Un élément n'est plus partagé avec vous. Il est gardé sur cet appareil."
-					: `Un élément n'a pas été synchronisé : ${x.raison}`
+					: `Un élément n'a pas été synchronisé : ${x.message}`
 			);
 		}
 		await store.markSent(batch);
-		for (const d of r.documents) await store.receive(d.type, d.contenu);
-		for (const x of r.retraits) {
-			const local = await store.toSend({ cle: '', type: x.type, id: x.id, modifieLe: 0 });
-			const received = x.portee === `recues:${account.id}` && local?.partage.type === 'compte' && local.partage.id !== account.id;
-			if (local && (received || scope(local.partage) === x.portee)) await store.forget(x.type, x.id);
+		for (const d of r.documents) await store.receive(d.type, d.content);
+		for (const x of r.withdrawals) {
+			const local = await store.toSend({ key: '', type: x.type, id: x.id, updatedAt: 0 });
+			const received = x.scope === `received:${account.id}` && local?.share.type === 'account' && local.share.id !== account.id;
+			if (local && (received || scope(local.share) === x.scope)) await store.forget(x.type, x.id);
 		}
-		await store.setSetting(cursorsKey, r.curseurs);
-		if (JSON.stringify(app.groups) !== JSON.stringify(r.groupes)) await app.setSetting('groups', r.groupes);
-		if (r.liens && JSON.stringify(app.links) !== JSON.stringify(r.liens)) await app.setSetting('links', r.liens);
-		if (r.compte.nom !== account.nom) await app.setSetting('account', r.compte);
+		await store.setSetting(cursorsKey, r.cursors);
+		if (JSON.stringify(app.groups) !== JSON.stringify(r.groups)) await app.setSetting('groups', r.groups);
+		if (r.links && JSON.stringify(app.links) !== JSON.stringify(r.links)) await app.setSetting('links', r.links);
+		if (r.account.name !== account.name) await app.setSetting('account', r.account);
 		/* The queue was not read to the end: something is left to send. */
-		return r.encore || batch.length >= BATCH || bytes > MAX_BYTES;
+		return r.more || batch.length >= BATCH || bytes > MAX_BYTES;
 	}
 
 	async #keepHere(type: DocumentType, id: string) {
 		const store = await app.store();
 		const doc = await store.get(type, id);
-		if (doc) await store.receive(type, { ...doc, partage: { type: 'appareil' } }, true);
+		if (doc) await store.receive(type, { ...doc, share: { type: 'device' } }, true);
 	}
 
 	/** What only exists on this device. */
@@ -147,30 +147,30 @@ class Sync {
 		const store = await app.store();
 		const l = [];
 		for (const type of TYPES)
-			for (const doc of await store.list(type)) if (doc.partage.type === 'appareil') l.push({ type, doc });
+			for (const doc of await store.list(type)) if (doc.share.type === 'device') l.push({ type, doc });
 		return l;
 	}
 	async addAllToAccount() {
 		if (!app.account) return;
-		const share: Share = { type: 'compte', id: app.account.id };
+		const share: Share = { type: 'account', id: app.account.id };
 		const store = await app.store();
 		for (const { type, doc } of await this.listLocal())
 			await store.save(
 				type,
-				type === 'partie'
+				type === 'match'
 					? changeShare(doc as Match, share)
-					: { ...doc, partage: share, modifieLe: Math.max(Date.now(), doc.modifieLe + 1) }
+					: { ...doc, share, updatedAt: Math.max(Date.now(), doc.updatedAt + 1) }
 			);
 		await this.launch();
 	}
 
-	async onSignedIn(d: { compte: Account; groupes: Group[] }) {
+	async onSignedIn(d: { account: Account; groups: Group[] }) {
 		/* Not the account of this device: its data stays here, as local copies. */
-		if (app.account && app.account.id !== d.compte.id) await this.forgetAccount(true);
-		await app.setSetting('account', d.compte);
-		await app.setSetting('groups', d.groupes);
-		await app.setSetting('defaultShare', { type: 'compte', id: d.compte.id });
-		this.status = 'repos';
+		if (app.account && app.account.id !== d.account.id) await this.forgetAccount(true);
+		await app.setSetting('account', d.account);
+		await app.setSetting('groups', d.groups);
+		await app.setSetting('defaultShare', { type: 'account', id: d.account.id });
+		this.status = 'idle';
 		this.start();
 		await this.launch();
 	}
@@ -179,17 +179,17 @@ class Sync {
 		const store = await app.store();
 		for (const type of TYPES)
 			for (const doc of await store.list(type)) {
-				if (doc.partage.type === 'appareil') continue;
+				if (doc.share.type === 'device') continue;
 				await store.forget(type, doc.id);
-				if (keep) await store.receive(type, { ...doc, partage: { type: 'appareil' } }, true);
+				if (keep) await store.receive(type, { ...doc, share: { type: 'device' } }, true);
 			}
 		await store.markSent(await store.queue());
-		if (app.account) await store.setSetting(`curseurs:${app.account.id}`, {});
+		if (app.account) await store.setSetting(`cursors:${app.account.id}`, {});
 		await app.setSetting('account', null);
 		await app.setSetting('groups', []);
 		await app.setSetting('links', null);
-		await app.setSetting('defaultShare', { type: 'appareil' });
-		this.status = 'repos';
+		await app.setSetting('defaultShare', { type: 'device' });
+		this.status = 'idle';
 		this.message = '';
 	}
 }

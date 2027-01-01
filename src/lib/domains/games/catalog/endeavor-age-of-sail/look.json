@@ -1,53 +1,53 @@
 {
-	"titre": "Quel empire dominera les mers ?",
-	"champs": {
+	"title": "Quel empire dominera les mers ?",
+	"fields": {
 		"exploit-1": {
-			"icone": "livreouvert",
-			"teinte": "brun"
+			"icon": "open-book",
+			"tint": "brown"
 		},
 		"exploit-2": {
-			"icone": "livreouvert",
-			"teinte": "orange"
+			"icon": "open-book",
+			"tint": "orange"
 		},
 		"exploit-3": {
-			"icone": "livreouvert",
-			"teinte": "jaune"
+			"icon": "open-book",
+			"tint": "yellow"
 		},
 		"industrie": {
-			"icone": "usine",
-			"teinte": "orange"
+			"icon": "factory",
+			"tint": "orange"
 		},
 		"culture": {
-			"icone": "vase",
-			"teinte": "vert"
+			"icon": "vase",
+			"tint": "green"
 		},
 		"richesse": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"influence": {
-			"icone": "bouclier",
-			"teinte": "bleu"
+			"icon": "shield",
+			"tint": "blue"
 		},
 		"villes": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"batiments": {
-			"icone": "immeuble",
-			"teinte": "turquoise"
+			"icon": "building",
+			"tint": "turquoise"
 		},
 		"gouverneur": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"port": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"esclavage": {
-			"icone": "moins",
-			"teinte": "gris"
+			"icon": "minus",
+			"tint": "gray"
 		}
 	}
 }

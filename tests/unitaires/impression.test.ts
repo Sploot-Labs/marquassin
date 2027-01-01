@@ -11,7 +11,7 @@ test('chaque jeu a les dimensions de sa boîte et leur source', () => {
 		const b = boites[f.id]!;
 		expect(b?.source, f.id).toMatch(/^https?:/);
 		if (b.mm) expect(b.mm[0], f.id).toBeGreaterThanOrEqual(b.mm[1]!);
-		else expect(b.sur, f.id).toBe(false);
+		else expect(b.certain, f.id).toBe(false);
 	}
 });
 
@@ -19,7 +19,7 @@ test('chaque jeu a les dimensions de sa boîte et leur source', () => {
 test('chaque feuille entre dans sa boîte, et ses copies dans la page', () => {
 	for (const f of jeux) {
 		const [longueur, largeur] = boites[f.id]?.mm ?? [400, 400];
-		for (let n = 1; n <= Math.min(8, f.joueurs.max); n++) {
+		for (let n = 1; n <= Math.min(8, f.players.max); n++) {
 			const contenu = sheetContent(f, n);
 			const p = planLayout(contenu, [longueur!, largeur!]);
 			expect(p, `${f.id} à ${n}`).not.toBeNull();
@@ -43,7 +43,7 @@ test('une boîte minuscule ne donne pas de feuille illisible', () => {
 test('un calcul interne compte sans être imprimé', () => {
 	const f = jeux.find((f) => f.id === 'cascadia')!;
 	const libelles = sheetContent(f, 3).lines.map((l) => l.label);
-	expect(f.calculs!.some((c) => c.id.startsWith('interne-'))).toBe(true);
+	expect(f.computations!.some((c) => c.id.startsWith('interne-'))).toBe(true);
 	expect(libelles).toContain('Bonus des montagnes');
 	expect(libelles.filter((l) => l.startsWith('En tête'))).toEqual([]);
 });

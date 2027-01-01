@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret pour les comptoirs et citoyens de Yann, adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret pour les comptoirs et citoyens de Yann, adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Yann": {
 				"0": {
 					"pieces": 0,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Yann": 28,
 			"Adversaire inventé": 8
 		},
-		"gagnants": [
+		"winners": [
 			"Yann"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 12,
@@ -69,18 +69,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 85,
 			"B": 45
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée sur la piste de développement",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée sur la piste de développement",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 10,
@@ -110,18 +110,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 10,
@@ -151,11 +151,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

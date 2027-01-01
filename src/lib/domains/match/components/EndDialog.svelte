@@ -36,7 +36,7 @@
 		<p>Une manche vide n'ajoute rien au total, ce qui peut changer le gagnant. Touchez-la pour la compléter.</p>
 		<ul class="stack tight">
 			{#each omissions as o (`${o.participant.id}|${o.round}`)}
-				<li><button class="btn missing" type="button" onclick={() => { open = false; onComplete(o); }}><Token {...o.participant} />{o.participant.nom}, {roundName(match.feuille, o.round).toLowerCase()}</button></li>
+				<li><button class="btn missing" type="button" onclick={() => { open = false; onComplete(o); }}><Token {...o.participant} />{o.participant.name}, {roundName(match.sheet, o.round).toLowerCase()}</button></li>
 			{/each}
 		</ul>
 		<button class="btn primary" type="button" onclick={onFinish}>Voir le résultat quand même</button>

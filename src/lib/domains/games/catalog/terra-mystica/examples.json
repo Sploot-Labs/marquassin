@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 16 : agglomérations de 10, 9, 9 et 9 (autres cases à zéro)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 16 : agglomérations de 10, 9, 9 et 9 (autres cases à zéro)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -48,20 +48,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 6,
 			"C": 6,
 			"D": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple du livret, page 16 : deux joueurs sur la case 9 du feu (autres cases à zéro)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 16 : deux joueurs sur la case 9 du feu (autres cases à zéro)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -85,19 +85,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : partie complète à trois, avec égalités et Alchimistes",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : partie complète à trois, avec égalités et Alchimistes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -133,19 +133,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 105,
 			"B": 113,
 			"C": 91
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : cinq joueurs, partages arrondis et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : cinq joueurs, partages arrondis et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -202,14 +202,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 79,
 			"B": 79,
 			"C": 53,
 			"D": 45,
 			"E": 42
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

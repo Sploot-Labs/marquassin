@@ -1,4 +1,4 @@
 [
-	{"nom":"trois scénarios, deux réussis","manches":3,"saisies":{"A":{"0":{"reussite":true,"niveau":1},"1":{"niveau":2},"2":{"reussite":true,"niveau":2}}},"totaux":{"A":2}},
-	{"nom":"réussite sans niveau noté","manches":1,"saisies":{"A":{"0":{"reussite":true}}},"totaux":{"A":1}}
+	{"name":"trois scénarios, deux réussis","rounds":3,"entries":{"A":{"0":{"reussite":true,"niveau":1},"1":{"niveau":2},"2":{"reussite":true,"niveau":2}}},"totals":{"A":2}},
+	{"name":"réussite sans niveau noté","rounds":1,"entries":{"A":{"0":{"reussite":true}}},"totals":{"A":1}}
 ]

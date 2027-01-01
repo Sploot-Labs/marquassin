@@ -9,7 +9,7 @@
 		title,
 		help,
 		onDone
-	}: { path: '/entrer' | '/acces/email'; title: string; help?: string; onDone: (response: T, email: string) => Promise<void> } = $props();
+	}: { path: '/email-sign-in' | '/access/email'; title: string; help?: string; onDone: (response: T, email: string) => Promise<void> } = $props();
 
 	const id = $props.id();
 	// svelte-ignore state_referenced_locally
@@ -20,7 +20,7 @@
 	let busy = $state(false);
 	let now = $state(Date.now());
 	let heading = $state<HTMLElement>();
-	const waiting = $derived(step ? Math.max(0, Math.ceil((step.envoyeLe + 60_000 - now) / 1000)) : 0);
+	const waiting = $derived(step ? Math.max(0, Math.ceil((step.sentAt + 60_000 - now) / 1000)) : 0);
 
 	$effect(() => {
 		if (!step) return;
@@ -44,9 +44,9 @@
 	const sendCode = (e: SubmitEvent | null, a: string) => {
 		e?.preventDefault();
 		return attempt(async () => {
-			const r = await callApi<{ demande: string; email: string }>('POST', path, { email: a, demande: step?.demande });
+			const r = await callApi<{ request: string; email: string }>('POST', path, { email: a, request: step?.request });
 			const firstSend = !step;
-			step = { ...r, envoyeLe: Date.now(), expireLe: Date.now() + 10 * 60_000 };
+			step = { ...r, sentAt: Date.now(), expiresAt: Date.now() + 10 * 60_000 };
 			saveStep(path, step);
 			code = '';
 			if (firstSend) {
@@ -58,7 +58,7 @@
 	const checkCode = (e: SubmitEvent) => {
 		e.preventDefault();
 		return attempt(async () => {
-			const r = await callApi<T>('POST', `${path}/verifier`, { demande: step!.demande, code });
+			const r = await callApi<T>('POST', `${path}/verify`, { request: step!.request, code });
 			saveStep(path, null);
 			await onDone(r, step!.email);
 		});

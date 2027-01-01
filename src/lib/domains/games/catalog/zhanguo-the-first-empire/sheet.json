@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "zhanguo-the-first-empire",
 	"version": 1,
-	"nom": "Zhanguo: The First Empire",
-	"motsCles": [
+	"name": "Zhanguo: The First Empire",
+	"keywords": [
 		"zhan guo",
 		"premier empire",
 		"chine",
@@ -19,46 +19,46 @@
 		"canetta",
 		"niccolini"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Points marqués pendant la partie, avec votre jeton 40 ou 80 si vous avez fait le tour de la piste",
-			"type": "nombre",
+			"label": "Piste de score",
+			"help": "Points marqués pendant la partie, avec votre jeton 40 ou 80 si vous avez fait le tour de la piste",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "gouverneurs",
-			"libelle": "Gouverneurs",
-			"aide": "Par région, la majorité rapporte 10, 15 ou 20 points à 2, 3 ou 4 joueurs. Égalité : partagez, arrondi vers le bas",
-			"type": "nombre",
+			"label": "Gouverneurs",
+			"help": "Par région, la majorité rapporte 10, 15 ou 20 points à 2, 3 ou 4 joueurs. Égalité : partagez, arrondi vers le bas",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "alchimie",
-			"libelle": "Alchimistes et Bateau",
-			"aide": "Nombre de vos cartes Alchimiste, multiplié par la plus haute valeur atteinte par votre Bateau",
-			"type": "nombre",
+			"label": "Alchimistes et Bateau",
+			"help": "Nombre de vos cartes Alchimiste, multiplié par la plus haute valeur atteinte par votre Bateau",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "mausolee",
-			"libelle": "Bonus du Mausolée",
-			"aide": "10 points par ligne et par colonne complète de vos Soldats de Terre Cuite",
-			"type": "compteur",
-			"valeurs": [
+			"label": "Bonus du Mausolée",
+			"help": "10 points par ligne et par colonne complète de vos Soldats de Terre Cuite",
+			"type": "counter",
+			"values": [
 				0,
 				10,
 				20,
@@ -70,39 +70,39 @@
 		},
 		{
 			"id": "murailles",
-			"libelle": "Murailles",
-			"aide": "Total des points de vos Murailles, selon leur position et leur tuile",
-			"type": "nombre",
+			"label": "Murailles",
+			"help": "Total des points de vos Murailles, selon leur position et leur tuile",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "soldats",
-			"libelle": "Soldats à l'entrée",
-			"aide": "Soldats de Terre Cuite restés à l'entrée du Mausolée, sans ceux de votre plateau personnel",
-			"type": "choix",
+			"label": "Soldats à l'entrée",
+			"help": "Soldats de Terre Cuite restés à l'entrée du Mausolée, sans ceux de votre plateau personnel",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Aucun"
+					"value": 0,
+					"label": "Aucun"
 				},
 				{
-					"valeur": 2,
-					"libelle": "1 Soldat"
+					"value": 2,
+					"label": "1 Soldat"
 				},
 				{
-					"valeur": 5,
-					"libelle": "2 Soldats"
+					"value": 5,
+					"label": "2 Soldats"
 				},
 				{
-					"valeur": 9,
-					"libelle": "3 ou plus"
+					"value": 9,
+					"label": "3 ou plus"
 				}
 			]
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"gouverneurs",
 			"alchimie",
@@ -112,12 +112,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles du jeu Zhanguo: The First Empire, Sorry We Are French, livret français",
+		"title": "Règles du jeu Zhanguo: The First Empire, Sorry We Are French, livret français",
 		"url": "https://medias.sorryweare.fr/wp-content/uploads/2023/09/Zhanguo_RULES_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte, égalité, exemple et carnet de score page 15. Le livret ne donne pas de maximum : ceux de la piste, des Alchimistes et des Murailles sont choisis larges. Le mode solo contre Li Si n'est pas prévu par cette feuille."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte, égalité, exemple et carnet de score page 15. Le livret ne donne pas de maximum : ceux de la piste, des Alchimistes et des Murailles sont choisis larges. Le mode solo contre Li Si n'est pas prévu par cette feuille."
 	},
-	"remarques": [
+	"notes": [
 		"Décomptez les Murailles dans l'ordre du tour et couchez chacune une fois comptée.",
 		"Égalité au total : la victoire est partagée."
 	]

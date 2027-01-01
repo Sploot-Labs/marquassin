@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemples du livret, page 21 : 15 ressources font 3 points (Valérie, A), 2 gouttes font 2 points (Antoine, B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemples du livret, page 21 : 15 ressources font 3 points (Valérie, A), 2 gouttes font 2 points (Antoine, B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ressources": 15
@@ -14,18 +14,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 2
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre joueurs, deux deuxièmes à égalité, 8 points chacun",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre joueurs, deux deuxièmes à égalité, 8 points chacun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 92,
@@ -59,20 +59,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 112,
 			"B": 101,
 			"C": 103,
 			"D": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois joueurs, deux premiers à égalité, 13 points chacun, victoire départagée à l'énergie",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois joueurs, deux premiers à égalité, 13 points chacun, victoire départagée à l'énergie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -101,19 +101,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 97,
 			"B": 97,
 			"C": 67
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : deux joueurs, 15 et 10 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : deux joueurs, 15 et 10 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 75,
@@ -131,18 +131,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 89,
 			"B": 91
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre joueurs à égalité sur l'objectif, 8 points chacun",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre joueurs à égalité sur l'objectif, 8 points chacun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -176,20 +176,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 58,
 			"B": 59,
 			"C": 61,
 			"D": 62
 		},
-		"gagnants": [
+		"winners": [
 			"D"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité à deux pour la troisième place, 3 points chacun",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité à deux pour la troisième place, 3 points chacun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -223,20 +223,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 55,
 			"B": 50,
 			"C": 43,
 			"D": 43
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois premiers à égalité, 10 points chacun, rien pour le quatrième",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois premiers à égalité, 10 points chacun, rien pour le quatrième",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -270,13 +270,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 51,
 			"C": 52,
 			"D": 45
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	}

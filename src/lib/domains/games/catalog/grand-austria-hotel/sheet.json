@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "grand-austria-hotel",
 	"version": 1,
-	"nom": "Grand Austria Hotel",
-	"motsCles": [
+	"name": "Grand Austria Hotel",
+	"keywords": [
 		"gran hotel austria",
 		"lookout",
 		"mayfair",
@@ -14,130 +14,130 @@
 		"dés",
 		"empereur"
 	],
-	"symbole": "cle",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "key",
+	"theme": "parlour",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Plats, boissons et couronnes restants",
-			"valeur": "interne-reste",
-			"sens": "plus-haut"
+			"label": "Plats, boissons et couronnes restants",
+			"value": "interne-reste",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après le dernier Décompte Empereur, bonus ou pénalité compris. Au-delà de 75, ajoutez le nombre de votre marqueur",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après le dernier Décompte Empereur, bonus ou pénalité compris. Au-delà de 75, ajoutez le nombre de votre marqueur",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "personnel",
-			"libelle": "Cartes Personnel de fin de partie",
-			"aide": "Total des points de vos cartes jouées qui ont un effet de fin de partie, 0 sinon",
-			"type": "nombre",
+			"label": "Cartes Personnel de fin de partie",
+			"help": "Total des points de vos cartes jouées qui ont un effet de fin de partie, 0 sinon",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "rangee-1",
-			"libelle": "Première rangée, en bas",
-			"unite": "une chambre",
-			"aide": "1 point par chambre occupée. Une chambre seulement préparée ne compte pas",
+			"label": "Première rangée, en bas",
+			"unit": "une chambre",
+			"help": "1 point par chambre occupée. Une chambre seulement préparée ne compte pas",
 			"section": "Chambres occupées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "rangee-2",
-			"libelle": "Deuxième rangée",
-			"unite": "une chambre",
-			"aide": "2 points par chambre occupée. Une chambre seulement préparée ne compte pas",
+			"label": "Deuxième rangée",
+			"unit": "une chambre",
+			"help": "2 points par chambre occupée. Une chambre seulement préparée ne compte pas",
 			"section": "Chambres occupées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "rangee-3",
-			"libelle": "Troisième rangée",
-			"unite": "une chambre",
-			"aide": "3 points par chambre occupée. Une chambre seulement préparée ne compte pas",
+			"label": "Troisième rangée",
+			"unit": "une chambre",
+			"help": "3 points par chambre occupée. Une chambre seulement préparée ne compte pas",
 			"section": "Chambres occupées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "rangee-4",
-			"libelle": "Quatrième rangée, en haut",
-			"unite": "une chambre",
-			"aide": "4 points par chambre occupée. Une chambre seulement préparée ne compte pas",
+			"label": "Quatrième rangée, en haut",
+			"unit": "une chambre",
+			"help": "4 points par chambre occupée. Une chambre seulement préparée ne compte pas",
 			"section": "Chambres occupées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "couronnes",
-			"libelle": "Couronnes restantes",
-			"aide": "1 point par couronne",
+			"label": "Couronnes restantes",
+			"help": "1 point par couronne",
 			"section": "Cuisine et Café",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "plats",
-			"libelle": "Plats et boissons en Cuisine",
-			"unite": "un plat ou une boisson",
-			"aide": "1 point chacun. Ceux déjà posés sur vos hôtes ne comptent pas",
+			"label": "Plats et boissons en Cuisine",
+			"unit": "un plat ou une boisson",
+			"help": "1 point chacun. Ceux déjà posés sur vos hôtes ne comptent pas",
 			"section": "Cuisine et Café",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "hotes",
-			"libelle": "Hôtes encore au Café",
-			"unite": "un hôte",
-			"aide": "5 points perdus par hôte",
+			"label": "Hôtes encore au Café",
+			"unit": "un hôte",
+			"help": "5 points perdus par hôte",
 			"section": "Cuisine et Café",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-chambres",
-			"libelle": "Points des chambres",
-			"valeur": {
-				"somme": [
+			"label": "Points des chambres",
+			"value": {
+				"sum": [
 					"rangee-1",
 					{
-						"produit": [
+						"product": [
 							2,
 							"rangee-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"rangee-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"rangee-4"
 						]
@@ -147,9 +147,9 @@
 		},
 		{
 			"id": "interne-reste",
-			"libelle": "Plats, boissons et couronnes restants",
-			"valeur": {
-				"somme": [
+			"label": "Plats, boissons et couronnes restants",
+			"value": {
+				"sum": [
 					"couronnes",
 					"plats"
 				]
@@ -157,10 +157,10 @@
 		},
 		{
 			"id": "points-hotes",
-			"libelle": "Points perdus au Café",
-			"valeur": {
-				"oppose": {
-					"produit": [
+			"label": "Points perdus au Café",
+			"value": {
+				"negate": {
+					"product": [
 						5,
 						"hotes"
 					]
@@ -169,7 +169,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"personnel",
 			"points-chambres",
@@ -178,12 +178,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Grand Austria Hotel, Lookout et Mayfair Games, 2015, traduction française",
+		"title": "Règle Grand Austria Hotel, Lookout et Mayfair Games, 2015, traduction française",
 		"url": "https://cdn.1j1ju.com/medias/9e/70/73-grand-austria-hotel-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 12, cartes Personnel pages 13 et 14. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les extensions ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 12, cartes Personnel pages 13 et 14. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les extensions ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"Faites d'abord le Décompte Empereur de la manche 7, avec son bonus ou sa pénalité, puis relevez la piste de score.",
 		"Les bonus d'occupation et les cartes Politique sont marqués pendant la partie : ils sont déjà sur la piste.",
 		"Si l'égalité persiste après le départage, le livret ne prévoit rien de plus."

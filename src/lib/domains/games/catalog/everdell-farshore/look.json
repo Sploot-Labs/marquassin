@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle ville règne sur le rivage ?",
-	"champs": {
+	"title": "Quelle ville règne sur le rivage ?",
+	"fields": {
 		"base": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"prosperite": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"navire": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"tresors": {
-			"icone": "perle",
-			"teinte": "orange"
+			"icon": "pearl",
+			"tint": "orange"
 		},
 		"ressources": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"nb-tuiles": {
-			"icone": "carte",
-			"teinte": "rouge"
+			"icon": "card",
+			"tint": "red"
 		},
 		"valeur-tuiles": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		}
 	}
 }

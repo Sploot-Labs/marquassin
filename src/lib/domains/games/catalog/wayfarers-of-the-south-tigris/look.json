@@ -1,41 +1,41 @@
 {
-	"titre": "Qui rapportera la plus belle carte à Bagdad ?",
-	"champs": {
+	"title": "Qui rapportera la plus belle carte à Bagdad ?",
+	"fields": {
 		"cites": {
-			"icone": "temple",
-			"teinte": "orange"
+			"icon": "temple",
+			"tint": "orange"
 		},
 		"panoramas": {
-			"icone": "montagne",
-			"teinte": "vert"
+			"icon": "mountain",
+			"tint": "green"
 		},
 		"ports": {
-			"icone": "ancre",
-			"teinte": "turquoise"
+			"icon": "anchor",
+			"tint": "turquoise"
 		},
 		"mers": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"espace": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"caravane": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"guilde-noire": {
-			"icone": "longuevue",
-			"teinte": "gris"
+			"icon": "spyglass",
+			"tint": "gray"
 		},
 		"guilde-jaune": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"guilde-bleue": {
-			"icone": "boussole",
-			"teinte": "bleu"
+			"icon": "compass",
+			"tint": "blue"
 		}
 	}
 }

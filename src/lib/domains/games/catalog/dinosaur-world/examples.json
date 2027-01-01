@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "jetons Mort de l'exemple du livret (5 et 2), scores inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "jetons Mort de l'exemple du livret (5 et 2), scores inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -18,18 +18,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 58
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "10 puis 11 jetons Mort restants",
-		"manches": 1,
-		"saisies": {
+		"name": "10 puis 11 jetons Mort restants",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -52,19 +52,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 22,
 			"C": 30
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "égalité départagée à l'ADN puis à l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée à l'ADN puis à l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -93,12 +93,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50,
 			"C": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

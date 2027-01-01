@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "pampero",
 	"version": 1,
-	"nom": "Pampero",
-	"motsCles": [
+	"name": "Pampero",
+	"keywords": [
 		"pombo",
 		"ape games",
 		"intrafin",
@@ -15,98 +15,98 @@
 		"o'toole",
 		"lacerda"
 	],
-	"symbole": "eclair",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "bolt",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Éoliennes sur le plateau central",
-			"valeur": "eoliennes",
-			"sens": "plus-haut"
+			"label": "Éoliennes sur le plateau central",
+			"value": "eoliennes",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "argent",
-			"libelle": "Argent en réserve",
-			"aide": "Ce que vous avez avant le décompte final. Si vous avez déjà encaissé les gains du décompte, comptez tout ici et mettez 0 aux trois lignes suivantes",
+			"label": "Argent en réserve",
+			"help": "Ce que vous avez avant le décompte final. Si vous avez déjà encaissé les gains du décompte, comptez tout ici et mettez 0 aux trois lignes suivantes",
 			"section": "Avant le décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 999
 		},
 		{
 			"id": "tuiles-score",
-			"libelle": "Tuiles Score",
-			"aide": "Gains des deux tuiles de fin de partie, moitié du haut et majorité du bas. Une majorité à égalité ne rapporte rien",
+			"label": "Tuiles Score",
+			"help": "Gains des deux tuiles de fin de partie, moitié du haut et majorité du bas. Une majorité à égalité ne rapporte rien",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "cartes-score",
-			"libelle": "Cartes Score de spécialisation",
-			"aide": "Gains des cartes jouées pendant le décompte final",
+			"label": "Cartes Score de spécialisation",
+			"help": "Gains des cartes jouées pendant le décompte final",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "bonus-pylone",
-			"libelle": "Tuiles bonus de pylône",
-			"aide": "Gains de vos tuiles à bandeau rouge. La tuile qui réduit un remboursement se note plus bas",
+			"label": "Tuiles bonus de pylône",
+			"help": "Gains de vos tuiles à bandeau rouge. La tuile qui réduit un remboursement se note plus bas",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "capital",
-			"libelle": "Tuiles Capital-risque",
-			"unite": "une tuile Capital-risque",
-			"aide": "30 $ à rembourser par tuile posée sur votre plateau Réseau",
+			"label": "Tuiles Capital-risque",
+			"unit": "une tuile Capital-risque",
+			"help": "30 $ à rembourser par tuile posée sur votre plateau Réseau",
 			"section": "Remboursement",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "reduction",
-			"libelle": "Remboursement réduit",
-			"aide": "Vous avez la tuile bonus de pylône qui le permet : une de vos tuiles Capital-risque coûte 15 $ au lieu de 30 $",
+			"label": "Remboursement réduit",
+			"help": "Vous avez la tuile bonus de pylône qui le permet : une de vos tuiles Capital-risque coûte 15 $ au lieu de 30 $",
 			"section": "Remboursement",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "eoliennes",
-			"libelle": "Éoliennes sur le plateau central",
-			"unite": "une éolienne",
-			"aide": "Ne rapporte rien ici, sert seulement à départager une égalité",
+			"label": "Éoliennes sur le plateau central",
+			"unit": "une éolienne",
+			"help": "Ne rapporte rien ici, sert seulement à départager une égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "remboursement",
-			"libelle": "Remboursement des investisseurs",
-			"valeur": {
+			"label": "Remboursement des investisseurs",
+			"value": {
 				"difference": [
 					{
-						"produit": [
+						"product": [
 							15,
 							"reduction",
 							{
@@ -118,7 +118,7 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							30,
 							"capital"
 						]
@@ -128,7 +128,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"argent",
 			"tuiles-score",
 			"cartes-score",
@@ -137,12 +137,12 @@
 		]
 	},
 	"source": {
-		"titre": "Pampero, Game Rules, APE Games, livret anglais (version 18)",
+		"title": "Pampero, Game Rules, APE Games, livret anglais (version 18)",
 		"url": "https://c.tabletopia.com/games/pampero/rules/pampero-rules-v18-compressed/en",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final page 22. Livret français d'Intrafin introuvable en ligne : les noms du matériel viennent du dos de la boîte française. Le livret de référence, qui détaille tuiles et cartes, n'a pas été lu : ces gains se saisissent en total. Les plafonds d'argent sont larges et choisis par nous."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final page 22. Livret français d'Intrafin introuvable en ligne : les noms du matériel viennent du dos de la boîte française. Le livret de référence, qui détaille tuiles et cartes, n'a pas été lu : ces gains se saisissent en total. Les plafonds d'argent sont larges et choisis par nous."
 	},
-	"remarques": [
+	"notes": [
 		"Le score est l'argent restant, en dollars. Les gains des deux premiers décomptes sont déjà dans votre réserve.",
 		"Égalité : la personne qui a le plus d'éoliennes sur le plateau central l'emporte. Si l'égalité persiste, la victoire est partagée.",
 		"Le mode solo a son propre livret et n'est pas couvert."

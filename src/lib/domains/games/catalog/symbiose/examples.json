@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, 42 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, 42 points",
+		"rounds": 1,
+		"entries": {
 			"Kermit": {
 				"0": {
 					"haut-gauche": 8,
@@ -16,14 +16,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Kermit": 42
 		}
 	},
 	{
-		"nom": "victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"haut-gauche": 6,
@@ -61,12 +61,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 36,
 			"C": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

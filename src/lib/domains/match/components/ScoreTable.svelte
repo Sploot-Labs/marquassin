@@ -22,21 +22,21 @@
 	} = $props();
 
 	const uid = $props.id();
-	const f = $derived(match.feuille);
+	const f = $derived(match.sheet);
 	const look = $derived(lookOf(f.id));
 	/** One column per player, as in a notebook. Few rounds: each one shows its lines. */
-	const singleRound = $derived(f.manches === 1);
-	const detailed = $derived(singleRound || (f.manches !== null && f.manches <= 4 && fieldsOf(f, 0).length > 1));
+	const singleRound = $derived(f.rounds === 1);
+	const detailed = $derived(singleRound || (f.rounds !== null && f.rounds <= 4 && fieldsOf(f, 0).length > 1));
 	const rounds = $derived<Round[]>([
-		...Array.from({ length: Math.max(match.manches, detailed && match.statut !== 'terminee' ? (f.manches ?? 0) : 0) }, (_, i) => i),
+		...Array.from({ length: Math.max(match.rounds, detailed && match.status !== 'finished' ? (f.rounds ?? 0) : 0) }, (_, i) => i),
 		...(hasFinalRound(f) ? (['F'] as const) : [])
 	]);
 	const current = $derived(match.position);
-	const ongoing = $derived(match.statut !== 'terminee');
+	const ongoing = $derived(match.status !== 'finished');
 	const players = $derived(results.participants);
 	const cellOf = (r: ParticipantResult, m: Round) => (m === 'F' ? r.final : r.rounds[m]);
 	const isIncomplete = (x: ReturnType<typeof cellOf>) => !!x && x.score !== null && x.missing.length > 0;
-	const isCurrent = (r: ParticipantResult, m: Round) => ongoing && m === current.manche && r.participant.id === current.participant;
+	const isCurrent = (r: ParticipantResult, m: Round) => ongoing && m === current.round && r.participant.id === current.participant;
 
 	function shortText(c: Field, v: ReturnType<typeof readEntry>): string {
 		return Array.isArray(v) ? formatNumber(v.reduce((a, b) => a + b, 0)) : formatValue(c, v);
@@ -47,12 +47,12 @@
 	{#each fieldsOf(f, m) as c (c.id)}
 		{const x = $derived(fieldLook(look, c, m))}
 		<tr>
-			<th scope="row" class="fixed"><span class="who">{#if x.icone}<Badge icon={x.icone} tint={x.teinte} small />{/if}<span>{x.tableau}</span></span></th>
+			<th scope="row" class="fixed"><span class="who">{#if x.icon}<Badge icon={x.icon} tint={x.tint} small />{/if}<span>{x.table}</span></span></th>
 			{#each players as r (r.participant.id)}
 				{const v = $derived(readEntry(match, m, r.participant.id, c.id))}
 				<td class={{ here: isCurrent(r, m) }}>
-					<button type="button" class="digits" aria-label="{c.libelle} de {r.participant.nom} : {formatValue(c, v) || 'vide'}. Corriger" onclick={() => onCorrect(r.participant.id, m)}
-						>{#if c.type === 'case'}{#if v === true}<Pictogram name="coche" size={1.2} />{/if}{:else}{shortText(c, v)}{/if}</button
+					<button type="button" class="digits" aria-label="{c.label} de {r.participant.name} : {formatValue(c, v) || 'vide'}. Corriger" onclick={() => onCorrect(r.participant.id, m)}
+						>{#if c.type === 'check'}{#if v === true}<Pictogram name="tick" size={1.2} />{/if}{:else}{shortText(c, v)}{/if}</button
 					>
 				</td>
 			{/each}
@@ -70,7 +70,7 @@
 				<button
 					type="button"
 					class="digits"
-					aria-label="{roundName(f, m)} de {r.participant.nom} : {x?.score == null ? 'vide' : formatNumber(x.score)}{partial ? ', incomplet' : ''}. Corriger"
+					aria-label="{roundName(f, m)} de {r.participant.name} : {x?.score == null ? 'vide' : formatNumber(x.score)}{partial ? ', incomplet' : ''}. Corriger"
 					onclick={() => onCorrect(r.participant.id, m)}>{x?.score == null ? '' : formatNumber(x.score)}{#if partial}<span class="partial">…</span>{/if}</button
 				>
 			</td>
@@ -83,15 +83,15 @@
 <div class={['scroller', { simple: !detailed }]} role="region" aria-labelledby="{uid}-l" tabindex="0">
 	<table>
 		<caption id="{uid}-l">
-			<span class="caption">Scores de {f.nom}. Touchez une case pour la corriger.</span>
+			<span class="caption">Scores de {f.name}. Touchez une case pour la corriger.</span>
 		</caption>
 		<thead>
 			<tr>
-				<th scope="col" class="fixed">{f.mode === 'equipes' ? 'Équipes' : 'Joueurs'}</th>
+				<th scope="col" class="fixed">{f.mode === 'teams' ? 'Équipes' : 'Joueurs'}</th>
 				{#each players as r (r.participant.id)}
 					{const p = $derived(r.participant)}
-					<th scope="col" class={['player', { removed: p.retire }]}>
-						<Token {...p} /><span class="name">{p.nom}{#if p.retire}<small> (retiré)</small>{/if}</span>
+					<th scope="col" class={['player', { removed: p.removed }]}>
+						<Token {...p} /><span class="name">{p.name}{#if p.removed}<small> (retiré)</small>{/if}</span>
 					</th>
 				{/each}
 			</tr>
@@ -102,7 +102,7 @@
 					{#if !singleRound}
 						<tr class="round">
 							<th scope="rowgroup" colspan={players.length + 1}>
-								<span class="round-caption">{roundName(f, m)}{#if m !== 'F' && look.regles?.[m]}<small>, {look.regles[m]!.toLowerCase()}</small>{/if}</span>
+								<span class="round-caption">{roundName(f, m)}{#if m !== 'F' && look.rules?.[m]}<small>, {look.rules[m]!.toLowerCase()}</small>{/if}</span>
 							</th>
 						</tr>
 					{/if}
@@ -112,21 +112,21 @@
 			{/each}
 		{:else}
 			<tbody>
-				{#each rounds as m (m)}{@render scoreRow(m, m !== 'F' && look.regles?.[m] ? look.regles[m]! : roundName(f, m))}{/each}
+				{#each rounds as m (m)}{@render scoreRow(m, m !== 'F' && look.rules?.[m] ? look.rules[m]! : roundName(f, m))}{/each}
 			</tbody>
 		{/if}
 		<tfoot>
 			<tr class="match">
 				<th scope="row" class="fixed">Partie</th>
 				{#each players as r (r.participant.id)}
-					<td class={['digits', { removed: r.participant.retire }]}>{#if r.total === null}<span class="sr">aucun score</span>{:else}{formatNumber(r.total)}{/if}</td>
+					<td class={['digits', { removed: r.participant.removed }]}>{#if r.total === null}<span class="sr">aucun score</span>{:else}{formatNumber(r.total)}{/if}</td>
 				{/each}
 			</tr>
 			{#if players.length > 1}
 				<tr class="line-row">
 					<th scope="row" class="fixed">Rang</th>
 					{#each players as r (r.participant.id)}
-						<td class="digits">{#if r.participant.retire || r.total === null}<span class="sr">non classé</span>{:else}{r.rank}{#if r.tied}<small> ex.</small>{/if}{/if}</td>
+						<td class="digits">{#if r.participant.removed || r.total === null}<span class="sr">non classé</span>{:else}{r.rank}{#if r.tied}<small> ex.</small>{/if}{/if}</td>
 					{/each}
 				</tr>
 			{/if}

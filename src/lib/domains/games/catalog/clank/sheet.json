@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "clank",
 	"version": 1,
-	"nom": "Clank! Les Aventuriers du deck-building",
-	"motsCles": [
+	"name": "Clank! Les Aventuriers du deck-building",
+	"keywords": [
 		"clank",
 		"a deck-building adventure",
 		"dragon",
@@ -13,123 +13,123 @@
 		"origames",
 		"dire wolf"
 	],
-	"symbole": "pepite",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "nugget",
+	"theme": "table",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Artefact de plus haute valeur",
-			"valeur": {
-				"si": {
+			"label": "Artefact de plus haute valeur",
+			"value": {
+				"if": {
 					"compare": [
 						"destin",
 						"=",
 						3
 					]
 				},
-				"alors": 0,
-				"sinon": "artefact"
+				"then": 0,
+				"else": "artefact"
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "destin",
-			"libelle": "Fin de l'aventure",
-			"aide": "Sans Artefact, ou hors de combat dans les Profondeurs, l'aventure est perdue et vaut 0 point",
-			"type": "choix",
+			"label": "Fin de l'aventure",
+			"help": "Sans Artefact, ou hors de combat dans les Profondeurs, l'aventure est perdue et vaut 0 point",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "Sorti du Donjon"
+					"value": 1,
+					"label": "Sorti du Donjon"
 				},
 				{
-					"valeur": 2,
-					"libelle": "Sauvé par les villageois"
+					"value": 2,
+					"label": "Sauvé par les villageois"
 				},
 				{
-					"valeur": 3,
-					"libelle": "Perdu dans le Donjon"
+					"value": 3,
+					"label": "Perdu dans le Donjon"
 				}
 			]
 		},
 		{
 			"id": "artefact",
-			"libelle": "Artefact",
-			"aide": "Valeur de votre Artefact, ou du plus précieux si vous en avez plusieurs",
-			"type": "nombre",
+			"label": "Artefact",
+			"help": "Valeur de votre Artefact, ou du plus précieux si vous en avez plusieurs",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "autres-artefacts",
-			"libelle": "Autres Artefacts",
-			"aide": "Avec un Sac à dos seulement : valeur de vos Artefacts supplémentaires",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Autres Artefacts",
+			"help": "Avec un Sac à dos seulement : valeur de vos Artefacts supplémentaires",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "jetons",
-			"libelle": "Autres jetons",
-			"aide": "Calice 7, Œuf de Dragon 3, Idole du Singe 5, Clef de maître 5, Sac à dos 5, Couronne 8 à 10. Le marqueur Maîtrise est ajouté tout seul",
-			"type": "nombre",
+			"label": "Autres jetons",
+			"help": "Calice 7, Œuf de Dragon 3, Idole du Singe 5, Clef de maître 5, Sac à dos 5, Couronne 8 à 10. Le marqueur Maîtrise est ajouté tout seul",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"aide": "1 point par Or. Trésor gardé : 2 Or, Super trésor gardé : 5 Or",
-			"type": "nombre",
+			"label": "Or",
+			"help": "1 point par Or. Trésor gardé : 2 Or, Super trésor gardé : 5 Or",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes",
-			"aide": "Points en haut à droite des cartes de votre deck, de votre défausse et de votre main",
-			"type": "nombre",
+			"label": "Cartes",
+			"help": "Points en haut à droite des cartes de votre deck, de votre défausse et de votre main",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "maitrise",
-			"libelle": "Marqueur Maîtrise",
-			"valeur": {
-				"si": {
+			"label": "Marqueur Maîtrise",
+			"value": {
+				"if": {
 					"compare": [
 						"destin",
 						"=",
 						1
 					]
 				},
-				"alors": 20,
-				"sinon": 0
+				"then": 20,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"si": {
+		"if": {
 			"compare": [
 				"destin",
 				"=",
 				3
 			]
 		},
-		"alors": 0,
-		"sinon": {
-			"somme": [
+		"then": 0,
+		"else": {
+			"sum": [
 				"artefact",
 				"autres-artefacts",
 				"jetons",
@@ -140,12 +140,12 @@
 		}
 	},
 	"source": {
-		"titre": "Livret de règles Clank! Les Aventuriers du deck-building, 2e édition française, 2021, Renegade et Origames",
+		"title": "Livret de règles Clank! Les Aventuriers du deck-building, 2e édition française, 2021, Renegade et Origames",
 		"url": "https://www.origames.fr/wp-content/uploads/2020/01/Clank_Rulebook_2nd_Edition.2021_O.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Jeu de base seul, extensions non vérifiées. Le livret ne chiffre aucun score complet."
+		"checkedOn": "2026-12-27",
+		"note": "Jeu de base seul, extensions non vérifiées. Le livret ne chiffre aucun score complet."
 	},
-	"remarques": [
+	"notes": [
 		"Une personne mise hors de combat sans Artefact, ou encore dans les Profondeurs, ne marque rien et ne peut pas gagner. Si tout le monde est dans ce cas, personne ne l'emporte.",
 		"Égalité : l'Artefact de plus haute valeur l'emporte. Si l'égalité demeure, le livret ne dit rien : la victoire est partagée."
 	]

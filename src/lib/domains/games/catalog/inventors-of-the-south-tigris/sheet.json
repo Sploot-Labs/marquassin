@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "inventors-of-the-south-tigris",
 	"version": 1,
-	"nom": "Inventeurs du Tigre du Sud",
-	"motsCles": [
+	"name": "Inventeurs du Tigre du Sud",
+	"keywords": [
 		"inventors of the south tigris",
 		"inventors",
 		"inventeurs",
@@ -17,219 +17,219 @@
 		"shem phillips",
 		"macdonald"
 	],
-	"symbole": "roue",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "wheel",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Avance du bateau sur le fleuve",
-			"valeur": "bateau",
-			"sens": "plus-bas"
+			"label": "Avance du bateau sur le fleuve",
+			"value": "bateau",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "guilde-bleue",
-			"libelle": "Guilde bleue",
-			"aide": "Chaque tente de la zone de cette couleur compte pour 2 influences. À deux, le joueur fictif compte aussi",
+			"label": "Guilde bleue",
+			"help": "Chaque tente de la zone de cette couleur compte pour 2 influences. À deux, le joueur fictif compte aussi",
 			"section": "Majorités des guildes",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 4,
-					"libelle": "1re place, 4 points"
+					"value": 4,
+					"label": "1re place, 4 points"
 				},
 				{
-					"valeur": 1,
-					"libelle": "2e place, 1 point"
+					"value": 1,
+					"label": "2e place, 1 point"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune des deux"
+					"value": 0,
+					"label": "Aucune des deux"
 				}
 			]
 		},
 		{
 			"id": "guilde-orange",
-			"libelle": "Guilde orange",
-			"aide": "Chaque tente de la zone de cette couleur compte pour 2 influences. À deux, le joueur fictif compte aussi",
+			"label": "Guilde orange",
+			"help": "Chaque tente de la zone de cette couleur compte pour 2 influences. À deux, le joueur fictif compte aussi",
 			"section": "Majorités des guildes",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 5,
-					"libelle": "1re place, 5 points"
+					"value": 5,
+					"label": "1re place, 5 points"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e place, 2 points"
+					"value": 2,
+					"label": "2e place, 2 points"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune des deux"
+					"value": 0,
+					"label": "Aucune des deux"
 				}
 			]
 		},
 		{
 			"id": "guilde-grise",
-			"libelle": "Guilde grise",
-			"aide": "Chaque tente de la zone de cette couleur compte pour 2 influences. À deux, le joueur fictif compte aussi",
+			"label": "Guilde grise",
+			"help": "Chaque tente de la zone de cette couleur compte pour 2 influences. À deux, le joueur fictif compte aussi",
 			"section": "Majorités des guildes",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 6,
-					"libelle": "1re place, 6 points"
+					"value": 6,
+					"label": "1re place, 6 points"
 				},
 				{
-					"valeur": 3,
-					"libelle": "2e place, 3 points"
+					"value": 3,
+					"label": "2e place, 3 points"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune des deux"
+					"value": 0,
+					"label": "Aucune des deux"
 				}
 			]
 		},
 		{
 			"id": "royalties",
-			"libelle": "Case sur la piste des royalties",
-			"unite": "une case",
-			"aide": "Numéro de la case de votre marqueur, de 0 à 11. Elle rapporte à partir de la case 4",
-			"type": "compteur",
+			"label": "Case sur la piste des royalties",
+			"unit": "une case",
+			"help": "Numéro de la case de votre marqueur, de 0 à 11. Elle rapporte à partir de la case 4",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "recherche",
-			"libelle": "Tuiles Recherche",
-			"aide": "Total des points imprimés à côté de vos influences le long du fleuve",
-			"type": "nombre",
+			"label": "Tuiles Recherche",
+			"help": "Total des points imprimés à côté de vos influences le long du fleuve",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "artisans",
-			"libelle": "Artisans",
-			"aide": "Pour chaque artisan, les points au bord droit de sa tuile Tour, qu'il soit actif ou non",
-			"type": "nombre",
+			"label": "Artisans",
+			"help": "Pour chaque artisan, les points au bord droit de sa tuile Tour, qu'il soit actif ou non",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "ateliers",
-			"libelle": "Tuiles Atelier",
-			"aide": "Total des points imprimés sur vos tuiles Atelier",
-			"type": "nombre",
+			"label": "Tuiles Atelier",
+			"help": "Total des points imprimés sur vos tuiles Atelier",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "inventions",
-			"libelle": "Bonus de 3 points découverts",
-			"unite": "un bonus",
-			"aide": "3 points par paire de cases voisines, sur une même ligne, dont les tuiles Invention sont parties",
-			"type": "compteur",
+			"label": "Bonus de 3 points découverts",
+			"unit": "un bonus",
+			"help": "3 points par paire de cases voisines, sur une même ligne, dont les tuiles Invention sont parties",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "des-test",
-			"libelle": "Dés de test",
-			"unite": "un dé",
-			"aide": "1 point par dé. Comptez les dés des appareils que vous avez construits et que personne n'a publiés, et ceux des appareils que vous avez publiés",
+			"label": "Dés de test",
+			"unit": "un dé",
+			"help": "1 point par dé. Comptez les dés des appareils que vous avez construits et que personne n'a publiés, et ceux des appareils que vous avez publiés",
 			"section": "Appareils construits et publiés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "publies-autre",
-			"libelle": "Construits par vous, publiés par un autre",
-			"unite": "un appareil",
-			"aide": "3 points par appareil. Leurs dés ne comptent pas pour vous",
+			"label": "Construits par vous, publiés par un autre",
+			"unit": "un appareil",
+			"help": "3 points par appareil. Leurs dés ne comptent pas pour vous",
 			"section": "Appareils construits et publiés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "publies-soi",
-			"libelle": "Construits et publiés par vous",
-			"unite": "un appareil",
-			"aide": "1 point par appareil, en plus de ses dés de test",
+			"label": "Construits et publiés par vous",
+			"unit": "un appareil",
+			"help": "1 point par appareil, en plus de ses dés de test",
 			"section": "Appareils construits et publiés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "conditions-vertes",
-			"libelle": "Conditions vertes atteintes",
-			"unite": "une condition",
-			"aide": "2 points par condition de vos appareils construits ou publiés. Comptez-la deux fois si vous avez construit et publié l'appareil",
+			"label": "Conditions vertes atteintes",
+			"unit": "une condition",
+			"help": "2 points par condition de vos appareils construits ou publiés. Comptez-la deux fois si vous avez construit et publié l'appareil",
 			"section": "Appareils construits et publiés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "conditions-bleues",
-			"libelle": "Conditions bleues atteintes",
-			"unite": "une condition",
-			"aide": "4 points par condition, à la place de la verte. Comptez-la deux fois si vous avez construit et publié l'appareil",
+			"label": "Conditions bleues atteintes",
+			"unit": "une condition",
+			"help": "4 points par condition, à la place de la verte. Comptez-la deux fois si vous avez construit et publié l'appareil",
 			"section": "Appareils construits et publiés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "reste",
-			"libelle": "Argent et cartes Appareil restants",
-			"unite": "un élément",
-			"aide": "Pièces et cartes en main additionnées : 1 point pour 4",
-			"type": "compteur",
+			"label": "Argent et cartes Appareil restants",
+			"unit": "un élément",
+			"help": "Pièces et cartes en main additionnées : 1 point pour 4",
+			"type": "counter",
 			"min": 0,
 			"max": 94
 		},
 		{
 			"id": "bateau",
-			"libelle": "Rang du bateau sur le fleuve",
-			"aide": "Le plus à droite est 1er. Sur une même case, le bateau du dessous est devant. Ce rang départage les égalités",
-			"type": "choix",
+			"label": "Rang du bateau sur le fleuve",
+			"help": "Le plus à droite est 1er. Sur une même case, le bateau du dessous est devant. Ce rang départage les égalités",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-royalties",
-			"libelle": "Points des royalties",
-			"valeur": {
+			"label": "Points des royalties",
+			"value": {
 				"table": {
-					"valeur": "royalties",
+					"value": "royalties",
 					"points": [
 						0,
 						0,
@@ -249,12 +249,12 @@
 		},
 		{
 			"id": "points-influence",
-			"libelle": "Construction et publication",
-			"valeur": {
-				"somme": [
+			"label": "Construction et publication",
+			"value": {
+				"sum": [
 					"des-test",
 					{
-						"produit": [
+						"product": [
 							"publies-autre",
 							3
 						]
@@ -265,17 +265,17 @@
 		},
 		{
 			"id": "points-conditions",
-			"libelle": "Conditions des appareils",
-			"valeur": {
-				"somme": [
+			"label": "Conditions des appareils",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"conditions-vertes",
 							2
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"conditions-bleues",
 							4
 						]
@@ -285,8 +285,8 @@
 		},
 		{
 			"id": "points-reste",
-			"libelle": "Points de l'argent et des cartes",
-			"valeur": {
+			"label": "Points de l'argent et des cartes",
+			"value": {
 				"quotient": [
 					"reste",
 					4
@@ -295,7 +295,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"guilde-bleue",
 			"guilde-orange",
 			"guilde-grise",
@@ -304,7 +304,7 @@
 			"artisans",
 			"ateliers",
 			{
-				"produit": [
+				"product": [
 					"inventions",
 					3
 				]
@@ -315,12 +315,12 @@
 		]
 	},
 	"source": {
-		"titre": "Inventors of the South Tigris, Rulebook, Garphill Games, livret anglais de 36 pages",
+		"title": "Inventors of the South Tigris, Rulebook, Garphill Games, livret anglais de 36 pages",
 		"url": "https://www.garphill.com/cdn/shop/files/Inventors-Rulebook-Web.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 24 et 25. Points de la piste des royalties lus sur l'image du plateau, page 3. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 24 et 25. Points de la piste des royalties lus sur l'image du plateau, page 3. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Toutes les égalités, y compris pour les guildes, vont au bateau le plus à droite. Sur une même case, le bateau du dessous est devant.",
 		"À deux, le joueur fictif concourt pour les guildes et peut prendre une première ou une deuxième place. Son bateau compte aussi pour départager les guildes.",
 		"Le mode solo et les extensions ne sont pas couverts."

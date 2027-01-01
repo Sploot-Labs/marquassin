@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 10 : Esra et Vero. Récompenses, moisis et ressources supposés. Gaby omise, son total imprimé est faux",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 10 : Esra et Vero. Récompenses, moisis et ressources supposés. Gaby omise, son total imprimé est faux",
+		"rounds": 1,
+		"entries": {
 			"Esra": {
 				"0": {
 					"fusee": 5,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Esra": 67,
 			"Vero": 75
 		},
-		"gagnants": [
+		"winners": [
 			"Vero"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux rats dans la fusée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux rats dans la fusée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fusee": 5,
@@ -83,18 +83,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 54,
 			"B": 54
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : fromages moisis, total négatif et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : fromages moisis, total négatif et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fusee": 0,
@@ -147,12 +147,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6,
 			"C": -6
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

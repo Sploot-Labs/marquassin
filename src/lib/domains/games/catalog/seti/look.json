@@ -1,49 +1,49 @@
 {
-	"titre": "Qui a percé le secret des étoiles ?",
-	"champs": {
+	"title": "Qui a percé le secret des étoiles ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeaufin",
-			"teinte": "turquoise"
+			"icon": "finish-flag",
+			"tint": "turquoise"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "jaune"
+			"icon": "cards",
+			"tint": "yellow"
 		},
 		"especes": {
-			"icone": "soucoupe",
-			"teinte": "violet"
+			"icon": "saucer",
+			"tint": "purple"
 		},
 		"tech-pv": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"tech-series": {
-			"icone": "robot",
-			"teinte": "orange"
+			"icon": "robot",
+			"tint": "orange"
 		},
 		"missions-pv": {
-			"icone": "medaille",
-			"teinte": "vert"
+			"icon": "medal",
+			"tint": "green"
 		},
 		"missions-series": {
-			"icone": "coche",
-			"teinte": "vert"
+			"icon": "tick",
+			"tint": "green"
 		},
 		"revenus-pv": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"revenus-series": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"autres-pv": {
-			"icone": "medaille",
-			"teinte": "rose"
+			"icon": "medal",
+			"tint": "pink"
 		},
 		"autres-series": {
-			"icone": "adn",
-			"teinte": "rose"
+			"icon": "dna",
+			"tint": "pink"
 		}
 	}
 }

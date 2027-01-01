@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : quatre décomptes à deux",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : quatre décomptes à deux",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"temples": 12,
@@ -56,18 +56,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 125,
 			"B": 118
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée au gardien",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée au gardien",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"temples": 10,
@@ -129,18 +129,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux jetons Trésor",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux jetons Trésor",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"temples": 10,
@@ -202,18 +202,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 64,
 			"B": 64
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : enchères de la règle avancée et victoire partagée",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : enchères de la règle avancée et victoire partagée",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"temples": 10,
@@ -307,12 +307,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 44,
 			"C": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "eclipse",
 	"version": 1,
-	"nom": "Eclipse : Second Dawn for the Galaxy",
-	"motsCles": [
+	"name": "Eclipse : Second Dawn for the Galaxy",
+	"keywords": [
 		"eclipse",
 		"second éveil de la galaxie",
 		"seconde aube pour la galaxie",
@@ -15,160 +15,160 @@
 		"4x",
 		"vaisseaux"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ressources en stock",
-			"valeur": "ressources",
-			"sens": "plus-haut"
+			"label": "Ressources en stock",
+			"value": "ressources",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "reputation",
-			"libelle": "Tuiles Réputation",
-			"aide": "Somme des points de vos tuiles, de 1 à 4 chacune. 0 sans tuile",
-			"type": "nombre",
+			"label": "Tuiles Réputation",
+			"help": "Somme des points de vos tuiles, de 1 à 4 chacune. 0 sans tuile",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "ambassadeurs",
-			"libelle": "Tuiles Ambassadeur reçues",
-			"unite": "un ambassadeur",
-			"aide": "À partir de 4 personnes. 1 point par tuile d'un autre Peuple",
-			"facultatif": true,
-			"type": "compteur",
+			"label": "Tuiles Ambassadeur reçues",
+			"unit": "un ambassadeur",
+			"help": "À partir de 4 personnes. 1 point par tuile d'un autre Peuple",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "secteurs",
-			"libelle": "Secteurs contrôlés",
-			"aide": "Somme des points imprimés sur vos Secteurs, de 1 à 4 chacun, sans les Monolithes",
-			"type": "nombre",
+			"label": "Secteurs contrôlés",
+			"help": "Somme des points imprimés sur vos Secteurs, de 1 à 4 chacun, sans les Monolithes",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "monolithes",
-			"libelle": "Monolithes",
-			"unite": "un monolithe",
-			"aide": "Dans vos Secteurs contrôlés, 3 points chacun",
-			"type": "compteur",
+			"label": "Monolithes",
+			"unit": "un monolithe",
+			"help": "Dans vos Secteurs contrôlés, 3 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "decouvertes",
-			"libelle": "Tuiles Découverte gardées",
-			"unite": "une découverte",
-			"aide": "Seulement celles gardées face 2 points, 2 points chacune",
-			"type": "compteur",
+			"label": "Tuiles Découverte gardées",
+			"unit": "une découverte",
+			"help": "Seulement celles gardées face 2 points, 2 points chacune",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "militaire",
-			"libelle": "Piste militaire",
-			"unite": "une technologie",
-			"aide": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
+			"label": "Piste militaire",
+			"unit": "une technologie",
+			"help": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "avancee",
-			"libelle": "Piste avancée",
-			"unite": "une technologie",
-			"aide": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
+			"label": "Piste avancée",
+			"unit": "une technologie",
+			"help": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "nano",
-			"libelle": "Piste nano",
-			"unite": "une technologie",
-			"aide": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
+			"label": "Piste nano",
+			"unit": "une technologie",
+			"help": "Tuiles sur la piste, technologies de départ comprises. 4, 5, 6 ou 7 tuiles : 1, 2, 3 ou 5 points",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "peuple",
-			"libelle": "Bonus de Peuple",
-			"aide": "Descendants de Draco : 1 point par Ancien encore sur le plateau. Planta : 1 point par Secteur contrôlé",
+			"label": "Bonus de Peuple",
+			"help": "Descendants de Draco : 1 point par Ancien encore sur le plateau. Planta : 1 point par Secteur contrôlé",
 			"section": "Bonus et malus",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "portails",
-			"libelle": "Portails dimensionnels",
-			"aide": "Module facultatif. Dans vos Secteurs contrôlés : 2 points pour la tuile Découverte, 1 point pour celle de la technologie",
+			"label": "Portails dimensionnels",
+			"help": "Module facultatif. Dans vos Secteurs contrôlés : 2 points pour la tuile Découverte, 1 point pour celle de la technologie",
 			"section": "Bonus et malus",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				}
 			]
 		},
 		{
 			"id": "traitre",
-			"libelle": "Tuile Traître",
-			"aide": "2 points perdus pour qui la détient en fin de partie",
+			"label": "Tuile Traître",
+			"help": "2 points perdus pour qui la détient en fin de partie",
 			"section": "Bonus et malus",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": -2,
 			"exclusive": true
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources en stock",
-			"aide": "Minerai, science et crédits additionnés. Le plus grand total l'emporte",
+			"label": "Ressources en stock",
+			"help": "Minerai, science et crédits additionnés. Le plus grand total l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-monolithes",
-			"libelle": "Points des Monolithes",
-			"valeur": {
-				"produit": [
+			"label": "Points des Monolithes",
+			"value": {
+				"product": [
 					"monolithes",
 					3
 				]
@@ -176,9 +176,9 @@
 		},
 		{
 			"id": "points-decouvertes",
-			"libelle": "Points des tuiles Découverte",
-			"valeur": {
-				"produit": [
+			"label": "Points des tuiles Découverte",
+			"value": {
+				"product": [
 					"decouvertes",
 					2
 				]
@@ -186,12 +186,12 @@
 		},
 		{
 			"id": "points-technologies",
-			"libelle": "Points des technologies",
-			"valeur": {
-				"somme": [
+			"label": "Points des technologies",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "militaire",
+							"value": "militaire",
 							"points": [
 								0,
 								0,
@@ -206,7 +206,7 @@
 					},
 					{
 						"table": {
-							"valeur": "avancee",
+							"value": "avancee",
 							"points": [
 								0,
 								0,
@@ -221,7 +221,7 @@
 					},
 					{
 						"table": {
-							"valeur": "nano",
+							"value": "nano",
 							"points": [
 								0,
 								0,
@@ -239,7 +239,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"reputation",
 			"ambassadeurs",
 			"secteurs",
@@ -252,12 +252,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles Eclipse : Second Dawn for the Galaxy, Lautapelit.fi et Matagot, édition française",
+		"title": "Règles Eclipse : Second Dawn for the Galaxy, Lautapelit.fi et Matagot, édition française",
 		"url": "https://cdn.1j1ju.com/medias/b0/f5/6c-eclipse-second-dawn-for-the-galaxy-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 25, portails dimensionnels pages 7, 9 et 11. Le premier exemple vient du livret, sauf l'adversaire. Les extensions ne sont pas couvertes, ni la première édition de 2011."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 25, portails dimensionnels pages 7, 9 et 11. Le premier exemple vient du livret, sauf l'adversaire. Les extensions ne sont pas couvertes, ni la première édition de 2011."
 	},
-	"remarques": [
+	"notes": [
 		"La partie se termine après la 8e manche.",
 		"À égalité de points, le plus grand total de minerai, de science et de crédits en stock l'emporte.",
 		"Seuls les Descendants de Draco et Planta ont un bonus de Peuple dans la boîte de base."

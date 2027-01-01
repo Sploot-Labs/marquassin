@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "the-gallerist",
 	"version": 1,
-	"nom": "The Gallerist",
-	"motsCles": [
+	"name": "The Gallerist",
+	"keywords": [
 		"gallerist",
 		"galeriste",
 		"galerie",
@@ -13,170 +13,170 @@
 		"argent",
 		"enchères"
 	],
-	"symbole": "pinceau",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "brush",
+	"theme": "parlour",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Œuvres acquises",
-			"valeur": "acquises",
-			"sens": "plus-haut"
+			"label": "Œuvres acquises",
+			"value": "acquises",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Visiteurs dans la Galerie",
-			"valeur": "visiteurs",
-			"sens": "plus-haut"
+			"label": "Visiteurs dans la Galerie",
+			"value": "visiteurs",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Assistants en jeu",
-			"valeur": "assistants",
-			"sens": "plus-haut"
+			"label": "Assistants en jeu",
+			"value": "assistants",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "argent",
-			"libelle": "Argent en main",
-			"aide": "Compté à la fin du dernier tour, avant le décompte final",
-			"type": "nombre",
+			"label": "Argent en main",
+			"help": "Compté à la fin du dernier tour, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "colonne-1",
-			"libelle": "Première colonne",
-			"unite": "un Assistant",
-			"aide": "Vos Assistants dans la colonne, lignes d'enchères comprises. 6, 3 et 1 Argents aux trois premiers",
+			"label": "Première colonne",
+			"unit": "un Assistant",
+			"help": "Vos Assistants dans la colonne, lignes d'enchères comprises. 6, 3 et 1 Argents aux trois premiers",
 			"section": "Marché International",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "colonne-2",
-			"libelle": "Deuxième colonne",
-			"unite": "un Assistant",
-			"aide": "Vos Assistants dans la colonne, lignes d'enchères comprises. 10, 6 et 3 Argents aux trois premiers",
+			"label": "Deuxième colonne",
+			"unit": "un Assistant",
+			"help": "Vos Assistants dans la colonne, lignes d'enchères comprises. 10, 6 et 3 Argents aux trois premiers",
 			"section": "Marché International",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "colonne-3",
-			"libelle": "Troisième colonne",
-			"unite": "un Assistant",
-			"aide": "Vos Assistants dans la colonne, lignes d'enchères comprises. 15, 10 et 6 Argents aux trois premiers",
+			"label": "Troisième colonne",
+			"unit": "un Assistant",
+			"help": "Vos Assistants dans la colonne, lignes d'enchères comprises. 15, 10 et 6 Argents aux trois premiers",
 			"section": "Marché International",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "reputation",
-			"libelle": "Tuiles Réputation",
-			"aide": "Argent rapporté par vos tuiles. Avancez aussi votre disque si elles donnent de l'Influence",
+			"label": "Tuiles Réputation",
+			"help": "Argent rapporté par vos tuiles. Avancez aussi votre disque si elles donnent de l'Influence",
 			"section": "Galerie et cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "oeuvres",
-			"libelle": "Œuvres exposées",
-			"aide": "Total des valeurs de vente des Œuvres de votre Galerie, avant les enchères",
+			"label": "Œuvres exposées",
+			"help": "Total des valeurs de vente des Œuvres de votre Galerie, avant les enchères",
 			"section": "Galerie et cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "enchere",
-			"libelle": "Œuvre gagnée aux enchères",
-			"aide": "Sa valeur de vente, selon l'Artiste le plus renommé de cette forme d'art. Une seule Œuvre par personne",
+			"label": "Œuvre gagnée aux enchères",
+			"help": "Sa valeur de vente, selon l'Artiste le plus renommé de cette forme d'art. Une seule Œuvre par personne",
 			"section": "Galerie et cartes",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "conservateur",
-			"libelle": "Carte Conservateur",
-			"aide": "Collections complétées avec vos Œuvres exposées, 0 sinon",
+			"label": "Carte Conservateur",
+			"help": "Collections complétées avec vos Œuvres exposées, 0 sinon",
 			"section": "Galerie et cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "marchand",
-			"libelle": "Carte Marchand d'Art",
-			"aide": "Collections complétées avec vos Œuvres vendues, 0 sinon",
+			"label": "Carte Marchand d'Art",
+			"help": "Collections complétées avec vos Œuvres vendues, 0 sinon",
 			"section": "Galerie et cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "influence",
-			"libelle": "Influence",
-			"aide": "Argent de la dernière pièce atteinte ou dépassée par votre disque, et non le numéro de la case",
+			"label": "Influence",
+			"help": "Argent de la dernière pièce atteinte ou dépassée par votre disque, et non le numéro de la case",
 			"section": "Galerie et cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "acquises",
-			"libelle": "Œuvres acquises",
-			"unite": "une Œuvre",
-			"aide": "Exposées ou vendues ; le plus grand nombre l'emporte",
+			"label": "Œuvres acquises",
+			"unit": "une Œuvre",
+			"help": "Exposées ou vendues ; le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "visiteurs",
-			"libelle": "Visiteurs dans la Galerie",
-			"unite": "un Visiteur",
-			"aide": "Si l'égalité persiste, le plus grand nombre l'emporte",
+			"label": "Visiteurs dans la Galerie",
+			"unit": "un Visiteur",
+			"help": "Si l'égalité persiste, le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "assistants",
-			"libelle": "Assistants en jeu",
-			"unite": "un Assistant",
-			"aide": "Sans ceux à embaucher ni ceux remis dans la boîte",
+			"label": "Assistants en jeu",
+			"unit": "un Assistant",
+			"help": "Sans ceux à embaucher ni ceux remis dans la boîte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-autres-1",
-			"libelle": "Répartition des autres, colonne 1",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": {
+			"label": "Répartition des autres, colonne 1",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": {
 						"table": {
-							"valeur": "colonne-1",
+							"value": "colonne-1",
 							"points": [
 								0,
 								1,
@@ -194,13 +194,13 @@
 		},
 		{
 			"id": "interne-superieurs-1",
-			"libelle": "Rangs supérieurs, colonne 1",
-			"valeur": {
+			"label": "Rangs supérieurs, colonne 1",
+			"value": {
 				"quotient": [
 					"interne-autres-1",
 					{
 						"table": {
-							"valeur": "colonne-1",
+							"value": "colonne-1",
 							"points": [
 								1,
 								4,
@@ -218,15 +218,15 @@
 		},
 		{
 			"id": "interne-devant-1",
-			"libelle": "Personnes devant, colonne 1",
-			"valeur": {
+			"label": "Personnes devant, colonne 1",
+			"value": {
 				"difference": [
 					"interne-superieurs-1",
 					{
-						"produit": [
+						"product": [
 							3,
 							{
-								"somme": [
+								"sum": [
 									{
 										"quotient": [
 											"interne-superieurs-1",
@@ -272,9 +272,9 @@
 		},
 		{
 			"id": "interne-groupe-1",
-			"libelle": "Personnes à égalité, colonne 1",
-			"valeur": {
-				"somme": [
+			"label": "Personnes à égalité, colonne 1",
+			"value": {
+				"sum": [
 					1,
 					{
 						"difference": [
@@ -283,7 +283,7 @@
 									"interne-autres-1",
 									{
 										"table": {
-											"valeur": "colonne-1",
+											"value": "colonne-1",
 											"points": [
 												1,
 												1,
@@ -299,7 +299,7 @@
 								]
 							},
 							{
-								"produit": [
+								"product": [
 									4,
 									"interne-superieurs-1"
 								]
@@ -311,24 +311,24 @@
 		},
 		{
 			"id": "majorite-1",
-			"libelle": "Majorité, première colonne",
-			"valeur": {
-				"si": {
+			"label": "Majorité, première colonne",
+			"value": {
+				"if": {
 					"compare": [
 						"colonne-1",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
+				"then": 0,
+				"else": {
 					"quotient": [
 						{
 							"difference": [
 								{
 									"table": {
-										"valeur": {
-											"somme": [
+										"value": {
+											"sum": [
 												"interne-devant-1",
 												"interne-groupe-1"
 											]
@@ -344,7 +344,7 @@
 								},
 								{
 									"table": {
-										"valeur": "interne-devant-1",
+										"value": "interne-devant-1",
 										"points": [
 											0,
 											6,
@@ -363,13 +363,13 @@
 		},
 		{
 			"id": "interne-autres-2",
-			"libelle": "Répartition des autres, colonne 2",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": {
+			"label": "Répartition des autres, colonne 2",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": {
 						"table": {
-							"valeur": "colonne-2",
+							"value": "colonne-2",
 							"points": [
 								0,
 								1,
@@ -387,13 +387,13 @@
 		},
 		{
 			"id": "interne-superieurs-2",
-			"libelle": "Rangs supérieurs, colonne 2",
-			"valeur": {
+			"label": "Rangs supérieurs, colonne 2",
+			"value": {
 				"quotient": [
 					"interne-autres-2",
 					{
 						"table": {
-							"valeur": "colonne-2",
+							"value": "colonne-2",
 							"points": [
 								1,
 								4,
@@ -411,15 +411,15 @@
 		},
 		{
 			"id": "interne-devant-2",
-			"libelle": "Personnes devant, colonne 2",
-			"valeur": {
+			"label": "Personnes devant, colonne 2",
+			"value": {
 				"difference": [
 					"interne-superieurs-2",
 					{
-						"produit": [
+						"product": [
 							3,
 							{
-								"somme": [
+								"sum": [
 									{
 										"quotient": [
 											"interne-superieurs-2",
@@ -465,9 +465,9 @@
 		},
 		{
 			"id": "interne-groupe-2",
-			"libelle": "Personnes à égalité, colonne 2",
-			"valeur": {
-				"somme": [
+			"label": "Personnes à égalité, colonne 2",
+			"value": {
+				"sum": [
 					1,
 					{
 						"difference": [
@@ -476,7 +476,7 @@
 									"interne-autres-2",
 									{
 										"table": {
-											"valeur": "colonne-2",
+											"value": "colonne-2",
 											"points": [
 												1,
 												1,
@@ -492,7 +492,7 @@
 								]
 							},
 							{
-								"produit": [
+								"product": [
 									4,
 									"interne-superieurs-2"
 								]
@@ -504,24 +504,24 @@
 		},
 		{
 			"id": "majorite-2",
-			"libelle": "Majorité, deuxième colonne",
-			"valeur": {
-				"si": {
+			"label": "Majorité, deuxième colonne",
+			"value": {
+				"if": {
 					"compare": [
 						"colonne-2",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
+				"then": 0,
+				"else": {
 					"quotient": [
 						{
 							"difference": [
 								{
 									"table": {
-										"valeur": {
-											"somme": [
+										"value": {
+											"sum": [
 												"interne-devant-2",
 												"interne-groupe-2"
 											]
@@ -537,7 +537,7 @@
 								},
 								{
 									"table": {
-										"valeur": "interne-devant-2",
+										"value": "interne-devant-2",
 										"points": [
 											0,
 											10,
@@ -556,13 +556,13 @@
 		},
 		{
 			"id": "interne-autres-3",
-			"libelle": "Répartition des autres, colonne 3",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": {
+			"label": "Répartition des autres, colonne 3",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": {
 						"table": {
-							"valeur": "colonne-3",
+							"value": "colonne-3",
 							"points": [
 								0,
 								1,
@@ -580,13 +580,13 @@
 		},
 		{
 			"id": "interne-superieurs-3",
-			"libelle": "Rangs supérieurs, colonne 3",
-			"valeur": {
+			"label": "Rangs supérieurs, colonne 3",
+			"value": {
 				"quotient": [
 					"interne-autres-3",
 					{
 						"table": {
-							"valeur": "colonne-3",
+							"value": "colonne-3",
 							"points": [
 								1,
 								4,
@@ -604,15 +604,15 @@
 		},
 		{
 			"id": "interne-devant-3",
-			"libelle": "Personnes devant, colonne 3",
-			"valeur": {
+			"label": "Personnes devant, colonne 3",
+			"value": {
 				"difference": [
 					"interne-superieurs-3",
 					{
-						"produit": [
+						"product": [
 							3,
 							{
-								"somme": [
+								"sum": [
 									{
 										"quotient": [
 											"interne-superieurs-3",
@@ -658,9 +658,9 @@
 		},
 		{
 			"id": "interne-groupe-3",
-			"libelle": "Personnes à égalité, colonne 3",
-			"valeur": {
-				"somme": [
+			"label": "Personnes à égalité, colonne 3",
+			"value": {
+				"sum": [
 					1,
 					{
 						"difference": [
@@ -669,7 +669,7 @@
 									"interne-autres-3",
 									{
 										"table": {
-											"valeur": "colonne-3",
+											"value": "colonne-3",
 											"points": [
 												1,
 												1,
@@ -685,7 +685,7 @@
 								]
 							},
 							{
-								"produit": [
+								"product": [
 									4,
 									"interne-superieurs-3"
 								]
@@ -697,24 +697,24 @@
 		},
 		{
 			"id": "majorite-3",
-			"libelle": "Majorité, troisième colonne",
-			"valeur": {
-				"si": {
+			"label": "Majorité, troisième colonne",
+			"value": {
+				"if": {
 					"compare": [
 						"colonne-3",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
+				"then": 0,
+				"else": {
 					"quotient": [
 						{
 							"difference": [
 								{
 									"table": {
-										"valeur": {
-											"somme": [
+										"value": {
+											"sum": [
 												"interne-devant-3",
 												"interne-groupe-3"
 											]
@@ -730,7 +730,7 @@
 								},
 								{
 									"table": {
-										"valeur": "interne-devant-3",
+										"value": "interne-devant-3",
 										"points": [
 											0,
 											15,
@@ -749,7 +749,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"argent",
 			"majorite-1",
 			"majorite-2",
@@ -763,12 +763,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle française de The Gallerist, Eagle-Gryphon Games",
+		"title": "Règle française de The Gallerist, Eagle-Gryphon Games",
 		"url": "https://cdn.1j1ju.com/medias/27/eb/29-the-gallerist-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 15 et 16, tuiles page 20. Les gains des majorités sont lus sur les images de la page 15. Le livret ne chiffre pas de score complet. Le jeu en solo n'est pas couvert."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte pages 15 et 16, tuiles page 20. Les gains des majorités sont lus sur les images de la page 15. Le livret ne chiffre pas de score complet. Le jeu en solo n'est pas couvert."
 	},
-	"remarques": [
+	"notes": [
 		"Le score est de l'Argent : la personne la plus riche l'emporte.",
 		"Majorités : à égalité, les gains des places concernées sont additionnés puis partagés, arrondis à l'inférieur. Sans Assistant dans une colonne, on n'y gagne rien.",
 		"L'Œuvre gagnée aux enchères se compte une fois, dans sa case. Elle peut ensuite compléter une collection de votre carte Conservateur ou Marchand d'Art.",

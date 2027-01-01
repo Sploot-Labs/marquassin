@@ -1,21 +1,21 @@
 {
-	"titre": "À qui la plus belle couverture ?",
-	"champs": {
+	"title": "À qui la plus belle couverture ?",
+	"fields": {
 		"boutons": {
-			"icone": "rond",
-			"teinte": "bleu"
+			"icon": "circle",
+			"tint": "blue"
 		},
 		"tuile-speciale": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"cases-vides": {
-			"icone": "grille",
-			"teinte": "rouge"
+			"icon": "grid",
+			"tint": "red"
 		},
 		"premier": {
-			"icone": "drapeaufin",
-			"teinte": "vert"
+			"icon": "finish-flag",
+			"tint": "green"
 		}
 	}
 }

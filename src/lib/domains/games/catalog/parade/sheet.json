@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "parade",
 	"version": 1,
-	"nom": "Parade",
-	"motsCles": [
+	"name": "Parade",
+	"keywords": [
 		"alice",
 		"pays des merveilles",
 		"défilé",
@@ -12,178 +12,178 @@
 		"filosofia",
 		"z-man"
 	],
-	"symbole": "cartes",
-	"ambiance": "fete",
-	"joueurs": {
+	"symbol": "cards",
+	"theme": "party",
+	"players": {
 		"min": 2,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-bas",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "lowest",
+	"tieBreaks": [
 		{
-			"libelle": "Moins de cartes devant soi",
-			"valeur": "cartes",
-			"sens": "plus-bas"
+			"label": "Moins de cartes devant soi",
+			"value": "cartes",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "n-rouge",
-			"libelle": "Cartes rouges",
-			"unite": "une carte rouge",
-			"aide": "0 si vous n'en avez pas",
+			"label": "Cartes rouges",
+			"unit": "une carte rouge",
+			"help": "0 si vous n'en avez pas",
 			"section": "Nombre de cartes devant vous",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "n-bleu",
-			"libelle": "Cartes bleues",
-			"unite": "une carte bleue",
-			"aide": "0 si vous n'en avez pas",
+			"label": "Cartes bleues",
+			"unit": "une carte bleue",
+			"help": "0 si vous n'en avez pas",
 			"section": "Nombre de cartes devant vous",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "n-violet",
-			"libelle": "Cartes violettes",
-			"unite": "une carte violette",
-			"aide": "0 si vous n'en avez pas",
+			"label": "Cartes violettes",
+			"unit": "une carte violette",
+			"help": "0 si vous n'en avez pas",
 			"section": "Nombre de cartes devant vous",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "n-vert",
-			"libelle": "Cartes vertes",
-			"unite": "une carte verte",
-			"aide": "0 si vous n'en avez pas",
+			"label": "Cartes vertes",
+			"unit": "une carte verte",
+			"help": "0 si vous n'en avez pas",
 			"section": "Nombre de cartes devant vous",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "n-gris",
-			"libelle": "Cartes grises",
-			"unite": "une carte grise",
-			"aide": "0 si vous n'en avez pas",
+			"label": "Cartes grises",
+			"unit": "une carte grise",
+			"help": "0 si vous n'en avez pas",
 			"section": "Nombre de cartes devant vous",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "n-orange",
-			"libelle": "Cartes orange",
-			"unite": "une carte orange",
-			"aide": "0 si vous n'en avez pas",
+			"label": "Cartes orange",
+			"unit": "une carte orange",
+			"help": "0 si vous n'en avez pas",
 			"section": "Nombre de cartes devant vous",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "v-rouge",
-			"libelle": "Valeur des rouges",
-			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"label": "Valeur des rouges",
+			"help": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
 			"section": "Total imprimé, couleurs sans majorité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 55
 		},
 		{
 			"id": "v-bleu",
-			"libelle": "Valeur des bleues",
-			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"label": "Valeur des bleues",
+			"help": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
 			"section": "Total imprimé, couleurs sans majorité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 55
 		},
 		{
 			"id": "v-violet",
-			"libelle": "Valeur des violettes",
-			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"label": "Valeur des violettes",
+			"help": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
 			"section": "Total imprimé, couleurs sans majorité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 55
 		},
 		{
 			"id": "v-vert",
-			"libelle": "Valeur des vertes",
-			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"label": "Valeur des vertes",
+			"help": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
 			"section": "Total imprimé, couleurs sans majorité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 55
 		},
 		{
 			"id": "v-gris",
-			"libelle": "Valeur des grises",
-			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"label": "Valeur des grises",
+			"help": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
 			"section": "Total imprimé, couleurs sans majorité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 55
 		},
 		{
 			"id": "v-orange",
-			"libelle": "Valeur des orange",
-			"aide": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
+			"label": "Valeur des orange",
+			"help": "Additionnez les valeurs imprimées. 0 sans carte, ou si vous avez la majorité",
 			"section": "Total imprimé, couleurs sans majorité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 55
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-ecart",
-			"libelle": "Écart exigé pour la majorité",
-			"valeur": {
-				"si": {
+			"label": "Écart exigé pour la majorité",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						2
 					]
 				},
-				"alors": 2,
-				"sinon": 0
+				"then": 2,
+				"else": 0
 			}
 		},
 		{
 			"id": "p-rouge",
-			"libelle": "Points rouge",
-			"valeur": {
-				"si": {
+			"label": "Points rouge",
+			"value": {
+				"if": {
 					"compare": [
 						"n-rouge",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							{
 								"difference": [
 									"n-rouge",
 									{
-										"autres": {
+										"others": {
 											"operation": "max",
-											"valeur": "n-rouge"
+											"value": "n-rouge"
 										}
 									}
 								]
@@ -192,33 +192,33 @@
 							"interne-ecart"
 						]
 					},
-					"alors": "n-rouge",
-					"sinon": "v-rouge"
+					"then": "n-rouge",
+					"else": "v-rouge"
 				}
 			}
 		},
 		{
 			"id": "p-bleu",
-			"libelle": "Points bleu",
-			"valeur": {
-				"si": {
+			"label": "Points bleu",
+			"value": {
+				"if": {
 					"compare": [
 						"n-bleu",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							{
 								"difference": [
 									"n-bleu",
 									{
-										"autres": {
+										"others": {
 											"operation": "max",
-											"valeur": "n-bleu"
+											"value": "n-bleu"
 										}
 									}
 								]
@@ -227,33 +227,33 @@
 							"interne-ecart"
 						]
 					},
-					"alors": "n-bleu",
-					"sinon": "v-bleu"
+					"then": "n-bleu",
+					"else": "v-bleu"
 				}
 			}
 		},
 		{
 			"id": "p-violet",
-			"libelle": "Points violet",
-			"valeur": {
-				"si": {
+			"label": "Points violet",
+			"value": {
+				"if": {
 					"compare": [
 						"n-violet",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							{
 								"difference": [
 									"n-violet",
 									{
-										"autres": {
+										"others": {
 											"operation": "max",
-											"valeur": "n-violet"
+											"value": "n-violet"
 										}
 									}
 								]
@@ -262,33 +262,33 @@
 							"interne-ecart"
 						]
 					},
-					"alors": "n-violet",
-					"sinon": "v-violet"
+					"then": "n-violet",
+					"else": "v-violet"
 				}
 			}
 		},
 		{
 			"id": "p-vert",
-			"libelle": "Points vert",
-			"valeur": {
-				"si": {
+			"label": "Points vert",
+			"value": {
+				"if": {
 					"compare": [
 						"n-vert",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							{
 								"difference": [
 									"n-vert",
 									{
-										"autres": {
+										"others": {
 											"operation": "max",
-											"valeur": "n-vert"
+											"value": "n-vert"
 										}
 									}
 								]
@@ -297,33 +297,33 @@
 							"interne-ecart"
 						]
 					},
-					"alors": "n-vert",
-					"sinon": "v-vert"
+					"then": "n-vert",
+					"else": "v-vert"
 				}
 			}
 		},
 		{
 			"id": "p-gris",
-			"libelle": "Points gris",
-			"valeur": {
-				"si": {
+			"label": "Points gris",
+			"value": {
+				"if": {
 					"compare": [
 						"n-gris",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							{
 								"difference": [
 									"n-gris",
 									{
-										"autres": {
+										"others": {
 											"operation": "max",
-											"valeur": "n-gris"
+											"value": "n-gris"
 										}
 									}
 								]
@@ -332,33 +332,33 @@
 							"interne-ecart"
 						]
 					},
-					"alors": "n-gris",
-					"sinon": "v-gris"
+					"then": "n-gris",
+					"else": "v-gris"
 				}
 			}
 		},
 		{
 			"id": "p-orange",
-			"libelle": "Points orange",
-			"valeur": {
-				"si": {
+			"label": "Points orange",
+			"value": {
+				"if": {
 					"compare": [
 						"n-orange",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							{
 								"difference": [
 									"n-orange",
 									{
-										"autres": {
+										"others": {
 											"operation": "max",
-											"valeur": "n-orange"
+											"value": "n-orange"
 										}
 									}
 								]
@@ -367,16 +367,16 @@
 							"interne-ecart"
 						]
 					},
-					"alors": "n-orange",
-					"sinon": "v-orange"
+					"then": "n-orange",
+					"else": "v-orange"
 				}
 			}
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes devant vous",
-			"valeur": {
-				"somme": [
+			"label": "Cartes devant vous",
+			"value": {
+				"sum": [
 					"n-rouge",
 					"n-bleu",
 					"n-violet",
@@ -399,37 +399,37 @@
 										"difference": [
 											"p-rouge",
 											{
-												"oppose": "p-bleu"
+												"negate": "p-bleu"
 											}
 										]
 									},
 									{
-										"oppose": "p-violet"
+										"negate": "p-violet"
 									}
 								]
 							},
 							{
-								"oppose": "p-vert"
+								"negate": "p-vert"
 							}
 						]
 					},
 					{
-						"oppose": "p-gris"
+						"negate": "p-gris"
 					}
 				]
 			},
 			{
-				"oppose": "p-orange"
+				"negate": "p-orange"
 			}
 		]
 	},
 	"source": {
-		"titre": "Parade, règle française, Filosofia, 2014-2015, « Décompte », pages 4 à 6",
+		"title": "Parade, règle française, Filosofia, 2014-2015, « Décompte », pages 4 à 6",
 		"url": "https://cdn.1j1ju.com/medias/a5/bb/81-parade-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Même barème dans le livret anglais de Z-Man Games (2013-2015). Les autres éditions n'ont pas été comparées."
+		"checkedOn": "2026-12-27",
+		"note": "Même barème dans le livret anglais de Z-Man Games (2013-2015). Les autres éditions n'ont pas été comparées."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, chacun défausse 2 cartes de sa main et ajoute les 2 autres à celles posées devant soi. Les cartes restées dans le défilé ne comptent pas.",
 		"Dans chaque couleur, la personne qui a le plus de cartes marque 1 point par carte au lieu de leur valeur. À égalité, toutes les personnes concernées en profitent.",
 		"À deux, il faut au moins 2 cartes de plus que l'autre pour avoir la majorité.",

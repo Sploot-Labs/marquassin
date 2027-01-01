@@ -1,33 +1,33 @@
 {
-	"titre": "Qui brille le plus en Lydie ?",
-	"champs": {
+	"title": "Qui brille le plus en Lydie ?",
+	"fields": {
 		"terres": {
-			"icone": "carte",
-			"teinte": "jaune"
+			"icon": "card",
+			"tint": "yellow"
 		},
 		"influence": {
-			"icone": "colonne",
-			"teinte": "brun"
+			"icon": "column",
+			"tint": "brown"
 		},
 		"violettes": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"puits": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"extensions": {
-			"icone": "pyramide",
-			"teinte": "vert"
+			"icon": "pyramid",
+			"tint": "green"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "rouge"
+			"icon": "cube",
+			"tint": "red"
 		}
 	}
 }

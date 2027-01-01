@@ -1,37 +1,37 @@
 {
-	"titre": "Quel menu séduira le critique ?",
-	"champs": {
+	"title": "Quel menu séduira le critique ?",
+	"fields": {
 		"concours": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"soupe": {
-			"icone": "pot",
-			"teinte": "orange"
+			"icon": "pot",
+			"tint": "orange"
 		},
 		"services": {
-			"icone": "coche",
-			"teinte": "vert"
+			"icon": "tick",
+			"tint": "green"
 		},
 		"plats": {
-			"icone": "medaille",
-			"teinte": "rouge"
+			"icon": "medal",
+			"tint": "red"
 		},
 		"rumeurs": {
-			"icone": "bulle",
-			"teinte": "violet"
+			"icon": "bubble",
+			"tint": "purple"
 		},
 		"bonus": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"qualite": {
-			"icone": "viande",
-			"teinte": "rose"
+			"icon": "meat",
+			"tint": "pink"
 		},
 		"priorite": {
-			"icone": "drapeau",
-			"teinte": "gris"
+			"icon": "flag",
+			"tint": "gray"
 		}
 	}
 }

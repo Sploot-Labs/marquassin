@@ -1,22 +1,22 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "sky-team",
   "version": 1,
-  "nom": "Sky Team",
-  "symbole": "avion",
-  "ambiance": "nuit-etoilee",
-  "motsCles": ["coopératif","dés","pilote","copilote","scorpion masqué","atterrissage"],
-  "joueurs": {"min":2,"max":2},
-  "mode": "cooperatif",
-  "manches": null,
-  "nomManche": "Vol",
-  "gagnant": "plus-haut",
-  "champs": [
-    {"id":"reussite","type":"case","libelle":"Atterrissage réussi","points":1,"facultatif":true,"aide":"Toutes les conditions de victoire du livret sont remplies"}
+  "name": "Sky Team",
+  "symbol": "plane",
+  "theme": "starry-night",
+  "keywords": ["coopératif","dés","pilote","copilote","scorpion masqué","atterrissage"],
+  "players": {"min":2,"max":2},
+  "mode": "cooperative",
+  "rounds": null,
+  "roundName": "Vol",
+  "winner": "highest",
+  "fields": [
+    {"id":"reussite","type":"check","label":"Atterrissage réussi","points":1,"optional":true,"help":"Toutes les conditions de victoire du livret sont remplies"}
   ],
   "score": "reussite",
-  "source": {"titre":"Règles Sky Team, Le Scorpion Masqué, 2023","url":"https://www.scorpionmasque.com/sites/scorpionmasque.com/files/st_rules01_fr_08nov2023.pdf","consulteLe":"2026-12-25"},
-  "remarques": [
+  "source": {"title":"Règles Sky Team, Le Scorpion Masqué, 2023","url":"https://www.scorpionmasque.com/sites/scorpionmasque.com/files/st_rules01_fr_08nov2023.pdf","checkedOn":"2026-12-25"},
+  "notes": [
     "Le total est le nombre de vols réussis."
   ]
 }

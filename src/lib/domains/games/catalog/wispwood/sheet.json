@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "wispwood",
 	"version": 1,
-	"nom": "Wispwood",
-	"motsCles": [
+	"name": "Wispwood",
+	"keywords": [
 		"feux follets",
 		"chat",
 		"forêt",
@@ -16,96 +16,96 @@
 		"czech games edition",
 		"iello"
 	],
-	"symbole": "luciole",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "firefly",
+	"theme": "undergrowth",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 3,
-	"nomManche": "Manche",
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 3,
+	"roundName": "Manche",
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Grilles remplies",
-			"valeur": "grille",
-			"sens": "plus-haut"
+			"label": "Grilles remplies",
+			"value": "grille",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "citrouilles",
-			"libelle": "Citrouilles",
-			"aide": "Points de la carte Citrouille, pour toutes celles de votre forêt",
+			"label": "Citrouilles",
+			"help": "Points de la carte Citrouille, pour toutes celles de votre forêt",
 			"section": "Cartes Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "sorcieres",
-			"libelle": "Sorcières",
-			"aide": "Points de la carte Sorcière. Comptez-les toutes, même celles des manches passées",
+			"label": "Sorcières",
+			"help": "Points de la carte Sorcière. Comptez-les toutes, même celles des manches passées",
 			"section": "Cartes Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "orbes",
-			"libelle": "Orbes",
-			"aide": "Points de la carte Orbe. Les Arbres ne sont pas des feux follets",
+			"label": "Orbes",
+			"help": "Points de la carte Orbe. Les Arbres ne sont pas des feux follets",
 			"section": "Cartes Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "coeurs",
-			"libelle": "Cœurs",
-			"aide": "Points de la carte Cœur, pour tous ceux de votre forêt",
+			"label": "Cœurs",
+			"help": "Points de la carte Cœur, pour tous ceux de votre forêt",
 			"section": "Cartes Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "arbres",
-			"libelle": "Arbres",
-			"aide": "Points de la carte Arbre. Mettez 0 si vous jouez sans cette carte",
+			"label": "Arbres",
+			"help": "Points de la carte Arbre. Mettez 0 si vous jouez sans cette carte",
 			"section": "Cartes Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "grille",
-			"libelle": "Grille remplie",
-			"aide": "Toutes les cases occupées : 2, 4 puis 6 points selon la manche. Plusieurs personnes peuvent l'avoir",
+			"label": "Grille remplie",
+			"help": "Toutes les cases occupées : 2, 4 puis 6 points selon la manche. Plusieurs personnes peuvent l'avoir",
 			"section": "Bonus",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Non"
+					"value": 0,
+					"label": "Non"
 				},
 				{
-					"valeur": 1,
-					"libelle": "Oui"
+					"value": 1,
+					"label": "Oui"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-grille",
-			"libelle": "Bonus de grille",
-			"valeur": {
-				"produit": [
+			"label": "Bonus de grille",
+			"value": {
+				"product": [
 					"grille",
 					{
-						"parManche": [
+						"perRound": [
 							2,
 							4,
 							6
@@ -116,7 +116,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"citrouilles",
 			"sorcieres",
 			"orbes",
@@ -126,12 +126,12 @@
 		]
 	},
 	"source": {
-		"titre": "Wispwood, livret français, Czech Games Edition et Iello, 2026",
+		"title": "Wispwood, livret français, Czech Games Edition et Iello, 2026",
 		"url": "https://iello.fr/wp-content/uploads/2025/12/Wispwood_Rulebook_FR_Light.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 11, solo pages 12 et 13, variantes au dos. Les 25 cartes Objectif n'ont pas toutes été lues : les points se notent déjà comptés. Plafond de 250 par ligne choisi large."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 11, solo pages 12 et 13, variantes au dos. Les 25 cartes Objectif n'ont pas toutes été lues : les points se notent déjà comptés. Plafond de 250 par ligne choisi large."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité au total : la personne qui a rempli sa grille le plus souvent l'emporte. Si l'égalité persiste, la victoire est partagée.",
 		"Les feux follets restent dans la forêt et se comptent de nouveau à chaque manche.",
 		"Partie courte : le livret permet de s'arrêter après 2 manches.",

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "rising-sun",
 	"version": 1,
-	"nom": "Rising Sun",
-	"motsCles": [
+	"name": "Rising Sun",
+	"keywords": [
 		"japon",
 		"clans",
 		"kamis",
@@ -16,106 +16,106 @@
 		"edge",
 		"lang"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 3,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Honneur (1 : le plus élevé)",
-			"valeur": {
-				"siVide": [
+			"label": "Honneur (1 : le plus élevé)",
+			"value": {
+				"ifEmpty": [
 					"honneur",
 					9
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre total avant le décompte de l'hiver. Ajoutez 50 si votre marqueur est retourné",
+			"label": "Points sur la piste",
+			"help": "Votre total avant le décompte de l'hiver. Ajoutez 50 si votre marqueur est retourné",
 			"section": "Avant l'hiver",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "merite",
-			"libelle": "Cartes Mérite",
-			"aide": "Points de vos cartes Saison qui comptent en hiver, à la fin de la partie",
+			"label": "Cartes Mérite",
+			"help": "Points de vos cartes Saison qui comptent en hiver, à la fin de la partie",
 			"section": "Hiver",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "printemps",
-			"libelle": "Tuiles de printemps (I)",
-			"unite": "une tuile de printemps",
-			"aide": "1 point par tuile Province en guerre marquée I",
+			"label": "Tuiles de printemps (I)",
+			"unit": "une tuile de printemps",
+			"help": "1 point par tuile Province en guerre marquée I",
 			"section": "Hiver",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "ete",
-			"libelle": "Tuiles d'été (II)",
-			"unite": "une tuile d'été",
-			"aide": "2 points par tuile Province en guerre marquée II",
+			"label": "Tuiles d'été (II)",
+			"unit": "une tuile d'été",
+			"help": "2 points par tuile Province en guerre marquée II",
 			"section": "Hiver",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "automne",
-			"libelle": "Tuiles d'automne (III)",
-			"unite": "une tuile d'automne",
-			"aide": "3 points par tuile Province en guerre marquée III",
+			"label": "Tuiles d'automne (III)",
+			"unit": "une tuile d'automne",
+			"help": "3 points par tuile Province en guerre marquée III",
 			"section": "Hiver",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "provinces",
-			"libelle": "Provinces différentes",
-			"unite": "une province",
-			"aide": "Parmi toutes vos tuiles, une même province ne compte qu'une fois. 3 ou 4 : 10 points, 5 ou 6 : 20 points, 7 ou 8 : 30 points",
+			"label": "Provinces différentes",
+			"unit": "une province",
+			"help": "Parmi toutes vos tuiles, une même province ne compte qu'une fois. 3 ou 4 : 10 points, 5 ou 6 : 20 points, 7 ou 8 : 30 points",
 			"section": "Hiver",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "honneur",
-			"libelle": "Rang sur la piste d'Honneur",
-			"aide": "Seulement en cas d'égalité : 1 pour le clan le plus haut. Deux alliés à égalité mettent le même rang, le meilleur des deux",
+			"label": "Rang sur la piste d'Honneur",
+			"help": "Seulement en cas d'égalité : 1 pour le clan le plus haut. Deux alliés à égalité mettent le même rang, le meilleur des deux",
 			"section": "Égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 1,
 			"max": 5
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "bonus",
-			"libelle": "Bonus de provinces",
-			"valeur": {
-				"paliers": {
-					"valeur": "provinces",
-					"seuils": [
+			"label": "Bonus de provinces",
+			"value": {
+				"tiers": {
+					"value": "provinces",
+					"thresholds": [
 						[
 							0,
 							0
@@ -138,18 +138,18 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"merite",
 			"printemps",
 			{
-				"produit": [
+				"product": [
 					"ete",
 					2
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"automne",
 					3
 				]
@@ -158,12 +158,12 @@
 		]
 	},
 	"source": {
-		"titre": "Rising Sun, livret de règles en français, CMON",
+		"title": "Rising Sun, livret de règles en français, CMON",
 		"url": "https://cdn.1j1ju.com/medias/50/73/c1-rising-sun-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 25, rappel page 28, comparé au livret anglais de CMON : mêmes valeurs. Pas d'exemple de décompte complet. Le livret français pourrait être une traduction non officielle : termes à comparer à la boîte d'Edge. Les cartes Mérite n'ont pas été lues. Extensions non prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 25, rappel page 28, comparé au livret anglais de CMON : mêmes valeurs. Pas d'exemple de décompte complet. Le livret français pourrait être une traduction non officielle : termes à comparer à la boîte d'Edge. Les cartes Mérite n'ont pas été lues. Extensions non prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le clan le plus haut sur la piste d'Honneur l'emporte. Si les deux clans à égalité sont alliés, ils partagent la victoire.",
 		"Les points gagnés pendant les trois saisons (batailles, récoltes, temples) sont déjà sur la piste : ne les comptez pas une seconde fois."
 	]

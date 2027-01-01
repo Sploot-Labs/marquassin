@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 24, Eve marque 26 points ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 24, Eve marque 26 points ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"livres": 3,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux cases inexplorées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux cases inexplorées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"livres": 4,
@@ -63,18 +63,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : total négatif et restes arrondis vers le bas",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : total négatif et restes arrondis vers le bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"livres": 0,
@@ -109,12 +109,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -3,
 			"B": 4,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

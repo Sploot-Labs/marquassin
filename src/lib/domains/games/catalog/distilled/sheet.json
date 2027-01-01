@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "distilled",
 	"version": 1,
-	"nom": "Distilled",
-	"motsCles": [
+	"name": "Distilled",
+	"keywords": [
 		"matagot",
 		"paverson",
 		"distillerie",
@@ -12,114 +12,114 @@
 		"alambic",
 		"dave beck"
 	],
-	"symbole": "tonneau",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "barrel",
+	"theme": "parlour",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Argent restant après l'échange",
-			"valeur": "interne-reste",
-			"sens": "plus-haut"
+			"label": "Argent restant après l'échange",
+			"value": "interne-reste",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après la septième manche, récompenses comprises, avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après la septième manche, récompenses comprises, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "entrepot",
-			"libelle": "Points des spiritueux en entrepôt",
-			"aide": "Points imprimés sur les cartes, le fût et la recette de chaque spiritueux non vendu, 0 sinon",
+			"label": "Points des spiritueux en entrepôt",
+			"help": "Points imprimés sur les cartes, le fût et la recette de chaque spiritueux non vendu, 0 sinon",
 			"section": "Entrepôt",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "saveurs",
-			"libelle": "Cartes Saveur en entrepôt",
-			"unite": "une carte Saveur",
-			"aide": "1 point par carte Saveur, quelle que soit sa valeur",
+			"label": "Cartes Saveur en entrepôt",
+			"unit": "une carte Saveur",
+			"help": "1 point par carte Saveur, quelle que soit sa valeur",
 			"section": "Entrepôt",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "ameriques",
-			"libelle": "Bouteilles des Amériques",
-			"unite": "une bouteille",
-			"aide": "2, 3, 4, 5 ou 6 bouteilles : 2, 4, 7, 10 ou 15 points",
+			"label": "Bouteilles des Amériques",
+			"unit": "une bouteille",
+			"help": "2, 3, 4, 5 ou 6 bouteilles : 2, 4, 7, 10 ou 15 points",
 			"section": "Collection de bouteilles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "asie",
-			"libelle": "Bouteilles d'Asie et d'Océanie",
-			"unite": "une bouteille",
-			"aide": "Même barème. Une bouteille au symbole de votre région compte dans la région de votre personnage",
+			"label": "Bouteilles d'Asie et d'Océanie",
+			"unit": "une bouteille",
+			"help": "Même barème. Une bouteille au symbole de votre région compte dans la région de votre personnage",
 			"section": "Collection de bouteilles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "europe",
-			"libelle": "Bouteilles d'Europe",
-			"unite": "une bouteille",
-			"aide": "Même barème. 5 points de plus avec au moins une bouteille de chaque région",
+			"label": "Bouteilles d'Europe",
+			"unit": "une bouteille",
+			"help": "Même barème. 5 points de plus avec au moins une bouteille de chaque région",
 			"section": "Collection de bouteilles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "ameliorations",
-			"libelle": "Améliorations de distillerie",
-			"aide": "Total des points inscrits sur vos cartes, 0 sinon",
+			"label": "Améliorations de distillerie",
+			"help": "Total des points inscrits sur vos cartes, 0 sinon",
 			"section": "Distillerie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs de distillerie",
-			"aide": "Total de vos objectifs atteints. Un objectif ne s'atteint pas avec zéro",
+			"label": "Objectifs de distillerie",
+			"help": "Total de vos objectifs atteints. Un objectif ne s'atteint pas avec zéro",
 			"section": "Distillerie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent restant",
-			"aide": "Montant total : 1 point pour 5",
+			"label": "Argent restant",
+			"help": "Montant total : 1 point pour 5",
 			"section": "Distillerie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-entrepot",
-			"libelle": "Points de l'entrepôt",
-			"valeur": {
-				"somme": [
+			"label": "Points de l'entrepôt",
+			"value": {
+				"sum": [
 					"entrepot",
 					"saveurs"
 				]
@@ -127,13 +127,13 @@
 		},
 		{
 			"id": "points-bouteilles",
-			"libelle": "Points des bouteilles",
-			"valeur": {
-				"somme": [
+			"label": "Points des bouteilles",
+			"value": {
+				"sum": [
 					{
-						"paliers": {
-							"valeur": "ameriques",
-							"seuils": [
+						"tiers": {
+							"value": "ameriques",
+							"thresholds": [
 								[
 									0,
 									0
@@ -162,9 +162,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "asie",
-							"seuils": [
+						"tiers": {
+							"value": "asie",
+							"thresholds": [
 								[
 									0,
 									0
@@ -193,9 +193,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "europe",
-							"seuils": [
+						"tiers": {
+							"value": "europe",
+							"thresholds": [
 								[
 									0,
 									0
@@ -224,7 +224,7 @@
 						}
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
 									"min": [
@@ -237,16 +237,16 @@
 								1
 							]
 						},
-						"alors": 5,
-						"sinon": 0
+						"then": 5,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-argent",
-			"libelle": "Points de l'argent",
-			"valeur": {
+			"label": "Points de l'argent",
+			"value": {
 				"quotient": [
 					"argent",
 					5
@@ -255,12 +255,12 @@
 		},
 		{
 			"id": "interne-reste",
-			"libelle": "Argent restant après l'échange",
-			"valeur": {
+			"label": "Argent restant après l'échange",
+			"value": {
 				"difference": [
 					"argent",
 					{
-						"produit": [
+						"product": [
 							5,
 							"points-argent"
 						]
@@ -270,7 +270,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-entrepot",
 			"points-bouteilles",
@@ -280,12 +280,12 @@
 		]
 	},
 	"source": {
-		"titre": "Distilled Rulebook, Paverson Games, 2022, jeu de base (en anglais)",
+		"title": "Distilled Rulebook, Paverson Games, 2022, jeu de base (en anglais)",
 		"url": "https://www.rulespal.com/rulebooks/distilled.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par RulesPal, décompte page 16. Le livret français de Matagot n'a pas été trouvé : les termes sont traduits de l'anglais. Le mode solo et les extensions ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par RulesPal, décompte page 16. Le livret français de Matagot n'a pas été trouvé : les termes sont traduits de l'anglais. Le mode solo et les extensions ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Un spiritueux resté en entrepôt ne rapporte ni argent, ni bonus d'étiquette, ni bouteille, ni bonus de saveur de la vente. Son étiquette compte quand même pour les objectifs.",
 		"Les bouteilles sans région ne comptent pas dans la collection.",
 		"À égalité, la feuille compare l'argent qui reste après l'échange contre des points (13 d'argent donnent 2 points et laissent 3). Si l'égalité persiste, la victoire est partagée."

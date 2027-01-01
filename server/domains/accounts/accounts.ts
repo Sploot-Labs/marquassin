@@ -15,32 +15,40 @@ export function createAccounts(
 	me: (account: string) => object
 ) {
 	const privateRoutes: PrivateRoute[] = [
-		['GET', /^\/moi$/, (_, account) => ({ ...me(account), photos: photo.gamesFor(account) })],
+		['GET', /^\/me$/, (_, account) => ({ ...me(account), photos: photo.gamesFor(account) })],
 		[
 			'GET',
-			/^\/compte\/export$/,
+			/^\/account\/export$/,
 			(_, account) => ({
 				...me(account),
-				acces: emailAccess.stateOf(account),
-				liens: links.state(account),
-				documents: all<{ type: string; portee: string; contenu: string }>(
-					"SELECT * FROM documents WHERE portee = ?1 OR auteur = ?2 OR (type = 'partie' AND id IN (SELECT partie FROM vues WHERE compte = ?2 AND masquee = 0))",
-					`compte:${account}`,
+				access: emailAccess.stateOf(account),
+				links: links.state(account),
+				documents: all<{ type: string; scope: string; content: string }>(
+					"SELECT * FROM documents WHERE scope = ?1 OR author = ?2 OR (type = 'match' AND id IN (SELECT match_id FROM views WHERE account = ?2 AND hidden = 0))",
+					`account:${account}`,
 					account
-				).map((d) => ({ type: d.type, portee: d.portee, contenu: JSON.parse(d.contenu) as unknown }))
+				).map((d) => ({ type: d.type, scope: d.scope, content: JSON.parse(d.content) as unknown })),
+				/* As they were: the server could not read them when the names changed. */
+				unconverted: all<{ type: string; scope: string; content: string }>(
+					'SELECT type, scope, content FROM unconverted WHERE scope = ? OR author = ?',
+					`account:${account}`,
+					account
+				).map((d) => ({ ...d }))
 			})
 		],
 		[
 			'DELETE',
-			/^\/compte$/,
+			/^\/account$/,
 			(_, account) =>
 				transaction(() => {
 					groups.leaveAll(account);
 					links.bequeath(account);
-					run('DELETE FROM documents WHERE portee = ?', `compte:${account}`);
-					run('DELETE FROM retraits WHERE portee = ?', `compte:${account}`);
-					run("UPDATE documents SET auteur = '' WHERE auteur = ?", account);
-					run('DELETE FROM comptes WHERE id = ?', account);
+					for (const table of ['documents', 'unconverted']) {
+						run(`DELETE FROM ${table} WHERE scope = ?`, `account:${account}`);
+						run(`UPDATE ${table} SET author = '' WHERE author = ?`, account);
+					}
+					run('DELETE FROM withdrawals WHERE scope = ?', `account:${account}`);
+					run('DELETE FROM accounts WHERE id = ?', account);
 					return { session: null, body: { ok: true } };
 				})
 		]

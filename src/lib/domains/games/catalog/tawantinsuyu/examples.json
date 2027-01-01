@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, une à trois tapisseries, le Bâtiment Z06 double les cartes Dieu",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, une à trois tapisseries, le Bâtiment Z06 double les cartes Dieu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 85,
@@ -44,19 +44,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 126,
 			"C": 110
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, les ressources tranchent, or compris",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, les ressources tranchent, or compris",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -84,18 +84,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 136,
 			"B": 136
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : quatre tapisseries, et une personne sans tapisserie",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre tapisseries, et une personne sans tapisserie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -124,11 +124,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 126,
 			"B": 120
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

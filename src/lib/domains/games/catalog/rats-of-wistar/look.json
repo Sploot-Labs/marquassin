@@ -1,49 +1,49 @@
 {
-	"titre": "Qui guidera la colonie ?",
-	"champs": {
+	"title": "Qui guidera la colonie ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"capacites": {
-			"icone": "cube",
-			"teinte": "rouge"
+			"icon": "cube",
+			"tint": "red"
 		},
 		"lits": {
-			"icone": "lune",
-			"teinte": "bleu"
+			"icon": "moon",
+			"tint": "blue"
 		},
 		"pieces": {
-			"icone": "pelle",
-			"teinte": "brun"
+			"icon": "shovel",
+			"tint": "brown"
 		},
 		"souris": {
-			"icone": "patte",
-			"teinte": "rose"
+			"icon": "paw",
+			"tint": "pink"
 		},
 		"inventions": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"effets": {
-			"icone": "drapeaufin",
-			"teinte": "orange"
+			"icon": "finish-flag",
+			"tint": "orange"
 		},
 		"electricite": {
-			"icone": "eclair",
-			"teinte": "jaune"
+			"icon": "bolt",
+			"tint": "yellow"
 		},
 		"restes": {
-			"icone": "tonneau",
-			"teinte": "gris"
+			"icon": "barrel",
+			"tint": "gray"
 		},
 		"jokers": {
-			"icone": "hexagone",
-			"teinte": "turquoise"
+			"icon": "hexagon",
+			"tint": "turquoise"
 		},
 		"ordre": {
-			"icone": "drapeau",
-			"teinte": "vert"
+			"icon": "flag",
+			"tint": "green"
 		}
 	}
 }

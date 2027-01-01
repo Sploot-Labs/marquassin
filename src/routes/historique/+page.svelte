@@ -16,21 +16,21 @@
 	let limit = $state(30);
 
 	const load = async () => {
-		matches = (await listMatches()).sort((a, b) => b.creeLe - a.creeLe);
+		matches = (await listMatches()).sort((a, b) => b.createdAt - a.createdAt);
 	};
 	onMount(() => {
 		load().catch(console.error);
-		return onDocumentChange((t) => t === 'partie' && void load());
+		return onDocumentChange((t) => t === 'match' && void load());
 	});
-	const games = $derived([...new Map((matches ?? []).map((p) => [p.feuille.id, p.feuille.nom]))]);
+	const games = $derived([...new Map((matches ?? []).map((p) => [p.sheet.id, p.sheet.name]))]);
 	const players = $derived([
-		...new Map((matches ?? []).flatMap((p) => p.participants.flatMap((x) => x.joueurs.map((j) => [j.id, j.nom] as const))))
+		...new Map((matches ?? []).flatMap((p) => p.participants.flatMap((x) => x.players.map((j) => [j.id, j.name] as const))))
 	]);
 	const visible = $derived(
 		(matches ?? []).filter(
 			(p) =>
-				(!game || p.feuille.id === game) &&
-				(!player || p.participants.some((x) => x.joueurs.some((j) => j.id === player)))
+				(!game || p.sheet.id === game) &&
+				(!player || p.participants.some((x) => x.players.some((j) => j.id === player)))
 		)
 	);
 	import Emblem from '#lib/domains/games/components/Emblem.svelte';
@@ -62,11 +62,11 @@
 			{#each visible.slice(0, limit) as p (p.id)}
 				<li>
 					<a class="paper" href={resolve(`/partie?id=${p.id}`)}>
-						<span class="thumbnail" data-mood={themeOf(p.feuille)} data-game={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
-						<strong>{p.feuille.nom}</strong>
-						<span>{p.statut === 'terminee' ? resultSentence(p) : 'En cours, à reprendre.'}</span>
+						<span class="thumbnail" data-mood={themeOf(p.sheet)} data-game={p.sheet.id}><Emblem game={p.sheet.id} symbol={p.sheet.symbol} /></span>
+						<strong>{p.sheet.name}</strong>
+						<span>{p.status === 'finished' ? resultSentence(p) : 'En cours, à reprendre.'}</span>
 						<span class="quiet">
-							{formatDate(p.creeLe)}, {joinNames(p.participants.map((x) => x.nom))}{#if app.account}. {shareName(p.partage)}{/if}
+							{formatDate(p.createdAt)}, {joinNames(p.participants.map((x) => x.name))}{#if app.account}. {shareName(p.share)}{/if}
 						</span>
 					</a>
 				</li>

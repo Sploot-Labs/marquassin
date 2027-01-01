@@ -1,81 +1,81 @@
 {
-	"titre": "Qui a gagné la faveur du peuple ?",
-	"champs": {
+	"title": "Qui a gagné la faveur du peuple ?",
+	"fields": {
 		"ateliers": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"comptoirs": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"maisons": {
-			"icone": "immeuble",
-			"teinte": "jaune"
+			"icon": "building",
+			"tint": "yellow"
 		},
 		"niveau-1": {
-			"icone": "de1",
-			"teinte": "gris"
+			"icon": "die1",
+			"tint": "gray"
 		},
 		"niveau-2": {
-			"icone": "de2",
-			"teinte": "gris"
+			"icon": "die2",
+			"tint": "gray"
 		},
 		"niveau-3": {
-			"icone": "de3",
-			"teinte": "gris"
+			"icon": "die3",
+			"tint": "gray"
 		},
 		"rubans-gris": {
-			"icone": "livreouvert",
-			"teinte": "gris"
+			"icon": "open-book",
+			"tint": "gray"
 		},
 		"rubans-noirs": {
-			"icone": "livreouvert",
-			"teinte": "noir"
+			"icon": "open-book",
+			"tint": "black"
 		},
 		"rubans-jaunes": {
-			"icone": "livreouvert",
-			"teinte": "jaune"
+			"icon": "open-book",
+			"tint": "yellow"
 		},
 		"rubans-bleus": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		},
 		"manuscrits": {
-			"icone": "plume",
-			"teinte": "violet"
+			"icon": "feather",
+			"tint": "purple"
 		},
 		"maitre": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"clerge": {
-			"icone": "temple",
-			"teinte": "violet"
+			"icon": "temple",
+			"tint": "purple"
 		},
 		"dettes": {
-			"icone": "parchemin",
-			"teinte": "noir"
+			"icon": "scroll",
+			"tint": "black"
 		},
 		"actes-acquis": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"actes-approuves": {
-			"icone": "coche",
-			"teinte": "rouge"
+			"icon": "tick",
+			"tint": "red"
 		},
 		"pauvrete": {
-			"icone": "bas",
-			"teinte": "brun"
+			"icon": "down",
+			"tint": "brown"
 		},
 		"prosperite": {
-			"icone": "haut",
-			"teinte": "vert"
+			"icon": "up",
+			"tint": "green"
 		},
 		"reste": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

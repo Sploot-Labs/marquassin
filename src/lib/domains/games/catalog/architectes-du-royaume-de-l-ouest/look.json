@@ -1,33 +1,33 @@
 {
-	"titre": "Qui a bâti pour le roi ?",
-	"champs": {
+	"title": "Qui a bâti pour le roi ?",
+	"fields": {
 		"batiments": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"cathedrale": {
-			"icone": "temple",
-			"teinte": "orange"
+			"icon": "temple",
+			"tint": "orange"
 		},
 		"vertu": {
-			"icone": "drapeau",
-			"teinte": "violet"
+			"icon": "flag",
+			"tint": "purple"
 		},
 		"dettes": {
-			"icone": "parchemin",
-			"teinte": "noir"
+			"icon": "scroll",
+			"tint": "black"
 		},
 		"or-marbre": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "brun"
+			"icon": "coin",
+			"tint": "brown"
 		},
 		"prison": {
-			"icone": "tour",
-			"teinte": "gris"
+			"icon": "tower",
+			"tint": "gray"
 		}
 	}
 }

@@ -1,33 +1,33 @@
 {
-	"titre": "Quel domaine fait vivre la forêt ?",
-	"champs": {
+	"title": "Quel domaine fait vivre la forêt ?",
+	"fields": {
 		"verre": {
-			"icone": "vase",
-			"teinte": "vert"
+			"icon": "vase",
+			"tint": "green"
 		},
 		"four": {
-			"icone": "feu",
-			"teinte": "violet"
+			"icon": "fire",
+			"tint": "purple"
 		},
 		"parcelles": {
-			"icone": "grille",
-			"teinte": "vert"
+			"icon": "grid",
+			"tint": "green"
 		},
 		"animaux": {
-			"icone": "boeuf",
-			"teinte": "brun"
+			"icon": "ox",
+			"tint": "brown"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "gris"
+			"icon": "house",
+			"tint": "gray"
 		},
 		"effets": {
-			"icone": "luciole",
-			"teinte": "jaune"
+			"icon": "firefly",
+			"tint": "yellow"
 		},
 		"ordre": {
-			"icone": "drapeaufin",
-			"teinte": "bleu"
+			"icon": "finish-flag",
+			"tint": "blue"
 		}
 	}
 }

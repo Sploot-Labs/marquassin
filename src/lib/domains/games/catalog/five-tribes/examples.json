@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : quatre joueurs, deux à égalité de Vizirs",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre joueurs, deux à égalité de Vizirs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 23,
@@ -55,20 +55,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 172,
 			"B": 148,
 			"C": 154,
 			"D": 109
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : les trois Djinns qui changent le décompte",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : les trois Djinns qui changent le décompte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 10,
@@ -97,18 +97,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 31,
@@ -146,20 +146,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 42,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois joueurs, le dernier sans Vizir",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois joueurs, le dernier sans Vizir",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 0,
@@ -197,19 +197,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 26,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre joueurs, quatre nombres de Vizirs",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre joueurs, quatre nombres de Vizirs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"or": 0,
@@ -259,13 +259,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 36,
 			"C": 24,
 			"D": 1
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle ville fait la fierté de la vallée ?",
-	"champs": {
+	"title": "Quelle ville fait la fierté de la vallée ?",
+	"fields": {
 		"base": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"jetons": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"prosperite": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"voyage": {
-			"icone": "boussole",
-			"teinte": "bleu"
+			"icon": "compass",
+			"tint": "blue"
 		},
 		"evenements": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"nb-evenements": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"ressources": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		}
 	}
 }

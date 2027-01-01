@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 10 (62 points), adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 10 (62 points), adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"montagnes": 1,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : dix types avec un ronin, contre huit types et un ninja qui copie le ronin",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : dix types avec un ronin, contre huit types et un ninja qui copie le ronin",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"montagnes": 0,
@@ -81,18 +81,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 94,
 			"B": 47
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux couleurs, le blanc de la montagne compris",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux couleurs, le blanc de la montagne compris",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"montagnes": 1,
@@ -126,11 +126,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

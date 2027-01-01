@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle tribu a su garder l'équilibre ?",
-	"champs": {
+	"title": "Quelle tribu a su garder l'équilibre ?",
+	"fields": {
 		"haut-a": {
-			"icone": "plume",
-			"teinte": "orange"
+			"icon": "feather",
+			"tint": "orange"
 		},
 		"haut-b": {
-			"icone": "plume",
-			"teinte": "jaune"
+			"icon": "feather",
+			"tint": "yellow"
 		},
 		"bas-a": {
-			"icone": "feu",
-			"teinte": "rouge"
+			"icon": "fire",
+			"tint": "red"
 		},
 		"bas-b": {
-			"icone": "feu",
-			"teinte": "violet"
+			"icon": "fire",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "retour",
-			"teinte": "vert"
+			"icon": "back",
+			"tint": "green"
 		},
 		"ordre": {
-			"icone": "pion",
-			"teinte": "blanc"
+			"icon": "pawn",
+			"tint": "white"
 		}
 	}
 }

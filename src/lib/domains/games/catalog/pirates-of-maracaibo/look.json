@@ -1,65 +1,65 @@
 {
-	"titre": "Quel pirate amasse le plus beau butin ?",
-	"champs": {
+	"title": "Quel pirate amasse le plus beau butin ?",
+	"fields": {
 		"piste": {
-			"icone": "trophee",
-			"teinte": "rouge"
+			"icon": "trophy",
+			"tint": "red"
 		},
 		"rivieres": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"doublons": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"parchemins": {
-			"icone": "parchemin",
-			"teinte": "gris"
+			"icon": "scroll",
+			"tint": "gray"
 		},
 		"residences": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"or": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		},
 		"ile-or": {
-			"icone": "ile",
-			"teinte": "jaune"
+			"icon": "island",
+			"tint": "yellow"
 		},
 		"emeraudes": {
-			"icone": "losange",
-			"teinte": "vert"
+			"icon": "diamond",
+			"tint": "green"
 		},
 		"ile-emeraudes": {
-			"icone": "ile",
-			"teinte": "vert"
+			"icon": "island",
+			"tint": "green"
 		},
 		"perles": {
-			"icone": "perle",
-			"teinte": "blanc"
+			"icon": "pearl",
+			"tint": "white"
 		},
 		"ile-perles": {
-			"icone": "ile",
-			"teinte": "blanc"
+			"icon": "island",
+			"tint": "white"
 		},
 		"enterres": {
-			"icone": "pelle",
-			"teinte": "orange"
+			"icon": "shovel",
+			"tint": "orange"
 		},
 		"quetes": {
-			"icone": "enveloppe",
-			"teinte": "rouge"
+			"icon": "envelope",
+			"tint": "red"
 		},
 		"six-quetes": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		}
 	}
 }

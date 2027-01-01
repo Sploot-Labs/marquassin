@@ -1,37 +1,37 @@
 {
-	"titre": "Qui gagne la faveur de l'empereur ?",
-	"champs": {
+	"title": "Qui gagne la faveur de l'empereur ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"ouvriers": {
-			"icone": "pelle",
-			"teinte": "orange"
+			"icon": "shovel",
+			"tint": "orange"
 		},
 		"legionnaires": {
-			"icone": "bouclier",
-			"teinte": "rouge"
+			"icon": "shield",
+			"tint": "red"
 		},
 		"sets-3": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"sets-4": {
-			"icone": "immeuble",
-			"teinte": "brun"
+			"icon": "building",
+			"tint": "brown"
 		},
 		"bonus": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"senat": {
-			"icone": "colonne",
-			"teinte": "violet"
+			"icon": "column",
+			"tint": "purple"
 		}
 	}
 }

@@ -1,34 +1,34 @@
 {
-	"titre": "Qui a l'oreille du roi ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Qui a l'oreille du roi ?",
+	"columns": 2,
+	"fields": {
 		"stark": {
-			"icone": "drapeau",
-			"teinte": "gris"
+			"icon": "flag",
+			"tint": "gray"
 		},
 		"greyjoy": {
-			"icone": "tentacule",
-			"teinte": "noir"
+			"icon": "tentacle",
+			"tint": "black"
 		},
 		"lannister": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"targaryen": {
-			"icone": "feu",
-			"teinte": "orange"
+			"icon": "fire",
+			"tint": "orange"
 		},
 		"baratheon": {
-			"icone": "epee",
-			"teinte": "jaune"
+			"icon": "sword",
+			"tint": "yellow"
 		},
 		"tyrell": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"tully": {
-			"icone": "poisson",
-			"teinte": "bleu"
+			"icon": "fish",
+			"tint": "blue"
 		}
 	},
 	"video": "kwTQSUqbBLU"

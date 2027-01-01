@@ -1,25 +1,25 @@
 {
-	"titre": "Quelle corporation conquiert Mars ?",
-	"champs": {
+	"title": "Quelle corporation conquiert Mars ?",
+	"fields": {
 		"missions": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"glace": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"sylvanite": {
-			"icone": "losange",
-			"teinte": "violet"
+			"icon": "diamond",
+			"tint": "purple"
 		},
 		"celerium": {
-			"icone": "pepite",
-			"teinte": "orange"
+			"icon": "nugget",
+			"tint": "orange"
 		},
 		"decouvertes": {
-			"icone": "loupe",
-			"teinte": "rouge"
+			"icon": "magnifier",
+			"tint": "red"
 		}
 	}
 }

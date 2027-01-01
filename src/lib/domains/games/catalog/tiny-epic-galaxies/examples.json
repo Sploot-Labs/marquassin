@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie à trois, mission manquée pour une personne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois, mission manquée pour une personne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"planetes": 16,
@@ -25,19 +25,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 21,
 			"B": 25,
 			"C": 19
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par le nombre de planètes, avant le niveau",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par le nombre de planètes, avant le niveau",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"planetes": 13,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 23,
 			"B": 23
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même nombre de planètes, le niveau d'empire départage avant les ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même nombre de planètes, le niveau d'empire départage avant les ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"planetes": 14,
@@ -88,18 +88,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : les ressources départagent, puis victoire partagée entre deux personnes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les ressources départagent, puis victoire partagée entre deux personnes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"planetes": 16,
@@ -128,12 +128,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 23,
 			"B": 23,
 			"C": 23
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]

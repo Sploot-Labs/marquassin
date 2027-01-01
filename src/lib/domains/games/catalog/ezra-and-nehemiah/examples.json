@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : une partie à trois, 1 point pour 5 argent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : une partie à trois, 1 point pour 5 argent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 42,
@@ -55,19 +55,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 83,
 			"B": 68,
 			"C": 55
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : parchemin à 1 point pour 3 argent, puis égalité départagée à l'autel",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : parchemin à 1 point pour 3 argent, puis égalité départagée à l'autel",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -121,19 +121,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 58,
 			"B": 58,
 			"C": 23
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : marqueur sous zéro, et 100 points dépassés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : marqueur sous zéro, et 100 points dépassés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": -4,
@@ -169,11 +169,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -4,
 			"B": 218
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

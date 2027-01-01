@@ -1,45 +1,45 @@
 {
-	"titre": "Qui sera la nouvelle Septima ?",
-	"champs": {
+	"title": "Qui sera la nouvelle Septima ?",
+	"fields": {
 		"fideles": {
-			"icone": "pion",
-			"teinte": "violet"
+			"icon": "pawn",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "lune",
-			"teinte": "jaune"
+			"icon": "moon",
+			"tint": "yellow"
 		},
 		"objectifs": {
-			"icone": "livreouvert",
-			"teinte": "brun"
+			"icon": "open-book",
+			"tint": "brown"
 		},
 		"aveugle": {
-			"icone": "masque",
-			"teinte": "rouge"
+			"icon": "mask",
+			"tint": "red"
 		},
 		"paralyse": {
-			"icone": "main",
-			"teinte": "bleu"
+			"icon": "hand",
+			"tint": "blue"
 		},
 		"infecte": {
-			"icone": "coeur",
-			"teinte": "vert"
+			"icon": "heart",
+			"tint": "green"
 		},
 		"porte-bonheur": {
-			"icone": "pot",
-			"teinte": "orange"
+			"icon": "pot",
+			"tint": "orange"
 		},
 		"potions": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"ressources": {
-			"icone": "feuille",
-			"teinte": "rose"
+			"icon": "leaf",
+			"tint": "pink"
 		},
 		"sorcieres": {
-			"icone": "etoile",
-			"teinte": "gris"
+			"icon": "star",
+			"tint": "gray"
 		}
 	}
 }

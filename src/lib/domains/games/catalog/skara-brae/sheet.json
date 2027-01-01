@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "skara-brae",
 	"version": 1,
-	"nom": "Skara Brae",
-	"motsCles": [
+	"name": "Skara Brae",
+	"keywords": [
 		"skara",
 		"brae",
 		"néolithique",
@@ -17,240 +17,240 @@
 		"renegade",
 		"shem phillips"
 	],
-	"symbole": "maison",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "house",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Marqueur le plus haut dans la pile",
-			"valeur": {
-				"siVide": [
+			"label": "Marqueur le plus haut dans la pile",
+			"value": {
+				"ifEmpty": [
 					"ordre",
 					9
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "rivage",
-			"libelle": "Rivage",
-			"unite": "un colon",
-			"aide": "Nombre de cartes Colon dans cette colonne",
+			"label": "Rivage",
+			"unit": "un colon",
+			"help": "Nombre de cartes Colon dans cette colonne",
 			"section": "Colons par environnement",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "collines",
-			"libelle": "Collines",
-			"unite": "un colon",
-			"aide": "Nombre de cartes Colon dans cette colonne",
+			"label": "Collines",
+			"unit": "un colon",
+			"help": "Nombre de cartes Colon dans cette colonne",
 			"section": "Colons par environnement",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "fourres",
-			"libelle": "Fourrés",
-			"unite": "un colon",
-			"aide": "Nombre de cartes Colon dans cette colonne",
+			"label": "Fourrés",
+			"unit": "un colon",
+			"help": "Nombre de cartes Colon dans cette colonne",
 			"section": "Colons par environnement",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "champs",
-			"libelle": "Champs",
-			"unite": "un colon",
-			"aide": "Nombre de cartes Colon dans cette colonne",
+			"label": "Champs",
+			"unit": "un colon",
+			"help": "Nombre de cartes Colon dans cette colonne",
 			"section": "Colons par environnement",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "amenagement",
-			"libelle": "Piste d'aménagement",
-			"aide": "Case de votre marqueur. Le premier nombre est gagné par colon, le second par série de 4 environnements différents",
+			"label": "Piste d'aménagement",
+			"help": "Case de votre marqueur. Le premier nombre est gagné par colon, le second par série de 4 environnements différents",
 			"section": "Pistes",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "1re case : 1 et 0"
+					"value": 0,
+					"label": "1re case : 1 et 0"
 				},
 				{
-					"valeur": 1,
-					"libelle": "2e case : 1 et 2"
+					"value": 1,
+					"label": "2e case : 1 et 2"
 				},
 				{
-					"valeur": 2,
-					"libelle": "3e case : 1 et 4"
+					"value": 2,
+					"label": "3e case : 1 et 4"
 				},
 				{
-					"valeur": 3,
-					"libelle": "4e case : 1 et 6"
+					"value": 3,
+					"label": "4e case : 1 et 6"
 				},
 				{
-					"valeur": 4,
-					"libelle": "5e case : 2 et 2"
+					"value": 4,
+					"label": "5e case : 2 et 2"
 				},
 				{
-					"valeur": 5,
-					"libelle": "6e case : 2 et 4"
+					"value": 5,
+					"label": "6e case : 2 et 4"
 				},
 				{
-					"valeur": 6,
-					"libelle": "7e case : 2 et 6"
+					"value": 6,
+					"label": "7e case : 2 et 6"
 				}
 			]
 		},
 		{
 			"id": "commerce",
-			"libelle": "Piste de commerce",
-			"aide": "Points inscrits sous votre marqueur",
+			"label": "Piste de commerce",
+			"help": "Points inscrits sous votre marqueur",
 			"section": "Pistes",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0 point"
+					"value": 0,
+					"label": "0 point"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1 point"
+					"value": 1,
+					"label": "1 point"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3 points"
+					"value": 3,
+					"label": "3 points"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5 points"
+					"value": 5,
+					"label": "5 points"
 				},
 				{
-					"valeur": 8,
-					"libelle": "8 points"
+					"value": 8,
+					"label": "8 points"
 				},
 				{
-					"valeur": 11,
-					"libelle": "11 points"
+					"value": 11,
+					"label": "11 points"
 				},
 				{
-					"valeur": 15,
-					"libelle": "15 points"
+					"value": 15,
+					"label": "15 points"
 				},
 				{
-					"valeur": 20,
-					"libelle": "20 points"
+					"value": 20,
+					"label": "20 points"
 				}
 			]
 		},
 		{
 			"id": "tuiles",
-			"libelle": "Tuiles Action retournées",
-			"unite": "une tuile",
-			"aide": "2 points chacune, tuile spéciale comprise",
+			"label": "Tuiles Action retournées",
+			"unit": "une tuile",
+			"help": "2 points chacune, tuile spéciale comprise",
 			"section": "Village",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "cartes",
-			"libelle": "Toits, ustensiles et boules de pierre",
-			"aide": "Total des points imprimés sur ces cartes (1 ou 2 chacune). Ajoutez les cartes Fusaïole, 1 point chacune",
+			"label": "Toits, ustensiles et boules de pierre",
+			"help": "Total des points imprimés sur ces cartes (1 ou 2 chacune). Ajoutez les cartes Fusaïole, 1 point chacune",
 			"section": "Village",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "nourriture",
-			"libelle": "Nourriture",
-			"unite": "une nourriture",
-			"aide": "1 point chacune",
+			"label": "Nourriture",
+			"unit": "une nourriture",
+			"help": "1 point chacune",
 			"section": "Réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "couteaux",
-			"libelle": "Couteaux de Skaill",
-			"unite": "un couteau",
-			"aide": "1 point chacun",
+			"label": "Couteaux de Skaill",
+			"unit": "un couteau",
+			"help": "1 point chacun",
 			"section": "Réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "detritus",
-			"libelle": "Détritus",
-			"unite": "un détritus",
-			"aide": "1 point perdu chacun",
+			"label": "Détritus",
+			"unit": "un détritus",
+			"help": "1 point perdu chacun",
 			"section": "Réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "curseur",
-			"libelle": "Malus du curseur",
-			"unite": "un point perdu",
-			"aide": "Nombre visible dans le trou du bas de votre curseur, saisi sans le signe moins. 0 si rien",
+			"label": "Malus du curseur",
+			"unit": "un point perdu",
+			"help": "Nombre visible dans le trou du bas de votre curseur, saisi sans le signe moins. 0 si rien",
 			"section": "Réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans la pile d'ordre du tour",
-			"aide": "Seulement en cas d'égalité : le marqueur le plus haut l'emporte. À deux, ignorez le marqueur neutre",
+			"label": "Place dans la pile d'ordre du tour",
+			"help": "Seulement en cas d'égalité : le marqueur le plus haut l'emporte. À deux, ignorez le marqueur neutre",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "Tout en haut"
+					"value": 1,
+					"label": "Tout en haut"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-colons",
-			"libelle": "Points des colons",
-			"valeur": {
-				"produit": [
+			"label": "Points des colons",
+			"value": {
+				"product": [
 					{
-						"somme": [
+						"sum": [
 							"rivage",
 							"collines",
 							"fourres",
@@ -259,7 +259,7 @@
 					},
 					{
 						"table": {
-							"valeur": "amenagement",
+							"value": "amenagement",
 							"points": [
 								1,
 								1,
@@ -276,9 +276,9 @@
 		},
 		{
 			"id": "points-series",
-			"libelle": "Points des séries",
-			"valeur": {
-				"produit": [
+			"label": "Points des séries",
+			"value": {
+				"product": [
 					{
 						"min": [
 							"rivage",
@@ -289,7 +289,7 @@
 					},
 					{
 						"table": {
-							"valeur": "amenagement",
+							"value": "amenagement",
 							"points": [
 								0,
 								2,
@@ -306,12 +306,12 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-colons",
 			"points-series",
 			"commerce",
 			{
-				"produit": [
+				"product": [
 					"tuiles",
 					2
 				]
@@ -320,20 +320,20 @@
 			"nourriture",
 			"couteaux",
 			{
-				"oppose": "detritus"
+				"negate": "detritus"
 			},
 			{
-				"oppose": "curseur"
+				"negate": "curseur"
 			}
 		]
 	},
 	"source": {
-		"titre": "Skara Brae, Rulebook, Garphill Games, 2024, livret anglais de 24 pages",
+		"title": "Skara Brae, Rulebook, Garphill Games, 2024, livret anglais de 24 pages",
 		"url": "https://nastol.io/storage/games/files/skara_brae/927766/SkaraBraeRulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 17, exemple page 18. Copie du livret de l'éditeur hébergée par un autre site. Valeurs des deux pistes et du curseur lues sur les images. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums des cartes et des ressources sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 17, exemple page 18. Copie du livret de l'éditeur hébergée par un autre site. Valeurs des deux pistes et du curseur lues sur les images. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums des cartes et des ressources sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne dont le marqueur de tour est le plus haut dans la pile l'emporte.",
 		"Une série réunit un colon de chacun des 4 environnements, soit une rangée complète.",
 		"Le mode solo n'est pas couvert : il retire 5 points par carte Objectif et 2 par carte Tâche restée face visible, et vise au moins 45 points."

@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle volière chante le plus fort ?",
-	"champs": {
+	"title": "Quelle volière chante le plus fort ?",
+	"fields": {
 		"oiseaux": {
-			"icone": "plume",
-			"teinte": "bleu"
+			"icon": "feather",
+			"tint": "blue"
 		},
 		"bonus": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"objectifs": {
-			"icone": "drapeaufin",
-			"teinte": "vert"
+			"icon": "finish-flag",
+			"tint": "green"
 		},
 		"oeufs": {
-			"icone": "rond",
-			"teinte": "jaune"
+			"icon": "circle",
+			"tint": "yellow"
 		},
 		"nourriture": {
-			"icone": "epi",
-			"teinte": "orange"
+			"icon": "grain",
+			"tint": "orange"
 		},
 		"glissees": {
-			"icone": "as",
-			"teinte": "turquoise"
+			"icon": "ace",
+			"tint": "turquoise"
 		},
 		"inutilisee": {
-			"icone": "ble",
-			"teinte": "gris"
+			"icon": "wheat",
+			"tint": "gray"
 		}
 	}
 }

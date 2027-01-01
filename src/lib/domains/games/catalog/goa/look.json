@@ -1,73 +1,73 @@
 {
-	"titre": "Quel marchand règne sur les épices ?",
-	"champs": {
+	"title": "Quel marchand règne sur les épices ?",
+	"fields": {
 		"navires": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"recolte": {
-			"icone": "epice",
-			"teinte": "vert"
+			"icon": "spice",
+			"tint": "green"
 		},
 		"taxes": {
-			"icone": "parchemin",
-			"teinte": "jaune"
+			"icon": "scroll",
+			"tint": "yellow"
 		},
 		"expedition": {
-			"icone": "boussole",
-			"teinte": "violet"
+			"icon": "compass",
+			"tint": "purple"
 		},
 		"fondation": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"colonies": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"elephant": {
-			"icone": "patte",
-			"teinte": "gris"
+			"icon": "paw",
+			"tint": "gray"
 		},
 		"tigre": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"poisson": {
-			"icone": "poisson",
-			"teinte": "bleu"
+			"icon": "fish",
+			"tint": "blue"
 		},
 		"palmier": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"coquillage": {
-			"icone": "spirale",
-			"teinte": "rose"
+			"icon": "spiral",
+			"tint": "pink"
 		},
 		"statue": {
-			"icone": "colonne",
-			"teinte": "brun"
+			"icon": "column",
+			"tint": "brown"
 		},
 		"ducats": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"plantations": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"contremaitre": {
-			"icone": "pion",
-			"teinte": "orange"
+			"icon": "pawn",
+			"tint": "orange"
 		},
 		"devoirs": {
-			"icone": "coche",
-			"teinte": "violet"
+			"icon": "tick",
+			"tint": "purple"
 		},
 		"missions": {
-			"icone": "croix",
-			"teinte": "violet"
+			"icon": "cross",
+			"tint": "purple"
 		}
 	}
 }

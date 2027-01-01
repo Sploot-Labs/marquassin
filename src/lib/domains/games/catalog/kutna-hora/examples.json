@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 17 : scierie de Bleu et un étage de la mine (Bleu, Violette, Verte, Orange). Reste à 0, totaux déduits",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 17 : scierie de Bleu et un étage de la mine (Bleu, Violette, Verte, Orange). Reste à 0, totaux déduits",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -56,20 +56,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 9,
 			"B": 3,
 			"C": 1,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : revenus de 48 (4 points selon le livret), réputation au maximum, négative et neutre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : revenus de 48 (4 points selon le livret), réputation au maximum, négative et neutre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 42,
@@ -110,19 +110,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 106,
 			"B": 91,
 			"C": 88
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, les pièces tranchent, score de piste négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, les pièces tranchent, score de piste négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": -2,
@@ -150,11 +150,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

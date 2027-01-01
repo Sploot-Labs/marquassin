@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "collectes des manches 2 à 4 du livret, manche 1 non donnée",
-		"manches": 4,
-		"saisies": {
+		"name": "collectes des manches 2 à 4 du livret, manche 1 non donnée",
+		"rounds": 4,
+		"entries": {
 			"Timothée": {
 				"1": {
 					"fiefs": 25
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Timothée": 123,
 			"Ludovic": 4
 		},
-		"gagnants": [
+		"winners": [
 			"Timothée"
 		]
 	},
 	{
-		"nom": "exemple inventé : les parchemins renversent la partie",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : les parchemins renversent la partie",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"fiefs": 4
@@ -93,19 +93,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 142,
 			"C": 84
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"fiefs": 2
@@ -143,11 +143,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

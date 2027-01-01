@@ -1,29 +1,29 @@
 {
-	"titre": "Quel empire prospère le mieux ?",
-	"champs": {
+	"title": "Quel empire prospère le mieux ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"communs": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"faction": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"japonais": {
-			"icone": "temple",
-			"teinte": "rose"
+			"icon": "temple",
+			"tint": "pink"
 		},
 		"reserve": {
-			"icone": "ble",
-			"teinte": "vert"
+			"icon": "wheat",
+			"tint": "green"
 		},
 		"main": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		}
 	}
 }

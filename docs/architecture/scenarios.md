@@ -38,21 +38,21 @@ sequenceDiagram
   participant A as Serveur
   participant D as SQLite
   N->>N: une modification partagée entre dans la file
-  N->>A: POST /api/synchro (curseurs, documents, retraits)
+  N->>A: POST /api/sync (cursors, documents, withdrawals)
   A->>D: ouvre une transaction
   loop chaque document
     A->>A: valide, vérifie les droits, fusionne
     A->>D: écrit avec un nouveau numéro
   end
   D-->>A: ce qui a changé depuis les curseurs
-  A-->>N: documents, retraits, refus, curseurs, encore
+  A-->>N: documents, withdrawals, rejected, cursors, more
   N->>N: fusionne, vide la file, garde les curseurs
-  Note over N,A: recommence tant que « encore » est vrai
+  Note over N,A: recommence tant que `more` est vrai
 ```
 
 Un document modifié pendant l'échange reste dans la file, car sa date ne correspond plus à celle qui a été envoyée. Les curseurs sont gardés en dernier : une coupure fait relire des documents, ce qui est sans effet, et n'en saute aucun.
 
-Un refus dit au navigateur quoi faire. `acces` garde le document sur l'appareil et le détache du compte. `suppression` et `deplacement` rendent la copie du serveur. `horloge` laisse tout dans la file, en attendant que l'heure soit réglée. `format` et `limite` affichent la raison.
+Un refus dit au navigateur quoi faire. `access` garde le document sur l'appareil et le détache du compte. `deletion` et `move` rendent la copie du serveur. `clock` laisse tout dans la file, en attendant que l'heure soit réglée. `format` et `limit` affichent la raison.
 
 Une session expirée arrête les échanges et le dit. Rien n'est effacé, et les échanges reprennent à la reconnexion.
 

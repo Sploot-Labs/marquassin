@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, 50 à 49",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, 50 à 49",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"drapeaux-rouge": 4,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux médailles puis aux pépites",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux médailles puis aux pépites",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"drapeaux-bleu": 5,
@@ -58,12 +58,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 35,
 			"C": 35
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -216,7 +216,7 @@ test('une famille : je dis qui je suis, et chaque personne garde une seule carte
 	await expect(julien.getByRole('heading', { name: 'Qui êtes-vous dans ce groupe ?' })).toHaveCount(0);
 	await julien.goto('joueurs/');
 	await expect(julien.getByRole('link', { name: 'Voir le classement de Durand' })).toBeVisible();
-	await image(julien, 'joueurs');
+	await image(julien, 'players');
 	await verifier(julien);
 	await expect(julien.getByRole('button', { name: /^Fiche de/ })).toHaveCount(3);
 	await expect(julien.getByRole('button', { name: 'Fiche de Julien' })).toContainText("sur 1 partie C'est vous");

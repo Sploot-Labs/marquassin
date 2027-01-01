@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "fields-of-arle",
 	"version": 1,
-	"nom": "Terres d'Arle",
-	"motsCles": [
+	"name": "Terres d'Arle",
+	"keywords": [
 		"fields of arle",
 		"arler erde",
 		"arle",
@@ -17,247 +17,247 @@
 		"tourbe",
 		"ouvriers"
 	],
-	"symbole": "ble",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "wheat",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 2
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Commencerait un dixième semestre",
-			"valeur": "premier",
-			"sens": "plus-haut"
+			"label": "Commencerait un dixième semestre",
+			"value": "premier",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "etoffes",
-			"libelle": "Briques, toiles de lin, lainages et cuirs",
-			"unite": "une tuile",
-			"aide": "1 point par tuile",
+			"label": "Briques, toiles de lin, lainages et cuirs",
+			"unit": "une tuile",
+			"help": "1 point par tuile",
 			"section": "Vêtements et matériaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "vetements",
-			"libelle": "Vêtements",
-			"unite": "un vêtement",
-			"aide": "Été, hiver ou cuir : 2 points par tuile",
+			"label": "Vêtements",
+			"unit": "un vêtement",
+			"help": "Été, hiver ou cuir : 2 points par tuile",
 			"section": "Vêtements et matériaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "poutres",
-			"libelle": "Bois de construction",
-			"unite": "une tuile",
-			"aide": "Un demi-point par tuile, sans arrondir. Le bois brut ne rapporte rien",
+			"label": "Bois de construction",
+			"unit": "une tuile",
+			"help": "Un demi-point par tuile, sans arrondir. Le bois brut ne rapporte rien",
 			"section": "Vêtements et matériaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "equipement",
-			"libelle": "Charrues, bateaux et véhicules",
-			"aide": "Total des points inscrits sur les tuiles de votre grange",
+			"label": "Charrues, bateaux et véhicules",
+			"help": "Total des points inscrits sur les tuiles de votre grange",
 			"section": "Grange, voyages et outils",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "vehicule",
-			"libelle": "Grand véhicule dans la grange",
-			"aide": "3 points perdus si vous n'en avez aucun",
+			"label": "Grand véhicule dans la grange",
+			"help": "3 points perdus si vous n'en avez aucun",
 			"section": "Grange, voyages et outils",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Au moins un"
+					"value": 0,
+					"label": "Au moins un"
 				},
 				{
-					"valeur": -3,
-					"libelle": "Aucun"
+					"value": -3,
+					"label": "Aucun"
 				}
 			]
 		},
 		{
 			"id": "voyage",
-			"libelle": "Expérience de voyage",
-			"aide": "Valeur de la première case vide de la piste, en partant du bas",
+			"label": "Expérience de voyage",
+			"help": "Valeur de la première case vide de la piste, en partant du bas",
 			"section": "Grange, voyages et outils",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "outils",
-			"libelle": "Outils",
-			"aide": "Total des points atteints sur les 10 pistes d'outils",
+			"label": "Outils",
+			"help": "Total des points atteints sur les 10 pistes d'outils",
 			"section": "Grange, voyages et outils",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 27
 		},
 		{
 			"id": "cases-7",
-			"libelle": "Marqueurs sur les cases 7 à 10",
-			"unite": "un marqueur",
-			"aide": "1 point chacun. Répartissez la nourriture au mieux entre ses deux marqueurs",
+			"label": "Marqueurs sur les cases 7 à 10",
+			"unit": "un marqueur",
+			"help": "1 point chacun. Répartissez la nourriture au mieux entre ses deux marqueurs",
 			"section": "Piste des marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "cases-11",
-			"libelle": "Marqueurs sur les cases 11 à 14",
-			"unite": "un marqueur",
-			"aide": "2 points chacun",
+			"label": "Marqueurs sur les cases 11 à 14",
+			"unit": "un marqueur",
+			"help": "2 points chacun",
 			"section": "Piste des marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "case-15",
-			"libelle": "Marqueurs sur la case 15",
-			"unite": "un marqueur",
-			"aide": "3 points chacun",
+			"label": "Marqueurs sur la case 15",
+			"unit": "un marqueur",
+			"help": "3 points chacun",
 			"section": "Piste des marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "depot",
-			"libelle": "Dépôt",
-			"aide": "Double une seule fois les points des marchandises",
+			"label": "Dépôt",
+			"help": "Double une seule fois les points des marchandises",
 			"section": "Piste des marchandises",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "Aucun"
+					"value": 1,
+					"label": "Aucun"
 				},
 				{
-					"valeur": 2,
-					"libelle": "Au moins un"
+					"value": 2,
+					"label": "Au moins un"
 				}
 			]
 		},
 		{
 			"id": "domaine",
-			"libelle": "Bâtiments, stalles, étables, forêts et parcs",
-			"aide": "Total des points inscrits sur les tuiles de votre plateau",
+			"label": "Bâtiments, stalles, étables, forêts et parcs",
+			"help": "Total des points inscrits sur les tuiles de votre plateau",
 			"section": "Domaine",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "tourbieres",
-			"libelle": "Tourbières non asséchées",
-			"unite": "une tourbière",
-			"aide": "4 points perdus chacune",
+			"label": "Tourbières non asséchées",
+			"unit": "une tourbière",
+			"help": "4 points perdus chacune",
 			"section": "Domaine",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "assechees",
-			"libelle": "Tourbières asséchées encore en place",
-			"unite": "une tourbière",
-			"aide": "1 point perdu chacune",
+			"label": "Tourbières asséchées encore en place",
+			"unit": "une tourbière",
+			"help": "1 point perdu chacune",
 			"section": "Domaine",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "vasieres",
-			"libelle": "Vasières non couvertes par une digue",
-			"unite": "une vasière",
-			"aide": "Rangée du haut seulement : 1 point perdu par case",
+			"label": "Vasières non couvertes par une digue",
+			"unit": "une vasière",
+			"help": "Rangée du haut seulement : 1 point perdu par case",
 			"section": "Domaine",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "moutons",
-			"libelle": "Moutons",
-			"unite": "un mouton",
-			"aide": "L'espèce la moins nombreuse vaut 2 points par animal, la deuxième 1 point, la troisième rien",
+			"label": "Moutons",
+			"unit": "un mouton",
+			"help": "L'espèce la moins nombreuse vaut 2 points par animal, la deuxième 1 point, la troisième rien",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "vaches",
-			"libelle": "Bovins",
-			"unite": "un bovin",
+			"label": "Bovins",
+			"unit": "un bovin",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "chevaux",
-			"libelle": "Chevaux",
-			"unite": "un cheval",
-			"aide": "Sans les animaux dépensés pour les charrues et les véhicules",
+			"label": "Chevaux",
+			"unit": "un cheval",
+			"help": "Sans les animaux dépensés pour les charrues et les véhicules",
 			"section": "Animaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "penuries",
-			"libelle": "Points perdus par pénurie",
-			"aide": "Notés pendant la partie, sans le signe moins : 2 par nourriture ou combustible manquant",
+			"label": "Points perdus par pénurie",
+			"help": "Notés pendant la partie, sans le signe moins : 2 par nourriture ou combustible manquant",
 			"section": "Pénuries et égalité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "premier",
-			"libelle": "Commencerait un dixième semestre",
-			"aide": "Ne rapporte rien, sert seulement en cas d'égalité",
+			"label": "Commencerait un dixième semestre",
+			"help": "Ne rapporte rien, sert seulement en cas d'égalité",
 			"section": "Pénuries et égalité",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-materiaux",
-			"libelle": "Points des vêtements et matériaux",
-			"valeur": {
-				"somme": [
+			"label": "Points des vêtements et matériaux",
+			"value": {
+				"sum": [
 					"etoffes",
 					{
-						"produit": [
+						"product": [
 							2,
 							"vetements"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							0.5,
 							"poutres"
 						]
@@ -267,9 +267,9 @@
 		},
 		{
 			"id": "points-grange",
-			"libelle": "Points de la grange",
-			"valeur": {
-				"somme": [
+			"label": "Points de la grange",
+			"value": {
+				"sum": [
 					"equipement",
 					"vehicule"
 				]
@@ -277,21 +277,21 @@
 		},
 		{
 			"id": "points-marchandises",
-			"libelle": "Points des marchandises",
-			"valeur": {
-				"produit": [
+			"label": "Points des marchandises",
+			"value": {
+				"product": [
 					"depot",
 					{
-						"somme": [
+						"sum": [
 							"cases-7",
 							{
-								"produit": [
+								"product": [
 									2,
 									"cases-11"
 								]
 							},
 							{
-								"produit": [
+								"product": [
 									3,
 									"case-15"
 								]
@@ -303,14 +303,14 @@
 		},
 		{
 			"id": "points-domaine",
-			"libelle": "Points du domaine",
-			"valeur": {
+			"label": "Points du domaine",
+			"value": {
 				"difference": [
 					"domaine",
 					{
-						"somme": [
+						"sum": [
 							{
-								"produit": [
+								"product": [
 									4,
 									"tourbieres"
 								]
@@ -324,11 +324,11 @@
 		},
 		{
 			"id": "points-animaux",
-			"libelle": "Points des animaux",
-			"valeur": {
+			"label": "Points des animaux",
+			"value": {
 				"difference": [
 					{
-						"somme": [
+						"sum": [
 							"moutons",
 							"vaches",
 							"chevaux",
@@ -355,7 +355,7 @@
 	"score": {
 		"difference": [
 			{
-				"somme": [
+				"sum": [
 					"points-materiaux",
 					"points-grange",
 					"voyage",
@@ -369,12 +369,12 @@
 		]
 	},
 	"source": {
-		"titre": "Fields of Arle, Rule Book (livret anglais, jeu de base)",
+		"title": "Fields of Arle, Rule Book (livret anglais, jeu de base)",
 		"url": "https://xolopo.de/dateien/EN-Arle-Rule-Web.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 15, outils et équipement page 19. Le livret français de Terres d'Arle n'a pas été trouvé en ligne : les noms des éléments sont traduits de l'anglais. L'extension n'est pas couverte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 15, outils et équipement page 19. Le livret français de Terres d'Arle n'a pas été trouvé en ligne : les noms des éléments sont traduits de l'anglais. L'extension n'est pas couverte."
 	},
-	"remarques": [
+	"notes": [
 		"Avant le décompte, un bateau à tourbe permet d'échanger la tourbe restante contre des marchandises de la piste.",
 		"À égalité, la personne qui commencerait un dixième semestre l'emporte.",
 		"En solo, le livret juge remarquable un score de 110 points."

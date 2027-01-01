@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple de la mission",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple de la mission",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": [
@@ -18,15 +18,15 @@
 			},
 			"B": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": null
 		}
 	},
 	{
-		"nom": "exemple du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": [
@@ -42,15 +42,15 @@
 			},
 			"B": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": null
 		}
 	},
 	{
-		"nom": "multiplicateur 2, 3 puis 4",
-		"manches": 3,
-		"saisies": {
+		"name": "multiplicateur 2, 3 puis 4",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": [],
@@ -80,7 +80,7 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": -5
 		}

@@ -1,49 +1,49 @@
 {
-	"titre": "Quel paysage avez-vous composé ?",
-	"champs": {
+	"title": "Quel paysage avez-vous composé ?",
+	"fields": {
 		"obj-foret": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"obj-champ": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"obj-village": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"obj-voie": {
-			"icone": "rails",
-			"teinte": "brun"
+			"icon": "rails",
+			"tint": "brown"
 		},
 		"obj-riviere": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"drapeau-vert": {
-			"icone": "drapeau",
-			"teinte": "vert"
+			"icon": "flag",
+			"tint": "green"
 		},
 		"drapeau-jaune": {
-			"icone": "drapeau",
-			"teinte": "jaune"
+			"icon": "flag",
+			"tint": "yellow"
 		},
 		"drapeau-rouge": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"voie": {
-			"icone": "train",
-			"teinte": "brun"
+			"icon": "train",
+			"tint": "brown"
 		},
 		"riviere": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"deverrouille": {
-			"icone": "cle",
-			"teinte": "violet"
+			"icon": "key",
+			"tint": "purple"
 		}
 	}
 }

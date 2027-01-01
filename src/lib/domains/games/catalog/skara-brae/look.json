@@ -1,57 +1,57 @@
 {
-	"titre": "Quel village tiendra l'hiver ?",
-	"champs": {
+	"title": "Quel village tiendra l'hiver ?",
+	"fields": {
 		"rivage": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"collines": {
-			"icone": "montagne",
-			"teinte": "vert"
+			"icon": "mountain",
+			"tint": "green"
 		},
 		"fourres": {
-			"icone": "arbre",
-			"teinte": "brun"
+			"icon": "tree",
+			"tint": "brown"
 		},
 		"champs": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"amenagement": {
-			"icone": "maison",
-			"teinte": "orange"
+			"icon": "house",
+			"tint": "orange"
 		},
 		"commerce": {
-			"icone": "pot",
-			"teinte": "violet"
+			"icon": "pot",
+			"tint": "purple"
 		},
 		"tuiles": {
-			"icone": "retour",
-			"teinte": "turquoise"
+			"icon": "back",
+			"tint": "turquoise"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"nourriture": {
-			"icone": "viande",
-			"teinte": "rouge"
+			"icon": "meat",
+			"tint": "red"
 		},
 		"couteaux": {
-			"icone": "triangle",
-			"teinte": "gris"
+			"icon": "triangle",
+			"tint": "gray"
 		},
 		"detritus": {
-			"icone": "moins",
-			"teinte": "vert"
+			"icon": "minus",
+			"tint": "green"
 		},
 		"curseur": {
-			"icone": "moins",
-			"teinte": "rouge"
+			"icon": "minus",
+			"tint": "red"
 		},
 		"ordre": {
-			"icone": "pion",
-			"teinte": "blanc"
+			"icon": "pawn",
+			"tint": "white"
 		}
 	}
 }

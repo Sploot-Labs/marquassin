@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "russian-railroads",
 	"version": 1,
-	"nom": "Russian Railroads",
-	"motsCles": [
+	"name": "Russian Railroads",
+	"keywords": [
 		"train",
 		"locomotive",
 		"rails",
@@ -15,104 +15,104 @@
 		"filosofia",
 		"ouvriers"
 	],
-	"symbole": "train",
-	"ambiance": "rails",
-	"joueurs": {
+	"symbol": "train",
+	"theme": "rails",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": null,
-	"nomManche": "Manche",
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": null,
+	"roundName": "Manche",
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "transsiberien",
-			"libelle": "Transsibérien",
-			"aide": "Cases atteintes par vos locomotives : noir 0, gris 1, marron 2, beige 4, blanc 7. Un jeton x2 double sa case",
+			"label": "Transsibérien",
+			"help": "Cases atteintes par vos locomotives : noir 0, gris 1, marron 2, beige 4, blanc 7. Un jeton x2 double sa case",
 			"section": "Lignes de chemin de fer",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "petersbourg",
-			"libelle": "Saint-Pétersbourg",
-			"aide": "Même calcul. Tout est doublé si votre rail gris et une locomotive atteignent la case 7",
+			"label": "Saint-Pétersbourg",
+			"help": "Même calcul. Tout est doublé si votre rail gris et une locomotive atteignent la case 7",
 			"section": "Lignes de chemin de fer",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "kiev",
-			"libelle": "Kiev",
-			"aide": "Même calcul, plus les étoiles atteintes par votre rail noir et une locomotive, et la médaille de Kiev",
+			"label": "Kiev",
+			"help": "Même calcul, plus les étoiles atteintes par votre rail noir et une locomotive, et la médaille de Kiev",
 			"section": "Lignes de chemin de fer",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "industrie",
-			"libelle": "Industrialisation",
-			"aide": "Dernière valeur atteinte par votre marqueur. Comptez vos deux marqueurs si vous avez le second",
+			"label": "Industrialisation",
+			"help": "Dernière valeur atteinte par votre marqueur. Comptez vos deux marqueurs si vous avez le second",
 			"section": "Industrie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "immediats",
-			"libelle": "Points gagnés pendant la manche",
-			"aide": "Conducteurs, usines, carte Bonus refusée. Laissez vide si vous n'en avez pas",
+			"label": "Points gagnés pendant la manche",
+			"help": "Conducteurs, usines, carte Bonus refusée. Laissez vide si vous n'en avez pas",
 			"section": "En cours de manche",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes Bonus",
-			"aide": "Total de vos cartes Bonus, 0 si vous n'en avez pas",
+			"label": "Cartes Bonus",
+			"help": "Total de vos cartes Bonus, 0 si vous n'en avez pas",
 			"section": "Décompte final",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "premier",
-			"libelle": "Le plus de conducteurs",
-			"aide": "À égalité, le numéro de conducteur le plus élevé l'emporte",
+			"label": "Le plus de conducteurs",
+			"help": "À égalité, le numéro de conducteur le plus élevé l'emporte",
 			"section": "Décompte final",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "case",
+			"scope": "match",
+			"optional": true,
+			"type": "check",
 			"points": 40,
 			"exclusive": true
 		},
 		{
 			"id": "second",
-			"libelle": "Deuxième en conducteurs",
-			"aide": "Il faut au moins un conducteur. Même départage",
+			"label": "Deuxième en conducteurs",
+			"help": "Il faut au moins un conducteur. Même départage",
 			"section": "Décompte final",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "case",
+			"scope": "match",
+			"optional": true,
+			"type": "check",
 			"points": 20,
 			"exclusive": true
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"transsiberien",
 			"petersbourg",
 			"kiev",
 			"industrie",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"immediats",
 					0
 				]
@@ -120,19 +120,19 @@
 		]
 	},
 	"final": {
-		"somme": [
+		"sum": [
 			"cartes",
 			"premier",
 			"second"
 		]
 	},
 	"source": {
-		"titre": "Russian Railroads, règle française, Filosofia, « Évaluation » et « Fin de la partie », pages 18 à 23",
+		"title": "Russian Railroads, règle française, Filosofia, « Évaluation » et « Fin de la partie », pages 18 à 23",
 		"url": "https://cdn.1j1ju.com/medias/48/fc/1f-russian-railroads-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret chiffre une évaluation et la majorité des conducteurs, mais aucune partie complète. Les maximums ne viennent pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret chiffre une évaluation et la majorité des conducteurs, mais aucune partie complète. Les maximums ne viennent pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"La partie dure 7 manches à 4, et 6 manches à 2 ou 3. Ajoutez une manche après chaque évaluation.",
 		"Le décompte final a lieu une seule fois, après l'évaluation de la dernière manche.",
 		"Le jeton Réévaluation augmente la valeur de vos rails marron, beiges et blanc : lisez les nouvelles valeurs dessus.",

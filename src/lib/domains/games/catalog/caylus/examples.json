@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : or, cubes et deniers restants",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : or, cubes et deniers restants",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -28,19 +28,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 72,
 			"B": 68,
 			"C": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : lots incomplets",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : lots incomplets",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -58,18 +58,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 41
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -87,11 +87,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 53,
 			"B": 53
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,37 +1,37 @@
 {
-	"titre": "Qui rebâtira Londres ?",
-	"champs": {
+	"title": "Qui rebâtira Londres ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"cartes-ville": {
-			"icone": "immeuble",
-			"teinte": "bleu"
+			"icon": "building",
+			"tint": "blue"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"emprunts": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"pauvrete": {
-			"icone": "cube",
-			"teinte": "noir"
+			"icon": "cube",
+			"tint": "black"
 		},
 		"main": {
-			"icone": "cartes",
-			"teinte": "gris"
+			"icon": "cards",
+			"tint": "gray"
 		},
 		"quartiers": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"meilleure-carte": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		}
 	}
 }

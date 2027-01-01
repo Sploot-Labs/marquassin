@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "clash-of-cultures",
 	"version": 1,
-	"nom": "Clash of Cultures: Monumental Edition",
-	"motsCles": [
+	"name": "Clash of Cultures: Monumental Edition",
+	"keywords": [
 		"civilisation",
 		"conquête",
 		"développements",
@@ -16,70 +16,70 @@
 		"wizkids",
 		"marcussen"
 	],
-	"symbole": "epee",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "sword",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Grande Pyramide",
-			"valeur": {
-				"siVide": [
+			"label": "Grande Pyramide",
+			"value": {
+				"ifEmpty": [
 					"pyramide",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Colonies et bâtiments",
-			"valeur": {
-				"siVide": [
+			"label": "Colonies et bâtiments",
+			"value": {
+				"ifEmpty": [
 					"batiments",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Développements",
-			"valeur": {
-				"siVide": [
+			"label": "Développements",
+			"value": {
+				"ifEmpty": [
 					"developpements",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Objectifs",
-			"valeur": {
-				"siVide": [
+			"label": "Objectifs",
+			"value": {
+				"ifEmpty": [
 					"objectifs",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Merveilles, puis Événements, puis chefs vaincus",
-			"valeur": {
-				"somme": [
+			"label": "Merveilles, puis Événements, puis chefs vaincus",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"interne-merveilles",
 							10000
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
-								"siVide": [
+								"ifEmpty": [
 									"evenements",
 									0
 								]
@@ -88,127 +88,127 @@
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"chefs",
 							0
 						]
 					}
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "batiments",
-			"libelle": "Colonies et bâtiments",
-			"aide": "1 point par pièce à votre couleur sur le plateau, même dans une ville adverse. Sans les Merveilles",
-			"type": "nombre",
+			"label": "Colonies et bâtiments",
+			"help": "1 point par pièce à votre couleur sur le plateau, même dans une ville adverse. Sans les Merveilles",
+			"type": "number",
 			"min": 0,
 			"max": 42
 		},
 		{
 			"id": "developpements",
-			"libelle": "Développements",
-			"aide": "Un demi-point chacun, sans arrondir. Comptez aussi ceux de votre civilisation",
-			"type": "nombre",
+			"label": "Développements",
+			"help": "Un demi-point chacun, sans arrondir. Comptez aussi ceux de votre civilisation",
+			"type": "number",
 			"min": 0,
 			"max": 52
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs accomplis",
-			"unite": "un objectif",
-			"aide": "2 points chacun",
-			"type": "compteur",
+			"label": "Objectifs accomplis",
+			"unit": "un objectif",
+			"help": "2 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 38
 		},
 		{
 			"id": "merveilles",
-			"libelle": "Merveilles entières",
-			"unite": "une Merveille",
-			"aide": "4 points chacune : vous l'avez construite et vous la tenez encore. Sans la Grande Pyramide",
+			"label": "Merveilles entières",
+			"unit": "une Merveille",
+			"help": "4 points chacune : vous l'avez construite et vous la tenez encore. Sans la Grande Pyramide",
 			"section": "Merveilles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "partagees",
-			"libelle": "Merveilles partagées",
-			"unite": "une Merveille partagée",
-			"aide": "2 points chacune : vous l'avez conquise, ou construite puis perdue face à une autre personne",
+			"label": "Merveilles partagées",
+			"unit": "une Merveille partagée",
+			"help": "2 points chacune : vous l'avez conquise, ou construite puis perdue face à une autre personne",
 			"section": "Merveilles",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "pyramide",
-			"libelle": "Grande Pyramide construite",
-			"aide": "5 points pour qui l'a construite, même si sa ville a été capturée",
+			"label": "Grande Pyramide construite",
+			"help": "5 points pour qui l'a construite, même si sa ville a été capturée",
 			"section": "Merveilles",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		},
 		{
 			"id": "evenements",
-			"libelle": "Points des cartes Événement",
-			"aide": "Seulement les points écrits sur vos cartes",
+			"label": "Points des cartes Événement",
+			"help": "Seulement les points écrits sur vos cartes",
 			"section": "Autres points",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "chefs",
-			"libelle": "Chefs adverses vaincus",
-			"unite": "un chef vaincu",
-			"aide": "2 points par carte Chef prise au combat",
+			"label": "Chefs adverses vaincus",
+			"unit": "un chef vaincu",
+			"help": "2 points par carte Chef prise au combat",
 			"section": "Autres points",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "captifs",
-			"libelle": "Captifs (Aztèques)",
-			"unite": "un captif",
-			"aide": "Un demi-point chacun, pour les Aztèques seulement",
+			"label": "Captifs (Aztèques)",
+			"unit": "un captif",
+			"help": "Un demi-point chacun, pour les Aztèques seulement",
 			"section": "Autres points",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "druides",
-			"libelle": "Influence druidique (Celtes)",
-			"unite": "un jeton",
-			"aide": "1 point par jeton Culture sous une colonie barbare, pour les Celtes seulement",
+			"label": "Influence druidique (Celtes)",
+			"unit": "un jeton",
+			"help": "1 point par jeton Culture sous une colonie barbare, pour les Celtes seulement",
 			"section": "Autres points",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-merveilles",
-			"libelle": "Points des Merveilles",
-			"valeur": {
-				"somme": [
+			"label": "Points des Merveilles",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							{
-								"siVide": [
+								"ifEmpty": [
 									"merveilles",
 									0
 								]
@@ -217,9 +217,9 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
-								"siVide": [
+								"ifEmpty": [
 									"partagees",
 									0
 								]
@@ -228,7 +228,7 @@
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"pyramide",
 							0
 						]
@@ -238,16 +238,16 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"batiments",
 			{
-				"produit": [
+				"product": [
 					"developpements",
 					0.5
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"objectifs",
 					2
 				]
@@ -255,13 +255,13 @@
 			"interne-merveilles",
 			"evenements",
 			{
-				"produit": [
+				"product": [
 					"chefs",
 					2
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"captifs",
 					0.5
 				]
@@ -270,12 +270,12 @@
 		]
 	},
 	"source": {
-		"titre": "Clash of Cultures: Monumental Edition, livret de règles anglais, WizKids",
+		"title": "Clash of Cultures: Monumental Edition, livret de règles anglais, WizKids",
 		"url": "https://eadn-wc03-13179282.nxedge.io/posters/repository/wizkids/Clash-of-Cultures---Rulebook---WEB---2021-02-05-compressed.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 8, Chefs page 13, Merveilles pages 28 et 29, Aztèques et Celtes page 32. Livret français de cette édition non trouvé : les termes français sont à comparer à la boîte de Matagot. Pas d'exemple chiffré. Le maximum des points d'Événement n'est pas donné."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 8, Chefs page 13, Merveilles pages 28 et 29, Aztèques et Celtes page 32. Livret français de cette édition non trouvé : les termes français sont à comparer à la boîte de Matagot. Pas d'exemple chiffré. Le maximum des points d'Événement n'est pas donné."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la Grande Pyramide l'emporte. Sinon, comparez les points des colonies et bâtiments, puis des développements, des objectifs, des Merveilles, des Événements et des chefs vaincus. Si tout est égal, la victoire est partagée.",
 		"Une Merveille conquise rapporte 2 points à qui la tient et 2 points à qui l'a construite. Une Merveille détruite ne rapporte rien.",
 		"Un bâtiment influencé par la Culture compte pour la personne dont il porte la couleur, pas pour la ville."

@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "mouton-mouton",
   "version": 1,
-  "nom": "Mouton Mouton",
-  "symbole": "equipe",
-  "ambiance": "prairie",
-  "motsCles": [
+  "name": "Mouton Mouton",
+  "symbol": "team",
+  "theme": "meadow",
+  "keywords": [
     "cartes",
     "ambiance",
     "équipes",
@@ -13,60 +13,60 @@
     "berger",
     "atm gaming"
   ],
-  "joueurs": {
+  "players": {
     "min": 4,
     "max": 9
   },
-  "mode": "equipes",
-  "manches": null,
-  "nomManche": "Tour",
-  "seuilFin": 7,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "teams",
+  "rounds": null,
+  "roundName": "Tour",
+  "endThreshold": 7,
+  "winner": "highest",
+  "fields": [
     {
       "id": "points",
-      "type": "nombre",
-      "libelle": "Points encaissés",
+      "type": "number",
+      "label": "Points encaissés",
       "min": 0,
       "max": 60,
-      "raccourcis": [
+      "shortcuts": [
         1,
         2,
         3
       ],
-      "facultatif": true,
-      "aide": "Cartes Mouton 1, 2 ou 3 points, carte Éclair 1 point. Rien si l'équipe a échoué"
+      "optional": true,
+      "help": "Cartes Mouton 1, 2 ou 3 points, carte Éclair 1 point. Rien si l'équipe a échoué"
     },
     {
       "id": "sacrifice",
-      "type": "nombre",
-      "libelle": "Points sacrifiés",
+      "type": "number",
+      "label": "Points sacrifiés",
       "min": 0,
       "max": 60,
-      "raccourcis": [
+      "shortcuts": [
         1,
         2,
         3
       ],
-      "facultatif": true,
-      "aide": "Valeur des cartes déjà encaissées, rendues pour un joker"
+      "optional": true,
+      "help": "Valeur des cartes déjà encaissées, rendues pour un joker"
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "points",
       {
-        "oppose": "sacrifice"
+        "negate": "sacrifice"
       }
     ]
   },
   "source": {
-    "titre": "Règles Mouton Mouton",
+    "title": "Règles Mouton Mouton",
     "url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/ADJ-Regle-MoutonMouton.pdf?v=1757943084",
-    "consulteLe": "2026-12-26",
-    "remarque": "Copie du livret français hébergée par une boutique."
+    "checkedOn": "2026-12-26",
+    "note": "Copie du livret français hébergée par une boutique."
   },
-  "remarques": [
+  "notes": [
     "Équipes de 2 ou 3. La première équipe à 7 points gagne aussitôt.",
     "Une équipe qui échoue perd toutes les cartes gagnées pendant ce tour, pas celles des tours précédents.",
     "À trois, la règle est inversée et la première personne à 5 pénalités perd : cette variante n'est pas gérée ici, prenez la feuille libre où le plus bas gagne."

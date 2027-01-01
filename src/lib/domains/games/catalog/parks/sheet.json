@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "parks",
 	"version": 1,
-	"nom": "Parks",
-	"motsCles": [
+	"name": "Parks",
+	"keywords": [
 		"parcs nationaux",
 		"randonnée",
 		"randonneurs",
@@ -11,83 +11,83 @@
 		"keymaster",
 		"première édition"
 	],
-	"symbole": "montagne",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "mountain",
+	"theme": "undergrowth",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Parcs visités",
-			"valeur": "nombre-parcs",
-			"sens": "plus-haut"
+			"label": "Parcs visités",
+			"value": "nombre-parcs",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "parcs",
-			"libelle": "Points des parcs",
-			"aide": "Additionnez les points de vos parcs visités. Un parc seulement réservé ne compte pas.",
-			"type": "nombre",
+			"label": "Points des parcs",
+			"help": "Additionnez les points de vos parcs visités. Un parc seulement réservé ne compte pas.",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "photos",
-			"libelle": "Photos",
-			"unite": "une photo",
-			"aide": "1 point par photo",
-			"type": "compteur",
+			"label": "Photos",
+			"unit": "une photo",
+			"help": "1 point par photo",
+			"type": "counter",
 			"min": 0,
 			"max": 28
 		},
 		{
 			"id": "annee",
-			"libelle": "Carte Année",
-			"aide": "Le bonus de votre objectif personnel, s'il est accompli",
-			"type": "choix",
+			"label": "Carte Année",
+			"help": "Le bonus de votre objectif personnel, s'il est accompli",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Objectif manqué"
+					"value": 0,
+					"label": "Objectif manqué"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2 points"
+					"value": 2,
+					"label": "2 points"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3 points"
+					"value": 3,
+					"label": "3 points"
 				}
 			]
 		},
 		{
 			"id": "premier-randonneur",
-			"libelle": "Jeton 1er Randonneur",
-			"aide": "1 point pour qui le possède à la fin de la partie",
-			"facultatif": true,
-			"type": "case",
+			"label": "Jeton 1er Randonneur",
+			"help": "1 point pour qui le possède à la fin de la partie",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "nombre-parcs",
-			"libelle": "Nombre de parcs visités",
-			"unite": "un parc",
-			"aide": "Ne rapporte rien, sert seulement à départager",
+			"label": "Nombre de parcs visités",
+			"unit": "un parc",
+			"help": "Ne rapporte rien, sert seulement à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 48
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"parcs",
 			"photos",
 			"annee",
@@ -95,12 +95,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles du jeu Parks, version 1.1, Matagot, 2020",
+		"title": "Règles du jeu Parks, version 1.1, Matagot, 2020",
 		"url": "https://cdn.1j1ju.com/medias/4a/6b/4e-parks-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Première édition seulement : la deuxième édition compte autrement. Les cartes Année n'ont pas été vues une par une, le livret annonce un bonus de 2 ou 3 points."
+		"checkedOn": "2026-12-27",
+		"note": "Première édition seulement : la deuxième édition compte autrement. Les cartes Année n'ont pas été vues une par une, le livret annonce un bonus de 2 ou 3 points."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus grand nombre de parcs visités l'emporte, puis la victoire est partagée.",
 		"En solo, le décompte est le même. Le livret situe votre résultat par paliers : moins de 20, 20 à 24, 25 à 29, puis 30 et plus.",
 		"Cette feuille ne convient pas à la deuxième édition ni aux extensions."

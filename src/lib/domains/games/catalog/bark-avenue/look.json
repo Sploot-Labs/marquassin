@@ -1,25 +1,25 @@
 {
-	"titre": "Qui a le mieux promené ses chiens ?",
-	"champs": {
+	"title": "Qui a le mieux promené ses chiens ?",
+	"fields": {
 		"chiens": {
-			"icone": "chien",
-			"teinte": "brun"
+			"icon": "dog",
+			"tint": "brown"
 		},
 		"pourboires": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"objectifs": {
-			"icone": "coche",
-			"teinte": "violet"
+			"icon": "tick",
+			"tint": "purple"
 		},
 		"avis": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"publicites": {
-			"icone": "cocktail",
-			"teinte": "orange"
+			"icon": "cocktail",
+			"tint": "orange"
 		}
 	}
 }

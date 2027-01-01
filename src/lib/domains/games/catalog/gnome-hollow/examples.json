@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 15, trois paires de gnomes",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 15, trois paires de gnomes",
+		"rounds": 1,
+		"entries": {
 			"Holly et Poppy": {
 				"0": {
 					"fleurs": 6,
@@ -25,19 +25,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Holly et Poppy": 36,
 			"Gourd et Peanut": 50,
 			"Betty et Beatrice": 45
 		},
-		"gagnants": [
+		"winners": [
 			"Gourd et Peanut"
 		]
 	},
 	{
-		"nom": "inventé : pistes vides et pleines",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pistes vides et pleines",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fleurs": 0,
@@ -71,20 +71,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 90,
 			"C": 26,
 			"D": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux champignons",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux champignons",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fleurs": 3,
@@ -102,11 +102,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

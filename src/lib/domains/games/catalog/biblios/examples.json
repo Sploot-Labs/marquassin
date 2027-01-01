@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 7 : Cédric (A) 2, 2 et 4, Rodolphe (B) 5 aux Moines et 3. Or et répartition des autres dés inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 7 : Cédric (A) 2, 2 et 4, Rodolphe (B) 5 aux Moines et 3. Or et répartition des autres dés inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pigments": 2,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité aux points et à l'or, tranchée par les Moines",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité aux points et à l'or, tranchée par les Moines",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pigments": 0,
@@ -67,19 +67,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 5,
 			"C": 4
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à quatre, égalité complète sans les Moines, victoire partagée, une personne sans dé",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à quatre, égalité complète sans les Moines, victoire partagée, une personne sans dé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pigments": 0,
@@ -121,13 +121,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 4,
 			"C": 3,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

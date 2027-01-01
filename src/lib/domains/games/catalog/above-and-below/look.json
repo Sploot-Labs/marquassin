@@ -1,53 +1,53 @@
 {
-	"titre": "Quel village prospère dessus et dessous ?",
-	"champs": {
+	"title": "Quel village prospère dessus et dessous ?",
+	"fields": {
 		"m1": {
-			"icone": "legume",
-			"teinte": "brun"
+			"icon": "vegetable",
+			"tint": "brown"
 		},
 		"m2": {
-			"icone": "poisson",
-			"teinte": "bleu"
+			"icon": "fish",
+			"tint": "blue"
 		},
 		"m3": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"m4": {
-			"icone": "vase",
-			"teinte": "orange"
+			"icon": "vase",
+			"tint": "orange"
 		},
 		"m5": {
-			"icone": "parchemin",
-			"teinte": "gris"
+			"icon": "scroll",
+			"tint": "gray"
 		},
 		"m6": {
-			"icone": "pepite",
-			"teinte": "violet"
+			"icon": "nugget",
+			"tint": "purple"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "jaune"
+			"icon": "cards",
+			"tint": "yellow"
 		},
 		"place": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"case-reputation": {
-			"icone": "feu",
-			"teinte": "orange"
+			"icon": "fire",
+			"tint": "orange"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"villageois": {
-			"icone": "joueurs",
-			"teinte": "rose"
+			"icon": "players",
+			"tint": "pink"
 		}
 	}
 }

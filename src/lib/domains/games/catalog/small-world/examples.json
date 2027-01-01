@@ -1,8 +1,8 @@
 [
   {
-    "nom": "décompte simple à trois",
-    "manches": 1,
-    "saisies": {
+    "name": "décompte simple à trois",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "jetons": 96
@@ -19,19 +19,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 96,
       "B": 104,
       "C": 88
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   },
   {
-    "nom": "égalité départagée aux pions de Peuple, déclin compris",
-    "manches": 1,
-    "saisies": {
+    "name": "égalité départagée aux pions de Peuple, déclin compris",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "jetons": 92,
@@ -51,19 +51,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 92,
       "B": 92,
       "C": 90
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   },
   {
-    "nom": "égalité parfaite, victoire partagée",
-    "manches": 1,
-    "saisies": {
+    "name": "égalité parfaite, victoire partagée",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "jetons": 85,
@@ -77,11 +77,11 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 85,
       "B": 85
     },
-    "gagnants": [
+    "winners": [
       "A",
       "B"
     ]

@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle expédition fera date ?",
-	"champs": {
+	"title": "Quelle expédition fera date ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeau",
-			"teinte": "brun"
+			"icon": "flag",
+			"tint": "brown"
 		},
 		"cartes-fin": {
-			"icone": "drapeaufin",
-			"teinte": "rouge"
+			"icon": "finish-flag",
+			"tint": "red"
 		},
 		"creatures": {
-			"icone": "patte",
-			"teinte": "vert"
+			"icon": "paw",
+			"tint": "green"
 		},
 		"objectifs": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		},
 		"trophees": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"ressources": {
-			"icone": "plante",
-			"teinte": "rose"
+			"icon": "plant",
+			"tint": "pink"
 		},
 		"filets": {
-			"icone": "grille",
-			"teinte": "gris"
+			"icon": "grid",
+			"tint": "gray"
 		}
 	}
 }

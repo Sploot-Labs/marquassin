@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte complet à trois, avec Arès",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois, avec Arès",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pv": 22,
@@ -49,19 +49,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 74,
 			"B": 67,
 			"C": 31
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : deux égalités de prestige, victoire départagée à l'Or",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : deux égalités de prestige, victoire départagée à l'Or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pv": 20,
@@ -125,20 +125,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 33,
 			"C": 33,
 			"D": 32
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes en tête du prestige, arrondi vers le bas, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes en tête du prestige, arrondi vers le bas, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pv": 10,
@@ -203,21 +203,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 19,
 			"B": 19,
 			"C": 19,
 			"D": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes au deuxième rang du prestige",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes au deuxième rang du prestige",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pv": 0,
@@ -279,20 +279,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 4,
 			"C": 4,
 			"D": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, sans la Famille d'Arès",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, sans la Famille d'Arès",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pv": 10,
@@ -322,11 +322,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 13
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 6 : Amélie (A), Ferdi (B) et Mana (C). Loups et ruisseau de Mana (3 et 1) inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 6 : Amélie (A), Ferdi (B) et Mana (C). Loups et ruisseau de Mana (3 et 1) inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"abeilles": 6,
@@ -49,19 +49,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 36,
 			"C": 41
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : deux premiers à égalité aux loups et aux ruisseaux, le suivant marque 4 points de loups et rien au ruisseau",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : deux premiers à égalité aux loups et aux ruisseaux, le suivant marque 4 points de loups et rien au ruisseau",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"abeilles": 3,
@@ -123,20 +123,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 25,
 			"C": 18,
 			"D": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : deux deuxièmes à égalité, le rang suivant ne marque rien",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : deux deuxièmes à égalité, le rang suivant ne marque rien",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"abeilles": 0,
@@ -198,20 +198,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 18,
 			"C": 18,
 			"D": 9
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, le joueur neutre est premier aux ruisseaux et deuxième aux loups",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, le joueur neutre est premier aux ruisseaux et deuxième aux loups",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"abeilles": 0,
@@ -245,11 +245,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

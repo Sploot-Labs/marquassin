@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "ferme moyenne et ferme en échec",
-		"manches": 1,
-		"saisies": {
+		"name": "ferme moyenne et ferme en échec",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"champs": 5,
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": -21
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "plafonds, seuils et égalité départagée aux ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "plafonds, seuils et égalité départagée aux ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"champs": 8,
@@ -102,19 +102,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 57,
 			"C": 22
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "Les fermiers de la lande : 5 chevaux font 5 points, aucun en retire 1, un malade vaut 1 point",
-		"manches": 1,
-		"saisies": {
+		"name": "Les fermiers de la lande : 5 chevaux font 5 points, aucun en retire 1, un malade vaut 1 point",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"champs": 2,
@@ -168,19 +168,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 21,
 			"B": 15,
 			"C": 13
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "Les fermiers de la lande : l'égalité partage la victoire malgré les ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "Les fermiers de la lande : l'égalité partage la victoire malgré les ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"champs": 2,
@@ -218,11 +218,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 19,
 			"B": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "Emprunt de Claire selon le livret, page 13 ; tout le reste est inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "Emprunt de Claire selon le livret, page 13 ; tout le reste est inventé",
+		"rounds": 1,
+		"entries": {
 			"Claire": {
 				"0": {
 					"classe": 2,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Claire": 49,
 			"Jim": 56,
 			"Mike": 64
 		},
-		"gagnants": [
+		"winners": [
 			"Mike"
 		]
 	},
 	{
-		"nom": "Inventé : les quatre classes",
-		"manches": 1,
-		"saisies": {
+		"name": "Inventé : les quatre classes",
+		"rounds": 1,
+		"entries": {
 			"Jim": {
 				"0": {
 					"classe": 1,
@@ -86,20 +86,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jim": 78,
 			"Claire": 67,
 			"Mike": 50,
 			"Anna": 79
 		},
-		"gagnants": [
+		"winners": [
 			"Anna"
 		]
 	},
 	{
-		"nom": "Inventé : égalité, l'État l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "Inventé : égalité, l'État l'emporte",
+		"rounds": 1,
+		"entries": {
 			"Jim": {
 				"0": {
 					"classe": 1,
@@ -134,20 +134,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jim": 50,
 			"Claire": 16,
 			"Mike": 20,
 			"Anna": 50
 		},
-		"gagnants": [
+		"winners": [
 			"Anna"
 		]
 	},
 	{
-		"nom": "Inventé : égalité départagée aux cubes Vote",
-		"manches": 1,
-		"saisies": {
+		"name": "Inventé : égalité départagée aux cubes Vote",
+		"rounds": 1,
+		"entries": {
 			"Jim": {
 				"0": {
 					"classe": 1,
@@ -167,11 +167,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jim": 46,
 			"Mike": 46
 		},
-		"gagnants": [
+		"winners": [
 			"Mike"
 		]
 	}

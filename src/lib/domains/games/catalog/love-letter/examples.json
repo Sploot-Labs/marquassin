@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "à trois, cinq pions avec une Espionne",
-		"manches": 6,
-		"saisies": {
+		"name": "à trois, cinq pions avec une Espionne",
+		"rounds": 6,
+		"entries": {
 			"A": {
 				"0": {
 					"gagnee": true
@@ -32,19 +32,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 1,
 			"C": 2
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "à cinq, deux personnes atteignent trois pions ensemble, dont une avec un quatrième",
-		"manches": 3,
-		"saisies": {
+		"name": "à cinq, deux personnes atteignent trois pions ensemble, dont une avec un quatrième",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"gagnee": true
@@ -72,14 +72,14 @@
 			"D": {},
 			"E": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 3,
 			"C": 0,
 			"D": 0,
 			"E": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

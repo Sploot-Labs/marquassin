@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "tres-fute",
 	"version": 1,
-	"nom": "Très futé !",
-	"motsCles": [
+	"name": "Très futé !",
+	"keywords": [
 		"dés",
 		"that's pretty clever",
 		"ganz schön clever",
@@ -12,19 +12,19 @@
 		"roll and write",
 		"renard"
 	],
-	"symbole": "de",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "die",
+	"theme": "starry-night",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Meilleure zone de couleur",
-			"valeur": {
+			"label": "Meilleure zone de couleur",
+			"value": {
 				"max": [
 					"jaune",
 					"bleu",
@@ -33,66 +33,66 @@
 					"violet"
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "jaune",
-			"libelle": "Zone jaune",
-			"aide": "Somme des étoiles sous les colonnes entièrement cochées",
-			"type": "nombre",
+			"label": "Zone jaune",
+			"help": "Somme des étoiles sous les colonnes entièrement cochées",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "bleu",
-			"libelle": "Zone bleue",
-			"aide": "Étoile qui correspond à votre nombre de croix",
-			"type": "nombre",
+			"label": "Zone bleue",
+			"help": "Étoile qui correspond à votre nombre de croix",
+			"type": "number",
 			"min": 0,
 			"max": 56
 		},
 		{
 			"id": "vert",
-			"libelle": "Zone verte",
-			"aide": "Étoile au-dessus de votre dernière croix",
-			"type": "nombre",
+			"label": "Zone verte",
+			"help": "Étoile au-dessus de votre dernière croix",
+			"type": "number",
 			"min": 0,
 			"max": 66
 		},
 		{
 			"id": "orange",
-			"libelle": "Zone orange",
-			"aide": "Somme des nombres inscrits",
-			"type": "nombre",
+			"label": "Zone orange",
+			"help": "Somme des nombres inscrits",
+			"type": "number",
 			"min": 0,
 			"max": 96
 		},
 		{
 			"id": "violet",
-			"libelle": "Zone violette",
-			"aide": "Somme des nombres inscrits",
-			"type": "nombre",
+			"label": "Zone violette",
+			"help": "Somme des nombres inscrits",
+			"type": "number",
 			"min": 0,
 			"max": 66
 		},
 		{
 			"id": "renards",
-			"libelle": "Renards",
-			"unite": "un renard",
-			"aide": "Chacun rapporte autant que votre zone la plus faible, c'est calculé pour vous",
-			"type": "compteur",
+			"label": "Renards",
+			"unit": "un renard",
+			"help": "Chacun rapporte autant que votre zone la plus faible, c'est calculé pour vous",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-renards",
-			"libelle": "Points des renards",
-			"valeur": {
-				"produit": [
+			"label": "Points des renards",
+			"value": {
+				"product": [
 					"renards",
 					{
 						"min": [
@@ -108,7 +108,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"jaune",
 			"bleu",
 			"vert",
@@ -118,12 +118,12 @@
 		]
 	},
 	"source": {
-		"titre": "Très futé !, règle du jeu, Schmidt Spiele, réf. 88190",
+		"title": "Très futé !, règle du jeu, Schmidt Spiele, réf. 88190",
 		"url": "https://www.schmidtspiele.de/files/Retail/72dpi_PNG/88190_Tres_Fute_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français de l'éditeur. Son exemple donne les cinq zones sans total général. Maximums des zones déduits de la feuille de jeu."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français de l'éditeur. Son exemple donne les cinq zones sans total général. Maximums des zones déduits de la feuille de jeu."
 	},
-	"remarques": [
+	"notes": [
 		"Une zone à 0 point ramène tous les renards à 0.",
 		"La partie dure 4 tours à quatre, 5 à trois, 6 à un ou deux.",
 		"Égalité : la meilleure zone de couleur l'emporte, puis la victoire est partagée."

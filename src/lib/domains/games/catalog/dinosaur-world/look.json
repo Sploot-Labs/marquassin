@@ -1,25 +1,25 @@
 {
-	"titre": "Quel parc fait rugir les foules ?",
-	"champs": {
+	"title": "Quel parc fait rugir les foules ?",
+	"fields": {
 		"piste": {
-			"icone": "dino",
-			"teinte": "vert"
+			"icon": "dino",
+			"tint": "green"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"morts": {
-			"icone": "crane",
-			"teinte": "rouge"
+			"icon": "skull",
+			"tint": "red"
 		},
 		"adn": {
-			"icone": "adn",
-			"teinte": "turquoise"
+			"icon": "dna",
+			"tint": "turquoise"
 		},
 		"ordre": {
-			"icone": "drapeaufin",
-			"teinte": "gris"
+			"icon": "finish-flag",
+			"tint": "gray"
 		}
 	},
 	"video": "Mp_rbnOnSX0"

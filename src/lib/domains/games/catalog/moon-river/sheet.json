@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "moon-river",
 	"version": 1,
-	"nom": "Moon River",
-	"motsCles": [
+	"name": "Moon River",
+	"keywords": [
 		"kingdomino",
 		"dominos",
 		"ranch",
@@ -14,171 +14,171 @@
 		"bruno cathala",
 		"yohan servais"
 	],
-	"symbole": "boeuf",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "ox",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Territoire le plus étendu",
-			"valeur": "plus-grand",
-			"sens": "plus-haut"
+			"label": "Territoire le plus étendu",
+			"value": "plus-grand",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Vaches",
-			"valeur": "vaches",
-			"sens": "plus-haut"
+			"label": "Vaches",
+			"value": "vaches",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "deserts",
-			"libelle": "Déserts",
-			"aide": "Pour chaque territoire : parcelles x pions Vache. Additionnez les territoires du même type. Sans vache : 0",
+			"label": "Déserts",
+			"help": "Pour chaque territoire : parcelles x pions Vache. Additionnez les territoires du même type. Sans vache : 0",
 			"section": "Territoires",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "canyons",
-			"libelle": "Canyons",
+			"label": "Canyons",
 			"section": "Territoires",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "prairies",
-			"libelle": "Prairies",
+			"label": "Prairies",
 			"section": "Territoires",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "forets",
-			"libelle": "Forêts",
+			"label": "Forêts",
 			"section": "Territoires",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "fermes",
-			"libelle": "Fermes",
+			"label": "Fermes",
 			"section": "Territoires",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "pepites",
-			"libelle": "Pépites d'or",
-			"unite": "une pépite",
-			"aide": "Symboles visibles dans tout le ranch : 1 point chacun",
+			"label": "Pépites d'or",
+			"unit": "une pépite",
+			"help": "Symboles visibles dans tout le ranch : 1 point chacun",
 			"section": "Ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "castors",
-			"libelle": "Castors",
-			"unite": "un castor",
-			"aide": "1 point par symbole",
+			"label": "Castors",
+			"unit": "un castor",
+			"help": "1 point par symbole",
 			"section": "Ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "mais",
-			"libelle": "Épis de maïs",
-			"unite": "un épi",
-			"aide": "1 point par symbole",
+			"label": "Épis de maïs",
+			"unit": "un épi",
+			"help": "1 point par symbole",
 			"section": "Ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "chercheuses",
-			"libelle": "Chercheuses d'or",
-			"unite": "une chercheuse d'or",
-			"aide": "Nombre de jetons. Chacun rapporte 1 point par pépite du ranch",
+			"label": "Chercheuses d'or",
+			"unit": "une chercheuse d'or",
+			"help": "Nombre de jetons. Chacun rapporte 1 point par pépite du ranch",
 			"section": "Associés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "trappeurs",
-			"libelle": "Trappeurs",
-			"unite": "un trappeur",
-			"aide": "Nombre de jetons. Chacun rapporte 1 point par castor du ranch",
+			"label": "Trappeurs",
+			"unit": "un trappeur",
+			"help": "Nombre de jetons. Chacun rapporte 1 point par castor du ranch",
 			"section": "Associés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "cultivateurs",
-			"libelle": "Cultivateurs",
-			"unite": "un cultivateur",
-			"aide": "Nombre de jetons. Chacun rapporte 1 point par épi du ranch",
+			"label": "Cultivateurs",
+			"unit": "un cultivateur",
+			"help": "Nombre de jetons. Chacun rapporte 1 point par épi du ranch",
 			"section": "Associés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "scenario",
-			"libelle": "Points du scénario",
-			"aide": "Mode avancé seulement. Chaque groupe valable d'au moins 3 : 10 points, plus 10 par élément au-delà de 3",
+			"label": "Points du scénario",
+			"help": "Mode avancé seulement. Chaque groupe valable d'au moins 3 : 10 points, plus 10 par élément au-delà de 3",
 			"section": "Légendes de l'Ouest",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 500,
-			"raccourcis": [
+			"shortcuts": [
 				10
 			]
 		},
 		{
 			"id": "plus-grand",
-			"libelle": "Parcelles du plus grand territoire",
-			"unite": "une parcelle",
-			"aide": "Avec ou sans vache. Sert seulement à départager une égalité",
+			"label": "Parcelles du plus grand territoire",
+			"unit": "une parcelle",
+			"help": "Avec ou sans vache. Sert seulement à départager une égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 49
 		},
 		{
 			"id": "vaches",
-			"libelle": "Pions Vache du ranch",
-			"unite": "une vache",
-			"aide": "Sert seulement à départager une seconde égalité",
+			"label": "Pions Vache du ranch",
+			"unit": "une vache",
+			"help": "Sert seulement à départager une seconde égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 32
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-chercheuses",
-			"libelle": "Points des chercheuses d'or",
-			"valeur": {
-				"produit": [
+			"label": "Points des chercheuses d'or",
+			"value": {
+				"product": [
 					"chercheuses",
 					"pepites"
 				]
@@ -186,9 +186,9 @@
 		},
 		{
 			"id": "points-trappeurs",
-			"libelle": "Points des trappeurs",
-			"valeur": {
-				"produit": [
+			"label": "Points des trappeurs",
+			"value": {
+				"product": [
 					"trappeurs",
 					"castors"
 				]
@@ -196,9 +196,9 @@
 		},
 		{
 			"id": "points-cultivateurs",
-			"libelle": "Points des cultivateurs",
-			"valeur": {
-				"produit": [
+			"label": "Points des cultivateurs",
+			"value": {
+				"product": [
 					"cultivateurs",
 					"mais"
 				]
@@ -206,7 +206,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"deserts",
 			"canyons",
 			"prairies",
@@ -222,12 +222,12 @@
 		]
 	},
 	"source": {
-		"titre": "Moon River, livret français, Blue Orange, 2023",
+		"title": "Moon River, livret français, Blue Orange, 2023",
 		"url": "https://blueorangegames.eu/wp-content/uploads/2023/07/MoonRiver-Regles-FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte, départage et exemple page 9, scénarios pages 10 à 12. Lignes du carnet de score de la boîte, avec deux cases ajoutées pour départager. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte, départage et exemple page 9, scénarios pages 10 à 12. Lignes du carnet de score de la boîte, avec deux cases ajoutées pour départager. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, ne gardez qu'un pion Vache par parcelle. Seuls les pions comptent, pas les symboles Vache imprimés.",
 		"Les champs de maïs ne rapportent rien comme territoires, seulement leurs épis.",
 		"Légendes de l'Ouest, un scénario par partie : forêts voisines dont une touche la rivière, parcelles à pépites voisines, associés voisins dont un Desperado ou une Voleuse de vaches, ou fermes voisines.",

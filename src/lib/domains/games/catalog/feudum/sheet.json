@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "feudum",
 	"version": 1,
-	"nom": "Feudum",
-	"motsCles": [
+	"name": "Feudum",
+	"keywords": [
 		"mark swanson",
 		"odd bird games",
 		"fief",
@@ -12,144 +12,144 @@
 		"justin schultz",
 		"behemoth"
 	],
-	"symbole": "couronne",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Soufre dans le tonneau",
-			"valeur": "soufre",
-			"sens": "plus-haut"
+			"label": "Soufre dans le tonneau",
+			"value": "soufre",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste des scores",
-			"aide": "Relevés avant le décompte final, une fois comptés l'époque 5 et les points de déloyauté",
-			"type": "nombre",
+			"label": "Points sur la piste des scores",
+			"help": "Relevés avant le décompte final, une fois comptés l'époque 5 et les points de déloyauté",
+			"type": "number",
 			"min": -100,
 			"max": 500
 		},
 		{
 			"id": "voyage",
-			"libelle": "Voyage épique",
-			"aide": "Points de la section où se trouve votre disque. Prenez la plus haute des deux valeurs si vous y êtes en tête, même à égalité",
-			"type": "choix",
+			"label": "Voyage épique",
+			"help": "Points de la section où se trouve votre disque. Prenez la plus haute des deux valeurs si vous y êtes en tête, même à égalité",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Pas de disque"
+					"value": 0,
+					"label": "Pas de disque"
 				},
 				{
-					"valeur": 3
+					"value": 3
 				},
 				{
-					"valeur": 5
+					"value": 5
 				},
 				{
-					"valeur": 7
+					"value": 7
 				},
 				{
-					"valeur": 9
+					"value": 9
 				},
 				{
-					"valeur": 11
+					"value": 11
 				},
 				{
-					"valeur": 13
+					"value": 13
 				},
 				{
-					"valeur": 17,
-					"libelle": "17 (monastère)"
+					"value": 17,
+					"label": "17 (monastère)"
 				}
 			]
 		},
 		{
 			"id": "avant-postes",
-			"libelle": "Avant-postes",
-			"unite": "un avant-poste",
-			"aide": "1 point chacun. Seulement si vous êtes dirigeant, pas serf",
+			"label": "Avant-postes",
+			"unit": "un avant-poste",
+			"help": "1 point chacun. Seulement si vous êtes dirigeant, pas serf",
 			"section": "Lieux que vous dirigez",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "fermes",
-			"libelle": "Fermes",
-			"unite": "une ferme",
-			"aide": "1 point chacune",
+			"label": "Fermes",
+			"unit": "une ferme",
+			"help": "1 point chacune",
 			"section": "Lieux que vous dirigez",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes",
-			"unite": "une ville",
-			"aide": "1 point chacune",
+			"label": "Villes",
+			"unit": "une ville",
+			"help": "1 point chacune",
 			"section": "Lieux que vous dirigez",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "fiefs",
-			"libelle": "Fiefs",
-			"unite": "un fief",
-			"aide": "3 points chacun. Un fief complète aussi un trio de lieux identiques",
+			"label": "Fiefs",
+			"unit": "un fief",
+			"help": "3 points chacun. Un fief complète aussi un trio de lieux identiques",
 			"section": "Lieux que vous dirigez",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "shillings",
-			"libelle": "Shillings",
-			"aide": "Nombre de shillings : 1 point par lot de 3",
+			"label": "Shillings",
+			"help": "Nombre de shillings : 1 point par lot de 3",
 			"section": "Richesses et ordonnances",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "chartes",
-			"libelle": "Chartes avec sceau du Roi",
-			"aide": "Total des points de vos chartes. Une charte sans sceau du Roi ne compte pas",
+			"label": "Chartes avec sceau du Roi",
+			"help": "Total des points de vos chartes. Une charte sans sceau du Roi ne compte pas",
 			"section": "Richesses et ordonnances",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "soufre",
-			"libelle": "Soufre dans votre tonneau",
-			"unite": "un soufre",
-			"aide": "Ne rapporte rien ici : il départage les égalités",
+			"label": "Soufre dans votre tonneau",
+			"unit": "un soufre",
+			"help": "Ne rapporte rien ici : il départage les égalités",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-reste-a",
-			"libelle": "Reste a",
-			"valeur": {
+			"label": "Reste a",
+			"value": {
 				"difference": [
 					"avant-postes",
 					{
-						"produit": [
+						"product": [
 							3,
 							{
 								"quotient": [
@@ -164,12 +164,12 @@
 		},
 		{
 			"id": "interne-reste-f",
-			"libelle": "Reste f",
-			"valeur": {
+			"label": "Reste f",
+			"value": {
 				"difference": [
 					"fermes",
 					{
-						"produit": [
+						"product": [
 							3,
 							{
 								"quotient": [
@@ -184,12 +184,12 @@
 		},
 		{
 			"id": "interne-reste-v",
-			"libelle": "Reste v",
-			"valeur": {
+			"label": "Reste v",
+			"value": {
 				"difference": [
 					"villes",
 					{
-						"produit": [
+						"product": [
 							3,
 							{
 								"quotient": [
@@ -204,44 +204,44 @@
 		},
 		{
 			"id": "interne-trios-un-fief",
-			"libelle": "Trios un fief",
-			"valeur": {
+			"label": "Trios un fief",
+			"value": {
 				"min": [
 					"fiefs",
 					{
-						"somme": [
+						"sum": [
 							{
-								"si": {
+								"if": {
 									"compare": [
 										"interne-reste-a",
 										"=",
 										2
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							},
 							{
-								"si": {
+								"if": {
 									"compare": [
 										"interne-reste-f",
 										"=",
 										2
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							},
 							{
-								"si": {
+								"if": {
 									"compare": [
 										"interne-reste-v",
 										"=",
 										2
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						]
 					}
@@ -250,8 +250,8 @@
 		},
 		{
 			"id": "interne-fiefs-restants",
-			"libelle": "Fiefs restants",
-			"valeur": {
+			"label": "Fiefs restants",
+			"value": {
 				"difference": [
 					"fiefs",
 					"interne-trios-un-fief"
@@ -260,8 +260,8 @@
 		},
 		{
 			"id": "interne-trios-deux-fiefs",
-			"libelle": "Trios deux fiefs",
-			"valeur": {
+			"label": "Trios deux fiefs",
+			"value": {
 				"min": [
 					{
 						"quotient": [
@@ -270,39 +270,39 @@
 						]
 					},
 					{
-						"somme": [
+						"sum": [
 							{
-								"si": {
+								"if": {
 									"compare": [
 										"interne-reste-a",
 										"=",
 										1
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							},
 							{
-								"si": {
+								"if": {
 									"compare": [
 										"interne-reste-f",
 										"=",
 										1
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							},
 							{
-								"si": {
+								"if": {
 									"compare": [
 										"interne-reste-v",
 										"=",
 										1
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						]
 					}
@@ -311,9 +311,9 @@
 		},
 		{
 			"id": "interne-trios",
-			"libelle": "Trios",
-			"valeur": {
-				"somme": [
+			"label": "Trios",
+			"value": {
+				"sum": [
 					{
 						"quotient": [
 							"avant-postes",
@@ -340,7 +340,7 @@
 								"difference": [
 									"interne-fiefs-restants",
 									{
-										"produit": [
+										"product": [
 											2,
 											"interne-trios-deux-fiefs"
 										]
@@ -355,14 +355,14 @@
 		},
 		{
 			"id": "points-lieux",
-			"libelle": "Points des lieux",
-			"valeur": {
-				"somme": [
+			"label": "Points des lieux",
+			"value": {
+				"sum": [
 					"avant-postes",
 					"fermes",
 					"villes",
 					{
-						"produit": [
+						"product": [
 							3,
 							"fiefs"
 						]
@@ -372,9 +372,9 @@
 		},
 		{
 			"id": "points-trios",
-			"libelle": "Points des trios identiques",
-			"valeur": {
-				"produit": [
+			"label": "Points des trios identiques",
+			"value": {
+				"product": [
 					3,
 					"interne-trios"
 				]
@@ -382,8 +382,8 @@
 		},
 		{
 			"id": "points-shillings",
-			"libelle": "Points des shillings",
-			"valeur": {
+			"label": "Points des shillings",
+			"value": {
 				"quotient": [
 					"shillings",
 					3
@@ -392,7 +392,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"voyage",
 			"points-lieux",
@@ -402,12 +402,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Feudum, Odd Bird Games, livret français",
+		"title": "Règle Feudum, Odd Bird Games, livret français",
 		"url": "https://c.tabletopia.com/games/feudum/rules/french-feudum-rulebook-official/fr",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final page 21, voyage épique page 9, chartes page 24. Le livret ne dit pas expressément que plusieurs trios de lieux se cumulent : la feuille les compte tous."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final page 21, voyage épique page 9, chartes page 24. Le livret ne dit pas expressément que plusieurs trios de lieux se cumulent : la feuille les compte tous."
 	},
-	"remarques": [
+	"notes": [
 		"Les statuts de guilde, les paysages, les régions actives et les pénalités de déloyauté se marquent au crépuscule de chaque époque : ils sont déjà sur la piste des scores.",
 		"Trois lieux identiques que vous dirigez rapportent 3 points. Un fief peut remplacer un autre type de lieu : l'application cherche le meilleur partage.",
 		"Égalité : la personne qui a le plus de soufre dans son tonneau l'emporte, sinon la victoire est partagée."

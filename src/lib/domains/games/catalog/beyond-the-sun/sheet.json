@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "beyond-the-sun",
 	"version": 1,
-	"nom": "Beyond the Sun",
-	"motsCles": [
+	"name": "Beyond the Sun",
+	"keywords": [
 		"matagot",
 		"rio grande games",
 		"dennis k. chan",
@@ -13,174 +13,174 @@
 		"civilisation",
 		"soleil"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Disques de production restants",
-			"valeur": "disques",
-			"sens": "plus-bas"
+			"label": "Disques de production restants",
+			"value": "disques",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Cubes Population restants",
-			"valeur": "population",
-			"sens": "plus-haut"
+			"label": "Cubes Population restants",
+			"value": "population",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Cristaux de minerai restants",
-			"valeur": "minerai",
-			"sens": "plus-haut"
+			"label": "Cristaux de minerai restants",
+			"value": "minerai",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "tech-1",
-			"libelle": "Technologies de niveau I",
-			"unite": "une technologie",
-			"aide": "1 point chacune",
+			"label": "Technologies de niveau I",
+			"unit": "une technologie",
+			"help": "1 point chacune",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "tech-2",
-			"libelle": "Technologies de niveau II",
-			"unite": "une technologie",
-			"aide": "2 points chacune, technologies privées de niveau II comprises",
+			"label": "Technologies de niveau II",
+			"unit": "une technologie",
+			"help": "2 points chacune, technologies privées de niveau II comprises",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "tech-3",
-			"libelle": "Technologies de niveau III",
-			"unite": "une technologie",
-			"aide": "3 points chacune, technologies privées de niveau III comprises",
+			"label": "Technologies de niveau III",
+			"unit": "une technologie",
+			"help": "3 points chacune, technologies privées de niveau III comprises",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "tech-4",
-			"libelle": "Points des technologies de niveau IIII",
-			"aide": "Additionnez les points inscrits sur vos cartes, 0 sans carte",
+			"label": "Points des technologies de niveau IIII",
+			"help": "Additionnez les points inscrits sur vos cartes, 0 sans carte",
 			"section": "Technologies",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "automatisation",
-			"libelle": "Points de la piste d'automatisation",
-			"aide": "Additionnez tous les points visibles jusqu'au niveau atteint, puis 1 point par niveau après le septième",
+			"label": "Points de la piste d'automatisation",
+			"help": "Additionnez tous les points visibles jusqu'au niveau atteint, puis 1 point par niveau après le septième",
 			"section": "Faction et espace",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "systemes",
-			"libelle": "Points des systèmes colonisés",
-			"aide": "Additionnez les points au bas de vos cartes Système colonisées",
+			"label": "Points des systèmes colonisés",
+			"help": "Additionnez les points au bas de vos cartes Système colonisées",
 			"section": "Faction et espace",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "avant-postes",
-			"libelle": "Avant-postes",
-			"unite": "un avant-poste",
-			"aide": "1 point par disque sur un système non colonisé ou un système chantier spatial",
+			"label": "Avant-postes",
+			"unit": "un avant-poste",
+			"help": "1 point par disque sur un système non colonisé ou un système chantier spatial",
 			"section": "Faction et espace",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "suprematie",
-			"libelle": "Sol et l'Espace lointain",
-			"unite": "un lieu dominé",
-			"aide": "1 point pour chacun des deux lieux où votre puissance militaire est la plus haute, même à égalité",
+			"label": "Sol et l'Espace lointain",
+			"unit": "un lieu dominé",
+			"help": "1 point pour chacun des deux lieux où votre puissance militaire est la plus haute, même à égalité",
 			"section": "Faction et espace",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 2
 		},
 		{
 			"id": "evenements",
-			"libelle": "Points des événements",
-			"aide": "Cartes Événement qui vous donnent des points, 0 sinon",
+			"label": "Points des événements",
+			"help": "Cartes Événement qui vous donnent des points, 0 sinon",
 			"section": "Événements et accomplissements",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "accomplissements",
-			"libelle": "Points des accomplissements",
-			"aide": "Additionnez les points inscrits au-dessus de vos disques",
+			"label": "Points des accomplissements",
+			"help": "Additionnez les points inscrits au-dessus de vos disques",
 			"section": "Événements et accomplissements",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "disques",
-			"libelle": "Disques de production restants",
-			"aide": "Nourriture et minerai, sur votre plateau de faction ; le plus petit nombre l'emporte",
+			"label": "Disques de production restants",
+			"help": "Nourriture et minerai, sur votre plateau de faction ; le plus petit nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "population",
-			"libelle": "Cubes Population restants",
-			"aide": "Si l'égalité persiste, le plus grand nombre l'emporte",
+			"label": "Cubes Population restants",
+			"help": "Si l'égalité persiste, le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "minerai",
-			"libelle": "Cristaux de minerai restants",
-			"aide": "Dernier départage, le plus grand nombre l'emporte",
+			"label": "Cristaux de minerai restants",
+			"help": "Dernier départage, le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-technologies",
-			"libelle": "Points des technologies",
-			"valeur": {
-				"somme": [
+			"label": "Points des technologies",
+			"value": {
+				"sum": [
 					"tech-1",
 					{
-						"produit": [
+						"product": [
 							2,
 							"tech-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"tech-3"
 						]
@@ -191,7 +191,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-technologies",
 			"automatisation",
 			"systemes",
@@ -202,12 +202,12 @@
 		]
 	},
 	"source": {
-		"titre": "Beyond the Sun Rulebook, Rio Grande Games, 2020, jeu de base (en anglais)",
+		"title": "Beyond the Sun Rulebook, Rio Grande Games, 2020, jeu de base (en anglais)",
 		"url": "https://cdn.1j1ju.com/medias/d8/5b/54-beyond-the-sun-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 11, automatisation page 17. Le livret français de Matagot n'a pas été trouvé : les termes sont traduits de l'anglais. Le livret ne chiffre aucun décompte complet, les exemples sont inventés. L'extension n'est pas couverte."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 11, automatisation page 17. Le livret français de Matagot n'a pas été trouvé : les termes sont traduits de l'anglais. Le livret ne chiffre aucun décompte complet, les exemples sont inventés. L'extension n'est pas couverte."
 	},
-	"remarques": [
+	"notes": [
 		"Un système colonisé rapporte les points de sa carte. Ses disques ne comptent pas en plus comme avant-postes.",
 		"Si l'égalité persiste après les trois départages, la victoire est partagée."
 	]

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "windmill-valley",
 	"version": 1,
-	"nom": "Windmill Valley",
-	"motsCles": [
+	"name": "Windmill Valley",
+	"keywords": [
 		"windmill valley",
 		"moulin",
 		"tulipes",
@@ -14,322 +14,322 @@
 		"board&dice",
 		"pixie games"
 	],
-	"symbole": "roue",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "wheel",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Tulipes dans vos parcelles",
-			"valeur": {
-				"siVide": [
+			"label": "Tulipes dans vos parcelles",
+			"value": {
+				"ifEmpty": [
 					"plantees",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Tulipes dans votre réserve",
-			"valeur": {
-				"siVide": [
+			"label": "Tulipes dans votre réserve",
+			"value": {
+				"ifEmpty": [
 					"reserve",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Moulins sur le plateau principal",
-			"valeur": {
-				"siVide": [
+			"label": "Moulins sur le plateau principal",
+			"value": {
+				"ifEmpty": [
 					"batis",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre score sur la piste avant le décompte final, jetons +100 et +200 compris",
+			"label": "Points sur la piste",
+			"help": "Votre score sur la piste avant le décompte final, jetons +100 et +200 compris",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "contrats",
-			"libelle": "Contrats",
-			"aide": "Total de vos Contrats, comptés un par un. Un Contrat déjà marqué en cours de partie compte encore",
+			"label": "Contrats",
+			"help": "Total de vos Contrats, comptés un par un. Un Contrat déjà marqué en cours de partie compte encore",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "moulins",
-			"libelle": "Groupes de moulins vides",
-			"aide": "Pour chaque groupe vide, par tulipe de sa couleur dans vos parcelles : blanche 1, jaune 1, rouge 2, violette 2, noire 3",
+			"label": "Groupes de moulins vides",
+			"help": "Pour chaque groupe vide, par tulipe de sa couleur dans vos parcelles : blanche 1, jaune 1, rouge 2, violette 2, noire 3",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 84
 		},
 		{
 			"id": "rangee1",
-			"libelle": "Première rangée",
-			"aide": "Complète avec 7 tulipes",
+			"label": "Première rangée",
+			"help": "Complète avec 7 tulipes",
 			"section": "Rangées de tulipes, de haut en bas",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Incomplète"
+					"value": 0,
+					"label": "Incomplète"
 				},
 				{
-					"valeur": 4,
-					"libelle": "Couleurs mêlées : 4"
+					"value": 4,
+					"label": "Couleurs mêlées : 4"
 				},
 				{
-					"valeur": 8,
-					"libelle": "Une seule couleur : 8"
+					"value": 8,
+					"label": "Une seule couleur : 8"
 				}
 			]
 		},
 		{
 			"id": "rangee2",
-			"libelle": "Deuxième rangée",
-			"aide": "Complète avec 7 tulipes",
+			"label": "Deuxième rangée",
+			"help": "Complète avec 7 tulipes",
 			"section": "Rangées de tulipes, de haut en bas",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Incomplète"
+					"value": 0,
+					"label": "Incomplète"
 				},
 				{
-					"valeur": 5,
-					"libelle": "Couleurs mêlées : 5"
+					"value": 5,
+					"label": "Couleurs mêlées : 5"
 				},
 				{
-					"valeur": 9,
-					"libelle": "Une seule couleur : 9"
+					"value": 9,
+					"label": "Une seule couleur : 9"
 				}
 			]
 		},
 		{
 			"id": "rangee3",
-			"libelle": "Troisième rangée",
-			"aide": "Complète avec 7 tulipes",
+			"label": "Troisième rangée",
+			"help": "Complète avec 7 tulipes",
 			"section": "Rangées de tulipes, de haut en bas",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Incomplète"
+					"value": 0,
+					"label": "Incomplète"
 				},
 				{
-					"valeur": 3,
-					"libelle": "Couleurs mêlées : 3"
+					"value": 3,
+					"label": "Couleurs mêlées : 3"
 				},
 				{
-					"valeur": 7,
-					"libelle": "Une seule couleur : 7"
+					"value": 7,
+					"label": "Une seule couleur : 7"
 				}
 			]
 		},
 		{
 			"id": "rangee4",
-			"libelle": "Quatrième rangée",
-			"aide": "Complète avec 7 tulipes",
+			"label": "Quatrième rangée",
+			"help": "Complète avec 7 tulipes",
 			"section": "Rangées de tulipes, de haut en bas",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Incomplète"
+					"value": 0,
+					"label": "Incomplète"
 				},
 				{
-					"valeur": 3,
-					"libelle": "Couleurs mêlées : 3"
+					"value": 3,
+					"label": "Couleurs mêlées : 3"
 				},
 				{
-					"valeur": 6,
-					"libelle": "Une seule couleur : 6"
+					"value": 6,
+					"label": "Une seule couleur : 6"
 				}
 			]
 		},
 		{
 			"id": "colonne1",
-			"libelle": "Première colonne",
-			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"label": "Première colonne",
+			"help": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
 			"section": "Colonnes de tulipes, de gauche à droite",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Rien"
+					"value": 0,
+					"label": "Rien"
 				},
 				{
-					"valeur": 1,
-					"libelle": "4 couleurs différentes : 1"
+					"value": 1,
+					"label": "4 couleurs différentes : 1"
 				},
 				{
-					"valeur": -5,
-					"libelle": "Une couleur en double : -5"
+					"value": -5,
+					"label": "Une couleur en double : -5"
 				}
 			]
 		},
 		{
 			"id": "colonne2",
-			"libelle": "Deuxième colonne",
-			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"label": "Deuxième colonne",
+			"help": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
 			"section": "Colonnes de tulipes, de gauche à droite",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Rien"
+					"value": 0,
+					"label": "Rien"
 				},
 				{
-					"valeur": 2,
-					"libelle": "4 couleurs différentes : 2"
+					"value": 2,
+					"label": "4 couleurs différentes : 2"
 				},
 				{
-					"valeur": -5,
-					"libelle": "Une couleur en double : -5"
+					"value": -5,
+					"label": "Une couleur en double : -5"
 				}
 			]
 		},
 		{
 			"id": "colonne3",
-			"libelle": "Troisième colonne",
-			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"label": "Troisième colonne",
+			"help": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
 			"section": "Colonnes de tulipes, de gauche à droite",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Rien"
+					"value": 0,
+					"label": "Rien"
 				},
 				{
-					"valeur": 3,
-					"libelle": "4 couleurs différentes : 3"
+					"value": 3,
+					"label": "4 couleurs différentes : 3"
 				},
 				{
-					"valeur": -4,
-					"libelle": "Une couleur en double : -4"
+					"value": -4,
+					"label": "Une couleur en double : -4"
 				}
 			]
 		},
 		{
 			"id": "colonne4",
-			"libelle": "Quatrième colonne",
-			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"label": "Quatrième colonne",
+			"help": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
 			"section": "Colonnes de tulipes, de gauche à droite",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Rien"
+					"value": 0,
+					"label": "Rien"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4 couleurs différentes : 4"
+					"value": 4,
+					"label": "4 couleurs différentes : 4"
 				},
 				{
-					"valeur": -4,
-					"libelle": "Une couleur en double : -4"
+					"value": -4,
+					"label": "Une couleur en double : -4"
 				}
 			]
 		},
 		{
 			"id": "colonne5",
-			"libelle": "Cinquième colonne",
-			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"label": "Cinquième colonne",
+			"help": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
 			"section": "Colonnes de tulipes, de gauche à droite",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Rien"
+					"value": 0,
+					"label": "Rien"
 				},
 				{
-					"valeur": 5,
-					"libelle": "4 couleurs différentes : 5"
+					"value": 5,
+					"label": "4 couleurs différentes : 5"
 				},
 				{
-					"valeur": -3,
-					"libelle": "Une couleur en double : -3"
+					"value": -3,
+					"label": "Une couleur en double : -3"
 				}
 			]
 		},
 		{
 			"id": "colonne6",
-			"libelle": "Sixième colonne",
-			"aide": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
+			"label": "Sixième colonne",
+			"help": "Une couleur en double fait perdre des points, même si la colonne est incomplète",
 			"section": "Colonnes de tulipes, de gauche à droite",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Rien"
+					"value": 0,
+					"label": "Rien"
 				},
 				{
-					"valeur": 6,
-					"libelle": "4 couleurs différentes : 6"
+					"value": 6,
+					"label": "4 couleurs différentes : 6"
 				},
 				{
-					"valeur": -2,
-					"libelle": "Une couleur en double : -2"
+					"value": -2,
+					"label": "Une couleur en double : -2"
 				}
 			]
 		},
 		{
 			"id": "plantees",
-			"libelle": "Tulipes dans vos parcelles",
-			"aide": "Nombre de tulipes plantées. Ne rapporte rien, sert à départager",
+			"label": "Tulipes dans vos parcelles",
+			"help": "Nombre de tulipes plantées. Ne rapporte rien, sert à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 28
 		},
 		{
 			"id": "reserve",
-			"libelle": "Tulipes dans votre réserve",
-			"aide": "Nombre de tulipes non plantées. Ne rapporte rien, sert à départager",
+			"label": "Tulipes dans votre réserve",
+			"help": "Nombre de tulipes non plantées. Ne rapporte rien, sert à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "batis",
-			"libelle": "Moulins sur le plateau principal",
-			"aide": "Nombre de vos moulins construits. Ne rapporte rien, sert à départager",
+			"label": "Moulins sur le plateau principal",
+			"help": "Nombre de vos moulins construits. Ne rapporte rien, sert à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 9
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-rangees",
-			"libelle": "Points des rangées",
-			"valeur": {
-				"somme": [
+			"label": "Points des rangées",
+			"value": {
+				"sum": [
 					"rangee1",
 					"rangee2",
 					"rangee3",
@@ -339,9 +339,9 @@
 		},
 		{
 			"id": "points-colonnes",
-			"libelle": "Points des colonnes",
-			"valeur": {
-				"somme": [
+			"label": "Points des colonnes",
+			"value": {
+				"sum": [
 					"colonne1",
 					"colonne2",
 					"colonne3",
@@ -353,7 +353,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"contrats",
 			"moulins",
@@ -362,12 +362,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Windmill Valley, Board&Dice, 2024, livret anglais",
+		"title": "Règle Windmill Valley, Board&Dice, 2024, livret anglais",
 		"url": "https://www.dropbox.com/scl/fi/g6v316nldifv2lgbay27u/windmill_rulebook.pdf?rlkey=81zrhd6exaruimevgl9gsp4m9&dl=0",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 12. Valeurs des rangées et des colonnes lues sur l'image du plateau Ferme, pages 2 et 5. Livret français de Pixie Games non trouvé : les termes français sont à vérifier. Plafonds de la piste et des Contrats choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 12. Valeurs des rangées et des colonnes lues sur l'image du plateau Ferme, pages 2 et 5. Livret français de Pixie Games non trouvé : les termes français sont à vérifier. Plafonds de la piste et des Contrats choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"La septième colonne ne rapporte et ne coûte rien.",
 		"Un groupe de moulins compte seulement si tous ses moulins ont quitté votre plateau Ferme.",
 		"Égalité : le plus de tulipes dans les parcelles, puis dans la réserve, puis le plus de moulins sur le plateau principal. Ensuite, la victoire est partagée.",

@@ -1,37 +1,37 @@
 {
-	"titre": "Qui bâtira la gloire de Memphis ?",
-	"champs": {
+	"title": "Qui bâtira la gloire de Memphis ?",
+	"fields": {
 		"immediats": {
-			"icone": "etoile",
-			"teinte": "violet"
+			"icon": "star",
+			"tint": "purple"
 		},
 		"duat": {
-			"icone": "coeur",
-			"teinte": "rouge"
+			"icon": "heart",
+			"tint": "red"
 		},
 		"contrats": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"necropole": {
-			"icone": "tablette",
-			"teinte": "jaune"
+			"icon": "tablet",
+			"tint": "yellow"
 		},
 		"obelisque": {
-			"icone": "colonne",
-			"teinte": "noir"
+			"icon": "column",
+			"tint": "black"
 		},
 		"grande-pyramide": {
-			"icone": "pyramide",
-			"teinte": "jaune"
+			"icon": "pyramid",
+			"tint": "yellow"
 		},
 		"reines": {
-			"icone": "couronne",
-			"teinte": "orange"
+			"icon": "crown",
+			"tint": "orange"
 		},
 		"purete": {
-			"icone": "plume",
-			"teinte": "bleu"
+			"icon": "feather",
+			"tint": "blue"
 		}
 	}
 }

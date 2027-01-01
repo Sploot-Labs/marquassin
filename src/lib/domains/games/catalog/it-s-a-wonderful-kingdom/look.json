@@ -1,33 +1,33 @@
 {
-	"titre": "Qui montera sur le trône ?",
-	"champs": {
+	"title": "Qui montera sur le trône ?",
+	"fields": {
 		"bruts": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"combos": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"quete": {
-			"icone": "drapeau",
-			"teinte": "vert"
+			"icon": "flag",
+			"tint": "green"
 		},
 		"cartes": {
-			"icone": "carte",
-			"teinte": "gris"
+			"icon": "card",
+			"tint": "gray"
 		},
 		"soldats": {
-			"icone": "epee",
-			"teinte": "brun"
+			"icon": "sword",
+			"tint": "brown"
 		},
 		"calamites": {
-			"icone": "feu",
-			"teinte": "rouge"
+			"icon": "fire",
+			"tint": "red"
 		},
 		"menaces": {
-			"icone": "crane",
-			"teinte": "noir"
+			"icon": "skull",
+			"tint": "black"
 		}
 	}
 }

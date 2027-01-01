@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"sesterces": 38,
@@ -33,18 +33,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 114,
 			"B": 64
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : maximums et mains presque vides",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : maximums et mains presque vides",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"sesterces": 9,
@@ -74,18 +74,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 179,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée par le Præfectus Magnus",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée par le Præfectus Magnus",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"sesterces": 20,
@@ -117,11 +117,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

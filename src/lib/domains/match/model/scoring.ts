@@ -5,7 +5,7 @@ import type { Match, Participant } from './match.ts';
 export function entryKey(round: Round, participant: string, field: string): string {
 	return `${round}|${participant}|${field}`;
 }
-type ScoringInput = Pick<Match, 'feuille' | 'participants' | 'manches' | 'saisies'>;
+type ScoringInput = Pick<Match, 'sheet' | 'participants' | 'rounds' | 'entries'>;
 
 interface Context {
 	match: ScoringInput;
@@ -22,18 +22,18 @@ function knownSum(values: (number | null)[]): number | null {
 }
 
 function readName(name: string, ctx: Context): number | null {
-	const { feuille: sheet, saisies: entries, manches: rounds } = ctx.match;
-	const field = sheet.champs.find((c) => c.id === name);
+	const { sheet, entries, rounds } = ctx.match;
+	const field = sheet.fields.find((c) => c.id === name);
 	if (field) {
-		const wholeMatch = field.portee === 'partie';
+		const wholeMatch = field.scope === 'match';
 		const readAt = (m: Round) =>
 			fieldValue(field, entries[entryKey(m, ctx.participant, field.id)]?.v);
 		if (wholeMatch) return readAt('F');
 		if (ctx.round !== 'F') return readAt(ctx.round);
 		return knownSum(Array.from({ length: rounds }, (_, m) => readAt(m)));
 	}
-	const computation = sheet.calculs?.find((c) => c.id === name);
-	return computation ? evaluate(computation.valeur, ctx) : null;
+	const computation = sheet.computations?.find((c) => c.id === name);
+	return computation ? evaluate(computation.value, ctx) : null;
 }
 
 function evaluateAll(exprs: Expr[], ctx: Context): number[] | null {
@@ -53,18 +53,18 @@ function evaluateAll(exprs: Expr[], ctx: Context): number[] | null {
 function evaluate(e: Expr, ctx: Context): number | null {
 	if (typeof e === 'number') return e;
 	if (typeof e === 'string') return readName(e, ctx);
-	if ('somme' in e) return knownSum(e.somme.map((x) => evaluate(x, ctx)));
-	if ('produit' in e) return evaluateAll(e.produit, ctx)?.reduce((a, b) => a * b, 1) ?? null;
-	if ('oppose' in e) {
-		const v = evaluate(e.oppose, ctx);
+	if ('sum' in e) return knownSum(e.sum.map((x) => evaluate(x, ctx)));
+	if ('product' in e) return evaluateAll(e.product, ctx)?.reduce((a, b) => a * b, 1) ?? null;
+	if ('negate' in e) {
+		const v = evaluate(e.negate, ctx);
 		return v === null ? null : 0 - v;
 	}
 	if ('difference' in e) {
 		const v = evaluateAll(e.difference, ctx);
 		return v ? v[0]! - v[1]! : null;
 	}
-	if ('absolu' in e) {
-		const v = evaluate(e.absolu, ctx);
+	if ('absolute' in e) {
+		const v = evaluate(e.absolute, ctx);
 		return v === null ? null : Math.abs(v);
 	}
 	if ('min' in e) {
@@ -79,34 +79,34 @@ function evaluate(e: Expr, ctx: Context): number | null {
 		const v = evaluateAll(e.quotient, ctx);
 		return v && v[1] !== 0 ? Math.floor(v[0]! / v[1]!) : null;
 	}
-	if ('parManche' in e) {
+	if ('perRound' in e) {
 		if (ctx.round === 'F') return null;
-		return e.parManche[Math.min(ctx.round, e.parManche.length - 1)] ?? null;
+		return e.perRound[Math.min(ctx.round, e.perRound.length - 1)] ?? null;
 	}
-	if ('numeroManche' in e) return ctx.round === 'F' ? null : ctx.round + 1;
-	if ('nombreJoueurs' in e) return ctx.active.length;
+	if ('roundNumber' in e) return ctx.round === 'F' ? null : ctx.round + 1;
+	if ('playerCount' in e) return ctx.active.length;
 	if ('total' in e) return ctx.total;
-	if ('siVide' in e) return evaluate(e.siVide[0], ctx) ?? evaluate(e.siVide[1], ctx);
-	if ('si' in e) {
-		const c = test(e.si, ctx);
-		return c === null ? null : evaluate(c ? e.alors : e.sinon, ctx);
+	if ('ifEmpty' in e) return evaluate(e.ifEmpty[0], ctx) ?? evaluate(e.ifEmpty[1], ctx);
+	if ('if' in e) {
+		const c = test(e.if, ctx);
+		return c === null ? null : evaluate(c ? e.then : e.else, ctx);
 	}
 	if ('table' in e) {
-		const v = evaluate(e.table.valeur, ctx);
+		const v = evaluate(e.table.value, ctx);
 		if (v === null) return null;
 		const i = Math.max(0, Math.min(Math.floor(v), e.table.points.length - 1));
 		return e.table.points[i] ?? null;
 	}
-	if ('paliers' in e) {
-		const v = evaluate(e.paliers.valeur, ctx);
+	if ('tiers' in e) {
+		const v = evaluate(e.tiers.value, ctx);
 		if (v === null) return null;
 		let points = 0;
 		let reached = -Infinity;
-		for (const [threshold, p] of e.paliers.seuils)
+		for (const [threshold, p] of e.tiers.thresholds)
 			if (v >= threshold && threshold > reached) [reached, points] = [threshold, p];
 		return points;
 	}
-	const { operation, valeur: value } = e.autres;
+	const { operation, value } = e.others;
 	const values = ctx.active
 		.filter((p) => p.id !== ctx.participant)
 		.map((p) => evaluate(value, { ...ctx, participant: p.id }))
@@ -139,15 +139,15 @@ function test(c: Condition, ctx: Context): boolean | null {
 				return g >= d;
 		}
 	}
-	if ('et' in c) {
-		const r = c.et.map((x) => test(x, ctx));
+	if ('and' in c) {
+		const r = c.and.map((x) => test(x, ctx));
 		return r.includes(false) ? false : r.includes(null) ? null : true;
 	}
-	if ('ou' in c) {
-		const r = c.ou.map((x) => test(x, ctx));
+	if ('or' in c) {
+		const r = c.or.map((x) => test(x, ctx));
 		return r.includes(true) ? true : r.includes(null) ? null : false;
 	}
-	const r = test(c.non, ctx);
+	const r = test(c.not, ctx);
 	return r === null ? null : !r;
 }
 
@@ -185,17 +185,17 @@ export interface Results {
 }
 
 function computeCell(ctx: Context, score: Expr | undefined): CellResult {
-	const { feuille: sheet, saisies: entries } = ctx.match;
-	const scope = ctx.round === 'F' ? 'partie' : 'manche';
+	const { sheet, entries } = ctx.match;
+	const scope = ctx.round === 'F' ? 'match' : 'round';
 	const computations: Record<string, number | null> = {};
-	for (const c of sheet.calculs ?? [])
-		if ((c.portee ?? 'manche') === scope) computations[c.id] = evaluate(c.valeur, ctx);
+	for (const c of sheet.computations ?? [])
+		if ((c.scope ?? 'round') === scope) computations[c.id] = evaluate(c.value, ctx);
 	const fields = fieldsOf(sheet, ctx.round);
 	const missing = fields
 		.filter(
 			(c) =>
-				!c.facultatif &&
-				c.type !== 'case' &&
+				!c.optional &&
+				c.type !== 'check' &&
 				fieldValue(c, entries[entryKey(ctx.round, ctx.participant, c.id)]?.v) === null
 		)
 		.map((c) => c.id);
@@ -214,13 +214,13 @@ function computeCell(ctx: Context, score: Expr | undefined): CellResult {
 }
 
 export function computeScores(match: ScoringInput): Results {
-	const { feuille: sheet, participants } = match;
-	const active = participants.filter((p) => !p.retire);
+	const { sheet, participants } = match;
+	const active = participants.filter((p) => !p.removed);
 	const final = hasFinalRound(sheet) || sheet.final !== undefined;
 
 	const results = participants.map((participant): ParticipantResult => {
 		const base = { match, active, participant: participant.id, total: null };
-		const rounds = Array.from({ length: match.manches }, (_, round) =>
+		const rounds = Array.from({ length: match.rounds }, (_, round) =>
 			computeCell({ ...base, round }, sheet.score)
 		);
 		const roundsTotal = knownSum(rounds.map((m) => m.score));
@@ -231,8 +231,8 @@ export function computeScores(match: ScoringInput): Results {
 			rounds,
 			final: finalCell,
 			total: knownSum([roundsTotal, finalCell?.score ?? null]),
-			victory: sheet.victoires?.find((x) => (evaluate(x.valeur, finalCtx) ?? 0) > 0)?.libelle ?? null,
-			tieBreaks: (sheet.departage ?? []).map((d) => evaluate(d.valeur, finalCtx)),
+			victory: sheet.victories?.find((x) => (evaluate(x.value, finalCtx) ?? 0) > 0)?.label ?? null,
+			tieBreaks: (sheet.tieBreaks ?? []).map((d) => evaluate(d.value, finalCtx)),
 			rank: 0,
 			tied: false,
 			winner: false
@@ -240,7 +240,7 @@ export function computeScores(match: ScoringInput): Results {
 	});
 
 	const { ranking, tieBreak } = rank(results, sheet);
-	const playing = results.filter((r) => !r.participant.retire);
+	const playing = results.filter((r) => !r.participant.removed);
 	const decided = playing.some((r) => r.victory);
 	/* A decided victory stops the count: what is missing is no longer expected. */
 	const emptyCells = decided ? 0 : playing.reduce(
@@ -253,10 +253,10 @@ export function computeScores(match: ScoringInput): Results {
 	const lastComplete =
 		playing.length > 0 && playing.every((r) => (r.rounds.at(-1)?.missing.length ?? 1) === 0);
 	const finalComplete = playing.every((r) => (r.final?.missing.length ?? 0) === 0);
-	const threshold = sheet.seuilFin;
+	const threshold = sheet.endThreshold;
 	const thresholdReached =
 		threshold !== undefined && playing.some((r) => r.total !== null && r.total >= threshold);
-	const roundsDone = sheet.manches !== null && match.manches >= sheet.manches;
+	const roundsDone = sheet.rounds !== null && match.rounds >= sheet.rounds;
 
 	return {
 		participants: results,
@@ -271,7 +271,7 @@ export function computeScores(match: ScoringInput): Results {
 export const noPoints = (r: Results): boolean => r.ranking.every((x) => x.total === null && x.victory === null);
 
 /** No cell filled: there is nothing to lose. A bid without a score is already an entry. */
-export const nothingEntered = ({ saisies: entries }: Pick<Match, 'saisies'>): boolean =>
+export const nothingEntered = ({ entries }: Pick<Match, 'entries'>): boolean =>
 	Object.values(entries).every(({ v }) => v === null || v === false);
 
 export interface Omission {
@@ -280,9 +280,9 @@ export interface Omission {
 }
 
 /** Who stayed empty in a round where someone else has points. */
-export function findOmissions({ feuille: sheet }: Pick<Match, 'feuille'>, r: Results): Omission[] {
+export function findOmissions({ sheet }: Pick<Match, 'sheet'>, r: Results): Omission[] {
 	if (r.ranking.some((x) => x.victory)) return [];
-	const playing = r.participants.filter((x) => !x.participant.retire);
+	const playing = r.participants.filter((x) => !x.participant.removed);
 	const rounds: Round[] = (playing[0]?.rounds ?? []).map((_, i) => i);
 	if (hasFinalRound(sheet)) rounds.push('F');
 	return rounds.flatMap((round) => {
@@ -292,26 +292,26 @@ export function findOmissions({ feuille: sheet }: Pick<Match, 'feuille'>, r: Res
 	});
 }
 
-function compare(a: number | null, b: number | null, direction: 'plus-haut' | 'plus-bas'): number {
+function compare(a: number | null, b: number | null, direction: 'highest' | 'lowest'): number {
 	if (a === b) return 0;
 	if (a === null) return 1;
 	if (b === null) return -1;
-	return direction === 'plus-haut' ? b - a : a - b;
+	return direction === 'highest' ? b - a : a - b;
 }
 
 function rank(results: ParticipantResult[], sheet: Sheet) {
-	const criteria = sheet.departage ?? [];
+	const criteria = sheet.tieBreaks ?? [];
 	const compareResults = (a: ParticipantResult, b: ParticipantResult) => {
 		if (!a.victory !== !b.victory) return a.victory ? -1 : 1;
-		const t = compare(a.total, b.total, sheet.gagnant);
+		const t = compare(a.total, b.total, sheet.winner);
 		if (t !== 0) return t;
 		for (const [i, c] of criteria.entries()) {
-			const d = compare(a.tieBreaks[i] ?? null, b.tieBreaks[i] ?? null, c.sens);
+			const d = compare(a.tieBreaks[i] ?? null, b.tieBreaks[i] ?? null, c.direction);
 			if (d !== 0) return d;
 		}
 		return 0;
 	};
-	const ranking = results.filter((r) => !r.participant.retire).sort(compareResults);
+	const ranking = results.filter((r) => !r.participant.removed).sort(compareResults);
 	ranking.forEach((r, i) => {
 		const previous = ranking[i - 1];
 		r.rank = previous && compareResults(previous, r) === 0 ? previous.rank : i + 1;
@@ -324,7 +324,7 @@ function rank(results: ParticipantResult[], sheet: Sheet) {
 	let tieBreak: string | null = null;
 	if (first && second && !first.victory && first.total !== null && first.total === second.total) {
 		const i = criteria.findIndex((_, k) => first.tieBreaks[k] !== second.tieBreaks[k]);
-		tieBreak = criteria[i]?.libelle ?? null;
+		tieBreak = criteria[i]?.label ?? null;
 	}
 	return { ranking, tieBreak };
 }

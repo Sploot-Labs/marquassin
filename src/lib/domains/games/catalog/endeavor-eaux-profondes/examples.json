@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 15 (A, violet) ; objectifs de B, jaune, et de C, rouge, déduits du livret, leurs autres cases inventées",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 15 (A, violet) ; objectifs de B, jaune, et de C, rouge, déduits du livret, leurs autres cases inventées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 7,
@@ -49,19 +49,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 69,
 			"B": 56,
 			"C": 56
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 4,
@@ -93,19 +93,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : pistes à 0 et restes insuffisants pour un point",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pistes à 0 et restes insuffisants pour un point",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 0,
@@ -137,11 +137,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

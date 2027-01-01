@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "Trieste reliée, contrats et trois investisseurs",
-		"manches": 1,
-		"saisies": {
+		"name": "Trieste reliée, contrats et trois investisseurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 200,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 483,
 			"B": 200
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "dix investisseurs, douze investisseurs et solde négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "dix investisseurs, douze investisseurs et solde négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 500,
@@ -60,12 +60,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": -100,
 			"C": -50
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

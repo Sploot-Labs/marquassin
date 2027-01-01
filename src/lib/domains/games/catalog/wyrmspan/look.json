@@ -1,46 +1,46 @@
 {
-	"titre": "Quelle caverne ronronne le plus fort ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Quelle caverne ronronne le plus fort ?",
+	"columns": 2,
+	"fields": {
 		"dragons": {
-			"icone": "montagne",
-			"teinte": "rouge"
+			"icon": "mountain",
+			"tint": "red"
 		},
 		"capacites": {
-			"icone": "feu",
-			"teinte": "orange"
+			"icon": "fire",
+			"tint": "orange"
 		},
 		"guilde": {
-			"icone": "bouclier",
-			"teinte": "violet"
+			"icon": "shield",
+			"tint": "purple"
 		},
 		"objectifs": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"oeufs": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"stockees": {
-			"icone": "viande",
-			"teinte": "brun"
+			"icon": "meat",
+			"tint": "brown"
 		},
 		"glissees": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"restes": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		},
 		"dragons-visibles": {
-			"icone": "dino",
-			"teinte": "vert"
+			"icon": "dino",
+			"tint": "green"
 		}
 	},
 	"video": "aQx6B7mjiV4"

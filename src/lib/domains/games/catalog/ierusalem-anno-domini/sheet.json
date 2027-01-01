@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "ierusalem-anno-domini",
 	"version": 1,
-	"nom": "Ierusalem: Anno Domini",
-	"motsCles": [
+	"name": "Ierusalem: Anno Domini",
+	"keywords": [
 		"ierusalem",
 		"jérusalem",
 		"anno domini",
@@ -15,111 +15,111 @@
 		"paraboles",
 		"cartes"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Tuile Illumination non utilisée",
-			"valeur": "illumination",
-			"sens": "plus-haut"
+			"label": "Tuile Illumination non utilisée",
+			"value": "illumination",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Faveurs rendues",
-			"valeur": "faveurs",
-			"sens": "plus-haut"
+			"label": "Faveurs rendues",
+			"value": "faveurs",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Position de votre marqueur en fin de partie. Ajoutez 100 s'il est retourné",
-			"type": "nombre",
+			"label": "Points sur la piste",
+			"help": "Position de votre marqueur en fin de partie. Ajoutez 100 s'il est retourné",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "paraboles",
-			"libelle": "Tuiles Parabole",
-			"unite": "une Parabole",
-			"aide": "1, 3, 6, 10, 13, 15 ou 18 points selon leur nombre",
-			"type": "compteur",
+			"label": "Tuiles Parabole",
+			"unit": "une Parabole",
+			"help": "1, 3, 6, 10, 13, 15 ou 18 points selon leur nombre",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "jesus",
-			"libelle": "Places derrière Jésus",
-			"aide": "Par disciple : 7 points au premier rang, puis 6, 5 et 4",
+			"label": "Places derrière Jésus",
+			"help": "Par disciple : 7 points au premier rang, puis 6, 5 et 4",
 			"section": "La Cène",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 88
 		},
 		{
 			"id": "apotres",
-			"libelle": "Places derrière les apôtres",
-			"aide": "Au premier rang : violet 4, orange 5, blanc 6. Un point de moins par rang. Les coins comptent, sauf à côté de Judas",
+			"label": "Places derrière les apôtres",
+			"help": "Au premier rang : violet 4, orange 5, blanc 6. Un point de moins par rang. Les coins comptent, sauf à côté de Judas",
 			"section": "La Cène",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "judas",
-			"libelle": "Points perdus derrière Judas",
-			"aide": "Par disciple : 5 au premier rang, puis 4 et 3, coin compris. Notez le total sans signe moins, il sera retiré",
+			"label": "Points perdus derrière Judas",
+			"help": "Par disciple : 5 au premier rang, puis 4 et 3, coin compris. Notez le total sans signe moins, il sera retiré",
 			"section": "La Cène",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "offrandes",
-			"libelle": "Offrandes dans l'entrepôt",
-			"unite": "une offrande",
-			"aide": "1 point par jeton",
+			"label": "Offrandes dans l'entrepôt",
+			"unit": "une offrande",
+			"help": "1 point par jeton",
 			"section": "Votre plateau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "illumination",
-			"libelle": "Tuile Illumination non utilisée",
-			"aide": "5 points si elle est encore sur votre plateau",
+			"label": "Tuile Illumination non utilisée",
+			"help": "5 points si elle est encore sur votre plateau",
 			"section": "Votre plateau",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5
 		},
 		{
 			"id": "faveurs",
-			"libelle": "Faveurs rendues",
-			"unite": "une faveur",
-			"aide": "Cases avancées sur la piste des Faveurs. La plus grande valeur l'emporte",
+			"label": "Faveurs rendues",
+			"unit": "une faveur",
+			"help": "Cases avancées sur la piste des Faveurs. La plus grande valeur l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-paraboles",
-			"libelle": "Points des Paraboles",
-			"valeur": {
+			"label": "Points des Paraboles",
+			"value": {
 				"table": {
-					"valeur": "paraboles",
+					"value": "paraboles",
 					"points": [
 						0,
 						1,
@@ -137,7 +137,7 @@
 	"score": {
 		"difference": [
 			{
-				"somme": [
+				"sum": [
 					"piste",
 					"points-paraboles",
 					"jesus",
@@ -147,7 +147,7 @@
 				]
 			},
 			{
-				"siVide": [
+				"ifEmpty": [
 					"judas",
 					0
 				]
@@ -155,12 +155,12 @@
 		]
 	},
 	"source": {
-		"titre": "Ierusalem: Anno Domini, Rulebook, Devir, livret anglais",
+		"title": "Ierusalem: Anno Domini, Rulebook, Devir, livret anglais",
 		"url": "https://gamers-hq.de/media/pdf/ed/55/13/Ierusalem_ENG.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par une boutique, décompte pages 20 et 21. Livret français introuvable : les termes sont traduits de l'anglais et peuvent différer de ceux de la boîte. Le mode solo contre Barabbas n'est pas couvert."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par une boutique, décompte pages 20 et 21. Livret français introuvable : les termes sont traduits de l'anglais et peuvent différer de ceux de la boîte. Le mode solo contre Barabbas n'est pas couvert."
 	},
-	"remarques": [
+	"notes": [
 		"Les points gagnés pendant la partie (Paraboles, ensembles d'apôtres, tuiles du Sanhédrin) sont déjà sur la piste : ne les comptez pas deux fois.",
 		"Si l'égalité persiste après les faveurs, la victoire est partagée."
 	]

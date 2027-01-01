@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, 14 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, 14 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"blanc": 4,
@@ -13,14 +13,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 14
 		}
 	},
 	{
-		"nom": "cinq feux complets",
-		"manches": 1,
-		"saisies": {
+		"name": "cinq feux complets",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"blanc": 5,
@@ -31,14 +31,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25
 		}
 	},
 	{
-		"nom": "troisième jeton rouge, partie perdue",
-		"manches": 1,
-		"saisies": {
+		"name": "troisième jeton rouge, partie perdue",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"blanc": 4,
@@ -50,7 +50,7 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0
 		}
 	}

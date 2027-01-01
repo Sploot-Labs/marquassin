@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "scythe",
 	"version": 1,
-	"nom": "Scythe",
-	"motsCles": [
+	"name": "Scythe",
+	"keywords": [
 		"stonemaier",
 		"jamey stegmaier",
 		"matagot",
@@ -11,42 +11,42 @@
 		"europa",
 		"jakub rozalski"
 	],
-	"symbole": "etoile",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "star",
+	"theme": "metropolis",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ouvriers, mechs et bâtiments",
-			"valeur": "unites",
-			"sens": "plus-haut"
+			"label": "Ouvriers, mechs et bâtiments",
+			"value": "unites",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Puissance",
-			"valeur": "puissance",
-			"sens": "plus-haut"
+			"label": "Puissance",
+			"value": "puissance",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Popularité",
-			"valeur": "popularite",
-			"sens": "plus-haut"
+			"label": "Popularité",
+			"value": "popularite",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Ressources contrôlées",
-			"valeur": "ressources",
-			"sens": "plus-haut"
+			"label": "Ressources contrôlées",
+			"value": "ressources",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Territoires, puis étoiles",
-			"valeur": {
-				"somme": [
+			"label": "Territoires, puis étoiles",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							10,
 							"territoires"
 						]
@@ -54,124 +54,124 @@
 					"etoiles"
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "pieces",
-			"libelle": "Pièces en main",
-			"aide": "L'argent gagné pendant la partie",
-			"type": "nombre",
+			"label": "Pièces en main",
+			"help": "L'argent gagné pendant la partie",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "popularite",
-			"libelle": "Popularité",
-			"unite": "un point de popularité",
-			"aide": "Votre niveau sur la piste fixe la valeur des étoiles, territoires et ressources",
-			"type": "compteur",
+			"label": "Popularité",
+			"unit": "un point de popularité",
+			"help": "Votre niveau sur la piste fixe la valeur des étoiles, territoires et ressources",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "etoiles",
-			"libelle": "Étoiles placées",
-			"unite": "une étoile",
-			"aide": "3, 4 ou 5 pièces chacune selon la popularité",
+			"label": "Étoiles placées",
+			"unit": "une étoile",
+			"help": "3, 4 ou 5 pièces chacune selon la popularité",
 			"section": "Conquêtes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "territoires",
-			"libelle": "Territoires contrôlés",
-			"unite": "un territoire",
-			"aide": "2, 3 ou 4 pièces chacun ; lacs compris, sans les bases, et l'Usine compte ici pour un",
+			"label": "Territoires contrôlés",
+			"unit": "un territoire",
+			"help": "2, 3 ou 4 pièces chacun ; lacs compris, sans les bases, et l'Usine compte ici pour un",
 			"section": "Conquêtes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "usine",
-			"libelle": "Usine contrôlée",
-			"aide": "Elle vaut 3 territoires : deux de plus sont ajoutés pour vous",
+			"label": "Usine contrôlée",
+			"help": "Elle vaut 3 territoires : deux de plus sont ajoutés pour vous",
 			"section": "Conquêtes",
-			"type": "case",
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources contrôlées",
-			"unite": "une ressource",
-			"aide": "1, 2 ou 3 pièces par lot de deux ; les ouvriers ne sont pas des ressources",
+			"label": "Ressources contrôlées",
+			"unit": "une ressource",
+			"help": "1, 2 ou 3 pièces par lot de deux ; les ouvriers ne sont pas des ressources",
 			"section": "Conquêtes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "batiments",
-			"libelle": "Tuile bonus Bâtiment",
-			"aide": "Pièces indiquées par la tuile de la partie",
+			"label": "Tuile bonus Bâtiment",
+			"help": "Pièces indiquées par la tuile de la partie",
 			"section": "Conquêtes",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0
+					"value": 0
 				},
 				{
-					"valeur": 2
+					"value": 2
 				},
 				{
-					"valeur": 4
+					"value": 4
 				},
 				{
-					"valeur": 6
+					"value": 6
 				},
 				{
-					"valeur": 9
+					"value": 9
 				}
 			]
 		},
 		{
 			"id": "unites",
-			"libelle": "Ouvriers, mechs et bâtiments",
-			"unite": "une pièce sur le plateau",
-			"aide": "Premier départage ; ne comptez pas votre personnage",
+			"label": "Ouvriers, mechs et bâtiments",
+			"unit": "une pièce sur le plateau",
+			"help": "Premier départage ; ne comptez pas votre personnage",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "puissance",
-			"libelle": "Puissance",
-			"unite": "un point de puissance",
-			"aide": "Deuxième départage",
+			"label": "Puissance",
+			"unit": "un point de puissance",
+			"help": "Deuxième départage",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "pts-etoiles",
-			"libelle": "Pièces des étoiles",
-			"valeur": {
-				"produit": [
+			"label": "Pièces des étoiles",
+			"value": {
+				"product": [
 					"etoiles",
 					{
-						"paliers": {
-							"valeur": "popularite",
-							"seuils": [
+						"tiers": {
+							"value": "popularite",
+							"thresholds": [
 								[
 									0,
 									3
@@ -192,19 +192,19 @@
 		},
 		{
 			"id": "pts-territoires",
-			"libelle": "Pièces des territoires",
-			"valeur": {
-				"produit": [
+			"label": "Pièces des territoires",
+			"value": {
+				"product": [
 					{
-						"somme": [
+						"sum": [
 							"territoires",
 							"usine"
 						]
 					},
 					{
-						"paliers": {
-							"valeur": "popularite",
-							"seuils": [
+						"tiers": {
+							"value": "popularite",
+							"thresholds": [
 								[
 									0,
 									2
@@ -225,9 +225,9 @@
 		},
 		{
 			"id": "pts-ressources",
-			"libelle": "Pièces des ressources",
-			"valeur": {
-				"produit": [
+			"label": "Pièces des ressources",
+			"value": {
+				"product": [
 					{
 						"quotient": [
 							"ressources",
@@ -235,9 +235,9 @@
 						]
 					},
 					{
-						"paliers": {
-							"valeur": "popularite",
-							"seuils": [
+						"tiers": {
+							"value": "popularite",
+							"thresholds": [
 								[
 									0,
 									1
@@ -258,7 +258,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"pieces",
 			"pts-etoiles",
 			"pts-territoires",
@@ -267,12 +267,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Scythe, Stonemaier Games, version française",
+		"title": "Règle Scythe, Stonemaier Games, version française",
 		"url": "https://cdn.1j1ju.com/medias/5a/7a/16-scythe-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie du livret hébergée par 1jour-1jeu. Le livret ne dit pas si l'Usine vaut un ou trois territoires au départage : elle en vaut un ici. Extensions et livret solo Automa non vérifiés."
+		"checkedOn": "2026-12-27",
+		"note": "Copie du livret hébergée par 1jour-1jeu. Le livret ne dit pas si l'Usine vaut un ou trois territoires au départage : elle en vaut un ici. Extensions et livret solo Automa non vérifiés."
 	},
-	"remarques": [
+	"notes": [
 		"La partie s'arrête dès qu'une sixième étoile est placée.",
 		"Popularité de 0 à 6 : 3 pièces par étoile, 2 par territoire, 1 par lot de deux ressources. De 7 à 12 : 4, 3 et 2. De 13 à 18 : 5, 4 et 3.",
 		"Un bâtiment seul suffit à contrôler un territoire, sauf si une unité adverse s'y trouve.",

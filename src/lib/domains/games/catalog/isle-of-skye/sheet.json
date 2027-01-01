@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "isle-of-skye",
 	"version": 1,
-	"nom": "Isle of Skye : de laird à roi",
-	"motsCles": [
+	"name": "Isle of Skye : de laird à roi",
+	"keywords": [
 		"from chieftain to king",
 		"ile de skye",
 		"ecosse",
@@ -14,32 +14,32 @@
 		"whisky",
 		"parchemins"
 	],
-	"symbole": "mouton",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "sheep",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": null,
-	"nomManche": "Tour",
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": null,
+	"roundName": "Tour",
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pièces d'or",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Pièces d'or",
+			"value": "pieces",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "tuiles",
-			"libelle": "Tuiles Score du tour",
-			"aide": "Total des points des tuiles Score en jeu ce tour. Les rubans A à D de la piste compte-tours les indiquent",
-			"type": "nombre",
+			"label": "Tuiles Score du tour",
+			"help": "Total des points des tuiles Score en jeu ce tour. Les rubans A à D de la piste compte-tours les indiquent",
+			"type": "number",
 			"min": 0,
 			"max": 100,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				2,
 				3,
@@ -48,74 +48,74 @@
 		},
 		{
 			"id": "parchemins-ouverts",
-			"libelle": "Parchemins, zone non complétée",
-			"aide": "Total des points de vos parchemins situés dans une zone encore ouverte",
+			"label": "Parchemins, zone non complétée",
+			"help": "Total des points de vos parchemins situés dans une zone encore ouverte",
 			"section": "Parchemins",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "parchemins-fermes",
-			"libelle": "Parchemins, zone complétée",
-			"aide": "Total de leurs points avant doublement. L'application les compte double",
+			"label": "Parchemins, zone complétée",
+			"help": "Total de leurs points avant doublement. L'application les compte double",
 			"section": "Parchemins",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces d'or",
-			"aide": "Valeur de l'or qui vous reste. 1 point par tranche de 5",
+			"label": "Pièces d'or",
+			"help": "Valeur de l'or qui vous reste. 1 point par tranche de 5",
 			"section": "Trésor",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-fermes",
-			"libelle": "Parchemins doublés",
-			"valeur": {
-				"produit": [
+			"label": "Parchemins doublés",
+			"value": {
+				"product": [
 					2,
 					"parchemins-fermes"
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-or",
-			"libelle": "Points de l'or",
-			"valeur": {
+			"label": "Points de l'or",
+			"value": {
 				"quotient": [
 					"pieces",
 					5
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		}
 	],
 	"score": "tuiles",
 	"final": {
-		"somme": [
+		"sum": [
 			"parchemins-ouverts",
 			"points-fermes",
 			"points-or"
 		]
 	},
 	"source": {
-		"titre": "Règle Isle of Skye : de laird à roi, Funforge, 2016",
+		"title": "Règle Isle of Skye : de laird à roi, Funforge, 2016",
 		"url": "https://cdn.1j1ju.com/medias/18/4e/93-isle-of-skye-de-laird-a-roi-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français hébergé par 1jour-1jeu. Il ne donne pas d'exemple de score complet. Les extensions ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français hébergé par 1jour-1jeu. Il ne donne pas d'exemple de score complet. Les extensions ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"La partie dure 6 tours de 2 à 4 personnes, et 5 tours à 5 personnes.",
 		"Un parchemin rapporte 1 point par paire de moutons, de tuiles Whisky ou de bateaux, ou 1 point par tête de bétail, broch, ferme ou phare, selon son dessin.",
 		"Tuiles Score qui comparent les clans : 5 points au premier, 2 au deuxième. À égalité en tête, chacun marque 5 et personne ne marque 2. À égalité au deuxième rang, chacun marque 2. Il faut posséder au moins un élément compté.",

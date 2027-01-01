@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "monopoly-pokemon",
   "version": 1,
-  "nom": "Monopoly Pokémon",
-  "symbole": "patte",
-  "ambiance": "prairie",
-  "motsCles": [
+  "name": "Monopoly Pokémon",
+  "symbol": "paw",
+  "theme": "meadow",
+  "keywords": [
     "kanto",
     "winning moves",
     "hasbro",
@@ -13,34 +13,34 @@
     "centre pokémon",
     "dresseur"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 6
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "fields": [
     {
       "id": "derniere",
-      "type": "case",
-      "libelle": "Dernière personne en jeu",
+      "type": "check",
+      "label": "Dernière personne en jeu",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
+      "optional": true,
       "section": "Victoire par faillite",
-      "aide": "Tout le monde a fait faillite sauf elle"
+      "help": "Tout le monde a fait faillite sauf elle"
     },
     {
       "id": "billets",
-      "type": "nombre",
-      "libelle": "Billets",
+      "type": "number",
+      "label": "Billets",
       "min": 0,
       "max": 1000000,
-      "aide": "Argent en main",
+      "help": "Argent en main",
       "section": "Fortune finale",
-      "facultatif": false,
-      "raccourcis": [
+      "optional": false,
+      "shortcuts": [
         1,
         5,
         10,
@@ -51,50 +51,50 @@
     },
     {
       "id": "proprietes",
-      "type": "nombre",
-      "libelle": "Propriétés",
+      "type": "number",
+      "label": "Propriétés",
       "min": 0,
       "max": 1000000,
-      "aide": "Pokémon, Poké Balls, Électhor et Artikodin, aux prix imprimés, sans les hypothéquées",
+      "help": "Pokémon, Poké Balls, Électhor et Artikodin, aux prix imprimés, sans les hypothéquées",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     },
     {
       "id": "hypotheques",
-      "type": "nombre",
-      "libelle": "Propriétés hypothéquées",
+      "type": "number",
+      "label": "Propriétés hypothéquées",
       "min": 0,
       "max": 1000000,
-      "aide": "Prix imprimés sur le plateau, la moitié est calculée pour vous",
+      "help": "Prix imprimés sur le plateau, la moitié est calculée pour vous",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     },
     {
       "id": "maisons",
-      "type": "nombre",
-      "libelle": "Boutiques Pokémon",
+      "type": "number",
+      "label": "Boutiques Pokémon",
       "min": 0,
       "max": 1000000,
-      "aide": "Prix d'achat total",
+      "help": "Prix d'achat total",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     },
     {
       "id": "hotels",
-      "type": "nombre",
-      "libelle": "Centres Pokémon",
+      "type": "number",
+      "label": "Centres Pokémon",
       "min": 0,
       "max": 1000000,
-      "aide": "Prix d'achat total, avec celui des bâtiments échangés",
+      "help": "Prix d'achat total, avec celui des bâtiments échangés",
       "section": "Fortune finale",
-      "facultatif": true
+      "optional": true
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "moitie",
-      "libelle": "Hypothèques comptées à moitié",
-      "valeur": {
+      "label": "Hypothèques comptées à moitié",
+      "value": {
         "quotient": [
           "hypotheques",
           2
@@ -103,7 +103,7 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "billets",
       "proprietes",
       "moitie",
@@ -111,19 +111,19 @@
       "hotels"
     ]
   },
-  "victoires": [
+  "victories": [
     {
-      "libelle": "Dernière personne en jeu",
-      "valeur": "derniere"
+      "label": "Dernière personne en jeu",
+      "value": "derniere"
     }
   ],
   "source": {
-    "titre": "Règles Monopoly Pokémon, édition de Kanto, Winning Moves, 2014",
+    "title": "Règles Monopoly Pokémon, édition de Kanto, Winning Moves, 2014",
     "url": "https://cdn.1j1ju.com/medias/5d/e4/0f-monopoly-pokemon-edition-de-kanto-regle.pdf",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret français, copie hébergée par 1jour-1jeu. Il ne prévoit que la victoire par faillite. Le compte de la fortune vient de la règle générale du Monopoly pour les parties courtes : cdn.1j1ju.com/medias/6a/06/1d-monopoly-regle.pdf"
+    "checkedOn": "2026-12-26",
+    "note": "Livret français, copie hébergée par 1jour-1jeu. Il ne prévoit que la victoire par faillite. Le compte de la fortune vient de la règle générale du Monopoly pour les parties courtes : cdn.1j1ju.com/medias/6a/06/1d-monopoly-regle.pdf"
   },
-  "remarques": [
+  "notes": [
     "Règle du livret : la dernière personne qui n'a pas fait faillite gagne. Cochez sa case, la fortune ne compte plus.",
     "Pour arrêter avant, à une heure convenue, comptez la fortune : c'est la règle des parties courtes du Monopoly, pas celle de ce livret.",
     "Une personne en faillite dans une partie arrêtée avant la fin note 0 en billets.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 17 : Sara (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 17 : Sara (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rats": 2,
@@ -35,18 +35,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 59,
 			"B": 51
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux poissons",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux poissons",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rats": 1,
@@ -80,18 +80,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : scores négatifs et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : scores négatifs et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rats": 10,
@@ -125,19 +125,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -37,
 			"B": -37
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : une famille de 10 chats vaut 40 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : une famille de 10 chats vaut 40 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rats": 0,
@@ -171,11 +171,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

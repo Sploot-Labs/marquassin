@@ -23,7 +23,7 @@ export function createPhoto({ run, now }: Context, config: PhotoConfig | undefin
 		!config
 			? null
 			: config.accounts.has(account)
-				? Object.fromEntries([...config.games].map(([id, x]) => [id, x.feuille.version]))
+				? Object.fromEntries([...config.games].map(([id, x]) => [id, x.sheet.version]))
 				: {};
 
 	async function readPhoto(account: string, body: unknown) {
@@ -31,9 +31,9 @@ export function createPhoto({ run, now }: Context, config: PhotoConfig | undefin
 		if (!config.accounts.has(account))
 			throw new Refusal(403, 'Ce compte ne peut pas lire de photo. Demandez à la personne qui gère ce site.');
 		if (!isObject(body)) throw new Refusal(400, 'Demande incomplète.');
-		const game = config.games.get(String(body.jeu));
+		const game = config.games.get(String(body.game));
 		if (!game) throw new Refusal(404, 'Ce jeu ne se compte pas en photo.');
-		if (body.version !== game.feuille.version)
+		if (body.version !== game.sheet.version)
 			throw new Refusal(409, 'Cette partie suit une autre version de la feuille. Saisissez les points à la main.');
 		const { image } = body;
 		if (typeof image === 'string' && image.length > PHOTO_SIZE) throw new Refusal(413, 'Cette photo est trop lourde.');
@@ -42,9 +42,9 @@ export function createPhoto({ run, now }: Context, config: PhotoConfig | undefin
 
 		/* Counted before the call, in one statement: two requests at once do not exceed the limit. */
 		const day = new Date(now()).toISOString().slice(0, 10);
-		run('DELETE FROM photos WHERE compte = ? AND jour < ?', account, day);
+		run('DELETE FROM photos WHERE account = ? AND day < ?', account, day);
 		const taken = run(
-			'INSERT INTO photos VALUES (?, ?, 1) ON CONFLICT (compte, jour) DO UPDATE SET n = n + 1 WHERE n < ?',
+			'INSERT INTO photos VALUES (?, ?, 1) ON CONFLICT (account, day) DO UPDATE SET n = n + 1 WHERE n < ?',
 			account,
 			day,
 			config.limit
@@ -62,6 +62,6 @@ export function createPhoto({ run, now }: Context, config: PhotoConfig | undefin
 		}
 	}
 
-	const privateRoutes: PrivateRoute[] = [['POST', /^\/photo$/, (r, account) => readPhoto(account, r.body)]];
+	const privateRoutes: PrivateRoute[] = [['POST', /^\/photo\/read$/, (r, account) => readPhoto(account, r.body)]];
 	return { gamesFor, privateRoutes };
 }

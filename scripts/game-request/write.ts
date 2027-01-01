@@ -11,7 +11,7 @@ import themes from '../../src/lib/domains/games/themes.json' with { type: 'json'
 import { CATALOG, readGames } from '../games.ts';
 import { icones, verifier, type Proposition } from './proposal.ts';
 
-export type Resultat = { statut: 'pret'; proposition: Proposition } | { statut: 'question'; question: string } | { statut: 'echec'; raison: string };
+export type Resultat = { status: 'pret'; proposition: Proposition } | { status: 'question'; question: string } | { status: 'echec'; message: string };
 
 const racine = join(import.meta.dirname, '../..');
 const lire = (f: string) => readFileSync(join(racine, f), 'utf8');
@@ -22,7 +22,7 @@ export function consigne(): string {
 	const exemple = (id: string) => {
 		const { look, box, emblem } = games.find((g) => g.id === id)!;
 		const fichier = (f: string) => readFileSync(join(CATALOG, id, f), 'utf8');
-		return `<jeu id="${id}">\nfeuille : ${fichier('sheet.json')}\nexemples : ${fichier('examples.json')}\npresentation : ${JSON.stringify({ ...look, video: undefined })}\nunivers : ${JSON.stringify({ ...emblem, boite: undefined })}\nboite : ${JSON.stringify(box)}\n</jeu>`;
+		return `<jeu id="${id}">\nsheet : ${fichier('sheet.json')}\nexamples : ${fichier('examples.json')}\nlook : ${JSON.stringify({ ...look, video: undefined })}\nemblem : ${JSON.stringify({ ...emblem, box: undefined })}\nbox : ${JSON.stringify(box)}\n</jeu>`;
 	};
 	return `Tu écris des feuilles de score pour Marquassin, une application libre qui compte les points des jeux de société. Une feuille est un fichier de données : des cases à remplir et des calculs. Des familles s'y fieront sans relire le livret, un barème faux est donc pire qu'une feuille absente.
 
@@ -39,16 +39,17 @@ Appelle poser_question, en une ou deux phrases, si le jeu ou l'édition reste am
 Règles d'écriture :
 - En français, au vouvoiement, en phrases courtes. Explique avec tes mots, ne recopie pas le livret.
 - Pas de tiret long, de point médian, d'émoji ni d'apostrophe courbe. Guillemets « ».
-- source : titre du livret, url exacte en https que tu as lue, consulteLe au format AAAA-MM-JJ, et dans remarque ce que tu n'as pas pu vérifier.
-- version vaut 1 et format vaut 1. id est le nom du jeu en minuscules, sans accent, avec des tirets.
-- presentation : un titre de quelques mots en forme de question, et pour chaque champ une icône et une teinte.
-- univers : ardoise (fond sombre), accent (vif, bien visible dessus), et un emblème original sur une grille de 48 en deux tracés SVG remplis, « plein » (couleur d'accent, derrière) et « forme » (blanche, devant). Peu de formes, épaisses et arrondies, lisibles à 32 pixels, dans un carré de 5 à 43. Un vide tourne en sens inverse du plein qu'il perce. Pars du thème ou du matériel, jamais du logo, d'un personnage ni de la boîte.
-- boite : les dimensions de la boîte de cette édition en millimètres, de la plus longue à la plus courte, avec la page qui les donne et une note. Si aucune page ne les donne, mm vaut null, sur vaut false et source est la page consultée.
-- citation : le passage du livret d'où vient le premier exemple, mot pour mot dans sa langue, avec tous les totaux. Chaîne vide si le livret n'en donne pas. Elle sert au contrôle et n'est pas publiée.
+- source : titre du livret, url exacte en https que tu as lue, checkedOn au format AAAA-MM-JJ, et dans note ce que tu n'as pas pu vérifier.
+- Les noms des champs sont en anglais, tout ce qu'une personne lit est en français.
+- version vaut 1 et format vaut 2. id est le nom du jeu en minuscules, sans accent, avec des tirets.
+- look : dans title, un titre de quelques mots en forme de question, et pour chaque champ de fields une icône (icon) et une teinte (tint).
+- emblem : slate (fond sombre), accent (vif, bien visible dessus), et un emblème original sur une grille de 48 en deux tracés SVG remplis, « accentShape » (couleur d'accent, derrière) et « lightShape » (blanche, devant). Peu de formes, épaisses et arrondies, lisibles à 32 pixels, dans un carré de 5 à 43. Un vide tourne en sens inverse de la forme qu'il perce. Pars du thème ou du matériel, jamais du logo, d'un personnage ni de la boîte.
+- box : les dimensions de la boîte de cette édition en millimètres, de la plus longue à la plus courte, avec la page qui les donne et une note. Si aucune page ne les donne, mm vaut null, certain vaut false et source est la page consultée.
+- quote : le passage du livret d'où vient le premier exemple, mot pour mot dans sa langue, avec tous les totaux. Chaîne vide si le livret n'en donne pas. Elle sert au contrôle et n'est pas publiée.
 
 Icônes permises : ${icones().join(', ')}.
 Teintes permises : ${TINTS.join(', ')}.
-Ambiances permises : ${Object.keys(themes).join(', ')}.
+Ambiances permises (theme) : ${Object.keys(themes).join(', ')}.
 Jeux déjà présents : ${games.map((g) => g.id).join(', ')}.
 
 Le format exact d'une feuille, tel que le code le valide :
@@ -76,14 +77,14 @@ const outils: Anthropic.Beta.BetaToolUnion[] = [
 		input_schema: {
 			type: 'object',
 			additionalProperties: false,
-			required: ['feuille', 'exemples', 'presentation', 'univers', 'boite', 'citation'],
+			required: ['sheet', 'examples', 'look', 'emblem', 'box', 'quote'],
 			properties: {
-				feuille: chaine('La feuille, en JSON.'),
-				exemples: chaine('La liste des exemples, en JSON. Chacun a nom, manches, saisies, totaux et gagnants.'),
-				presentation: chaine('titre et champs, en JSON.'),
-				univers: chaine('ardoise, accent, plein et forme, en JSON.'),
-				boite: chaine('mm, sur, source et note, en JSON.'),
-				citation: chaine("Passage du livret d'où vient le premier exemple, ou une chaîne vide.")
+				sheet: chaine('La feuille, en JSON.'),
+				examples: chaine('La liste des exemples, en JSON. Chacun a name, rounds, entries, totals et winners.'),
+				look: chaine('title et fields, en JSON.'),
+				emblem: chaine('slate, accent, accentShape et lightShape, en JSON.'),
+				box: chaine('mm, certain, source et note, en JSON.'),
+				quote: chaine("Passage du livret d'où vient le premier exemple, ou une chaîne vide.")
 			}
 		}
 	},
@@ -119,7 +120,7 @@ export async function ecrire(client: Pick<Anthropic, 'beta'>, demande: string, d
 		dire(`tour ${tour + 1} : ${r.stop_reason}, ${r.usage.input_tokens + (r.usage.cache_read_input_tokens ?? 0)} lus, ${r.usage.output_tokens} écrits`);
 		/* Sortie hors format : cette réponse est jetée, la même demande repart. */
 		if (r.stop_reason === 'schema_enforcement_failed') continue;
-		if (r.stop_reason === 'refusal' || r.stop_reason === 'max_tokens') return { statut: 'echec', raison: `réponse interrompue (${r.stop_reason})` };
+		if (r.stop_reason === 'refusal' || r.stop_reason === 'max_tokens') return { status: 'echec', message: `réponse interrompue (${r.stop_reason})` };
 		messages.push({ role: 'assistant', content: r.content });
 		if (r.stop_reason === 'pause_turn') continue;
 		const appels = r.content.filter((b) => b.type === 'tool_use');
@@ -130,22 +131,22 @@ export async function ecrire(client: Pick<Anthropic, 'beta'>, demande: string, d
 		const retours: Anthropic.Beta.BetaToolResultBlockParam[] = [];
 		for (const a of appels) {
 			const x = a.input as Record<string, string>;
-			if (a.name === 'poser_question') return { statut: 'question', question: String(x.question).slice(0, 600) };
+			if (a.name === 'poser_question') return { status: 'question', question: String(x.question).slice(0, 600) };
 			let defauts: string[];
 			try {
-				const v = verifier({ ...Object.fromEntries(['feuille', 'exemples', 'presentation', 'univers', 'boite'].map((k) => [k, JSON.parse(x[k]!) as unknown])), citation: x.citation });
-				if (v.ok) return { statut: 'pret', proposition: v.valeur };
+				const v = verifier({ ...Object.fromEntries(['sheet', 'examples', 'look', 'emblem', 'box'].map((k) => [k, JSON.parse(x[k]!) as unknown])), quote: x.quote });
+				if (v.ok) return { status: 'pret', proposition: v.value };
 				defauts = v.defauts;
 			} catch (e) {
 				defauts = [`JSON illisible : ${(e as Error).message}`];
 			}
 			dire(`refusé : ${defauts.join(' ; ')}`);
-			if (++essais >= 5) return { statut: 'echec', raison: 'cinq essais refusés par les contrôles' };
+			if (++essais >= 5) return { status: 'echec', message: 'cinq essais refusés par les contrôles' };
 			retours.push({ type: 'tool_result', tool_use_id: a.id, is_error: true, content: defauts.join('\n') });
 		}
 		messages.push({ role: 'user', content: retours });
 	}
-	return { statut: 'echec', raison: 'trop de tours sans réponse' };
+	return { status: 'echec', message: 'trop de tours sans réponse' };
 }
 
 if (process.argv[1] === import.meta.filename) {
@@ -154,5 +155,5 @@ if (process.argv[1] === import.meta.filename) {
 	const demande = [d.titre, d.texte, ...(d.reponses ?? [])].filter(Boolean).join('\n\n');
 	const r = await ecrire(new Anthropic(), demande, console.log);
 	writeFileSync(sortie!, JSON.stringify(r));
-	console.log(r.statut);
+	console.log(r.status);
 }

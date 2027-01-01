@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : six tours à deux",
-		"manches": 6,
-		"saisies": {
+		"name": "exemple inventé : six tours à deux",
+		"rounds": 6,
+		"entries": {
 			"A": {
 				"0": {
 					"tuiles": 4
@@ -54,18 +54,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63,
 			"B": 59
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : cinq tours à cinq, égalité départagée à l'or",
-		"manches": 5,
-		"saisies": {
+		"name": "exemple inventé : cinq tours à cinq, égalité départagée à l'or",
+		"rounds": 5,
+		"entries": {
 			"A": {
 				"0": {
 					"tuiles": 3
@@ -177,14 +177,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30,
 			"C": 0,
 			"D": 25,
 			"E": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

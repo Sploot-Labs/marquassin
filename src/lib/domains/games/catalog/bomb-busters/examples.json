@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "mission 8 ratée puis réussie, mission 9 réussie",
-		"manches": 3,
-		"saisies": {
+		"name": "mission 8 ratée puis réussie, mission 9 réussie",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"mission": 8,
@@ -18,14 +18,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2
 		}
 	},
 	{
-		"nom": "le numéro de mission ne rapporte rien",
-		"manches": 1,
-		"saisies": {
+		"name": "le numéro de mission ne rapporte rien",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"mission": 66,
@@ -33,7 +33,7 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1
 		}
 	}

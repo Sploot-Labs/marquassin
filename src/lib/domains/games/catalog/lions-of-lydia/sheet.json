@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "lions-of-lydia",
 	"version": 1,
-	"nom": "Lions of Lydia",
-	"motsCles": [
+	"name": "Lions of Lydia",
+	"keywords": [
 		"lydie",
 		"crésus",
 		"marchands",
@@ -15,130 +15,130 @@
 		"spielefaible",
 		"jonny pac"
 	],
-	"symbole": "piece",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "coin",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Piste d'influence",
-			"valeur": "influence",
-			"sens": "plus-haut"
+			"label": "Piste d'influence",
+			"value": "influence",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Ressources et pièces",
-			"valeur": {
-				"somme": [
+			"label": "Ressources et pièces",
+			"value": {
+				"sum": [
 					"ressources",
 					"pieces"
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "terres",
-			"libelle": "Cartes argent et or",
-			"aide": "Total des points imprimés en bas de vos cartes argent, carte de départ comprise, et de vos cartes or",
-			"type": "nombre",
+			"label": "Cartes argent et or",
+			"help": "Total des points imprimés en bas de vos cartes argent, carte de départ comprise, et de vos cartes or",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "influence",
-			"libelle": "Piste d'influence",
-			"aide": "Case où se trouve votre marqueur. Seule cette case compte, les précédentes ne s'ajoutent pas",
-			"type": "choix",
+			"label": "Piste d'influence",
+			"help": "Case où se trouve votre marqueur. Seule cette case compte, les précédentes ne s'ajoutent pas",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Départ"
+					"value": 0,
+					"label": "Départ"
 				},
 				{
-					"valeur": 1,
-					"libelle": "Case 1"
+					"value": 1,
+					"label": "Case 1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "Case 2"
+					"value": 2,
+					"label": "Case 2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "Case 3"
+					"value": 3,
+					"label": "Case 3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4 points"
+					"value": 4,
+					"label": "4 points"
 				},
 				{
-					"valeur": 5,
-					"libelle": "10 points"
+					"value": 5,
+					"label": "10 points"
 				},
 				{
-					"valeur": 6,
-					"libelle": "18 points"
+					"value": 6,
+					"label": "18 points"
 				}
 			]
 		},
 		{
 			"id": "violettes",
-			"libelle": "Cartes violettes",
-			"aide": "Total de vos cartes violettes, selon la condition de chacune. Une carte améliorée rapporte le double",
-			"type": "nombre",
+			"label": "Cartes violettes",
+			"help": "Total de vos cartes violettes, selon la condition de chacune. Une carte améliorée rapporte le double",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces restantes",
-			"aide": "1 point par pièce, seulement avec la tuile Puits. Sinon, elles servent à départager",
-			"type": "nombre",
+			"label": "Pièces restantes",
+			"help": "1 point par pièce, seulement avec la tuile Puits. Sinon, elles servent à départager",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "puits",
-			"libelle": "Tuile Puits",
-			"aide": "Pour qui a atteint en premier le nombre de cartes améliorées demandé. Ses pièces rapportent alors 1 point chacune",
-			"facultatif": true,
-			"type": "case",
+			"label": "Tuile Puits",
+			"help": "Pour qui a atteint en premier le nombre de cartes améliorées demandé. Ses pièces rapportent alors 1 point chacune",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "extensions",
-			"libelle": "Cartes Puits et tombeaux",
-			"aide": "Carte Puits : 4 points, ou 8 si elle est améliorée. Tuile Tombeau : 4 points",
+			"label": "Cartes Puits et tombeaux",
+			"help": "Carte Puits : 4 points, ou 8 si elle est améliorée. Tuile Tombeau : 4 points",
 			"section": "Avec les extensions",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 48
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"aide": "Total de vos quatre ressources, sans les pièces. Ne rapporte rien : sert seulement à départager",
+			"label": "Ressources restantes",
+			"help": "Total de vos quatre ressources, sans les pièces. Ne rapporte rien : sert seulement à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 24
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-influence",
-			"libelle": "Points d'influence",
-			"valeur": {
+			"label": "Points d'influence",
+			"value": {
 				"table": {
-					"valeur": "influence",
+					"value": "influence",
 					"points": [
 						0,
 						0,
@@ -153,9 +153,9 @@
 		},
 		{
 			"id": "interne-pieces",
-			"libelle": "Points des pièces",
-			"valeur": {
-				"produit": [
+			"label": "Points des pièces",
+			"value": {
+				"product": [
 					"puits",
 					"pieces"
 				]
@@ -163,7 +163,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"terres",
 			"points-influence",
 			"violettes",
@@ -172,12 +172,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Lions of Lydia, Spielefaible, livret allemand",
+		"title": "Règle Lions of Lydia, Spielefaible, livret allemand",
 		"url": "https://spielefaible.de/files/downloads/rules/Lions_of_Lydia-Anleitung-DE.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et égalités page 9, piste d'influence pages 7 et 8, cartes violettes page 15, extensions pages 10 à 14. Livret allemand : ni livret français ni livret anglais de l'éditeur trouvés. Le livret ne chiffre pas de décompte complet. Les 4 points des tuiles Tombeau ont été lus sur l'image des tuiles. Les maximums de saisie des cartes et des pièces sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et égalités page 9, piste d'influence pages 7 et 8, cartes violettes page 15, extensions pages 10 à 14. Livret allemand : ni livret français ni livret anglais de l'éditeur trouvés. Le livret ne chiffre pas de décompte complet. Les 4 points des tuiles Tombeau ont été lus sur l'image des tuiles. Les maximums de saisie des cartes et des pièces sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"La partie s'arrête quand quelqu'un a 8 cartes améliorées à deux, 7 à trois ou 6 à quatre. Les autres jouent un dernier tour.",
 		"Égalité : la position la plus avancée sur la piste d'influence, puis le plus de ressources et de pièces.",
 		"Extension Domaines : une carte argent ou or couverte par un domaine compte double. Ajoutez ce double aux cartes argent et or.",

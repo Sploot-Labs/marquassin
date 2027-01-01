@@ -12,13 +12,13 @@ const emblemes = lire('src/lib/generated/emblems.svg');
 test('chaque jeu a sa phrase, et chaque ligne son pictogramme et sa couleur', () => {
 	for (const { sheet: f, look } of jeux.filter((f) => !f.id.startsWith('feuille-libre'))) {
 		const p = look!;
-		expect(p.titre, f.id).toBeTruthy();
+		expect(p.title, f.id).toBeTruthy();
 		expect(emblemes, `emblème de ${f.id}`).toMatch(new RegExp(`id="${f.id}" viewBox="0 0 48 48"><path`));
-		expect(Object.keys(p.champs ?? {}).sort(), f.id).toEqual(f.champs.map((c) => c.id).sort());
-		if (p.regles) expect(p.regles, f.id).toHaveLength(f.manches!);
-		for (const [id, c] of Object.entries(p.champs!)) {
-			expect(TINTS, `${f.id}, ${id}`).toContain(c.teinte);
-			expect(dessins, `${f.id}, ${id}, ${c.icone}`).toMatch(new RegExp(`\\b${c.icone}: ['\\[]`));
+		expect(Object.keys(p.fields ?? {}).sort(), f.id).toEqual(f.fields.map((c) => c.id).sort());
+		if (p.rules) expect(p.rules, f.id).toHaveLength(f.rounds!);
+		for (const [id, c] of Object.entries(p.fields!)) {
+			expect(TINTS, `${f.id}, ${id}`).toContain(c.tint);
+			expect(dessins, `${f.id}, ${id}, ${c.icon}`).toMatch(new RegExp(`\\b${c.icon}'?: ['\\[]`));
 		}
 	}
 });

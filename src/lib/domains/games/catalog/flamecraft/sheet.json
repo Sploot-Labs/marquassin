@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "flamecraft",
 	"version": 1,
-	"nom": "Flamecraft",
-	"motsCles": [
+	"name": "Flamecraft",
+	"keywords": [
 		"dragons",
 		"boutiques",
 		"ville",
@@ -11,99 +11,99 @@
 		"cardboard alchemy",
 		"lucky duck games"
 	],
-	"symbole": "feu",
-	"ambiance": "fete",
-	"joueurs": {
+	"symbol": "fire",
+	"theme": "party",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Dragons Artisans en main",
-			"valeur": {
-				"siVide": [
+			"label": "Dragons Artisans en main",
+			"value": {
+				"ifEmpty": [
 					"artisans",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Denrées en réserve",
-			"valeur": {
-				"siVide": [
+			"label": "Denrées en réserve",
+			"value": {
+				"ifEmpty": [
 					"denrees",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "reputation",
-			"libelle": "Piste de Réputation",
-			"aide": "Votre total sur la piste après le dernier tour, avant le décompte final. Les dragons solaires y sont déjà comptés.",
-			"type": "nombre",
+			"label": "Piste de Réputation",
+			"help": "Votre total sur la piste après le dernier tour, avant le décompte final. Les dragons solaires y sont déjà comptés.",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces restantes",
-			"aide": "1 point par pièce non dépensée",
-			"type": "nombre",
+			"label": "Pièces restantes",
+			"help": "1 point par pièce non dépensée",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "lunaires",
-			"libelle": "Dragons Fantaisie lunaires",
-			"aide": "Points des dragons à symbole lune dont l'objectif est rempli. Vos pièces ne comptent pas pour les objectifs. Ne recomptez pas un dragon déjà décompté pendant la partie.",
-			"type": "nombre",
+			"label": "Dragons Fantaisie lunaires",
+			"help": "Points des dragons à symbole lune dont l'objectif est rempli. Vos pièces ne comptent pas pour les objectifs. Ne recomptez pas un dragon déjà décompté pendant la partie.",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "artisans",
-			"libelle": "Dragons Artisans en main",
-			"unite": "un Dragon Artisan",
-			"aide": "Seulement pour départager",
+			"label": "Dragons Artisans en main",
+			"unit": "un Dragon Artisan",
+			"help": "Seulement pour départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "denrees",
-			"libelle": "Denrées en réserve",
-			"unite": "une denrée",
-			"aide": "Seulement pour départager, si l'égalité persiste",
+			"label": "Denrées en réserve",
+			"unit": "une denrée",
+			"help": "Seulement pour départager, si l'égalité persiste",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"reputation",
 			"pieces",
 			"lunaires"
 		]
 	},
 	"source": {
-		"titre": "Règle française de Flamecraft, Cardboard Alchemy et Lucky Duck Games, page 13",
+		"title": "Règle française de Flamecraft, Cardboard Alchemy et Lucky Duck Games, page 13",
 		"url": "https://cdn.1j1ju.com/medias/44/fe/3f-flamecraft-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne donne pas d'exemple chiffré du décompte final."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne donne pas d'exemple chiffré du décompte final."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de Dragons Artisans en main, puis le plus de denrées en réserve. Si l'égalité demeure, la victoire est partagée.",
 		"Si vous avez avancé votre marqueur sur la piste pendant le décompte final, laissez les pièces et les dragons lunaires à zéro.",
 		"En solo : de 0 à 74, Boutiquier ; de 75 à 89, Gardien des Flammes ; à partir de 90, Maître des Flammes."

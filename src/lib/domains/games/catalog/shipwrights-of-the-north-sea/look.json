@@ -1,33 +1,33 @@
 {
-	"titre": "Qui lance la plus belle flotte ?",
-	"champs": {
+	"title": "Qui lance la plus belle flotte ?",
+	"fields": {
 		"bateaux": {
-			"icone": "ancre",
-			"teinte": "jaune"
+			"icon": "anchor",
+			"tint": "yellow"
 		},
 		"militaires": {
-			"icone": "epee",
-			"teinte": "rouge"
+			"icon": "sword",
+			"tint": "red"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"tresor": {
-			"icone": "pepite",
-			"teinte": "orange"
+			"icon": "nugget",
+			"tint": "orange"
 		},
 		"hangar": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"marche": {
-			"icone": "ble",
-			"teinte": "vert"
+			"icon": "wheat",
+			"tint": "green"
 		}
 	}
 }

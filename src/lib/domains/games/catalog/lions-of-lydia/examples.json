@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie à trois, la tuile Puits ne suffit pas",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois, la tuile Puits ne suffit pas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"terres": 42,
@@ -29,19 +29,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63,
 			"B": 64,
 			"C": 54
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la piste d'influence",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la piste d'influence",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"terres": 30,
@@ -62,18 +62,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : extensions, départage par les ressources et les pièces, puis égalité parfaite",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : extensions, départage par les ressources et les pièces, puis égalité parfaite",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"terres": 28,
@@ -112,13 +112,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 48,
 			"C": 48,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]

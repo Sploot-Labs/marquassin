@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret (A, 76 points), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret (A, 76 points), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"statues": 29,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 76,
 			"B": 71
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : objectifs de la variante pour experts",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : objectifs de la variante pour experts",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"statues": 30,
@@ -64,19 +64,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 85,
 			"B": 77,
 			"C": 78
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux tuiles non posées",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux tuiles non posées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"statues": 28,
@@ -98,18 +98,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"statues": 28,
@@ -131,11 +131,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

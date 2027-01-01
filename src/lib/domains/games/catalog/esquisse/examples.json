@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "une manche à quatre, deux mots retrouvés",
-		"manches": 1,
-		"saisies": {
+		"name": "une manche à quatre, deux mots retrouvés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"mot": true,
@@ -26,20 +26,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2,
 			"B": 1,
 			"C": 3,
 			"D": 2
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "trois manches et victoire partagée",
-		"manches": 3,
-		"saisies": {
+		"name": "trois manches et victoire partagée",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"mot": true
@@ -78,13 +78,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 5,
 			"C": 4,
 			"D": 2
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

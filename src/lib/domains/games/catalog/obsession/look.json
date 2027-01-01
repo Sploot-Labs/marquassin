@@ -1,41 +1,41 @@
 {
-	"titre": "Quelle famille retrouve son rang ?",
-	"champs": {
+	"title": "Quelle famille retrouve son rang ?",
+	"fields": {
 		"ameliorations": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"aristocratie": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"objectifs": {
-			"icone": "parchemin",
-			"teinte": "gris"
+			"icon": "scroll",
+			"tint": "gray"
 		},
 		"reputation": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"domestiques": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		},
 		"livres": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"cartes-pv": {
-			"icone": "laurier",
-			"teinte": "orange"
+			"icon": "laurel",
+			"tint": "orange"
 		},
 		"fairchild": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		},
 		"position": {
-			"icone": "drapeau",
-			"teinte": "gris"
+			"icon": "flag",
+			"tint": "gray"
 		}
 	}
 }

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "kingdomino",
 	"version": 1,
-	"nom": "Kingdomino",
-	"motsCles": [
+	"name": "Kingdomino",
+	"keywords": [
 		"dominos",
 		"royaume",
 		"blue orange",
@@ -11,118 +11,118 @@
 		"couronnes",
 		"terrains"
 	],
-	"symbole": "couronne",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Domaine le plus étendu",
-			"valeur": "plus-grand",
-			"sens": "plus-haut"
+			"label": "Domaine le plus étendu",
+			"value": "plus-grand",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Couronnes",
-			"valeur": "couronnes",
-			"sens": "plus-haut"
+			"label": "Couronnes",
+			"value": "couronnes",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "ble",
-			"libelle": "Champs de blé",
-			"aide": "Pour chaque domaine : cases x couronnes. Additionnez les domaines du même paysage. Sans couronne : 0",
+			"label": "Champs de blé",
+			"help": "Pour chaque domaine : cases x couronnes. Additionnez les domaines du même paysage. Sans couronne : 0",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "foret",
-			"libelle": "Forêts",
+			"label": "Forêts",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "lac",
-			"libelle": "Lacs",
+			"label": "Lacs",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "prairie",
-			"libelle": "Prairies",
+			"label": "Prairies",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "marais",
-			"libelle": "Marais",
+			"label": "Marais",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "mine",
-			"libelle": "Mines",
+			"label": "Mines",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "milieu",
-			"libelle": "Empire du milieu",
-			"aide": "Château au centre du royaume, si vous jouez avec cette règle",
+			"label": "Empire du milieu",
+			"help": "Château au centre du royaume, si vous jouez avec cette règle",
 			"section": "Règles optionnelles",
-			"type": "case",
+			"type": "check",
 			"points": 10
 		},
 		{
 			"id": "harmonie",
-			"libelle": "Harmonie",
-			"aide": "Royaume complet, aucun domino défaussé, si vous jouez avec cette règle",
+			"label": "Harmonie",
+			"help": "Royaume complet, aucun domino défaussé, si vous jouez avec cette règle",
 			"section": "Règles optionnelles",
-			"type": "case",
+			"type": "check",
 			"points": 5
 		},
 		{
 			"id": "plus-grand",
-			"libelle": "Cases du plus grand domaine",
-			"unite": "une case",
-			"aide": "Avec ou sans couronne. Sert seulement à départager une égalité",
+			"label": "Cases du plus grand domaine",
+			"unit": "une case",
+			"help": "Avec ou sans couronne. Sert seulement à départager une égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 48
 		},
 		{
 			"id": "couronnes",
-			"libelle": "Couronnes du royaume",
-			"unite": "une couronne",
-			"aide": "Sert seulement à départager une seconde égalité",
+			"label": "Couronnes du royaume",
+			"unit": "une couronne",
+			"help": "Sert seulement à départager une seconde égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"ble",
 			"foret",
 			"lac",
@@ -134,12 +134,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles de Kingdomino, nouvelle édition, Blue Orange, 2024",
+		"title": "Règles de Kingdomino, nouvelle édition, Blue Orange, 2024",
 		"url": "https://blueorangegames.eu/wp-content/uploads/2025/01/Kingdomino_Nouvelle_Edition-rules-FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Même décompte et même départage que le livret français de 2016. Le livret montre les paysages sans tous les nommer : « Prairies », « Marais » et « Mines » sont nos mots."
+		"checkedOn": "2026-12-27",
+		"note": "Même décompte et même départage que le livret français de 2016. Le livret montre les paysages sans tous les nommer : « Prairies », « Marais » et « Mines » sont nos mots."
 	},
-	"remarques": [
+	"notes": [
 		"Un domaine est un groupe de cases du même paysage qui se touchent par un côté.",
 		"Empire du milieu et Harmonie sont optionnels : décidez-en avant la partie.",
 		"Égalité : le domaine le plus étendu l'emporte, puis le plus de couronnes. Ensuite, la victoire est partagée."

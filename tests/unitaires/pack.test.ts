@@ -11,9 +11,9 @@ let serveur: ChildProcess;
 beforeAll(async () => {
 	for (const f of ['visuels.js', 'yahtzee-logo.webp', 'visuels.json', 'sources.json', 'secret.txt']) writeFileSync(join(dossier, f), f);
 	serveur = spawn(process.execPath, ['server/index.ts'], {
-		env: { ...process.env, PORT: '4197', BASE_DONNEES: ':memory:', SITE: join(dossier, 'site-absent'), VISUELS: dossier }
+		env: { ...process.env, PORT: '4197', DATABASE: ':memory:', SITE: join(dossier, 'site-absent'), VISUALS: dossier }
 	});
-	while (!(await fetch(`${adresse}/api/etat`).then((r) => r.ok, () => false))) await new Promise((r) => setTimeout(r, 100));
+	while (!(await fetch(`${adresse}/api/status`).then((r) => r.ok, () => false))) await new Promise((r) => setTimeout(r, 100));
 }, 20_000);
 afterAll(async () => {
 	const fini = new Promise((r) => serveur.once('exit', r));

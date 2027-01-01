@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "futuropia",
 	"version": 1,
-	"nom": "Futuropia",
-	"motsCles": [
+	"name": "Futuropia",
+	"keywords": [
 		"friese",
 		"2f-spiele",
 		"edge",
@@ -15,89 +15,89 @@
 		"logements",
 		"économie"
 	],
-	"symbole": "immeuble",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "building",
+	"theme": "metropolis",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "repos",
-			"libelle": "Habitants qui ne travaillent pas",
-			"aide": "Nombre d'habitants installés dans un logement, sans poste de travail : 5 points chacun",
+			"label": "Habitants qui ne travaillent pas",
+			"help": "Nombre d'habitants installés dans un logement, sans poste de travail : 5 points chacun",
 			"section": "Résidence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 112
 		},
 		{
 			"id": "excedent",
-			"libelle": "Production en trop",
-			"aide": "Énergie et nourriture produites en trop, additionnées : 1 point chacune",
+			"label": "Production en trop",
+			"help": "Énergie et nourriture produites en trop, additionnées : 1 point chacune",
 			"section": "Résidence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "logements",
-			"libelle": "Logements",
-			"aide": "Total des points imprimés sur vos logements, peut être négatif",
+			"label": "Logements",
+			"help": "Total des points imprimés sur vos logements, peut être négatif",
 			"section": "Résidence",
-			"type": "nombre",
+			"type": "number",
 			"min": -100,
 			"max": 300
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"aide": "Argent, énergie et nourriture additionnés, une fois les emprunts remboursés : 1 point pour 10",
+			"label": "Ressources restantes",
+			"help": "Argent, énergie et nourriture additionnés, une fois les emprunts remboursés : 1 point pour 10",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "emprunts",
-			"libelle": "Emprunts non remboursés",
-			"unite": "un emprunt",
-			"aide": "3 points en moins chacun. L'emprunt spécial de 20 compte pour 4 emprunts",
+			"label": "Emprunts non remboursés",
+			"unit": "un emprunt",
+			"help": "3 points en moins chacun. L'emprunt spécial de 20 compte pour 4 emprunts",
 			"section": "Fin de partie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "actions",
-			"libelle": "Actions non utilisées",
-			"unite": "une action",
-			"aide": "Tuiles action encore face visible : 3 points chacune, mais aucun point en solo",
+			"label": "Actions non utilisées",
+			"unit": "une action",
+			"help": "Tuiles action encore face visible : 3 points chacune, mais aucun point en solo",
 			"section": "Fin de partie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "tours",
-			"libelle": "Tours joués en solo",
-			"aide": "Seulement en solo : 3 points en moins par tour à partir du 21e",
+			"label": "Tours joués en solo",
+			"help": "Seulement en solo : 3 points en moins par tour à partir du 21e",
 			"section": "Solo",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-repos",
-			"libelle": "Points des habitants",
-			"valeur": {
-				"produit": [
+			"label": "Points des habitants",
+			"value": {
+				"product": [
 					5,
 					"repos"
 				]
@@ -105,8 +105,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					"ressources",
 					10
@@ -115,9 +115,9 @@
 		},
 		{
 			"id": "points-emprunts",
-			"libelle": "Points des emprunts",
-			"valeur": {
-				"produit": [
+			"label": "Points des emprunts",
+			"value": {
+				"product": [
 					-3,
 					"emprunts"
 				]
@@ -125,25 +125,25 @@
 		},
 		{
 			"id": "points-actions",
-			"libelle": "Points des actions",
-			"valeur": {
-				"si": {
+			"label": "Points des actions",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
-					"produit": [
+				"then": {
+					"product": [
 						0,
 						"actions"
 					]
 				},
-				"sinon": {
-					"produit": [
+				"else": {
+					"product": [
 						3,
 						"actions"
 					]
@@ -152,22 +152,22 @@
 		},
 		{
 			"id": "interne-solo",
-			"libelle": "Bonus et malus du solo",
-			"valeur": {
-				"si": {
+			"label": "Bonus et malus du solo",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"difference": [
 						60,
 						{
-							"produit": [
+							"product": [
 								3,
 								{
 									"max": [
@@ -175,7 +175,7 @@
 										{
 											"difference": [
 												{
-													"siVide": [
+													"ifEmpty": [
 														"tours",
 														0
 													]
@@ -189,12 +189,12 @@
 						}
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-repos",
 			"excedent",
 			"logements",
@@ -205,12 +205,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Futuropia, 2F-Spiele, livret allemand",
+		"title": "Règle Futuropia, 2F-Spiele, livret allemand",
 		"url": "https://2f-spiele.de/pdf/futuropia-anleitung_de.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 9, solo page 11, exemple page 4. Concorde avec le livret anglais. Le livret français n'a pas été trouvé : les noms des cases sont traduits. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 9, solo page 11, exemple page 4. Concorde avec le livret anglais. Le livret français n'a pas été trouvé : les noms des cases sont traduits. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, vérifiez que la résidence se suffit : retirez les robots puis les logements sans énergie, et les habitants sans poste ou sans nourriture.",
 		"Égalité : la victoire est partagée.",
 		"En solo, 60 points s'ajoutent au total.",

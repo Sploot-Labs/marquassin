@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : carnet de Toni, Rusti, Miki et Jere (ressources données en PV, saisies ici en dizaines)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : carnet de Toni, Rusti, Miki et Jere (ressources données en PV, saisies ici en dizaines)",
+		"rounds": 1,
+		"entries": {
 			"Toni": {
 				"0": {
 					"pv": 12,
@@ -40,20 +40,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Toni": 43,
 			"Rusti": 42,
 			"Miki": 45,
 			"Jere": 42
 		},
-		"gagnants": [
+		"winners": [
 			"Miki"
 		]
 	},
 	{
-		"nom": "inventé : les 37 ressources du livret font 3 PV, dizaines incomplètes perdues",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les 37 ressources du livret font 3 PV, dizaines incomplètes perdues",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pv": 10,
@@ -82,19 +82,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 19,
 			"C": 15
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pv": 20,
@@ -116,11 +116,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 37
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

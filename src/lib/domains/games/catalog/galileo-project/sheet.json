@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "galileo-project",
 	"version": 1,
-	"nom": "Galileo Project",
-	"motsCles": [
+	"name": "Galileo Project",
+	"keywords": [
 		"jupiter",
 		"espace",
 		"robots",
@@ -17,91 +17,91 @@
 		"hesling",
 		"moteur"
 	],
-	"symbole": "robot",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "robot",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Plus d'Influence restante",
-			"valeur": "influence",
-			"sens": "plus-haut"
+			"label": "Plus d'Influence restante",
+			"value": "influence",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "io",
-			"libelle": "Io",
-			"aide": "Points indiqués par votre marqueur Aménagement sur Io",
-			"type": "nombre",
+			"label": "Io",
+			"help": "Points indiqués par votre marqueur Aménagement sur Io",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "europe",
-			"libelle": "Europe",
-			"aide": "Points indiqués par votre marqueur Aménagement sur Europe",
-			"type": "nombre",
+			"label": "Europe",
+			"help": "Points indiqués par votre marqueur Aménagement sur Europe",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "ganymede",
-			"libelle": "Ganymède",
-			"aide": "Points indiqués par votre marqueur Aménagement sur Ganymède",
-			"type": "nombre",
+			"label": "Ganymède",
+			"help": "Points indiqués par votre marqueur Aménagement sur Ganymède",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "callisto",
-			"libelle": "Callisto",
-			"aide": "Votre type de Robot le plus nombreux : 1, 2, 3 ou 4 points par Robot de ce type, selon la case de votre marqueur",
-			"type": "nombre",
+			"label": "Callisto",
+			"help": "Votre type de Robot le plus nombreux : 1, 2, 3 ou 4 points par Robot de ce type, selon la case de votre marqueur",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "personnages",
-			"libelle": "Personnages",
-			"aide": "Points des Personnages glissés sous votre plateau. Payez d'abord 1 Mégacrédit pour chacun, sinon défaussez-le",
-			"type": "nombre",
+			"label": "Personnages",
+			"help": "Points des Personnages glissés sous votre plateau. Payez d'abord 1 Mégacrédit pour chacun, sinon défaussez-le",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "technologies",
-			"libelle": "Technologies",
-			"aide": "Points de vos Technologies développées",
-			"type": "nombre",
+			"label": "Technologies",
+			"help": "Points de vos Technologies développées",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs",
-			"aide": "Points des Objectifs que vous avez validés",
-			"type": "nombre",
+			"label": "Objectifs",
+			"help": "Points des Objectifs que vous avez validés",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "influence",
-			"libelle": "Influence restante",
-			"aide": "Case de votre marqueur d'Influence. Ne rapporte rien, sert seulement en cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"label": "Influence restante",
+			"help": "Case de votre marqueur d'Influence. Ne rapporte rien, sert seulement en cas d'égalité",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"io",
 			"europe",
 			"ganymede",
@@ -112,12 +112,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Galileo Project, Sorry We Are French, livret français",
+		"title": "Règle Galileo Project, Sorry We Are French, livret français",
 		"url": "https://cdn.1j1ju.com/medias/21/c2/1c-galileo-project-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte, égalités et exemple page 10, carnet de score page 11, points de Callisto page 13. Copie du livret hébergée par 1jour-1jeu. Les maximums de saisie sont choisis larges, sauf l'Influence, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte, égalités et exemple page 10, carnet de score page 11, points de Callisto page 13. Copie du livret hébergée par 1jour-1jeu. Les maximums de saisie sont choisis larges, sauf l'Influence, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, payez 1 Mégacrédit par Personnage glissé sous votre plateau. Défaussez ceux que vous ne pouvez pas payer.",
 		"Égalité : le plus d'Influence restante l'emporte. Si l'égalité persiste, la victoire est partagée."
 	]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple composé : marchandises et égalité de réputation du livret, le reste inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple composé : marchandises et égalité de réputation du livret, le reste inventé",
+		"rounds": 1,
+		"entries": {
 			"Tom": {
 				"0": {
 					"m1": 2,
@@ -46,19 +46,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Tom": 27,
 			"Sarah": 31,
 			"C": 25
 		},
-		"gagnants": [
+		"winners": [
 			"Sarah"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre personnes, égalité à la deuxième place, case négative",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre personnes, égalité à la deuxième place, case négative",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"m1": 3,
@@ -116,20 +116,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 65,
 			"B": 38,
 			"C": 39,
 			"D": 28
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : à deux, total égal départagé aux pièces",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : à deux, total égal départagé aux pièces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"m1": 4,
@@ -163,18 +163,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 26
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : à deux à égalité de réputation, départage aux villageois",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : à deux à égalité de réputation, départage aux villageois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"m1": 4,
@@ -208,18 +208,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 24
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre personnes à égalité de réputation, départage aux bâtiments puis victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre personnes à égalité de réputation, départage aux bâtiments puis victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"m1": 2,
@@ -285,21 +285,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16,
 			"C": 16,
 			"D": 11
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois personnes à égalité de réputation, partage arrondi vers le haut",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois personnes à égalité de réputation, partage arrondi vers le haut",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"m1": 3,
@@ -365,13 +365,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 14,
 			"C": 13,
 			"D": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

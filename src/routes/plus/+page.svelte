@@ -4,14 +4,14 @@
 
 	const matches = [
 		['Pour jouer', [
-			['/feuilles', 'Mes feuilles', 'Créer le décompte d\'un jeu qui manque', 'crayon'],
+			['/feuilles', 'Mes feuilles', 'Créer le décompte d\'un jeu qui manque', 'pencil'],
 			['/demander', 'Demander un jeu', 'Pour qu\'il rejoigne la bibliothèque', 'enveloppe'],
 			['/tirage', 'Tirer au sort', 'Un premier joueur, ou des groupes', 'de'],
 			['/imprimer', 'Imprimer', 'Des feuilles vierges à la taille de la boîte', 'imprimer']
 		]],
 		['Vous et l\'application', [
 			['/reglages', 'Réglages', 'Thème, écran allumé, sauvegarde', 'reglages'],
-			['/compte', 'Compte', 'Facultatif, pour plusieurs appareils', 'compte'],
+			['/compte', 'Compte', 'Facultatif, pour plusieurs appareils', 'account'],
 			['/groupes', 'Famille et amis', 'Groupes et classements', 'equipe']
 		]]
 	] as const;
@@ -25,7 +25,7 @@
 			<h2>{title}</h2>
 			<ul class="paper">
 				{#each links as [route, name, what, icon] (route)}
-					<li><a href={resolve(route)}><span class="circle"><Icon name={icon} /></span><span><strong>{name}</strong> <span class="quiet">{what}</span></span><span class="arrow"><Icon name="retour" size={1.1} /></span></a></li>
+					<li><a href={resolve(route)}><span class="circle"><Icon name={icon} /></span><span><strong>{name}</strong> <span class="quiet">{what}</span></span><span class="arrow"><Icon name="back" size={1.1} /></span></a></li>
 				{/each}
 			</ul>
 		</section>

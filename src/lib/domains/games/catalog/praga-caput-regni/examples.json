@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16, Cathédrale seule : 13 et 9 points. Le reste n'est pas donné et vaut 0, total 22 déduit",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16, Cathédrale seule : 13 et 9 points. Le reste n'est pas donné et vaut 0, total 22 déduit",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -20,17 +20,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, paliers des murs et des œufs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, paliers des murs et des œufs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -80,19 +80,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 151,
 			"B": 116,
 			"C": 125
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, la personne qui a commencé le plus tard gagne, moins de 3 murs et plus de 4 œufs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, la personne qui a commencé le plus tard gagne, moins de 3 murs et plus de 4 œufs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -128,11 +128,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 98,
 			"B": 98
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple construit, trois parties, deux gagnées",
-    "manches": 3,
-    "saisies": {
+    "name": "exemple construit, trois parties, deux gagnées",
+    "rounds": 3,
+    "entries": {
       "A": {
         "0": {
           "reussite": true,
@@ -17,21 +17,21 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 2
     }
   },
   {
-    "nom": "exemple construit, une défaite compte zéro malgré la difficulté",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple construit, une défaite compte zéro malgré la difficulté",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "scenarios": 6
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 0
     }
   }

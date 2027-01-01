@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "parcours inventé, cinq légendes dont trois réussies",
-		"manches": 5,
-		"saisies": {
+		"name": "parcours inventé, cinq légendes dont trois réussies",
+		"rounds": 5,
+		"entries": {
 			"A": {
 				"0": {
 					"reussite": true
@@ -15,21 +15,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3
 		}
 	},
 	{
-		"nom": "une seule légende, perdue",
-		"manches": 1,
-		"saisies": {
+		"name": "une seule légende, perdue",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reussite": false
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0
 		}
 	}

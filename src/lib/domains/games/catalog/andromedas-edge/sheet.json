@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "andromedas-edge",
 	"version": 1,
-	"nom": "Andromeda's Edge",
-	"motsCles": [
+	"name": "Andromeda's Edge",
+	"keywords": [
 		"andromede",
 		"pionniers de la bordure",
 		"espace",
@@ -14,45 +14,45 @@
 		"cardboard alchemy",
 		"laurie"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Modules",
-			"valeur": "modules",
-			"sens": "plus-haut"
+			"label": "Modules",
+			"value": "modules",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Ressources",
-			"valeur": "ressources",
-			"sens": "plus-haut"
+			"label": "Ressources",
+			"value": "ressources",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final. Ajoutez 100 si votre jeton a dépassé la case 0 et montre son autre face",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final. Ajoutez 100 si votre jeton a dépassé la case 0 et montre son autre face",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "science",
-			"libelle": "Science",
-			"aide": "Le nombre imprimé à côté de votre marqueur",
+			"label": "Science",
+			"help": "Le nombre imprimé à côté de votre marqueur",
 			"section": "Pistes de progrès",
-			"type": "compteur",
+			"type": "counter",
 			"min": 5,
 			"max": 20,
-			"valeurs": [
+			"values": [
 				5,
 				6,
 				7,
@@ -67,13 +67,13 @@
 		},
 		{
 			"id": "industrie",
-			"libelle": "Industrie",
-			"aide": "Le nombre imprimé à côté de votre marqueur",
+			"label": "Industrie",
+			"help": "Le nombre imprimé à côté de votre marqueur",
 			"section": "Pistes de progrès",
-			"type": "compteur",
+			"type": "counter",
 			"min": 5,
 			"max": 20,
-			"valeurs": [
+			"values": [
 				5,
 				6,
 				7,
@@ -88,13 +88,13 @@
 		},
 		{
 			"id": "suprematie",
-			"libelle": "Suprématie",
-			"aide": "Le nombre imprimé à côté de votre marqueur",
+			"label": "Suprématie",
+			"help": "Le nombre imprimé à côté de votre marqueur",
 			"section": "Pistes de progrès",
-			"type": "compteur",
+			"type": "counter",
 			"min": 3,
 			"max": 20,
-			"valeurs": [
+			"values": [
 				3,
 				4,
 				5,
@@ -111,13 +111,13 @@
 		},
 		{
 			"id": "commerce",
-			"libelle": "Commerce",
-			"aide": "Le nombre imprimé à côté de votre marqueur",
+			"label": "Commerce",
+			"help": "Le nombre imprimé à côté de votre marqueur",
 			"section": "Pistes de progrès",
-			"type": "compteur",
+			"type": "counter",
 			"min": 5,
 			"max": 20,
-			"valeurs": [
+			"values": [
 				5,
 				6,
 				7,
@@ -132,13 +132,13 @@
 		},
 		{
 			"id": "civilisation",
-			"libelle": "Civilisation",
-			"aide": "Le nombre imprimé à côté de votre marqueur",
+			"label": "Civilisation",
+			"help": "Le nombre imprimé à côté de votre marqueur",
 			"section": "Pistes de progrès",
-			"type": "compteur",
+			"type": "counter",
 			"min": 5,
 			"max": 20,
-			"valeurs": [
+			"values": [
 				5,
 				6,
 				7,
@@ -153,145 +153,145 @@
 		},
 		{
 			"id": "observatoires",
-			"libelle": "Observatoires",
-			"unite": "un observatoire",
-			"aide": "Ceux que vous avez construits, piste Science. L'application trouve leur niveau",
+			"label": "Observatoires",
+			"unit": "un observatoire",
+			"help": "Ceux que vous avez construits, piste Science. L'application trouve leur niveau",
 			"section": "Développements",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "usines",
-			"libelle": "Usines",
-			"unite": "une usine",
-			"aide": "Celles que vous avez construites, piste Industrie. L'application trouve leur niveau",
+			"label": "Usines",
+			"unit": "une usine",
+			"help": "Celles que vous avez construites, piste Industrie. L'application trouve leur niveau",
 			"section": "Développements",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "obelisques",
-			"libelle": "Obélisques",
-			"unite": "un obélisque",
-			"aide": "Ceux que vous avez construits, piste Suprématie. L'application trouve leur niveau",
+			"label": "Obélisques",
+			"unit": "un obélisque",
+			"help": "Ceux que vous avez construits, piste Suprématie. L'application trouve leur niveau",
 			"section": "Développements",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "spatioports",
-			"libelle": "Spatioports",
-			"unite": "un spatioport",
-			"aide": "Ceux que vous avez construits, piste Commerce. L'application trouve leur niveau",
+			"label": "Spatioports",
+			"unit": "un spatioport",
+			"help": "Ceux que vous avez construits, piste Commerce. L'application trouve leur niveau",
 			"section": "Développements",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes",
-			"unite": "une ville",
-			"aide": "Celles que vous avez construites, piste Civilisation. L'application trouve leur niveau",
+			"label": "Villes",
+			"unit": "une ville",
+			"help": "Celles que vous avez construites, piste Civilisation. L'application trouve leur niveau",
 			"section": "Développements",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "abimes",
-			"libelle": "Modules endommagés",
-			"unite": "un module endommagé",
-			"aide": "Chacun coûte 2 points. Les vaisseaux endommagés ne coûtent rien",
+			"label": "Modules endommagés",
+			"unit": "un module endommagé",
+			"help": "Chacun coûte 2 points. Les vaisseaux endommagés ne coûtent rien",
 			"section": "Station",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"aide": "Comptez aussi l'énergie, les crédits et les cartes Tactique. Elles valent 1 point dès la case 9 de la piste Commerce, 2 points dès la case 14",
+			"label": "Ressources restantes",
+			"help": "Comptez aussi l'énergie, les crédits et les cartes Tactique. Elles valent 1 point dès la case 9 de la piste Commerce, 2 points dès la case 14",
 			"section": "Station",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "modules-civilisation",
-			"libelle": "Modules de civilisation",
-			"aide": "Additionnez les points de fin de partie de vos modules de civilisation intacts",
+			"label": "Modules de civilisation",
+			"help": "Additionnez les points de fin de partie de vos modules de civilisation intacts",
 			"section": "Station",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "dirigeants",
-			"libelle": "Dirigeants sur votre station",
-			"unite": "un dirigeant",
-			"aide": "Chacun rapporte 1 point",
+			"label": "Dirigeants sur votre station",
+			"unit": "un dirigeant",
+			"help": "Chacun rapporte 1 point",
 			"section": "Station",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "faction",
-			"libelle": "Faction et autres points",
-			"aide": "Seulement si votre faction rapporte des points en fin de partie",
+			"label": "Faction et autres points",
+			"help": "Seulement si votre faction rapporte des points en fin de partie",
 			"section": "Station",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "regions",
-			"libelle": "Quasars et vortex",
-			"aide": "Pour chaque région spéciale, ses points multipliés par le nombre de vos développements voisins",
+			"label": "Quasars et vortex",
+			"help": "Pour chaque région spéciale, ses points multipliés par le nombre de vos développements voisins",
 			"section": "Règles optionnelles",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "destin",
-			"libelle": "Carte Destin",
-			"aide": "Les points de chaque objectif réussi : être premier ou à égalité sur la piste indiquée",
+			"label": "Carte Destin",
+			"help": "Les points de chaque objectif réussi : être premier ou à égalité sur la piste indiquée",
 			"section": "Règles optionnelles",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "modules",
-			"libelle": "Modules de votre station",
-			"unite": "un module",
-			"aide": "Ne change pas le total",
+			"label": "Modules de votre station",
+			"unit": "un module",
+			"help": "Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-observatoires",
-			"libelle": "Points : observatoires",
-			"valeur": {
-				"produit": [
+			"label": "Points : observatoires",
+			"value": {
+				"product": [
 					"observatoires",
 					{
-						"paliers": {
-							"valeur": "science",
-							"seuils": [
+						"tiers": {
+							"value": "science",
+							"thresholds": [
 								[
 									0,
 									0
@@ -316,14 +316,14 @@
 		},
 		{
 			"id": "interne-usines",
-			"libelle": "Points : usines",
-			"valeur": {
-				"produit": [
+			"label": "Points : usines",
+			"value": {
+				"product": [
 					"usines",
 					{
-						"paliers": {
-							"valeur": "industrie",
-							"seuils": [
+						"tiers": {
+							"value": "industrie",
+							"thresholds": [
 								[
 									0,
 									0
@@ -348,14 +348,14 @@
 		},
 		{
 			"id": "interne-obelisques",
-			"libelle": "Points : obélisques",
-			"valeur": {
-				"produit": [
+			"label": "Points : obélisques",
+			"value": {
+				"product": [
 					"obelisques",
 					{
-						"paliers": {
-							"valeur": "suprematie",
-							"seuils": [
+						"tiers": {
+							"value": "suprematie",
+							"thresholds": [
 								[
 									0,
 									0
@@ -380,14 +380,14 @@
 		},
 		{
 			"id": "interne-spatioports",
-			"libelle": "Points : spatioports",
-			"valeur": {
-				"produit": [
+			"label": "Points : spatioports",
+			"value": {
+				"product": [
 					"spatioports",
 					{
-						"paliers": {
-							"valeur": "commerce",
-							"seuils": [
+						"tiers": {
+							"value": "commerce",
+							"thresholds": [
 								[
 									0,
 									0
@@ -412,14 +412,14 @@
 		},
 		{
 			"id": "interne-villes",
-			"libelle": "Points : villes",
-			"valeur": {
-				"produit": [
+			"label": "Points : villes",
+			"value": {
+				"product": [
 					"villes",
 					{
-						"paliers": {
-							"valeur": "civilisation",
-							"seuils": [
+						"tiers": {
+							"value": "civilisation",
+							"thresholds": [
 								[
 									0,
 									0
@@ -444,9 +444,9 @@
 		},
 		{
 			"id": "points-developpements",
-			"libelle": "Points des développements",
-			"valeur": {
-				"somme": [
+			"label": "Points des développements",
+			"value": {
+				"sum": [
 					"interne-observatoires",
 					"interne-usines",
 					"interne-obelisques",
@@ -457,14 +457,14 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
-				"produit": [
+			"label": "Points des ressources",
+			"value": {
+				"product": [
 					"ressources",
 					{
-						"paliers": {
-							"valeur": "commerce",
-							"seuils": [
+						"tiers": {
+							"value": "commerce",
+							"thresholds": [
 								[
 									0,
 									0
@@ -485,10 +485,10 @@
 		},
 		{
 			"id": "points-abimes",
-			"libelle": "Pénalité des modules endommagés",
-			"valeur": {
-				"oppose": {
-					"produit": [
+			"label": "Pénalité des modules endommagés",
+			"value": {
+				"negate": {
+					"product": [
 						"abimes",
 						2
 					]
@@ -497,7 +497,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"science",
 			"industrie",
@@ -515,12 +515,12 @@
 		]
 	},
 	"source": {
-		"titre": "Andromeda's Edge, Rules of Play, livret anglais de Cardboard Alchemy (copie)",
+		"title": "Andromeda's Edge, Rules of Play, livret anglais de Cardboard Alchemy (copie)",
 		"url": "https://funmill.ru/images/rules/04319.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et exemple page 25, règles optionnelles page 26, pistes pages 5, 6 et 19. Livret français de Lucky Duck Games non trouvé : les termes français sont à vérifier. Extensions non prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et exemple page 25, règles optionnelles page 26, pistes pages 5, 6 et 19. Livret français de Lucky Duck Games non trouvé : les termes français sont à vérifier. Extensions non prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Le niveau de vos développements vient de votre place sur la piste : 5 points chacun au niveau 1, 7 au niveau 2, 10 au niveau 3.",
 		"Égalité : le plus de modules l'emporte, puis le plus de ressources, puis la victoire est partagée."
 	]

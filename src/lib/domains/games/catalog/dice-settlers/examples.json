@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, à partir des trois tuiles et des 9 dés chiffrés page 15 du livret : A est Noir, B est Bleu, C est Rouge",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, à partir des trois tuiles et des 9 dés chiffrés page 15 du livret : A est Noir, B est Bleu, C est Rouge",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tuiles": 12,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 32,
 			"C": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : dé seul, de 2 à 5 maisons, nombre impair de dés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : dé seul, de 2 à 5 maisons, nombre impair de dés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tuiles": 30,
@@ -81,20 +81,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75,
 			"B": 77,
 			"C": 16,
 			"D": 19
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tuiles": 20,
@@ -114,11 +114,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

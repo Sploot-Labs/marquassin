@@ -1,8 +1,10 @@
-import { renameSync, rmSync } from 'node:fs';
+import { existsSync, renameSync, rmSync, statSync } from 'node:fs';
 import { backup, DatabaseSync } from 'node:sqlite';
+import { english } from './steps/english.ts';
+import { DAY } from './time.ts';
 
 /** One step per version. Never change a published step. */
-export const STEPS = [
+export const STEPS: (string | ((db: DatabaseSync) => void))[] = [
 	`
 	CREATE TABLE comptes (id TEXT PRIMARY KEY, nom TEXT NOT NULL, cree_le INTEGER NOT NULL) STRICT;
 	CREATE TABLE cles (
@@ -143,25 +145,70 @@ export const STEPS = [
 		SELECT d.id, d.portee, json_extract(j.value, '$.id')
 		FROM documents d, json_each(d.contenu, '$.participants') p, json_each(p.value, '$.joueurs') j
 		WHERE d.type = 'partie' AND d.supprime = 0 AND d.portee LIKE 'groupe:%' AND json_extract(p.value, '$.retire') IS NOT 1;
+	`,
+	english,
+	/* Which site each device uses, and the last day it came: to know when the old one is no longer used. */
+	`
+	ALTER TABLE sessions ADD COLUMN client TEXT;
+	ALTER TABLE sessions ADD COLUMN seen_on TEXT;
 	`
 ];
+const FRENCH = STEPS.indexOf(english);
+/** What the database was before its names changed. Kept a week. */
+const beforeEnglish = (path: string) => `${path}.format-1`;
+const KEPT = 7 * DAY;
 
 export function openDatabase(path: string): DatabaseSync {
 	const db = new DatabaseSync(path);
 	db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
 	const version = (db.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
 	if (version > STEPS.length) throw new Error('Base créée par une version plus récente du serveur.');
+	/* A database already used is copied first. Without a sound copy, the server does not start. */
+	if (path !== ':memory:' && version > 0 && version <= FRENCH) copyBeforeEnglish(db, path, version);
 	for (let v = version; v < STEPS.length; v++)
 		transaction(db, () => {
-			db.exec(STEPS[v]!);
+			const step = STEPS[v]!;
+			if (typeof step === 'string') db.exec(step);
+			else step(db);
 			db.exec(`PRAGMA user_version = ${v + 1}`);
 		});
 	return db;
 }
 
+function copyBeforeEnglish(db: DatabaseSync, path: string, version: number): void {
+	const partial = `${beforeEnglish(path)}.partial`;
+	try {
+		rmSync(partial, { force: true });
+		db.prepare('VACUUM INTO ?').run(partial);
+		const copy = new DatabaseSync(partial, { readOnly: true });
+		try {
+			const read = <T>(sql: string) => copy.prepare(sql).get() as T;
+			const count = 'SELECT count(*) AS n FROM sqlite_schema';
+			if (
+				read<{ integrity_check: string }>('PRAGMA integrity_check').integrity_check !== 'ok' ||
+				read<{ user_version: number }>('PRAGMA user_version').user_version !== version ||
+				read<{ n: number }>(count).n !== (db.prepare(count).get() as { n: number }).n
+			)
+				throw new Error('la copie est abîmée');
+		} finally {
+			copy.close();
+		}
+		renameSync(partial, beforeEnglish(path));
+	} catch (e) {
+		rmSync(partial, { force: true });
+		db.close();
+		throw new Error(`La base doit être copiée avant sa conversion, et la copie a échoué : ${(e as Error).message}. La base est intacte.`, { cause: e });
+	}
+}
+/** Erases, after a week, the copy made before the conversion. */
+export function removeOldCopy(path: string, now = Date.now()): void {
+	const copy = beforeEnglish(path);
+	if (existsSync(copy) && now - statSync(copy).mtimeMs > KEPT) rmSync(copy);
+}
+
 /** Consistent copy while the server runs. The final file is always a complete database. */
 export async function backupDatabase(db: DatabaseSync, destination: string): Promise<void> {
-	const partial = `${destination}.encours`;
+	const partial = `${destination}.partial`;
 	rmSync(partial, { force: true });
 	await backup(db, partial);
 	renameSync(partial, destination);

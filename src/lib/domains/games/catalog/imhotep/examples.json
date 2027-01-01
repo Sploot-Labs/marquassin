@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 8 : les obélisques seuls, à 4",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 8 : les obélisques seuls, à 4",
+		"rounds": 1,
+		"entries": {
 			"Blanc": {
 				"0": {
 					"obelisques": 15
@@ -24,20 +24,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Blanc": 15,
 			"Gris": 7,
 			"Noir": 7,
 			"Marron": 0
 		},
-		"gagnants": [
+		"winners": [
 			"Blanc"
 		]
 	},
 	{
-		"nom": "exemple du livret, page 8 : la chambre funéraire seule, à 4",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 8 : la chambre funéraire seule, à 4",
+		"rounds": 1,
+		"entries": {
 			"Blanc": {
 				"0": {
 					"chambre": 3
@@ -59,20 +59,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Blanc": 3,
 			"Noir": 1,
 			"Marron": 7,
 			"Gris": 17
 		},
-		"gagnants": [
+		"winners": [
 			"Gris"
 		]
 	},
 	{
-		"nom": "partie complète inventée à 3, avec 3 et 6 statues",
-		"manches": 1,
-		"saisies": {
+		"name": "partie complète inventée à 3, avec 3 et 6 statues",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 21,
@@ -104,19 +104,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 53,
 			"B": 47,
 			"C": 47
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité tranchée par la réserve, variante du pharaon",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité tranchée par la réserve, variante du pharaon",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -141,11 +141,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

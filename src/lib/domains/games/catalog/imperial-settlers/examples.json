@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie à trois avec un bonus japonais",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois avec un bonus japonais",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 38,
@@ -26,19 +26,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 69,
 			"B": 65,
 			"C": 57
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par les ouvriers et les ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par les ouvriers et les ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -58,18 +58,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : départage par les cartes en main, puis victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : départage par les cartes en main, puis victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -107,13 +107,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50,
 			"C": 50,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "clank-catacombes",
 	"version": 1,
-	"nom": "Clank! Catacombes",
-	"motsCles": [
+	"name": "Clank! Catacombes",
+	"keywords": [
 		"clank",
 		"catacombs",
 		"catacombes",
@@ -16,132 +16,132 @@
 		"origames",
 		"dire wolf"
 	],
-	"symbole": "pepite",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "nugget",
+	"theme": "table",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Artefact de plus haute valeur",
-			"valeur": {
-				"si": {
+			"label": "Artefact de plus haute valeur",
+			"value": {
+				"if": {
 					"compare": [
 						"destin",
 						"=",
 						3
 					]
 				},
-				"alors": 0,
-				"sinon": "artefact"
+				"then": 0,
+				"else": "artefact"
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "destin",
-			"libelle": "Fin de l'aventure",
-			"aide": "Sans Artefact, ou hors de combat dans les Profondeurs, l'aventure est perdue et vaut 0 point",
-			"type": "choix",
+			"label": "Fin de l'aventure",
+			"help": "Sans Artefact, ou hors de combat dans les Profondeurs, l'aventure est perdue et vaut 0 point",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "Sorti par la Crypte"
+					"value": 1,
+					"label": "Sorti par la Crypte"
 				},
 				{
-					"valeur": 2,
-					"libelle": "Hors de combat, en surface"
+					"value": 2,
+					"label": "Hors de combat, en surface"
 				},
 				{
-					"valeur": 3,
-					"libelle": "Aventure perdue"
+					"value": 3,
+					"label": "Aventure perdue"
 				}
 			]
 		},
 		{
 			"id": "artefact",
-			"libelle": "Artefact",
-			"aide": "Valeur de votre Artefact, ou du plus précieux si vous en avez plusieurs",
-			"type": "nombre",
+			"label": "Artefact",
+			"help": "Valeur de votre Artefact, ou du plus précieux si vous en avez plusieurs",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "autres-artefacts",
-			"libelle": "Autres Artefacts",
-			"aide": "Avec un Sac à dos seulement : valeur de vos Artefacts supplémentaires",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Autres Artefacts",
+			"help": "Avec un Sac à dos seulement : valeur de vos Artefacts supplémentaires",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "jetons",
-			"libelle": "Autres jetons",
-			"aide": "Idole du Singe 5, Calice 7, Carte des Catacombes 5, Œuf de Dragon 3, Sac à dos 5, Amulette de sang 7, Kit du cambrioleur 2, Couronne 8 à 10. Le jeton Maîtrise est ajouté tout seul",
-			"type": "nombre",
+			"label": "Autres jetons",
+			"help": "Idole du Singe 5, Calice 7, Carte des Catacombes 5, Œuf de Dragon 3, Sac à dos 5, Amulette de sang 7, Kit du cambrioleur 2, Couronne 8 à 10. Le jeton Maîtrise est ajouté tout seul",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "prisonniers",
-			"libelle": "Prisonniers",
-			"aide": "Points des Prisonniers libérés, conditions comprises. Certains ne rapportent que si vous avez une Couronne, une Idole du Singe, 2 Livres des secrets ou le jeton Maîtrise",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Prisonniers",
+			"help": "Points des Prisonniers libérés, conditions comprises. Certains ne rapportent que si vous avez une Couronne, une Idole du Singe, 2 Livres des secrets ou le jeton Maîtrise",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"aide": "1 point par Or. Les Secrets trésor gardés comptent pour 2 ou 5 Or",
-			"type": "nombre",
+			"label": "Or",
+			"help": "1 point par Or. Les Secrets trésor gardés comptent pour 2 ou 5 Or",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes",
-			"aide": "Points en haut à droite des cartes de votre deck, de votre défausse et de votre main",
-			"type": "nombre",
+			"label": "Cartes",
+			"help": "Points en haut à droite des cartes de votre deck, de votre défausse et de votre main",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "maitrise",
-			"libelle": "Jeton Maîtrise",
-			"valeur": {
-				"si": {
+			"label": "Jeton Maîtrise",
+			"value": {
+				"if": {
 					"compare": [
 						"destin",
 						"=",
 						1
 					]
 				},
-				"alors": 20,
-				"sinon": 0
+				"then": 20,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"si": {
+		"if": {
 			"compare": [
 				"destin",
 				"=",
 				3
 			]
 		},
-		"alors": 0,
-		"sinon": {
-			"somme": [
+		"then": 0,
+		"else": {
+			"sum": [
 				"artefact",
 				"autres-artefacts",
 				"jetons",
@@ -153,12 +153,12 @@
 		}
 	},
 	"source": {
-		"titre": "Livret de règles Clank! Catacombes, édition française, 2024, Dire Wolf et Origames",
+		"title": "Livret de règles Clank! Catacombes, édition française, 2024, Dire Wolf et Origames",
 		"url": "https://www.origames.fr/wp-content/uploads/2024/06/CLANK_CATACOMBES_Rulebook_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret français renvoie à un guide des jetons lu seulement en anglais, chez Dire Wolf : les noms français de quelques jetons sont traduits. Jeu de base seul. Le livret ne chiffre aucun score complet."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret français renvoie à un guide des jetons lu seulement en anglais, chez Dire Wolf : les noms français de quelques jetons sont traduits. Jeu de base seul. Le livret ne chiffre aucun score complet."
 	},
-	"remarques": [
+	"notes": [
 		"Une personne mise hors de combat sans Artefact, ou encore dans les Profondeurs, marque 0 point. Les Profondeurs sont les tuiles sombres et la moitié haute de la tuile de départ.",
 		"Égalité : l'Artefact de plus haute valeur l'emporte. Si l'égalité demeure, le livret ne dit rien : la victoire est partagée."
 	]

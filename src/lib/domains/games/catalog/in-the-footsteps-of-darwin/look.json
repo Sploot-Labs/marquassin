@@ -1,29 +1,29 @@
 {
-	"titre": "Qui aidera le mieux Darwin ?",
-	"champs": {
+	"title": "Qui aidera le mieux Darwin ?",
+	"fields": {
 		"decouvertes": {
-			"icone": "patte",
-			"teinte": "vert"
+			"icon": "paw",
+			"tint": "green"
 		},
 		"boussoles": {
-			"icone": "boussole",
-			"teinte": "brun"
+			"icon": "compass",
+			"tint": "brown"
 		},
 		"symboles": {
-			"icone": "parchemin",
-			"teinte": "jaune"
+			"icon": "scroll",
+			"tint": "yellow"
 		},
 		"publications": {
-			"icone": "livreouvert",
-			"teinte": "orange"
+			"icon": "open-book",
+			"tint": "orange"
 		},
 		"theories": {
-			"icone": "plume",
-			"teinte": "rouge"
+			"icon": "feather",
+			"tint": "red"
 		},
 		"darwin": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		}
 	}
 }

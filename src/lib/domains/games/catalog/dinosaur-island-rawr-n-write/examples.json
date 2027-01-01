@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, Rex à 71 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, Rex à 71 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"herbivores": 3,
@@ -17,17 +17,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 71
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "plus de 20 pertes et fun au-delà de 60",
-		"manches": 1,
-		"saisies": {
+		"name": "plus de 20 pertes et fun au-delà de 60",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"herbivores": 10,
@@ -42,18 +42,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": -20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "partie solo avec objectifs",
-		"manches": 1,
-		"saisies": {
+		"name": "partie solo avec objectifs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"herbivores": 4,
@@ -64,14 +64,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25
 		}
 	},
 	{
-		"nom": "égalité départagée aux dinosaures",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux dinosaures",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"herbivores": 5,
@@ -87,11 +87,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -25,7 +25,7 @@
 		onSave: (values: Record<string, Value | null>) => void;
 	} = $props();
 
-	let step = $state<'choix' | 'attente' | 'proposition'>('choix');
+	let step = $state<'choice' | 'attente' | 'proposition'>('choice');
 	let problem = $state('');
 	let image = $state('');
 	let reading = $state<PhotoReading | null>(null);
@@ -37,12 +37,12 @@
 	let camera: HTMLInputElement;
 	let gallery: HTMLInputElement;
 
-	const fields = $derived(fieldsOf(match.feuille, round));
+	const fields = $derived(fieldsOf(match.sheet, round));
 	const already = $derived(fields.some((c) => readEntry(match, round, participant.id, c.id) !== null));
 	const values = $derived(
-		reading ? Object.fromEntries(fields.map((c) => [c.id, readValue(c, reading!.champs[c.id]!)])) : {}
+		reading ? Object.fromEntries(fields.map((c) => [c.id, readValue(c, reading!.fields[c.id]!)])) : {}
 	);
-	const blocked = $derived(reading !== null && fields.some((c) => lineError(c, reading!.champs[c.id]!)));
+	const blocked = $derived(reading !== null && fields.some((c) => lineError(c, reading!.fields[c.id]!)));
 	const result = $derived(
 		computeScores(enterPhoto(match, round, participant.id, values)).participants.find((x) => x.participant.id === participant.id)
 			?.rounds[round]
@@ -52,11 +52,11 @@
 			? 'incomplet'
 			: `${formatNumber(result.score)} ${Math.abs(result.score) > 1 ? 'points' : 'point'}`
 	);
-	const computations = $derived((match.feuille.calculs ?? []).filter((c) => isShown(c) && c.portee !== 'partie'));
+	const computations = $derived((match.sheet.computations ?? []).filter((c) => isShown(c) && c.scope !== 'match'));
 
 	function restart() {
 		requestCount++;
-		step = 'choix';
+		step = 'choice';
 		problem = '';
 		image = '';
 		reading = null;
@@ -76,21 +76,21 @@
 		try {
 			const jpeg = await prepareImage(file);
 			if (sequence !== requestCount) return;
-			const l = await callApi<PhotoReading>('POST', '/photo', { jeu: match.feuille.id, version: match.feuille.version, image: jpeg });
+			const l = await callApi<PhotoReading>('POST', '/photo/read', { game: match.sheet.id, version: match.sheet.version, image: jpeg });
 			if (sequence !== requestCount) return;
-			if (l.lisible) {
-				problem = l.probleme;
-				unfolded = Object.fromEntries(fields.map((c) => [c.id, needsCheck(l.champs[c.id]!) || lineError(c, l.champs[c.id]!) !== null]));
+			if (l.readable) {
+				problem = l.problem;
+				unfolded = Object.fromEntries(fields.map((c) => [c.id, needsCheck(l.fields[c.id]!) || lineError(c, l.fields[c.id]!) !== null]));
 				image = jpeg;
 				reading = l;
 				step = 'proposition';
 			} else {
-				step = 'choix';
-				problem = l.probleme || "La photo n'a pas pu être lue. Reprenez-la.";
+				step = 'choice';
+				problem = l.problem || "La photo n'a pas pu être lue. Reprenez-la.";
 			}
 		} catch (e) {
 			if (sequence !== requestCount) return;
-			step = 'choix';
+			step = 'choice';
 			problem = errorText(e);
 		}
 		await tick();
@@ -99,28 +99,28 @@
 
 	function changeItem(l: ReadLine, x: ReadItem, control: HTMLInputElement | HTMLSelectElement) {
 		if (/^\d{1,4}$/.test(control.value.trim())) {
-			x.valeur = Number(control.value);
-			x.sur = true;
-			l.lu = true;
+			x.value = Number(control.value);
+			x.certain = true;
+			l.read = true;
 		}
-		control.value = String(x.valeur);
+		control.value = String(x.value);
 	}
 	function addItem(c: Field, l: ReadLine) {
-		const taken = l.elements.map((x) => x.valeur);
-		const value = c.type === 'cases' ? (c.valeurs.find((n) => !taken.includes(n)) ?? c.valeurs[0]!) : 1;
-		l.elements.push({ libelle: 'ajout à la main', valeur: value, sur: true });
-		l.lu = true;
+		const taken = l.items.map((x) => x.value);
+		const value = c.type === 'cells' ? (c.values.find((n) => !taken.includes(n)) ?? c.values[0]!) : 1;
+		l.items.push({ label: 'ajout à la main', value, certain: true });
+		l.read = true;
 	}
 	/** The touched button disappears: focus moves to « Ajouter », in the same line. */
 	async function removeItem(l: ReadLine, i: number, button: HTMLElement) {
 		const nextButton = button.closest('details')?.querySelector<HTMLElement>('[data-add]');
-		l.elements.splice(i, 1);
+		l.items.splice(i, 1);
 		await tick();
 		nextButton?.focus();
 	}
 	function confirmLine(l: ReadLine, button: HTMLElement) {
 		button.closest('details')?.querySelector<HTMLElement>('[data-add]')?.focus();
-		l.lu = true;
+		l.read = true;
 	}
 	async function retry() {
 		restart();
@@ -132,7 +132,7 @@
 </script>
 
 <Dialog title="Compter avec une photo" bind:open>
-	<h3 bind:this={title} tabindex="-1">{participant.nom}{match.feuille.manches === 1 ? '' : `, ${roundName(match.feuille, round).toLowerCase()}`}</h3>
+	<h3 bind:this={title} tabindex="-1">{participant.name}{match.sheet.rounds === 1 ? '' : `, ${roundName(match.sheet, round).toLowerCase()}`}</h3>
 	<div role="status" class="stack tight">
 		{#if step === 'attente'}<p>Lecture de la photo… Cela peut prendre une minute.</p>
 		{:else}
@@ -144,41 +144,41 @@
 	{#if step === 'attente'}
 		<div><button class="btn" type="button" onclick={() => (open = false)}>Annuler</button></div>
 	{:else if step === 'proposition' && reading}
-		<img src="data:image/jpeg;base64,{image}" alt="Aire de jeu de {participant.nom}" />
+		<img src="data:image/jpeg;base64,{image}" alt="Aire de jeu de {participant.name}" />
 		<div class="rows">
 			{#each fields as c (c.id)}
-				{const l = $derived(reading.champs[c.id]!)}
+				{const l = $derived(reading.fields[c.id]!)}
 				{const error = $derived(lineError(c, l))}
 				{const notice = $derived(limitNotice(c, values[c.id] ?? null))}
 				<details bind:open={unfolded[c.id]}>
 					<summary>
-						<span class="name">{c.libelle}{#if needsCheck(l)}<span class="notice">à vérifier</span>{/if}</span>
+						<span class="name">{c.label}{#if needsCheck(l)}<span class="notice">à vérifier</span>{/if}</span>
 						<span class="value digits">{display(values[c.id] ?? null)}</span>
 					</summary>
 					<div class="stack tight">
-						{#if l.doute}<p>{l.doute}</p>{/if}
-						{#if !l.lu}<p>Cette ligne n'a pas pu être comptée. Elle restera vide si vous ne la remplissez pas.</p>{/if}
-						{#if l.elements.length}
+						{#if l.doubt}<p>{l.doubt}</p>{/if}
+						{#if !l.read}<p>Cette ligne n'a pas pu être comptée. Elle restera vide si vous ne la remplissez pas.</p>{/if}
+						{#if l.items.length}
 							<ul>
-								{#each l.elements as x, i (x)}
+								{#each l.items as x, i (x)}
 									<li>
-										<span class="label"><span>{x.libelle}</span>{#if !x.sur}<span class="notice">à vérifier</span>{/if}</span>
-										{#if c.type === 'cases'}
-											<select aria-label="Valeur de {x.libelle}" value={String(x.valeur)} onchange={(e) => changeItem(l, x, e.currentTarget)}>
-												{#if !c.valeurs.includes(x.valeur)}<option value={String(x.valeur)}>{x.valeur}</option>{/if}
-												{#each c.valeurs as n (n)}<option value={String(n)}>{n}</option>{/each}
+										<span class="label"><span>{x.label}</span>{#if !x.certain}<span class="notice">à vérifier</span>{/if}</span>
+										{#if c.type === 'cells'}
+											<select aria-label="Valeur de {x.label}" value={String(x.value)} onchange={(e) => changeItem(l, x, e.currentTarget)}>
+												{#if !c.values.includes(x.value)}<option value={String(x.value)}>{x.value}</option>{/if}
+												{#each c.values as n (n)}<option value={String(n)}>{n}</option>{/each}
 											</select>
 										{:else}
-											<input aria-label="Valeur de {x.libelle}" type="text" inputmode="numeric" autocomplete="off" value={x.valeur} onchange={(e) => changeItem(l, x, e.currentTarget)} />
+											<input aria-label="Valeur de {x.label}" type="text" inputmode="numeric" autocomplete="off" value={x.value} onchange={(e) => changeItem(l, x, e.currentTarget)} />
 										{/if}
-										<button class="btn bare" type="button" aria-label="Retirer {x.libelle}" onclick={(e) => removeItem(l, i, e.currentTarget)}>Retirer</button>
+										<button class="btn bare" type="button" aria-label="Retirer {x.label}" onclick={(e) => removeItem(l, i, e.currentTarget)}>Retirer</button>
 									</li>
 								{/each}
 							</ul>
-						{:else if l.lu}<p>Rien n'a été compté.</p>{/if}
+						{:else if l.read}<p>Rien n'a été compté.</p>{/if}
 						<div class="line">
 							<button class="btn" type="button" data-add onclick={() => addItem(c, l)}>Ajouter</button>
-							{#if !l.lu}<button class="btn" type="button" onclick={(e) => confirmLine(l, e.currentTarget)}>{l.elements.length ? 'Compter ces éléments' : "Il n'y en a pas"}</button>{/if}
+							{#if !l.read}<button class="btn" type="button" onclick={(e) => confirmLine(l, e.currentTarget)}>{l.items.length ? 'Compter ces éléments' : "Il n'y en a pas"}</button>{/if}
 						</div>
 					</div>
 				</details>
@@ -188,17 +188,17 @@
 		<dl>
 			{#each computations as c (c.id)}
 				{const v = $derived(result?.computations[c.id] ?? null)}
-				<div><dt>{c.libelle}</dt><dd class="digits">{v === null ? 'à venir' : formatNumber(v)}</dd></div>
+				<div><dt>{c.label}</dt><dd class="digits">{v === null ? 'à venir' : formatNumber(v)}</dd></div>
 			{/each}
 			<div class="total"><dt>Total</dt><dd class="digits" data-score>{score}</dd></div>
 		</dl>
-		{#if already}<p>{participant.nom} a déjà des points pour cette manche. Ils seront remplacés.</p>{/if}
+		{#if already}<p>{participant.name} a déjà des points pour cette manche. Ils seront remplacés.</p>{/if}
 		<div class="line">
 			<button class="btn primary" type="button" disabled={blocked} onclick={() => { onSave(values); open = false; }}>{already ? 'Remplacer la saisie' : 'Enregistrer'}</button>
 			<button class="btn" type="button" onclick={retry}>Reprendre une photo</button>
 		</div>
 	{:else}
-		{#await loadPhotoSheet(match.feuille.id) then photoSheet}<p>{photoSheet?.consigne}</p>{/await}
+		{#await loadPhotoSheet(match.sheet.id) then photoSheet}<p>{photoSheet?.instruction}</p>{/await}
 		<p>La photo est envoyée à Anthropic pour être lue. Marquassin ne la garde pas. Ne cadrez que la table.</p>
 		<div class="line">
 			<button class="btn primary" type="button" onclick={() => camera.click()}>Prendre une photo</button>

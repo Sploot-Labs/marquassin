@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "point-galaxy",
 	"version": 1,
-	"nom": "Point Galaxy",
-	"motsCles": [
+	"name": "Point Galaxy",
+	"keywords": [
 		"planètes",
 		"espace",
 		"cartes",
@@ -12,91 +12,91 @@
 		"aeg",
 		"gigamic"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Symboles fusée",
-			"valeur": "symboles-fusee",
-			"sens": "plus-haut"
+			"label": "Symboles fusée",
+			"value": "symboles-fusee",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "soleils",
-			"libelle": "Cartes Soleil",
-			"aide": "Points de tous vos soleils. Chacun ne regarde que son propre système solaire.",
-			"type": "nombre",
+			"label": "Cartes Soleil",
+			"help": "Points de tous vos soleils. Chacun ne regarde que son propre système solaire.",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "planetes",
-			"libelle": "Planètes",
-			"aide": "Par système solaire, 1 à 7 numéros différents valent 1, 2, 3, 5, 7, 9 ou 12 points. Additionnez vos systèmes.",
-			"type": "nombre",
+			"label": "Planètes",
+			"help": "Par système solaire, 1 à 7 numéros différents valent 1, 2, 3, 5, 7, 9 ou 12 points. Additionnez vos systèmes.",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "lunes",
-			"libelle": "Cartes Lune",
-			"aide": "Points des lunes qui touchent la ou les couleurs de planètes demandées.",
-			"type": "nombre",
+			"label": "Cartes Lune",
+			"help": "Points des lunes qui touchent la ou les couleurs de planètes demandées.",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "recherche",
-			"libelle": "Symboles de recherche différents",
-			"unite": "un symbole de recherche",
-			"aide": "Dans toute votre galaxie, sans compter les doublons.",
-			"type": "compteur",
+			"label": "Symboles de recherche différents",
+			"unit": "un symbole de recherche",
+			"help": "Dans toute votre galaxie, sans compter les doublons.",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "jetons-fusee",
-			"libelle": "Jetons Fusée",
-			"aide": "Points rapportés par vos jetons, pas leur nombre.",
-			"type": "nombre",
+			"label": "Jetons Fusée",
+			"help": "Points rapportés par vos jetons, pas leur nombre.",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "asteroides",
-			"libelle": "Cartes Astéroïdes",
-			"unite": "une carte Astéroïdes",
-			"aide": "Nombre de cartes. Les trois premiers rangs valent 10, 6 et 2 points.",
-			"type": "compteur",
+			"label": "Cartes Astéroïdes",
+			"unit": "une carte Astéroïdes",
+			"help": "Nombre de cartes. Les trois premiers rangs valent 10, 6 et 2 points.",
+			"type": "counter",
 			"min": 0,
 			"max": 13
 		},
 		{
 			"id": "symboles-fusee",
-			"libelle": "Symboles fusée",
-			"aide": "Tous les symboles fusée de votre galaxie. Ils ne rapportent pas de points.",
+			"label": "Symboles fusée",
+			"help": "Tous les symboles fusée de votre galaxie. Ils ne rapportent pas de points.",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-recherche",
-			"libelle": "Points de recherche",
-			"valeur": {
+			"label": "Points de recherche",
+			"value": {
 				"table": {
-					"valeur": "recherche",
+					"value": "recherche",
 					"points": [
 						0,
 						1,
@@ -112,9 +112,9 @@
 		},
 		{
 			"id": "interne-nombre",
-			"libelle": "Cartes Astéroïdes",
-			"valeur": {
-				"siVide": [
+			"label": "Cartes Astéroïdes",
+			"value": {
+				"ifEmpty": [
 					"asteroides",
 					0
 				]
@@ -122,16 +122,16 @@
 		},
 		{
 			"id": "interne-premier",
-			"libelle": "Nombre du rang 1",
-			"valeur": {
+			"label": "Nombre du rang 1",
+			"value": {
 				"max": [
 					"interne-nombre",
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "interne-nombre"
+									"value": "interne-nombre"
 								}
 							},
 							0
@@ -142,35 +142,35 @@
 		},
 		{
 			"id": "interne-ex-aequo-1",
-			"libelle": "Participants au rang 1",
-			"valeur": {
-				"somme": [
+			"label": "Participants au rang 1",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-nombre",
 								"=",
 								"interne-premier"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
-									"operation": "somme",
-									"valeur": {
-										"si": {
+								"others": {
+									"operation": "sum",
+									"value": {
+										"if": {
 											"compare": [
 												"interne-nombre",
 												"=",
 												"interne-premier"
 											]
 										},
-										"alors": 1,
-										"sinon": 0
+										"then": 1,
+										"else": 0
 									}
 								}
 							},
@@ -182,31 +182,31 @@
 		},
 		{
 			"id": "interne-sous-premier",
-			"libelle": "Nombre sous le rang précédent",
-			"valeur": {
-				"si": {
+			"label": "Nombre sous le rang précédent",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-nombre",
 						"<",
 						"interne-premier"
 					]
 				},
-				"alors": "interne-nombre",
-				"sinon": 0
+				"then": "interne-nombre",
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-deuxieme",
-			"libelle": "Nombre du rang 2",
-			"valeur": {
+			"label": "Nombre du rang 2",
+			"value": {
 				"max": [
 					"interne-sous-premier",
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "interne-sous-premier"
+									"value": "interne-sous-premier"
 								}
 							},
 							0
@@ -217,35 +217,35 @@
 		},
 		{
 			"id": "interne-ex-aequo-2",
-			"libelle": "Participants au rang 2",
-			"valeur": {
-				"somme": [
+			"label": "Participants au rang 2",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-nombre",
 								"=",
 								"interne-deuxieme"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
-									"operation": "somme",
-									"valeur": {
-										"si": {
+								"others": {
+									"operation": "sum",
+									"value": {
+										"if": {
 											"compare": [
 												"interne-nombre",
 												"=",
 												"interne-deuxieme"
 											]
 										},
-										"alors": 1,
-										"sinon": 0
+										"then": 1,
+										"else": 0
 									}
 								}
 							},
@@ -257,31 +257,31 @@
 		},
 		{
 			"id": "interne-sous-deuxieme",
-			"libelle": "Nombre sous le rang précédent",
-			"valeur": {
-				"si": {
+			"label": "Nombre sous le rang précédent",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-nombre",
 						"<",
 						"interne-deuxieme"
 					]
 				},
-				"alors": "interne-nombre",
-				"sinon": 0
+				"then": "interne-nombre",
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-troisieme",
-			"libelle": "Nombre du rang 3",
-			"valeur": {
+			"label": "Nombre du rang 3",
+			"value": {
 				"max": [
 					"interne-sous-deuxieme",
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "interne-sous-deuxieme"
+									"value": "interne-sous-deuxieme"
 								}
 							},
 							0
@@ -292,35 +292,35 @@
 		},
 		{
 			"id": "interne-ex-aequo-3",
-			"libelle": "Participants au rang 3",
-			"valeur": {
-				"somme": [
+			"label": "Participants au rang 3",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-nombre",
 								"=",
 								"interne-troisieme"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
-									"operation": "somme",
-									"valeur": {
-										"si": {
+								"others": {
+									"operation": "sum",
+									"value": {
+										"if": {
 											"compare": [
 												"interne-nombre",
 												"=",
 												"interne-troisieme"
 											]
 										},
-										"alors": 1,
-										"sinon": 0
+										"then": 1,
+										"else": 0
 									}
 								}
 							},
@@ -332,27 +332,27 @@
 		},
 		{
 			"id": "points-asteroides",
-			"libelle": "Points des astéroïdes",
-			"valeur": {
-				"si": {
+			"label": "Points des astéroïdes",
+			"value": {
+				"if": {
 					"compare": [
 						"asteroides",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							"asteroides",
 							"=",
 							"interne-premier"
 						]
 					},
-					"alors": {
+					"then": {
 						"table": {
-							"valeur": "interne-ex-aequo-1",
+							"value": "interne-ex-aequo-1",
 							"points": [
 								0,
 								10,
@@ -363,25 +363,25 @@
 							]
 						}
 					},
-					"sinon": {
-						"si": {
+					"else": {
+						"if": {
 							"compare": [
 								"asteroides",
 								"=",
 								"interne-deuxieme"
 							]
 						},
-						"alors": {
-							"si": {
+						"then": {
+							"if": {
 								"compare": [
 									"interne-ex-aequo-1",
 									"=",
 									1
 								]
 							},
-							"alors": {
+							"then": {
 								"table": {
-									"valeur": "interne-ex-aequo-2",
+									"value": "interne-ex-aequo-2",
 									"points": [
 										0,
 										6,
@@ -391,17 +391,17 @@
 									]
 								}
 							},
-							"sinon": {
-								"si": {
+							"else": {
+								"if": {
 									"compare": [
 										"interne-ex-aequo-1",
 										"=",
 										2
 									]
 								},
-								"alors": {
+								"then": {
 									"table": {
-										"valeur": "interne-ex-aequo-2",
+										"value": "interne-ex-aequo-2",
 										"points": [
 											0,
 											2,
@@ -410,12 +410,12 @@
 										]
 									}
 								},
-								"sinon": 0
+								"else": 0
 							}
 						},
-						"sinon": {
-							"si": {
-								"et": [
+						"else": {
+							"if": {
+								"and": [
 									{
 										"compare": [
 											"asteroides",
@@ -439,9 +439,9 @@
 									}
 								]
 							},
-							"alors": {
+							"then": {
 								"table": {
-									"valeur": "interne-ex-aequo-3",
+									"value": "interne-ex-aequo-3",
 									"points": [
 										0,
 										2,
@@ -450,7 +450,7 @@
 									]
 								}
 							},
-							"sinon": 0
+							"else": 0
 						}
 					}
 				}
@@ -458,7 +458,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"soleils",
 			"planetes",
 			"lunes",
@@ -468,12 +468,12 @@
 		]
 	},
 	"source": {
-		"titre": "Point Galaxy, Rulebook, Alderac Entertainment Group et Flatout Games, 2025",
+		"title": "Point Galaxy, Rulebook, Alderac Entertainment Group et Flatout Games, 2025",
 		"url": "https://www.alderac.com/wp-content/uploads/2025/07/Point_Galaxy_Rulebook-optimized.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret anglais de l'éditeur. Le livret français n'a pas été trouvé en ligne : les termes français sont les nôtres. Le livret ne dit rien des rangs sans carte Astéroïdes ni de l'arrondi des partages."
+		"checkedOn": "2026-12-27",
+		"note": "Livret anglais de l'éditeur. Le livret français n'a pas été trouvé en ligne : les termes français sont les nôtres. Le livret ne dit rien des rangs sans carte Astéroïdes ni de l'arrondi des partages."
 	},
-	"remarques": [
+	"notes": [
 		"Astéroïdes : à égalité, les points des rangs occupés sont additionnés puis partagés. Les tiers sont arrondis au centième.",
 		"Sans carte Astéroïdes, aucun point de rang n'est donné.",
 		"Égalité au total : le plus de symboles fusée l'emporte, puis la victoire est partagée.",

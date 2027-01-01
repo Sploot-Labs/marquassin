@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "les-tribus-du-vent",
 	"version": 1,
-	"nom": "Les Tribus du vent",
-	"motsCles": [
+	"name": "Les Tribus du vent",
+	"keywords": [
 		"tribes of the wind",
 		"thôme",
 		"dutrait",
@@ -14,98 +14,98 @@
 		"pollution",
 		"village"
 	],
-	"symbole": "arbre",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "tree",
+	"theme": "undergrowth",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jetons Eau",
-			"valeur": "eau",
-			"sens": "plus-haut"
+			"label": "Jetons Eau",
+			"value": "eau",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "fin",
-			"libelle": "Jeton Fin de partie",
-			"aide": "5 points pour la première personne à avoir construit son 5e village",
-			"facultatif": true,
-			"type": "case",
+			"label": "Jeton Fin de partie",
+			"help": "5 points pour la première personne à avoir construit son 5e village",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		},
 		{
 			"id": "villages",
-			"libelle": "Pions Village",
-			"unite": "un village",
-			"aide": "3 points par pion placé",
+			"label": "Pions Village",
+			"unit": "un village",
+			"help": "3 points par pion placé",
 			"section": "Zone Terrain",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "temples",
-			"libelle": "Pions Temple",
-			"unite": "un temple",
-			"aide": "3 temples placés : 3 points, 4 temples : 7 points",
+			"label": "Pions Temple",
+			"unit": "un temple",
+			"help": "3 temples placés : 3 points, 4 temples : 7 points",
 			"section": "Zone Terrain",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "polluees",
-			"libelle": "Cases encore polluées",
-			"unite": "une case polluée",
-			"aide": "Comptez les cases, pas les jetons. Aucune : 12 points, 1 : 7, 2 : 3",
+			"label": "Cases encore polluées",
+			"unit": "une case polluée",
+			"help": "Comptez les cases, pas les jetons. Aucune : 12 points, 1 : 7, 2 : 3",
 			"section": "Zone Terrain",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "tuiles",
-			"libelle": "Tuiles posées",
-			"unite": "une tuile",
-			"aide": "Avec ou sans village, tuile de départ comprise. 7 tuiles : 3 points, 8 : 7, 9 ou plus : 12",
+			"label": "Tuiles posées",
+			"unit": "une tuile",
+			"help": "Avec ou sans village, tuile de départ comprise. 7 tuiles : 3 points, 8 : 7, 9 ou plus : 12",
 			"section": "Zone Terrain",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes Village réussies",
-			"aide": "Additionnez les points des cartes dont l'objectif est rempli, 0 si aucune",
+			"label": "Cartes Village réussies",
+			"help": "Additionnez les points des cartes dont l'objectif est rempli, 0 si aucune",
 			"section": "Objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "eau",
-			"libelle": "Jetons Eau restants",
-			"aide": "Un jeton marqué 5 compte pour 5. Ne rapporte aucun point",
+			"label": "Jetons Eau restants",
+			"help": "Un jeton marqué 5 compte pour 5. Ne rapporte aucun point",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-villages",
-			"libelle": "Points des villages",
-			"valeur": {
-				"produit": [
+			"label": "Points des villages",
+			"value": {
+				"product": [
 					3,
 					"villages"
 				]
@@ -113,10 +113,10 @@
 		},
 		{
 			"id": "points-temples",
-			"libelle": "Points des temples",
-			"valeur": {
+			"label": "Points des temples",
+			"value": {
 				"table": {
-					"valeur": "temples",
+					"value": "temples",
 					"points": [
 						0,
 						0,
@@ -129,10 +129,10 @@
 		},
 		{
 			"id": "points-pollution",
-			"libelle": "Points de dépollution",
-			"valeur": {
+			"label": "Points de dépollution",
+			"value": {
 				"table": {
-					"valeur": {
+					"value": {
 						"min": [
 							"polluees",
 							3
@@ -149,10 +149,10 @@
 		},
 		{
 			"id": "points-tuiles",
-			"libelle": "Points des tuiles",
-			"valeur": {
+			"label": "Points des tuiles",
+			"value": {
 				"table": {
-					"valeur": {
+					"value": {
 						"max": [
 							0,
 							{
@@ -179,7 +179,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"fin",
 			"points-villages",
 			"points-temples",
@@ -189,12 +189,12 @@
 		]
 	},
 	"source": {
-		"titre": "Les Tribus du vent, règle française, La Boîte de Jeu, « Décompte des points », pages 11 et 12",
+		"title": "Les Tribus du vent, règle française, La Boîte de Jeu, « Décompte des points », pages 11 et 12",
 		"url": "https://laboitedejeu.fr/wp-content/uploads/2022/08/TRI-FR-STD-rules-web.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Les maximums des cartes Village et des jetons Eau ne viennent pas du livret. L'exemple du livret ne montre qu'une personne."
+		"checkedOn": "2026-12-27",
+		"note": "Les maximums des cartes Village et des jetons Eau ne viennent pas du livret. L'exemple du livret ne montre qu'une personne."
 	},
-	"remarques": [
+	"notes": [
 		"Le 5e village déclenche la fin : on termine la manche en cours, puis on joue une dernière manche complète.",
 		"Une carte Village dont l'objectif n'est pas rempli ne rapporte rien et ne coûte rien.",
 		"Égalité : le plus de jetons Eau l'emporte, puis la victoire est partagée."

@@ -11,7 +11,7 @@ On accueille avant de corriger. Aucune question n'est bête, aucune PR n'est tro
 C'est la contribution la plus utile, et elle ne demande pas d'écrire du code. Un jeu est un dossier de fichiers JSON.
 
 1. Dans `src/lib/domains/games/catalog`, copie le dossier d'un jeu qui se compte à peu près pareil. Donne au dossier et à `id` l'identifiant du tien, remets `version` à 1, et retire `video` de `look.json` et `photo.json` s'ils y sont.
-2. Dans `sheet.json`, décris les cases, les calculs et la source du décompte : le livret officiel, avec son adresse. Note dans `remarque` ce que tu n'as pas pu vérifier.
+2. Dans `sheet.json`, décris les cases, les calculs et la source du décompte : le livret officiel, avec son adresse. Note dans `notes` ce que tu n'as pas pu vérifier.
 3. Dans `examples.json`, mets une partie dont le résultat est connu, si possible l'exemple du livret.
 4. Habille le jeu : dans `look.json`, une phrase, un pictogramme et une couleur par ligne ; dans `emblem.json`, un emblème dessiné par toi ; dans `box.json`, les dimensions de la boîte et leur source.
 5. Lance `node scripts/check-game.ts <id>`, puis `npm test`.

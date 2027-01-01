@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "architectes-du-royaume-de-l-ouest",
 	"version": 1,
-	"nom": "Architectes du Royaume de l'Ouest",
-	"motsCles": [
+	"name": "Architectes du Royaume de l'Ouest",
+	"keywords": [
 		"architects of the west kingdom",
 		"garphill",
 		"pixie games",
@@ -11,96 +11,96 @@
 		"vertu",
 		"ouvriers"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Vertu",
-			"valeur": "vertu",
-			"sens": "plus-haut"
+			"label": "Vertu",
+			"value": "vertu",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Pièces",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Pièces",
+			"value": "pieces",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments",
-			"aide": "Points des bâtiments construits, bonus de fin de partie compris",
-			"type": "nombre",
+			"label": "Bâtiments",
+			"help": "Points des bâtiments construits, bonus de fin de partie compris",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cathedrale",
-			"libelle": "Niveau de la cathédrale",
-			"unite": "un niveau",
-			"aide": "De 0 à 5 : 0, 2, 4, 7, 12 ou 20 points",
-			"type": "compteur",
+			"label": "Niveau de la cathédrale",
+			"unit": "un niveau",
+			"help": "De 0 à 5 : 0, 2, 4, 7, 12 ou 20 points",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "vertu",
-			"libelle": "Position sur la piste de vertu",
-			"aide": "De 0 à 14, après les effets de fin de partie. Rapporte de -9 à 7 points",
-			"type": "nombre",
+			"label": "Position sur la piste de vertu",
+			"help": "De 0 à 14, après les effets de fin de partie. Rapporte de -9 à 7 points",
+			"type": "number",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "dettes",
-			"libelle": "Dettes non payées",
-			"unite": "une dette",
-			"aide": "2 points perdus par dette non payée",
-			"type": "compteur",
+			"label": "Dettes non payées",
+			"unit": "une dette",
+			"help": "2 points perdus par dette non payée",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "or-marbre",
-			"libelle": "Jetons or et marbre",
-			"unite": "un jeton",
-			"aide": "1 point par jeton, or et marbre réunis",
-			"type": "compteur",
+			"label": "Jetons or et marbre",
+			"unit": "un jeton",
+			"help": "1 point par jeton, or et marbre réunis",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"aide": "Nombre de pièces : 1 point par lot de 10",
-			"type": "nombre",
+			"label": "Pièces",
+			"help": "Nombre de pièces : 1 point par lot de 10",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "prison",
-			"libelle": "Ouvriers en prison",
-			"unite": "un ouvrier",
-			"aide": "1 point perdu pour 2 ouvriers",
-			"type": "compteur",
+			"label": "Ouvriers en prison",
+			"unit": "un ouvrier",
+			"help": "1 point perdu pour 2 ouvriers",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-cathedrale",
-			"libelle": "Points de la cathédrale",
-			"valeur": {
+			"label": "Points de la cathédrale",
+			"value": {
 				"table": {
-					"valeur": "cathedrale",
+					"value": "cathedrale",
 					"points": [
 						0,
 						2,
@@ -114,10 +114,10 @@
 		},
 		{
 			"id": "points-vertu",
-			"libelle": "Points de vertu",
-			"valeur": {
+			"label": "Points de vertu",
+			"value": {
 				"table": {
-					"valeur": "vertu",
+					"value": "vertu",
 					"points": [
 						-9,
 						-8,
@@ -140,9 +140,9 @@
 		},
 		{
 			"id": "points-dettes",
-			"libelle": "Points des dettes",
-			"valeur": {
-				"produit": [
+			"label": "Points des dettes",
+			"value": {
+				"product": [
 					"dettes",
 					-2
 				]
@@ -150,8 +150,8 @@
 		},
 		{
 			"id": "points-pieces",
-			"libelle": "Points des pièces",
-			"valeur": {
+			"label": "Points des pièces",
+			"value": {
 				"quotient": [
 					"pieces",
 					10
@@ -160,9 +160,9 @@
 		},
 		{
 			"id": "points-prison",
-			"libelle": "Points de la prison",
-			"valeur": {
-				"oppose": {
+			"label": "Points de la prison",
+			"value": {
+				"negate": {
 					"quotient": [
 						"prison",
 						2
@@ -172,7 +172,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"batiments",
 			"points-cathedrale",
 			"points-vertu",
@@ -183,12 +183,12 @@
 		]
 	},
 	"source": {
-		"titre": "Architectes du Royaume de l'Ouest, règle du jeu, Pixie Games",
+		"title": "Architectes du Royaume de l'Ouest, règle du jeu, Pixie Games",
 		"url": "https://cdn.1j1ju.com/medias/b0/94/2a-architectes-du-royaume-de-louest-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Pages 15, 16, 18 et 19, plateau page 3. Le jeu en solo, décrit dans une annexe à part, n'a pas été vérifié. Extensions non prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Pages 15, 16, 18 et 19, plateau page 3. Le jeu en solo, décrit dans une annexe à part, n'a pas été vérifié. Extensions non prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Appliquez d'abord les effets de fin de partie des bâtiments, puis relevez la vertu, les dettes et les jetons.",
 		"Égalité : la plus haute vertu l'emporte, puis le plus d'argent. Sinon, la victoire est partagée."
 	]

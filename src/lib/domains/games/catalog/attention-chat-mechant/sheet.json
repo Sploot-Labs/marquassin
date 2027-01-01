@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "attention-chat-mechant",
   "version": 1,
-  "nom": "Attention chat méchant !",
-  "symbole": "patte",
-  "ambiance": "salon",
-  "motsCles": [
+  "name": "Attention chat méchant !",
+  "symbol": "paw",
+  "theme": "parlour",
+  "keywords": [
     "chat",
     "bêtises",
     "mission",
@@ -13,33 +13,33 @@
     "blayo",
     "leslie plée"
   ],
-  "joueurs": {
+  "players": {
     "min": 3,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": null,
-  "nomManche": "Partie",
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "roundName": "Partie",
+  "winner": "highest",
+  "fields": [
     {
       "id": "victoire",
-      "type": "case",
-      "libelle": "Mission de chat remplie en premier",
+      "type": "check",
+      "label": "Mission de chat remplie en premier",
       "points": 1,
-      "facultatif": true,
+      "optional": true,
       "exclusive": true,
-      "aide": "Une seule personne par partie"
+      "help": "Une seule personne par partie"
     }
   ],
   "score": "victoire",
   "source": {
-    "titre": "Attention chat méchant !, Mathieu Blayo et Leslie Plée, First Éditions, 2016, fiche de la librairie Mollat",
+    "title": "Attention chat méchant !, Mathieu Blayo et Leslie Plée, First Éditions, 2016, fiche de la librairie Mollat",
     "url": "https://www.mollat.com/livres/1265694/mathieu-blayo-attention-chat-mechant-sois-le-premier-a-remplir-ta-mission-de-chat",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret introuvable en ligne. La fin de partie vient du sous-titre du jeu, « sois le premier à remplir ta mission de chat ! », repris par les librairies."
+    "checkedOn": "2026-12-26",
+    "note": "Livret introuvable en ligne. La fin de partie vient du sous-titre du jeu, « sois le premier à remplir ta mission de chat ! », repris par les librairies."
   },
-  "remarques": [
+  "notes": [
     "La feuille compte les parties gagnées. Le livret n'a pas été lu : vérifiez qu'il ne prévoit ni points ni plusieurs missions par partie.",
     "Le livret n'ayant pas été lu, la règle en cas d'égalité est inconnue. Sur une série de parties, l'égalité est partagée ici."
   ]

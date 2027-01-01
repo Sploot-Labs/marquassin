@@ -1,29 +1,29 @@
 {
-	"titre": "Qui sera le meilleur capitaine de la Flotte ?",
-	"champs": {
+	"title": "Qui sera le meilleur capitaine de la Flotte ?",
+	"fields": {
 		"missions": {
-			"icone": "planete",
-			"teinte": "violet"
+			"icon": "planet",
+			"tint": "purple"
 		},
 		"factions": {
-			"icone": "drapeau",
-			"teinte": "jaune"
+			"icon": "flag",
+			"tint": "yellow"
 		},
 		"omega": {
-			"icone": "robot",
-			"teinte": "turquoise"
+			"icon": "robot",
+			"tint": "turquoise"
 		},
 		"equipage": {
-			"icone": "equipe",
-			"teinte": "bleu"
+			"icon": "team",
+			"tint": "blue"
 		},
 		"butin": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"degats": {
-			"icone": "eclair",
-			"teinte": "rouge"
+			"icon": "bolt",
+			"tint": "red"
 		}
 	}
 }

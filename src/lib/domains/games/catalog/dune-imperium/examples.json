@@ -1,8 +1,8 @@
 [
   {
-    "nom": "à quatre, un point de départ chacun, égalité départagée au Solari",
-    "manches": 3,
-    "saisies": {
+    "name": "à quatre, un point de départ chacun, égalité départagée au Solari",
+    "rounds": 3,
+    "entries": {
       "A": {
         "0": {
           "points": 2
@@ -60,20 +60,20 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 10,
       "B": 4,
       "C": 5,
       "D": 10
     },
-    "gagnants": [
+    "winners": [
       "D"
     ]
   },
   {
-    "nom": "à trois, départ à zéro, point perdu et intrigue de fin de partie",
-    "manches": 3,
-    "saisies": {
+    "name": "à trois, départ à zéro, point perdu et intrigue de fin de partie",
+    "rounds": 3,
+    "entries": {
       "A": {
         "0": {
           "points": 3
@@ -111,19 +111,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 10,
       "B": 9,
       "C": 1
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   },
   {
-    "nom": "égalité jusqu'aux troupes en garnison",
-    "manches": 2,
-    "saisies": {
+    "name": "égalité jusqu'aux troupes en garnison",
+    "rounds": 2,
+    "entries": {
       "A": {
         "0": {
           "points": 5
@@ -153,11 +153,11 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 10,
       "B": 10
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   }

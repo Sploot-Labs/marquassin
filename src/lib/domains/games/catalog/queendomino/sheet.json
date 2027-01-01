@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "queendomino",
 	"version": 1,
-	"nom": "Queendomino",
-	"motsCles": [
+	"name": "Queendomino",
+	"keywords": [
 		"dominos",
 		"royaume",
 		"blue orange",
@@ -12,143 +12,143 @@
 		"bâtiments",
 		"chevaliers"
 	],
-	"symbole": "tour",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "tower",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Domaine le plus étendu",
-			"valeur": "plus-grand",
-			"sens": "plus-haut"
+			"label": "Domaine le plus étendu",
+			"value": "plus-grand",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"aide": "Valeur totale de vos pièces : 1 point par tranche de 3",
+			"label": "Pièces",
+			"help": "Valeur totale de vos pièces : 1 point par tranche de 3",
 			"section": "Fortune",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "ble",
-			"libelle": "Champs de blé",
-			"aide": "Pour chaque domaine : cases x couronnes. Additionnez les domaines du même paysage. La Reine vaut une couronne sur votre plus grand domaine",
+			"label": "Champs de blé",
+			"help": "Pour chaque domaine : cases x couronnes. Additionnez les domaines du même paysage. La Reine vaut une couronne sur votre plus grand domaine",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "foret",
-			"libelle": "Forêts",
+			"label": "Forêts",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "lac",
-			"libelle": "Lacs et rivières",
+			"label": "Lacs et rivières",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "prairie",
-			"libelle": "Prairies",
+			"label": "Prairies",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "marais",
-			"libelle": "Marais",
+			"label": "Marais",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "montagne",
-			"libelle": "Montagnes",
+			"label": "Montagnes",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "ville",
-			"libelle": "Villes",
-			"aide": "Cases x couronnes, comme les autres domaines",
+			"label": "Villes",
+			"help": "Cases x couronnes, comme les autres domaines",
 			"section": "Domaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "bat-domaines",
-			"libelle": "Bonus par domaine",
-			"aide": "Pour chaque bâtiment qui l'indique : 2 points par domaine du type montré, avec ou sans couronne",
+			"label": "Bonus par domaine",
+			"help": "Pour chaque bâtiment qui l'indique : 2 points par domaine du type montré, avec ou sans couronne",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "bat-tours",
-			"libelle": "Bonus par tour",
-			"aide": "Si un bâtiment l'indique : 1 point par tour de votre royaume",
+			"label": "Bonus par tour",
+			"help": "Si un bâtiment l'indique : 1 point par tour de votre royaume",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "bat-chevaliers",
-			"libelle": "Bonus par chevalier",
-			"aide": "Si un bâtiment l'indique : 1 point par chevalier, royaume et réserve",
+			"label": "Bonus par chevalier",
+			"help": "Si un bâtiment l'indique : 1 point par chevalier, royaume et réserve",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "bat-points",
-			"libelle": "Points inscrits",
-			"aide": "Somme des points marqués en bas à droite de vos bâtiments",
+			"label": "Points inscrits",
+			"help": "Somme des points marqués en bas à droite de vos bâtiments",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "plus-grand",
-			"libelle": "Cases du plus grand domaine",
-			"unite": "une case",
-			"aide": "Avec ou sans couronne, villes comprises. Sert seulement à départager une égalité",
+			"label": "Cases du plus grand domaine",
+			"unit": "une case",
+			"help": "Avec ou sans couronne, villes comprises. Sert seulement à départager une égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 48
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "fortune",
-			"libelle": "Points de fortune",
-			"valeur": {
+			"label": "Points de fortune",
+			"value": {
 				"quotient": [
 					"pieces",
 					3
@@ -157,7 +157,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"fortune",
 			"ble",
 			"foret",
@@ -173,12 +173,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles de Queendomino, Blue Orange, livret français",
+		"title": "Règles de Queendomino, Blue Orange, livret français",
 		"url": "https://ilo307.fidelio.ca/Public/pdf/BO-QUEENDOMINO-002_REGLES_FR.PDF",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie du livret hébergée par un distributeur. Le livret ne donne pas de maximum : les bornes des cases sont larges."
+		"checkedOn": "2026-12-27",
+		"note": "Copie du livret hébergée par un distributeur. Le livret ne donne pas de maximum : les bornes des cases sont larges."
 	},
-	"remarques": [
+	"notes": [
 		"Un domaine est un groupe de cases du même paysage qui se touchent par un côté.",
 		"La Reine se place sur le plus grand domaine de qui la possède, villes comprises, et y compte pour une couronne.",
 		"Égalité : le domaine le plus étendu l'emporte. Ensuite, la victoire est partagée.",

@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple construit, valeurs de jetons inventées, bronze gagné puis perdu",
-    "manches": 4,
-    "saisies": {
+    "name": "exemple construit, valeurs de jetons inventées, bronze gagné puis perdu",
+    "rounds": 4,
+    "entries": {
       "A": {
         "0": {
           "recompense": 3
@@ -49,19 +49,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 6,
       "B": 9,
       "C": 7
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   },
   {
-    "nom": "exemple construit, à deux, trophée et médaille pour la même personne, puis égalité",
-    "manches": 4,
-    "saisies": {
+    "name": "exemple construit, à deux, trophée et médaille pour la même personne, puis égalité",
+    "rounds": 4,
+    "entries": {
       "A": {
         "0": {
           "recompense": 4
@@ -92,11 +92,11 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 7,
       "B": 7
     },
-    "gagnants": [
+    "winners": [
       "A",
       "B"
     ]

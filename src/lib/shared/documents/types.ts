@@ -3,9 +3,9 @@ import type { Match } from '#lib/domains/match/model/match.ts';
 import type { Player } from '#lib/domains/players/model/player.ts';
 
 export interface Documents {
-	partie: Match;
-	joueur: Player;
-	feuille: CustomSheet;
+	match: Match;
+	player: Player;
+	sheet: CustomSheet;
 }
 export type DocumentType = keyof Documents;
-export const TYPES: DocumentType[] = ['joueur', 'feuille', 'partie'];
+export const TYPES: DocumentType[] = ['player', 'sheet', 'match'];

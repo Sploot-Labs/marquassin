@@ -1,21 +1,21 @@
 {
-	"titre": "Qui rend Mars habitable ?",
-	"champs": {
+	"title": "Qui rend Mars habitable ?",
+	"fields": {
 		"nt": {
-			"icone": "planete",
-			"teinte": "orange"
+			"icon": "planet",
+			"tint": "orange"
 		},
 		"forets": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		}
 	}
 }

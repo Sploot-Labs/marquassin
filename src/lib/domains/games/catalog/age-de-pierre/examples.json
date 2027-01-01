@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemples du décompte final du livret, un par joueur",
-		"manches": 1,
-		"saisies": {
+		"name": "exemples du décompte final du livret, un par joueur",
+		"rounds": 1,
+		"entries": {
 			"Vertes": {
 				"0": {
 					"piste": 0,
@@ -68,20 +68,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vertes": 26,
 			"Paysans": 35,
 			"Fabricants": 21,
 			"Constructeurs": 42
 		},
-		"gagnants": [
+		"winners": [
 			"Constructeurs"
 		]
 	},
 	{
-		"nom": "exemple des chamanes du livret, et piste négative",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple des chamanes du livret, et piste négative",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -115,18 +115,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": -6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée à la somme des trois niveaux",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée à la somme des trois niveaux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 90,
@@ -160,18 +160,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 90
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 90,
@@ -205,11 +205,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 90
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

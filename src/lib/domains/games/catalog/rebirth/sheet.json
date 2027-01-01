@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "rebirth",
 	"version": 1,
-	"nom": "Rebirth",
-	"motsCles": [
+	"name": "Rebirth",
+	"keywords": [
 		"knizia",
 		"reiner knizia",
 		"mighty boards",
@@ -15,21 +15,21 @@
 		"clan",
 		"tuiles"
 	],
-	"symbole": "feuille",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "leaf",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"victoires": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"victories": [
 		{
-			"libelle": "Château de Stirling",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Château de Stirling",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"interne-ex-aequo",
@@ -46,15 +46,15 @@
 						}
 					]
 				},
-				"alors": "stirling",
-				"sinon": 0
+				"then": "stirling",
+				"else": 0
 			}
 		},
 		{
-			"libelle": "Colline de Tara",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Colline de Tara",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"interne-ex-aequo",
@@ -72,7 +72,7 @@
 						{
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"tara",
 										0
 									]
@@ -84,18 +84,18 @@
 						{
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"tara",
 										0
 									]
 								},
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "tara"
+												"value": "tara"
 											}
 										},
 										0
@@ -105,94 +105,94 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		}
 	],
-	"departage": [
+	"tieBreaks": [
 		{
-			"libelle": "Château d'Édimbourg ou de Blarney",
-			"valeur": "interne-chateau-tete",
-			"sens": "plus-haut"
+			"label": "Château d'Édimbourg ou de Blarney",
+			"value": "interne-chateau-tete",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Vos points déjà marqués sur la piste autour du plateau, avec les 100, 200 ou 300 de votre jeton",
+			"label": "Piste de score",
+			"help": "Vos points déjà marqués sur la piste autour du plateau, avec les 100, 200 ou 300 de votre jeton",
 			"section": "En cours de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 399
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes incomplètes",
-			"aide": "1 point par maison dessinée sur vos tuiles posées dans une ville qui a encore une case libre",
+			"label": "Villes incomplètes",
+			"help": "1 point par maison dessinée sur vos tuiles posées dans une ville qui a encore une case libre",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "chateaux",
-			"libelle": "Châteaux",
-			"unite": "un château",
-			"aide": "Nombre de châteaux que vous contrôlez : 5 points chacun",
+			"label": "Châteaux",
+			"unit": "un château",
+			"help": "Nombre de châteaux que vous contrôlez : 5 points chacun",
 			"section": "Fin de partie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "missions",
-			"libelle": "Cartes Mission",
-			"aide": "Écosse : total de vos cartes réussies. Irlande : vos missions privées seulement, les publiques sont déjà sur la piste",
+			"label": "Cartes Mission",
+			"help": "Écosse : total de vos cartes réussies. Irlande : vos missions privées seulement, les publiques sont déjà sur la piste",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 99
 		},
 		{
 			"id": "premier-chateau",
-			"libelle": "Château d'Édimbourg ou de Blarney",
-			"aide": "À cocher si vous contrôlez Édimbourg (Écosse) ou Blarney (Irlande)",
+			"label": "Château d'Édimbourg ou de Blarney",
+			"help": "À cocher si vous contrôlez Édimbourg (Écosse) ou Blarney (Irlande)",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "stirling",
-			"libelle": "Château de Stirling",
-			"aide": "Écosse seulement : à cocher si vous le contrôlez, même sans être en tête",
+			"label": "Château de Stirling",
+			"help": "Écosse seulement : à cocher si vous le contrôlez, même sans être en tête",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "tara",
-			"libelle": "Colline de Tara",
-			"unite": "une case",
-			"aide": "Irlande seulement : cases que vous occupez autour de cette tour ronde, même sans être en tête",
+			"label": "Colline de Tara",
+			"unit": "une case",
+			"help": "Irlande seulement : cases que vous occupez autour de cette tour ronde, même sans être en tête",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-chateaux",
-			"libelle": "Points des châteaux",
-			"valeur": {
-				"produit": [
+			"label": "Points des châteaux",
+			"value": {
+				"product": [
 					"chateaux",
 					5
 				]
@@ -200,9 +200,9 @@
 		},
 		{
 			"id": "interne-score",
-			"libelle": "Score",
-			"valeur": {
-				"somme": [
+			"label": "Score",
+			"value": {
+				"sum": [
 					"piste",
 					"villes",
 					"points-chateaux",
@@ -212,14 +212,14 @@
 		},
 		{
 			"id": "interne-rempli",
-			"libelle": "Cases remplies",
-			"valeur": {
-				"somme": [
+			"label": "Cases remplies",
+			"value": {
+				"sum": [
 					1,
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"produit": [
+								"product": [
 									0,
 									"piste",
 									"villes",
@@ -235,21 +235,21 @@
 		},
 		{
 			"id": "interne-tete",
-			"libelle": "En tête",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "En tête",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								{
 									"min": [
 										"interne-rempli",
 										{
-											"siVide": [
+											"ifEmpty": [
 												{
-													"autres": {
+													"others": {
 														"operation": "min",
-														"valeur": "interne-rempli"
+														"value": "interne-rempli"
 													}
 												},
 												0
@@ -266,29 +266,29 @@
 								"interne-score",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "interne-score"
+										"value": "interne-score"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-ex-aequo",
-			"libelle": "Nombre de personnes en tête",
-			"valeur": {
-				"somme": [
+			"label": "Nombre de personnes en tête",
+			"value": {
+				"sum": [
 					"interne-tete",
 					{
-						"autres": {
-							"operation": "somme",
-							"valeur": "interne-tete"
+						"others": {
+							"operation": "sum",
+							"value": "interne-tete"
 						}
 					}
 				]
@@ -296,9 +296,9 @@
 		},
 		{
 			"id": "interne-chateau-tete",
-			"libelle": "En tête avec le premier château",
-			"valeur": {
-				"produit": [
+			"label": "En tête avec le premier château",
+			"value": {
+				"product": [
 					"interne-tete",
 					"premier-chateau"
 				]
@@ -306,14 +306,14 @@
 		},
 		{
 			"id": "interne-premier-chateau",
-			"libelle": "Premier château parmi les personnes en tête",
-			"valeur": {
-				"somme": [
+			"label": "Premier château parmi les personnes en tête",
+			"value": {
+				"sum": [
 					"interne-chateau-tete",
 					{
-						"autres": {
-							"operation": "somme",
-							"valeur": "interne-chateau-tete"
+						"others": {
+							"operation": "sum",
+							"value": "interne-chateau-tete"
 						}
 					}
 				]
@@ -321,7 +321,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"villes",
 			"points-chateaux",
@@ -329,12 +329,12 @@
 		]
 	},
 	"source": {
-		"titre": "Rebirth, livret anglais version 1.2b, Mighty Boards, 2024",
+		"title": "Rebirth, livret anglais version 1.2b, Mighty Boards, 2024",
 		"url": "https://www.rulespal.com/rulebooks/rebirth.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 4 (Écosse) et page 8 (Irlande). Copie du livret de l'éditeur. Le livret français de Lucky Duck Games n'a pas été trouvé en ligne : les termes français peuvent différer."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 4 (Écosse) et page 8 (Irlande). Copie du livret de l'éditeur. Le livret français de Lucky Duck Games n'a pas été trouvé en ligne : les termes français peuvent différer."
 	},
-	"remarques": [
+	"notes": [
 		"La feuille sert pour les deux faces du plateau, Écosse et Irlande.",
 		"Une mission est réussie même si vous êtes à égalité sur sa condition.",
 		"Égalité en Écosse : Édimbourg départage les personnes en tête. Si aucune ne le contrôle, la personne qui tient Stirling gagne, même sans être en tête.",

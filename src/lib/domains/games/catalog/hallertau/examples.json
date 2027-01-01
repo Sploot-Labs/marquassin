@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 13 pour A (83 points), adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 13 pour A (83 points), adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"foyer": 34,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 83,
 			"B": 56
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au reste de la division",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au reste de la division",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"foyer": 18,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : foyer glissé moins de 7 fois, égalité parfaite et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : foyer glissé moins de 7 fois, égalité parfaite et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"foyer": 0,
@@ -96,19 +96,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 7,
 			"B": 7
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : partie solo, tuile Foyer rural au maximum",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie solo, tuile Foyer rural au maximum",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"foyer": 70,
@@ -121,10 +121,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 110
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

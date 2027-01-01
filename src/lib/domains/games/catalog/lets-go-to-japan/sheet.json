@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "lets-go-to-japan",
 	"version": 1,
-	"nom": "Let's Go! To Japan",
-	"motsCles": [
+	"name": "Let's Go! To Japan",
+	"keywords": [
 		"japon",
 		"voyage",
 		"tokyo",
@@ -15,122 +15,122 @@
 		"alderac",
 		"don't panic games"
 	],
-	"symbole": "train",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "train",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cases parcourues",
-			"valeur": "cases",
-			"sens": "plus-haut"
+			"label": "Cases parcourues",
+			"value": "cases",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "lundi",
-			"libelle": "Lundi",
-			"aide": "Points des cartes de la journée, puis du bonus Temps fort de la dernière carte si sa condition est remplie. Même calcul chaque jour",
+			"label": "Lundi",
+			"help": "Points des cartes de la journée, puis du bonus Temps fort de la dernière carte si sa condition est remplie. Même calcul chaque jour",
 			"section": "Itinéraire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "mardi",
-			"libelle": "Mardi",
+			"label": "Mardi",
 			"section": "Itinéraire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "mercredi",
-			"libelle": "Mercredi",
+			"label": "Mercredi",
 			"section": "Itinéraire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "jeudi",
-			"libelle": "Jeudi",
+			"label": "Jeudi",
 			"section": "Itinéraire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "vendredi",
-			"libelle": "Vendredi",
+			"label": "Vendredi",
 			"section": "Itinéraire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "samedi",
-			"libelle": "Samedi",
+			"label": "Samedi",
 			"section": "Itinéraire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "humeur",
-			"libelle": "Stress et bonheur",
-			"aide": "Case du jeton Bonheur (0, 5, 12 ou 20) moins celle du jeton Stress (0, 3, 8 ou 15). Peut être négatif",
+			"label": "Stress et bonheur",
+			"help": "Case du jeton Bonheur (0, 5, 12 ou 20) moins celle du jeton Stress (0, 3, 8 ou 15). Peut être négatif",
 			"section": "Fin du voyage",
-			"type": "nombre",
+			"type": "number",
 			"min": -15,
 			"max": 20
 		},
 		{
 			"id": "experiences",
-			"libelle": "Jetons Expérience",
-			"aide": "Pour chacun des 5 jetons : 4 points dès la case 4, 8 dès la case 7, 12 dès la case 10, 15 dès la case 12. Jamais plus de 15 par jeton",
+			"label": "Jetons Expérience",
+			"help": "Pour chacun des 5 jetons : 4 points dès la case 4, 8 dès la case 7, 12 dès la case 10, 15 dès la case 12. Jamais plus de 15 par jeton",
 			"section": "Fin du voyage",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 75
 		},
 		{
 			"id": "trains",
-			"libelle": "Trains",
-			"aide": "2 points par train de luxe utilisé, moins 2 par train normal. Le train de départ et les trains de luxe inutilisés valent 0",
+			"label": "Trains",
+			"help": "2 points par train de luxe utilisé, moins 2 par train normal. Le train de départ et les trains de luxe inutilisés valent 0",
 			"section": "Fin du voyage",
-			"type": "nombre",
+			"type": "number",
 			"min": -60,
 			"max": 40
 		},
 		{
 			"id": "recherche",
-			"libelle": "Jetons Recherche",
-			"unite": "un jeton Recherche",
-			"aide": "Ceux qui vous restent, 1 point chacun",
+			"label": "Jetons Recherche",
+			"unit": "un jeton Recherche",
+			"help": "Ceux qui vous restent, 1 point chacun",
 			"section": "Fin du voyage",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "cases",
-			"libelle": "Cases parcourues",
-			"aide": "Seulement en cas d'égalité, si vous tenez à départager : total des cases de vos 5 jetons Expérience, 12 de plus par jeton « + 12 ». À remplir pour chaque personne à égalité",
+			"label": "Cases parcourues",
+			"help": "Seulement en cas d'égalité, si vous tenez à départager : total des cases de vos 5 jetons Expérience, 12 de plus par jeton « + 12 ». À remplir pour chaque personne à égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"lundi",
 			"mardi",
 			"mercredi",
@@ -144,12 +144,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Let's Go! To Japan, Don't Panic Games, livret français de 16 pages",
+		"title": "Règle Let's Go! To Japan, Don't Panic Games, livret français de 16 pages",
 		"url": "https://dontpanicgames.com/static/LetsGoToJapan_Rulebook_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 9 à 14. Valeurs des pistes et tableau de score lus sur les images des pages 11 et 14. Les maximums des journées, des trains et des cases parcourues sont choisis larges, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 9 à 14. Valeurs des pistes et tableau de score lus sur les images des pages 11 et 14. Les maximums des journées, des trains et des cases parcourues sont choisis larges, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la victoire est partagée. Si vous insistez, comparez le total des cases parcourues par les 5 jetons Expérience. Si l'égalité persiste, la victoire reste partagée.",
 		"En solo, ajoutez l'agence de voyages comme deuxième participant. Elle obtient tous les bonus Temps fort sans condition et n'utilise pas de train, sauf si vous changez la difficulté."
 	]

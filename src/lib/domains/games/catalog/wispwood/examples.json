@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 : première manche de Mistigri et Pixie (Pixie mène, la partie continue)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : première manche de Mistigri et Pixie (Pixie mène, la partie continue)",
+		"rounds": 1,
+		"entries": {
 			"Mistigri": {
 				"0": {
 					"citrouilles": 0,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Mistigri": 20,
 			"Pixie": 22
 		},
-		"gagnants": [
+		"winners": [
 			"Pixie"
 		]
 	},
 	{
-		"nom": "inventé : trois manches, égalité départagée par les grilles remplies",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : trois manches, égalité départagée par les grilles remplies",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"citrouilles": 4,
@@ -115,19 +115,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 150,
 			"B": 150,
 			"C": 112
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : une personne, 40 points de Sorcières (7 Sorcières, page 14) à la troisième manche",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : une personne, 40 points de Sorcières (7 Sorcières, page 14) à la troisième manche",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"citrouilles": 0,
@@ -155,10 +155,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 151
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

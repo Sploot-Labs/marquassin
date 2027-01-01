@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "orloj",
 	"version": 1,
-	"nom": "Orloj : L'horloge astronomique de Prague",
-	"motsCles": [
+	"name": "Orloj : L'horloge astronomique de Prague",
+	"keywords": [
 		"orloj",
 		"the prague astronomical clock",
 		"prague",
@@ -17,95 +17,95 @@
 		"vitraux",
 		"zodiaque"
 	],
-	"symbole": "roue",
-	"ambiance": "mosaique",
-	"joueurs": {
+	"symbol": "wheel",
+	"theme": "mosaic",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Apôtres placés",
-			"valeur": "apotres",
-			"sens": "plus-haut"
+			"label": "Apôtres placés",
+			"value": "apotres",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final. Le marqueur part de 10, et se retourne au-delà de 100",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final. Le marqueur part de 10, et se retourne au-delà de 100",
+			"type": "number",
 			"min": -50,
 			"max": 500
 		},
 		{
 			"id": "innovation",
-			"libelle": "Vitrail Innovation",
-			"aide": "Piste bleue, disque à la 7e case ou plus. Nombre de fois où la condition est remplie, multiplié par la valeur de gauche si votre disque est le plus haut (même à égalité), sinon de droite. 15 au plus",
+			"label": "Vitrail Innovation",
+			"help": "Piste bleue, disque à la 7e case ou plus. Nombre de fois où la condition est remplie, multiplié par la valeur de gauche si votre disque est le plus haut (même à égalité), sinon de droite. 15 au plus",
 			"section": "Vitraux de maîtrise",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "precision",
-			"libelle": "Vitrail Précision",
-			"aide": "Piste rose, disque à la 7e case ou plus. Nombre de fois où la condition est remplie, multiplié par la valeur de gauche si votre disque est le plus haut (même à égalité), sinon de droite. 15 au plus",
+			"label": "Vitrail Précision",
+			"help": "Piste rose, disque à la 7e case ou plus. Nombre de fois où la condition est remplie, multiplié par la valeur de gauche si votre disque est le plus haut (même à égalité), sinon de droite. 15 au plus",
 			"section": "Vitraux de maîtrise",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "observation",
-			"libelle": "Vitrail Observation",
-			"aide": "Piste jaune, disque à la 7e case ou plus. Nombre de fois où la condition est remplie, multiplié par la valeur de gauche si votre disque est le plus haut (même à égalité), sinon de droite. 15 au plus",
+			"label": "Vitrail Observation",
+			"help": "Piste jaune, disque à la 7e case ou plus. Nombre de fois où la condition est remplie, multiplié par la valeur de gauche si votre disque est le plus haut (même à égalité), sinon de droite. 15 au plus",
 			"section": "Vitraux de maîtrise",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"aide": "Échangez d'abord vos ressources : 3 identiques donnent 1 or, une pièce remplace n'importe laquelle. 1 point par or",
+			"label": "Or",
+			"help": "Échangez d'abord vos ressources : 3 identiques donnent 1 or, une pièce remplace n'importe laquelle. 1 point par or",
 			"section": "Or et déviations",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "rouages",
-			"libelle": "Rouages cassés",
-			"unite": "un rouage cassé",
-			"aide": "Jetons Déviation qui montrent encore un rouage cassé. Chacun coûte 1 point",
+			"label": "Rouages cassés",
+			"unit": "un rouage cassé",
+			"help": "Jetons Déviation qui montrent encore un rouage cassé. Chacun coûte 1 point",
 			"section": "Or et déviations",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "assistants",
-			"libelle": "Points des assistants",
-			"aide": "Posés sur vos cartes Atelier : 6 points, ou 1 par amélioration, 4 par disque au niveau IV, 5 par colonne d'apôtres, 3 par cadran de mois ou du zodiaque portant votre ouvrier, selon l'assistant",
+			"label": "Points des assistants",
+			"help": "Posés sur vos cartes Atelier : 6 points, ou 1 par amélioration, 4 par disque au niveau IV, 5 par colonne d'apôtres, 3 par cadran de mois ou du zodiaque portant votre ouvrier, selon l'assistant",
 			"section": "Assistants et objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs communs",
-			"aide": "Pour chaque vitrail d'objectif où vous avez un ouvrier : 8 points en première position, 6 en deuxième, 4 en troisième",
+			"label": "Objectifs communs",
+			"help": "Pour chaque vitrail d'objectif où vous avez un ouvrier : 8 points en première position, 6 en deuxième, 4 en troisième",
 			"section": "Assistants et objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 24,
-			"raccourcis": [
+			"shortcuts": [
 				8,
 				6,
 				4
@@ -113,37 +113,37 @@
 		},
 		{
 			"id": "apotres",
-			"libelle": "Apôtres placés",
-			"unite": "un apôtre",
-			"aide": "Sur votre panneau. Ils ne rapportent rien ici : ils départagent les égalités",
+			"label": "Apôtres placés",
+			"unit": "un apôtre",
+			"help": "Sur votre panneau. Ils ne rapportent rien ici : ils départagent les égalités",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"innovation",
 			"precision",
 			"observation",
 			"or",
 			{
-				"oppose": "rouages"
+				"negate": "rouages"
 			},
 			"assistants",
 			"objectifs"
 		]
 	},
 	"source": {
-		"titre": "Rulebook Orloj: The Prague Astronomical Clock, Perro Loko Games, livret anglais",
+		"title": "Rulebook Orloj: The Prague Astronomical Clock, Perro Loko Games, livret anglais",
 		"url": "https://perrolokogames.com/wp-content/uploads/2026/10/Orloj_EN.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Fin de partie page 15, décompte final page 16, assistants et vitraux page 22. Le livret français de Frost Bite Games n'a pas été trouvé : les termes français sont traduits de l'anglais et peuvent différer de ceux de la boîte."
+		"checkedOn": "2026-12-27",
+		"note": "Fin de partie page 15, décompte final page 16, assistants et vitraux page 22. Le livret français de Frost Bite Games n'a pas été trouvé : les termes français sont traduits de l'anglais et peuvent différer de ceux de la boîte."
 	},
-	"remarques": [
+	"notes": [
 		"Les points gagnés pendant la partie (constructions, parchemins royaux, rangées d'apôtres, chant du coq) sont déjà sur la piste.",
 		"La dernière construction rapporte ses 8 points tout de suite : ne les comptez pas une seconde fois.",
 		"Égalité : la personne qui a placé le plus d'apôtres l'emporte, sinon la victoire est partagée.",

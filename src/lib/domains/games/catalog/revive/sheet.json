@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "revive",
 	"version": 1,
-	"nom": "Revive",
-	"motsCles": [
+	"name": "Revive",
+	"keywords": [
 		"aporta games",
 		"matagot",
 		"artefacts",
@@ -13,179 +13,179 @@
 		"svensson",
 		"ostby"
 	],
-	"symbole": "plante",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "plant",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ressources restantes non comptées",
-			"valeur": "interne-reste",
-			"sens": "plus-haut"
+			"label": "Ressources restantes non comptées",
+			"value": "interne-reste",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Avancée sur les pistes de machines",
-			"valeur": "machines",
-			"sens": "plus-haut"
+			"label": "Avancée sur les pistes de machines",
+			"value": "machines",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points bleus sur la piste",
-			"aide": "Relevés avant le décompte final. Ajoutez 50 par tour de piste complet",
-			"type": "nombre",
+			"label": "Points bleus sur la piste",
+			"help": "Relevés avant le décompte final. Ajoutez 50 par tour de piste complet",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "progression",
-			"libelle": "Piste de progression",
-			"aide": "Points visibles sur la case libre la plus basse. Si tout est couvert, ceux après la dernière case",
+			"label": "Piste de progression",
+			"help": "Points visibles sur la case libre la plus basse. Si tout est couvert, ceux après la dernière case",
 			"section": "Tableau de tribu et plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "technologies",
-			"libelle": "Technologies débloquées",
-			"aide": "Total des points violets visibles sur votre tableau de tribu, 0 sinon",
+			"label": "Technologies débloquées",
+			"help": "Total des points violets visibles sur votre tableau de tribu, 0 sinon",
 			"section": "Tableau de tribu et plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "lieux",
-			"libelle": "Grands lieux peuplés",
-			"aide": "Total des points de chaque grand lieu où vous avez une figurine",
+			"label": "Grands lieux peuplés",
+			"help": "Total des points de chaque grand lieu où vous avez une figurine",
 			"section": "Tableau de tribu et plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes du bonus de fin de partie",
-			"unite": "une carte",
-			"aide": "2 points par carte de la couleur montrée par un bonus débloqué, sans les cartes de départ",
+			"label": "Cartes du bonus de fin de partie",
+			"unit": "une carte",
+			"help": "2 points par carte de la couleur montrée par un bonus débloqué, sans les cartes de départ",
 			"section": "Tableau de tribu et plateau",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "tuile",
-			"libelle": "Tuile de fin de partie",
-			"aide": "4 points pour qui a pris le dernier artefact majeur",
+			"label": "Tuile de fin de partie",
+			"help": "4 points pour qui a pris le dernier artefact majeur",
 			"section": "Fin de partie",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 4,
 			"exclusive": true
 		},
 		{
 			"id": "mineurs",
-			"libelle": "Artefacts mineurs",
-			"unite": "un artefact mineur",
-			"aide": "2 points chacun, pris après le dernier artefact majeur",
+			"label": "Artefacts mineurs",
+			"unit": "un artefact mineur",
+			"help": "2 points chacun, pris après le dernier artefact majeur",
 			"section": "Fin de partie",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"unite": "une ressource",
-			"aide": "1 point par lot de 5, cristaux compris. Le reste départage les égalités",
+			"label": "Ressources restantes",
+			"unit": "une ressource",
+			"help": "1 point par lot de 5, cristaux compris. Le reste départage les égalités",
 			"section": "Fin de partie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "carte-violet",
-			"libelle": "Catégorie violette",
-			"aide": "Points de cette catégorie comptée une seule fois",
+			"label": "Catégorie violette",
+			"help": "Points de cette catégorie comptée une seule fois",
 			"section": "Carte Artefact",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "artefacts-violet",
-			"libelle": "Artefacts majeurs violets",
-			"unite": "un artefact",
-			"aide": "Chacun fait compter la catégorie violette une fois de plus",
+			"label": "Artefacts majeurs violets",
+			"unit": "un artefact",
+			"help": "Chacun fait compter la catégorie violette une fois de plus",
 			"section": "Carte Artefact",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "carte-orange",
-			"libelle": "Catégorie orange",
-			"aide": "Points de cette catégorie comptée une seule fois",
+			"label": "Catégorie orange",
+			"help": "Points de cette catégorie comptée une seule fois",
 			"section": "Carte Artefact",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "artefacts-orange",
-			"libelle": "Artefacts majeurs orange",
-			"unite": "un artefact",
-			"aide": "Chacun fait compter la catégorie orange une fois de plus",
+			"label": "Artefacts majeurs orange",
+			"unit": "un artefact",
+			"help": "Chacun fait compter la catégorie orange une fois de plus",
 			"section": "Carte Artefact",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "carte-blanc",
-			"libelle": "Catégorie blanche",
-			"aide": "Points de cette catégorie comptée une seule fois",
+			"label": "Catégorie blanche",
+			"help": "Points de cette catégorie comptée une seule fois",
 			"section": "Carte Artefact",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "artefacts-blanc",
-			"libelle": "Artefacts majeurs blancs",
-			"unite": "un artefact",
-			"aide": "Chacun fait compter la catégorie blanche une fois de plus",
+			"label": "Artefacts majeurs blancs",
+			"unit": "un artefact",
+			"help": "Chacun fait compter la catégorie blanche une fois de plus",
 			"section": "Carte Artefact",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "machines",
-			"libelle": "Avancée sur les trois pistes de machines",
-			"aide": "Somme des trois numéros atteints, si l'égalité persiste après les ressources",
+			"label": "Avancée sur les trois pistes de machines",
+			"help": "Somme des trois numéros atteints, si l'égalité persiste après les ressources",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 36
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-cartes",
-			"libelle": "Points du bonus de cartes",
-			"valeur": {
-				"produit": [
+			"label": "Points du bonus de cartes",
+			"value": {
+				"product": [
 					2,
 					"cartes"
 				]
@@ -193,9 +193,9 @@
 		},
 		{
 			"id": "interne-mineurs",
-			"libelle": "Points des artefacts mineurs",
-			"valeur": {
-				"produit": [
+			"label": "Points des artefacts mineurs",
+			"value": {
+				"product": [
 					2,
 					"mineurs"
 				]
@@ -203,8 +203,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					"ressources",
 					5
@@ -213,12 +213,12 @@
 		},
 		{
 			"id": "interne-reste",
-			"libelle": "Ressources non comptées",
-			"valeur": {
+			"label": "Ressources non comptées",
+			"value": {
 				"difference": [
 					"ressources",
 					{
-						"produit": [
+						"product": [
 							5,
 							"points-ressources"
 						]
@@ -228,12 +228,12 @@
 		},
 		{
 			"id": "points-violet",
-			"libelle": "Points de la catégorie violette",
-			"valeur": {
-				"produit": [
+			"label": "Points de la catégorie violette",
+			"value": {
+				"product": [
 					"carte-violet",
 					{
-						"somme": [
+						"sum": [
 							1,
 							"artefacts-violet"
 						]
@@ -243,12 +243,12 @@
 		},
 		{
 			"id": "points-orange",
-			"libelle": "Points de la catégorie orange",
-			"valeur": {
-				"produit": [
+			"label": "Points de la catégorie orange",
+			"value": {
+				"product": [
 					"carte-orange",
 					{
-						"somme": [
+						"sum": [
 							1,
 							"artefacts-orange"
 						]
@@ -258,12 +258,12 @@
 		},
 		{
 			"id": "points-blanc",
-			"libelle": "Points de la catégorie blanche",
-			"valeur": {
-				"produit": [
+			"label": "Points de la catégorie blanche",
+			"value": {
+				"product": [
 					"carte-blanc",
 					{
-						"somme": [
+						"sum": [
 							1,
 							"artefacts-blanc"
 						]
@@ -273,7 +273,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"progression",
 			"technologies",
@@ -288,12 +288,12 @@
 		]
 	},
 	"source": {
-		"titre": "Revive, livret anglais, Aporta Games, jeu de base",
+		"title": "Revive, livret anglais, Aporta Games, jeu de base",
 		"url": "https://www.rulespal.com/rulebooks/revive.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par RulesPal, décompte pages 17 et 18, recoupé avec le livret allemand. Livret français introuvable : les termes français sont les nôtres. Aucun décompte complet n'est chiffré, les exemples sont inventés."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par RulesPal, décompte pages 17 et 18, recoupé avec le livret allemand. Livret français introuvable : les termes français sont les nôtres. Aucun décompte complet n'est chiffré, les exemples sont inventés."
 	},
-	"remarques": [
+	"notes": [
 		"Pendant le décompte final, les cases bonus de la piste de score ne rapportent plus rien.",
 		"Chacune des trois catégories de la carte Artefact compte toujours une fois, même sans artefact de sa couleur.",
 		"Si l'égalité persiste après les pistes de machines, la victoire est partagée.",

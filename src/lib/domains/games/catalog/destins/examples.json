@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "ancienne édition, avec actions et assurance vie",
-		"manches": 1,
-		"saisies": {
+		"name": "ancienne édition, avec actions et assurance vie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 245000,
@@ -15,18 +15,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 309000,
 			"B": 300000
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "édition à jetons Destins",
-		"manches": 1,
-		"saisies": {
+		"name": "édition à jetons Destins",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 410000,
@@ -46,12 +46,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 660000,
 			"B": 670000,
 			"C": 100000
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

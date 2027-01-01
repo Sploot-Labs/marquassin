@@ -1,29 +1,29 @@
 {
-	"titre": "Qui fera prospérer la vallée du Nil ?",
-	"champs": {
+	"title": "Qui fera prospérer la vallée du Nil ?",
+	"fields": {
 		"generalistes": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"specialisees": {
-			"icone": "pot",
-			"teinte": "rouge"
+			"icon": "pot",
+			"tint": "red"
 		},
 		"statues": {
-			"icone": "masque",
-			"teinte": "turquoise"
+			"icon": "mask",
+			"tint": "turquoise"
 		},
 		"monuments": {
-			"icone": "pyramide",
-			"teinte": "orange"
+			"icon": "pyramid",
+			"tint": "orange"
 		},
 		"ble": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		}
 	}
 }

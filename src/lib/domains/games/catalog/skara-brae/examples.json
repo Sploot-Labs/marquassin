@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 18 (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 18 (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rivage": 1,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 45,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la pile d'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la pile d'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rivage": 1,
@@ -100,19 +100,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12,
 			"C": 1
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : pistes au bout, et total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pistes au bout, et total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rivage": 3,
@@ -146,11 +146,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 109,
 			"B": -10
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

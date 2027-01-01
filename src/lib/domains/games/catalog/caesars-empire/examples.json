@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 5 : 54 points de fin de partie, avec une piste à 0, des Routes et un adversaire inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 5 : 54 points de fin de partie, avec une piste à 0, des Routes et un adversaire inventés",
+		"rounds": 1,
+		"entries": {
 			"Livret": {
 				"0": {
 					"piste": 0,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Livret": 54,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"Livret"
 		]
 	},
 	{
-		"nom": "inventé : quatre rangées et deux ex aequo au bonus de Routes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre rangées et deux ex aequo au bonus de Routes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -77,19 +77,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 158,
 			"B": 132,
 			"C": 69
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux couleurs de Villes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux couleurs de Villes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -117,18 +117,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux Routes, après les couleurs et les pièces",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux Routes, après les couleurs et les pièces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -156,11 +156,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 39
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

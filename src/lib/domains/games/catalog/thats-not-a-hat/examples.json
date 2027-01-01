@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "fin à la troisième pénalité",
-		"manches": 1,
-		"saisies": {
+		"name": "fin à la troisième pénalité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"penalites": 3
@@ -19,19 +19,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 1,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "trois manches cumulées et égalité partagée",
-		"manches": 3,
-		"saisies": {
+		"name": "trois manches cumulées et égalité partagée",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"penalites": 3
@@ -66,12 +66,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 4,
 			"C": 7
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

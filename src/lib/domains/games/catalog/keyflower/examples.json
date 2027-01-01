@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : toutes les lignes, trois personnes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : toutes les lignes, trois personnes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"village": 14,
@@ -32,19 +32,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 61,
 			"B": 45,
 			"C": 50
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"village": 10,
@@ -64,19 +64,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucun point d'un côté, or employé par le Joaillier de l'autre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucun point d'un côté, or employé par le Joaillier de l'autre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"village": 0,
@@ -94,11 +94,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

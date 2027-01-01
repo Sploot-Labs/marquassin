@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "le-havre",
 	"version": 1,
-	"nom": "Le Havre",
-	"motsCles": [
+	"name": "Le Havre",
+	"keywords": [
 		"port",
 		"bateaux",
 		"bâtiments",
@@ -13,71 +13,71 @@
 		"ystari",
 		"filosofia"
 	],
-	"symbole": "ancre",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "anchor",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "batiments",
-			"libelle": "Valeur des bâtiments",
-			"aide": "Nombre à gauche du nom de chaque carte, sans les bonus",
+			"label": "Valeur des bâtiments",
+			"help": "Nombre à gauche du nom de chaque carte, sans les bonus",
 			"section": "Vos cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 600
 		},
 		{
 			"id": "bateaux",
-			"libelle": "Valeur des bateaux",
-			"aide": "Nombre à gauche du nom de chaque carte",
+			"label": "Valeur des bateaux",
+			"help": "Nombre à gauche du nom de chaque carte",
 			"section": "Vos cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "bonus",
-			"libelle": "Bonus des bâtiments",
-			"aide": "Valeur ajoutée par les cartes qui dépendent de vos autres biens, comme la Banque. Entrepôt privé compris",
+			"label": "Bonus des bâtiments",
+			"help": "Valeur ajoutée par les cartes qui dépendent de vos autres biens, comme la Banque. Entrepôt privé compris",
 			"section": "Vos cartes",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent",
-			"aide": "Total de vos Francs",
+			"label": "Argent",
+			"help": "Total de vos Francs",
 			"section": "Votre caisse",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "emprunts",
-			"libelle": "Emprunts non remboursés",
-			"unite": "un emprunt",
-			"aide": "7 Francs perdus par emprunt",
+			"label": "Emprunts non remboursés",
+			"unit": "un emprunt",
+			"help": "7 Francs perdus par emprunt",
 			"section": "Votre caisse",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-dette",
-			"libelle": "Emprunts à déduire",
-			"valeur": {
-				"produit": [
+			"label": "Emprunts à déduire",
+			"value": {
+				"product": [
 					-7,
 					"emprunts"
 				]
@@ -85,7 +85,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"batiments",
 			"bateaux",
 			"bonus",
@@ -94,12 +94,12 @@
 		]
 	},
 	"source": {
-		"titre": "Le Havre, livret de règles en français, pages 9 et 10",
+		"title": "Le Havre, livret de règles en français, pages 9 et 10",
 		"url": "https://cdn.1j1ju.com/medias/e4/04/45-le-havre-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne chiffre aucun décompte. L'appendice français qui détaille les bâtiments n'a pas été trouvé."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne chiffre aucun décompte. L'appendice français qui détaille les bâtiments n'a pas été trouvé."
 	},
-	"remarques": [
+	"notes": [
 		"En cas d'égalité, la victoire est partagée.",
 		"Les marchandises restantes ne valent rien, sauf avec l'Entrepôt privé.",
 		"Un emprunt peut être remboursé pour 5 Francs pendant l'action finale, au lieu d'en perdre 7 au décompte."

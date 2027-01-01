@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "troisième manche d'Ozzie, exemple du livret, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "troisième manche d'Ozzie, exemple du livret, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Ozzie": {
 				"0": {
 					"sushis": 7,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Ozzie": 27,
 			"Adversaire": 13
 		},
-		"gagnants": [
+		"winners": [
 			"Ozzie"
 		]
 	},
 	{
-		"nom": "inventé : les Temaki et les flans des exemples du livret réunis, totaux négatifs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les Temaki et les flans des exemples du livret réunis, totaux négatifs",
+		"rounds": 1,
+		"entries": {
 			"Ozzie": {
 				"0": {
 					"sushis": 0,
@@ -83,20 +83,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Ozzie": 10,
 			"Jonas": 0,
 			"Orphée": -10,
 			"Faustine": -10
 		},
-		"gagnants": [
+		"winners": [
 			"Ozzie"
 		]
 	},
 	{
-		"nom": "inventé : trois manches, égalité départagée aux desserts",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : trois manches, égalité départagée aux desserts",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"sushis": 9,
@@ -143,11 +143,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 51
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

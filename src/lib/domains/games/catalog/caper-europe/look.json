@@ -1,33 +1,33 @@
 {
-	"titre": "Qui a réussi le plus beau coup ?",
-	"champs": {
+	"title": "Qui a réussi le plus beau coup ?",
+	"fields": {
 		"lieux": {
-			"icone": "immeuble",
-			"teinte": "brun"
+			"icon": "building",
+			"tint": "brown"
 		},
 		"voleurs": {
-			"icone": "masque",
-			"teinte": "gris"
+			"icon": "mask",
+			"tint": "gray"
 		},
 		"materiel": {
-			"icone": "cle",
-			"teinte": "vert"
+			"icon": "key",
+			"tint": "green"
 		},
 		"diamants": {
-			"icone": "losange",
-			"teinte": "bleu"
+			"icon": "diamond",
+			"tint": "blue"
 		},
 		"peintures": {
-			"icone": "pinceau",
-			"teinte": "rouge"
+			"icon": "brush",
+			"tint": "red"
 		},
 		"antiquites": {
-			"icone": "vase",
-			"teinte": "orange"
+			"icon": "vase",
+			"tint": "orange"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

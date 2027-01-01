@@ -1,37 +1,37 @@
 {
-	"titre": "Qui a le mieux exploré l'île ?",
-	"champs": {
+	"title": "Qui a le mieux exploré l'île ?",
+	"fields": {
 		"livres": {
-			"icone": "livreouvert",
-			"teinte": "brun"
+			"icon": "open-book",
+			"tint": "brown"
 		},
 		"pas-une-voile": {
-			"icone": "vague",
-			"teinte": "turquoise"
+			"icon": "wave",
+			"tint": "turquoise"
 		},
 		"pas-deux-voiles": {
-			"icone": "boussole",
-			"teinte": "bleu"
+			"icon": "compass",
+			"tint": "blue"
 		},
 		"ordres": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "orange"
+			"icon": "house",
+			"tint": "orange"
 		},
 		"restes": {
-			"icone": "cube",
-			"teinte": "jaune"
+			"icon": "cube",
+			"tint": "yellow"
 		},
 		"ancres": {
-			"icone": "ancre",
-			"teinte": "gris"
+			"icon": "anchor",
+			"tint": "gray"
 		},
 		"inexplores": {
-			"icone": "hexagone",
-			"teinte": "vert"
+			"icon": "hexagon",
+			"tint": "green"
 		}
 	}
 }

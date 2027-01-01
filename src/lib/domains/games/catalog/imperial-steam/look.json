@@ -1,42 +1,42 @@
 {
-	"titre": "La ligne est rentable ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "La ligne est rentable ?",
+	"columns": 2,
+	"fields": {
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"marchandises": {
-			"icone": "tonneau",
-			"teinte": "brun"
+			"icon": "barrel",
+			"tint": "brown"
 		},
 		"cles": {
-			"icone": "cle",
-			"teinte": "gris"
+			"icon": "key",
+			"tint": "gray"
 		},
 		"metropoles": {
-			"icone": "immeuble",
-			"teinte": "violet"
+			"icon": "building",
+			"tint": "purple"
 		},
 		"contrats": {
-			"icone": "parchemin",
-			"teinte": "vert"
+			"icon": "scroll",
+			"tint": "green"
 		},
 		"contrats-manques": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"liaisons-payees": {
-			"icone": "rails",
-			"teinte": "rouge"
+			"icon": "rails",
+			"tint": "red"
 		},
 		"liaisons-recues": {
-			"icone": "rails",
-			"teinte": "vert"
+			"icon": "rails",
+			"tint": "green"
 		},
 		"investisseurs": {
-			"icone": "compte",
-			"teinte": "noir"
+			"icon": "account",
+			"tint": "black"
 		}
 	}
 }

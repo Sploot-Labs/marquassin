@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "châteaux de Hilda, exemple du livret (page 8), avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "châteaux de Hilda, exemple du livret (page 8), avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chateaux": 3,
@@ -15,18 +15,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : décompte complet",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : décompte complet",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chateaux": 2,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée au trophée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée au trophée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chateaux": 1,
@@ -86,18 +86,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : total négatif et bonus sans tuile",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : total négatif et bonus sans tuile",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bonus-or": 3,
@@ -111,11 +111,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -8,
 			"B": 5
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -21,7 +21,7 @@
 		onDraw: () => void;
 		onUndo: () => void;
 		onRedo: () => void;
-		onView: (view: Position['vue']) => void;
+		onView: (view: Position['view']) => void;
 		onNext: () => void;
 	} = $props();
 
@@ -31,22 +31,22 @@
 
 <div class="bar" role="group" aria-label="Actions de la partie">
 	{#if canDraw}
-		<button class="first" type="button" onclick={onDraw}><Icon name="patte" />Qui commence ?</button>
+		<button class="first" type="button" onclick={onDraw}><Icon name="paw" />Qui commence ?</button>
 	{:else}
-		<button type="button" aria-disabled={!match.journal.length} onclick={onUndo}><Icon name="annuler" />Annuler</button>
-		<button type="button" aria-disabled={!match.refaire.length} onclick={onRedo}><Icon name="retablir" />Rétablir</button>
+		<button type="button" aria-disabled={!match.log.length} onclick={onUndo}><Icon name="undo" />Annuler</button>
+		<button type="button" aria-disabled={!match.redo.length} onclick={onRedo}><Icon name="redo" />Rétablir</button>
 	{/if}
-	{#if position.vue === 'saisie'}
-		<button class="view" type="button" onclick={() => onView('tableau')}><Icon name="tableau" />Tableau</button>
+	{#if position.view === 'entry'}
+		<button class="view" type="button" onclick={() => onView('table')}><Icon name="table" />Tableau</button>
 	{:else}
-		<button class="view" type="button" onclick={() => onView('saisie')}><Icon name="crayon" />Saisie</button>
+		<button class="view" type="button" onclick={() => onView('entry')}><Icon name="pencil" />Saisie</button>
 	{/if}
 	<button class="next" type="button" onclick={onNext}>
-		{#if next.type === 'terminer'}Voir le résultat
-		{:else if next.type === 'nouvelle-manche'}{roundName(match.feuille, match.manches)}
-		{:else if next.round !== position.manche}{roundName(match.feuille, next.round)}
-		{:else}<span class="sr">Joueur suivant : </span><span class="who">{neighbour?.nom}</span>{/if}
-		<span class="arrow"><Icon name="retour" /></span>
+		{#if next.type === 'finish'}Voir le résultat
+		{:else if next.type === 'new-round'}{roundName(match.sheet, match.rounds)}
+		{:else if next.round !== position.round}{roundName(match.sheet, next.round)}
+		{:else}<span class="sr">Joueur suivant : </span><span class="who">{neighbour?.name}</span>{/if}
+		<span class="arrow"><Icon name="back" /></span>
 	</button>
 </div>
 

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : points inventés, artefacts de l'illustration du livret (1 violet, 2 blancs) pour A",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : points inventés, artefacts de l'illustration du livret (1 violet, 2 blancs) pour A",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 48,
@@ -37,18 +37,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 131,
 			"B": 126
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux ressources non comptées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux ressources non comptées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -80,18 +80,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 61,
 			"B": 61
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux pistes de machines",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux pistes de machines",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -125,11 +125,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,22 +1,22 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "caesar",
   "version": 1,
-  "nom": "Caesar!",
-  "symbole": "couronne",
-  "ambiance": "antiquite",
-  "motsCles": ["duel","rome","pompée","psc games","provinces","césar"],
-  "joueurs": {"min":1,"max":2},
-  "mode": "individuel",
-  "manches": null,
-  "nomManche": "Partie",
-  "gagnant": "plus-haut",
-  "champs": [
-    {"id":"victoire","type":"case","libelle":"Victoire","points":1,"exclusive":true,"facultatif":true,"aide":"Première personne à poser son dernier marqueur de contrôle"}
+  "name": "Caesar!",
+  "symbol": "crown",
+  "theme": "antiquity",
+  "keywords": ["duel","rome","pompée","psc games","provinces","césar"],
+  "players": {"min":1,"max":2},
+  "mode": "individual",
+  "rounds": null,
+  "roundName": "Partie",
+  "winner": "highest",
+  "fields": [
+    {"id":"victoire","type":"check","label":"Victoire","points":1,"exclusive":true,"optional":true,"help":"Première personne à poser son dernier marqueur de contrôle"}
   ],
-  "score": {"siVide":["victoire",{"produit":[0,{"autres":{"operation":"max","valeur":"victoire"}}]}]},
-  "source": {"titre":"Caesar!, livret de règles, PSC Games","url":"https://cdn.shopify.com/s/files/1/2319/3985/files/Caesar_Rules.pdf","consulteLe":"2026-12-25","remarque":"Livret anglais."},
-  "remarques": [
+  "score": {"ifEmpty":["victoire",{"product":[0,{"others":{"operation":"max","value":"victoire"}}]}]},
+  "source": {"title":"Caesar!, livret de règles, PSC Games","url":"https://cdn.shopify.com/s/files/1/2319/3985/files/Caesar_Rules.pdf","checkedOn":"2026-12-25","note":"Livret anglais."},
+  "notes": [
     "En solo, cochez la victoire si vous battez Auto-Crassus."
   ]
 }

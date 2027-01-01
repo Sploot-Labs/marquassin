@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "khora",
 	"version": 1,
-	"nom": "Khôra : L'apogée d'un empire",
-	"motsCles": [
+	"name": "Khôra : L'apogée d'un empire",
+	"keywords": [
 		"khora",
 		"rise of an empire",
 		"improvement of the polis",
@@ -16,85 +16,85 @@
 		"gloire",
 		"drachmes"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Drachmes",
-			"valeur": "drachmes",
-			"sens": "plus-haut"
+			"label": "Drachmes",
+			"value": "drachmes",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final. Avec la tuile Points de Victoire, ajoutez les 90 points du tour déjà fait",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final. Avec la tuile Points de Victoire, ajoutez les 90 points du tour déjà fait",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "developpements",
-			"libelle": "Développements",
-			"aide": "Points de fin de partie des Développements débloqués sur votre tuile Cité. 0 si aucun",
+			"label": "Développements",
+			"help": "Points de fin de partie des Développements débloqués sur votre tuile Cité. 0 si aucun",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "politique",
-			"libelle": "Cartes Politique",
-			"aide": "Points des cartes rouges jouées devant vous. 0 si aucune",
+			"label": "Cartes Politique",
+			"help": "Points des cartes rouges jouées devant vous. 0 si aucune",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "gloire",
-			"libelle": "Niveau de gloire",
-			"aide": "Votre valeur sur la piste de Gloire",
+			"label": "Niveau de gloire",
+			"help": "Votre valeur sur la piste de Gloire",
 			"section": "Gloire et connaissances",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "connaissances",
-			"libelle": "Connaissances majeures",
-			"unite": "une connaissance majeure",
-			"aide": "Seulement les jetons entourés de lauriers. Chacun rapporte votre niveau de gloire",
+			"label": "Connaissances majeures",
+			"unit": "une connaissance majeure",
+			"help": "Seulement les jetons entourés de lauriers. Chacun rapporte votre niveau de gloire",
 			"section": "Gloire et connaissances",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "drachmes",
-			"libelle": "Drachmes restantes",
-			"aide": "Ne rapportent aucun point : elles départagent une égalité",
+			"label": "Drachmes restantes",
+			"help": "Ne rapportent aucun point : elles départagent une égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-gloire",
-			"libelle": "Points de gloire",
-			"valeur": {
-				"produit": [
+			"label": "Points de gloire",
+			"value": {
+				"product": [
 					"gloire",
 					"connaissances"
 				]
@@ -102,7 +102,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"developpements",
 			"politique",
@@ -110,12 +110,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Khôra : L'apogée d'un empire, IELLO, livret français",
+		"title": "Règle Khôra : L'apogée d'un empire, IELLO, livret français",
 		"url": "https://iello.fr/wp-content/uploads/2021/10/Khora_Rulebook_FR_Light.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et départage page 15, maximum de la gloire page 13. Le livret ne chiffre que le produit de la gloire, pas un score complet. Les autres maximums de saisie sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et départage page 15, maximum de la gloire page 13. Le livret ne chiffre que le produit de la gloire, pas un score complet. Les autres maximums de saisie sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de drachmes l'emporte, puis la victoire est partagée.",
 		"Les connaissances mineures, sans lauriers, ne rapportent rien par la gloire.",
 		"Les cartes Politique jaunes et violettes ont déjà donné leurs points pendant la partie : ne les recomptez pas."

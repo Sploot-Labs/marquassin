@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 10 : 36 points (A), adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 10 : 36 points (A), adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"verre": 2,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : effet de fin de partie à -5",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : effet de fin de partie à -5",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"verre": 0,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, la personne qui a déclenché la fin gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, la personne qui a déclenché la fin gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"verre": 2,
@@ -92,18 +92,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 41,
 			"B": 41
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans la personne qui a déclenché la fin, le prochain tour décide",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans la personne qui a déclenché la fin, le prochain tour décide",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"verre": 1,
@@ -138,12 +138,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30,
 			"C": 22
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

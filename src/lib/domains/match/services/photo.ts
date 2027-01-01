@@ -42,7 +42,7 @@ export async function prepareImage(file: Blob): Promise<string> {
  * or an answer, there is none: entering by hand is enough.
  */
 export const loadPhotoGames = (): Promise<Record<string, number>> =>
-	callApi<{ photos?: Record<string, number> | null }>('GET', '/moi').then(
+	callApi<{ photos?: Record<string, number> | null }>('GET', '/me').then(
 		(d) => d.photos ?? {},
 		() => ({})
 	);

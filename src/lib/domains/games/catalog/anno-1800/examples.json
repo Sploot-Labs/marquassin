@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : le décompte de Lina, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : le décompte de Lina, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Lina": {
 				"0": {
 					"cartes-3": 11,
@@ -31,18 +31,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Lina": 107,
 			"Adversaire inventé": 93
 		},
-		"gagnants": [
+		"winners": [
 			"Lina"
 		]
 	},
 	{
-		"nom": "inventé : Pyrophorien négatif, Or sous 3, objectif à effet laissée vide",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Pyrophorien négatif, Or sous 3, objectif à effet laissée vide",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes-3": 5,
@@ -67,18 +67,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 41,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux constructions",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux constructions",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes-3": 4,
@@ -102,18 +102,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux cartes en main",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux cartes en main",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes-3": 4,
@@ -137,11 +137,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

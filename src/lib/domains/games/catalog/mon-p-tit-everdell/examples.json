@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "partie à trois, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "partie à trois, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 17,
@@ -25,19 +25,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 33,
 			"C": 31
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux points des cartes, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux points des cartes, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 15,
@@ -53,18 +53,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "aucun jeton Parade et égalité parfaite, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "aucun jeton Parade et égalité parfaite, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 12,
@@ -80,11 +80,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

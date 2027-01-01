@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret 2026 (A), face à un vitrail inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret 2026 (A), face à un vitrail inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"public-1": 10,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple du livret 2018 (A), face à un vitrail inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret 2018 (A), face à un vitrail inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"public-1": 10,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée à l'objectif privé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée à l'objectif privé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"public-1": 10,
@@ -90,18 +90,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 37
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux jetons Faveur",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux jetons Faveur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"public-1": 10,
@@ -123,18 +123,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 37
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"public-1": 0,
@@ -156,18 +156,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -9,
 			"B": 10
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : en solo, 3 points perdus par case vide",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : en solo, 3 points perdus par case vide",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"public-1": 10,
@@ -179,10 +179,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,57 +1,57 @@
 {
-	"titre": "Qui revient le plus riche du lointain ?",
-	"champs": {
+	"title": "Qui revient le plus riche du lointain ?",
+	"fields": {
 		"tentes": {
-			"icone": "triangle",
-			"teinte": "vert"
+			"icon": "triangle",
+			"tint": "green"
 		},
 		"routes": {
-			"icone": "boussole",
-			"teinte": "brun"
+			"icon": "compass",
+			"tint": "brown"
 		},
 		"menaces": {
-			"icone": "epee",
-			"teinte": "rouge"
+			"icon": "sword",
+			"tint": "red"
 		},
 		"artefacts": {
-			"icone": "vase",
-			"teinte": "violet"
+			"icon": "vase",
+			"tint": "purple"
 		},
 		"main": {
-			"icone": "main",
-			"teinte": "gris"
+			"icon": "hand",
+			"tint": "gray"
 		},
 		"tresors": {
-			"icone": "cartes",
-			"teinte": "jaune"
+			"icon": "cards",
+			"tint": "yellow"
 		},
 		"bonus": {
-			"icone": "etoile",
-			"teinte": "bleu"
+			"icon": "star",
+			"tint": "blue"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"jetons": {
-			"icone": "drapeau",
-			"teinte": "turquoise"
+			"icon": "flag",
+			"tint": "turquoise"
 		},
 		"chefs": {
-			"icone": "couronne",
-			"teinte": "orange"
+			"icon": "crown",
+			"tint": "orange"
 		},
 		"reputation": {
-			"icone": "feu",
-			"teinte": "orange"
+			"icon": "fire",
+			"tint": "orange"
 		},
 		"jour": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"carte-egalite": {
-			"icone": "as",
-			"teinte": "rose"
+			"icon": "ace",
+			"tint": "pink"
 		}
 	}
 }

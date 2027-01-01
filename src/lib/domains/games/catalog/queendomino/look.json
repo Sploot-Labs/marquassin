@@ -1,57 +1,57 @@
 {
-	"titre": "Quel royaume plaira à la Reine ?",
-	"champs": {
+	"title": "Quel royaume plaira à la Reine ?",
+	"fields": {
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"ble": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"foret": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"lac": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"prairie": {
-			"icone": "mouton",
-			"teinte": "turquoise"
+			"icon": "sheep",
+			"tint": "turquoise"
 		},
 		"marais": {
-			"icone": "goutte",
-			"teinte": "brun"
+			"icon": "drop",
+			"tint": "brown"
 		},
 		"montagne": {
-			"icone": "montagne",
-			"teinte": "noir"
+			"icon": "mountain",
+			"tint": "black"
 		},
 		"ville": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"bat-domaines": {
-			"icone": "zone",
-			"teinte": "rouge"
+			"icon": "zone",
+			"tint": "red"
 		},
 		"bat-tours": {
-			"icone": "tour",
-			"teinte": "gris"
+			"icon": "tower",
+			"tint": "gray"
 		},
 		"bat-chevaliers": {
-			"icone": "epee",
-			"teinte": "noir"
+			"icon": "sword",
+			"tint": "black"
 		},
 		"bat-points": {
-			"icone": "etoile",
-			"teinte": "orange"
+			"icon": "star",
+			"tint": "orange"
 		},
 		"plus-grand": {
-			"icone": "grille",
-			"teinte": "gris"
+			"icon": "grid",
+			"tint": "gray"
 		}
 	}
 }

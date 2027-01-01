@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, Miroir Magique, Idole de Sagesse et Sceaux pénalisés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, Miroir Magique, Idole de Sagesse et Sceaux pénalisés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 16,
@@ -42,19 +42,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 31,
 			"C": 14
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : Miroir Magique à 14 points de Réputation, égalité départagée aux Pièces d'Or restantes et non au total",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Miroir Magique à 14 points de Réputation, égalité départagée aux Pièces d'Or restantes et non au total",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 14,
@@ -81,18 +81,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 18
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : Miroir Magique à 15 points de Réputation, total négatif en face",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Miroir Magique à 15 points de Réputation, total négatif en face",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 1,
@@ -119,18 +119,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -19,
 			"B": 18
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 20,
@@ -156,11 +156,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, piste d'investissement dépassée de deux cubes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, piste d'investissement dépassée de deux cubes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs-premier": 1,
@@ -58,19 +58,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 68,
 			"B": 43,
 			"C": 28
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, le moins de cubes restants l'emporte malgré moins de pièces",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, le moins de cubes restants l'emporte malgré moins de pièces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs-premier": 1,
@@ -114,18 +114,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité de points et de cubes, puis de population, les pièces décident",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de points et de cubes, puis de population, les pièces décident",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs-premier": 0,
@@ -169,11 +169,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

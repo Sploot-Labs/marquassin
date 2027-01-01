@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "fromage",
 	"version": 1,
-	"nom": "Fromage",
-	"motsCles": [
+	"name": "Fromage",
+	"keywords": [
 		"fromage",
 		"fromager",
 		"fromagerie",
@@ -18,125 +18,125 @@
 		"road to infamy",
 		"r2i"
 	],
-	"symbole": "tonneau",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "barrel",
+	"theme": "parlour",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Fromages fabriqués",
-			"valeur": "fromages",
-			"sens": "plus-haut"
+			"label": "Fromages fabriqués",
+			"value": "fromages",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "bistro",
-			"libelle": "Bistro",
-			"aide": "Total de vos assiettes, selon le nombre de tables où vous avez deux fromages",
+			"label": "Bistro",
+			"help": "Total de vos assiettes, selon le nombre de tables où vous avez deux fromages",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "festival",
-			"libelle": "Festival",
-			"aide": "Total de vos groupes de fromages voisins. Les dégustations gratuites comptent dans vos groupes",
+			"label": "Festival",
+			"help": "Total de vos groupes de fromages voisins. Les dégustations gratuites comptent dans vos groupes",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "fromagerie",
-			"libelle": "Fromagerie",
-			"aide": "Points des étagères différentes, plus les points des panneaux pour chaque fromage posé dessous",
+			"label": "Fromagerie",
+			"help": "Points des étagères différentes, plus les points des panneaux pour chaque fromage posé dessous",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes",
-			"aide": "Total de vos pions Client, et des régions à égalité selon le plateau",
+			"label": "Villes",
+			"help": "Total de vos pions Client, et des régions à égalité selon le plateau",
 			"section": "Lieux du plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments",
-			"aide": "Points donnés en fin de partie par vos bâtiments construits",
+			"label": "Bâtiments",
+			"help": "Points donnés en fin de partie par vos bâtiments construits",
 			"section": "Votre crèmerie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "fruites",
-			"libelle": "Fruits sur les fromages",
-			"unite": "un fromage aux fruits",
-			"aide": "Pions Fruit utilisés pour des fromages aux fruits",
+			"label": "Fruits sur les fromages",
+			"unit": "un fromage aux fruits",
+			"help": "Pions Fruit utilisés pour des fromages aux fruits",
 			"section": "Votre crèmerie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "confitures",
-			"libelle": "Fruits en confiture",
-			"unite": "une confiture",
-			"aide": "Pions Fruit utilisés pour des confitures. Les deux nombres se multiplient",
+			"label": "Fruits en confiture",
+			"unit": "une confiture",
+			"help": "Pions Fruit utilisés pour des confitures. Les deux nombres se multiplient",
 			"section": "Votre crèmerie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "commandes",
-			"libelle": "Commandes",
-			"aide": "Points lus sur la grille de votre plateau Joueur, selon vos commandes terminées",
+			"label": "Commandes",
+			"help": "Points lus sur la grille de votre plateau Joueur, selon vos commandes terminées",
 			"section": "Votre crèmerie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources inutilisées",
-			"unite": "une ressource inutilisée",
-			"aide": "Fruits, bétail, bâtiments et commandes non utilisés, tous ensemble : 1 point pour 2",
+			"label": "Ressources inutilisées",
+			"unit": "une ressource inutilisée",
+			"help": "Fruits, bétail, bâtiments et commandes non utilisés, tous ensemble : 1 point pour 2",
 			"section": "Votre crèmerie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "fromages",
-			"libelle": "Fromages fabriqués",
-			"unite": "un fromage",
-			"aide": "Seulement en cas d'égalité : vos pions Fromage posés sur le plateau",
+			"label": "Fromages fabriqués",
+			"unit": "un fromage",
+			"help": "Seulement en cas d'égalité : vos pions Fromage posés sur le plateau",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-fruits",
-			"libelle": "Points des fruits",
-			"valeur": {
-				"produit": [
+			"label": "Points des fruits",
+			"value": {
+				"product": [
 					"fruites",
 					"confitures"
 				]
@@ -144,8 +144,8 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					"ressources",
 					2
@@ -154,7 +154,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"bistro",
 			"festival",
 			"fromagerie",
@@ -166,12 +166,12 @@
 		]
 	},
 	"source": {
-		"titre": "Fromage, livret anglais, R2i Games, 2024 (fichier du 8 décembre 2023)",
+		"title": "Fromage, livret anglais, R2i Games, 2024 (fichier du 8 décembre 2023)",
 		"url": "https://r2igames.com/rules/Fromage_Rulebook_20231208.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 12, lieux pages 8 et 9, ressources pages 10 et 11. Livret français non trouvé : le vocabulaire français vient du dos de la boîte ou est traduit. La grille des commandes a changé au deuxième tirage anglais, les points se lisent donc sur le plateau Joueur."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 12, lieux pages 8 et 9, ressources pages 10 et 11. Livret français non trouvé : le vocabulaire français vient du dos de la boîte ou est traduit. La grille des commandes a changé au deuxième tirage anglais, les points se lisent donc sur le plateau Joueur."
 	},
-	"remarques": [
+	"notes": [
 		"Commandes : 1, 2, 3, 5, 7 puis 10 points pour 1 à 6 commandes au premier tirage anglais, 1, 3, 5, 8, 11 puis 14 au deuxième. Ensuite, 4 points par commande de plus. Suivez la grille imprimée sur votre plateau.",
 		"Bistro, par assiette bronze, argent et or : 0, 2 et 4 points sans paire, 1, 3 et 5 avec une paire, 2, 4 et 6 avec deux, 3, 6 et 9 avec trois.",
 		"Fromagerie : 2, 5, 9, 14 et 20 points pour 2, 3, 4, 5 et 6 étagères différentes.",

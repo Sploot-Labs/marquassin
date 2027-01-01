@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "ark-nova",
   "version": 1,
-  "nom": "Ark Nova",
-  "symbole": "patte",
-  "ambiance": "prairie",
-  "motsCles": [
+  "name": "Ark Nova",
+  "symbol": "paw",
+  "theme": "meadow",
+  "keywords": [
     "zoo",
     "animaux",
     "super meeple",
@@ -14,59 +14,59 @@
     "mathias wigge",
     "mondes marins"
   ],
-  "joueurs": {
+  "players": {
     "min": 1,
     "max": 4
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Projets de conservation soutenus",
-      "valeur": "projets",
-      "sens": "plus-haut"
+      "label": "Projets de conservation soutenus",
+      "value": "projets",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "attrait",
-      "type": "nombre",
-      "libelle": "Attrait",
+      "type": "number",
+      "label": "Attrait",
       "min": 0,
       "max": 150,
-      "aide": "Position finale sur la piste, bonus de fin de partie compris"
+      "help": "Position finale sur la piste, bonus de fin de partie compris"
     },
     {
       "id": "conservation",
-      "type": "nombre",
-      "libelle": "Conservation",
+      "type": "number",
+      "label": "Conservation",
       "min": 0,
       "max": 41,
-      "aide": "Position finale sur la piste, cartes Décompte final comprises"
+      "help": "Position finale sur la piste, cartes Décompte final comprises"
     },
     {
       "id": "projets",
-      "type": "compteur",
-      "libelle": "Projets soutenus",
+      "type": "counter",
+      "label": "Projets soutenus",
       "min": 0,
       "max": 7,
-      "aide": "Cubes retirés de la gauche du plateau Zoo, sert seulement à départager",
-      "facultatif": true,
-      "unite": "un projet soutenu"
+      "help": "Cubes retirés de la gauche du plateau Zoo, sert seulement à départager",
+      "optional": true,
+      "unit": "un projet soutenu"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "reference",
-      "libelle": "Valeur de référence",
-      "valeur": {
+      "label": "Valeur de référence",
+      "value": {
         "difference": [
           114,
           {
-            "somme": [
+            "sum": [
               {
-                "produit": [
+                "product": [
                   2,
                   {
                     "min": [
@@ -77,7 +77,7 @@
                 ]
               },
               {
-                "produit": [
+                "product": [
                   3,
                   {
                     "max": [
@@ -105,12 +105,12 @@
     ]
   },
   "source": {
-    "titre": "Livret français Ark Nova, Super Meeple et Feuerland, version 1.0",
+    "title": "Livret français Ark Nova, Super Meeple et Feuerland, version 1.0",
     "url": "https://cdn.1j1ju.com/medias/03/25/1a-ark-nova-regle.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Copie hébergée par 1jour-1jeu. Les valeurs de référence sont relevées sur le plateau représenté dans le livret."
+    "checkedOn": "2026-12-25",
+    "note": "Copie hébergée par 1jour-1jeu. Les valeurs de référence sont relevées sur le plateau représenté dans le livret."
   },
-  "remarques": [
+  "notes": [
     "Le total est l'attrait moins la valeur de référence, soit le plus petit attrait de la zone où se trouve le marqueur de conservation : 94 pour 10, 79 pour 15, 64 pour 20.",
     "Un total négatif est possible, et courant.",
     "Si personne n'a atteint 10 en conservation, chacun défausse une carte Décompte final avant de la compter.",

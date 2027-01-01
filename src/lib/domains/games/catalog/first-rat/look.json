@@ -1,57 +1,57 @@
 {
-	"titre": "Qui croquera la lune en fromage ?",
-	"champs": {
+	"title": "Qui croquera la lune en fromage ?",
+	"fields": {
 		"fusee": {
-			"icone": "drapeaufin",
-			"teinte": "rouge"
+			"icon": "finish-flag",
+			"tint": "red"
 		},
 		"cockpit": {
-			"icone": "triangle",
-			"teinte": "gris"
+			"icon": "triangle",
+			"tint": "gray"
 		},
 		"soute": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"propulseurs": {
-			"icone": "feu",
-			"teinte": "violet"
+			"icon": "fire",
+			"tint": "purple"
 		},
 		"provisions": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"rattronautes": {
-			"icone": "patte",
-			"teinte": "gris"
+			"icon": "paw",
+			"tint": "gray"
 		},
 		"lumieres": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"trognons": {
-			"icone": "legume",
-			"teinte": "vert"
+			"icon": "vegetable",
+			"tint": "green"
 		},
 		"capsules": {
-			"icone": "rond",
-			"teinte": "bleu"
+			"icon": "circle",
+			"tint": "blue"
 		},
 		"recompenses": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"moisis": {
-			"icone": "goutte",
-			"teinte": "vert"
+			"icon": "drop",
+			"tint": "green"
 		},
 		"ressources": {
-			"icone": "pot",
-			"teinte": "turquoise"
+			"icon": "pot",
+			"tint": "turquoise"
 		},
 		"equipage": {
-			"icone": "pion",
-			"teinte": "orange"
+			"icon": "pawn",
+			"tint": "orange"
 		}
 	}
 }

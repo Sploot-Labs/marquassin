@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : une personne seule en tête de la piste Wanted",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : une personne seule en tête de la piste Wanted",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 21,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 22,
 			"C": 23
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité en tête de la piste Wanted, objectifs, victoire à la piste",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité en tête de la piste Wanted, objectifs, victoire à la piste",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 15,
@@ -81,19 +81,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 17,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux pépites",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux pépites",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 15,
@@ -117,18 +117,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux blessures",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux blessures",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 15,
@@ -152,11 +152,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 25, à quatre : égalité sur un Grand Projet, 12, 12 et 4. Extrait, reste à zéro, D et projet inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 25, à quatre : égalité sur un Grand Projet, 12, 12 et 4. Extrait, reste à zéro, D et projet inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -47,21 +47,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12,
 			"C": 4,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : deux personnes, trois Grands Projets financés dont un à égalité",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : deux personnes, trois Grands Projets financés dont un à égalité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -89,18 +89,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 97,
 			"B": 95
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, sept médailles, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, sept médailles, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -136,12 +136,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 127,
 			"B": 127,
 			"C": 54
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

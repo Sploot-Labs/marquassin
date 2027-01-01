@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 13 : l'armée de Serge (A) ; B est inventé, le livret ne chiffre qu'une armée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 13 : l'armée de Serge (A) ; B est inventé, le livret ne chiffre qu'une armée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"guerriers": 28,
@@ -23,18 +23,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 204,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : majorité de guerriers à égalité et gemme spéciale",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : majorité de guerriers à égalité et gemme spéciale",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"guerriers": 20,
@@ -63,18 +63,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 153,
 			"B": 179
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"guerriers": 0,
@@ -100,11 +100,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 125,
 			"B": 125
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

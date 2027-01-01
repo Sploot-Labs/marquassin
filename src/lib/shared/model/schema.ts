@@ -10,14 +10,14 @@ export const date = integer(0, 8.64e15);
 export const list = <T extends v.GenericSchema>(s: T, min: number, max: number) =>
 	v.pipe(v.array(s), v.minLength(min), v.maxLength(max));
 const share = v.variant('type', [
-	v.strictObject({ type: v.literal('appareil') }),
-	v.strictObject({ type: v.literal('compte'), id: identifier }),
-	v.strictObject({ type: v.literal('groupe'), id: identifier })
+	v.strictObject({ type: v.literal('device') }),
+	v.strictObject({ type: v.literal('account'), id: identifier }),
+	v.strictObject({ type: v.literal('group'), id: identifier })
 ]);
 export const document = {
 	id: identifier,
-	partage: share,
-	creeLe: date,
-	modifieLe: date,
-	supprimeLe: v.optional(date)
+	share,
+	createdAt: date,
+	updatedAt: date,
+	deletedAt: v.optional(date)
 };

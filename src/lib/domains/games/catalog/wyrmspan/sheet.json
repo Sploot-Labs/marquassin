@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "wyrmspan",
   "version": 1,
-  "nom": "Wyrmspan",
-  "symbole": "dino",
-  "ambiance": "sous-bois",
-  "motsCles": [
+  "name": "Wyrmspan",
+  "symbol": "dino",
+  "theme": "undergrowth",
+  "keywords": [
     "dragons",
     "matagot",
     "stonemaier",
@@ -14,127 +14,127 @@
     "wingspan",
     "oeufs"
   ],
-  "joueurs": {
+  "players": {
     "min": 1,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Dragons visibles",
-      "valeur": "dragons-visibles",
-      "sens": "plus-haut"
+      "label": "Dragons visibles",
+      "value": "dragons-visibles",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "dragons",
-      "type": "nombre",
-      "libelle": "Points des dragons",
+      "type": "number",
+      "label": "Points des dragons",
       "min": 0,
       "max": 250,
       "section": "Dragons",
-      "aide": "Points imprimés sur les dragons visibles de votre plateau"
+      "help": "Points imprimés sur les dragons visibles de votre plateau"
     },
     {
       "id": "capacites",
-      "type": "nombre",
-      "libelle": "Capacités de fin de partie",
+      "type": "number",
+      "label": "Capacités de fin de partie",
       "min": 0,
       "max": 150,
       "section": "Dragons",
-      "aide": "Dragons visibles seulement",
-      "facultatif": true
+      "help": "Dragons visibles seulement",
+      "optional": true
     },
     {
       "id": "guilde",
-      "type": "nombre",
-      "libelle": "Guilde draconique",
+      "type": "number",
+      "label": "Guilde draconique",
       "min": 0,
       "max": 100,
       "section": "Guilde et objectifs",
-      "aide": "Vos marqueurs posés sur les avantages de fin de partie",
-      "facultatif": true
+      "help": "Vos marqueurs posés sur les avantages de fin de partie",
+      "optional": true
     },
     {
       "id": "objectifs",
-      "type": "nombre",
-      "libelle": "Objectifs des manches",
+      "type": "number",
+      "label": "Objectifs des manches",
       "min": 0,
       "max": 100,
       "section": "Guilde et objectifs",
-      "aide": "Total des quatre manches. À égalité, chaque personne prend les points de la même place",
-      "facultatif": true
+      "help": "Total des quatre manches. À égalité, chaque personne prend les points de la même place",
+      "optional": true
     },
     {
       "id": "oeufs",
-      "type": "nombre",
-      "libelle": "Oeufs",
+      "type": "number",
+      "label": "Oeufs",
       "min": 0,
       "max": 100,
       "section": "Sur le plateau",
-      "aide": "Nombre d'oeufs, 1 point chacun",
-      "facultatif": true
+      "help": "Nombre d'oeufs, 1 point chacun",
+      "optional": true
     },
     {
       "id": "stockees",
-      "type": "nombre",
-      "libelle": "Ressources stockées",
+      "type": "number",
+      "label": "Ressources stockées",
       "min": 0,
       "max": 100,
       "section": "Sur le plateau",
-      "aide": "Nombre de ressources posées sur vos dragons, 1 point chacune",
-      "facultatif": true
+      "help": "Nombre de ressources posées sur vos dragons, 1 point chacune",
+      "optional": true
     },
     {
       "id": "glissees",
-      "type": "nombre",
-      "libelle": "Cartes glissées",
+      "type": "number",
+      "label": "Cartes glissées",
       "min": 0,
       "max": 100,
       "section": "Sur le plateau",
-      "aide": "Nombre de cartes sous vos dragons, 1 point chacune",
-      "facultatif": true
+      "help": "Nombre de cartes sous vos dragons, 1 point chacune",
+      "optional": true
     },
     {
       "id": "pieces",
-      "type": "nombre",
-      "libelle": "Pièces restantes",
+      "type": "number",
+      "label": "Pièces restantes",
       "min": 0,
       "max": 50,
       "section": "Restes",
-      "aide": "Nombre de pièces, 1 point chacune",
-      "facultatif": true
+      "help": "Nombre de pièces, 1 point chacune",
+      "optional": true
     },
     {
       "id": "restes",
-      "type": "nombre",
-      "libelle": "Autres éléments restants",
+      "type": "number",
+      "label": "Autres éléments restants",
       "min": 0,
       "max": 100,
       "section": "Restes",
-      "aide": "Ressources, cartes Dragon et cartes Caverne encore en main ou en réserve : 1 point pour 4",
-      "facultatif": true
+      "help": "Ressources, cartes Dragon et cartes Caverne encore en main ou en réserve : 1 point pour 4",
+      "optional": true
     },
     {
       "id": "dragons-visibles",
-      "type": "compteur",
-      "libelle": "Dragons visibles",
-      "unite": "un dragon",
+      "type": "counter",
+      "label": "Dragons visibles",
+      "unit": "un dragon",
       "min": 0,
       "max": 40,
       "section": "En cas d'égalité",
-      "aide": "Sans compter les cartes glissées",
-      "facultatif": true
+      "help": "Sans compter les cartes glissées",
+      "optional": true
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "points-restes",
-      "libelle": "Points des autres éléments",
-      "valeur": {
+      "label": "Points des autres éléments",
+      "value": {
         "quotient": [
           "restes",
           4
@@ -143,7 +143,7 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "dragons",
       "capacites",
       "guilde",
@@ -156,12 +156,12 @@
     ]
   },
   "source": {
-    "titre": "Règles françaises de Wyrmspan sur Dized, chapitre « Fin de partie et score »",
+    "title": "Règles françaises de Wyrmspan sur Dized, chapitre « Fin de partie et score »",
     "url": "https://rules.dized.com/fr/game/cYAioTZqRWi-jFCZSJmAdw/YAO5si3FTSK5wVrQ5AKSVw/fin-de-partie-et-score",
-    "consulteLe": "2026-12-26",
-    "remarque": "Cette page montre les valeurs en images : 1 point par oeuf, ressource, carte glissée, pièce ou lot de 4 éléments vient de la transcription anglaise du livret (rulespal.com). Le livret imprimé de Matagot n'a pas pu être lu."
+    "checkedOn": "2026-12-26",
+    "note": "Cette page montre les valeurs en images : 1 point par oeuf, ressource, carte glissée, pièce ou lot de 4 éléments vient de la transcription anglaise du livret (rulespal.com). Le livret imprimé de Matagot n'a pas pu être lu."
   },
-  "remarques": [
+  "notes": [
     "Égalité : le plus de dragons visibles sur le plateau, puis la victoire est partagée.",
     "Si une carte donne une autre valeur à un oeuf, une ressource ou une carte glissée, ajoutez la différence aux capacités de fin de partie.",
     "Seul, la feuille garde votre score. Celui de l'Automa n'est pas calculé."

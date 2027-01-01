@@ -5,8 +5,8 @@ import * as v from 'valibot';
 
 export const playerSchema = v.strictObject({
 	...document,
-	nom: name(40),
-	couleur: identifier,
-	symbole: identifier
+	name: name(40),
+	color: identifier,
+	symbol: identifier
 });
 export const parsePlayer = (d: unknown) => parse<Player>(playerSchema, d);

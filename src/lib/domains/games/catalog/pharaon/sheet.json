@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "pharaon",
 	"version": 1,
-	"nom": "Pharaon",
-	"motsCles": [
+	"name": "Pharaon",
+	"keywords": [
 		"catch up games",
 		"sylas",
 		"henri pym",
@@ -15,152 +15,152 @@
 		"roue des actions",
 		"offrandes"
 	],
-	"symbole": "vase",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "vase",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jeton Pharaon",
-			"valeur": {
-				"siVide": [
+			"label": "Jeton Pharaon",
+			"value": {
+				"ifEmpty": [
 					"pharaon",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Jetons Ressource et Offrande",
-			"valeur": "interne-jetons",
-			"sens": "plus-haut"
+			"label": "Jetons Ressource et Offrande",
+			"value": "interne-jetons",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "dieux",
-			"libelle": "Objectifs des Dieux",
-			"aide": "Pour chaque Dieu dont vous remplissez les deux conditions, additionnez les points de gauche et de droite. Un même élément ne sert pas à deux Dieux",
+			"label": "Objectifs des Dieux",
+			"help": "Pour chaque Dieu dont vous remplissez les deux conditions, additionnez les points de gauche et de droite. Un même élément ne sert pas à deux Dieux",
 			"section": "Quartiers et Dieux",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "nobles",
-			"libelle": "Nobles",
-			"aide": "Total de vos cartes Noble, bonus compris (détail page 10 du livret)",
+			"label": "Nobles",
+			"help": "Total de vos cartes Noble, bonus compris (détail page 10 du livret)",
 			"section": "Quartiers et Dieux",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "artisans",
-			"libelle": "Artisans",
-			"aide": "Total des points indiqués sur vos cartes Artisan",
+			"label": "Artisans",
+			"help": "Total des points indiqués sur vos cartes Artisan",
 			"section": "Quartiers et Dieux",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "chambre",
-			"libelle": "Chambre Funéraire",
-			"aide": "Points inscrits sur la dernière étape atteinte, 0 si vous n'avez rien construit",
+			"label": "Chambre Funéraire",
+			"help": "Points inscrits sur la dernière étape atteinte, 0 si vous n'avez rien construit",
 			"section": "Quartiers et Dieux",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "nil-3",
-			"libelle": "Pistes du Nil à 3 points",
-			"unite": "une piste à 3 points",
-			"aide": "Nombre de pistes où votre jeton est sur la case à 3 points",
+			"label": "Pistes du Nil à 3 points",
+			"unit": "une piste à 3 points",
+			"help": "Nombre de pistes où votre jeton est sur la case à 3 points",
 			"section": "Pistes du Nil",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "nil-7",
-			"libelle": "Pistes du Nil à 7 points",
-			"unite": "une piste à 7 points",
-			"aide": "Nombre de pistes où votre jeton est sur la case à 7 points",
+			"label": "Pistes du Nil à 7 points",
+			"unit": "une piste à 7 points",
+			"help": "Nombre de pistes où votre jeton est sur la case à 7 points",
 			"section": "Pistes du Nil",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "ressources",
-			"libelle": "Jetons Ressource",
-			"aide": "1 point par jeton, Argent compris",
+			"label": "Jetons Ressource",
+			"help": "1 point par jeton, Argent compris",
 			"section": "Jetons conservés",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 120
 		},
 		{
 			"id": "offrandes",
-			"libelle": "Jetons Offrande",
-			"aide": "1 point par jeton, quel que soit son type",
+			"label": "Jetons Offrande",
+			"help": "1 point par jeton, quel que soit son type",
 			"section": "Jetons conservés",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-offrandes",
-			"libelle": "Bonus des jetons Offrande",
-			"aide": "Points de Prestige (1 ou 2) imprimés sur certains jetons, en plus du point par jeton",
+			"label": "Bonus des jetons Offrande",
+			"help": "Points de Prestige (1 ou 2) imprimés sur certains jetons, en plus du point par jeton",
 			"section": "Jetons conservés",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "pharaon",
-			"libelle": "Jeton Pharaon",
-			"aide": "7 points, et l'avantage en cas d'égalité",
+			"label": "Jeton Pharaon",
+			"help": "7 points, et l'avantage en cas d'égalité",
 			"section": "Titres",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 7,
 			"exclusive": true
 		},
 		{
 			"id": "premier",
-			"libelle": "Jeton Premier Joueur",
-			"aide": "3 points pour qui l'a en fin de partie",
+			"label": "Jeton Premier Joueur",
+			"help": "3 points pour qui l'a en fin de partie",
 			"section": "Titres",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 3,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-nil",
-			"libelle": "Points des pistes du Nil",
-			"valeur": {
-				"somme": [
+			"label": "Points des pistes du Nil",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							3,
 							"nil-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							7,
 							"nil-7"
 						]
@@ -170,9 +170,9 @@
 		},
 		{
 			"id": "interne-jetons",
-			"libelle": "Nombre de jetons conservés",
-			"valeur": {
-				"somme": [
+			"label": "Nombre de jetons conservés",
+			"value": {
+				"sum": [
 					"ressources",
 					"offrandes"
 				]
@@ -180,7 +180,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"dieux",
 			"nobles",
 			"artisans",
@@ -193,12 +193,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Pharaon, Catch Up Games, 2019",
+		"title": "Règle Pharaon, Catch Up Games, 2019",
 		"url": "https://catchupgames.com/media/pharaon/pharaon_regles_fr.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret de l'éditeur, décompte page 7, Nobles pages 10 et 11. Le livret ne chiffre que les objectifs des Dieux : les scores complets sont inventés. Le mode solo contre le Traître n'est pas couvert."
+		"checkedOn": "2026-12-27",
+		"note": "Livret de l'éditeur, décompte page 7, Nobles pages 10 et 11. Le livret ne chiffre que les objectifs des Dieux : les scores complets sont inventés. Le mode solo contre le Traître n'est pas couvert."
 	},
-	"remarques": [
+	"notes": [
 		"Un Dieu dont une seule des deux conditions est remplie ne rapporte rien.",
 		"Égalité : le jeton Pharaon l'emporte, puis le plus grand nombre de jetons Ressource et Offrande, puis la victoire est partagée."
 	]

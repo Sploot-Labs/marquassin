@@ -1,29 +1,29 @@
 {
-	"titre": "Qui tiendra le mur face aux Pictes ?",
-	"champs": {
+	"title": "Qui tiendra le mur face aux Pictes ?",
+	"fields": {
 		"renommee": {
-			"icone": "colonne",
-			"teinte": "jaune"
+			"icon": "column",
+			"tint": "yellow"
 		},
 		"piete": {
-			"icone": "laurier",
-			"teinte": "violet"
+			"icon": "laurel",
+			"tint": "purple"
 		},
 		"bravoure": {
-			"icone": "epee",
-			"teinte": "noir"
+			"icon": "sword",
+			"tint": "black"
 		},
 		"discipline": {
-			"icone": "bouclier",
-			"teinte": "turquoise"
+			"icon": "shield",
+			"tint": "turquoise"
 		},
 		"chemins": {
-			"icone": "cartes",
-			"teinte": "rouge"
+			"icon": "cards",
+			"tint": "red"
 		},
 		"dedain": {
-			"icone": "pouce",
-			"teinte": "gris"
+			"icon": "thumb",
+			"tint": "gray"
 		}
 	}
 }

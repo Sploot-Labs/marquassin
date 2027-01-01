@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "fiche de score du livret, joueurs orange et bleu",
-		"manches": 1,
-		"saisies": {
+		"name": "fiche de score du livret, joueurs orange et bleu",
+		"rounds": 1,
+		"entries": {
 			"Orange": {
 				"0": {
 					"base": 29,
@@ -32,18 +32,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Orange": 191,
 			"Bleu": 180
 		},
-		"gagnants": [
+		"winners": [
 			"Orange"
 		]
 	},
 	{
-		"nom": "égalité départagée aux jetons Sol",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux jetons Sol",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 30,
@@ -79,18 +79,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité jusqu'aux germes",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité jusqu'aux germes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 30,
@@ -126,11 +126,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

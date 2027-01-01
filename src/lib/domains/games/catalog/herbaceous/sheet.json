@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "herbaceous",
 	"version": 1,
-	"nom": "Herbaceous",
-	"motsCles": [
+	"name": "Herbaceous",
+	"keywords": [
 		"ayez la main verte",
 		"herbes",
 		"aromates",
@@ -15,101 +15,101 @@
 		"matagot",
 		"pencil first games"
 	],
-	"symbole": "pot",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "pot",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Points du bocal en verre",
-			"valeur": "interne-bocal",
-			"sens": "plus-haut"
+			"label": "Points du bocal en verre",
+			"value": "interne-bocal",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "grand-pot",
-			"libelle": "Grand pot",
-			"unite": "une herbe",
-			"aide": "Nombre de cartes identiques. De 1 à 7 cartes : 2, 6, 10, 14, 18, 20 ou 22 points",
+			"label": "Grand pot",
+			"unit": "une herbe",
+			"help": "Nombre de cartes identiques. De 1 à 7 cartes : 2, 6, 10, 14, 18, 20 ou 22 points",
 			"section": "Récipients",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "jardiniere",
-			"libelle": "Jardinière en bois",
-			"unite": "une herbe",
-			"aide": "Nombre de cartes différentes. De 2 à 7 cartes : 3, 4, 6, 8, 12 ou 14 points. Une seule carte ne rapporte rien",
+			"label": "Jardinière en bois",
+			"unit": "une herbe",
+			"help": "Nombre de cartes différentes. De 2 à 7 cartes : 3, 4, 6, 8, 12 ou 14 points. Une seule carte ne rapporte rien",
 			"section": "Récipients",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "petits-pots",
-			"libelle": "Petits pots",
-			"unite": "une paire",
-			"aide": "Nombre de paires, toutes différentes. De 1 à 6 paires : 4, 8, 12, 14, 16 ou 18 points",
+			"label": "Petits pots",
+			"unit": "une paire",
+			"help": "Nombre de paires, toutes différentes. De 1 à 6 paires : 4, 8, 12, 14, 16 ou 18 points",
 			"section": "Récipients",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "bocal",
-			"libelle": "Cartes du bocal",
-			"unite": "une carte",
-			"aide": "Toutes les cartes du bocal, spéciales comprises : 2 points par carte",
+			"label": "Cartes du bocal",
+			"unit": "une carte",
+			"help": "Toutes les cartes du bocal, spéciales comprises : 2 points par carte",
 			"section": "Bocal en verre",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "speciales",
-			"libelle": "Bonus des herbes spéciales",
-			"unite": "un point",
-			"aide": "Somme des valeurs 1, 2 et 3 inscrites sur les herbes spéciales du bocal",
+			"label": "Bonus des herbes spéciales",
+			"unit": "un point",
+			"help": "Somme des valeurs 1, 2 et 3 inscrites sur les herbes spéciales du bocal",
 			"section": "Bocal en verre",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "biscuit",
-			"libelle": "Biscuit aux herbes",
-			"aide": "5 points pour la première personne qui a réuni les herbes spéciales 1, 2 et 3 dans son bocal",
+			"label": "Biscuit aux herbes",
+			"help": "5 points pour la première personne qui a réuni les herbes spéciales 1, 2 et 3 dans son bocal",
 			"section": "Bocal en verre",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		},
 		{
 			"id": "jardin",
-			"libelle": "Herbes restantes",
-			"unite": "une herbe",
-			"aide": "Cartes encore dans votre jardin personnel : 1 point chacune",
+			"label": "Herbes restantes",
+			"unit": "une herbe",
+			"help": "Cartes encore dans votre jardin personnel : 1 point chacune",
 			"section": "Jardin personnel",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-grand-pot",
-			"libelle": "Points du grand pot",
-			"valeur": {
+			"label": "Points du grand pot",
+			"value": {
 				"table": {
-					"valeur": "grand-pot",
+					"value": "grand-pot",
 					"points": [
 						0,
 						2,
@@ -125,10 +125,10 @@
 		},
 		{
 			"id": "points-jardiniere",
-			"libelle": "Points de la jardinière",
-			"valeur": {
+			"label": "Points de la jardinière",
+			"value": {
 				"table": {
-					"valeur": "jardiniere",
+					"value": "jardiniere",
 					"points": [
 						0,
 						0,
@@ -144,10 +144,10 @@
 		},
 		{
 			"id": "points-petits-pots",
-			"libelle": "Points des petits pots",
-			"valeur": {
+			"label": "Points des petits pots",
+			"value": {
 				"table": {
-					"valeur": "petits-pots",
+					"value": "petits-pots",
 					"points": [
 						0,
 						4,
@@ -162,11 +162,11 @@
 		},
 		{
 			"id": "interne-bocal",
-			"libelle": "Points du bocal en verre",
-			"valeur": {
-				"somme": [
+			"label": "Points du bocal en verre",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"bocal"
 						]
@@ -178,7 +178,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-grand-pot",
 			"points-jardiniere",
 			"points-petits-pots",
@@ -187,12 +187,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret Herbaceous, Matagot, français, 8 pages",
+		"title": "Livret Herbaceous, Matagot, français, 8 pages",
 		"url": "https://gusandco.net/wp-content/uploads/2019/07/HERB_rulebook_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et départage page 6, récipients page 5. Les points des récipients sont lus sur l'image des cartes, pages 2 à 4, et concordent avec le livret anglais. Le livret permet une seule carte dans la jardinière, mais la carte ne donne des points qu'à partir de 2 : la feuille compte 0. Le maximum de 40 herbes restantes est choisi large. Livret hébergé par le site Gus&Co."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et départage page 6, récipients page 5. Les points des récipients sont lus sur l'image des cartes, pages 2 à 4, et concordent avec le livret anglais. Le livret permet une seule carte dans la jardinière, mais la carte ne donne des points qu'à partir de 2 : la feuille compte 0. Le maximum de 40 herbes restantes est choisi large. Livret hébergé par le site Gus&Co."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le bocal en verre qui rapporte le plus de points l'emporte, puis la victoire est partagée. Le biscuit, glissé sous le bocal, est compté avec lui.",
 		"Les herbes spéciales ne vont que dans le bocal en verre. Celles qui restent dans votre jardin personnel valent 1 point, comme les autres.",
 		"Un récipient resté vide ne rapporte rien : laissez 0.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "contrat réussi, une seule équipe saisie",
-		"manches": 1,
-		"saisies": {
+		"name": "contrat réussi, une seule équipe saisie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -13,18 +13,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 62
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "contrat réussi, saisi par la défense",
-		"manches": 1,
-		"saisies": {
+		"name": "contrat réussi, saisi par la défense",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 62
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "dedans, 80 contre 82",
-		"manches": 1,
-		"saisies": {
+		"name": "dedans, 80 contre 82",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -58,18 +58,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 162
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "82 suffit",
-		"manches": 1,
-		"saisies": {
+		"name": "82 suffit",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -80,18 +80,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 82,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "la belote sauve le contrat, 75 et 20 contre 87",
-		"manches": 1,
-		"saisies": {
+		"name": "la belote sauve le contrat, 75 et 20 contre 87",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -103,18 +103,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 95,
 			"B": 87
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "la belote de la défense fait chuter, 85 contre 77 et 20",
-		"manches": 1,
-		"saisies": {
+		"name": "la belote de la défense fait chuter, 85 contre 77 et 20",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -127,18 +127,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 182
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "dedans avec la belote, qui reste à son équipe",
-		"manches": 1,
-		"saisies": {
+		"name": "dedans avec la belote, qui reste à son équipe",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -150,18 +150,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 162
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "capot du preneur avec belote",
-		"manches": 1,
-		"saisies": {
+		"name": "capot du preneur avec belote",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -173,18 +173,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 272,
 			"B": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "capot du preneur, belote en défense",
-		"manches": 1,
-		"saisies": {
+		"name": "capot du preneur, belote en défense",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -197,18 +197,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 252,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "capot de la défense",
-		"manches": 1,
-		"saisies": {
+		"name": "capot de la défense",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -221,18 +221,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 252
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "annonces du preneur perdues quand il est dedans",
-		"manches": 1,
-		"saisies": {
+		"name": "annonces du preneur perdues quand il est dedans",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -246,18 +246,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 212
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "annonces perdues par une défense capot",
-		"manches": 1,
-		"saisies": {
+		"name": "annonces perdues par une défense capot",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -270,18 +270,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 252,
 			"B": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "litige à 81, remporté à la donne suivante par la défense",
-		"manches": 2,
-		"saisies": {
+		"name": "litige à 81, remporté à la donne suivante par la défense",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -299,18 +299,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 262
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "litige à 91 avec la belote",
-		"manches": 1,
-		"saisies": {
+		"name": "litige à 91 avec la belote",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -322,18 +322,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 91
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "personne n'est noté preneur, rien ne se compte",
-		"manches": 1,
-		"saisies": {
+		"name": "personne n'est noté preneur, rien ne se compte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"plis": 100
@@ -343,15 +343,15 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": null,
 			"B": null
 		}
 	},
 	{
-		"nom": "zéro point sans être capot",
-		"manches": 1,
-		"saisies": {
+		"name": "zéro point sans être capot",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"preneur": true,
@@ -362,11 +362,11 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 162
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

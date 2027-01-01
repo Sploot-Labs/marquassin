@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16 : majorité de structures à quatre (Jack, Noa, Bernard, Erika). Reste à 0, totaux déduits",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16 : majorité de structures à quatre (Jack, Noa, Bernard, Erika). Reste à 0, totaux déduits",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -40,21 +40,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16,
 			"C": 13,
 			"D": 9
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : trois joueurs, égalité à la deuxième place des structures, cubes et augustales",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois joueurs, égalité à la deuxième place des structures, cubes et augustales",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -83,19 +83,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 56,
 			"B": 54,
 			"C": 48
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, pas de points pour la seconde place, égalité tranchée par les grandes structures",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, pas de points pour la seconde place, égalité tranchée par les grandes structures",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -115,11 +115,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}
