@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 /* Le vrai serveur, réglé comme chez quelqu'un qui l'héberge. */
 const racine = join(import.meta.dirname, '../..');
 const lire = (f: string) => readFileSync(join(racine, f), 'utf8');
-const PORT = '4198';
+const PORT = '4195';
 let serveur: ChildProcess | undefined;
 afterEach(async () => {
 	if (!serveur) return;
