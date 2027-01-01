@@ -4,9 +4,9 @@ Quelqu'un cherche un jeu, ne le trouve pas et remplit la page « Demander un jeu
 
 1. Écrire. Claude cherche le livret sur le web et rend la feuille, ses exemples et son habillage, ou pose une question. Il n'a aucun outil sur la machine et ne rend que du texte.
 2. Contrôler. Du code sans IA et sans secret valide ce texte, rejoue les exemples, range les fichiers et lance les contrôles du dépôt.
-3. Publier. La seule étape qui peut écrire vérifie que le patch ne touche que les fichiers d'un jeu, puis ouvre la PR.
+3. Publier. La seule étape qui peut écrire vérifie que le patch ne touche que le dossier du nouveau jeu, puis ouvre la PR.
 
-La PR est fusionnée sans relecture si trois choses sont vraies : la source est chez un éditeur de `outils/demande/editeurs.json`, le passage cité se retrouve mot pour mot dans le livret téléchargé, et ce passage contient tous les totaux de l'exemple rejoué. Sinon, elle attend une personne. Un barème mal compris peut quand même passer si l'exemple du livret ne l'éprouve pas.
+La PR est fusionnée sans relecture si trois choses sont vraies : la source est chez un éditeur de `scripts/game-request/publishers.json`, le passage cité se retrouve mot pour mot dans le livret téléchargé, et ce passage contient tous les totaux de l'exemple rejoué. Sinon, elle attend une personne. Un barème mal compris peut quand même passer si l'exemple du livret ne l'éprouve pas.
 
 ## Mettre en service
 

@@ -1,0 +1,428 @@
+{
+	"match-final-phase.json": {
+		"totals": {
+			"A": 20,
+			"B": 20,
+			"C": 10
+		},
+		"ranks": {
+			"A": 2,
+			"B": 1,
+			"C": 3
+		},
+		"winners": [
+			"B"
+		],
+		"rounds": {
+			"A": [
+				{
+					"score": 5,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 3,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 2,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 4,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 6,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				}
+			],
+			"B": [
+				{
+					"score": 3,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 5,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 3,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 5,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 4,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				}
+			],
+			"C": [
+				{
+					"score": 0,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 2,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 5,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 0,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				},
+				{
+					"score": 3,
+					"values": {
+						"bonus": null,
+						"seuil": 30
+					},
+					"missing": []
+				}
+			]
+		},
+		"final": {
+			"A": {
+				"score": null,
+				"values": {},
+				"missing": []
+			},
+			"B": {
+				"score": null,
+				"values": {},
+				"missing": []
+			},
+			"C": {
+				"score": null,
+				"values": {},
+				"missing": []
+			}
+		},
+		"tieBreaks": {
+			"A": [
+				2
+			],
+			"B": [
+				1
+			],
+			"C": [
+				3
+			]
+		},
+		"tieBreak": "Ordre du tour",
+		"victories": {
+			"A": null,
+			"B": null,
+			"C": null
+		},
+		"ended": true,
+		"empty": 0,
+		"sentence": "Victoire de Noé avec 20 points, départage : ordre du tour."
+	},
+	"match-finished.json": {
+		"totals": {
+			"A": 47,
+			"B": -3
+		},
+		"ranks": {
+			"A": 1,
+			"B": 2
+		},
+		"winners": [
+			"A"
+		],
+		"rounds": {
+			"A": [
+				{
+					"score": 47,
+					"values": {
+						"tresor": 2,
+						"science": 21
+					},
+					"missing": []
+				}
+			],
+			"B": [
+				{
+					"score": -3,
+					"values": {
+						"tresor": null,
+						"science": null
+					},
+					"missing": [
+						"merveille",
+						"pieces",
+						"bleues",
+						"jaunes",
+						"violettes",
+						"compas",
+						"roues",
+						"tablettes"
+					]
+				}
+			]
+		},
+		"final": {
+			"A": null,
+			"B": null
+		},
+		"tieBreaks": {
+			"A": [
+				8
+			],
+			"B": [
+				null
+			]
+		},
+		"tieBreak": null,
+		"victories": {
+			"A": null,
+			"B": null
+		},
+		"ended": false,
+		"empty": 8,
+		"sentence": "Victoire de Alix avec 47 points."
+	},
+	"match-in-progress.json": {
+		"totals": {
+			"a": 40,
+			"b": 14
+		},
+		"ranks": {
+			"a": 1,
+			"b": 2
+		},
+		"winners": [
+			"a"
+		],
+		"rounds": {
+			"a": [
+				{
+					"score": 40,
+					"values": {
+						"points-zone": 8
+					},
+					"missing": []
+				},
+				{
+					"score": null,
+					"values": {
+						"points-zone": null
+					},
+					"missing": [
+						"cartes",
+						"spirales",
+						"croix",
+						"zone"
+					]
+				}
+			],
+			"b": [
+				{
+					"score": 14,
+					"values": {
+						"points-zone": null
+					},
+					"missing": [
+						"croix",
+						"zone"
+					]
+				},
+				{
+					"score": null,
+					"values": {
+						"points-zone": null
+					},
+					"missing": [
+						"cartes",
+						"spirales",
+						"croix",
+						"zone"
+					]
+				}
+			]
+		},
+		"final": {
+			"a": null,
+			"b": null
+		},
+		"tieBreaks": {
+			"a": [],
+			"b": []
+		},
+		"tieBreak": null,
+		"victories": {
+			"a": null,
+			"b": null
+		},
+		"ended": false,
+		"empty": 10,
+		"sentence": "Victoire de Alix avec 40 points."
+	},
+	"match-misleading-ids.json": {
+		"totals": {
+			"a": 6,
+			"b": null
+		},
+		"ranks": {
+			"a": 1,
+			"b": 2
+		},
+		"winners": [
+			"a"
+		],
+		"rounds": {
+			"a": [
+				{
+					"score": 6,
+					"values": {},
+					"missing": []
+				}
+			],
+			"b": [
+				{
+					"score": null,
+					"values": {},
+					"missing": [
+						"manches",
+						"partage",
+						"somme"
+					]
+				}
+			]
+		},
+		"final": {
+			"a": null,
+			"b": null
+		},
+		"tieBreaks": {
+			"a": [],
+			"b": []
+		},
+		"tieBreak": null,
+		"victories": {
+			"a": null,
+			"b": null
+		},
+		"ended": false,
+		"empty": 3,
+		"sentence": "Victoire de Alix avec 6 points."
+	},
+	"match-teams.json": {
+		"totals": {
+			"e1": 12,
+			"e2": -3,
+			"e3": 50
+		},
+		"ranks": {
+			"e1": 1,
+			"e2": 2,
+			"e3": 0
+		},
+		"winners": [
+			"e1"
+		],
+		"rounds": {
+			"e1": [
+				{
+					"score": 12,
+					"values": {},
+					"missing": []
+				}
+			],
+			"e2": [
+				{
+					"score": -3,
+					"values": {},
+					"missing": []
+				}
+			],
+			"e3": [
+				{
+					"score": 50,
+					"values": {},
+					"missing": []
+				}
+			]
+		},
+		"final": {
+			"e1": null,
+			"e2": null,
+			"e3": null
+		},
+		"tieBreaks": {
+			"e1": [],
+			"e2": [],
+			"e3": []
+		},
+		"tieBreak": null,
+		"victories": {
+			"e1": null,
+			"e2": null,
+			"e3": null
+		},
+		"ended": false,
+		"empty": 0,
+		"sentence": "Victoire de Les verts avec 12 points."
+	}
+}

@@ -8,19 +8,21 @@ On accueille avant de corriger. Aucune question n'est bête, aucune PR n'est tro
 
 ## Ajouter un jeu
 
-C'est la contribution la plus utile, et elle ne demande pas d'écrire du code. Un jeu est un fichier JSON.
+C'est la contribution la plus utile, et elle ne demande pas d'écrire du code. Un jeu est un dossier de fichiers JSON.
 
-1. Copie dans `src/lib/jeux` le fichier d'un jeu qui se compte à peu près pareil, et donne-lui l'identifiant du tien.
-2. Décris les cases, les calculs et la source du décompte : le livret officiel, avec son adresse. Note dans `remarque` ce que tu n'as pas pu vérifier.
-3. Ajoute dans `tests/unitaires/exemples`, sous le même nom, une partie dont le résultat est connu, si possible l'exemple du livret.
-4. Habille le jeu dans `src/lib/presentations.json` et `src/lib/univers.json` : une phrase, un pictogramme et une couleur par ligne, un emblème dessiné par toi.
-5. Lance `npm run jeux`, puis `node outils/verifier-jeu.ts <id>` et `npm test`.
+1. Dans `src/lib/domains/games/catalog`, copie le dossier d'un jeu qui se compte à peu près pareil. Donne au dossier et à `id` l'identifiant du tien, remets `version` à 1, et retire `video` de `look.json` et `photo.json` s'ils y sont.
+2. Dans `sheet.json`, décris les cases, les calculs et la source du décompte : le livret officiel, avec son adresse. Note dans `remarque` ce que tu n'as pas pu vérifier.
+3. Dans `examples.json`, mets une partie dont le résultat est connu, si possible l'exemple du livret.
+4. Habille le jeu : dans `look.json`, une phrase, un pictogramme et une couleur par ligne ; dans `emblem.json`, un emblème dessiné par toi ; dans `box.json`, les dimensions de la boîte et leur source.
+5. Lance `node scripts/check-game.ts <id>`, puis `npm test`.
+
+Si tu corriges un jeu déjà fourni, `npm test` signale que son résultat a changé. Quand c'est voulu, lance `npm run reference`, puis vérifie que seules les lignes de ce jeu ont changé dans `tests/fixtures/score-reference.json`.
 
 Le format est décrit dans le [README](./README.md). Explique le décompte avec tes mots : pas de texte recopié du livret, pas de logo ni d'illustration de l'éditeur.
 
 ## Ajouter une fiche photo
 
-Un jeu déjà fourni peut se compter avec une photo si on décrit son matériel dans `src/lib/photos`. Pars de `pixies.json`, puis mesure ta fiche avec `outils/essai-photo.ts` sur au moins dix photos de vraies parties. L'essai demande ta propre clé Anthropic et coûte un peu d'argent. Donne le résultat dans la PR, sans y joindre les photos : le dépôt n'accepte aucune image d'éditeur.
+Un jeu déjà fourni peut se compter avec une photo si on décrit son matériel dans `photo.json`. Pars de celui de Pixies, puis mesure ta fiche avec `scripts/photo-trial.ts` sur au moins dix photos de vraies parties. L'essai demande ta propre clé Anthropic et coûte un peu d'argent. Donne le résultat dans la PR, sans y joindre les photos : le dépôt n'accepte aucune image d'éditeur.
 
 ## Le flow
 

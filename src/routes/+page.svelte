@@ -1,169 +1,174 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { ambianceDe, catalogue, chercher, entree, type EntreeCatalogue } from '#lib/jeux/index.ts';
-	import { app, ecouterDocuments, local } from '#lib/etat/app.svelte.ts';
-	import { rejouerPartie } from '#lib/etat/outils.ts';
-	import { nomManche } from '#lib/moteur/partie.ts';
-	import { enumerer } from '#lib/moteur/textes.ts';
-	import type { Partie } from '#lib/moteur/types.ts';
-	import Couverture from '#lib/composants/Couverture.svelte';
-	import Embleme from '#lib/composants/Embleme.svelte';
-	import Icone from '#lib/composants/Icone.svelte';
-	import Installer from '#lib/composants/Installer.svelte';
-	import LigneJeu from '#lib/composants/LigneJeu.svelte';
-	import Marcassin from '#lib/composants/Marcassin.svelte';
+	import { catalogEntry, type CatalogEntry } from '#lib/domains/games/model/catalog-entry.ts';
+	import { roundName } from '#lib/domains/games/model/fields.ts';
+	import { search } from '#lib/domains/games/model/search.ts';
+	import { themeOf } from '#lib/domains/games/services/catalog.ts';
+	import type { Match } from '#lib/domains/match/model/match.ts';
+	import { replay } from '#lib/domains/match/services/start.ts';
+	import { catalogue } from '#lib/generated/catalogue.ts';
+	import { joinNames } from '#lib/shared/model/text.ts';
+	import { app } from '#lib/shared/state/app.svelte.ts';
+	import { onDocumentChange } from '#lib/shared/storage/changes.ts';
+	import { localSetting } from '#lib/shared/storage/local.ts';
+	import Cover from '#lib/domains/games/components/Cover.svelte';
+	import Emblem from '#lib/domains/games/components/Emblem.svelte';
+	import Icon from '#lib/shared/components/Icon.svelte';
+	import Install from '#lib/shared/components/Install.svelte';
+	import GameRow from '#lib/domains/games/components/GameRow.svelte';
+	import Boar from '#lib/shared/components/Boar.svelte';
 
-	let parties = $state.raw<Partie[]>([]);
-	let perso = $state.raw<EntreeCatalogue[]>([]);
-	let recherche = $state('');
-	let nombre = $state(0);
-	let tri = $state<'tous' | 'favoris' | 'recents'>('tous');
+	let matches = $state.raw<Match[]>([]);
+	let custom = $state.raw<CatalogEntry[]>([]);
+	let query = $state('');
+	let shownCount = $state(0);
+	let sort = $state<'tous' | 'favoris' | 'recents'>('tous');
 
-	const enCours = $derived(parties.filter((p) => p.statut === 'en-cours'));
-	const derniere = $derived(parties.find((p) => p.statut === 'terminee'));
-	const recents = $derived([...new Set(parties.map((p) => p.feuille.id))].slice(0, 8));
-	/** Les jeux récents, puis les favoris. Lus une fois : une étoile touchée ne fait pas bouger la page. */
-	let vos = $state.raw<EntreeCatalogue[]>([]);
+	const ongoing = $derived(matches.filter((p) => p.statut === 'en-cours'));
+	const last = $derived(matches.find((p) => p.statut === 'terminee'));
+	const recent = $derived([...new Set(matches.map((p) => p.feuille.id))].slice(0, 8));
+	/** Recent games, then favourites. Read once: touching a star does not move the page. */
+	let yours = $state.raw<CatalogEntry[]>([]);
 
-	const jeux = $derived.by(() => {
-		const connus = new Set(catalogue.map((j) => j.id));
-		const liste = chercher([...catalogue, ...perso.filter((p) => !connus.has(p.id))], recherche).filter((j) => {
+	const games = $derived.by(() => {
+		const known = new Set(catalogue.map((j) => j.id));
+		const list = search([...catalogue, ...custom.filter((p) => !known.has(p.id))], query).filter((j) => {
 			return (
-				(!nombre || (j.joueurs.min <= nombre && nombre <= j.joueurs.max)) &&
-				(tri !== 'favoris' || app.favoris.includes(j.id)) &&
-				(tri !== 'recents' || recents.includes(j.id))
+				(!shownCount || (j.joueurs.min <= shownCount && shownCount <= j.joueurs.max)) &&
+				(sort !== 'favoris' || app.favorites.includes(j.id)) &&
+				(sort !== 'recents' || recent.includes(j.id))
 			);
 		});
-		return tri === 'recents' && !recherche.trim()
-			? liste.sort((a, b) => recents.indexOf(a.id) - recents.indexOf(b.id))
-			: liste;
+		return sort === 'recents' && !query.trim()
+			? list.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id))
+			: list;
 	});
 
-	async function charger() {
-		const depot = await app.depot();
-		const [p, f] = await Promise.all([depot.lister('partie'), depot.lister('feuille')]);
-		parties = p;
-		perso = f.map((x) => entree(x.feuille));
-		const tous = [...catalogue, ...perso];
-		const liste = [...new Set([...recents, ...app.favoris])].flatMap((id) => tous.find((j) => j.id === id) ?? []).slice(0, 4);
-		/* Inutile s'ils sont déjà tous proposés juste au-dessus. */
-		vos = liste.every((j) => j.id === enCours[0]?.feuille.id || j.id === derniere?.feuille.id) ? [] : liste;
-		const places = [enCours.length && 'reprise', derniere && 'rejouer', vos.length && `jeux${vos.length > 2 ? 2 : 1}`].filter(Boolean).join(' ');
-		local('accueil', places);
-		document.documentElement.dataset.accueil = places;
+	async function load() {
+		const store = await app.store();
+		const [p, f] = await Promise.all([store.list('partie'), store.list('feuille')]);
+		matches = p;
+		custom = f.map((x) => catalogEntry(x.feuille));
+		const all = [...catalogue, ...custom];
+		const list = [...new Set([...recent, ...app.favorites])].flatMap((id) => all.find((j) => j.id === id) ?? []).slice(0, 4);
+		/* Useless if they are all already offered just above. */
+		yours = list.every((j) => j.id === ongoing[0]?.feuille.id || j.id === last?.feuille.id) ? [] : list;
+		const skeleton = [ongoing.length && 'reprise', last && 'rejouer', yours.length && `jeux${yours.length > 2 ? 2 : 1}`].filter(Boolean).join(' ');
+		localSetting('accueil', skeleton);
+		document.documentElement.dataset.home = skeleton;
 	}
 	onMount(() => {
-		charger().catch(console.error);
-		return ecouterDocuments(() => void charger());
+		load().catch(console.error);
+		return onDocumentChange(() => void load());
 	});
 
-	const noms = (p: Partie) => enumerer(p.participants.filter((x) => !x.retire).map((x) => x.nom));
+	const names = (p: Match) => joinNames(p.participants.filter((x) => !x.retire).map((x) => x.nom));
 </script>
 
 <svelte:head><title>Jouer, Marquassin</title></svelte:head>
 
-<div class="pile ecran">
+<div class="stack screen">
 	<h1>À quoi jouez-vous ?</h1>
 
-	<div class="suite">
-	<div class="reprendre">
-		{#if enCours[0]}
-			{const p = $derived(enCours[0])}
-			<a class="ardoise" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id} href={resolve(`/partie?id=${p.id}`)}>
-				<span class="boite"><Couverture jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
-				<span class="texte">
+	<div class="next-part">
+	<div class="resume">
+		{#if ongoing[0]}
+			{const p = $derived(ongoing[0])}
+			<a class="slate" data-mood={themeOf(p.feuille)} data-game={p.feuille.id} href={resolve(`/partie?id=${p.id}`)}>
+				<span class="box"><Cover game={p.feuille.id} symbol={p.feuille.symbole} /></span>
+				<span class="text">
 					<strong>Reprendre {p.feuille.nom}</strong>
-					<span class="deux-lignes">{noms(p)}</span>
-					<span class="une-ligne craie-2">
-						{#if enCours.length > 1}
-							{nomManche(p.feuille, p.position.manche)}, et {enCours.length - 1} autre{enCours.length > 2 ? 's' : ''} en cours
+					<span class="two-lines">{names(p)}</span>
+					<span class="one-line chalk-2">
+						{#if ongoing.length > 1}
+							{roundName(p.feuille, p.position.manche)}, et {ongoing.length - 1} autre{ongoing.length > 2 ? 's' : ''} en cours
 						{:else}
-							{p.feuille.manches === 1 ? 'Partie en cours' : nomManche(p.feuille, p.position.manche)}
+							{p.feuille.manches === 1 ? 'Partie en cours' : roundName(p.feuille, p.position.manche)}
 						{/if}
 					</span>
 				</span>
 			</a>
 		{/if}
 	</div>
-	<div class="rejouer">
-		{#if derniere}
-			{const p = $derived(derniere)}
-			<button class="btn" type="button" onclick={() => rejouerPartie(p)}>
-				<span class="vignette" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id}><Embleme jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
-				<span class="texte"><strong class="une-ligne">Rejouer à {p.feuille.nom}</strong> <span class="une-ligne discret">avec {noms(p)}</span></span>
-				<Icone nom="rejouer" />
+	<div class="replay">
+		{#if last}
+			{const p = $derived(last)}
+			<button class="btn" type="button" onclick={() => replay(p)}>
+				<span class="thumbnail" data-mood={themeOf(p.feuille)} data-game={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
+				<span class="text"><strong class="one-line">Rejouer à {p.feuille.nom}</strong> <span class="one-line quiet">avec {names(p)}</span></span>
+				<Icon name="rejouer" />
 			</button>
 		{/if}
 	</div>
 
 	</div>
 
-	<div class="pile chercher">
-	<form class="filtres" role="search" onsubmit={(e) => e.preventDefault()}>
-		<div class="champ dedans">
+	<div class="stack search">
+	<form class="filters" role="search" onsubmit={(e) => e.preventDefault()}>
+		<div class="field inside">
 			<label for="recherche">Chercher un jeu</label>
-			<input id="recherche" type="search" autocomplete="off" bind:value={recherche} />
+			<input id="recherche" type="search" autocomplete="off" bind:value={query} />
 		</div>
-		<div class="champ dedans">
+		<div class="field inside">
 			<label for="nombre">Joueurs</label>
-			<select id="nombre" bind:value={nombre}>
+			<select id="nombre" bind:value={shownCount}>
 				<option value={0}>Tous</option>
 				{#each { length: 12 }, i}<option value={i + 1}>{i + 1}</option>{/each}
 			</select>
 		</div>
 	</form>
-	<div class="raccourcis">
-		<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}><Icone nom="crayon" />Feuille libre</a>
-		<a class="btn" href={resolve('/tirage')}><Icone nom="de" />Tirer au sort</a>
+	<div class="shortcuts">
+		<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}><Icon name="crayon" />Feuille libre</a>
+		<a class="btn" href={resolve('/tirage')}><Icon name="de" />Tirer au sort</a>
 	</div>
 	</div>
 
-	{#if !recherche.trim() && !nombre}
-		<div class="place-jeux">
-			{#if vos.length}
-				<section class="pile serre vos-jeux" aria-labelledby="vos">
+	{#if !query.trim() && !shownCount}
+		<div class="games-slot">
+			{#if yours.length}
+				<section class="stack tight your-games" aria-labelledby="vos">
 					<h2 id="vos">Vos jeux</h2>
 					<ul>
-						{#each vos as jeu (jeu.id)}
-							<li><a class="papier" href={resolve(`/nouvelle?jeu=${jeu.id}`)}><span class="vignette" data-ambiance={jeu.ambiance ?? 'table'} data-jeu={jeu.id}><Embleme jeu={jeu.id} symbole={jeu.symbole} /></span><span class="deux-lignes">{jeu.nom}</span></a></li>
+						{#each yours as game (game.id)}
+							<li><a class="paper" href={resolve(`/nouvelle?jeu=${game.id}`)}><span class="thumbnail" data-mood={game.ambiance ?? 'table'} data-game={game.id}><Emblem game={game.id} symbol={game.symbole} /></span><span class="two-lines">{game.nom}</span></a></li>
 						{/each}
 					</ul>
 				</section>
 			{/if}
 		</div>
-		<Installer />
+		<Install />
 	{/if}
 
-	<section class="pile" aria-labelledby="jeux">
-		<div class="rang titre-jeux">
+	<section class="stack" aria-labelledby="jeux">
+		<div class="line games-title">
 			<h2 id="jeux">Bibliothèque</h2>
 			<fieldset class="segments">
 				<legend class="sr">Jeux affichés</legend>
 				{#each [['tous', 'Tous'], ['favoris', 'Favoris'], ['recents', 'Récents']] as const as [v, l] (v)}
-					<label class="bascule">
-						<input type="radio" name="tri" value={v} bind:group={tri} /><span>{l}</span>
+					<label class="toggle">
+						<input type="radio" name="tri" value={v} bind:group={sort} /><span>{l}</span>
 					</label>
 				{/each}
 			</fieldset>
 		</div>
-		<p class="sr" role="status">{jeux.length} {jeux.length > 1 ? 'jeux affichés' : 'jeu affiché'}</p>
-		{#if jeux.length}
-			<ul class="jeux">
-				{#each jeux as jeu (jeu.id)}<LigneJeu {jeu} />{/each}
+		<p class="sr" role="status">{games.length} {games.length > 1 ? 'jeux affichés' : 'jeu affiché'}</p>
+		{#if games.length}
+			<ul class="games">
+				{#each games as game (game.id)}<GameRow {game} />{/each}
 			</ul>
 		{:else}
-			<div class="papier pile serre">
-				{#if tri === 'favoris' && !app.favoris.length}
+			<div class="paper stack tight">
+				{#if sort === 'favoris' && !app.favorites.length}
 					<p>Aucun favori. Touchez l'étoile d'un jeu pour le retrouver ici.</p>
-				{:else if tri === 'recents' && !recents.length}
+				{:else if sort === 'recents' && !recent.length}
 					<p>Aucune partie jouée. Choisissez un jeu dans « Tous » pour commencer.</p>
 				{:else}
-					<Marcassin pose="cherche" />
+					<Boar pose="cherche" />
 					<p>Aucun jeu ne correspond. Comptez avec la feuille libre, ou demandez-nous ce jeu.</p>
-					<div class="rang">
-						<a class="btn principal" href={resolve('/nouvelle?jeu=feuille-libre')}>Ouvrir la feuille libre</a>
-						<a class="btn" href={resolve(`/demander?jeu=${encodeURIComponent(recherche.trim().slice(0, 80))}`)}>Demander ce jeu</a>
+					<div class="line">
+						<a class="btn primary" href={resolve('/nouvelle?jeu=feuille-libre')}>Ouvrir la feuille libre</a>
+						<a class="btn" href={resolve(`/demander?jeu=${encodeURIComponent(query.trim().slice(0, 80))}`)}>Demander ce jeu</a>
 						<a class="btn" href={resolve('/feuilles')}>Créer une feuille</a>
 					</div>
 				{/if}
@@ -173,17 +178,17 @@
 </div>
 
 <style>
-	.suite {
+	.next-part {
 		display: grid;
 		gap: 0.75rem;
 	}
-	.suite:not(:has(.ardoise, .btn)) {
+	.next-part:not(:has(.slate, .btn)) {
 		display: none;
 	}
-	:global(:is([data-accueil~='reprise'], [data-accueil~='rejouer'])) .suite {
+	:global(:is([data-home~='reprise'], [data-home~='rejouer'])) .next-part {
 		display: grid;
 	}
-	.ardoise {
+	.slate {
 		display: grid;
 		grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr);
 		align-items: center;
@@ -192,94 +197,94 @@
 		padding: 0.75rem;
 		text-decoration: none;
 	}
-	.ardoise:hover strong {
+	.slate:hover strong {
 		text-decoration: underline;
 	}
-	.ardoise strong {
+	.slate strong {
 		font-size: 1.2rem;
 		font-weight: 780;
 		letter-spacing: -0.01em;
 		line-height: 1.15;
 	}
-	.texte {
+	.text {
 		display: grid;
 		gap: 0.15rem;
 		min-width: 0;
 		line-height: 1.3;
 	}
-	.craie-2 {
-		color: var(--craie-2);
+	.chalk-2 {
+		color: var(--chalk-2);
 	}
-	.une-ligne {
+	.one-line {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	.deux-lignes {
+	.two-lines {
 		overflow: hidden;
 		display: -webkit-box;
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 	}
-	.rejouer .btn {
+	.replay .btn {
 		width: 100%;
 		height: 100%;
 		min-height: 5rem;
 		gap: 0.75rem;
 		padding: 0.75rem 1.25rem 0.75rem 0.75rem;
-		background: var(--papier);
+		background: var(--paper);
 		border-radius: var(--r3);
 		text-align: left;
 		font-weight: 400;
 	}
-	.rejouer strong {
+	.replay strong {
 		font-weight: 700;
 	}
-	.rejouer .texte {
+	.replay .text {
 		flex: 1;
 	}
-	/* Hauteurs réservées avant la lecture de la base : l'accueil ne saute pas. */
-	:global([data-accueil~='reprise']) .reprendre {
+	/* Heights reserved before the database is read: the home page does not jump. */
+	:global([data-home~='reprise']) .resume {
 		min-height: 8.5rem;
 	}
-	:global([data-accueil~='rejouer']) .rejouer {
+	:global([data-home~='rejouer']) .replay {
 		min-height: 5rem;
 	}
-	.reprendre:empty,
-	.rejouer:empty {
+	.resume:empty,
+	.replay:empty {
 		display: none;
 	}
-	:global([data-accueil~='reprise']) .reprendre:empty,
-	:global([data-accueil~='rejouer']) .rejouer:empty {
+	:global([data-home~='reprise']) .resume:empty,
+	:global([data-home~='rejouer']) .replay:empty {
 		display: block;
 	}
-	.filtres {
+	.filters {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto);
 		gap: 0.75rem;
 	}
-	.chercher {
+	.search {
 		gap: 0.75rem;
 	}
-	.raccourcis {
+	.shortcuts {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
 		gap: 0.75rem;
 		max-width: 34rem;
 	}
-	.raccourcis .btn {
+	.shortcuts .btn {
 		padding-inline: 0.5rem;
 	}
-	.titre-jeux {
+	.games-title {
 		justify-content: space-between;
 	}
-	.vos-jeux ul {
+	.your-games ul {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.5rem;
 	}
-	.vos-jeux a {
+	.your-games a {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: center;
@@ -291,50 +296,50 @@
 		line-height: 1.15;
 		text-decoration: none;
 	}
-	.vos-jeux a:hover {
+	.your-games a:hover {
 		text-decoration: underline;
 	}
-	.vos-jeux .vignette {
+	.your-games .thumbnail {
 		width: 3rem;
 		height: 3rem;
 		border-radius: 0.7rem;
 	}
-	/* Hauteur gardée, comme pour la reprise. Titre, puis une ou deux rangées. */
-	:global([data-accueil~='jeux1']) .place-jeux {
+	/* Height kept, as for the match to resume. Title, then one or two rows. */
+	:global([data-home~='jeux1']) .games-slot {
 		min-height: 5.75rem;
 	}
-	:global([data-accueil~='jeux2']) .place-jeux {
+	:global([data-home~='jeux2']) .games-slot {
 		min-height: 10rem;
 	}
-	:global(html:not([data-accueil*='jeux'])) .place-jeux:empty {
+	:global(html:not([data-home*='jeux'])) .games-slot:empty {
 		display: none;
 	}
-	.jeux {
+	.games {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
 		gap: 1.25rem 0.875rem;
 	}
 	@media (min-width: 48rem) {
-		.suite {
+		.next-part {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.ardoise {
+		.slate {
 			grid-template-columns: 10rem minmax(0, 1fr);
 		}
-		.rejouer .vignette {
+		.replay .thumbnail {
 			width: 5rem;
 			height: 5rem;
 		}
-		.filtres {
+		.filters {
 			grid-template-columns: minmax(0, 25.25rem) 8rem;
 		}
-		.vos-jeux ul {
+		.your-games ul {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:global([data-accueil*='jeux']) .place-jeux {
+		:global([data-home*='jeux']) .games-slot {
 			min-height: 5.75rem;
 		}
-		.jeux {
+		.games {
 			grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
 			gap: 1.75rem 1.25rem;
 		}

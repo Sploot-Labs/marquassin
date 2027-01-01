@@ -1,0 +1,69 @@
+{
+	"titre": "Qui fait tourner l'usine ?",
+	"champs": {
+		"piste": {
+			"icone": "laurier",
+			"teinte": "jaune"
+		},
+		"objectif": {
+			"icone": "drapeaufin",
+			"teinte": "rouge"
+		},
+		"rotations": {
+			"icone": "retour",
+			"teinte": "orange"
+		},
+		"jetons": {
+			"icone": "bulle",
+			"teinte": "turquoise"
+		},
+		"citadines": {
+			"icone": "roue",
+			"teinte": "vert"
+		},
+		"suv": {
+			"icone": "roue",
+			"teinte": "bleu"
+		},
+		"pickups": {
+			"icone": "roue",
+			"teinte": "gris"
+		},
+		"sportives": {
+			"icone": "roue",
+			"teinte": "rouge"
+		},
+		"concepts": {
+			"icone": "roue",
+			"teinte": "noir"
+		},
+		"designs": {
+			"icone": "hexagone",
+			"teinte": "rose"
+		},
+		"nb-designs": {
+			"icone": "hexagone",
+			"teinte": "gris"
+		},
+		"formation-conception": {
+			"icone": "losange",
+			"teinte": "bleu"
+		},
+		"formation-logistique": {
+			"icone": "cube",
+			"teinte": "brun"
+		},
+		"formation-assemblage": {
+			"icone": "usine",
+			"teinte": "orange"
+		},
+		"formation-recherche": {
+			"icone": "eclair",
+			"teinte": "vert"
+		},
+		"formation-administration": {
+			"icone": "parchemin",
+			"teinte": "gris"
+		}
+	}
+}

@@ -1,0 +1,61 @@
+{
+	"titre": "Quelle nation peuplera la galaxie ?",
+	"champs": {
+		"proche": {
+			"icone": "soleil",
+			"teinte": "jaune"
+		},
+		"intermediaire": {
+			"icone": "etoile",
+			"teinte": "orange"
+		},
+		"lointaine": {
+			"icone": "spirale",
+			"teinte": "violet"
+		},
+		"cinq-types": {
+			"icone": "planete",
+			"teinte": "vert"
+		},
+		"meme-type": {
+			"icone": "rond",
+			"teinte": "rouge"
+		},
+		"terraformees": {
+			"icone": "arbre",
+			"teinte": "vert"
+		},
+		"objectif": {
+			"icone": "carte",
+			"teinte": "rouge"
+		},
+		"piste-coloniale": {
+			"icone": "drapeau",
+			"teinte": "violet"
+		},
+		"piste-technologique": {
+			"icone": "eclair",
+			"teinte": "turquoise"
+		},
+		"medailles": {
+			"icone": "medaille",
+			"teinte": "jaune"
+		},
+		"technologies": {
+			"icone": "adn",
+			"teinte": "bleu"
+		},
+		"mines": {
+			"icone": "pepite",
+			"teinte": "gris"
+		},
+		"antimatiere": {
+			"icone": "cube",
+			"teinte": "noir"
+		},
+		"numero": {
+			"icone": "as",
+			"teinte": "brun"
+		}
+	}
+}

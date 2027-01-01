@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Icone from '#lib/composants/Icone.svelte';
+	import Icon from '#lib/shared/components/Icon.svelte';
 
-	const parties = [
+	const matches = [
 		['Pour jouer', [
 			['/feuilles', 'Mes feuilles', 'Créer le décompte d\'un jeu qui manque', 'crayon'],
 			['/demander', 'Demander un jeu', 'Pour qu\'il rejoigne la bibliothèque', 'enveloppe'],
@@ -18,14 +18,14 @@
 </script>
 
 <svelte:head><title>Plus, Marquassin</title></svelte:head>
-<div class="pile ecran">
+<div class="stack screen">
 	<h1>Plus</h1>
-	{#each parties as [titre, liens] (titre)}
-		<section class="pile serre">
-			<h2>{titre}</h2>
-			<ul class="papier">
-				{#each liens as [route, nom, quoi, icone] (route)}
-					<li><a href={resolve(route)}><span class="rond"><Icone nom={icone} /></span><span><strong>{nom}</strong> <span class="discret">{quoi}</span></span><span class="fleche"><Icone nom="retour" taille={1.1} /></span></a></li>
+	{#each matches as [title, links] (title)}
+		<section class="stack tight">
+			<h2>{title}</h2>
+			<ul class="paper">
+				{#each links as [route, name, what, icon] (route)}
+					<li><a href={resolve(route)}><span class="circle"><Icon name={icon} /></span><span><strong>{name}</strong> <span class="quiet">{what}</span></span><span class="arrow"><Icon name="retour" size={1.1} /></span></a></li>
 				{/each}
 			</ul>
 		</section>
@@ -40,7 +40,7 @@
 		padding: 0.25rem 1rem;
 	}
 	li + li {
-		border-top: 1px solid var(--trait-doux);
+		border-top: 1px solid var(--stroke-soft);
 	}
 	a {
 		display: grid;
@@ -56,22 +56,22 @@
 		text-decoration: underline;
 	}
 	strong,
-	.discret {
+	.quiet {
 		display: block;
 	}
-	.discret {
+	.quiet {
 		font-size: 0.9rem;
 	}
-	.rond {
+	.circle {
 		display: grid;
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
 		border-radius: var(--r1);
-		background: var(--tapis-creux);
+		background: var(--mat-inset);
 	}
-	.fleche {
+	.arrow {
 		rotate: 180deg;
-		color: var(--encre-2);
+		color: var(--ink-2);
 	}
 </style>

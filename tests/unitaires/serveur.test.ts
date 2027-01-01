@@ -3,22 +3,24 @@ import { mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { creerApi } from '../../serveur/api.ts';
-import { copierBase, ouvrirBase } from '../../serveur/base.ts';
-import { chargerJeux, EchecLecture, type Lecteur } from '../../serveur/photo.ts';
-import { saisir, terminer, changerPartage } from '../../src/lib/moteur/partie.ts';
-import type { Joueur, Partage, Partie } from '../../src/lib/moteur/types.ts';
+import { createApi } from '../../server/api.ts';
+import { backupDatabase, openDatabase } from '../../server/shared/database.ts';
+import { loadPhotoGames, ReadingFailure, type PhotoReader } from '../../server/domains/photo/reader.ts';
+import type { Match } from '../../src/lib/domains/match/model/match.ts';
+import { changeShare, enterValue, finishMatch } from '../../src/lib/domains/match/model/play.ts';
+import type { Player } from '../../src/lib/domains/players/model/player.ts';
+import type { Share } from '../../src/lib/shared/model/document.ts';
 import { avec, partie } from './aides.ts';
 
 const ORIGINE = 'https://scores.test';
 const id = (n: number) => n.toString(16).padStart(32, '0');
-let base: ReturnType<typeof ouvrirBase>;
-let api: ReturnType<typeof creerApi>;
+let base: ReturnType<typeof openDatabase>;
+let api: ReturnType<typeof createApi>;
 let maintenant: number;
 beforeEach(() => {
-	base = ouvrirBase(':memory:');
+	base = openDatabase(':memory:');
 	maintenant = Date.now();
-	api = creerApi(base, { origine: ORIGINE }, () => maintenant);
+	api = createApi(base, { origin: ORIGINE }, () => maintenant);
 	for (const [n, nom] of ['', 'Ana', 'Bob', 'Eve'].entries())
 		if (n) {
 			base.prepare('INSERT INTO comptes VALUES (?, ?, 1)').run(id(n), nom);
@@ -30,15 +32,15 @@ beforeEach(() => {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Libre = any;
 async function appel(n: number, methode: string, chemin: string, corps?: unknown, origine = ORIGINE) {
-	const r = await api({ methode, chemin, corps, session: n ? `s${n}` : undefined, origine, ip: '1' });
-	return { statut: r.statut, corps: r.corps as Libre };
+	const r = await api({ method: methode, path: chemin, body: corps, session: n ? `s${n}` : undefined, origin: origine, ip: '1' });
+	return { statut: r.status, corps: r.body as Libre };
 }
 const synchro = async (n: number, documents: unknown[] = [], depuis = {}, retraits: unknown[] = []) =>
 	(await appel(n, 'POST', '/synchro', { documents, depuis, retraits })).corps;
-const compte = (n: number): Partage => ({ type: 'compte', id: id(n) });
-const envoi = (contenu: Partie | Joueur) => ({ type: 'feuille' in contenu ? 'partie' : 'joueur', contenu });
-const jouee = (p: Partage, a = 5, b = 3) =>
-	changerPartage(terminer(avec(partie('feuille-libre', 'A', 'B'), [0, 'A', 'points', a], [0, 'B', 'points', b])), p);
+const compte = (n: number): Share => ({ type: 'compte', id: id(n) });
+const envoi = (contenu: Match | Player) => ({ type: 'feuille' in contenu ? 'partie' : 'joueur', contenu });
+const jouee = (p: Share, a = 5, b = 3) =>
+	changeShare(finishMatch(avec(partie('feuille-libre', 'A', 'B'), [0, 'A', 'points', a], [0, 'B', 'points', b])), p);
 async function groupe(n: number, nom = 'Famille') {
 	return (await appel(n, 'POST', '/groupes', { nom })).corps.id as string;
 }
@@ -57,8 +59,8 @@ describe('accès', () => {
 	it('déconnecte tous les appareils du compte, et eux seuls', async () => {
 		base.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update('s4').digest('hex'), id(1), maintenant + 1e9);
 		expect((await appel(4, 'GET', '/moi')).corps.compte.nom).toBe('Ana');
-		const r = await api({ methode: 'POST', chemin: '/deconnexion/partout', corps: {}, session: 's1', origine: ORIGINE, ip: '1' });
-		expect(r).toMatchObject({ statut: 200, session: null });
+		const r = await api({ method: 'POST', path: '/deconnexion/partout', body: {}, session: 's1', origin: ORIGINE, ip: '1' });
+		expect(r).toMatchObject({ status: 200, session: null });
 		for (const n of [1, 4]) expect((await appel(n, 'GET', '/moi')).statut).toBe(401);
 		expect((await appel(2, 'GET', '/moi')).statut).toBe(200);
 	});
@@ -86,10 +88,10 @@ describe('synchronisation', () => {
 		expect((await synchro(1, [], r.curseurs)).documents).toEqual([]);
 	});
 	it('réunit les saisies de deux appareils coupés du réseau', async () => {
-		const p = changerPartage(partie('feuille-libre', 'A', 'B'), compte(1));
+		const p = changeShare(partie('feuille-libre', 'A', 'B'), compte(1));
 		await synchro(1, [envoi(p)]);
-		await synchro(1, [envoi(saisir(p, 0, 'A', 'points', 7))]);
-		await synchro(1, [envoi(saisir(p, 0, 'B', 'points', 8))]);
+		await synchro(1, [envoi(enterValue(p, 0, 'A', 'points', 7))]);
+		await synchro(1, [envoi(enterValue(p, 0, 'B', 'points', 8))]);
 		const [d] = (await synchro(1)).documents;
 		expect(Object.fromEntries(Object.entries(d.contenu.saisies).map(([k, s]) => [k, (s as Libre).v]))).toEqual({
 			'0|A|points': 7,
@@ -177,24 +179,24 @@ describe('étanchéité', () => {
 		const p = jouee({ type: 'groupe', id: g });
 		await synchro(2, [envoi(p)]);
 		const autre = await groupe(3, 'Ailleurs');
-		for (const vers of [compte(3), { type: 'groupe', id: autre } as Partage]) {
-			const r = await synchro(3, [envoi(changerPartage(p, vers))]);
+		for (const vers of [compte(3), { type: 'groupe', id: autre } as Share]) {
+			const r = await synchro(3, [envoi(changeShare(p, vers))]);
 			expect(r.refuses[0]).toMatchObject({ motif: 'deplacement', contenu: { id: p.id, partage: p.partage } });
 		}
 		expect((await synchro(1)).documents[0].contenu.partage).toEqual(p.partage);
 		for (const n of [2, 1]) {
 			const q = jouee({ type: 'groupe', id: g });
 			await synchro(2, [envoi(q)]);
-			expect((await synchro(n, [envoi(changerPartage(q, compte(n)))])).refuses).toEqual([]);
+			expect((await synchro(n, [envoi(changeShare(q, compte(n)))])).refuses).toEqual([]);
 			expect((await synchro(n)).documents.find((d: Libre) => d.contenu.id === q.id).contenu.partage).toEqual(compte(n));
 		}
 	});
 	it('un déplacement refusé garde les points saisis en même temps', async () => {
 		const g = await groupe(1);
 		await rejoindre(1, g, 2);
-		const p = changerPartage(partie('feuille-libre', 'A', 'B'), { type: 'groupe', id: g });
+		const p = changeShare(partie('feuille-libre', 'A', 'B'), { type: 'groupe', id: g });
 		await synchro(1, [envoi(p)]);
-		const r = await synchro(2, [envoi(changerPartage(saisir(p, 0, 'A', 'points', 7), compte(2)))]);
+		const r = await synchro(2, [envoi(changeShare(enterValue(p, 0, 'A', 'points', 7), compte(2)))]);
 		expect(r.refuses[0].contenu.saisies['0|A|points'].v).toBe(7);
 		const [d] = (await synchro(1)).documents;
 		expect(d.contenu.partage).toEqual(p.partage);
@@ -203,7 +205,7 @@ describe('étanchéité', () => {
 	it('un simple membre ne déplace pas un joueur du groupe', async () => {
 		const g = await groupe(1);
 		await rejoindre(1, g, 2);
-		const j: Joueur = { id: 'j1', nom: 'Zoé', couleur: 'rouge', symbole: 'rond', partage: { type: 'groupe', id: g }, creeLe: 1, modifieLe: 1 };
+		const j: Player = { id: 'j1', nom: 'Zoé', couleur: 'rouge', symbole: 'rond', partage: { type: 'groupe', id: g }, creeLe: 1, modifieLe: 1 };
 		await synchro(1, [envoi(j)]);
 		const r = await synchro(2, [envoi({ ...j, nom: 'Zo', partage: compte(2), modifieLe: 2 })]);
 		expect(r.refuses[0]).toMatchObject({ motif: 'deplacement', contenu: { nom: 'Zo', partage: j.partage } });
@@ -252,25 +254,33 @@ describe('classements', () => {
 it('la copie de sauvegarde est une base complète, remplacée à chaque fois', async () => {
 	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
 	const destination = join(dossier, 'base.copie');
-	await copierBase(base, destination);
+	await backupDatabase(base, destination);
 	base.prepare('INSERT INTO comptes VALUES (?, ?, 1)').run(id(9), 'Zoé');
-	await copierBase(base, destination);
+	await backupDatabase(base, destination);
 	expect(readdirSync(dossier)).toEqual(['base.copie']);
-	const copie = ouvrirBase(destination);
+	const copie = openDatabase(destination);
 	expect(copie.prepare('SELECT count(*) AS n FROM comptes').get()).toEqual({ n: 4 });
 	copie.close();
 	rmSync(dossier, { recursive: true });
 });
 
+it('sends any number of withdrawals at once', async () => {
+	base.prepare(
+		`WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 200000)
+		 INSERT INTO retraits SELECT ?, 'partie', 'p' || i, i FROM n`
+	).run(`compte:${id(1)}`);
+	expect((await synchro(1)).retraits).toHaveLength(200_000);
+});
+
 describe('photo', () => {
 	const vide = { lu: true, doute: '', elements: [] };
 	const lecture = { lisible: true, probleme: '', champs: { cartes: vide, spirales: vide, croix: vide, zone: vide } };
-	const lire = vi.fn<Lecteur>();
-	const jeux = chargerJeux();
+	const lire = vi.fn<PhotoReader>();
+	const jeux = loadPhotoGames();
 	const envoyer = (n: number, plus = {}) => appel(n, 'POST', '/photo', { jeu: 'pixies', version: 1, image: '/9j/AAAA', ...plus });
 	beforeEach(() => {
 		lire.mockReset().mockResolvedValue(lecture);
-		api = creerApi(base, { origine: ORIGINE, photo: { comptes: new Set([id(1)]), limite: 2, jeux, lire } }, () => maintenant);
+		api = createApi(base, { origin: ORIGINE, photo: { accounts: new Set([id(1)]), limit: 2, games: jeux, read: lire } }, () => maintenant);
 	});
 	const comptees = () => (base.prepare('SELECT coalesce(sum(n), 0) AS n FROM photos').get() as { n: number }).n;
 
@@ -295,7 +305,7 @@ describe('photo', () => {
 		expect(comptees()).toBe(0);
 	});
 	it('est éteinte sans configuration', async () => {
-		api = creerApi(base, { origine: ORIGINE }, () => maintenant);
+		api = createApi(base, { origin: ORIGINE }, () => maintenant);
 		expect((await envoyer(1)).statut).toBe(404);
 		expect((await appel(1, 'GET', '/moi')).corps.photos).toBeNull();
 	});
@@ -309,9 +319,9 @@ describe('photo', () => {
 	});
 	it('compte un échec, et ne journalise que sa nature', async () => {
 		const journal = vi.spyOn(console, 'error').mockImplementation(() => {});
-		lire.mockRejectedValueOnce(new EchecLecture('service', 'RateLimitError 429'));
+		lire.mockRejectedValueOnce(new ReadingFailure('service', 'RateLimitError 429'));
 		expect((await envoyer(1)).statut).toBe(503);
-		lire.mockRejectedValueOnce(new EchecLecture('reponse', 'fin : refusal'));
+		lire.mockRejectedValueOnce(new ReadingFailure('reponse', 'fin : refusal'));
 		expect((await envoyer(1)).statut).toBe(502);
 		expect(comptees()).toBe(2);
 		expect(journal.mock.calls).toEqual([

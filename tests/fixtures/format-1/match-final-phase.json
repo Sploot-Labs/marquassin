@@ -1,0 +1,572 @@
+{
+	"type": "partie",
+	"document": {
+		"id": "0000000000000000000000000000001c",
+		"format": 1,
+		"partage": {
+			"type": "appareil"
+		},
+		"creeLe": 1766600031000,
+		"modifieLe": 1766600053000,
+		"feuille": {
+			"format": 1,
+			"id": "arcs",
+			"version": 1,
+			"nom": "Arcs",
+			"motsCles": [
+				"guerre et déclin dans les confins",
+				"conflict and collapse in the reach",
+				"leder games",
+				"matagot",
+				"cole wehrle",
+				"espace",
+				"plis"
+			],
+			"symbole": "soucoupe",
+			"ambiance": "galaxie",
+			"joueurs": {
+				"min": 2,
+				"max": 4
+			},
+			"mode": "individuel",
+			"manches": 5,
+			"nomManche": "Chapitre",
+			"seuilFin": 33,
+			"gagnant": "plus-haut",
+			"departage": [
+				{
+					"libelle": "Ordre du tour",
+					"valeur": "ordre",
+					"sens": "plus-bas"
+				}
+			],
+			"champs": [
+				{
+					"id": "ambitions",
+					"libelle": "Pouvoir des ambitions",
+					"aide": "1re place : grande valeur de chaque marqueur. 2e place ou égalité pour la 1re : petite valeur. 0 si rien",
+					"type": "nombre",
+					"min": 0,
+					"max": 60
+				},
+				{
+					"id": "remportees",
+					"libelle": "Ambitions remportées",
+					"unite": "une ambition remportée",
+					"aide": "1res places sans égalité ; une ambition compte une fois, même avec plusieurs marqueurs",
+					"facultatif": true,
+					"type": "compteur",
+					"min": 0,
+					"max": 3
+				},
+				{
+					"id": "cites",
+					"libelle": "Bonus des cités découverts",
+					"aide": "Emplacements « par ambition remportée » visibles sur votre plateau",
+					"facultatif": true,
+					"type": "choix",
+					"options": [
+						{
+							"valeur": 0,
+							"libelle": "Aucun"
+						},
+						{
+							"valeur": 2,
+							"libelle": "+2"
+						},
+						{
+							"valeur": 5,
+							"libelle": "+2 et +3"
+						}
+					]
+				},
+				{
+					"id": "autre",
+					"libelle": "Autre Pouvoir",
+					"aide": "Pouvoir gagné ou perdu par une carte pendant ce chapitre",
+					"facultatif": true,
+					"type": "nombre",
+					"min": -60,
+					"max": 60
+				},
+				{
+					"id": "ordre",
+					"libelle": "Place dans l'ordre du tour",
+					"aide": "À remplir seulement en cas d'égalité : 1 pour qui a l'initiative, puis dans le sens horaire",
+					"portee": "partie",
+					"facultatif": true,
+					"type": "choix",
+					"options": [
+						{
+							"valeur": 1,
+							"libelle": "1er"
+						},
+						{
+							"valeur": 2,
+							"libelle": "2e"
+						},
+						{
+							"valeur": 3,
+							"libelle": "3e"
+						},
+						{
+							"valeur": 4,
+							"libelle": "4e"
+						}
+					]
+				}
+			],
+			"calculs": [
+				{
+					"id": "bonus",
+					"libelle": "Bonus des cités",
+					"valeur": {
+						"produit": [
+							"remportees",
+							"cites"
+						]
+					}
+				},
+				{
+					"id": "seuil",
+					"libelle": "Total qui met fin à la partie",
+					"valeur": {
+						"si": {
+							"compare": [
+								"ambitions",
+								">=",
+								0
+							]
+						},
+						"alors": {
+							"table": {
+								"valeur": {
+									"nombreJoueurs": true
+								},
+								"points": [
+									33,
+									33,
+									33,
+									30,
+									27
+								]
+							}
+						},
+						"sinon": 0
+					}
+				}
+			],
+			"score": {
+				"somme": [
+					"ambitions",
+					"bonus",
+					"autre"
+				]
+			},
+			"source": {
+				"titre": "Arcs, livret de règles français (août 2024)",
+				"url": "https://ipa-gameshop.com/en/index.php?controller=attachment&id_attachment=9",
+				"consulteLe": "2026-12-27",
+				"remarque": "Copie hébergée par une boutique. Les cartes n'ont pas été lues : leur Pouvoir éventuel va dans « Autre Pouvoir »."
+			},
+			"remarques": [
+				"La partie s'arrête à la fin du chapitre où quelqu'un atteint 27 points de Pouvoir à 4 joueurs, 30 à 3 joueurs ou 33 à 2 joueurs, et au plus tard après le 5e chapitre.",
+				"À 3 ou 4 joueurs, l'application ne signale la fin qu'à 33 : dès que votre seuil est atteint, touchez « Terminer la partie maintenant ».",
+				"À 2 joueurs, les ressources posées sur les cases d'ambitions comptent comme celles d'une troisième personne, qui peut vous prendre une place.",
+				"Égalité au total : la première personne dans l'ordre du tour l'emporte, en partant de l'initiative.",
+				"Cette feuille couvre le jeu de base, sans la campagne."
+			]
+		},
+		"participants": [
+			{
+				"id": "A",
+				"nom": "Alix",
+				"couleur": "rouge",
+				"symbole": "lune",
+				"joueurs": [
+					{
+						"id": "j-A",
+						"nom": "Alix"
+					}
+				]
+			},
+			{
+				"id": "B",
+				"nom": "Noé",
+				"couleur": "bleu",
+				"symbole": "lune",
+				"joueurs": [
+					{
+						"id": "j-B",
+						"nom": "Noé"
+					}
+				]
+			},
+			{
+				"id": "C",
+				"nom": "Sacha",
+				"couleur": "vert",
+				"symbole": "lune",
+				"joueurs": [
+					{
+						"id": "j-C",
+						"nom": "Sacha"
+					}
+				]
+			}
+		],
+		"manches": 5,
+		"saisies": {
+			"0|A|ambitions": {
+				"v": 5,
+				"t": 1766600036000
+			},
+			"1|A|ambitions": {
+				"v": 3,
+				"t": 1766600037000
+			},
+			"2|A|ambitions": {
+				"v": 2,
+				"t": 1766600038000
+			},
+			"3|A|ambitions": {
+				"v": 4,
+				"t": 1766600039000
+			},
+			"4|A|ambitions": {
+				"v": 6,
+				"t": 1766600040000
+			},
+			"F|A|ordre": {
+				"v": 2,
+				"t": 1766600041000
+			},
+			"0|B|ambitions": {
+				"v": 3,
+				"t": 1766600042000
+			},
+			"1|B|ambitions": {
+				"v": 5,
+				"t": 1766600043000
+			},
+			"2|B|ambitions": {
+				"v": 3,
+				"t": 1766600044000
+			},
+			"3|B|ambitions": {
+				"v": 5,
+				"t": 1766600045000
+			},
+			"4|B|ambitions": {
+				"v": 4,
+				"t": 1766600046000
+			},
+			"F|B|ordre": {
+				"v": 1,
+				"t": 1766600047000
+			},
+			"0|C|ambitions": {
+				"v": 0,
+				"t": 1766600048000
+			},
+			"1|C|ambitions": {
+				"v": 2,
+				"t": 1766600049000
+			},
+			"2|C|ambitions": {
+				"v": 5,
+				"t": 1766600050000
+			},
+			"3|C|ambitions": {
+				"v": 0,
+				"t": 1766600051000
+			},
+			"4|C|ambitions": {
+				"v": 3,
+				"t": 1766600052000
+			},
+			"F|C|ordre": {
+				"v": 3,
+				"t": 1766600053000
+			}
+		},
+		"note": "",
+		"statut": "en-cours",
+		"termineeLe": null,
+		"dates": {
+			"manches": 1766600035000
+		},
+		"journal": [
+			{
+				"id": "0000000000000000000000000000001d",
+				"t": 1766600032000,
+				"libelle": "Chapitre 2 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 1,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000001e",
+				"t": 1766600033000,
+				"libelle": "Chapitre 3 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 2,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000001f",
+				"t": 1766600034000,
+				"libelle": "Chapitre 4 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 3,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000020",
+				"t": 1766600035000,
+				"libelle": "Chapitre 5 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 4,
+						"apres": 5
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000021",
+				"t": 1766600036000,
+				"libelle": "Pouvoir des ambitions de Alix, chapitre 1",
+				"changements": [
+					{
+						"c": "s:0|A|ambitions",
+						"avant": null,
+						"apres": 5
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000022",
+				"t": 1766600037000,
+				"libelle": "Pouvoir des ambitions de Alix, chapitre 2",
+				"changements": [
+					{
+						"c": "s:1|A|ambitions",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000023",
+				"t": 1766600038000,
+				"libelle": "Pouvoir des ambitions de Alix, chapitre 3",
+				"changements": [
+					{
+						"c": "s:2|A|ambitions",
+						"avant": null,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000024",
+				"t": 1766600039000,
+				"libelle": "Pouvoir des ambitions de Alix, chapitre 4",
+				"changements": [
+					{
+						"c": "s:3|A|ambitions",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000025",
+				"t": 1766600040000,
+				"libelle": "Pouvoir des ambitions de Alix, chapitre 5",
+				"changements": [
+					{
+						"c": "s:4|A|ambitions",
+						"avant": null,
+						"apres": 6
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000026",
+				"t": 1766600041000,
+				"libelle": "Place dans l'ordre du tour de Alix, fin de partie",
+				"changements": [
+					{
+						"c": "s:F|A|ordre",
+						"avant": null,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000027",
+				"t": 1766600042000,
+				"libelle": "Pouvoir des ambitions de Noé, chapitre 1",
+				"changements": [
+					{
+						"c": "s:0|B|ambitions",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000028",
+				"t": 1766600043000,
+				"libelle": "Pouvoir des ambitions de Noé, chapitre 2",
+				"changements": [
+					{
+						"c": "s:1|B|ambitions",
+						"avant": null,
+						"apres": 5
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000029",
+				"t": 1766600044000,
+				"libelle": "Pouvoir des ambitions de Noé, chapitre 3",
+				"changements": [
+					{
+						"c": "s:2|B|ambitions",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000002a",
+				"t": 1766600045000,
+				"libelle": "Pouvoir des ambitions de Noé, chapitre 4",
+				"changements": [
+					{
+						"c": "s:3|B|ambitions",
+						"avant": null,
+						"apres": 5
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000002b",
+				"t": 1766600046000,
+				"libelle": "Pouvoir des ambitions de Noé, chapitre 5",
+				"changements": [
+					{
+						"c": "s:4|B|ambitions",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000002c",
+				"t": 1766600047000,
+				"libelle": "Place dans l'ordre du tour de Noé, fin de partie",
+				"changements": [
+					{
+						"c": "s:F|B|ordre",
+						"avant": null,
+						"apres": 1
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000002d",
+				"t": 1766600048000,
+				"libelle": "Pouvoir des ambitions de Sacha, chapitre 1",
+				"changements": [
+					{
+						"c": "s:0|C|ambitions",
+						"avant": null,
+						"apres": 0
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000002e",
+				"t": 1766600049000,
+				"libelle": "Pouvoir des ambitions de Sacha, chapitre 2",
+				"changements": [
+					{
+						"c": "s:1|C|ambitions",
+						"avant": null,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000002f",
+				"t": 1766600050000,
+				"libelle": "Pouvoir des ambitions de Sacha, chapitre 3",
+				"changements": [
+					{
+						"c": "s:2|C|ambitions",
+						"avant": null,
+						"apres": 5
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000030",
+				"t": 1766600051000,
+				"libelle": "Pouvoir des ambitions de Sacha, chapitre 4",
+				"changements": [
+					{
+						"c": "s:3|C|ambitions",
+						"avant": null,
+						"apres": 0
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000031",
+				"t": 1766600052000,
+				"libelle": "Pouvoir des ambitions de Sacha, chapitre 5",
+				"changements": [
+					{
+						"c": "s:4|C|ambitions",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000032",
+				"t": 1766600053000,
+				"libelle": "Place dans l'ordre du tour de Sacha, fin de partie",
+				"changements": [
+					{
+						"c": "s:F|C|ordre",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			}
+		],
+		"refaire": [],
+		"position": {
+			"vue": "saisie",
+			"participant": "A",
+			"manche": "F"
+		}
+	}
+}

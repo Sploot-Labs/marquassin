@@ -1,276 +1,285 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { app, ecouterDocuments, messages, type Liens } from '#lib/etat/app.svelte.ts';
-	import { apparence, COULEURS, ecrireDate, nomPartage } from '#lib/etat/outils.ts';
-	import { AVATARS, avatarDe, RANGS_AVATARS, SYMBOLE_DE } from '#lib/etat/avatars.ts';
-	import { cartes, cleCouple, doublon, lireBilans, listerParties, reunir } from '#lib/etat/liens.ts';
-	import { direErreur } from '#lib/etat/api.ts';
-	import { nouvelId } from '#lib/moteur/partie.ts';
-	import { bilanDe, reunirBilans, type Bilan } from '#lib/moteur/stats.ts';
-	import { ecrireNombre, enumerer } from '#lib/moteur/textes.ts';
-	import type { Joueur, Partie } from '#lib/moteur/types.ts';
-	import Dialogue from '#lib/composants/Dialogue.svelte';
-	import Icone from '#lib/composants/Icone.svelte';
-	import Jeton from '#lib/composants/Jeton.svelte';
-	import Accepter from '#lib/liens/Accepter.svelte';
-	import Relier from '#lib/liens/Relier.svelte';
+	import type { Match } from '#lib/domains/match/model/match.ts';
+	import { listMatches } from '#lib/domains/match/services/list.ts';
+	import { COLORS, pickAppearance } from '#lib/domains/players/model/appearance.ts';
+	import { AVATAR_NAMES, avatarOf, AVATARS, COLOR_SYMBOLS } from '#lib/domains/players/model/avatars.ts';
+	import type { Links } from '#lib/domains/players/model/links.ts';
+	import type { Player } from '#lib/domains/players/model/player.ts';
+	import { findDuplicate, pairKey, visibleCards } from '#lib/domains/players/services/duplicates.ts';
+	import { mergePlayers } from '#lib/domains/players/services/links.ts';
+	import { mergeRecords, playerRecord, type PlayerRecord } from '#lib/domains/stats/model/stats.ts';
+	import { loadRecords } from '#lib/domains/stats/services/records.ts';
+	import { errorText } from '#lib/shared/api.ts';
+	import { newId } from '#lib/shared/model/id.ts';
+	import { formatDate, formatNumber, joinNames } from '#lib/shared/model/text.ts';
+	import { app } from '#lib/shared/state/app.svelte.ts';
+	import { messages } from '#lib/shared/state/messages.svelte.ts';
+	import { shareName } from '#lib/shared/state/share-name.ts';
+	import { onDocumentChange } from '#lib/shared/storage/changes.ts';
+	import Dialog from '#lib/shared/components/Dialog.svelte';
+	import Icon from '#lib/shared/components/Icon.svelte';
+	import Token from '#lib/domains/players/components/Token.svelte';
+	import AcceptLink from '#lib/domains/players/components/AcceptLink.svelte';
+	import LinkPlayer from '#lib/domains/players/components/LinkPlayer.svelte';
 
-	let joueurs = $state.raw<Joueur[] | null>(null);
-	let parties = $state.raw<Partie[]>([]);
-	/** Calculés par le serveur, avec les parties que je ne vois pas. */
-	let recus = $state.raw<Record<string, Bilan>>({});
-	let demande = $state.raw<Liens['demandes'][number] | null>(null);
-	let reponse = $state(false);
-	let edition = $state<{ joueur: Joueur | null; nom: string; couleur: string; symbole: string } | null>(null);
-	let ouvert = $state(false);
-	let erreur = $state('');
-	let confirmer = $state(false);
-	/** Ce que montre le dialogue : la fiche, l'invitation, ou le nom et l'avatar. */
-	let vue = $state<'fiche' | 'inviter' | 'modifier'>('fiche');
-	let ecran = $state<HTMLElement>();
-	async function aller(v: typeof vue) {
-		vue = v;
+	let players = $state.raw<Player[] | null>(null);
+	let matches = $state.raw<Match[]>([]);
+	/** Computed by the server, with the matches I cannot see. */
+	let serverRecords = $state.raw<Record<string, PlayerRecord>>({});
+	let incoming = $state.raw<Links['demandes'][number] | null>(null);
+	let answering = $state(false);
+	let editing = $state<{ player: Player | null; name: string; color: string; symbol: string } | null>(null);
+	let open = $state(false);
+	let error = $state('');
+	let confirming = $state(false);
+	/** What the dialog shows: the player, the invitation, or the name and avatar. */
+	let view = $state<'fiche' | 'inviter' | 'modifier'>('fiche');
+	let dialogBody = $state<HTMLElement>();
+	async function goTo(v: typeof view) {
+		view = v;
 		await tick();
-		ecran?.focus();
+		dialogBody?.focus();
 	}
-	/** Invitations parties de cet appareil, jusqu'à leur expiration. */
+	/** Invitations sent from this device, until they expire. */
 	let invites = $state.raw<Record<string, number>>({});
-	async function noterInvite(id: string) {
+	async function rememberInvite(id: string) {
 		invites = { ...invites, [id]: Date.now() + 7 * 86_400_000 };
-		await (await app.depot()).regler('invites', invites);
+		await (await app.store()).setSetting('invites', invites);
 	}
-	/** Mes familles et groupes, avec la carte de chacun. */
-	const familles = $derived(
-		app.groupes.map((g) => {
-			const ids = new Set((joueurs ?? []).filter((x) => x.partage.type === 'groupe' && x.partage.id === g.id).map((x) => app.liens?.alias[x.id] ?? x.id));
-			return { ...g, joueurs: (joueurs ?? []).filter((x) => ids.has(x.id)) };
+	/** My families and groups, with everyone's card. */
+	const familyCards = $derived(
+		app.groups.map((g) => {
+			const ids = new Set((players ?? []).filter((x) => x.partage.type === 'groupe' && x.partage.id === g.id).map((x) => app.links?.alias[x.id] ?? x.id));
+			return { ...g, players: (players ?? []).filter((x) => ids.has(x.id)) };
 		})
 	);
 
-	const charger = async () => {
-		const depot = await app.depot();
-		const [j, p] = await Promise.all([depot.lister('joueur'), listerParties()]);
-		parties = p;
-		joueurs = j.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+	const load = async () => {
+		const store = await app.store();
+		const [j, p] = await Promise.all([store.list('joueur'), listMatches()]);
+		matches = p;
+		players = j.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 	};
-	const liste = $derived(joueurs && cartes(joueurs));
-	/** Couples dont on a dit que ce sont deux personnes, retenus sur cet appareil. */
-	let refus = $state.raw<string[]>([]);
-	const double = $derived(app.liens && liste ? doublon(liste, refus) : null);
-	let erreurDouble = $state('');
-	let occupe = $state(false);
-	const ouEst = (j: Joueur) => (j.partage.type === 'groupe' ? `le ${nomPartage(j.partage).replace(/^Groupe/, 'groupe')}` : 'votre liste');
-	async function repondreDouble(memes: boolean) {
-		if (!double || occupe) return;
-		occupe = true;
-		erreurDouble = '';
-		const [a, b] = double;
+	const list = $derived(players && visibleCards(players));
+	/** Pairs said to be two people, remembered on this device. */
+	let dismissed = $state.raw<string[]>([]);
+	const duplicate = $derived(app.links && list ? findDuplicate(list, dismissed) : null);
+	let duplicateError = $state('');
+	let busy = $state(false);
+	const whereIs = (j: Player) => (j.partage.type === 'groupe' ? `le ${shareName(j.partage).replace(/^Groupe/, 'groupe')}` : 'votre liste');
+	async function answerDuplicate(same: boolean) {
+		if (!duplicate || busy) return;
+		busy = true;
+		duplicateError = '';
+		const [a, b] = duplicate;
 		try {
-			if (memes) {
-				await reunir(a, b);
-				messages.dire(`${a.nom} n'a plus qu'une carte.`);
+			if (same) {
+				await mergePlayers(a, b);
+				messages.say(`${a.nom} n'a plus qu'une carte.`);
 			} else {
-				refus = [...refus, cleCouple(a, b)];
-				await (await app.depot()).regler('distincts', refus);
+				dismissed = [...dismissed, pairKey(a, b)];
+				await (await app.store()).setSetting('distincts', dismissed);
 			}
 		} catch (e) {
-			erreurDouble = direErreur(e);
+			duplicateError = errorText(e);
 		} finally {
-			occupe = false;
+			busy = false;
 		}
 	}
-	const bilans = $derived(
+	const records = $derived(
 		new Map(
-			(joueurs ?? []).map((j) => {
+			(players ?? []).map((j) => {
 				const ids = new Set([j.id]);
-				const recu = recus[j.id];
-				/* Le serveur a compté les parties des comptes ; restent celles de l'appareil. */
-				return [j.id, recu ? reunirBilans([recu, bilanDe(parties.filter((p) => p.partage.type === 'appareil'), ids)]) : bilanDe(parties, ids)];
+				const serverRecord = serverRecords[j.id];
+				/* The server counted the matches of the accounts; those of the device are left. */
+				return [j.id, serverRecord ? mergeRecords([serverRecord, playerRecord(matches.filter((p) => p.partage.type === 'appareil'), ids)]) : playerRecord(matches, ids)];
 			})
 		)
 	);
-	function etatPartage(j: Joueur): string {
-		const f = app.liens?.fiches[j.id];
-		if (app.liens?.moi === j.id) return "C'est vous";
-		if (app.liens?.proches.some((p) => p.id === f?.compte)) return 'Relié';
-		if (f?.avec.length) return `Avec ${enumerer(f.avec)}`;
-		if (app.liens && !f?.compte && (invites[j.id] ?? 0) > Date.now()) return 'Invitation envoyée';
-		return j.partage.type === 'groupe' ? nomPartage(j.partage) : '';
+	function shareText(j: Player): string {
+		const f = app.links?.fiches[j.id];
+		if (app.links?.moi === j.id) return "C'est vous";
+		if (app.links?.proches.some((p) => p.id === f?.compte)) return 'Relié';
+		if (f?.avec.length) return `Avec ${joinNames(f.avec)}`;
+		if (app.links && !f?.compte && (invites[j.id] ?? 0) > Date.now()) return 'Invitation envoyée';
+		return j.partage.type === 'groupe' ? shareName(j.partage) : '';
 	}
 	$effect(() => {
-		/* Un nouveau lien change les chiffres. */
-		void app.liens;
-		void lireBilans((b) => (recus = b)).catch(console.error);
-		void charger().catch(console.error);
+		/* A new link changes the figures. */
+		void app.links;
+		void loadRecords((b) => (serverRecords = b)).catch(console.error);
+		void load().catch(console.error);
 	});
 	onMount(() => {
-		void app.depot().then(async (d) => {
-			refus = (await d.reglage<string[]>('distincts')) ?? [];
-			invites = (await d.reglage<Record<string, number>>('invites')) ?? {};
+		void app.store().then(async (d) => {
+			dismissed = (await d.getSetting<string[]>('distincts')) ?? [];
+			invites = (await d.getSetting<Record<string, number>>('invites')) ?? {};
 		});
-		return ecouterDocuments((t) => (t === 'joueur' || t === 'partie') && void charger());
+		return onDocumentChange((t) => (t === 'joueur' || t === 'partie') && void load());
 	});
-	function ouvrir(j: Joueur | null) {
-		edition = { joueur: j, nom: j?.nom ?? '', ...(j ? { couleur: j.couleur, symbole: avatarDe(j.symbole) } : apparence(joueurs ?? [])) };
-		erreur = '';
-		confirmer = false;
-		vue = j ? 'fiche' : 'modifier';
-		ouvert = true;
+	function openEditor(j: Player | null) {
+		const { couleur: color, symbole: symbol } = j ?? pickAppearance(players ?? []);
+		editing = { player: j, name: j?.nom ?? '', color, symbol: avatarOf(symbol) };
+		error = '';
+		confirming = false;
+		view = j ? 'fiche' : 'modifier';
+		open = true;
 	}
-	async function garder(e: SubmitEvent) {
+	async function save(e: SubmitEvent) {
 		e.preventDefault();
-		if (!edition) return;
-		const nom = edition.nom.trim();
-		if (!nom) {
-			erreur = 'Écrivez un nom, par exemple « Zoé ».';
+		if (!editing) return;
+		const name = editing.name.trim();
+		if (!name) {
+			error = 'Écrivez un nom, par exemple « Zoé ».';
 			return;
 		}
 		const t = Date.now();
-		const { joueur, couleur, symbole } = edition;
-		const doc: Joueur = joueur
-			? { ...$state.snapshot(joueur), nom, couleur, symbole, modifieLe: Math.max(t, joueur.modifieLe + 1) }
-			: { id: nouvelId(), nom, couleur, symbole, partage: app.compte ? { type: 'compte', id: app.compte.id } : { type: 'appareil' }, creeLe: t, modifieLe: t };
-		await (await app.depot()).enregistrer('joueur', doc);
-		await charger();
-		if (!joueur) return void (ouvert = false);
-		edition = { joueur: doc, nom, couleur, symbole };
-		await aller('fiche');
+		const { player, color, symbol } = editing;
+		const doc: Player = player
+			? { ...$state.snapshot(player), nom: name, couleur: color, symbole: symbol, modifieLe: Math.max(t, player.modifieLe + 1) }
+			: { id: newId(), nom: name, couleur: color, symbole: symbol, partage: app.account ? { type: 'compte', id: app.account.id } : { type: 'appareil' }, creeLe: t, modifieLe: t };
+		await (await app.store()).save('joueur', doc);
+		await load();
+		if (!player) return void (open = false);
+		editing = { player: doc, name, color, symbol };
+		await goTo('fiche');
 	}
-	async function supprimer() {
-		if (!edition?.joueur) return;
-		await (await app.depot()).supprimer('joueur', edition.joueur.id);
-		await charger();
-		ouvert = false;
-		messages.dire(`${edition.joueur.nom} est supprimé. Ses parties passées sont intactes.`);
+	async function deletePlayer() {
+		if (!editing?.player) return;
+		await (await app.store()).delete('joueur', editing.player.id);
+		await load();
+		open = false;
+		messages.say(`${editing.player.nom} est supprimé. Ses parties passées sont intactes.`);
 	}
 </script>
 
 <svelte:head><title>Joueurs, Marquassin</title></svelte:head>
-<div class="pile">
+<div class="stack">
 	<h1>Joueurs</h1>
-	{#each app.liens?.demandes ?? [] as d (d.id)}
-		<div class="papier rang demande">
+	{#each app.links?.demandes ?? [] as d (d.id)}
+		<div class="paper line request">
 			<p>{d.relier ? `${d.de} veut relier son compte au vôtre.` : `${d.de} partage un joueur avec vous.`}</p>
-			<button class="btn principal" type="button" onclick={() => { demande = d; reponse = true; }}>Répondre à {d.de}</button>
+			<button class="btn primary" type="button" onclick={() => { incoming = d; answering = true; }}>Répondre à {d.de}</button>
 		</div>
 	{/each}
-	{#if double}
-		<section class="papier pile serre" aria-labelledby="double">
-			<h2 id="double">{double[0].nom} a deux cartes</h2>
-			<p>Une dans {ouEst(double[0])}, une dans {ouEst(double[1])}. Si c'est la même personne, ses parties et ses statistiques seront réunies. Vous pourrez séparer les cartes.</p>
-			{#if erreurDouble}<p class="erreur" role="alert">{erreurDouble}</p>{/if}
-			<div class="rang">
-				<button class="btn principal" type="button" aria-disabled={occupe} onclick={() => repondreDouble(true)}>C'est la même personne</button>
-				<button class="btn" type="button" onclick={() => repondreDouble(false)}>Ce sont deux personnes</button>
+	{#if duplicate}
+		<section class="paper stack tight" aria-labelledby="double">
+			<h2 id="double">{duplicate[0].nom} a deux cartes</h2>
+			<p>Une dans {whereIs(duplicate[0])}, une dans {whereIs(duplicate[1])}. Si c'est la même personne, ses parties et ses statistiques seront réunies. Vous pourrez séparer les cartes.</p>
+			{#if duplicateError}<p class="error" role="alert">{duplicateError}</p>{/if}
+			<div class="line">
+				<button class="btn primary" type="button" aria-disabled={busy} onclick={() => answerDuplicate(true)}>C'est la même personne</button>
+				<button class="btn" type="button" onclick={() => answerDuplicate(false)}>Ce sont deux personnes</button>
 			</div>
 		</section>
 	{/if}
-	{#if joueurs?.length === 0}
+	{#if players?.length === 0}
 		<p>Aucun joueur enregistré. Ajoutez les habitués de votre table, ils seront proposés à chaque partie.</p>
 	{/if}
-	<ul class="liste">
-		{#each liste ?? [] as j (j.id)}
-			{const b = $derived(bilans.get(j.id))}
+	<ul class="list">
+		{#each list ?? [] as j (j.id)}
+			{const b = $derived(records.get(j.id))}
 			<li>
-				<button class="carte" type="button" data-couleur={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => ouvrir(j)}>
-					<Jeton {...j} grand />
+				<button class="card" type="button" data-color={j.couleur} aria-labelledby="m-{j.id} n-{j.id} b-{j.id}" onclick={() => openEditor(j)}>
+					<Token {...j} large />
 					<span id="m-{j.id}" hidden>Fiche de</span>
 					<strong id="n-{j.id}">{j.nom}</strong>
 					<small id="b-{j.id}">
 						{#if b?.parties}{b.victoires} victoire{b.victoires > 1 ? 's' : ''} sur {b.parties} partie{b.parties > 1 ? 's' : ''}{:else}Aucune partie terminée{/if}
-						{#if etatPartage(j)}<br />{etatPartage(j)}{/if}
+						{#if shareText(j)}<br />{shareText(j)}{/if}
 					</small>
 				</button>
 			</li>
 		{/each}
 	</ul>
-	<div><button class="btn principal" type="button" onclick={() => ouvrir(null)}><Icone nom="plus" />Ajouter un joueur</button></div>
-	{#if app.compte && joueurs}
-		<section class="pile serre" aria-labelledby="familles">
+	<div><button class="btn primary" type="button" onclick={() => openEditor(null)}><Icon name="plus" />Ajouter un joueur</button></div>
+	{#if app.account && players}
+		<section class="stack tight" aria-labelledby="familles">
 			<h2 id="familles">Famille et amis</h2>
-			{#each familles as g (g.id)}
-				<div class="papier pile serre">
+			{#each familyCards as g (g.id)}
+				<div class="paper stack tight">
 					<h3>{g.nom}</h3>
-					{#if g.joueurs.length}<div class="rang visages" role="img" aria-label={enumerer(g.joueurs.map((x) => x.nom))}>{#each g.joueurs as x (x.id)}<Jeton {...x} grand />{/each}</div>{/if}
+					{#if g.players.length}<div class="line faces" role="img" aria-label={joinNames(g.players.map((x) => x.nom))}>{#each g.players as x (x.id)}<Token {...x} large />{/each}</div>{/if}
 					<div><a class="btn" href="{resolve('/groupes')}?id={g.id}" aria-label="Voir le classement de {g.nom}">Voir le classement</a></div>
 				</div>
 			{:else}<p>Un groupe réunit une famille ou des amis : mêmes joueurs, mêmes parties, un seul classement.</p>{/each}
-			<div><a class="btn" href="{resolve('/groupes')}#creer">{familles.length ? 'Créer ou rejoindre un autre groupe' : 'Créer ou rejoindre un groupe'}</a></div>
+			<div><a class="btn" href="{resolve('/groupes')}#creer">{familyCards.length ? 'Créer ou rejoindre un autre groupe' : 'Créer ou rejoindre un groupe'}</a></div>
 		</section>
 	{/if}
 </div>
 
-<Dialogue titre="Invitation de {demande?.de ?? ''}" bind:ouvert={reponse}>
-	{#if demande}<Accepter demande={{ id: demande.id }} fini={() => (reponse = false)} />{/if}
-</Dialogue>
+<Dialog title="Invitation de {incoming?.de ?? ''}" bind:open={answering}>
+	{#if incoming}<AcceptLink invite={{ id: incoming.id }} onDone={() => (answering = false)} />{/if}
+</Dialog>
 
-<Dialogue titre={!edition?.joueur ? 'Nouveau joueur' : vue === 'inviter' ? `Inviter ${edition.joueur.nom}` : vue === 'modifier' ? 'Nom et avatar' : edition.joueur.nom} bind:ouvert>
-	{#if edition}
-		<div class="pile" bind:this={ecran} tabindex="-1">
-			{#if edition.joueur && vue !== 'fiche'}<div><button class="btn" type="button" onclick={() => aller('fiche')}>Retour</button></div>{/if}
-			{#if vue !== 'inviter'}
-				{const b = $derived(edition.joueur && bilans.get(edition.joueur.id))}
-				<div class="visage">
-					<Jeton couleur={edition.couleur} symbole={edition.symbole} grand />
-					{#if vue === 'modifier'}<strong>{edition.nom || 'Joueur'}</strong>
+<Dialog title={!editing?.player ? 'Nouveau joueur' : view === 'inviter' ? `Inviter ${editing.player.nom}` : view === 'modifier' ? 'Nom et avatar' : editing.player.nom} bind:open>
+	{#if editing}
+		<div class="stack" bind:this={dialogBody} tabindex="-1">
+			{#if editing.player && view !== 'fiche'}<div><button class="btn" type="button" onclick={() => goTo('fiche')}>Retour</button></div>{/if}
+			{#if view !== 'inviter'}
+				{const b = $derived(editing.player && records.get(editing.player.id))}
+				<div class="face">
+					<Token couleur={editing.color} symbole={editing.symbol} large />
+					{#if view === 'modifier'}<strong>{editing.name || 'Joueur'}</strong>
 					{:else}
 						<p>{#if b?.parties}{b.victoires} victoire{b.victoires > 1 ? 's' : ''} sur {b.parties} partie{b.parties > 1 ? 's' : ''}{:else}Aucune partie terminée{/if}</p>
-						<button class="btn" type="button" onclick={() => aller('modifier')}>Changer le nom ou l'avatar</button>
+						<button class="btn" type="button" onclick={() => goTo('modifier')}>Changer le nom ou l'avatar</button>
 					{/if}
 				</div>
 			{/if}
-			{#if edition.joueur && vue !== 'modifier'}
-				{const j = $derived(edition.joueur)}
+			{#if editing.player && view !== 'modifier'}
+				{const j = $derived(editing.player)}
 				{#key j.id}
-					<Relier joueur={j} joueurs={joueurs ?? []} {parties} inviter={vue === 'inviter'} {aller} invite={() => void noterInvite(j.id)} fini={() => (ouvert = false)}>
-						{#if confirmer}
-							<div class="pile serre" role="alert">
-								<p>Supprimer {j.nom} de la liste ? Ses parties passées gardent son nom.{app.liens?.fiches[j.id] ? ' Son partage s\'arrête aussi.' : ''}</p>
-								<div class="rang">
-									<button class="btn" type="button" onclick={() => (confirmer = false)}>Garder</button>
-									<button class="btn danger" type="button" onclick={supprimer}>Supprimer définitivement</button>
+					<LinkPlayer player={j} players={players ?? []} {matches} inviting={view === 'inviter'} {goTo} onInvited={() => void rememberInvite(j.id)} onDone={() => (open = false)}>
+						{#if confirming}
+							<div class="stack tight" role="alert">
+								<p>Supprimer {j.nom} de la liste ? Ses parties passées gardent son nom.{app.links?.fiches[j.id] ? ' Son partage s\'arrête aussi.' : ''}</p>
+								<div class="line">
+									<button class="btn" type="button" onclick={() => (confirming = false)}>Garder</button>
+									<button class="btn danger" type="button" onclick={deletePlayer}>Supprimer définitivement</button>
 								</div>
 							</div>
-						{:else}<div><button class="btn danger" type="button" onclick={() => (confirmer = true)}>Supprimer ce joueur</button></div>{/if}
-					</Relier>
+						{:else}<div><button class="btn danger" type="button" onclick={() => (confirming = true)}>Supprimer ce joueur</button></div>{/if}
+					</LinkPlayer>
 				{/key}
 			{/if}
-			{#if vue === 'modifier'}
-				<form class="pile" onsubmit={garder} novalidate>
-					<div class="champ">
+			{#if view === 'modifier'}
+				<form class="stack" onsubmit={save} novalidate>
+					<div class="field">
 						<label for="nom">Nom</label>
-						<input id="nom" bind:value={edition.nom} maxlength="40" autocomplete="off" aria-invalid={erreur ? 'true' : undefined} aria-describedby={erreur ? 'e-nom' : undefined} />
-						{#if erreur}<p class="erreur" id="e-nom" role="alert">{erreur}</p>{/if}
+						<input id="nom" bind:value={editing.name} maxlength="40" autocomplete="off" aria-invalid={error ? 'true' : undefined} aria-describedby={error ? 'e-nom' : undefined} />
+						{#if error}<p class="error" id="e-nom" role="alert">{error}</p>{/if}
 					</div>
 					<fieldset>
 						<legend><strong>Couleur</strong></legend>
-						<div class="choix couleurs">
-							{#each COULEURS as c (c)}
-								<label class="bascule" data-couleur={c}><input type="radio" name="couleur" value={c} bind:group={edition.couleur} /><span><i>{#if app.daltonien}<Icone nom={SYMBOLE_DE[c] ?? 'rond'} taille={1} />{/if}</i>{c}</span></label>
+						<div class="choices colors">
+							{#each COLORS as c (c)}
+								<label class="toggle" data-color={c}><input type="radio" name="couleur" value={c} bind:group={editing.color} /><span><i>{#if app.colorBlind}<Icon name={COLOR_SYMBOLS[c] ?? 'rond'} size={1} />{/if}</i>{c}</span></label>
 							{/each}
 						</div>
 					</fieldset>
 					<fieldset>
 						<legend><strong>Animal</strong></legend>
-						<div class="choix animaux" data-couleur={edition.couleur}>
-							{#each RANGS_AVATARS as a (a)}
-								<label class="bascule"><input type="radio" name="animal" value={a} aria-label={AVATARS[a]} bind:group={edition.symbole} /><span><Jeton couleur={edition.couleur} symbole={a} grand /></span></label>
+						<div class="choices animals" data-color={editing.color}>
+							{#each AVATAR_NAMES as a (a)}
+								<label class="toggle"><input type="radio" name="animal" value={a} aria-label={AVATARS[a]} bind:group={editing.symbol} /><span><Token couleur={editing.color} symbole={a} large /></span></label>
 							{/each}
 						</div>
 					</fieldset>
-					<button class="btn principal" type="submit">Enregistrer</button>
+					<button class="btn primary" type="submit">Enregistrer</button>
 				</form>
 			{/if}
-			{#if vue === 'fiche'}
-				{#if edition.joueur}
-					{const b = $derived(bilans.get(edition.joueur.id))}
+			{#if view === 'fiche'}
+				{#if editing.player}
+					{const b = $derived(records.get(editing.player.id))}
 					{#if b?.parties}
-						<section class="pile serre" aria-labelledby="ses-jeux">
+						<section class="stack tight" aria-labelledby="ses-jeux">
 							<h3 id="ses-jeux">Ses jeux</h3>
-							<ul class="pile serre">
+							<ul class="stack tight">
 								{#each b.jeux as x (x.id)}
-									<li><strong>{x.nom}</strong><br />{x.victoires} victoire{x.victoires > 1 ? 's' : ''} sur {x.parties} partie{x.parties > 1 ? 's' : ''}{#if x.record}, record {ecrireNombre(x.record.score)} le {ecrireDate(x.record.le)}{/if}</li>
+									<li><strong>{x.nom}</strong><br />{x.victoires} victoire{x.victoires > 1 ? 's' : ''} sur {x.parties} partie{x.parties > 1 ? 's' : ''}{#if x.record}, record {formatNumber(x.record.score)} le {formatDate(x.record.le)}{/if}</li>
 								{/each}
 							</ul>
 						</section>
@@ -279,37 +288,37 @@
 			{/if}
 		</div>
 	{/if}
-</Dialogue>
+</Dialog>
 
 <style>
-	.demande {
+	.request {
 		justify-content: space-between;
 	}
-	.visages {
+	.faces {
 		gap: 0.4rem;
 	}
-	.visage {
+	.face {
 		display: grid;
 		justify-items: center;
 		gap: 0.5rem;
 		text-align: center;
 	}
-	.visage :global(.jeton) {
+	.face :global(.token) {
 		font-size: 3rem;
 	}
 	[tabindex='-1']:focus {
 		outline: none;
 	}
-	.liste {
+	.list {
 		display: grid;
 		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
 	}
-	.liste li {
+	.list li {
 		display: grid;
 	}
-	/* Une carte à la couleur du joueur, son animal en grand. */
-	.carte {
+	/* A card in the colour of the player, with their animal in large. */
+	.card {
 		position: relative;
 		isolation: isolate;
 		overflow: hidden;
@@ -322,15 +331,15 @@
 		padding: 0.9rem;
 		border: 1px solid transparent;
 		border-radius: var(--r2);
-		background: var(--joueur);
+		background: var(--player);
 		color: #fff;
 		text-align: center;
 		overflow-wrap: anywhere;
 		hyphens: auto;
 		hyphenate-limit-chars: 13 4 4;
-		--jeton-fond: transparent;
+		--token-background: transparent;
 	}
-	.carte strong {
+	.card strong {
 		margin-top: auto;
 		padding-top: 0.25rem;
 		font-size: 1.25rem;
@@ -338,49 +347,49 @@
 		letter-spacing: -0.01em;
 		line-height: 1.15;
 	}
-	button.carte {
+	button.card {
 		grid-template-rows: auto 1fr auto;
 	}
-	button.carte strong {
+	button.card strong {
 		align-self: end;
 	}
-	button.carte:active {
+	button.card:active {
 		transform: scale(0.98);
 	}
 	small {
 		font-size: 0.875rem;
 		line-height: 1.3;
 	}
-	.carte :global(.jeton) {
+	.card :global(.token) {
 		font-size: 2.5rem;
 	}
-	.choix {
+	.choices {
 		display: grid;
 		gap: 0.375rem;
 		grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
 	}
-	.animaux {
+	.animals {
 		grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr));
 	}
-	/* Le symbole dit la couleur, la même pour les 36. */
-	.animaux :global(.signe) {
+	/* The symbol tells the colour, the same for all 36. */
+	.animals :global(.sign) {
 		display: none;
 	}
-	.animaux .bascule > span {
+	.animals .toggle > span {
 		padding: 0.2rem;
 		border-radius: 50%;
 		justify-self: center;
-		--jeton-fond: transparent;
+		--token-background: transparent;
 	}
-	.couleurs .bascule > span {
+	.colors .toggle > span {
 		flex-direction: column;
 		gap: 0.3rem;
 		padding: 0.6rem 0.1rem 0.45rem;
 		font-size: 0.875rem;
 		font-weight: 600;
 	}
-	.choix input:checked + span {
-		background: var(--joueur);
+	.choices input:checked + span {
+		background: var(--player);
 		color: #fff;
 	}
 	i {
@@ -390,17 +399,17 @@
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: 50%;
-		background: var(--joueur);
+		background: var(--player);
 	}
 	input:checked + span i {
 		background: #fff;
-		color: var(--joueur);
+		color: var(--player);
 	}
 	legend {
 		padding-bottom: 0.35rem;
 	}
 	@media (min-width: 48rem) {
-		.liste {
+		.list {
 			grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
 		}
 	}

@@ -1,0 +1,42 @@
+{
+	"titre": "La ligne est rentable ?",
+	"colonnes": 2,
+	"champs": {
+		"argent": {
+			"icone": "piece",
+			"teinte": "jaune"
+		},
+		"marchandises": {
+			"icone": "tonneau",
+			"teinte": "brun"
+		},
+		"cles": {
+			"icone": "cle",
+			"teinte": "gris"
+		},
+		"metropoles": {
+			"icone": "immeuble",
+			"teinte": "violet"
+		},
+		"contrats": {
+			"icone": "parchemin",
+			"teinte": "vert"
+		},
+		"contrats-manques": {
+			"icone": "parchemin",
+			"teinte": "rouge"
+		},
+		"liaisons-payees": {
+			"icone": "rails",
+			"teinte": "rouge"
+		},
+		"liaisons-recues": {
+			"icone": "rails",
+			"teinte": "vert"
+		},
+		"investisseurs": {
+			"icone": "compte",
+			"teinte": "noir"
+		}
+	}
+}

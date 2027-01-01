@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { demarrer, sansDebordement, suivant, total } from './aides.ts';
 
 const taper = async (page: Page, n: string) => {
-	for (const c of n) await page.locator('.pave').getByRole('button', { name: c, exact: true }).click();
+	for (const c of n) await page.locator('.keypad').getByRole('button', { name: c, exact: true }).click();
 };
 const finir = (page: Page) => page.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 const boite = (page: Page) => page.getByRole('dialog');
@@ -15,15 +15,15 @@ async function axe(page: Page) {
 }
 /** Le haut de la barre du bas : ce qui passe dessous ne se voit pas. */
 const bas = (page: Page, s: string) => page.locator(s).first().evaluate((e) => e.getBoundingClientRect().bottom);
-const barre = (page: Page) => page.locator('.barre').evaluate((e) => e.getBoundingClientRect().top);
+const barre = (page: Page) => page.locator('.bar').evaluate((e) => e.getBoundingClientRect().top);
 
 test('une manche sautée est signalée, puis rappelée avant le résultat', async ({ page }) => {
 	await demarrer(page, 'skyjo', ['Zoé', 'Max']);
 	await suivant(page).click();
 	await taper(page, '20');
-	await expect(page.locator('.oubli')).toHaveCount(0);
+	await expect(page.locator('.forgotten')).toHaveCount(0);
 	await suivant(page).click();
-	await expect(page.locator('.oubli')).toContainText("Manche 1 : Zoé n'a pas de points.");
+	await expect(page.locator('.forgotten')).toContainText("Manche 1 : Zoé n'a pas de points.");
 	await axe(page);
 	await taper(page, '5');
 	await suivant(page).click();
@@ -69,21 +69,21 @@ for (const [width, height] of [[360, 740], [360, 640], [390, 844], [740, 360]] a
 		await page.setViewportSize({ width, height });
 		await demarrer(page, 'skyjo', ['Zoé', 'Max', 'Lou', 'Papi']);
 		const limite = await barre(page);
-		expect(await bas(page, '.saisie .coche')).toBeLessThanOrEqual(limite);
+		expect(await bas(page, '.entry .check')).toBeLessThanOrEqual(limite);
 		/* Sur les plus petits écrans, seule la dernière rangée peut demander un geste. */
-		if (height > 640 || width > height) expect(await bas(page, '.pave')).toBeLessThanOrEqual(limite);
+		if (height > 640 || width > height) expect(await bas(page, '.keypad')).toBeLessThanOrEqual(limite);
 		await sansDebordement(page);
 	});
 
 test('trois chiffres tiennent sur une ligne, et quatre joueurs dans le tableau', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 740 });
 	await demarrer(page, 'skyjo', ['Zoé', 'Max', 'Lou', 'Papi']);
-	const haut = () => page.locator('.ratelier button').first().evaluate((e) => e.clientHeight);
+	const haut = () => page.locator('.rack button').first().evaluate((e) => e.clientHeight);
 	const avant = await haut();
 	await taper(page, '102');
 	expect(await haut()).toBe(avant);
 	await page.getByRole('button', { name: 'Tableau', exact: true }).click();
-	const large = () => page.locator('.defile').evaluate((e) => e.scrollWidth - e.clientWidth);
+	const large = () => page.locator('.scroller').evaluate((e) => e.scrollWidth - e.clientWidth);
 	expect(await large()).toBeLessThanOrEqual(0);
 	await page.getByRole('link', { name: /Quitter la partie/ }).click();
 	await page.goto('nouvelle/?jeu=pixies');
@@ -95,7 +95,7 @@ test('trois chiffres tiennent sur une ligne, et quatre joueurs dans le tableau',
 
 /** Les mots écrits sur deux lignes dans les noms de la saisie. */
 const motsCoupes = (page: Page) =>
-	page.locator('.saisie .nom').evaluateAll((noms) =>
+	page.locator('.entry .name').evaluateAll((noms) =>
 		noms.flatMap((n) => {
 			const coupes: string[] = [];
 			const textes = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
@@ -141,7 +141,7 @@ test('reprendre la tablée de la dernière fois, et enchaîner les prénoms', as
 	await page.getByRole('button', { name: 'Comme la dernière fois : Zoé et Max' }).click();
 	await expect(page.getByRole('button', { name: /^Comme la dernière fois/ })).toHaveCount(0);
 	await page.getByRole('button', { name: 'Commencer à 2' }).click();
-	await expect(page.locator('.ratelier li')).toHaveCount(2);
+	await expect(page.locator('.rack li')).toHaveCount(2);
 });
 
 test('« Qui commence ? » se voit sans défiler à quatre', async ({ page }) => {
@@ -163,22 +163,22 @@ test("l'accueil met la recherche et la feuille libre d'abord, puis vos jeux", as
 	await page.goto('');
 	const y = async (l: ReturnType<Page['locator']>) => (await l.boundingBox())!.y;
 	const recherche = page.getByLabel('Chercher un jeu');
-	const libre = page.locator('.raccourcis').getByRole('link', { name: 'Feuille libre' });
+	const libre = page.locator('.shortcuts').getByRole('link', { name: 'Feuille libre' });
 	expect(await y(recherche)).toBeLessThan(await y(libre));
-	await expect(page.locator('.jeux li').first()).toBeInViewport();
-	await expect(page.locator('.installer')).toBeHidden();
-	await expect(page.locator('.vos-jeux')).toHaveCount(0);
+	await expect(page.locator('.games li').first()).toBeInViewport();
+	await expect(page.locator('.install')).toBeHidden();
+	await expect(page.locator('.your-games')).toHaveCount(0);
 
 	for (const jeu of ['pixies', 'skyjo', 'yahtzee']) await demarrer(page, jeu, [`A ${jeu}`, `B ${jeu}`]);
 	await page.goto('');
-	const vos = page.locator('.vos-jeux').getByRole('link');
+	const vos = page.locator('.your-games').getByRole('link');
 	await expect(vos).toHaveText([/Yahtzee/, /Skyjo/, /Pixies/]);
 	await axe(page);
 	await sansDebordement(page);
 	await recherche.fill('pixis');
-	await expect(page.locator('.vos-jeux')).toHaveCount(0);
-	await expect(page.locator('.jeux li')).toHaveCount(1);
-	await expect(page.locator('.jeux li')).toContainText('Pixies');
+	await expect(page.locator('.your-games')).toHaveCount(0);
+	await expect(page.locator('.games li')).toHaveCount(1);
+	await expect(page.locator('.games li')).toContainText('Pixies');
 });
 
 test("l'installation se propose après une première partie terminée", async ({ page }) => {
@@ -188,7 +188,7 @@ test("l'installation se propose après une première partie terminée", async ({
 	await taper(page, '4');
 	await finir(page);
 	await page.getByRole('link', { name: 'Changer de jeu' }).click();
-	await expect(page.locator('.installer')).toBeVisible();
+	await expect(page.locator('.install')).toBeVisible();
 });
 
 /** Le réglage s'enregistre en arrière-plan : recharger avant couperait l'écriture. */

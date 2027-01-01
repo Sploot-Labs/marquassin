@@ -1,0 +1,41 @@
+{
+	"titre": "Quelle nation brille à l'Exposition ?",
+	"champs": {
+		"piste": {
+			"icone": "laurier",
+			"teinte": "jaune"
+		},
+		"buzz": {
+			"icone": "bulle",
+			"teinte": "rouge"
+		},
+		"marche-1": {
+			"icone": "pion",
+			"teinte": "vert"
+		},
+		"marche-2": {
+			"icone": "pion",
+			"teinte": "turquoise"
+		},
+		"marche-3": {
+			"icone": "pion",
+			"teinte": "gris"
+		},
+		"objectif": {
+			"icone": "drapeau",
+			"teinte": "orange"
+		},
+		"prets-rembourses": {
+			"icone": "coche",
+			"teinte": "brun"
+		},
+		"prets-en-cours": {
+			"icone": "parchemin",
+			"teinte": "rouge"
+		},
+		"cases-vides": {
+			"icone": "grille",
+			"teinte": "brun"
+		}
+	}
+}

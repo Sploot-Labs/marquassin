@@ -1,97 +1,99 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { app, ecouterDocuments } from '#lib/etat/app.svelte.ts';
-	import { listerParties } from '#lib/etat/liens.ts';
-	import { ecrireDate, nomPartage } from '#lib/etat/outils.ts';
-	import { enumerer, phraseResultat } from '#lib/moteur/textes.ts';
-	import type { Partie } from '#lib/moteur/types.ts';
+	import { themeOf } from '#lib/domains/games/services/catalog.ts';
+	import type { Match } from '#lib/domains/match/model/match.ts';
+	import { resultSentence } from '#lib/domains/match/model/text.ts';
+	import { listMatches } from '#lib/domains/match/services/list.ts';
+	import { formatDate, joinNames } from '#lib/shared/model/text.ts';
+	import { app } from '#lib/shared/state/app.svelte.ts';
+	import { shareName } from '#lib/shared/state/share-name.ts';
+	import { onDocumentChange } from '#lib/shared/storage/changes.ts';
 
-	let parties = $state.raw<Partie[] | null>(null);
-	let jeu = $state('');
-	let joueur = $state('');
-	let limite = $state(30);
+	let matches = $state.raw<Match[] | null>(null);
+	let game = $state('');
+	let player = $state('');
+	let limit = $state(30);
 
-	const charger = async () => {
-		parties = (await listerParties()).sort((a, b) => b.creeLe - a.creeLe);
+	const load = async () => {
+		matches = (await listMatches()).sort((a, b) => b.creeLe - a.creeLe);
 	};
 	onMount(() => {
-		charger().catch(console.error);
-		return ecouterDocuments((t) => t === 'partie' && void charger());
+		load().catch(console.error);
+		return onDocumentChange((t) => t === 'partie' && void load());
 	});
-	const jeux = $derived([...new Map((parties ?? []).map((p) => [p.feuille.id, p.feuille.nom]))]);
-	const joueurs = $derived([
-		...new Map((parties ?? []).flatMap((p) => p.participants.flatMap((x) => x.joueurs.map((j) => [j.id, j.nom] as const))))
+	const games = $derived([...new Map((matches ?? []).map((p) => [p.feuille.id, p.feuille.nom]))]);
+	const players = $derived([
+		...new Map((matches ?? []).flatMap((p) => p.participants.flatMap((x) => x.joueurs.map((j) => [j.id, j.nom] as const))))
 	]);
-	const visibles = $derived(
-		(parties ?? []).filter(
+	const visible = $derived(
+		(matches ?? []).filter(
 			(p) =>
-				(!jeu || p.feuille.id === jeu) &&
-				(!joueur || p.participants.some((x) => x.joueurs.some((j) => j.id === joueur)))
+				(!game || p.feuille.id === game) &&
+				(!player || p.participants.some((x) => x.joueurs.some((j) => j.id === player)))
 		)
 	);
-	import { ambianceDe } from '#lib/jeux/index.ts';
-	import Embleme from '#lib/composants/Embleme.svelte';
-	import Icone from '#lib/composants/Icone.svelte';
+	import Emblem from '#lib/domains/games/components/Emblem.svelte';
+	import Icon from '#lib/shared/components/Icon.svelte';
 </script>
 
 <svelte:head><title>Historique, Marquassin</title></svelte:head>
-<div class="pile">
+<div class="stack">
 	<h1>Historique</h1>
-	{#if parties?.length}
-		<div class="rang filtres">
-			<div class="champ dedans">
+	{#if matches?.length}
+		<div class="line filters">
+			<div class="field inside">
 				<label for="jeu">Jeu</label>
-				<select id="jeu" bind:value={jeu}>
+				<select id="jeu" bind:value={game}>
 					<option value="">Tous</option>
-					{#each jeux as [id, nom] (id)}<option value={id}>{nom}</option>{/each}
+					{#each games as [id, name] (id)}<option value={id}>{name}</option>{/each}
 				</select>
 			</div>
-			<div class="champ dedans">
+			<div class="field inside">
 				<label for="joueur">Joueur</label>
-				<select id="joueur" bind:value={joueur}>
+				<select id="joueur" bind:value={player}>
 					<option value="">Tous</option>
-					{#each joueurs as [id, nom] (id)}<option value={id}>{nom}</option>{/each}
+					{#each players as [id, name] (id)}<option value={id}>{name}</option>{/each}
 				</select>
 			</div>
 		</div>
-		<p role="status">{visibles.length} partie{visibles.length > 1 ? 's' : ''}</p>
-		<ul class="liste">
-			{#each visibles.slice(0, limite) as p (p.id)}
+		<p role="status">{visible.length} partie{visible.length > 1 ? 's' : ''}</p>
+		<ul class="list">
+			{#each visible.slice(0, limit) as p (p.id)}
 				<li>
-					<a class="papier" href={resolve(`/partie?id=${p.id}`)}>
-						<span class="vignette" data-ambiance={ambianceDe(p.feuille)} data-jeu={p.feuille.id}><Embleme jeu={p.feuille.id} symbole={p.feuille.symbole} /></span>
+					<a class="paper" href={resolve(`/partie?id=${p.id}`)}>
+						<span class="thumbnail" data-mood={themeOf(p.feuille)} data-game={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
 						<strong>{p.feuille.nom}</strong>
-						<span>{p.statut === 'terminee' ? phraseResultat(p) : 'En cours, à reprendre.'}</span>
-						<span class="discret">
-							{ecrireDate(p.creeLe)}, {enumerer(p.participants.map((x) => x.nom))}{#if app.compte}. {nomPartage(p.partage)}{/if}
+						<span>{p.statut === 'terminee' ? resultSentence(p) : 'En cours, à reprendre.'}</span>
+						<span class="quiet">
+							{formatDate(p.creeLe)}, {joinNames(p.participants.map((x) => x.nom))}{#if app.account}. {shareName(p.partage)}{/if}
 						</span>
 					</a>
 				</li>
 			{/each}
 		</ul>
-		{#if visibles.length > limite}
-			<div><button class="btn" type="button" onclick={() => (limite += 30)}>Afficher 30 parties de plus</button></div>
+		{#if visible.length > limit}
+			<div><button class="btn" type="button" onclick={() => (limit += 30)}>Afficher 30 parties de plus</button></div>
 		{/if}
-	{:else if parties}
+	{:else if matches}
 		<p>Aucune partie pour l'instant. Vos scores apparaîtront ici dès la première case remplie.</p>
-		<div><a class="btn principal" href={resolve('/')}>Choisir un jeu</a></div>
+		<div><a class="btn primary" href={resolve('/')}>Choisir un jeu</a></div>
 	{:else}
 		<p>Lecture des parties…</p>
 	{/if}
 </div>
 
 <style>
-	.filtres .champ {
+	.filters .field {
 		flex: 1 1 9rem;
 		max-width: 18rem;
 	}
-	.liste {
+	.list {
 		display: grid;
 		gap: 0.75rem;
 		grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
 	}
-	a.papier {
+	a.paper {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: 1rem;
@@ -101,18 +103,18 @@
 		line-height: 1.35;
 		text-decoration: none;
 	}
-	.vignette {
+	.thumbnail {
 		grid-row: 1 / span 3;
 		width: 5rem;
 		height: 5rem;
 	}
-	a.papier > :not(.vignette) {
+	a.paper > :not(.thumbnail) {
 		grid-column: 2;
 	}
-	a.papier strong {
+	a.paper strong {
 		font-size: 1.1rem;
 	}
-	a.papier .discret {
+	a.paper .quiet {
 		font-size: 0.9rem;
 	}
 	a:hover strong {

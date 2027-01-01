@@ -176,7 +176,7 @@ test('une partie terminée ailleurs pendant la vérification ne perd pas la lect
 	await autre.goto(page.url());
 	/* Bob a des points, Ana pas encore : sa photo est en cours de lecture. */
 	await suivant(autre).click();
-	await autre.locator('.nombre').first().fill('2');
+	await autre.locator('.number').first().fill('2');
 	await autre.getByRole('button', { name: 'Terminer la partie maintenant' }).click();
 	await autre.getByRole('button', { name: 'Voir le résultat quand même' }).click();
 	await expect(page.locator('#titre-partie')).toContainText('résultat');

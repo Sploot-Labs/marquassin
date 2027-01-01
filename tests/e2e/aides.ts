@@ -12,7 +12,7 @@ export async function demarrer(page: Page, jeu: string, noms: string[]) {
 	await expect(page.locator('#joueur-actif')).toContainText(noms[0]!);
 }
 export const total = (page: Page) => page.locator('[data-total]');
-export const suivant = (page: Page) => page.locator('.barre .suivant');
+export const suivant = (page: Page) => page.locator('.bar .next');
 
 export async function sansDebordement(page: Page) {
 	const d = await page.evaluate(() => {
@@ -20,7 +20,7 @@ export async function sansDebordement(page: Page) {
 		if (document.documentElement.scrollWidth <= largeur) return [];
 		/* Nomme les coupables, sauf ce qui défile dans sa propre zone. */
 		const coupables = [...document.querySelectorAll<HTMLElement>('body *')]
-			.filter((e) => e.getBoundingClientRect().right > largeur + 0.5 && !e.closest('.defile, .apercu'))
+			.filter((e) => e.getBoundingClientRect().right > largeur + 0.5 && !e.closest('.scroller, .preview'))
 			.map((e) => `${e.tagName}.${e.className} ${Math.round(e.getBoundingClientRect().right)} > ${largeur}`)
 			.slice(0, 6);
 		return coupables.length ? coupables : [`page large de ${document.documentElement.scrollWidth}`];

@@ -6,67 +6,69 @@
 	import { afterNavigate } from '$app/navigation';
 	import { asset, resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import Icone from '#lib/composants/Icone.svelte';
-	import { app, local, messages, type Theme } from '#lib/etat/app.svelte.ts';
+	import Icon from '#lib/shared/components/Icon.svelte';
+	import { app, type Theme } from '#lib/shared/state/app.svelte.ts';
+	import { messages } from '#lib/shared/state/messages.svelte.ts';
+	import { localSetting } from '#lib/shared/storage/local.ts';
 
 	let { children } = $props();
 
-	const liens = [
-		{ route: '/', nom: 'Jouer', icone: 'jouer' },
-		{ route: '/historique', nom: 'Historique', icone: 'historique' },
-		{ route: '/statistiques', nom: 'Stats', icone: 'stats' },
-		{ route: '/joueurs', nom: 'Joueurs', icone: 'joueurs' },
-		{ route: '/plus', nom: 'Plus', icone: 'options' }
+	const links = [
+		{ route: '/', name: 'Jouer', icon: 'jouer' },
+		{ route: '/historique', name: 'Historique', icon: 'historique' },
+		{ route: '/statistiques', name: 'Stats', icon: 'stats' },
+		{ route: '/joueurs', name: 'Joueurs', icon: 'joueurs' },
+		{ route: '/plus', name: 'Plus', icon: 'options' }
 	] as const;
-	/** L'onglet de chaque écran : « Plus » reste allumé sur ceux qu'il contient. */
-	const DANS_PLUS = ['/reglages', '/compte', '/groupes', '/feuilles', '/feuilles/creer', '/imprimer', '/demander', '/plan', '/confidentialite', '/accessibilite'];
-	const courant = (route: string) =>
-		page.route.id === route ? 'page' : route === '/plus' && DANS_PLUS.includes(page.route.id ?? '') ? 'true' : undefined;
-	const pleinEcran = $derived(page.route.id === '/partie' || page.route.id === '/tirage');
+	/** The tab of each screen: « Plus » stays lit on those it contains. */
+	const IN_MORE = ['/reglages', '/compte', '/groupes', '/feuilles', '/feuilles/creer', '/imprimer', '/demander', '/plan', '/confidentialite', '/accessibilite'];
+	const isCurrent = (route: string) =>
+		page.route.id === route ? 'page' : route === '/plus' && IN_MORE.includes(page.route.id ?? '') ? 'true' : undefined;
+	const fullScreen = $derived(page.route.id === '/partie' || page.route.id === '/tirage');
 
-	let attente = $state.raw<ServiceWorker | null>(null);
+	let waitingWorker = $state.raw<ServiceWorker | null>(null);
 
-	/* Après un changement d'écran, le focus part du titre de la page. */
+	/* After a change of screen, focus starts from the title of the page. */
 	afterNavigate((n) => {
 		if (n.type === 'enter' || n.from?.route.id === n.to?.route.id) return;
-		const titre = document.querySelector<HTMLElement>('main h1');
-		titre?.setAttribute('tabindex', '-1');
-		titre?.focus({ preventScroll: true });
+		const title = document.querySelector<HTMLElement>('main h1');
+		title?.setAttribute('tabindex', '-1');
+		title?.focus({ preventScroll: true });
 	});
 
 	onMount(() => {
-		app.theme = (local('theme') as Theme | null) ?? 'auto';
-		const reseau = () => (app.horsLigne = !navigator.onLine);
-		reseau();
-		addEventListener('online', reseau);
-		addEventListener('offline', reseau);
+		app.theme = (localSetting('theme') as Theme | null) ?? 'auto';
+		const updateOnline = () => (app.offline = !navigator.onLine);
+		updateOnline();
+		addEventListener('online', updateOnline);
+		addEventListener('offline', updateOnline);
 		app
-			.depot()
+			.store()
 			.then(async () => {
-				if (app.compte) (await import('#lib/etat/synchro.svelte.ts')).synchro.demarrer();
+				if (app.account) (await import('#lib/shared/sync/sync.svelte.ts')).sync.start();
 			})
 			.catch(console.error);
 
-		void navigator.serviceWorker?.ready.then((enregistrement) => {
-			const voir = () => {
-				attente = enregistrement.waiting;
+		void navigator.serviceWorker?.ready.then((registration) => {
+			const showUpdate = () => {
+				waitingWorker = registration.waiting;
 			};
-			voir();
-			enregistrement.addEventListener('updatefound', () => {
-				enregistrement.installing?.addEventListener('statechange', voir);
+			showUpdate();
+			registration.addEventListener('updatefound', () => {
+				registration.installing?.addEventListener('statechange', showUpdate);
 			});
 		});
 		return () => {
-			removeEventListener('online', reseau);
-			removeEventListener('offline', reseau);
+			removeEventListener('online', updateOnline);
+			removeEventListener('offline', updateOnline);
 		};
 	});
 
-	function mettreAJour() {
+	function update() {
 		navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), {
 			once: true
 		});
-		attente?.postMessage('activer');
+		waitingWorker?.postMessage('activer');
 	}
 </script>
 
@@ -75,19 +77,19 @@
 	<link rel="preload" as="font" type="font/woff2" href={sansita} crossorigin="anonymous" />
 </svelte:head>
 
-<a class="evitement" href="#contenu">Aller au contenu</a>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<div class={['cadre', { partie: pleinEcran }]}>
-	{#if !pleinEcran}
+<div class={['frame', { match: fullScreen }]}>
+	{#if !fullScreen}
 		<header>
-			<a class="marque" href={resolve('/')}><img src={asset('favicon.svg')} alt="" width="32" height="32" />Marquassin</a>
+			<a class="brand" href={resolve('/')}><img src={asset('favicon.svg')} alt="" width="32" height="32" />Marquassin</a>
 			<nav aria-label="Principale">
 				<ul>
-					{#each liens as l (l.route)}
+					{#each links as l (l.route)}
 						<li>
-							<a href={resolve(l.route)} aria-current={courant(l.route)}>
-								<span class="pastille"><Icone nom={l.icone} /></span>
-								{l.nom}
+							<a href={resolve(l.route)} aria-current={isCurrent(l.route)}>
+								<span class="dot"><Icon name={l.icon} /></span>
+								{l.name}
 							</a>
 						</li>
 					{/each}
@@ -97,19 +99,19 @@
 	{/if}
 
 	<main id="contenu" tabindex="-1">
-		{#if app.panne}<p class="papier erreur" role="alert">{app.panne}</p>{/if}
-		{#if attente && !pleinEcran}
-			<div class="papier rang maj">
+		{#if app.failure}<p class="paper error" role="alert">{app.failure}</p>{/if}
+		{#if waitingWorker && !fullScreen}
+			<div class="paper line update">
 				<p>Une nouvelle version du site est prête.</p>
-				<button class="btn" type="button" onclick={mettreAJour}>Mettre à jour</button>
+				<button class="btn" type="button" onclick={update}>Mettre à jour</button>
 			</div>
 		{/if}
 		{@render children()}
 	</main>
 
-	{#if !pleinEcran}
+	{#if !fullScreen}
 		<footer>
-			<ul class="rang">
+			<ul class="line">
 				<li><a href={resolve('/plan')}>Plan du site</a></li>
 				<li><a href={resolve('/confidentialite')}>Confidentialité</a></li>
 				<li><a href={resolve('/accessibilite')}>Accessibilité</a></li>
@@ -120,19 +122,19 @@
 </div>
 
 <div class="messages" role="status">
-	{#each messages.liste as m (m.id)}
+	{#each messages.list as m (m.id)}
 		<div class="message">
-			<p>{m.texte}</p>
+			<p>{m.text}</p>
 			{#if m.action}
 				<button
 					type="button"
 					onclick={() => {
-						m.action?.faire();
-						messages.fermer(m.id);
-					}}>{m.action.libelle}</button
+						m.action?.run();
+						messages.close(m.id);
+					}}>{m.action.label}</button
 				>
-				<button type="button" aria-label="Fermer le message" onclick={() => messages.fermer(m.id)}>
-					<Icone nom="fermer" />
+				<button type="button" aria-label="Fermer le message" onclick={() => messages.close(m.id)}>
+					<Icon name="fermer" />
 				</button>
 			{/if}
 		</div>
@@ -140,33 +142,33 @@
 </div>
 
 <style>
-	.evitement {
+	.skip-link {
 		position: absolute;
 		left: 0.5rem;
 		top: -10rem;
 		z-index: 30;
-		background: var(--ardoise);
-		color: var(--craie);
+		background: var(--slate);
+		color: var(--chalk);
 		padding: 0.75rem 1rem;
 	}
-	.evitement:focus {
+	.skip-link:focus {
 		top: 0.5rem;
 	}
-	.cadre {
+	.frame {
 		min-height: 100dvh;
 		display: grid;
 		grid-template-rows: auto 1fr auto;
 		grid-template-columns: minmax(0, 1fr);
 	}
 	header {
-		padding: max(0.5rem, env(safe-area-inset-top)) var(--gouttiere) 0;
+		padding: max(0.5rem, env(safe-area-inset-top)) var(--gutter) 0;
 	}
-	.marque {
+	.brand {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
 		min-height: 2.75rem;
-		font-family: var(--titre);
+		font-family: var(--title);
 		font-size: 1.5rem;
 		text-decoration: none;
 	}
@@ -174,10 +176,10 @@
 		width: 100%;
 		max-width: 72rem;
 		margin-inline: auto;
-		padding: 0.5rem var(--gouttiere) var(--large);
+		padding: 0.5rem var(--gutter) var(--wide);
 		outline: none;
 	}
-	.maj {
+	.update {
 		justify-content: space-between;
 		margin-bottom: 1rem;
 	}
@@ -189,64 +191,64 @@
 		justify-items: center;
 		align-content: center;
 		gap: 0.1rem;
-		min-height: var(--barre);
+		min-height: var(--bar);
 		font-size: 0.8125rem;
 		text-decoration: none;
 	}
 	nav a[aria-current] {
 		font-weight: 750;
 	}
-	/* L'écran ouvert : son icône dans une pastille. */
-	.pastille {
+	/* The open screen: its icon in a disc. */
+	.dot {
 		display: grid;
 		place-items: center;
 		width: 3.5rem;
 		height: 1.9rem;
 		border-radius: 1rem;
 	}
-	[aria-current] .pastille {
-		background: var(--choisi);
-		color: var(--sur-choisi);
+	[aria-current] .dot {
+		background: var(--chosen);
+		color: var(--on-chosen);
 	}
 	footer {
-		padding: 1rem var(--gouttiere);
+		padding: 1rem var(--gutter);
 	}
 	footer ul {
-		max-width: calc(72rem - 2 * var(--gouttiere));
+		max-width: calc(72rem - 2 * var(--gutter));
 		margin-inline: auto;
 		column-gap: 1.25rem;
 		row-gap: 0;
-		color: var(--encre-2);
+		color: var(--ink-2);
 	}
 	footer a {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
 	}
-	.partie {
+	.match {
 		grid-template-rows: 1fr;
 	}
-	.partie main {
+	.match main {
 		max-width: none;
 		padding: 0;
 	}
 
 	@media (max-width: 47.99rem) {
-		/* L'en-tête se pose sur l'illustration du jeu. */
-		.cadre:has(:global(.enseigne)) .marque {
+		/* The header sits on the artwork of the game. */
+		.frame:has(:global(.signboard)) .brand {
 			position: relative;
 			z-index: 2;
-			color: var(--craie);
+			color: var(--chalk);
 		}
-		.cadre:has(:global(.enseigne)) .marque:focus-visible {
-			outline-color: var(--focus-ardoise);
+		.frame:has(:global(.signboard)) .brand:focus-visible {
+			outline-color: var(--slate-focus);
 		}
 		nav {
 			position: fixed;
 			inset: auto 0 0;
 			z-index: 10;
-			background: var(--papier);
-			box-shadow: 0 -1px 0 var(--trait-doux);
+			background: var(--paper);
+			box-shadow: 0 -1px 0 var(--stroke-soft);
 			padding-bottom: env(safe-area-inset-bottom);
 		}
 		nav li {
@@ -256,11 +258,11 @@
 		nav a:focus-visible {
 			outline-offset: -4px;
 		}
-		.cadre:not(.partie) {
-			padding-bottom: calc(var(--barre) + env(safe-area-inset-bottom));
+		.frame:not(.match) {
+			padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom));
 		}
 	}
-	/* Texte très agrandi ou écran très bas : la barre rejoint le flux. */
+	/* Very large text or very low screen: the bar joins the flow. */
 	@media (max-width: 18rem), (max-width: 47.99rem) and (max-height: 26rem) {
 		nav {
 			position: static;
@@ -271,7 +273,7 @@
 		nav li {
 			flex-basis: 5rem;
 		}
-		.cadre:not(.partie) {
+		.frame:not(.match) {
 			padding-bottom: 0;
 		}
 	}
@@ -298,13 +300,13 @@
 			border-radius: var(--r1);
 		}
 		nav a:hover {
-			background: var(--tapis-creux);
+			background: var(--mat-inset);
 		}
 		nav a[aria-current] {
-			background: var(--choisi);
-			color: var(--sur-choisi);
+			background: var(--chosen);
+			color: var(--on-chosen);
 		}
-		.pastille {
+		.dot {
 			width: auto;
 			height: auto;
 		}
@@ -312,7 +314,7 @@
 
 	.messages {
 		position: fixed;
-		inset: auto 0 calc(var(--barre) + 0.75rem + env(safe-area-inset-bottom));
+		inset: auto 0 calc(var(--bar) + 0.75rem + env(safe-area-inset-bottom));
 		z-index: 20;
 		display: grid;
 		justify-items: center;
@@ -327,12 +329,12 @@
 		gap: 0.25rem;
 		max-width: 34rem;
 		padding: 0.25rem 0.5rem 0.25rem 1rem;
-		min-height: var(--geste);
-		background: var(--ardoise);
-		color: var(--craie);
+		min-height: var(--touch-size);
+		background: var(--slate);
+		color: var(--chalk);
 		border-radius: var(--r1);
 		box-shadow: 0 0.5rem 1.5rem rgb(8 14 20 / 0.35);
-		animation: poser 160ms ease-out;
+		animation: land 160ms ease-out;
 	}
 	.message button {
 		display: inline-grid;
@@ -346,9 +348,9 @@
 		text-decoration: underline;
 	}
 	.message button:focus-visible {
-		outline-color: var(--focus-ardoise);
+		outline-color: var(--slate-focus);
 	}
-	@keyframes poser {
+	@keyframes land {
 		from {
 			opacity: 0;
 			transform: translateY(0.5rem);
@@ -358,7 +360,7 @@
 		header,
 		footer,
 		.messages,
-		.evitement {
+		.skip-link {
 			display: none;
 		}
 		main {

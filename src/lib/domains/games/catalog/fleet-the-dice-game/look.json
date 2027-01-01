@@ -1,0 +1,37 @@
+{
+	"titre": "Qui rentre au port la cale pleine ?",
+	"champs": {
+		"peche": {
+			"icone": "poisson",
+			"teinte": "bleu"
+		},
+		"bateaux": {
+			"icone": "ancre",
+			"teinte": "rouge"
+		},
+		"permis": {
+			"icone": "parchemin",
+			"teinte": "jaune"
+		},
+		"batiments": {
+			"icone": "immeuble",
+			"teinte": "brun"
+		},
+		"bonus": {
+			"icone": "etoile",
+			"teinte": "orange"
+		},
+		"capitaine": {
+			"icone": "roue",
+			"teinte": "turquoise"
+		},
+		"trophee-or": {
+			"icone": "trophee",
+			"teinte": "jaune"
+		},
+		"trophee-argent": {
+			"icone": "trophee",
+			"teinte": "gris"
+		}
+	}
+}

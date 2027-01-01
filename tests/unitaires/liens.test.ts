@@ -4,36 +4,38 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { creerApi } from '../../serveur/api.ts';
-import { ETAPES, ouvrirBase } from '../../serveur/base.ts';
-import { creerPartie, saisir, terminer } from '../../src/lib/moteur/partie.ts';
-import type { Joueur, Partage, Partie } from '../../src/lib/moteur/types.ts';
+import { createApi } from '../../server/api.ts';
+import { STEPS, openDatabase } from '../../server/shared/database.ts';
+import type { Match } from '../../src/lib/domains/match/model/match.ts';
+import { createMatch, enterValue, finishMatch } from '../../src/lib/domains/match/model/play.ts';
+import type { Player } from '../../src/lib/domains/players/model/player.ts';
+import type { Share } from '../../src/lib/shared/model/document.ts';
 import { partie as modele } from './aides.ts';
 
 const ORIGINE = 'https://scores.test';
 const id = (n: number) => n.toString(16).padStart(32, '0');
 const [JULIEN, LEA, PAUL, MAMAN, EVE] = [1, 2, 3, 4, 5];
 let base: DatabaseSync;
-let api: ReturnType<typeof creerApi>;
+let api: ReturnType<typeof createApi>;
 let t: number;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Libre = any;
 async function appel(n: number, methode: string, chemin: string, corps?: unknown) {
-	const r = await api({ methode, chemin, corps, session: `s${n}`, origine: ORIGINE, ip: String(n) });
-	return { statut: r.statut, corps: r.corps as Libre };
+	const r = await api({ method: methode, path: chemin, body: corps, session: `s${n}`, origin: ORIGINE, ip: String(n) });
+	return { statut: r.status, corps: r.body as Libre };
 }
 const synchro = async (n: number, documents: unknown[] = [], depuis = {}) => (await appel(n, 'POST', '/synchro', { documents, depuis, retraits: [] })).corps;
-const compte = (n: number): Partage => ({ type: 'compte', id: id(n) });
+const compte = (n: number): Share => ({ type: 'compte', id: id(n) });
 /** Un joueur s'appelle ici d'après son propriétaire : `lea-maman` est la Maman de la liste de Léa. */
 async function joueurs(n: number, ...ids: string[]) {
-	await synchro(n, ids.map((x) => ({ type: 'joueur', contenu: { id: x, nom: x.split('-')[1]!, couleur: 'rouge', symbole: 'rond', partage: compte(n), creeLe: 1, modifieLe: 1 } satisfies Joueur })));
+	await synchro(n, ids.map((x) => ({ type: 'joueur', contenu: { id: x, nom: x.split('-')[1]!, couleur: 'rouge', symbole: 'rond', partage: compte(n), creeLe: 1, modifieLe: 1 } satisfies Player })));
 }
 const feuille = modele('feuille-libre', 'A', 'B').feuille;
-function jouee(auteur: number, scores: Record<string, number>): Partie {
+function jouee(auteur: number, scores: Record<string, number>): Match {
 	const ids = Object.keys(scores);
-	let p = creerPartie(feuille, ids.map((x) => ({ id: x, nom: x.split('-')[1] ?? x, couleur: 'rouge', symbole: 'rond', joueurs: [{ id: x, nom: x.split('-')[1] ?? x }] })), compte(auteur));
-	for (const [x, n] of Object.entries(scores)) p = saisir(p, 0, x, 'points', n);
-	return terminer(p);
+	let p = createMatch(feuille, ids.map((x) => ({ id: x, nom: x.split('-')[1] ?? x, couleur: 'rouge', symbole: 'rond', joueurs: [{ id: x, nom: x.split('-')[1] ?? x }] })), compte(auteur));
+	for (const [x, n] of Object.entries(scores)) p = enterValue(p, 0, x, 'points', n);
+	return finishMatch(p);
 }
 const jouer = async (auteur: number, scores: Record<string, number>) => {
 	const p = jouee(auteur, scores);
@@ -58,9 +60,9 @@ async function famille() {
 	return r.corps;
 }
 beforeEach(() => {
-	base = ouvrirBase(':memory:');
+	base = openDatabase(':memory:');
 	t = Date.now();
-	api = creerApi(base, { origine: ORIGINE }, () => t);
+	api = createApi(base, { origin: ORIGINE }, () => t);
 	for (const [n, nom] of [[JULIEN, 'Julien'], [LEA, 'Léa'], [PAUL, 'Paul'], [MAMAN, 'Maman'], [EVE, 'Ève']] as const) {
 		base.prepare('INSERT INTO comptes VALUES (?, ?, 1)').run(id(n), nom);
 		base.prepare('INSERT INTO sessions VALUES (?, ?, ?)').run(createHash('sha256').update(`s${n}`).digest('hex'), id(n), t + 1e12);
@@ -108,11 +110,11 @@ describe('suivre ses parties entre comptes', () => {
 	});
 	it("suit une partie en cours, corrigée des deux côtés, que seul l'auteur supprime", async () => {
 		await famille();
-		const p = creerPartie(feuille, jouee(LEA, { 'l-Lea': 0, 'l-Julien': 0 }).participants, compte(LEA));
+		const p = createMatch(feuille, jouee(LEA, { 'l-Lea': 0, 'l-Julien': 0 }).participants, compte(LEA));
 		await synchro(LEA, [{ type: 'partie', contenu: p }]);
 		const r = await synchro(JULIEN);
-		await synchro(LEA, [{ type: 'partie', contenu: saisir(p, 0, 'l-Lea', 'points', 4) }]);
-		const corrige = { ...saisir(p, 0, 'l-Julien', 'points', 7), partage: compte(JULIEN) };
+		await synchro(LEA, [{ type: 'partie', contenu: enterValue(p, 0, 'l-Lea', 'points', 4) }]);
+		const corrige = { ...enterValue(p, 0, 'l-Julien', 'points', 7), partage: compte(JULIEN) };
 		expect((await synchro(JULIEN, [{ type: 'partie', contenu: corrige }])).refuses).toEqual([]);
 		const [d] = (await synchro(JULIEN, [], r.curseurs)).documents;
 		expect(Object.values(d.contenu.saisies).map((s) => (s as Libre).v).sort()).toEqual([4, 7]);
@@ -235,7 +237,7 @@ describe('arrêter', () => {
 		expect(await vues(JULIEN)).toEqual([avant.id]);
 		/* La seule partie gardée compte encore, pas la nouvelle. */
 		expect((await bilan(JULIEN, 'j-Lea')).parties).toBe(1);
-		const corrige = saisir(avant, 0, 'l-Lea', 'points', 50);
+		const corrige = enterValue(avant, 0, 'l-Lea', 'points', 50);
 		expect((await synchro(JULIEN, [{ type: 'partie', contenu: corrige }])).refuses[0].motif).toBe('acces');
 	});
 	it('après une séparation, les feuilles gardées comptent toujours pour soi, et Maman ne passe plus', async () => {
@@ -252,7 +254,7 @@ describe('arrêter', () => {
 		expect(b['j-Maman']).toMatchObject({ parties: 1, victoires: 0 });
 		expect(b['j-Lea']).toMatchObject({ parties: 1, victoires: 0 });
 		/* Une correction refusée reste sur l'appareil : la feuille du serveur s'efface, pour ne pas compter deux fois. */
-		await synchro(JULIEN, [{ type: 'partie', contenu: saisir(p, 0, 'l-Lea', 'points', 50) }]);
+		await synchro(JULIEN, [{ type: 'partie', contenu: enterValue(p, 0, 'l-Lea', 'points', 50) }]);
 		expect(await vues(JULIEN)).toEqual([]);
 		expect((await appel(JULIEN, 'GET', '/bilans')).corps['j-Julien'].parties).toBe(0);
 	});
@@ -292,12 +294,12 @@ it("la mise à jour d'une base en service retrouve qui a joué", async () => {
 	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
 	const chemin = join(dossier, 'a.db');
 	const avant = new DatabaseSync(chemin);
-	for (const e of ETAPES.slice(0, 3)) avant.exec(e);
+	for (const e of STEPS.slice(0, 3)) avant.exec(e);
 	avant.exec(`PRAGMA user_version = 3; INSERT INTO comptes VALUES ('${id(1)}', 'Ana', 1)`);
 	const p = jouee(1, { 'a-Ana': 1, 'a-Bob': 2 });
 	avant.prepare("INSERT INTO documents VALUES ('partie', ?, ?, ?, ?, 0, 1)").run(p.id, `compte:${id(1)}`, id(1), JSON.stringify(p));
 	avant.close();
-	const apres = ouvrirBase(chemin);
+	const apres = openDatabase(chemin);
 	expect(apres.prepare('SELECT joueur FROM presences ORDER BY joueur').all().map((x) => x.joueur)).toEqual(['a-Ana', 'a-Bob']);
 	apres.close();
 	rmSync(dossier, { recursive: true });
@@ -305,7 +307,7 @@ it("la mise à jour d'une base en service retrouve qui a joué", async () => {
 
 describe('les joueurs de groupe', () => {
 	const G = id(77);
-	const enGroupe: Partage = { type: 'groupe', id: G };
+	const enGroupe: Share = { type: 'groupe', id: G };
 	/** Un groupe de Julien et Léa, avec ses joueurs. */
 	async function groupe(...ids: string[]) {
 		base.prepare('INSERT INTO groupes VALUES (?, ?, 1)').run(G, 'Durand');
@@ -396,13 +398,13 @@ it("la base de la version 0.6 garde ses liens, et compte les parties de groupe",
 	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
 	const chemin = join(dossier, 'a.db');
 	const avant = new DatabaseSync(chemin);
-	for (const e of ETAPES.slice(0, 5)) avant.exec(e);
+	for (const e of STEPS.slice(0, 5)) avant.exec(e);
 	const p = { ...jouee(1, { 'g-Ana': 1, 'g-Bob': 2 }), partage: { type: 'groupe', id: id(9) } };
 	avant.exec(`PRAGMA user_version = 5; INSERT INTO comptes VALUES ('${id(1)}', 'Ana', 1); INSERT INTO groupes VALUES ('${id(9)}', 'G', 1);
 		INSERT INTO personnes VALUES ('p', '${id(1)}'); INSERT INTO fiches VALUES ('a-Ana', '${id(1)}', 'p')`);
 	avant.prepare("INSERT INTO documents VALUES ('partie', ?, ?, ?, ?, 0, 1)").run(p.id, `groupe:${id(9)}`, id(1), JSON.stringify(p));
 	avant.close();
-	const apres = ouvrirBase(chemin);
+	const apres = openDatabase(chemin);
 	expect(apres.prepare('SELECT * FROM fiches').all().map((x) => ({ ...x }))).toEqual([{ joueur: 'a-Ana', compte: id(1), groupe: null, personne: 'p' }]);
 	expect(apres.prepare('SELECT count(*) AS n FROM presences WHERE auteur = ?').get(`groupe:${id(9)}`)).toEqual({ n: 2 });
 	apres.close();

@@ -15,7 +15,7 @@ async function synchroniser(page: Page) {
 	await page.getByRole('button', { name: 'Synchroniser maintenant' }).click();
 	await expect(page.getByText(/Tout est à jour, /)).toBeVisible();
 }
-const marquer = (page: Page, n: number) => page.locator('.pave').getByRole('button', { name: String(n), exact: true }).click();
+const marquer = (page: Page, n: number) => page.locator('.keypad').getByRole('button', { name: String(n), exact: true }).click();
 async function jouer(page: Page, scores: Record<string, number>, connus: string[] = []) {
 	const noms = Object.keys(scores);
 	await page.goto('nouvelle/?jeu=feuille-libre');
@@ -58,12 +58,12 @@ test('ma sœur, maman et moi : un lien, puis chaque partie arrive toute seule', 
 	await lea.getByRole('checkbox', { name: 'Maman' }).check();
 	await lea.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
 	await lea.getByRole('button', { name: 'Envoyer par message' }).click();
-	const lien = (await lea.locator('.lien').textContent())!;
+	const lien = (await lea.locator('.link').textContent())!;
 	await expect(lea.getByRole('link', { name: 'WhatsApp' })).toHaveAttribute('href', `https://wa.me/?text=${encodeURIComponent(`Retrouvons nos parties sur Marquassin : ${lien}`)}`);
 	/* Le code à scanner porte le même lien. */
 	await lea.getByRole('button', { name: 'À côté de vous ? Montrer un code' }).click();
 	await expect(lea.getByRole('img', { name: 'Code à scanner pour Julien' })).toBeVisible();
-	expect(await lea.locator('.lien').textContent()).toBe(lien);
+	expect(await lea.locator('.link').textContent()).toBe(lien);
 	await image(lea, 'inviter');
 	await verifier(lea);
 
@@ -109,7 +109,7 @@ test('ma sœur, maman et moi : un lien, puis chaque partie arrive toute seule', 
 	await synchroniser(julien);
 	await synchroniser(lea);
 	await lea.goto(partie);
-	await expect(lea.locator('.ratelier li').nth(1)).toContainText('7');
+	await expect(lea.locator('.rack li').nth(1)).toContainText('7');
 
 	/* Rejouer depuis la partie de Léa : elle est à Julien, avec ses joueurs. */
 	await julien.goto(partie);
@@ -132,7 +132,7 @@ test('un identifiant dicté, une demande, puis la fin du partage', async ({ page
 	const bob = await appareil(browser);
 	await inscrire(bob, 'Bob');
 	await bob.goto('compte/');
-	const identifiant = (await bob.locator('#proches ~ p .identifiant').textContent())!;
+	const identifiant = (await bob.locator('#proches ~ p .identifier').textContent())!;
 	expect(identifiant).toMatch(/^Bob#\d{4,}$/);
 
 	await jouer(ana, { Ana: 3, Bob: 5 });

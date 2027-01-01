@@ -1,0 +1,41 @@
+{
+	"titre": "Quelle faction fera fortune ?",
+	"champs": {
+		"pieces": {
+			"icone": "piece",
+			"teinte": "jaune"
+		},
+		"popularite": {
+			"icone": "coeur",
+			"teinte": "rouge"
+		},
+		"etoiles": {
+			"icone": "etoile",
+			"teinte": "orange"
+		},
+		"territoires": {
+			"icone": "hexagone",
+			"teinte": "vert"
+		},
+		"usine": {
+			"icone": "usine",
+			"teinte": "violet"
+		},
+		"ressources": {
+			"icone": "ble",
+			"teinte": "brun"
+		},
+		"batiments": {
+			"icone": "maison",
+			"teinte": "bleu"
+		},
+		"unites": {
+			"icone": "robot",
+			"teinte": "gris"
+		},
+		"puissance": {
+			"icone": "epee",
+			"teinte": "rouge"
+		}
+	}
+}

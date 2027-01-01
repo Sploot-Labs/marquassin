@@ -1,34 +1,32 @@
 import { describe, expect, it } from 'vitest';
-import { catalogue } from '../../src/lib/jeux/catalogue.ts';
-import { videoDe } from '../../src/lib/videos.ts';
-import videos from '../../src/lib/videos.json';
+import { videoOf } from '../../src/lib/domains/games/model/video.ts';
+import { readGames } from '../../scripts/games.ts';
 
 describe('vidéo des règles', () => {
 	it('sans vidéo choisie, cherche les règles sur YouTube', () => {
-		const v = videoDe({ id: 'carcassonne', nom: 'Carcassonne' }, {})!;
-		expect(v.choisie).toBe(false);
+		const v = videoOf({ id: 'carcassonne', nom: 'Carcassonne' })!;
+		expect(v.selected).toBe(false);
 		const url = new URL(v.url);
 		expect(url.origin + url.pathname).toBe('https://www.youtube.com/results');
 		expect(url.searchParams.get('search_query')).toBe('règles du jeu de société Carcassonne');
 	});
 	it('ouvre la vidéo choisie quand il y en a une', () => {
-		expect(videoDe({ id: 'carcassonne', nom: 'Carcassonne' }, { carcassonne: 'abcdefghi_-' })).toEqual({
+		expect(videoOf({ id: 'carcassonne', nom: 'Carcassonne' }, 'abcdefghi_-')).toEqual({
 			url: 'https://www.youtube.com/watch?v=abcdefghi_-',
-			choisie: true
+			selected: true
 		});
 	});
 	it('garde entier un nom qui contient des signes réservés', () => {
-		const v = videoDe({ id: 'carcassonne', nom: 'Toi & moi #2' }, {})!;
+		const v = videoOf({ id: 'carcassonne', nom: 'Toi & moi #2' })!;
 		expect(new URL(v.url).searchParams.get('search_query')).toContain('Toi & moi #2');
 	});
 	it.each(['feuille-libre', 'feuille-libre-bas', 'feuille-libre-equipes', 'une-feuille-a-moi', 'constructor'])(
 		'ne propose rien pour %s',
-		(id) => expect(videoDe({ id, nom: 'Peu importe' }, {})).toBeNull()
+		(id) => expect(videoOf({ id, nom: 'Peu importe' }, 'abcdefghi_-')).toBeNull()
 	);
-	it('les vidéos choisies visent un jeu fourni et un identifiant valide', () => {
-		for (const [jeu, video] of Object.entries(videos)) {
-			expect(catalogue.some((j) => j.id === jeu), jeu).toBe(true);
-			expect(video, jeu).toMatch(/^[\w-]{11}$/);
-		}
+	it('les vidéos choisies ont un identifiant valide', () => {
+		const choisies = readGames().filter((g) => g.look?.video);
+		expect(choisies.length).toBeGreaterThan(80);
+		for (const { id, look } of choisies) expect(look!.video, id).toMatch(/^[\w-]{11}$/);
 	});
 });

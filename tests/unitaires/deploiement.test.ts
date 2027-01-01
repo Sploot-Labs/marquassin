@@ -1,12 +1,13 @@
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
 /* Le vrai serveur, réglé comme chez quelqu'un qui l'héberge. */
 const racine = join(import.meta.dirname, '../..');
 const lire = (f: string) => readFileSync(join(racine, f), 'utf8');
-const PORT = '4198';
+const PORT = '4195';
 let serveur: ChildProcess | undefined;
 afterEach(async () => {
 	if (!serveur) return;
@@ -18,7 +19,7 @@ afterEach(async () => {
 
 /** Attend l'écoute, ou rend le message d'un serveur qui refuse de démarrer. */
 function demarrer(env: Record<string, string>): Promise<string | null> {
-	const p = spawn(process.execPath, ['serveur/index.ts'], {
+	const p = spawn(process.execPath, ['server/index.ts'], {
 		cwd: racine,
 		env: { ...process.env, PORT, BASE_DONNEES: ':memory:', ...env }
 	});
@@ -40,6 +41,13 @@ describe('ORIGINE', () => {
 			expect(await demarrer({ ORIGINE })).toContain('ORIGINE doit être');
 		}
 	);
+	it.each<Record<string, string>>([{ ORIGINE: 'exemple.test' }, { BREVO_CLE: 'k', MAIL_DE: '' }])('checks %o before creating the database', async (env) => {
+		const folder = mkdtempSync(join(tmpdir(), 'marquassin-'));
+		const error = await demarrer({ ...env, BASE_DONNEES: join(folder, 'data', 'x.db') });
+		expect(error).toBeTruthy();
+		expect(existsSync(join(folder, 'data'))).toBe(false);
+		rmSync(folder, { recursive: true });
+	});
 	it.each(['https://exemple.test', 'http://192.168.1.10:4173'])('accepte %s', async (ORIGINE) => {
 		expect(await demarrer({ ORIGINE })).toBeNull();
 	});
@@ -60,11 +68,11 @@ describe("sonde de l'image Docker", () => {
 });
 
 describe('exemple de déploiement', () => {
-	const variables = [...new Set([...lire('serveur/index.ts').matchAll(/env\.([A-Z_]+)/g)].map((m) => m[1]!))];
+	const variables = [...new Set([...lire('server/config.ts').matchAll(/env\.([A-Z_]+)/g)].map((m) => m[1]!))];
 	/* L'image fixe ces chemins, et VISUELS y est un dossier monté. MAIL_LOCAL ne sert qu'au développement. */
 	const fixees = ['PORT', 'SITE', 'BASE_DONNEES', 'VISUELS', 'MAIL_LOCAL'];
 
 	it.each(variables.filter((v) => !fixees.includes(v)))('compose.yaml transmet %s', (v) => {
-		expect(lire('deploiement/compose.yaml')).toMatch(new RegExp(`^ {6}${v}: `, 'm'));
+		expect(lire('deploy/compose.yaml')).toMatch(new RegExp(`^ {6}${v}: `, 'm'));
 	});
 });

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { aUneFiche, chargerFiche, dimensions } from '../../src/lib/etat/photo.ts';
+import { dimensions, hasPhotoSheet, loadPhotoSheet } from '../../src/lib/domains/match/services/photo.ts';
 
 test('réduit le grand côté à 2576 pixels, sans jamais agrandir', () => {
 	expect(dimensions(4032, 3024)).toEqual({ l: 2576, h: 1932 });
@@ -8,8 +8,8 @@ test('réduit le grand côté à 2576 pixels, sans jamais agrandir', () => {
 	expect(dimensions(10000, 1)).toEqual({ l: 2576, h: 1 });
 });
 test('connaît les jeux qui ont une fiche', async () => {
-	expect(aUneFiche('pixies')).toBe(true);
-	expect(aUneFiche('uno')).toBe(false);
-	expect((await chargerFiche('pixies'))?.consigne).toContain('9 emplacements');
-	expect(await chargerFiche('uno')).toBeNull();
+	expect(hasPhotoSheet('pixies')).toBe(true);
+	expect(hasPhotoSheet('uno')).toBe(false);
+	expect((await loadPhotoSheet('pixies'))?.consigne).toContain('9 emplacements');
+	expect(await loadPhotoSheet('uno')).toBeNull();
 });

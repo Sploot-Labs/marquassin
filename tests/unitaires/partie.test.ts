@@ -1,28 +1,34 @@
 import { describe, expect, it } from 'vitest';
 import { avec, jeu, partie } from './aides.ts';
-import { calculer } from '../../src/lib/moteur/calcul.ts';
+import type { Match } from '../../src/lib/domains/match/model/match.ts';
+import { mergeMatch } from '../../src/lib/domains/match/model/merge.ts';
 import {
-	ajouterManche,
-	annuler,
-	changerNote,
-	changerParticipants,
-	changerPartage,
-	faireCommencer,
-	rejouer,
-	retablir,
-	retirerManche,
-	rouvrir,
-	saisir,
-	terminer
-} from '../../src/lib/moteur/partie.ts';
-import { fusionnerDocument, fusionnerPartie } from '../../src/lib/moteur/fusion.ts';
-import { FormatTropRecent, migrer, migrerPartie } from '../../src/lib/moteur/migrations.ts';
-import { lirePartie } from '../../src/lib/moteur/schema.ts';
-import { ligue, pointsDePlace, statistiques } from '../../src/lib/moteur/stats.ts';
-import { csv, phraseResultat, resume } from '../../src/lib/moteur/textes.ts';
-import type { Partie } from '../../src/lib/moteur/types.ts';
+	addAndOpenRound,
+	addRound,
+	allRounds,
+	changeNote,
+	changeParticipants,
+	changeShare,
+	enterValue,
+	finishMatch,
+	moveTo,
+	openRound,
+	putFirst,
+	redo,
+	removeRound,
+	reopenMatch,
+	replayMatch,
+	showChange,
+	undo
+} from '../../src/lib/domains/match/model/play.ts';
+import { parseMatch } from '../../src/lib/domains/match/model/schema.ts';
+import { computeScores } from '../../src/lib/domains/match/model/scoring.ts';
+import { matchCsv, matchSummary, resultSentence } from '../../src/lib/domains/match/model/text.ts';
+import { computeStatistics, league, rankPoints } from '../../src/lib/domains/stats/model/stats.ts';
+import { FormatTooRecent, migrate, migrateMatch } from '../../src/lib/shared/documents/migrations.ts';
+import { mergeDocument } from '../../src/lib/shared/model/merge.ts';
 
-const contenu = ({ saisies, participants, manches, note, statut }: Partie) => ({
+const contenu = ({ saisies, participants, manches, note, statut }: Match) => ({
 	saisies: Object.fromEntries(
 		Object.entries(saisies)
 			.filter(([, s]) => s.v !== null)
@@ -36,51 +42,51 @@ const contenu = ({ saisies, participants, manches, note, statut }: Partie) => ({
 
 describe('annuler et rétablir', () => {
 	it('revient en arrière puis en avant sur chaque type d’action', () => {
-		const etats: Partie[] = [partie('feuille-libre', 'A', 'B')];
-		const faire = (f: (p: Partie) => Partie) => etats.push(f(etats.at(-1)!));
-		faire((p) => saisir(p, 0, 'A', 'points', 12));
-		faire((p) => saisir(p, 0, 'A', 'points', null));
-		faire(ajouterManche);
-		faire((p) => saisir(p, 1, 'B', 'points', -3));
-		faire(retirerManche);
-		faire((p) => changerNote(p, 'Belle partie', 'n1'));
+		const etats: Match[] = [partie('feuille-libre', 'A', 'B')];
+		const faire = (f: (p: Match) => Match) => etats.push(f(etats.at(-1)!));
+		faire((p) => enterValue(p, 0, 'A', 'points', 12));
+		faire((p) => enterValue(p, 0, 'A', 'points', null));
+		faire(addRound);
+		faire((p) => enterValue(p, 1, 'B', 'points', -3));
+		faire(removeRound);
+		faire((p) => changeNote(p, 'Belle partie', 'n1'));
 		faire((p) =>
-			changerParticipants(p, p.participants.map((x) => ({ ...x, retire: x.id === 'B' })), 'Retrait')
+			changeParticipants(p, p.participants.map((x) => ({ ...x, retire: x.id === 'B' })), 'Retrait')
 		);
-		faire(terminer);
-		faire(rouvrir);
+		faire(finishMatch);
+		faire(reopenMatch);
 		let p = etats.at(-1)!;
 		for (const attendu of etats.slice(0, -1).reverse()) {
-			p = annuler(p);
+			p = undo(p);
 			expect(contenu(p)).toEqual(contenu(attendu));
 		}
-		expect(annuler(p)).toBe(p);
+		expect(undo(p)).toBe(p);
 		for (const attendu of etats.slice(1)) {
-			p = retablir(p);
+			p = redo(p);
 			expect(contenu(p)).toEqual(contenu(attendu));
 		}
-		expect(retablir(p)).toBe(p);
+		expect(redo(p)).toBe(p);
 	});
 	it('réunit la frappe de plusieurs chiffres', () => {
 		let p = partie('feuille-libre', 'A');
-		p = saisir(p, 0, 'A', 'points', 1, 'pave');
-		p = saisir(p, 0, 'A', 'points', 12, 'pave');
+		p = enterValue(p, 0, 'A', 'points', 1, 'pave');
+		p = enterValue(p, 0, 'A', 'points', 12, 'pave');
 		expect(p.journal).toHaveLength(1);
-		expect(contenu(annuler(p)).saisies).toEqual({});
+		expect(contenu(undo(p)).saisies).toEqual({});
 	});
 	it('une nouvelle saisie efface les actions à rétablir', () => {
-		let p = annuler(avec(partie('feuille-libre', 'A'), [0, 'A', 'points', 1]));
-		p = saisir(p, 0, 'A', 'points', 2);
+		let p = undo(avec(partie('feuille-libre', 'A'), [0, 'A', 'points', 1]));
+		p = enterValue(p, 0, 'A', 'points', 2);
 		expect(p.refaire).toEqual([]);
 	});
 	it('une case exclusive se déplace et s’annule d’un geste', () => {
 		const p = avec(partie('skyjo', 'A', 'B'), [0, 'A', 'termine', true], [0, 'B', 'termine', true]);
 		expect(contenu(p).saisies).toEqual({ '0|A|termine': false, '0|B|termine': true });
-		expect(contenu(annuler(p)).saisies).toEqual({ '0|A|termine': true });
+		expect(contenu(undo(p)).saisies).toEqual({ '0|A|termine': true });
 	});
 	it('ne dépasse pas le nombre de manches de la feuille', () => {
 		let p = partie('pixies', 'A', 'B');
-		for (let i = 0; i < 6; i++) p = ajouterManche(p);
+		for (let i = 0; i < 6; i++) p = addRound(p);
 		expect(p.manches).toBe(3);
 	});
 });
@@ -95,7 +101,7 @@ describe('feuille figée', () => {
 	it('rejouer garde les participants actifs et repart à vide', () => {
 		const p = avec(partie('pixies', 'A', 'B', 'C'), [0, 'A', 'croix', 1]);
 		p.participants[2]!.retire = true;
-		const n = rejouer(p);
+		const n = replayMatch(p);
 		expect(n.participants.map((x) => x.id)).toEqual(['A', 'B']);
 		expect(n.saisies).toEqual({});
 		expect(n.id).not.toBe(p.id);
@@ -103,104 +109,104 @@ describe('feuille figée', () => {
 	it("fait commencer un joueur sans changer l'ordre de la table, et s'annule", () => {
 		const p = partie('pixies', 'A', 'B', 'C', 'D');
 		p.participants[1]!.retire = true;
-		const n = faireCommencer(p, 'C');
+		const n = putFirst(p, 'C');
 		expect(n.participants.map((x) => x.id)).toEqual(['C', 'D', 'A', 'B']);
 		expect(n.position.participant).toBe('C');
-		expect(annuler(n).participants).toEqual(p.participants);
+		expect(undo(n).participants).toEqual(p.participants);
 		/* Déjà en tête : rien à annuler. */
-		expect(faireCommencer(p, 'A').journal).toEqual([]);
-		expect(faireCommencer(p, 'B')).toBe(p);
-		expect(faireCommencer(p, 'inconnu')).toBe(p);
+		expect(putFirst(p, 'A').journal).toEqual([]);
+		expect(putFirst(p, 'B')).toBe(p);
+		expect(putFirst(p, 'inconnu')).toBe(p);
 	});
 });
 
 describe('fusion de deux appareils', () => {
 	const base = avec(partie('feuille-libre', 'A', 'B'), [0, 'A', 'points', 1]);
 	const t = base.modifieLe;
-	const a = saisir(saisir(base, 0, 'A', 'points', 5, undefined, t + 10), 1, 'A', 'points', 7, undefined, t + 11);
-	const b = changerNote(saisir(base, 0, 'A', 'points', 6, undefined, t + 20), 'Note', 'n', t + 21);
+	const a = enterValue(enterValue(base, 0, 'A', 'points', 5, undefined, t + 10), 1, 'A', 'points', 7, undefined, t + 11);
+	const b = changeNote(enterValue(base, 0, 'A', 'points', 6, undefined, t + 20), 'Note', 'n', t + 21);
 
 	it('garde les cases des deux côtés, la dernière saisie l’emporte', () => {
-		const f = fusionnerPartie(a, b);
+		const f = mergeMatch(a, b);
 		expect(contenu(f)).toMatchObject({ saisies: { '0|A|points': 6, '1|A|points': 7 }, note: 'Note' });
 	});
 	it('la valeur écartée reste dans le journal', () => {
-		const valeurs = fusionnerPartie(a, b).journal.flatMap((x) => x.changements.map((c) => c.apres));
+		const valeurs = mergeMatch(a, b).journal.flatMap((x) => x.changements.map((c) => c.apres));
 		expect(valeurs).toEqual(expect.arrayContaining([5, 6, 7]));
 	});
 	it('ne dépend ni de l’ordre ni des répétitions', () => {
-		const f = fusionnerPartie(a, b);
-		expect(fusionnerPartie(b, a)).toEqual(f);
-		expect(fusionnerPartie(f, a)).toEqual(f);
-		expect(fusionnerPartie(f, f)).toEqual(f);
+		const f = mergeMatch(a, b);
+		expect(mergeMatch(b, a)).toEqual(f);
+		expect(mergeMatch(f, a)).toEqual(f);
+		expect(mergeMatch(f, f)).toEqual(f);
 	});
 	it('à la même milliseconde, les deux appareils choisissent pareil', () => {
-		const x = saisir(base, 0, 'B', 'points', 1, undefined, t + 50);
-		const y = saisir(base, 0, 'B', 'points', 2, undefined, t + 50);
-		expect(fusionnerPartie(x, y).saisies).toEqual(fusionnerPartie(y, x).saisies);
+		const x = enterValue(base, 0, 'B', 'points', 1, undefined, t + 50);
+		const y = enterValue(base, 0, 'B', 'points', 2, undefined, t + 50);
+		expect(mergeMatch(x, y).saisies).toEqual(mergeMatch(y, x).saisies);
 	});
 	it('une annulation se propage', () => {
-		const annulee = annuler(a, t + 30);
-		const f = fusionnerPartie(a, annulee);
+		const annulee = undo(a, t + 30);
+		const f = mergeMatch(a, annulee);
 		expect(contenu(f).saisies).toEqual({ '0|A|points': 5 });
 		expect(f.refaire).toHaveLength(1);
 	});
 	it('une suppression l’emporte sur une modification', () => {
 		const s = { ...a, supprimeLe: t + 5 };
-		expect(fusionnerPartie(s, b).supprimeLe).toBe(t + 5);
-		expect(fusionnerDocument({ id: 'x', modifieLe: 9 }, { id: 'x', modifieLe: 1, supprimeLe: 1 }).supprimeLe).toBe(1);
+		expect(mergeMatch(s, b).supprimeLe).toBe(t + 5);
+		expect(mergeDocument({ id: 'x', modifieLe: 9 }, { id: 'x', modifieLe: 1, supprimeLe: 1 }).supprimeLe).toBe(1);
 	});
 	it('un changement de partage récent est gardé', () => {
-		const g = changerPartage(a, { type: 'groupe', id: 'g' }, t + 99);
-		expect(fusionnerPartie(b, g).partage).toEqual({ type: 'groupe', id: 'g' });
+		const g = changeShare(a, { type: 'groupe', id: 'g' }, t + 99);
+		expect(mergeMatch(b, g).partage).toEqual({ type: 'groupe', id: 'g' });
 	});
 });
 
 describe('format et migrations', () => {
 	it('une partie au format 1 se relit à l’identique', async () => {
 		const { default: fige } = await import('./partie-format-1.json', { with: { type: 'json' } });
-		const r = lirePartie(migrerPartie(structuredClone(fige) as unknown as Record<string, unknown>));
-		expect(r.ok && r.valeur).toEqual(fige);
-		if (r.ok) expect(calculer(r.valeur).participants.map((x) => x.total)).toEqual([40, -1]);
+		const r = parseMatch(migrateMatch(structuredClone(fige) as unknown as Record<string, unknown>));
+		expect(r.ok && r.value).toEqual(fige);
+		if (r.ok) expect(computeScores(r.value).participants.map((x) => x.total)).toEqual([40, -1]);
 	});
 	it('enchaîne les migrations sans toucher à l’original', () => {
 		const m = { 1: (d: object) => ({ ...d, b: 1 }), 2: (d: object) => ({ ...d, c: 2 }) };
 		const original = { format: 1, a: 0 };
-		expect(migrer(original, m, 3)).toEqual({ format: 3, a: 0, b: 1, c: 2 });
+		expect(migrate(original, m, 3)).toEqual({ format: 3, a: 0, b: 1, c: 2 });
 		expect(original).toEqual({ format: 1, a: 0 });
 	});
 	it('refuse un format inconnu au lieu de l’abîmer', () => {
-		expect(() => migrer({ format: 9 }, {}, 1)).toThrow(FormatTropRecent);
-		expect(() => migrer({ format: 1 }, {}, 2)).toThrow('Migration manquante');
+		expect(() => migrate({ format: 9 }, {}, 1)).toThrow(FormatTooRecent);
+		expect(() => migrate({ format: 1 }, {}, 2)).toThrow('Migration manquante');
 	});
 	it('toute partie produite par le moteur est valide pour le schéma', () => {
 		let p = avec(partie('skyjo', 'A', 'B'), [0, 'A', 'points', -2], [0, 'A', 'termine', true]);
-		p = terminer(changerNote(annuler(p), 'x', 'n'));
-		expect(lirePartie(JSON.parse(JSON.stringify(p)))).toMatchObject({ ok: true });
+		p = finishMatch(changeNote(undo(p), 'x', 'n'));
+		expect(parseMatch(JSON.parse(JSON.stringify(p)))).toMatchObject({ ok: true });
 	});
 	it('refuse une clé de saisie étrange', () => {
 		const p = JSON.parse(JSON.stringify(partie('skyjo', 'A')));
 		p.saisies['constructor'] = { v: 1, t: 1 };
-		const r = lirePartie(p);
-		expect(r.ok && Object.keys(r.valeur.saisies)).toEqual([]);
+		const r = parseMatch(p);
+		expect(r.ok && Object.keys(r.value.saisies)).toEqual([]);
 		p.saisies['n importe quoi'] = { v: 1, t: 1 };
-		expect(lirePartie(p).ok).toBe(false);
+		expect(parseMatch(p).ok).toBe(false);
 	});
 });
 
 const finie = (id: string, scores: Record<string, number>, t = 5000) => {
 	let p = partie(id, ...Object.keys(scores));
 	for (const [qui, n] of Object.entries(scores)) p = avec(p, [0, qui, 'points', n]);
-	return terminer(p, t);
+	return finishMatch(p, t);
 };
 
 describe('statistiques', () => {
 	it('points de place indépendants du nombre de joueurs, ex aequo partagés', () => {
-		const { classement } = calculer(finie('feuille-libre', { A: 9, B: 9, C: 1 }));
-		expect(classement.map((r) => pointsDePlace(r, classement))).toEqual([0.75, 0.75, 0]);
+		const { ranking: classement } = computeScores(finie('feuille-libre', { A: 9, B: 9, C: 1 }));
+		expect(classement.map((r) => rankPoints(r, classement))).toEqual([0.75, 0.75, 0]);
 	});
 	it('records selon le sens du jeu, parties en cours et supprimées exclues', () => {
-		const s = statistiques([
+		const s = computeStatistics([
 			finie('feuille-libre', { A: 10, B: 4 }),
 			finie('feuille-libre', { A: 2, B: 12 }),
 			finie('feuille-libre-bas', { A: 7, B: 3 }),
@@ -215,7 +221,7 @@ describe('statistiques', () => {
 		expect(s.joueurs.find((j) => j.nom === 'B')).toMatchObject({ victoires: 2, parties: 3, place: 67 });
 	});
 	it('ligue : seulement les jeux communs, records comparés dans le bon sens', () => {
-		const l = ligue([
+		const l = league([
 			{ id: 'g1', parties: [finie('feuille-libre-bas', { A: 7, B: 3 }), finie('feuille-libre', { A: 1, B: 2 })] },
 			{ id: 'g2', parties: [finie('feuille-libre-bas', { C: 5, D: 6 })] }
 		]);
@@ -227,21 +233,54 @@ describe('statistiques', () => {
 	});
 });
 
+describe('rounds on screen', () => {
+	const libre = () => partie('feuille-libre', 'A', 'B');
+	it('shows every tab of a game with a known number of rounds, and the end', () => {
+		expect(allRounds(partie('7-wonders', 'A', 'B', 'C'))).toEqual([0]);
+		expect(allRounds(partie('pixies', 'A', 'B'))).toEqual([0, 1, 2]);
+		expect(allRounds(addRound(libre()))).toEqual([0, 1]);
+		expect(allRounds(partie('arcs', 'A', 'B')).at(-1)).toBe('F');
+	});
+	it('opens the rounds up to the one touched, never beyond the last', () => {
+		const p = openRound(partie('pixies', 'A', 'B'), 2);
+		expect(p.manches).toBe(3);
+		expect(openRound(p, 9).manches).toBe(3);
+		expect(openRound(p, 'F')).toBe(p);
+		expect(p.position.manche).toBe(0);
+	});
+	it('adds a round and goes there, for the same player or another', () => {
+		expect(addAndOpenRound(libre()).position).toEqual({ vue: 'saisie', participant: 'A', manche: 1 });
+		expect(addAndOpenRound(libre(), 'B').position).toEqual({ vue: 'saisie', participant: 'B', manche: 1 });
+	});
+	it('shows the cell that was undone', () => {
+		const p = moveTo(avec(openRound(libre(), 1), [1, 'B', 'points', 5]), { manche: 0 });
+		expect(showChange(undo(p), p.journal.at(-1)!).position).toMatchObject({ participant: 'B', manche: 1 });
+	});
+	it('leaves a round that no longer exists', () => {
+		const p = addAndOpenRound(libre());
+		expect(showChange(undo(p), p.journal.at(-1)!).position).toMatchObject({ participant: 'A', manche: 0 });
+	});
+	it('goes to the end of the match when its cell was undone', () => {
+		const action = { id: 'x', t: 1, libelle: '', changements: [{ c: 's:F|B|points', avant: null, apres: 1 }] };
+		expect(showChange(libre(), action).position).toMatchObject({ participant: 'B', manche: 'F' });
+	});
+});
+
 describe('textes et CSV', () => {
 	it('phrases de résultat', () => {
-		expect(phraseResultat(finie('feuille-libre', { A: 9, B: 1 }))).toBe('Victoire de A avec 9 points.');
-		expect(phraseResultat(finie('feuille-libre', { A: 9, B: 9, C: 9 }))).toBe(
+		expect(resultSentence(finie('feuille-libre', { A: 9, B: 1 }))).toBe('Victoire de A avec 9 points.');
+		expect(resultSentence(finie('feuille-libre', { A: 9, B: 9, C: 9 }))).toBe(
 			'Victoire partagée entre A, B et C avec 9 points.'
 		);
-		expect(phraseResultat(partie('pixies', 'A', 'B'))).toBe('Aucun score saisi.');
+		expect(resultSentence(partie('pixies', 'A', 'B'))).toBe('Aucun score saisi.');
 	});
 	it('résumé copié', () => {
-		const texte = resume(finie('feuille-libre', { A: 9, B: -1 }));
+		const texte = matchSummary(finie('feuille-libre', { A: 9, B: -1 }));
 		expect(texte).toContain('1. A : 9\n2. B : −1');
 	});
 	it('CSV : vide distinct de zéro, texte échappé, pas de formule', () => {
 		const p = avec(partie('feuille-libre', '=1+1', 'B;"x"', 'C'), [0, '=1+1', 'points', -4], [0, 'C', 'points', 0]);
-		const lignes = csv(p).split('\r\n');
+		const lignes = matchCsv(p).split('\r\n');
 		expect(lignes[0]).toBe(`\ufeffManche;Catégorie;'=1+1;"B;""x""";C`);
 		expect(lignes[1]).toBe('Manche 1;Points;-4;;0');
 	});

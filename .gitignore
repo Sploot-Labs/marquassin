@@ -1,6 +1,8 @@
 node_modules
 .svelte-kit
 build
+# Written by « npm run games »
+/src/lib/generated
 donnees
 test-results
 playwright-report

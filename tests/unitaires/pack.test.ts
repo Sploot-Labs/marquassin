@@ -10,7 +10,7 @@ const adresse = 'http://127.0.0.1:4197';
 let serveur: ChildProcess;
 beforeAll(async () => {
 	for (const f of ['visuels.js', 'yahtzee-logo.webp', 'visuels.json', 'sources.json', 'secret.txt']) writeFileSync(join(dossier, f), f);
-	serveur = spawn(process.execPath, ['serveur/index.ts'], {
+	serveur = spawn(process.execPath, ['server/index.ts'], {
 		env: { ...process.env, PORT: '4197', BASE_DONNEES: ':memory:', SITE: join(dossier, 'site-absent'), VISUELS: dossier }
 	});
 	while (!(await fetch(`${adresse}/api/etat`).then((r) => r.ok, () => false))) await new Promise((r) => setTimeout(r, 100));

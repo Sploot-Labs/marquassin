@@ -1,0 +1,333 @@
+{
+	"type": "partie",
+	"document": {
+		"id": "00000000000000000000000000000001",
+		"format": 1,
+		"partage": {
+			"type": "compte",
+			"id": "c1"
+		},
+		"creeLe": 1766600001000,
+		"modifieLe": 1766600011000,
+		"feuille": {
+			"format": 1,
+			"id": "pixies",
+			"version": 1,
+			"nom": "Pixies",
+			"symbole": "feuille",
+			"ambiance": "sous-bois",
+			"motsCles": [
+				"cartes",
+				"nature",
+				"bombyx",
+				"zone"
+			],
+			"joueurs": {
+				"min": 2,
+				"max": 5
+			},
+			"mode": "individuel",
+			"manches": 3,
+			"gagnant": "plus-haut",
+			"champs": [
+				{
+					"id": "cartes",
+					"type": "cases",
+					"libelle": "Cartes validées",
+					"unite": "la carte",
+					"valeurs": [
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9
+					]
+				},
+				{
+					"id": "spirales",
+					"type": "compteur",
+					"libelle": "Spirales",
+					"unite": "une spirale",
+					"min": 0,
+					"max": 99,
+					"aide": "Avec celles des cartes spéciales"
+				},
+				{
+					"id": "croix",
+					"type": "compteur",
+					"libelle": "Croix",
+					"unite": "une croix",
+					"min": 0,
+					"max": 99,
+					"aide": "1 point perdu par croix"
+				},
+				{
+					"id": "zone",
+					"type": "compteur",
+					"libelle": "Plus grande zone",
+					"unite": "une carte de zone",
+					"valeurs": [
+						0,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9
+					],
+					"aide": "Même couleur, 2 cartes au minimum"
+				}
+			],
+			"calculs": [
+				{
+					"id": "points-zone",
+					"libelle": "Points de zone",
+					"valeur": {
+						"produit": [
+							"zone",
+							{
+								"parManche": [
+									2,
+									3,
+									4
+								]
+							}
+						]
+					}
+				}
+			],
+			"score": {
+				"somme": [
+					"cartes",
+					"spirales",
+					{
+						"oppose": "croix"
+					},
+					"points-zone"
+				]
+			},
+			"source": {
+				"titre": "Livret de règles Pixies, Bombyx",
+				"url": "https://ilo307.fidelio.ca/Public/img/catalog/PIXIES_rulebook_FR.pdf",
+				"consulteLe": "2026-12-25"
+			},
+			"remarques": [
+				"La zone vaut 2, 3 puis 4 points par carte selon la manche.",
+				"En cas d'égalité, la victoire est partagée."
+			]
+		},
+		"participants": [
+			{
+				"id": "a",
+				"nom": "Alix",
+				"couleur": "rouge",
+				"symbole": "etoile",
+				"joueurs": [
+					{
+						"id": "j-a",
+						"nom": "Alix"
+					}
+				]
+			},
+			{
+				"id": "b",
+				"nom": "Noé",
+				"couleur": "bleu",
+				"symbole": "lune",
+				"joueurs": [
+					{
+						"id": "j-b",
+						"nom": "Noé"
+					}
+				]
+			}
+		],
+		"manches": 2,
+		"saisies": {
+			"0|a|cartes": {
+				"v": [
+					1,
+					5,
+					7,
+					8
+				],
+				"t": 1766600002000
+			},
+			"0|a|spirales": {
+				"v": 15,
+				"t": 1766600003000
+			},
+			"0|a|croix": {
+				"v": 4,
+				"t": 1766600004000
+			},
+			"0|a|zone": {
+				"v": 4,
+				"t": 1766600005000
+			},
+			"0|b|croix": {
+				"v": null,
+				"t": 1766600007000
+			},
+			"0|b|cartes": {
+				"v": [
+					2,
+					9
+				],
+				"t": 1766600008000,
+				"o": "photo"
+			},
+			"0|b|spirales": {
+				"v": 3,
+				"t": 1766600008000,
+				"o": "photo"
+			},
+			"1|a|spirales": {
+				"v": null,
+				"t": 1766600011000
+			}
+		},
+		"note": "",
+		"statut": "en-cours",
+		"termineeLe": null,
+		"dates": {
+			"manches": 1766600009000
+		},
+		"journal": [
+			{
+				"id": "00000000000000000000000000000002",
+				"t": 1766600002000,
+				"libelle": "Cartes validées de Alix, manche 1",
+				"changements": [
+					{
+						"c": "s:0|a|cartes",
+						"avant": null,
+						"apres": [
+							1,
+							5,
+							7,
+							8
+						]
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000003",
+				"t": 1766600003000,
+				"libelle": "Spirales de Alix, manche 1",
+				"changements": [
+					{
+						"c": "s:0|a|spirales",
+						"avant": null,
+						"apres": 15
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000004",
+				"t": 1766600004000,
+				"libelle": "Croix de Alix, manche 1",
+				"changements": [
+					{
+						"c": "s:0|a|croix",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000005",
+				"t": 1766600005000,
+				"libelle": "Plus grande zone de Alix, manche 1",
+				"changements": [
+					{
+						"c": "s:0|a|zone",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000006",
+				"t": 1766600006000,
+				"libelle": "Croix de Noé, manche 1",
+				"changements": [
+					{
+						"c": "s:0|b|croix",
+						"avant": null,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000007",
+				"t": 1766600007000,
+				"libelle": "Croix de Noé, manche 1",
+				"changements": [
+					{
+						"c": "s:0|b|croix",
+						"avant": 2,
+						"apres": null
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000008",
+				"t": 1766600008000,
+				"libelle": "Photo de Noé, manche 1",
+				"changements": [
+					{
+						"c": "s:0|b|cartes",
+						"avant": null,
+						"apres": [
+							2,
+							9
+						]
+					},
+					{
+						"c": "s:0|b|spirales",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000009",
+				"t": 1766600009000,
+				"libelle": "Manche 2 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 1,
+						"apres": 2
+					}
+				]
+			}
+		],
+		"refaire": [
+			{
+				"id": "0000000000000000000000000000000a",
+				"t": 1766600010000,
+				"libelle": "Spirales de Alix, manche 2",
+				"changements": [
+					{
+						"c": "s:1|a|spirales",
+						"avant": null,
+						"apres": 6
+					}
+				]
+			}
+		],
+		"position": {
+			"vue": "tableau",
+			"participant": "b",
+			"manche": 1
+		}
+	}
+}

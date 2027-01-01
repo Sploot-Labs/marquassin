@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { avec, exemples, jeu, jouerExemple, partie, participants } from './aides.ts';
-import { calculer } from '../../src/lib/moteur/calcul.ts';
-import { lireFeuille } from '../../src/lib/moteur/schema.ts';
-import { phraseResultat } from '../../src/lib/moteur/textes.ts';
-import { creerPartie, suivant } from '../../src/lib/moteur/partie.ts';
-import type { Expr, Feuille, Valeur } from '../../src/lib/moteur/types.ts';
+import { parseSheet } from '../../src/lib/domains/games/model/sheet-schema.ts';
+import type { Expr, Sheet, Value } from '../../src/lib/domains/games/model/sheet.ts';
+import { createMatch, nextStep } from '../../src/lib/domains/match/model/play.ts';
+import { computeScores } from '../../src/lib/domains/match/model/scoring.ts';
+import { resultSentence } from '../../src/lib/domains/match/model/text.ts';
 
 describe('exemples de chaque jeu', () => {
 	for (const [id, cas] of Object.entries(exemples()))
@@ -18,19 +18,17 @@ describe('exemples de chaque jeu', () => {
 			});
 	it('une victoire désignée passe devant les points et clôt la partie', () => {
 		const p = avec(partie('7-wonders-duel', 'Zoé', 'Max'), [0, 'Zoé', 'bleues', 30], [0, 'Max', 'militaire-immediate', true]);
-		const r = calculer(p);
-		expect(r.finAtteinte).toBe(true);
-		expect(r.casesVides).toBe(0);
-		expect(r.classement[0]?.participant.nom).toBe('Max');
-		expect(phraseResultat(p, r)).toBe('Victoire de Max : suprématie militaire.');
+		const r = computeScores(p);
+		expect(r.endReached).toBe(true);
+		expect(r.emptyCells).toBe(0);
+		expect(r.ranking[0]?.participant.nom).toBe('Max');
+		expect(resultSentence(p, r)).toBe('Victoire de Max : suprématie militaire.');
 	});
 	it('tous les fichiers de jeu sont valides et ont un exemple', () => {
-		const ids = readdirSync(join(import.meta.dirname, '../../src/lib/jeux'))
-			.filter((f) => f.endsWith('.json'))
-			.map((f) => f.slice(0, -5));
+		const ids = readdirSync(join(import.meta.dirname, '../../src/lib/domains/games/catalog'));
 		const connus = exemples();
 		for (const id of ids) {
-			expect(lireFeuille(jeu(id)), id).toMatchObject({ ok: true });
+			expect(parseSheet(jeu(id)), id).toMatchObject({ ok: true });
 			expect(connus[id]?.length, id).toBeGreaterThan(0);
 		}
 	});
@@ -38,34 +36,34 @@ describe('exemples de chaque jeu', () => {
 
 describe('cases vides', () => {
 	it('un bonus de majorité attend la saisie', () => {
-		const r = calculer(partie('cascadia', 'A', 'B', 'C'));
-		expect(r.participants[0]!.manches[0]!.calculs['bonus-montagnes']).toBeNull();
+		const r = computeScores(partie('cascadia', 'A', 'B', 'C'));
+		expect(r.participants[0]!.rounds[0]!.computations['bonus-montagnes']).toBeNull();
 	});
 	it('distingue vide et zéro', () => {
 		const p = partie('feuille-libre', 'A', 'B');
-		expect(calculer(p).participants[0]!.total).toBeNull();
+		expect(computeScores(p).participants[0]!.total).toBeNull();
 		const zero = avec(p, [0, 'A', 'points', 0]);
-		expect(calculer(zero).participants[0]!.total).toBe(0);
-		expect(calculer(zero).casesVides).toBe(1);
+		expect(computeScores(zero).participants[0]!.total).toBe(0);
+		expect(computeScores(zero).emptyCells).toBe(1);
 	});
 	it('un participant sans score passe après un score négatif et ne gagne pas', () => {
-		const r = calculer(avec(partie('feuille-libre', 'A', 'B'), [0, 'B', 'points', -30]));
-		expect(r.classement.map((x) => x.participant.id)).toEqual(['B', 'A']);
-		expect(r.classement[1]!.gagnant).toBe(false);
+		const r = computeScores(avec(partie('feuille-libre', 'A', 'B'), [0, 'B', 'points', -30]));
+		expect(r.ranking.map((x) => x.participant.id)).toEqual(['B', 'A']);
+		expect(r.ranking[1]!.winner).toBe(false);
 	});
 	it('compte un score partiel et signale ce qui manque', () => {
-		const r = calculer(avec(partie('pixies', 'A', 'B'), [0, 'A', 'cartes', [9, 8]]));
-		expect(r.participants[0]!.manches[0]).toMatchObject({
+		const r = computeScores(avec(partie('pixies', 'A', 'B'), [0, 'A', 'cartes', [9, 8]]));
+		expect(r.participants[0]!.rounds[0]).toMatchObject({
 			score: 17,
-			manquants: ['spirales', 'croix', 'zone']
+			missing: ['spirales', 'croix', 'zone']
 		});
 	});
 	it('effacer une case la rend vide, pas nulle', () => {
 		const p = avec(partie('feuille-libre', 'A', 'B'), [0, 'A', 'points', 4], [0, 'A', 'points', null]);
-		expect(calculer(p).participants[0]!.total).toBeNull();
+		expect(computeScores(p).participants[0]!.total).toBeNull();
 	});
 	it("aucun gagnant tant que rien n'est saisi", () => {
-		expect(calculer(partie('pixies', 'A', 'B')).classement.some((x) => x.gagnant)).toBe(false);
+		expect(computeScores(partie('pixies', 'A', 'B')).ranking.some((x) => x.winner)).toBe(false);
 	});
 });
 
@@ -78,7 +76,7 @@ describe('classement', () => {
 			[0, 'C', 'points', 5],
 			[0, 'D', 'points', 1]
 		);
-		expect(calculer(p).classement.map((x) => [x.participant.id, x.rang, x.exAequo])).toEqual([
+		expect(computeScores(p).ranking.map((x) => [x.participant.id, x.rank, x.tied])).toEqual([
 			['B', 1, false],
 			['A', 2, true],
 			['C', 2, true],
@@ -92,10 +90,10 @@ describe('classement', () => {
 			[0, 'B', 'pieces', 3],
 			[0, 'C', 'pieces', 0]
 		);
-		expect(calculer(base).departage).toBe('Trésor');
-		const egal = calculer(avec(base, [0, 'B', 'pieces', 4]));
-		expect(egal.departage).toBeNull();
-		expect(egal.classement.filter((x) => x.gagnant)).toHaveLength(2);
+		expect(computeScores(base).tieBreak).toBe('Trésor');
+		const egal = computeScores(avec(base, [0, 'B', 'pieces', 4]));
+		expect(egal.tieBreak).toBeNull();
+		expect(egal.ranking.filter((x) => x.winner)).toHaveLength(2);
 	});
 	it('ignore un participant retiré, y compris dans les comparaisons', () => {
 		const p = avec(
@@ -105,36 +103,36 @@ describe('classement', () => {
 			[0, 'B', 'points', 2],
 			[0, 'C', 'points', 20]
 		);
-		expect(calculer(p).participants[0]!.total).toBe(20);
+		expect(computeScores(p).participants[0]!.total).toBe(20);
 		p.participants[1]!.retire = true;
-		const r = calculer(p);
+		const r = computeScores(p);
 		expect(r.participants[0]!.total).toBe(10);
-		expect(r.classement).toHaveLength(2);
+		expect(r.ranking).toHaveLength(2);
 	});
 });
 
 describe('fin de partie', () => {
 	it('Skyjo : quand une manche complète atteint 100', () => {
 		const p = avec(partie('skyjo', 'A', 'B'), [0, 'A', 'points', 101]);
-		expect(calculer(p).finAtteinte).toBe(false);
-		expect(calculer(avec(p, [0, 'B', 'points', 3])).finAtteinte).toBe(true);
+		expect(computeScores(p).endReached).toBe(false);
+		expect(computeScores(avec(p, [0, 'B', 'points', 3])).endReached).toBe(true);
 	});
 	it('Pixies : après la troisième manche complète', () => {
 		const p = partie('pixies', 'A', 'B');
 		p.position.participant = 'B';
-		expect(suivant(p)).toEqual({ type: 'nouvelle-manche', participant: 'A' });
-		expect(suivant({ ...p, manches: 3, position: { ...p.position, manche: 2 } })).toEqual({
+		expect(nextStep(p)).toEqual({ type: 'nouvelle-manche', participant: 'A' });
+		expect(nextStep({ ...p, manches: 3, position: { ...p.position, manche: 2 } })).toEqual({
 			type: 'terminer'
 		});
 	});
 	it('8 joueurs à Skull King : 8 cartes au plus', () => {
 		const p = { ...partie('skull-king', ...'ABCDEFGH'), manches: 10 };
-		expect(calculer(p).participants[0]!.manches[9]!.calculs.cartes).toBe(8);
+		expect(computeScores(p).participants[0]!.rounds[9]!.computations.cartes).toBe(8);
 	});
 });
 
 describe('opérations', () => {
-	const f = (score: Expr, final?: Expr): Feuille => ({
+	const f = (score: Expr, final?: Expr): Sheet => ({
 		...jeu('feuille-libre'),
 		champs: [
 			{ id: 'a', type: 'nombre', libelle: 'A' },
@@ -145,13 +143,13 @@ describe('opérations', () => {
 		final
 	});
 	const score = (e: Expr, a: number | null, b: number | null) =>
-		calculer(
+		computeScores(
 			avec(
-				creerPartie(f(e), participants('A', 'B'), { type: 'appareil' }, 1),
+				createMatch(f(e), participants('A', 'B'), { type: 'appareil' }, 1),
 				[0, 'A', 'a', a],
 				[0, 'A', 'b', b]
 			)
-		).participants[0]!.manches[0]!.score;
+		).participants[0]!.rounds[0]!.score;
 	it.each<[Expr, number | null, number | null, number | null]>([
 		[{ somme: ['a', 'b'] }, 2, null, 2],
 		[{ produit: ['a', 'b'] }, 2, null, null],
@@ -176,11 +174,11 @@ describe('opérations', () => {
 	});
 	it('ajoute les points de fin de partie au total', () => {
 		const p = avec(
-			creerPartie(f('a', { produit: ['z', 2] }), participants('A'), { type: 'appareil' }, 1),
+			createMatch(f('a', { produit: ['z', 2] }), participants('A'), { type: 'appareil' }, 1),
 			[0, 'A', 'a', 10],
 			['F', 'A', 'z', -3]
 		);
-		expect(calculer(p).participants[0]!.total).toBe(4);
+		expect(computeScores(p).participants[0]!.total).toBe(4);
 	});
 });
 
@@ -197,19 +195,19 @@ describe('schéma', () => {
 		['texte', 'bonjour'],
 		['rien', null]
 	])('refuse : %s', (_, d) => {
-		expect(lireFeuille(d).ok).toBe(false);
+		expect(parseSheet(d).ok).toBe(false);
 	});
 	it('refuse un calcul trop profond sans planter', () => {
 		let e: unknown = 1;
 		for (let i = 0; i < 5000; i++) e = { oppose: e };
-		expect(lireFeuille({ ...base, score: e }).ok).toBe(false);
+		expect(parseSheet({ ...base, score: e }).ok).toBe(false);
 	});
 	it('refuse un calcul trop large', () => {
 		const large = { somme: Array(40).fill({ somme: Array(40).fill(1) }) };
-		expect(lireFeuille({ ...base, score: large }).ok).toBe(false);
+		expect(parseSheet({ ...base, score: large }).ok).toBe(false);
 	});
 	it("un calcul ne peut pas se citer lui-même", () => {
 		const calculs = [{ id: 'x', libelle: 'X', valeur: 'x' }];
-		expect(lireFeuille({ ...base, calculs, score: 'x' }).ok).toBe(false);
+		expect(parseSheet({ ...base, calculs, score: 'x' }).ok).toBe(false);
 	});
 });

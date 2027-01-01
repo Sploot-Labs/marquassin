@@ -1,21 +1,24 @@
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { CATALOG, readGames } from '../../scripts/games.ts';
 import type Anthropic from '@anthropic-ai/sdk';
 import { expect, test, vi } from 'vitest';
-import { consigne, ecrire } from '../../outils/demande/ecrire.ts';
-import { ajouter, aRelire, editeurConnu, preuveDans, verifier, type Proposition } from '../../outils/demande/verifier.ts';
+import { consigne, ecrire } from '../../scripts/game-request/write.ts';
+import { aRelire, editeurConnu, preuveDans, store, verifier, type Proposition } from '../../scripts/game-request/proposal.ts';
 
-const lire = (f: string) => JSON.parse(readFileSync(f, 'utf8'));
+const lire = (f: string) => JSON.parse(readFileSync(join(CATALOG, 'skyjo', `${f}.json`), 'utf8'));
 /* Une vraie feuille sous un autre nom : elle passe tous les contrôles. */
 function bonne() {
-	const feuille = { ...lire('src/lib/jeux/skyjo.json'), id: 'jeu-d-essai', nom: "Jeu d'essai" };
+	const feuille = { ...lire('sheet'), id: 'jeu-d-essai', nom: "Jeu d'essai" };
 	feuille.source = { titre: 'Livret', url: 'https://www.gigamic.com/livret.pdf', consulteLe: '2026-12-26' };
-	const { ardoise, accent, plein, forme } = lire('src/lib/univers.json').skyjo;
+	const { ardoise, accent, plein, forme } = lire('emblem');
 	return {
 		feuille,
-		exemples: lire('tests/unitaires/exemples/skyjo.json'),
-		presentation: lire('src/lib/presentations.json').skyjo,
+		exemples: lire('examples'),
+		presentation: (({ video: _, ...look }) => look)(lire('look')),
 		univers: { ardoise, accent, plein, forme },
-		boite: lire('src/lib/boites.json').skyjo,
+		boite: lire('box'),
 		citation: 'Exemple : Ana marque 20 points car elle double ses 10 points, Bob marque 24 points et Cléo 10 points.'
 	};
 }
@@ -73,12 +76,22 @@ test('une feuille sans preuve attend une relecture', async () => {
 	expect(await aRelire(p, chercher)).toMatch(/liste/);
 	expect(chercher).not.toHaveBeenCalled();
 });
-test("ranger une entrée ne touche pas aux autres", () => {
-	const avant = readFileSync('src/lib/univers.json', 'utf8');
-	const apres = ajouter(avant, 'jeu-d-essai', '{"a": 1}');
-	expect(apres.startsWith(avant.trimEnd().slice(0, -1).trimEnd())).toBe(true);
-	expect(JSON.parse(apres)['jeu-d-essai']).toEqual({ a: 1 });
-	expect(() => ajouter(avant, 'skyjo', '{}')).toThrow();
+test('storing a game creates one complete folder and touches nothing else', () => {
+	const catalog = mkdtempSync(join(tmpdir(), 'catalog-'));
+	try {
+		cpSync(join(CATALOG, 'skyjo'), join(catalog, 'skyjo'), { recursive: true });
+		const v = verifier(bonne());
+		if (!v.ok) throw new Error(v.defauts.join());
+		store(v.valeur, catalog);
+		expect(readdirSync(catalog)).toEqual(['jeu-d-essai', 'skyjo']);
+		/* The same list as in .github/workflows/nouveau-jeu.yml, which refuses anything else. */
+		expect(readdirSync(join(catalog, 'jeu-d-essai'))).toEqual(['box.json', 'emblem.json', 'examples.json', 'look.json', 'sheet.json']);
+		expect(readFileSync('.github/workflows/nouveau-jeu.yml', 'utf8')).toContain('catalog/$ID/%s.json\\n" box emblem examples look sheet |');
+		expect(readGames(catalog).map((g) => g.id)).toEqual(['jeu-d-essai', 'skyjo']);
+		expect(() => store(v.valeur, catalog)).toThrow();
+	} finally {
+		rmSync(catalog, { recursive: true });
+	}
 });
 
 /* Un faux Claude, qui rejoue des réponses. */
@@ -111,6 +124,14 @@ test('une question, un refus et des échecs répétés arrêtent le travail', as
 	expect(await ecrire(claude(...Array(6).fill(fausse)).client, 'x')).toMatchObject({ statut: 'echec' });
 });
 test('la consigne donne le format et ne contient aucune demande', () => {
-	expect(consigne()).toContain('schemaFeuille');
+	expect(consigne()).toContain('sheetSchema');
 	expect(consigne().length).toBeLessThan(150_000);
+});
+
+test('the instructions give the whole format of a sheet, as the code checks it', () => {
+	const text = consigne();
+	const [types, schema] = ['types', 'schema'].map((t) => text.slice(text.indexOf(`<${t}>`), text.indexOf(`</${t}>`)));
+	for (const name of ['interface Sheet', 'type Expr', 'type Condition', 'type Field']) expect(types).toContain(name);
+	for (const operation of ['somme', 'produit', 'oppose', 'parManche', 'table', 'paliers', 'si']) expect(types).toContain(operation);
+	for (const name of ['sheetSchema', 'findInconsistency', 'const identifier', 'const list']) expect(schema).toContain(name);
 });

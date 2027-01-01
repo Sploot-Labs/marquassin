@@ -4,20 +4,20 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
-import { ouvrirBase } from '../../serveur/base.ts';
+import { openDatabase } from '../../server/shared/database.ts';
 
 const dossier = mkdtempSync(join(tmpdir(), 'marquassin-corps-'));
 const adresse = 'http://localhost:4198';
 let serveur: ChildProcess;
 beforeAll(async () => {
 	const chemin = join(dossier, 'base.db');
-	const base = ouvrirBase(chemin);
+	const base = openDatabase(chemin);
 	base.prepare('INSERT INTO comptes VALUES (?, ?, 1)').run('1'.repeat(32), 'Ana');
 	base
 		.prepare('INSERT INTO sessions VALUES (?, ?, ?)')
 		.run(createHash('sha256').update('jeton').digest('hex'), '1'.repeat(32), Date.now() + 1e9);
 	base.close();
-	serveur = spawn(process.execPath, ['serveur/index.ts'], { env: { ...process.env, PORT: '4198', ORIGINE: adresse, BASE_DONNEES: chemin } });
+	serveur = spawn(process.execPath, ['server/index.ts'], { env: { ...process.env, PORT: '4198', ORIGINE: adresse, BASE_DONNEES: chemin } });
 	while (!(await fetch(`${adresse}/api/etat`).then((r) => r.ok, () => false))) await new Promise((r) => setTimeout(r, 100));
 }, 20_000);
 afterAll(async () => {

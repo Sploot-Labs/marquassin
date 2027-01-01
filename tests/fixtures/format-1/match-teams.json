@@ -1,0 +1,259 @@
+{
+	"type": "partie",
+	"document": {
+		"id": "00000000000000000000000000000017",
+		"format": 1,
+		"partage": {
+			"type": "appareil"
+		},
+		"creeLe": 1766600026000,
+		"modifieLe": 1766600030000,
+		"feuille": {
+			"format": 1,
+			"id": "feuille-libre-equipes",
+			"version": 1,
+			"nom": "Feuille libre par équipes",
+			"symbole": "equipe",
+			"motsCles": [
+				"générique",
+				"libre",
+				"simple",
+				"tous les jeux",
+				"belote",
+				"équipe"
+			],
+			"joueurs": {
+				"min": 2,
+				"max": 12
+			},
+			"mode": "equipes",
+			"manches": null,
+			"gagnant": "plus-haut",
+			"champs": [
+				{
+					"id": "points",
+					"type": "nombre",
+					"libelle": "Points",
+					"min": -99999,
+					"max": 99999
+				}
+			],
+			"score": "points"
+		},
+		"participants": [
+			{
+				"id": "e1",
+				"nom": "Les verts",
+				"couleur": "vert",
+				"symbole": "etoile",
+				"joueurs": [
+					{
+						"id": "j-e1",
+						"nom": "Les verts"
+					},
+					{
+						"id": "j-x",
+						"nom": "Sacha"
+					}
+				]
+			},
+			{
+				"id": "e2",
+				"nom": "Les bleus",
+				"couleur": "bleu",
+				"symbole": "lune",
+				"joueurs": [
+					{
+						"id": "j-e2",
+						"nom": "Les bleus"
+					},
+					{
+						"id": "j-y",
+						"nom": "Lou"
+					}
+				]
+			},
+			{
+				"id": "e3",
+				"nom": "Les jaunes",
+				"couleur": "jaune",
+				"symbole": "etoile",
+				"joueurs": [
+					{
+						"id": "j-e3",
+						"nom": "Les jaunes"
+					}
+				],
+				"retire": true
+			}
+		],
+		"manches": 1,
+		"saisies": {
+			"0|e1|points": {
+				"v": 12,
+				"t": 1766600027000
+			},
+			"0|e2|points": {
+				"v": -3,
+				"t": 1766600028000
+			},
+			"0|e3|points": {
+				"v": 50,
+				"t": 1766600029000
+			}
+		},
+		"note": "",
+		"statut": "en-cours",
+		"termineeLe": null,
+		"dates": {
+			"participants": 1766600030000
+		},
+		"journal": [
+			{
+				"id": "00000000000000000000000000000018",
+				"t": 1766600027000,
+				"libelle": "Points de Les verts, manche 1",
+				"changements": [
+					{
+						"c": "s:0|e1|points",
+						"avant": null,
+						"apres": 12
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000019",
+				"t": 1766600028000,
+				"libelle": "Points de Les bleus, manche 1",
+				"changements": [
+					{
+						"c": "s:0|e2|points",
+						"avant": null,
+						"apres": -3
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000001a",
+				"t": 1766600029000,
+				"libelle": "Points de Les jaunes, manche 1",
+				"changements": [
+					{
+						"c": "s:0|e3|points",
+						"avant": null,
+						"apres": 50
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000001b",
+				"t": 1766600030000,
+				"libelle": "Les jaunes retirés",
+				"changements": [
+					{
+						"c": "participants",
+						"avant": [
+							{
+								"id": "e1",
+								"nom": "Les verts",
+								"couleur": "vert",
+								"symbole": "etoile",
+								"joueurs": [
+									{
+										"id": "j-e1",
+										"nom": "Les verts"
+									},
+									{
+										"id": "j-x",
+										"nom": "Sacha"
+									}
+								]
+							},
+							{
+								"id": "e2",
+								"nom": "Les bleus",
+								"couleur": "bleu",
+								"symbole": "lune",
+								"joueurs": [
+									{
+										"id": "j-e2",
+										"nom": "Les bleus"
+									},
+									{
+										"id": "j-y",
+										"nom": "Lou"
+									}
+								]
+							},
+							{
+								"id": "e3",
+								"nom": "Les jaunes",
+								"couleur": "jaune",
+								"symbole": "etoile",
+								"joueurs": [
+									{
+										"id": "j-e3",
+										"nom": "Les jaunes"
+									}
+								]
+							}
+						],
+						"apres": [
+							{
+								"id": "e1",
+								"nom": "Les verts",
+								"couleur": "vert",
+								"symbole": "etoile",
+								"joueurs": [
+									{
+										"id": "j-e1",
+										"nom": "Les verts"
+									},
+									{
+										"id": "j-x",
+										"nom": "Sacha"
+									}
+								]
+							},
+							{
+								"id": "e2",
+								"nom": "Les bleus",
+								"couleur": "bleu",
+								"symbole": "lune",
+								"joueurs": [
+									{
+										"id": "j-e2",
+										"nom": "Les bleus"
+									},
+									{
+										"id": "j-y",
+										"nom": "Lou"
+									}
+								]
+							},
+							{
+								"id": "e3",
+								"nom": "Les jaunes",
+								"couleur": "jaune",
+								"symbole": "etoile",
+								"joueurs": [
+									{
+										"id": "j-e3",
+										"nom": "Les jaunes"
+									}
+								],
+								"retire": true
+							}
+						]
+					}
+				]
+			}
+		],
+		"refaire": [],
+		"position": {
+			"vue": "saisie",
+			"participant": "e1",
+			"manche": 0
+		}
+	}
+}

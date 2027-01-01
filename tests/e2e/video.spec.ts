@@ -22,5 +22,5 @@ test('une feuille libre ne propose pas de vidéo', async ({ page }) => {
 	await page.goto('nouvelle/?jeu=feuille-libre');
 	await expect(page.getByRole('heading', { name: 'Feuille libre' })).toBeVisible();
 	await expect(page.getByRole('link', { name: NOM })).toHaveCount(0);
-	await expect(page.locator('.place-video')).toHaveCount(0);
+	await expect(page.locator('.video-slot')).toHaveCount(0);
 });

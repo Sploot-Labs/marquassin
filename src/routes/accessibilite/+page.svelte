@@ -1,5 +1,5 @@
 <svelte:head><title>Déclaration d'accessibilité, Marquassin</title></svelte:head>
-<div class="pile">
+<div class="stack">
 	<h1>Déclaration d'accessibilité</h1>
 	<p>Ce site vise les critères du RGAA 4.1.2 et des WCAG 2.2, niveau AA.</p>
 	<h2>État de conformité</h2>

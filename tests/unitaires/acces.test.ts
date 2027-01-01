@@ -3,30 +3,30 @@ import { DatabaseSync } from 'node:sqlite';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { blocReseau } from '../../serveur/acces.ts';
-import { creerApi } from '../../serveur/api.ts';
-import { ETAPES, ouvrirBase } from '../../serveur/base.ts';
-import type { Message } from '../../serveur/courriel.ts';
+import { networkBlock } from '../../server/domains/accounts/email-access.ts';
+import { createApi } from '../../server/api.ts';
+import { STEPS, openDatabase } from '../../server/shared/database.ts';
+import type { Mail } from '../../server/domains/accounts/mailer.ts';
 
 const ORIGINE = 'https://scores.test';
 const PERIME = 'Ce code ne marche plus. Demandez-en un nouveau.';
 let base: DatabaseSync;
-let api: ReturnType<typeof creerApi>;
+let api: ReturnType<typeof createApi>;
 let t: number;
-let boite: Message[];
+let boite: Mail[];
 let panne: boolean;
 let limite: number;
 let nIp = 0;
 const courriel = () => ({
-	limite,
-	envoyer: async (m: Message) => {
+	limit: limite,
+	send: async (m: Mail) => {
 		if (panne) throw new Error('Brevo répond 500');
 		boite.push(m);
 	}
 });
-const demarrer = () => (api = creerApi(base, { origine: ORIGINE, courriel: courriel() }, () => t));
+const demarrer = () => (api = createApi(base, { origin: ORIGINE, mail: courriel() }, () => t));
 beforeEach(() => {
-	base = ouvrirBase(':memory:');
+	base = openDatabase(':memory:');
 	t = Date.now();
 	boite = [];
 	panne = false;
@@ -36,10 +36,10 @@ beforeEach(() => {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Libre = any;
 async function appel(session: string | null, methode: string, chemin: string, corps?: unknown, ip = `10.0.${++nIp >> 8}.${nIp & 255}`) {
-	const r = await api({ methode, chemin, corps, session: session ?? undefined, origine: ORIGINE, ip });
-	return { statut: r.statut, corps: r.corps as Libre, session: r.session ?? null };
+	const r = await api({ method: methode, path: chemin, body: corps, session: session ?? undefined, origin: ORIGINE, ip });
+	return { statut: r.status, corps: r.body as Libre, session: r.session ?? null };
 }
-const codeRecu = () => /\d{6}/.exec(boite.filter((m) => m.type === 'code').at(-1)!.objet)![0];
+const codeRecu = () => /\d{6}/.exec(boite.filter((m) => m.kind === 'code').at(-1)!.subject)![0];
 const demander = (email: string, plus = {}) => appel(null, 'POST', '/entrer', { email, ...plus });
 const verifier = (demande: string, code: string) => appel(null, 'POST', '/entrer/verifier', { demande, code });
 async function entrer(email: string) {
@@ -109,7 +109,7 @@ describe('entrer avec un code', () => {
 	});
 	it('est éteinte sans envoi de courriel', async () => {
 		expect((await appel(null, 'GET', '/etat')).corps).toEqual({ ok: true, moyens: { email: true } });
-		api = creerApi(base, { origine: ORIGINE }, () => t);
+		api = createApi(base, { origin: ORIGINE }, () => t);
 		expect((await appel(null, 'GET', '/etat')).corps).toEqual({ ok: true, moyens: { email: false } });
 		expect((await demander('ana@exemple.fr')).statut).toBe(404);
 	});
@@ -133,7 +133,7 @@ describe("limites d'envoi", () => {
 		for (let i = 0; i < 11; i++) statuts.push((await appel(null, 'POST', '/entrer', { email: `a${i}@exemple.fr` }, `2001:db8:0:1::${i + 1}`)).statut);
 		expect(statuts).toEqual([...Array(10).fill(200), 429]);
 		expect((await appel(null, 'POST', '/entrer', { email: 'z@exemple.fr' }, '2001:db8:0:2::1')).statut).toBe(200);
-		expect([blocReseau('::ffff:1.2.3.4'), blocReseau('1.2.3.4'), blocReseau('::1')]).toEqual(['1.2.3.4', '1.2.3.4', '0:0:0:0']);
+		expect([networkBlock('::ffff:1.2.3.4'), networkBlock('1.2.3.4'), networkBlock('::1')]).toEqual(['1.2.3.4', '1.2.3.4', '0:0:0:0']);
 	});
 	it('un plafond par jour pour le site, signalé dans le journal', async () => {
 		const journal = vi.spyOn(console, 'error').mockImplementation(() => {});
@@ -163,7 +163,7 @@ describe("l'adresse d'un compte", () => {
 		const ana = await creer('ana@exemple.fr', 'Ana');
 		boite = [];
 		expect((await changer(ana.session, 'ana@neuf.fr')).corps).toEqual({ email: 'ana@neuf.fr', cles: 0, secours: false });
-		expect(boite.filter((m) => m.type === 'avis').map((m) => m.a)).toEqual(['ana@exemple.fr']);
+		expect(boite.filter((m) => m.kind === 'avis').map((m) => m.to)).toEqual(['ana@exemple.fr']);
 		expect((await entrer('ana@neuf.fr')).corps.compte.id).toBe(ana.id);
 		expect((await entrer('ana@exemple.fr')).corps.preuve).toBeTruthy();
 		expect((await appel(ana.session, 'GET', '/moi')).statut).toBe(200);
@@ -209,11 +209,11 @@ it('la mise à jour de la base garde comptes, clés et sessions', () => {
 	const dossier = mkdtempSync(join(tmpdir(), 'marquassin-'));
 	const chemin = join(dossier, 'a.db');
 	const avant = new DatabaseSync(chemin);
-	for (const e of ETAPES.slice(0, 3)) avant.exec(e);
+	for (const e of STEPS.slice(0, 3)) avant.exec(e);
 	avant.exec(`PRAGMA user_version = 3; INSERT INTO comptes VALUES ('c', 'Ana', 1); INSERT INTO sessions VALUES ('s', 'c', 9);
 		INSERT INTO cles VALUES ('k', 'c', x'00', 0, '[]', 1);`);
 	avant.close();
-	const apres = ouvrirBase(chemin);
+	const apres = openDatabase(chemin);
 	for (const table of ['comptes', 'cles', 'sessions']) expect(apres.prepare(`SELECT count(*) AS n FROM ${table}`).get()).toEqual({ n: 1 });
 	apres.close();
 	rmSync(dossier, { recursive: true });

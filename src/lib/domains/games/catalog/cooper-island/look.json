@@ -1,0 +1,37 @@
+{
+	"titre": "Qui a le mieux exploré l'île ?",
+	"champs": {
+		"livres": {
+			"icone": "livreouvert",
+			"teinte": "brun"
+		},
+		"pas-une-voile": {
+			"icone": "vague",
+			"teinte": "turquoise"
+		},
+		"pas-deux-voiles": {
+			"icone": "boussole",
+			"teinte": "bleu"
+		},
+		"ordres": {
+			"icone": "parchemin",
+			"teinte": "rouge"
+		},
+		"batiments": {
+			"icone": "maison",
+			"teinte": "orange"
+		},
+		"restes": {
+			"icone": "cube",
+			"teinte": "jaune"
+		},
+		"ancres": {
+			"icone": "ancre",
+			"teinte": "gris"
+		},
+		"inexplores": {
+			"icone": "hexagone",
+			"teinte": "vert"
+		}
+	}
+}

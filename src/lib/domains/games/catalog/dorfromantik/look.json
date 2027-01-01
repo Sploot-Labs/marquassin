@@ -1,0 +1,49 @@
+{
+	"titre": "Quel paysage avez-vous composé ?",
+	"champs": {
+		"obj-foret": {
+			"icone": "arbre",
+			"teinte": "vert"
+		},
+		"obj-champ": {
+			"icone": "ble",
+			"teinte": "jaune"
+		},
+		"obj-village": {
+			"icone": "maison",
+			"teinte": "rouge"
+		},
+		"obj-voie": {
+			"icone": "rails",
+			"teinte": "brun"
+		},
+		"obj-riviere": {
+			"icone": "goutte",
+			"teinte": "bleu"
+		},
+		"drapeau-vert": {
+			"icone": "drapeau",
+			"teinte": "vert"
+		},
+		"drapeau-jaune": {
+			"icone": "drapeau",
+			"teinte": "jaune"
+		},
+		"drapeau-rouge": {
+			"icone": "drapeau",
+			"teinte": "rouge"
+		},
+		"voie": {
+			"icone": "train",
+			"teinte": "brun"
+		},
+		"riviere": {
+			"icone": "vague",
+			"teinte": "bleu"
+		},
+		"deverrouille": {
+			"icone": "cle",
+			"teinte": "violet"
+		}
+	}
+}

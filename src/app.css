@@ -1,4 +1,4 @@
-@import './ambiances.css';
+@import './lib/generated/themes.css';
 @font-face {
 	font-family: 'Sansita';
 	src: url('./polices/sansita-700.woff2') format('woff2');
@@ -15,23 +15,23 @@
 /* Le site s'efface : ce sont les boîtes et les joueurs qui portent la couleur. */
 
 :root {
-	--texte: 'Atkinson', 'Segoe UI', system-ui, sans-serif;
-	--titre: 'Sansita', 'Trebuchet MS', var(--texte);
-	--geste: 3rem;
+	--text: 'Atkinson', 'Segoe UI', system-ui, sans-serif;
+	--title: 'Sansita', 'Trebuchet MS', var(--text);
+	--touch-size: 3rem;
 	/* Trois rondeurs : commande, carte, panneau. */
 	--r1: 0.75rem;
 	--r2: 1rem;
 	--r3: 1.5rem;
-	--barre: 4.25rem;
+	--bar: 4.25rem;
 	/* Une seule échelle d'espaces. Proche : dans un groupe. Large : entre deux parties. */
-	--proche: 0.5rem;
-	--groupe: 1rem;
-	--large: 2rem;
-	--gouttiere: 1rem;
+	--close: 0.5rem;
+	--group: 1rem;
+	--wide: 2rem;
+	--gutter: 1rem;
 }
 @media (min-width: 48rem) {
 	:root {
-		--gouttiere: 1.5rem;
+		--gutter: 1.5rem;
 	}
 }
 
@@ -41,87 +41,87 @@
 	box-sizing: border-box;
 }
 html {
-	background: var(--tapis);
-	color: var(--encre);
-	font-family: var(--texte);
+	background: var(--mat);
+	color: var(--ink);
+	font-family: var(--text);
 	line-height: 1.45;
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
-	scroll-padding: 1rem 0 calc(var(--barre) + 1.5rem);
+	scroll-padding: 1rem 0 calc(var(--bar) + 1.5rem);
 }
 body {
 	margin: 0;
 	overflow-wrap: break-word;
 }
 /* Le motif du jeu, à peine plus sombre que le tapis : le texte posé dessus reste lisible. */
-[data-ambiance] body::before {
+[data-mood] body::before {
 	content: '';
 	position: fixed;
 	inset: 0;
 	z-index: -1;
-	background: var(--motif-page, var(--tapis-creux));
-	mask: var(--motif) 50% 0 / var(--motif-taille);
+	background: var(--page-pattern, var(--mat-inset));
+	mask: var(--pattern) 50% 0 / var(--pattern-size);
 	pointer-events: none;
 }
 /* Au pied de l'écran, le paysage du jeu, dans la même teinte que le motif. */
-[data-ambiance] body::after {
+[data-mood] body::after {
 	content: '';
 	position: fixed;
 	/* Au-dessus de la barre du bas. */
-	inset: auto 0 calc(var(--barre) + env(safe-area-inset-bottom));
+	inset: auto 0 calc(var(--bar) + env(safe-area-inset-bottom));
 	z-index: -1;
-	height: var(--haut-page, min(22vh, 11rem));
-	background: var(--fond-page, var(--tapis-creux));
-	opacity: var(--opacite-page, 1);
-	mask: var(--masque-page, var(--scene) 50% 100% / auto 100% repeat-x);
+	height: var(--page-height, min(22vh, 11rem));
+	background: var(--page-background, var(--mat-inset));
+	opacity: var(--page-opacity, 1);
+	mask: var(--page-mask, var(--scene) 50% 100% / auto 100% repeat-x);
 	pointer-events: none;
 }
 @media (min-width: 48rem) {
-	[data-ambiance] body::after {
+	[data-mood] body::after {
 		bottom: 0;
 	}
 }
 /* L'ardoise : l'illustration du jeu sous un voile, les lettres à la craie. */
-.ardoise {
+.slate {
 	position: relative;
 	isolation: isolate;
 	overflow: clip;
-	background: var(--ardoise);
-	color: var(--craie);
+	background: var(--slate);
+	color: var(--chalk);
 	border-radius: var(--r3);
-	--jeton-cercle: rgb(255 255 255 / 0.9);
+	--token-ring: rgb(255 255 255 / 0.9);
 }
-.ardoise::before {
+.slate::before {
 	content: '';
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: var(--fond-ardoise, var(--ardoise-2));
-	mask: var(--masque, var(--motif) 100% 0 / var(--motif-taille));
+	background: var(--slate-background, var(--slate-2));
+	mask: var(--mask, var(--pattern) 100% 0 / var(--pattern-size));
 	pointer-events: none;
 }
-.ardoise :focus-visible {
-	outline-color: var(--focus-ardoise);
+.slate :focus-visible {
+	outline-color: var(--slate-focus);
 }
 /* Vignette d'un jeu, dans ses propres couleurs. */
-.vignette {
+.thumbnail {
 	display: grid;
 	place-items: center;
 	flex: none;
 	overflow: hidden;
 	width: 3.5rem;
 	height: 3.5rem;
-	background: var(--ardoise);
-	color: var(--craie);
+	background: var(--slate);
+	color: var(--chalk);
 	border-radius: var(--r1);
 }
-.racine {
+.root {
 	display: contents;
 }
 h1,
 h2,
 h3 {
-	font-family: var(--titre);
+	font-family: var(--title);
 	font-weight: 700;
 	line-height: 1.15;
 	margin: 0;
@@ -133,7 +133,7 @@ h1 {
 }
 h2,
 h3 {
-	font-family: var(--texte);
+	font-family: var(--text);
 	font-weight: 780;
 	letter-spacing: -0.015em;
 }
@@ -187,7 +187,7 @@ fieldset {
 	min-width: 0;
 }
 legend {
-	padding: 0 0 var(--proche);
+	padding: 0 0 var(--close);
 }
 
 .sr {
@@ -198,54 +198,54 @@ legend {
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
-.chiffres {
+.digits {
 	font-variant-numeric: tabular-nums lining-nums;
 }
-.pile {
+.stack {
 	display: grid;
-	gap: var(--groupe);
+	gap: var(--group);
 	align-content: start;
 	min-width: 0;
 }
-.pile > * {
+.stack > * {
 	min-width: 0;
 }
-.pile > h2:not(:first-child) {
-	margin-top: var(--proche);
+.stack > h2:not(:first-child) {
+	margin-top: var(--close);
 }
-.serre {
-	gap: var(--proche);
+.tight {
+	gap: var(--close);
 }
 /* Entre les grandes parties d'un écran. */
-.ecran {
-	gap: var(--large);
+.screen {
+	gap: var(--wide);
 }
-.ecran > h1 {
-	margin-bottom: calc(var(--groupe) - var(--large));
+.screen > h1 {
+	margin-bottom: calc(var(--group) - var(--wide));
 }
-.rang {
+.line {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	align-items: center;
 }
-.discret {
-	color: var(--encre-2);
+.quiet {
+	color: var(--ink-2);
 }
-.erreur {
-	color: var(--alerte);
+.error {
+	color: var(--warning);
 	font-weight: 600;
 }
-.papier {
-	background: var(--papier);
+.paper {
+	background: var(--paper);
 	border-radius: var(--r2);
 	padding: 1.125rem;
 }
 
-details.papier {
+details.paper {
 	padding-block: 0.25rem;
 }
-details.papier[open] {
+details.paper[open] {
 	padding-bottom: 1rem;
 }
 
@@ -254,14 +254,14 @@ details.papier[open] {
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
-	min-height: var(--geste);
-	min-width: var(--geste);
+	min-height: var(--touch-size);
+	min-width: var(--touch-size);
 	padding: 0.5rem 1.125rem;
 	/* Invisible, sauf quand l'appareil impose ses couleurs. */
 	border: 1px solid transparent;
 	border-radius: var(--r1);
-	background: var(--tapis-creux);
-	color: var(--encre);
+	background: var(--mat-inset);
+	color: var(--ink);
 	font-weight: 650;
 	line-height: 1.2;
 	text-align: center;
@@ -273,74 +273,74 @@ details.papier[open] {
 .btn:active {
 	transform: scale(0.97);
 }
-.btn.principal {
-	background: var(--bois);
-	border-color: var(--bois);
-	color: var(--sur-bois);
+.btn.primary {
+	background: var(--wood);
+	border-color: var(--wood);
+	color: var(--on-wood);
 }
 .btn.danger {
-	color: var(--alerte);
+	color: var(--warning);
 }
 .btn[aria-disabled='true'] {
-	color: var(--encre-2);
+	color: var(--ink-2);
 	border-color: transparent;
 	cursor: default;
 	transform: none;
 }
-.btn.nu {
+.btn.bare {
 	background: none;
 	border-color: transparent;
 	text-decoration: underline;
 	padding-inline: 0.5rem;
 }
 
-.champ {
+.field {
 	display: grid;
 	gap: 0.25rem;
 }
-.champ > label,
-.champ > legend {
+.field > label,
+.field > legend {
 	font-weight: 650;
 }
-.champ input:not([type='checkbox'], [type='radio']),
-.champ select,
-.champ textarea {
+.field input:not([type='checkbox'], [type='radio']),
+.field select,
+.field textarea {
 	width: 100%;
-	min-height: var(--geste);
+	min-height: var(--touch-size);
 	padding: 0.5rem 0.75rem;
-	border: 1px solid var(--trait);
+	border: 1px solid var(--stroke);
 	border-radius: var(--r1);
-	background: var(--papier);
+	background: var(--paper);
 }
 /* Le nom du champ dans le cadre : une ligne de gagnée. */
-.champ.dedans {
+.field.inside {
 	position: relative;
 }
-.champ.dedans label {
+.field.inside label {
 	position: absolute;
 	top: 0.4rem;
 	left: 0.95rem;
 	font-size: 0.8125rem;
 	font-weight: 600;
 	line-height: 1.2;
-	color: var(--encre-2);
+	color: var(--ink-2);
 	pointer-events: none;
 }
-.champ.dedans :is(input, select) {
+.field.inside :is(input, select) {
 	min-height: 3.75rem;
 	padding: 1.4rem 0.85rem 0.35rem;
 	font-weight: 600;
 }
-.champ.dedans select {
+.field.inside select {
 	padding-left: 0.65rem;
 }
 
 /* Cases et choix natifs, habillés en boutons. */
-.bascule {
+.toggle {
 	position: relative;
 	display: inline-flex;
 }
-.bascule input {
+.toggle input {
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -349,25 +349,25 @@ details.papier[open] {
 	opacity: 0;
 	cursor: pointer;
 }
-.bascule > span {
+.toggle > span {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 0.4rem;
-	min-width: var(--geste);
-	min-height: var(--geste);
+	min-width: var(--touch-size);
+	min-height: var(--touch-size);
 	width: 100%;
 	padding: 0.25rem 0.6rem;
 	border: 1px solid transparent;
 	border-radius: var(--r1);
-	background: var(--tapis-creux);
+	background: var(--mat-inset);
 	font-weight: 650;
 	text-align: center;
 	line-height: 1.15;
 }
-.bascule input:checked + span {
-	background: var(--choisi);
-	color: var(--sur-choisi);
+.toggle input:checked + span {
+	background: var(--chosen);
+	color: var(--on-chosen);
 }
 /* Quelques choix exclusifs, côte à côte. */
 .segments {
@@ -375,56 +375,56 @@ details.papier[open] {
 	flex-wrap: wrap;
 	gap: 0.25rem;
 	padding: 0.25rem;
-	background: var(--tapis-creux);
+	background: var(--mat-inset);
 	border-radius: var(--r2);
 }
-.segments .bascule > span {
+.segments .toggle > span {
 	padding-inline: 0.9rem;
 }
-.bascule input:focus-visible + span {
+.toggle input:focus-visible + span {
 	outline: 3px solid var(--focus);
 	outline-offset: 2px;
 }
-.coche {
+.check {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
-	min-height: var(--geste);
+	min-height: var(--touch-size);
 	cursor: pointer;
 }
-.coche input {
+.check input {
 	width: 1.6rem;
 	height: 1.6rem;
 	flex: none;
 	margin: 0;
-	accent-color: var(--choisi);
+	accent-color: var(--chosen);
 }
 
 /* Couleurs des lignes de score. L'encre posée dessus garde 4,5 de contraste. */
-[data-teinte='rouge'] { --t: #b3261e; --t-encre: #fff; }
-[data-teinte='bleu'] { --t: #1f5fbf; --t-encre: #fff; }
-[data-teinte='vert'] { --t: #277339; --t-encre: #fff; }
-[data-teinte='jaune'] { --t: #f0b92b; --t-encre: #221700; }
-[data-teinte='violet'] { --t: #7a3fa8; --t-encre: #fff; }
-[data-teinte='orange'] { --t: #ee8a30; --t-encre: #221000; }
-[data-teinte='gris'] { --t: #5f6b78; --t-encre: #fff; }
-[data-teinte='brun'] { --t: #7b4a26; --t-encre: #fff; }
-[data-teinte='rose'] { --t: #b8326b; --t-encre: #fff; }
-[data-teinte='turquoise'] { --t: #0d7277; --t-encre: #fff; }
-[data-teinte='noir'] { --t: #22262b; --t-encre: #fff; }
-[data-teinte='blanc'] { --t: #ece7dc; --t-encre: #26231d; }
+[data-tint='rouge'] { --t: #b3261e; --t-ink: #fff; }
+[data-tint='bleu'] { --t: #1f5fbf; --t-ink: #fff; }
+[data-tint='vert'] { --t: #277339; --t-ink: #fff; }
+[data-tint='jaune'] { --t: #f0b92b; --t-ink: #221700; }
+[data-tint='violet'] { --t: #7a3fa8; --t-ink: #fff; }
+[data-tint='orange'] { --t: #ee8a30; --t-ink: #221000; }
+[data-tint='gris'] { --t: #5f6b78; --t-ink: #fff; }
+[data-tint='brun'] { --t: #7b4a26; --t-ink: #fff; }
+[data-tint='rose'] { --t: #b8326b; --t-ink: #fff; }
+[data-tint='turquoise'] { --t: #0d7277; --t-ink: #fff; }
+[data-tint='noir'] { --t: #22262b; --t-ink: #fff; }
+[data-tint='blanc'] { --t: #ece7dc; --t-ink: #26231d; }
 
 /* Couleurs des joueurs : toujours doublées du nom et d'un animal, d'un symbole en mode daltonien. */
-[data-couleur='rouge'] { --joueur: #b3261e; }
-[data-couleur='orange'] { --joueur: #a84b00; }
-[data-couleur='jaune'] { --joueur: #7a6000; }
-[data-couleur='vert'] { --joueur: #1f7032; }
-[data-couleur='turquoise'] { --joueur: #006f73; }
-[data-couleur='bleu'] { --joueur: #1d5fbf; }
-[data-couleur='violet'] { --joueur: #6d3fc0; }
-[data-couleur='rose'] { --joueur: #b02a78; }
-[data-couleur='brun'] { --joueur: #7a4a2b; }
-[data-couleur='gris'] { --joueur: #55626a; }
+[data-color='rouge'] { --player: #b3261e; }
+[data-color='orange'] { --player: #a84b00; }
+[data-color='jaune'] { --player: #7a6000; }
+[data-color='vert'] { --player: #1f7032; }
+[data-color='turquoise'] { --player: #006f73; }
+[data-color='bleu'] { --player: #1d5fbf; }
+[data-color='violet'] { --player: #6d3fc0; }
+[data-color='rose'] { --player: #b02a78; }
+[data-color='brun'] { --player: #7a4a2b; }
+[data-color='gris'] { --player: #55626a; }
 
 @media (prefers-reduced-motion: reduce) {
 	*,
@@ -438,21 +438,21 @@ details.papier[open] {
 @media (prefers-contrast: more), (forced-colors: active), print {
 	body::before,
 	body::after,
-	.ardoise::before {
+	.slate::before {
 		display: none;
 	}
 }
 @media (forced-colors: active) {
-	.bascule input:checked + span {
+	.toggle input:checked + span {
 		outline: 3px solid Highlight;
 	}
 }
 @media print {
 	/* Le papier est blanc, quelle que soit l'ambiance. */
 	:root {
-		--tapis: #fff !important;
-		--papier: #fff !important;
-		--encre: #000 !important;
-		--encre-2: #333 !important;
+		--mat: #fff !important;
+		--paper: #fff !important;
+		--ink: #000 !important;
+		--ink-2: #333 !important;
 	}
 }

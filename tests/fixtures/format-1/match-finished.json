@@ -1,0 +1,497 @@
+{
+	"type": "partie",
+	"document": {
+		"id": "0000000000000000000000000000000b",
+		"format": 1,
+		"partage": {
+			"type": "groupe",
+			"id": "g1"
+		},
+		"creeLe": 1766600012000,
+		"modifieLe": 1766600025000,
+		"feuille": {
+			"format": 1,
+			"id": "7-wonders",
+			"version": 2,
+			"nom": "7 Wonders (première édition)",
+			"symbole": "temple",
+			"ambiance": "antiquite",
+			"motsCles": [
+				"cartes",
+				"civilisation",
+				"repos production",
+				"merveille",
+				"seven",
+				"leaders",
+				"cities",
+				"armada"
+			],
+			"joueurs": {
+				"min": 3,
+				"max": 8
+			},
+			"mode": "individuel",
+			"manches": 1,
+			"gagnant": "plus-haut",
+			"departage": [
+				{
+					"libelle": "Trésor",
+					"valeur": "pieces",
+					"sens": "plus-haut"
+				}
+			],
+			"champs": [
+				{
+					"id": "merveille",
+					"type": "nombre",
+					"libelle": "Merveille",
+					"min": 0,
+					"max": 60
+				},
+				{
+					"id": "pieces",
+					"type": "nombre",
+					"libelle": "Pièces du trésor",
+					"min": 0,
+					"max": 200,
+					"aide": "Nombre de pièces : 1 point pour 3"
+				},
+				{
+					"id": "conflits",
+					"type": "nombre",
+					"libelle": "Conflits militaires",
+					"min": -12,
+					"max": 36,
+					"aide": "Victoires moins défaites, peut être négatif"
+				},
+				{
+					"id": "bleues",
+					"type": "nombre",
+					"libelle": "Cartes bleues",
+					"min": 0,
+					"max": 100
+				},
+				{
+					"id": "jaunes",
+					"type": "nombre",
+					"libelle": "Cartes jaunes",
+					"min": 0,
+					"max": 100
+				},
+				{
+					"id": "violettes",
+					"type": "nombre",
+					"libelle": "Cartes violettes",
+					"min": 0,
+					"max": 100,
+					"aide": "Avec Armada, 10 points au plus par carte"
+				},
+				{
+					"id": "compas",
+					"type": "compteur",
+					"libelle": "Compas",
+					"unite": "un compas",
+					"section": "Cartes vertes",
+					"min": 0,
+					"max": 15
+				},
+				{
+					"id": "roues",
+					"type": "compteur",
+					"libelle": "Roues",
+					"unite": "une roue",
+					"section": "Cartes vertes",
+					"min": 0,
+					"max": 15
+				},
+				{
+					"id": "tablettes",
+					"type": "compteur",
+					"libelle": "Tablettes",
+					"unite": "une tablette",
+					"section": "Cartes vertes",
+					"min": 0,
+					"max": 15,
+					"aide": "Un symbole au choix se compte là où il rapporte le plus"
+				},
+				{
+					"id": "leaders",
+					"type": "nombre",
+					"libelle": "Leaders",
+					"min": 0,
+					"max": 100,
+					"aide": "Cartes blanches, avec leurs bonus de fin de partie",
+					"section": "Extension Leaders",
+					"facultatif": true
+				},
+				{
+					"id": "noires",
+					"type": "nombre",
+					"libelle": "Cartes noires",
+					"min": 0,
+					"max": 80,
+					"section": "Extension Cities",
+					"facultatif": true
+				},
+				{
+					"id": "dettes",
+					"type": "compteur",
+					"libelle": "Dettes",
+					"unite": "un point de dette",
+					"min": 0,
+					"max": 99,
+					"aide": "Total des jetons Dette : 1 point perdu chacun, 5 pour les grands",
+					"section": "Extension Cities",
+					"facultatif": true
+				},
+				{
+					"id": "conflits-maritimes",
+					"type": "nombre",
+					"libelle": "Conflits maritimes",
+					"min": -6,
+					"max": 15,
+					"aide": "Victoires moins défaites, peut être négatif",
+					"section": "Extension Armada",
+					"facultatif": true
+				},
+				{
+					"id": "flotte",
+					"type": "nombre",
+					"libelle": "Flotte bleue",
+					"min": 0,
+					"max": 30,
+					"aide": "Points de la case où se trouve le navire bleu",
+					"section": "Extension Armada",
+					"facultatif": true
+				},
+				{
+					"id": "iles",
+					"type": "nombre",
+					"libelle": "Îles",
+					"min": 0,
+					"max": 80,
+					"aide": "Points des cartes Île",
+					"section": "Extension Armada",
+					"facultatif": true
+				}
+			],
+			"calculs": [
+				{
+					"id": "tresor",
+					"libelle": "Points du trésor",
+					"valeur": {
+						"quotient": [
+							"pieces",
+							3
+						]
+					}
+				},
+				{
+					"id": "science",
+					"libelle": "Points de science",
+					"valeur": {
+						"somme": [
+							{
+								"produit": [
+									"compas",
+									"compas"
+								]
+							},
+							{
+								"produit": [
+									"roues",
+									"roues"
+								]
+							},
+							{
+								"produit": [
+									"tablettes",
+									"tablettes"
+								]
+							},
+							{
+								"produit": [
+									7,
+									{
+										"min": [
+											"compas",
+											"roues",
+											"tablettes"
+										]
+									}
+								]
+							}
+						]
+					}
+				}
+			],
+			"score": {
+				"somme": [
+					"merveille",
+					"tresor",
+					"conflits",
+					"bleues",
+					"jaunes",
+					"violettes",
+					"science",
+					"leaders",
+					"noires",
+					{
+						"oppose": "dettes"
+					},
+					"conflits-maritimes",
+					"flotte",
+					"iles"
+				]
+			},
+			"source": {
+				"titre": "Règle 7 Wonders, première édition, Repos Production",
+				"url": "https://upinfo.univ-cotedazur.fr/assets/s1/travail-etude-recherche/7wonders-regles.pdf",
+				"consulteLe": "2026-12-27",
+				"remarque": "Copie de la règle hébergée par une université. Extensions lues dans les livrets français de la première édition : Leaders (2011), Cities (2012) et Armada (2018), hébergés par 1jour-1jeu (cdn.1j1ju.com)."
+			},
+			"remarques": [
+				"Égalité : le plus gros trésor l'emporte, puis la victoire est partagée.",
+				"Le huitième joueur demande Cities ou Armada, et une huitième Merveille.",
+				"Comptez avec les cartes vertes les symboles scientifiques apportés par les Leaders, les cartes noires, les cartes Armada et les îles.",
+				"Le bonus d'un Leader se note sur la ligne Leaders, même s'il porte sur les pièces, les conflits ou la science.",
+				"La variante par équipes n'est pas calculée : ajoutez les totaux des deux coéquipiers."
+			]
+		},
+		"participants": [
+			{
+				"id": "A",
+				"nom": "Alix",
+				"couleur": "rouge",
+				"symbole": "etoile",
+				"joueurs": [
+					{
+						"id": "j-A",
+						"nom": "Alix"
+					}
+				]
+			},
+			{
+				"id": "B",
+				"nom": "Noé",
+				"couleur": "bleu",
+				"symbole": "etoile",
+				"joueurs": [
+					{
+						"id": "j-B",
+						"nom": "Noé"
+					}
+				]
+			}
+		],
+		"manches": 1,
+		"saisies": {
+			"0|A|merveille": {
+				"v": 10,
+				"t": 1766600013000
+			},
+			"0|A|pieces": {
+				"v": 8,
+				"t": 1766600014000
+			},
+			"0|A|conflits": {
+				"v": -6,
+				"t": 1766600015000
+			},
+			"0|A|bleues": {
+				"v": 12,
+				"t": 1766600016000
+			},
+			"0|A|jaunes": {
+				"v": 3,
+				"t": 1766600017000
+			},
+			"0|A|violettes": {
+				"v": 5,
+				"t": 1766600018000
+			},
+			"0|A|compas": {
+				"v": 3,
+				"t": 1766600019000
+			},
+			"0|A|roues": {
+				"v": 2,
+				"t": 1766600020000
+			},
+			"0|A|tablettes": {
+				"v": 1,
+				"t": 1766600021000
+			},
+			"0|B|conflits": {
+				"v": -3,
+				"t": 1766600022000
+			}
+		},
+		"note": "Revanche dimanche",
+		"statut": "terminee",
+		"termineeLe": 1766600024000,
+		"dates": {
+			"note": 1766600023000,
+			"statut": 1766600024000,
+			"termineeLe": 1766600024000,
+			"partage": 1766600025000
+		},
+		"journal": [
+			{
+				"id": "0000000000000000000000000000000c",
+				"t": 1766600013000,
+				"libelle": "Merveille de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|merveille",
+						"avant": null,
+						"apres": 10
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000000d",
+				"t": 1766600014000,
+				"libelle": "Pièces du trésor de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|pieces",
+						"avant": null,
+						"apres": 8
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000000e",
+				"t": 1766600015000,
+				"libelle": "Conflits militaires de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|conflits",
+						"avant": null,
+						"apres": -6
+					}
+				]
+			},
+			{
+				"id": "0000000000000000000000000000000f",
+				"t": 1766600016000,
+				"libelle": "Cartes bleues de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|bleues",
+						"avant": null,
+						"apres": 12
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000010",
+				"t": 1766600017000,
+				"libelle": "Cartes jaunes de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|jaunes",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000011",
+				"t": 1766600018000,
+				"libelle": "Cartes violettes de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|violettes",
+						"avant": null,
+						"apres": 5
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000012",
+				"t": 1766600019000,
+				"libelle": "Compas de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|compas",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000013",
+				"t": 1766600020000,
+				"libelle": "Roues de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|roues",
+						"avant": null,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000014",
+				"t": 1766600021000,
+				"libelle": "Tablettes de Alix",
+				"changements": [
+					{
+						"c": "s:0|A|tablettes",
+						"avant": null,
+						"apres": 1
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000015",
+				"t": 1766600022000,
+				"libelle": "Conflits militaires de Noé",
+				"changements": [
+					{
+						"c": "s:0|B|conflits",
+						"avant": null,
+						"apres": -3
+					}
+				]
+			},
+			{
+				"id": "note-1",
+				"t": 1766600023000,
+				"libelle": "Note",
+				"changements": [
+					{
+						"c": "note",
+						"avant": "",
+						"apres": "Revanche dimanche"
+					}
+				]
+			},
+			{
+				"id": "00000000000000000000000000000016",
+				"t": 1766600024000,
+				"libelle": "Fin de partie",
+				"changements": [
+					{
+						"c": "statut",
+						"avant": "en-cours",
+						"apres": "terminee"
+					},
+					{
+						"c": "termineeLe",
+						"avant": null,
+						"apres": 1766600024000
+					}
+				]
+			}
+		],
+		"refaire": [],
+		"position": {
+			"vue": "saisie",
+			"participant": "A",
+			"manche": 0
+		}
+	}
+}
