@@ -1,0 +1,358 @@
+{
+  "format": 1,
+  "id": "belote",
+  "version": 1,
+  "nom": "Belote",
+  "symbole": "cartes",
+  "ambiance": "salon",
+  "motsCles": [
+    "cartes",
+    "plis",
+    "atout",
+    "classique",
+    "équipes",
+    "32 cartes",
+    "dix de der",
+    "capot",
+    "rebelote",
+    "traditionnel"
+  ],
+  "joueurs": {
+    "min": 4,
+    "max": 4
+  },
+  "mode": "equipes",
+  "manches": null,
+  "nomManche": "Donne",
+  "seuilFin": 1000,
+  "gagnant": "plus-haut",
+  "champs": [
+    {
+      "id": "preneur",
+      "type": "case",
+      "libelle": "Équipe preneuse",
+      "points": 1,
+      "exclusive": true,
+      "aide": "L'équipe qui a choisi l'atout"
+    },
+    {
+      "id": "plis",
+      "type": "nombre",
+      "libelle": "Points des plis",
+      "min": 0,
+      "max": 162,
+      "facultatif": true,
+      "aide": "Dix de der compris. Une seule équipe suffit, l'autre se calcule"
+    },
+    {
+      "id": "belote",
+      "type": "case",
+      "libelle": "Belote et rebelote",
+      "points": 20,
+      "exclusive": true,
+      "aide": "Roi et dame d'atout, 20 points"
+    },
+    {
+      "id": "capot",
+      "type": "case",
+      "libelle": "Capot",
+      "points": 252,
+      "exclusive": true,
+      "aide": "Les huit plis, 252 points. Laissez les points des plis vides"
+    },
+    {
+      "id": "annonces",
+      "type": "nombre",
+      "libelle": "Annonces",
+      "min": 0,
+      "max": 1000,
+      "raccourcis": [
+        20,
+        50,
+        100,
+        150,
+        200
+      ],
+      "facultatif": true,
+      "aide": "Si vous jouez avec : tierce 20, cinquante 50, cent 100, carré 100, 150 ou 200"
+    },
+    {
+      "id": "litige",
+      "type": "nombre",
+      "libelle": "Litige remporté",
+      "min": 0,
+      "max": 2000,
+      "raccourcis": [
+        81,
+        91
+      ],
+      "facultatif": true,
+      "aide": "Points remis en jeu à la donne précédente, pour qui gagne celle-ci"
+    }
+  ],
+  "calculs": [
+    {
+      "id": "interne-plis",
+      "libelle": "Plis retenus",
+      "valeur": {
+        "si": {
+          "compare": [
+            "capot",
+            ">",
+            0
+          ]
+        },
+        "alors": 252,
+        "sinon": {
+          "si": {
+            "compare": [
+              {
+                "autres": {
+                  "operation": "max",
+                  "valeur": "capot"
+                }
+              },
+              ">",
+              0
+            ]
+          },
+          "alors": 0,
+          "sinon": {
+            "siVide": [
+              "plis",
+              {
+                "difference": [
+                  162,
+                  {
+                    "autres": {
+                      "operation": "max",
+                      "valeur": "plis"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "interne-annonces",
+      "libelle": "Annonces gardées",
+      "valeur": {
+        "si": {
+          "compare": [
+            {
+              "autres": {
+                "operation": "max",
+                "valeur": "capot"
+              }
+            },
+            ">",
+            0
+          ]
+        },
+        "alors": 0,
+        "sinon": {
+          "siVide": [
+            "annonces",
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "compte",
+      "libelle": "Points de la donne",
+      "valeur": {
+        "si": {
+          "compare": [
+            "interne-plis",
+            ">=",
+            0
+          ]
+        },
+        "alors": {
+          "somme": [
+            "interne-plis",
+            "belote",
+            "interne-annonces"
+          ]
+        },
+        "sinon": 0
+      }
+    },
+    {
+      "id": "interne-adverse",
+      "libelle": "Points de l'autre équipe",
+      "valeur": {
+        "autres": {
+          "operation": "max",
+          "valeur": "compte"
+        }
+      }
+    },
+    {
+      "id": "interne-chute",
+      "libelle": "Points de la chute",
+      "valeur": {
+        "somme": [
+          {
+            "si": {
+              "compare": [
+                "capot",
+                ">",
+                0
+              ]
+            },
+            "alors": 252,
+            "sinon": 162
+          },
+          "belote",
+          {
+            "siVide": [
+              "annonces",
+              0
+            ]
+          },
+          {
+            "siVide": [
+              {
+                "autres": {
+                  "operation": "max",
+                  "valeur": "annonces"
+                }
+              },
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "en-jeu",
+      "libelle": "Points remis en jeu",
+      "valeur": {
+        "si": {
+          "et": [
+            {
+              "compare": [
+                "preneur",
+                "=",
+                1
+              ]
+            },
+            {
+              "compare": [
+                "compte",
+                "=",
+                "interne-adverse"
+              ]
+            }
+          ]
+        },
+        "alors": "compte",
+        "sinon": 0
+      }
+    },
+    {
+      "id": "interne-marque",
+      "libelle": "Points marqués",
+      "valeur": {
+        "si": {
+          "compare": [
+            "preneur",
+            "=",
+            1
+          ]
+        },
+        "alors": {
+          "si": {
+            "compare": [
+              "compte",
+              ">",
+              "interne-adverse"
+            ]
+          },
+          "alors": "compte",
+          "sinon": {
+            "si": {
+              "compare": [
+                "compte",
+                "=",
+                "interne-adverse"
+              ]
+            },
+            "alors": 0,
+            "sinon": "belote"
+          }
+        },
+        "sinon": {
+          "si": {
+            "compare": [
+              {
+                "autres": {
+                  "operation": "max",
+                  "valeur": "preneur"
+                }
+              },
+              "=",
+              1
+            ]
+          },
+          "alors": {
+            "si": {
+              "compare": [
+                "compte",
+                ">",
+                "interne-adverse"
+              ]
+            },
+            "alors": "interne-chute",
+            "sinon": "compte"
+          },
+          "sinon": {
+            "quotient": [
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "score": {
+    "si": {
+      "compare": [
+        "interne-marque",
+        ">=",
+        0
+      ]
+    },
+    "alors": {
+      "somme": [
+        "interne-marque",
+        {
+          "siVide": [
+            "litige",
+            0
+          ]
+        }
+      ]
+    },
+    "sinon": 0
+  },
+  "source": {
+    "titre": "Règles de la belote, Règles du Jeu.net",
+    "url": "https://www.regles-du-jeu.net/regles-de-la-belote/",
+    "consulteLe": "2027-01-01",
+    "remarque": "Jeu traditionnel, sans livret d'éditeur. Décompte recoupé avec pagat.com, d'où vient la partie en 1000 points. Les habitudes changent d'une table à l'autre : à égalité, pagat.com donne le contrat réussi et d'autres règles la chute."
+  },
+  "remarques": [
+    "Deux équipes de deux. Ce décompte est celui de la belote classique, pas de la coinche ni de la contrée.",
+    "L'équipe preneuse doit faire plus de points que l'autre, belote et annonces comprises. Sinon elle est dedans : l'autre équipe marque 162 points et toutes les annonces. La belote reste à qui la détient.",
+    "À égalité, il y a litige : la défense marque ses points, ceux de l'équipe preneuse sont remis en jeu. Notez-les à la donne suivante dans « Litige remporté », pour l'équipe qui la gagne. Deux litiges de suite s'additionnent, c'est un choix du site.",
+    "La partie s'arrête à 1000 points. Pour jouer en 501 ou en 701, terminez la partie à la main. Pour aller plus loin, ajoutez des donnes.",
+    "Si les deux équipes dépassent 1000 points à la même donne, le plus haut total gagne. À égalité parfaite, jouez une dernière donne."
+  ]
+}

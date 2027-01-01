@@ -1,0 +1,373 @@
+[
+	{
+		"nom": "contrat réussi, une seule équipe saisie",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 100
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 62
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "contrat réussi, saisi par la défense",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true
+				}
+			},
+			"B": {
+				"0": {
+					"plis": 62
+				}
+			}
+		},
+		"totaux": {
+			"A": 100,
+			"B": 62
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "dedans, 80 contre 82",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 80
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 162
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "82 suffit",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 82
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 82,
+			"B": 80
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "la belote sauve le contrat, 75 et 20 contre 87",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 75,
+					"belote": true
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 95,
+			"B": 87
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "la belote de la défense fait chuter, 85 contre 77 et 20",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 85
+				}
+			},
+			"B": {
+				"0": {
+					"belote": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 182
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "dedans avec la belote, qui reste à son équipe",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 60,
+					"belote": true
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 162
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "capot du preneur avec belote",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"capot": true,
+					"belote": true
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 272,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "capot du preneur, belote en défense",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"capot": true
+				}
+			},
+			"B": {
+				"0": {
+					"belote": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 252,
+			"B": 20
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "capot de la défense",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"belote": true
+				}
+			},
+			"B": {
+				"0": {
+					"capot": true
+				}
+			}
+		},
+		"totaux": {
+			"A": 20,
+			"B": 252
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "annonces du preneur perdues quand il est dedans",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 40,
+					"annonces": 50
+				}
+			},
+			"B": {
+				"0": {
+					"annonces": 0
+				}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 212
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "annonces perdues par une défense capot",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"capot": true
+				}
+			},
+			"B": {
+				"0": {
+					"annonces": 100
+				}
+			}
+		},
+		"totaux": {
+			"A": 252,
+			"B": 0
+		},
+		"gagnants": [
+			"A"
+		]
+	},
+	{
+		"nom": "litige à 81, remporté à la donne suivante par la défense",
+		"manches": 2,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 81
+				},
+				"1": {
+					"plis": 62
+				}
+			},
+			"B": {
+				"0": {},
+				"1": {
+					"preneur": true,
+					"litige": 81
+				}
+			}
+		},
+		"totaux": {
+			"A": 62,
+			"B": 262
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "litige à 91 avec la belote",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 71,
+					"belote": true
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 91
+		},
+		"gagnants": [
+			"B"
+		]
+	},
+	{
+		"nom": "personne n'est noté preneur, rien ne se compte",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"plis": 100
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": null,
+			"B": null
+		}
+	},
+	{
+		"nom": "zéro point sans être capot",
+		"manches": 1,
+		"saisies": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"plis": 0
+				}
+			},
+			"B": {
+				"0": {}
+			}
+		},
+		"totaux": {
+			"A": 0,
+			"B": 162
+		},
+		"gagnants": [
+			"B"
+		]
+	}
+]
