@@ -30,6 +30,7 @@
 			</ul>
 		</section>
 	{/each}
+	{#if __APP_VERSION__}<p class="quiet">Marquassin, version {__APP_VERSION__}</p>{/if}
 </div>
 
 <style>
