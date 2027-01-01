@@ -20,6 +20,10 @@ interface Doigt {
 /** Personne ne bouge pendant ce temps, puis l'anneau se remplit. En millisecondes. */
 const CALME = 900;
 const COMPTE = 2100;
+/** Le cœur bat de plus en plus vite pendant que l'anneau se remplit. En millisecondes depuis son départ. */
+const BATTEMENTS = [0, 480, 880, 1210, 1480, 1700, 1880];
+/** Un coup par étape du tirage, plus fort à mesure que l'image ralentit. `part` va de 0 à 1. */
+const coup = (part: number) => vibrer(Math.round(15 + 30 * part));
 const FOND = '#2a170e';
 const NOMBRES = ['deux', 'trois', 'quatre'];
 export const REPOS: Etat = {
@@ -51,6 +55,7 @@ export function suivreDoigts(
 		dire(e);
 	}
 	function recommencer(aide = REPOS.aide) {
+		vibrer(0);
 		doigts.clear();
 		gagnant = null;
 		eclats = [];
@@ -61,6 +66,7 @@ export function suivreDoigts(
 	function change() {
 		if (!doigts.size) return recommencer();
 		const n = minimum();
+		etape = -1;
 		passer({ phase: 'attente', message: doigts.size < n ? `Il en faut au moins ${NOMBRES[n - 2]}` : 'On ne bouge plus' });
 	}
 	function poser(id: string, x: number, y: number) {
@@ -72,11 +78,13 @@ export function suivreDoigts(
 		const prises = new Set([...doigts.values()].map((d) => d.couleur));
 		const couleur = VIVES.find((v) => !prises.has(v)) ?? VIVES[doigts.size % VIVES.length]!;
 		doigts.set(id, { x, y, couleur, pose: performance.now(), lueur: 0, groupe: 0 });
-		vibrer(12);
 		change();
+		vibrer(35);
 	}
 	function lever(id: string) {
-		if (!fini() && doigts.delete(id)) change();
+		if (fini() || !doigts.delete(id)) return;
+		vibrer(0);
+		change();
 	}
 
 	function tirer() {
@@ -112,8 +120,8 @@ export function suivreDoigts(
 		}
 	}
 	function reveler() {
-		vibrer([40, 50, 140]);
 		if (gagnant) {
+			vibrer([40, 50, 400]);
 			eclater(gagnant.x, gagnant.y, 90, 1000, [CREME, ...VIVES]);
 			passer({
 				phase: 'premier',
@@ -123,6 +131,8 @@ export function suivreDoigts(
 			});
 			return;
 		}
+		/* Autant de coups que de groupes. */
+		vibrer(Array.from({ length: groupes() * 2 - 1 }, () => 90));
 		for (const d of doigts.values()) {
 			d.couleur = VIVES[d.groupe]!;
 			eclater(d.x, d.y, 14, 500, [d.couleur]);
@@ -135,13 +145,19 @@ export function suivreDoigts(
 		const e = Math.max(0, t - depuis);
 		const R = Math.min(58, Math.min(l, h) * 0.15);
 		if (phase === 'attente' && doigts.size >= minimum() && e > CALME + (sobre ? 600 : COMPTE)) tirer();
-		else if (phase === 'tirage' && gagnant) {
+		else if (phase === 'attente' && doigts.size >= minimum() && !sobre) {
+			const k = BATTEMENTS.findLastIndex((b) => b <= e - CALME);
+			if (k > etape) {
+				etape = k;
+				vibrer([18, 50, 28]);
+			}
+		} else if (phase === 'tirage' && gagnant) {
 			let k = Math.max(0, etape);
 			while (k < ordre.length - 1 && instants[k + 1]! <= e) k++;
 			if (k !== etape) {
 				etape = k;
 				ordre[k]!.lueur = 1;
-				vibrer(8);
+				if (!sobre) coup(k / (ordre.length - 1));
 			}
 			if (e >= instants.at(-1)!) reveler();
 		} else if (phase === 'tirage') {
@@ -149,7 +165,7 @@ export function suivreDoigts(
 			const k = Math.floor((1 - (1 - u) ** 2) * 16);
 			if (k !== etape) {
 				etape = k;
-				vibrer(6);
+				if (!sobre) coup(k / 16);
 				for (const d of doigts.values()) d.couleur = VIVES[(d.groupe + k) % groupes()]!;
 			}
 			if (u === 1 && (sobre || e > 2400)) reveler();
@@ -283,6 +299,7 @@ export function suivreDoigts(
 	return {
 		recommencer: () => recommencer(),
 		arreter() {
+			vibrer(0);
 			fil.abort();
 			arreterImage();
 		}
