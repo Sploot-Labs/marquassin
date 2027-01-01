@@ -4,6 +4,7 @@ import { readSettings } from '../config.ts';
 import { report } from './clients.ts';
 import { translateVariables } from './env.ts';
 
-const db = new DatabaseSync(readSettings(translateVariables(process.env, () => {})).database, { readOnly: true });
+translateVariables(process.env, () => {});
+const db = new DatabaseSync(readSettings(process.env).database, { readOnly: true });
 console.log(report(db));
 db.close();

@@ -11,7 +11,8 @@ import { backupDatabase, openDatabase, removeOldCopy } from './shared/database.t
 import { DAY } from './shared/time.ts';
 import { commonHeaders, createStaticSite } from './static-site.ts';
 
-const settings = readSettings(translateVariables(process.env));
+translateVariables(process.env);
+const settings = readSettings(process.env);
 const { prefix, secure, database } = settings;
 /* The __Host- prefix requires HTTPS. */
 const COOKIE = secure ? '__Host-session' : 'session';

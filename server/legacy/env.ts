@@ -15,12 +15,11 @@ export const OLD_VARIABLES = {
 	MAIL_LIMITE: 'MAIL_LIMIT'
 };
 
-export function translateVariables(env: NodeJS.ProcessEnv, warn: (text: string) => void = console.warn): NodeJS.ProcessEnv {
-	const out = { ...env };
+/** Adds the new names to `env` itself: a copy would carry every secret along with the public settings. */
+export function translateVariables(env: NodeJS.ProcessEnv, warn: (text: string) => void = console.warn): void {
 	for (const [old, name] of Object.entries(OLD_VARIABLES)) {
 		if (!env[old]) continue;
 		warn(`${old} s'appelle maintenant ${name}. L'ancien nom est encore lu, remplacez-le.`);
-		out[name] = env[old];
+		env[name] = env[old];
 	}
-	return out;
 }
