@@ -76,3 +76,8 @@ describe('exemple de déploiement', () => {
 		expect(lire('deploy/compose.yaml')).toMatch(new RegExp(`^ {6}${v}: `, 'm'));
 	});
 });
+
+it("l'image publiée reçoit son numéro de version, affiché dans le menu", () => {
+	expect(lire('.github/workflows/release.yml')).toContain('build-args: VERSION=${{ steps.meta.outputs.version }}');
+	expect(lire('Dockerfile')).toMatch(/ARG VERSION=\nRUN VERSION="\$VERSION" npm run build/);
+});

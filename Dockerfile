@@ -3,7 +3,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build && npm prune --omit=dev
+# Affiché dans le menu Plus. Facultatif.
+ARG VERSION=
+RUN VERSION="$VERSION" npm run build && npm prune --omit=dev
 
 FROM node:26-slim
 ENV NODE_ENV=production PORT=8080 BASE_DONNEES=/donnees/marquassin.db VISUELS=/visuels
