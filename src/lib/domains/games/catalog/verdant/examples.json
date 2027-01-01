@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret à 5 joueurs",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret à 5 joueurs",
+		"rounds": 1,
+		"entries": {
 			"MJ": {
 				"0": {
 					"plantes": 27,
@@ -54,21 +54,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"MJ": 67,
 			"AM": 74,
 			"RM": 67,
 			"KR": 73,
 			"SS": 65
 		},
-		"gagnants": [
+		"winners": [
 			"AM"
 		]
 	},
 	{
-		"nom": "égalité départagée aux pouces verts",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux pouces verts",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"plantes": 20,
@@ -91,11 +91,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63,
 			"B": 63
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,65 +1,65 @@
 {
-	"titre": "Qui habille le bal du roi ?",
-	"champs": {
+	"title": "Qui habille le bal du roi ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"commis": {
-			"icone": "carte",
-			"teinte": "bleu"
+			"icon": "card",
+			"tint": "blue"
 		},
 		"faveur": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"salles": {
-			"icone": "colonne",
-			"teinte": "turquoise"
+			"icon": "column",
+			"tint": "turquoise"
 		},
 		"feux": {
-			"icone": "artifice",
-			"teinte": "rouge"
+			"icon": "firework",
+			"tint": "red"
 		},
 		"statues": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		},
 		"tenues-bleues": {
-			"icone": "losange",
-			"teinte": "bleu"
+			"icon": "diamond",
+			"tint": "blue"
 		},
 		"tenues-roses": {
-			"icone": "losange",
-			"teinte": "rose"
+			"icon": "diamond",
+			"tint": "pink"
 		},
 		"tenues-vertes": {
-			"icone": "losange",
-			"teinte": "vert"
+			"icon": "diamond",
+			"tint": "green"
 		},
 		"tenues-oranges": {
-			"icone": "losange",
-			"teinte": "orange"
+			"icon": "diamond",
+			"tint": "orange"
 		},
 		"tenues": {
-			"icone": "masque",
-			"teinte": "rose"
+			"icon": "mask",
+			"tint": "pink"
 		},
 		"balcon": {
-			"icone": "etoile",
-			"teinte": "violet"
+			"icon": "star",
+			"tint": "purple"
 		},
 		"decorations": {
-			"icone": "fauteuil",
-			"teinte": "brun"
+			"icon": "armchair",
+			"tint": "brown"
 		},
 		"toutes": {
-			"icone": "maison",
-			"teinte": "turquoise"
+			"icon": "house",
+			"tint": "turquoise"
 		}
 	}
 }

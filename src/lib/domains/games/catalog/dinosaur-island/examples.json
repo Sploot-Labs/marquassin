@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "objectif à 8 points partagé tiré du livret page 16, tout le reste et les totaux inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "objectif à 8 points partagé tiré du livret page 16, tout le reste et les totaux inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 43,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 81
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à l'argent restant",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à l'argent restant",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 74,
 			"B": 74
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : enclos vides, score négatif et piste dépassée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : enclos vides, score négatif et piste dépassée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 3,
@@ -100,12 +100,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -16,
 			"B": 140,
 			"C": 29
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

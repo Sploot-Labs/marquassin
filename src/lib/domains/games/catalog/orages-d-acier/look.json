@@ -1,13 +1,13 @@
 {
-	"titre": "La position est tenue ?",
-	"champs": {
+	"title": "La position est tenue ?",
+	"fields": {
 		"victoire": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"avantage": {
-			"icone": "bouclier",
-			"teinte": "gris"
+			"icon": "shield",
+			"tint": "gray"
 		}
 	}
 }

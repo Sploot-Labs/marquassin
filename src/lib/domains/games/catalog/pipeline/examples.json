@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte complet à deux",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à deux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"baril-haut": 2,
@@ -40,18 +40,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 675,
 			"B": 120
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : dix pénalités, score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : dix pénalités, score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"baril-haut": 0,
@@ -89,18 +89,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -610,
 			"B": 5
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"baril-haut": 1,
@@ -140,11 +140,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 140,
 			"B": 140
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

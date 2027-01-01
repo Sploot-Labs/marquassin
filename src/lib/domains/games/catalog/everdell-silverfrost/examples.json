@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : 1 point par neige, majorité partagée à 5 points",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : 1 point par neige, majorité partagée à 5 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 30,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 78,
 			"B": 70,
 			"C": 57
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : tuile à 12 points, indiquée par une seule personne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : tuile à 12 points, indiquée par une seule personne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 32,
@@ -69,18 +69,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 66
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : tuile à 12 points, égalité en tête des neiges",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : tuile à 12 points, égalité en tête des neiges",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 30,
@@ -113,19 +113,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 57,
 			"C": 65
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité de points départagée aux neiges",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de points départagée aux neiges",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 35,
@@ -149,18 +149,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : mêmes neiges et mêmes quêtes, départage aux feux restants",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : mêmes neiges et mêmes quêtes, départage aux feux restants",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 30,
@@ -188,18 +188,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 61,
 			"B": 61
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète et aucune neige, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète et aucune neige, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 25,
@@ -221,11 +221,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

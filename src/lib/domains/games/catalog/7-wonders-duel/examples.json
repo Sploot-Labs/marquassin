@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "victoire aux points",
-		"manches": 1,
-		"saisies": {
+		"name": "victoire aux points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 17,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "suprématie militaire malgré un retard aux points",
-		"manches": 1,
-		"saisies": {
+		"name": "suprématie militaire malgré un retard aux points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 30,
@@ -53,18 +53,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 3
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "suprématie scientifique, seule case cochée",
-		"manches": 1,
-		"saisies": {
+		"name": "suprématie scientifique, seule case cochée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"scientifique-immediate": true
@@ -74,18 +74,18 @@
 				"0": {}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": null,
 			"B": null
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux cartes bleues",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux cartes bleues",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 10,
@@ -101,18 +101,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "Panthéon : 2 Grands Temples contre 1, valeurs du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "Panthéon : 2 Grands Temples contre 1, valeurs du livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 10,
@@ -131,18 +131,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 23,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "Panthéon : trois Grands Temples et Aphrodite",
-		"manches": 1,
-		"saisies": {
+		"name": "Panthéon : trois Grands Temples et Aphrodite",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 5,
@@ -157,18 +157,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "Agora : Chambres contrôlées, égalité départagée aux cartes bleues",
-		"manches": 1,
-		"saisies": {
+		"name": "Agora : Chambres contrôlées, égalité départagée aux cartes bleues",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 14,
@@ -182,18 +182,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "Agora : suprématie politique malgré un retard aux points",
-		"manches": 1,
-		"saisies": {
+		"name": "Agora : suprématie politique malgré un retard aux points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 30
@@ -206,11 +206,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 3
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

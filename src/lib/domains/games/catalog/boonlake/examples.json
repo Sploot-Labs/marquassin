@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : 4, 6 et 7 leviers, soit 8, 12 et 21 points",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : 4, 6 et 7 leviers, soit 8, 12 et 21 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 74,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 101,
 			"B": 119,
 			"C": 124
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : 3 leviers sans points, plateau vidé et 12 leviers",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : 3 leviers sans points, plateau vidé et 12 leviers",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 95,
@@ -68,18 +68,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 95,
 			"B": 144
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -101,11 +101,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 86,
 			"B": 86
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

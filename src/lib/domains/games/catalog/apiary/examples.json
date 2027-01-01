@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, un secteur de 13 points partagé en deux (6 chacun, comme au livret)",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, un secteur de 13 points partagé en deux (6 chacun, comme au livret)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 31,
@@ -47,19 +47,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 94,
 			"B": 74,
 			"C": 61
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : bout de la piste Faveur de la Reine et case 1 sans point, égalité départagée aux ouvriers",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : bout de la piste Faveur de la Reine et case 1 sans point, égalité départagée aux ouvriers",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -92,18 +92,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 51
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -135,11 +135,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 28
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

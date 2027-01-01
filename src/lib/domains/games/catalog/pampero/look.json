@@ -1,33 +1,33 @@
 {
-	"titre": "Qui tire le meilleur parti du vent ?",
-	"champs": {
+	"title": "Qui tire le meilleur parti du vent ?",
+	"fields": {
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"tuiles-score": {
-			"icone": "laurier",
-			"teinte": "rouge"
+			"icon": "laurel",
+			"tint": "red"
 		},
 		"cartes-score": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"bonus-pylone": {
-			"icone": "eclair",
-			"teinte": "bleu"
+			"icon": "bolt",
+			"tint": "blue"
 		},
 		"capital": {
-			"icone": "enveloppe",
-			"teinte": "orange"
+			"icon": "envelope",
+			"tint": "orange"
 		},
 		"reduction": {
-			"icone": "coche",
-			"teinte": "vert"
+			"icon": "tick",
+			"tint": "green"
 		},
 		"eoliennes": {
-			"icone": "roue",
-			"teinte": "turquoise"
+			"icon": "wheel",
+			"tint": "turquoise"
 		}
 	}
 }

@@ -6,30 +6,30 @@
 
 	let { match, participant, result }: { match: Match; participant: Participant; result: CellResult | null | undefined } = $props();
 
-	const round = $derived(match.position.manche);
+	const round = $derived(match.position.round);
 	const computations = $derived(
-		(match.feuille.calculs ?? []).filter(
-			(c) => isShown(c) && (c.portee ?? 'manche') === (round === 'F' ? 'partie' : 'manche')
+		(match.sheet.computations ?? []).filter(
+			(c) => isShown(c) && (c.scope ?? 'round') === (round === 'F' ? 'match' : 'round')
 		)
 	);
 </script>
 
-{#if computations.length || match.feuille.manches !== 1}
+{#if computations.length || match.sheet.rounds !== 1}
 	<div class="recap paper">
 		{#if computations.length}
 			<dl>
 				{#each computations as c (c.id)}
 					{const v = $derived(result?.computations[c.id] ?? null)}
 					<div>
-						<dt>{c.libelle}</dt>
+						<dt>{c.label}</dt>
 						<dd class="digits">{v === null ? 'à venir' : formatNumber(v)}</dd>
 					</div>
 				{/each}
 			</dl>
 		{/if}
-		{#if match.feuille.manches !== 1}
+		{#if match.sheet.rounds !== 1}
 			<p class="points">
-				<span>{participant.nom}, {roundName(match.feuille, round).toLowerCase()}</span>
+				<span>{participant.name}, {roundName(match.sheet, round).toLowerCase()}</span>
 				<strong class={['digits', { none: result?.score == null }]} data-round>{result?.score == null ? 'vide' : `${formatNumber(result.score)} ${Math.abs(result.score) > 1 ? 'points' : 'point'}`}</strong>
 			</p>
 		{/if}

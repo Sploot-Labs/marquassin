@@ -1,41 +1,41 @@
 {
-	"titre": "Qui bâtit le donjon le plus redoutable ?",
-	"champs": {
+	"title": "Qui bâtit le donjon le plus redoutable ?",
+	"fields": {
 		"priorite": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"objectif": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"defi-1": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"defi-2": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"defi-3": {
-			"icone": "parchemin",
-			"teinte": "turquoise"
+			"icon": "scroll",
+			"tint": "turquoise"
 		},
 		"reputation": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"plan": {
-			"icone": "compas",
-			"teinte": "bleu"
+			"icon": "dividers",
+			"tint": "blue"
 		},
 		"entree": {
-			"icone": "cle",
-			"teinte": "vert"
+			"icon": "key",
+			"tint": "green"
 		},
 		"sortie": {
-			"icone": "drapeaufin",
-			"teinte": "violet"
+			"icon": "finish-flag",
+			"tint": "purple"
 		}
 	}
 }

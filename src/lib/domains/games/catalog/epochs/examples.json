@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois civilisations, or impair et sept chefs-d'œuvre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois civilisations, or impair et sept chefs-d'œuvre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"culture": 28,
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75,
 			"B": 71,
 			"C": 89
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité, départagée par la culture",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, départagée par la culture",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"culture": 25,
@@ -73,18 +73,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité de total et de culture, le marqueur du dessus gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de total et de culture, le marqueur du dessus gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"culture": 20,
@@ -109,18 +109,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 41,
 			"B": 41
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : plus de sept chefs-d'œuvre, aucune ville, une seule pièce d'or",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : plus de sept chefs-d'œuvre, aucune ville, une seule pièce d'or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"culture": 10,
@@ -144,11 +144,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

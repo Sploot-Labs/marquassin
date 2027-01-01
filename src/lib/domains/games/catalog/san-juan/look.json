@@ -1,49 +1,49 @@
 {
-	"titre": "Qui bâtira la plus belle colonie ?",
-	"champs": {
+	"title": "Qui bâtira la plus belle colonie ?",
+	"fields": {
 		"batiments": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"chapelle": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"arc": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"guilde": {
-			"icone": "usine",
-			"teinte": "bleu"
+			"icon": "factory",
+			"tint": "blue"
 		},
 		"types": {
-			"icone": "tonneau",
-			"teinte": "turquoise"
+			"icon": "barrel",
+			"tint": "turquoise"
 		},
 		"hotel": {
-			"icone": "immeuble",
-			"teinte": "jaune"
+			"icon": "building",
+			"tint": "yellow"
 		},
 		"palais": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"reserve": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"residence": {
-			"icone": "cle",
-			"teinte": "orange"
+			"icon": "key",
+			"tint": "orange"
 		},
 		"cathedrale": {
-			"icone": "temple",
-			"teinte": "rose"
+			"icon": "temple",
+			"tint": "pink"
 		},
 		"cartes": {
-			"icone": "main",
-			"teinte": "bleu"
+			"icon": "hand",
+			"tint": "blue"
 		}
 	}
 }

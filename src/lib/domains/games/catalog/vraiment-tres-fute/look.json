@@ -1,29 +1,29 @@
 {
-	"titre": "Qui sera vraiment le plus futé ?",
-	"champs": {
+	"title": "Qui sera vraiment le plus futé ?",
+	"fields": {
 		"argent": {
-			"icone": "grille",
-			"teinte": "gris"
+			"icon": "grid",
+			"tint": "gray"
 		},
 		"jaune": {
-			"icone": "coche",
-			"teinte": "jaune"
+			"icon": "tick",
+			"tint": "yellow"
 		},
 		"bleu": {
-			"icone": "de",
-			"teinte": "bleu"
+			"icon": "die",
+			"tint": "blue"
 		},
 		"vert": {
-			"icone": "de2",
-			"teinte": "vert"
+			"icon": "die2",
+			"tint": "green"
 		},
 		"rose": {
-			"icone": "de6",
-			"teinte": "rose"
+			"icon": "die6",
+			"tint": "pink"
 		},
 		"renards": {
-			"icone": "patte",
-			"teinte": "rouge"
+			"icon": "paw",
+			"tint": "red"
 		}
 	}
 }

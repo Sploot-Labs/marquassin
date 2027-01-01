@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 14 et 15 pour Marron, adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 14 et 15 pour Marron, adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Marron": {
 				"0": {
 					"objectif-1": 9,
@@ -33,18 +33,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Marron": 59,
 			"Adversaire inventé": 36
 		},
-		"gagnants": [
+		"winners": [
 			"Marron"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux arbres, ressource impaire perdue",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux arbres, ressource impaire perdue",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectif-1": 3,
@@ -82,19 +82,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 31,
 			"B": 31,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au carbone des pousses",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au carbone des pousses",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectif-1": 3,
@@ -122,11 +122,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

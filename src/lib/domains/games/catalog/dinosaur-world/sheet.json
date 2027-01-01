@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "dinosaur-world",
   "version": 1,
-  "nom": "Dinosaur World",
-  "symbole": "dino",
-  "ambiance": "jungle",
-  "motsCles": [
+  "name": "Dinosaur World",
+  "symbol": "dino",
+  "theme": "jungle",
+  "keywords": [
     "dinosaures",
     "parc",
     "pandasaurus",
@@ -13,78 +13,78 @@
     "jeep",
     "adn"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 4
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "ADN en stock",
-      "valeur": "adn",
-      "sens": "plus-haut"
+      "label": "ADN en stock",
+      "value": "adn",
+      "direction": "highest"
     },
     {
-      "libelle": "Ordre du tour",
-      "valeur": "ordre",
-      "sens": "plus-haut"
+      "label": "Ordre du tour",
+      "value": "ordre",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "piste",
-      "type": "nombre",
-      "libelle": "Piste de score",
+      "type": "number",
+      "label": "Piste de score",
       "min": 0,
       "max": 400,
-      "aide": "Avec les jetons de 50 et de 100"
+      "help": "Avec les jetons de 50 et de 100"
     },
     {
       "id": "pieces",
-      "type": "nombre",
-      "libelle": "Pièces restantes",
+      "type": "number",
+      "label": "Pièces restantes",
       "min": 0,
       "max": 200,
-      "aide": "1 point pour 5 pièces"
+      "help": "1 point pour 5 pièces"
     },
     {
       "id": "morts",
-      "type": "compteur",
-      "libelle": "Jetons Mort",
-      "unite": "un jeton Mort",
+      "type": "counter",
+      "label": "Jetons Mort",
+      "unit": "un jeton Mort",
       "min": 0,
       "max": 60,
-      "aide": "Tous vos jetons, avant toute défausse"
+      "help": "Tous vos jetons, avant toute défausse"
     },
     {
       "id": "adn",
-      "type": "compteur",
-      "libelle": "ADN en stock",
-      "unite": "un ADN",
+      "type": "counter",
+      "label": "ADN en stock",
+      "unit": "un ADN",
       "min": 0,
       "max": 60,
       "section": "En cas d'égalité",
-      "facultatif": true
+      "optional": true
     },
     {
       "id": "ordre",
-      "type": "compteur",
-      "libelle": "Place dans l'ordre du tour",
-      "unite": "une place",
+      "type": "counter",
+      "label": "Place dans l'ordre du tour",
+      "unit": "une place",
       "min": 1,
       "max": 4,
       "section": "En cas d'égalité",
-      "facultatif": true,
-      "aide": "1 pour la première personne à jouer"
+      "optional": true,
+      "help": "1 pour la première personne à jouer"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "points-pieces",
-      "libelle": "Points des pièces",
-      "valeur": {
+      "label": "Points des pièces",
+      "value": {
         "quotient": [
           "pieces",
           5
@@ -93,19 +93,19 @@
     },
     {
       "id": "morts-restants",
-      "libelle": "Jetons Mort restants",
-      "valeur": {
+      "label": "Jetons Mort restants",
+      "value": {
         "difference": [
           "morts",
           {
             "min": [
               "morts",
               {
-                "siVide": [
+                "ifEmpty": [
                   {
-                    "autres": {
+                    "others": {
                       "operation": "min",
-                      "valeur": "morts"
+                      "value": "morts"
                     }
                   },
                   "morts"
@@ -118,12 +118,12 @@
     },
     {
       "id": "malus",
-      "libelle": "Points perdus",
-      "valeur": {
-        "somme": [
+      "label": "Points perdus",
+      "value": {
+        "sum": [
           {
             "table": {
-              "valeur": "morts-restants",
+              "value": "morts-restants",
               "points": [
                 0,
                 1,
@@ -140,7 +140,7 @@
             }
           },
           {
-            "produit": [
+            "product": [
               3,
               {
                 "max": [
@@ -160,20 +160,20 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "piste",
       "points-pieces",
       {
-        "oppose": "malus"
+        "negate": "malus"
       }
     ]
   },
   "source": {
-    "titre": "Livret de règles Dinosaur World, édition française, La Boîte de Jeu",
+    "title": "Livret de règles Dinosaur World, édition française, La Boîte de Jeu",
     "url": "https://www.laboitedejeu.fr/wp-content/uploads/2022/10/DWO-FR-Rulebook-light.pdf",
-    "consulteLe": "2026-12-25"
+    "checkedOn": "2026-12-25"
   },
-  "remarques": [
+  "notes": [
     "Tout le monde défausse autant de jetons Mort que la personne qui en a le moins, puis le reste fait perdre des points.",
     "Égalité : le plus d'ADN, puis la place la plus tardive dans l'ordre du tour."
   ]

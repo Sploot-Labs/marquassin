@@ -1,10 +1,6 @@
 import * as v from 'valibot';
 
-/** An object not checked yet. */
-export type Raw = Record<string, unknown>;
-
-export const isObject = (d: unknown): d is Raw =>
-	typeof d === 'object' && d !== null && !Array.isArray(d);
+export { isObject, type Raw } from './raw.ts';
 
 export type ParseResult<T> = { ok: true; value: T } | { ok: false; message: string };
 

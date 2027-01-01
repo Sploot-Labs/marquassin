@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple de la notice, deux manches",
-		"manches": 2,
-		"saisies": {
+		"name": "exemple de la notice, deux manches",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"reste": 0
@@ -36,20 +36,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": -16,
 			"C": 6,
 			"D": -8
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "pioche vide, le plus petit reste gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "pioche vide, le plus petit reste gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reste": 4
@@ -66,19 +66,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 9,
 			"B": -6,
 			"C": -3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "pioche vide, plus petit reste partagé",
-		"manches": 1,
-		"saisies": {
+		"name": "pioche vide, plus petit reste partagé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reste": 5
@@ -95,12 +95,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 0,
 			"C": -7
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

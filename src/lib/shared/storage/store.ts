@@ -28,8 +28,8 @@ export interface Store {
 }
 
 export interface Outgoing {
-	cle: string;
+	key: string;
 	type: DocumentType;
 	id: string;
-	modifieLe: number;
+	updatedAt: number;
 }

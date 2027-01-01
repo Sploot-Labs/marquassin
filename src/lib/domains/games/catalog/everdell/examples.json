@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple de décompte du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple de décompte du livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 22,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux événements",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux événements",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 30,
@@ -48,18 +48,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 20,
@@ -83,11 +83,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 28
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

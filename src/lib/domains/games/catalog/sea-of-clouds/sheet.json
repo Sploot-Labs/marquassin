@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "sea-of-clouds",
 	"version": 1,
-	"nom": "Sea of Clouds",
-	"motsCles": [
+	"name": "Sea of Clouds",
+	"keywords": [
 		"pirates",
 		"pirate",
 		"rhum",
@@ -17,122 +17,122 @@
 		"théo rivière",
 		"iello"
 	],
-	"symbole": "tonneau",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "barrel",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Perroquet, puis place à sa gauche",
-			"valeur": {
-				"siVide": [
+			"label": "Perroquet, puis place à sa gauche",
+			"value": {
+				"ifEmpty": [
 					"place",
 					9
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "doublons",
-			"libelle": "Doublons",
-			"aide": "Valeur totale de vos pièces, celles posées sur votre Coffre comprises : 1 point par Doublon",
-			"type": "nombre",
+			"label": "Doublons",
+			"help": "Valeur totale de vos pièces, celles posées sur votre Coffre comprises : 1 point par Doublon",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "rhums",
-			"libelle": "Rhums à valeur fixe",
-			"aide": "Total des valeurs inscrites sur vos cartes Rhum, sans les Rhums de collection ni de majorité",
+			"label": "Rhums à valeur fixe",
+			"help": "Total des valeurs inscrites sur vos cartes Rhum, sans les Rhums de collection ni de majorité",
 			"section": "Rhums",
-			"type": "nombre",
+			"type": "number",
 			"min": -20,
 			"max": 150
 		},
 		{
 			"id": "collection",
-			"libelle": "Rhums de collection",
-			"unite": "un Rhum de collection",
-			"aide": "1, 4, 9, 16 ou 25 points pour 1, 2, 3, 4 ou 5 cartes",
+			"label": "Rhums de collection",
+			"unit": "un Rhum de collection",
+			"help": "1, 4, 9, 16 ou 25 points pour 1, 2, 3, 4 ou 5 cartes",
 			"section": "Rhums",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "majorite",
-			"libelle": "Rhums de majorité",
-			"unite": "un Rhum de majorité",
-			"aide": "3 points par carte pour qui en a le plus, 1 point par carte pour les autres",
+			"label": "Rhums de majorité",
+			"unit": "un Rhum de majorité",
+			"help": "3 points par carte pour qui en a le plus, 1 point par carte pour les autres",
 			"section": "Rhums",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "reliques",
-			"libelle": "Collections de Reliques",
-			"aide": "Pour chaque collection, lisez sur la carte les points du nombre de Reliques réunies, puis additionnez. Le total peut être négatif",
-			"type": "nombre",
+			"label": "Collections de Reliques",
+			"help": "Pour chaque collection, lisez sur la carte les points du nombre de Reliques réunies, puis additionnez. Le total peut être négatif",
+			"type": "number",
 			"min": -30,
 			"max": 200
 		},
 		{
 			"id": "secrets",
-			"libelle": "Secrets",
-			"aide": "Points des cartes Objet posées face cachée, révélées au décompte",
-			"type": "nombre",
+			"label": "Secrets",
+			"help": "Points des cartes Objet posées face cachée, révélées au décompte",
+			"type": "number",
 			"min": -20,
 			"max": 100
 		},
 		{
 			"id": "objets",
-			"libelle": "Bonus des Objets",
-			"aide": "Points de victoire donnés par vos autres cartes Objet",
-			"type": "nombre",
+			"label": "Bonus des Objets",
+			"help": "Points de victoire donnés par vos autres cartes Objet",
+			"type": "number",
 			"min": -20,
 			"max": 100
 		},
 		{
 			"id": "place",
-			"libelle": "Place par rapport au Perroquet",
-			"aide": "Utile seulement si deux personnes sont à égalité, au total ou aux Rhums de majorité. À remplir alors pour chacune d'elles",
+			"label": "Place par rapport au Perroquet",
+			"help": "Utile seulement si deux personnes sont à égalité, au total ou aux Rhums de majorité. À remplir alors pour chacune d'elles",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "A le Perroquet"
+					"value": 0,
+					"label": "A le Perroquet"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1re à sa gauche"
+					"value": 1,
+					"label": "1re à sa gauche"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e à sa gauche"
+					"value": 2,
+					"label": "2e à sa gauche"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e à sa gauche"
+					"value": 3,
+					"label": "3e à sa gauche"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-collection",
-			"libelle": "Points des Rhums de collection",
-			"valeur": {
-				"produit": [
+			"label": "Points des Rhums de collection",
+			"value": {
+				"product": [
 					"collection",
 					"collection"
 				]
@@ -140,14 +140,14 @@
 		},
 		{
 			"id": "interne-rang",
-			"libelle": "Rang aux Rhums de majorité",
-			"valeur": {
+			"label": "Rang aux Rhums de majorité",
+			"value": {
 				"difference": [
 					{
-						"produit": [
+						"product": [
 							10,
 							{
-								"siVide": [
+								"ifEmpty": [
 									"majorite",
 									0
 								]
@@ -155,7 +155,7 @@
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"place",
 							9
 						]
@@ -165,18 +165,18 @@
 		},
 		{
 			"id": "points-majorite",
-			"libelle": "Points des Rhums de majorité",
-			"valeur": {
-				"si": {
+			"label": "Points des Rhums de majorité",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-rang",
 						">",
 						{
-							"siVide": [
+							"ifEmpty": [
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "interne-rang"
+										"value": "interne-rang"
 									}
 								},
 								-99
@@ -184,14 +184,14 @@
 						}
 					]
 				},
-				"alors": {
-					"produit": [
+				"then": {
+					"product": [
 						3,
 						"majorite"
 					]
 				},
-				"sinon": {
-					"produit": [
+				"else": {
+					"product": [
 						1,
 						"majorite"
 					]
@@ -200,7 +200,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"doublons",
 			"rhums",
 			"points-collection",
@@ -211,12 +211,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles de Sea of Clouds, Iello, 2016, livret français",
+		"title": "Règles de Sea of Clouds, Iello, 2016, livret français",
 		"url": "https://iello.fr/wp-content/uploads/2016/08/seaofclouds_regles.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 11, Rhums page 4, Reliques page 5, égalités page 6. Les points de 4 et 5 Rhums de collection sont lus sur l'image de la carte. Le livret ne détaille ni toutes les Reliques ni tous les Objets : leurs points se lisent sur les cartes. Plafonds choisis larges, sauf celui des Rhums de collection."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 11, Rhums page 4, Reliques page 5, égalités page 6. Les points de 4 et 5 Rhums de collection sont lus sur l'image de la carte. Le livret ne détaille ni toutes les Reliques ni tous les Objets : leurs points se lisent sur les cartes. Plafonds choisis larges, sauf celui des Rhums de collection."
 	},
-	"remarques": [
+	"notes": [
 		"Rhums de majorité : les points ne sont définitifs qu'une fois la case remplie pour tout le monde.",
 		"Égalité aux Rhums de majorité ou au total : la personne qui a le Perroquet l'emporte. Si elle n'est pas à égalité, c'est la première à sa gauche parmi les personnes à égalité.",
 		"Tant que la place par rapport au Perroquet n'est pas indiquée, une égalité aux Rhums de majorité donne 1 point par carte à chacun.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "décompte simple",
-		"manches": 1,
-		"saisies": {
+		"name": "décompte simple",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 87
@@ -19,19 +19,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 87,
 			"B": 93,
 			"C": 71
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité départagée aux pions de Peuple",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux pions de Peuple",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 90,
@@ -45,11 +45,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 90
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

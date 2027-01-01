@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "trois parties, deux victoires contre une",
-		"manches": 3,
-		"saisies": {
+		"name": "trois parties, deux victoires contre une",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"victoire": true
@@ -17,18 +17,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2,
 			"B": 1
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "une victoire chacun, égalité",
-		"manches": 2,
-		"saisies": {
+		"name": "une victoire chacun, égalité",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"victoire": true
@@ -40,11 +40,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1,
 			"B": 1
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

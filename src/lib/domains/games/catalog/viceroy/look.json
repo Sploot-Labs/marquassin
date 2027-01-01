@@ -1,41 +1,41 @@
 {
-	"titre": "Qui atteindra le sommet du pouvoir ?",
-	"champs": {
+	"title": "Qui atteindra le sommet du pouvoir ?",
+	"fields": {
 		"gemmes-pures": {
-			"icone": "losange",
-			"teinte": "vert"
+			"icon": "diamond",
+			"tint": "green"
 		},
 		"gemmes-infinies": {
-			"icone": "spirale",
-			"teinte": "bleu"
+			"icon": "spiral",
+			"tint": "blue"
 		},
 		"lois": {
-			"icone": "livreouvert",
-			"teinte": "brun"
+			"icon": "open-book",
+			"tint": "brown"
 		},
 		"pouvoir": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"magie": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"bonus-magie": {
-			"icone": "plus",
-			"teinte": "violet"
+			"icon": "plus",
+			"tint": "purple"
 		},
 		"science": {
-			"icone": "roue",
-			"teinte": "orange"
+			"icon": "wheel",
+			"tint": "orange"
 		},
 		"defense": {
-			"icone": "bouclier",
-			"teinte": "turquoise"
+			"icon": "shield",
+			"tint": "turquoise"
 		},
 		"attaque": {
-			"icone": "epee",
-			"teinte": "rouge"
+			"icon": "sword",
+			"tint": "red"
 		}
 	}
 }

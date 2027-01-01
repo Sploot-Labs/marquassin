@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret pour Louison, face à une personne inventée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret pour Louison, face à une personne inventée",
+		"rounds": 1,
+		"entries": {
 			"Louison": {
 				"0": {
 					"haut-gauche": 9,
@@ -34,18 +34,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Louison": 75,
 			"Invente": 48
 		},
-		"gagnants": [
+		"winners": [
 			"Louison"
 		]
 	},
 	{
-		"nom": "égalité tranchée par l'or restant",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité tranchée par l'or restant",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"haut-gauche": 10,
@@ -77,18 +77,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 42
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité parfaite, or non saisi",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité parfaite, or non saisi",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"haut-gauche": 3,
@@ -118,11 +118,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

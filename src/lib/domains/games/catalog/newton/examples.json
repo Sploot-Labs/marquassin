@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 11 : Alice",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 11 : Alice",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 34,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 84
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : six objectifs, tous plafonnés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : six objectifs, tous plafonnés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -47,18 +47,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 132,
 			"B": 114
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : objectifs sans plafond, tuiles incomplètes et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : objectifs sans plafond, tuiles incomplètes et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -77,19 +77,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 121,
 			"B": 121
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucun objectif activé",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucun objectif activé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -103,11 +103,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 31
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

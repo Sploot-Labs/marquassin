@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "biblios",
 	"version": 1,
-	"nom": "Biblios",
-	"motsCles": [
+	"name": "Biblios",
+	"keywords": [
 		"steve finn",
 		"iello",
 		"doctor finn",
@@ -15,226 +15,226 @@
 		"manuscrits",
 		"moyen âge"
 	],
-	"symbole": "livre",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "book",
+	"theme": "parlour",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Or restant",
-			"valeur": "or",
-			"sens": "plus-haut"
+			"label": "Or restant",
+			"value": "or",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Catégorie Moines",
-			"valeur": "moines",
-			"sens": "plus-haut"
+			"label": "Catégorie Moines",
+			"value": "moines",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "pigments",
-			"libelle": "Pigments",
-			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"label": "Pigments",
+			"help": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
 			"section": "Dés remportés",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Non"
+					"value": 0,
+					"label": "Non"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "livres",
-			"libelle": "Livres sacrés",
-			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"label": "Livres sacrés",
+			"help": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
 			"section": "Dés remportés",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Non"
+					"value": 0,
+					"label": "Non"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "moines",
-			"libelle": "Moines",
-			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"label": "Moines",
+			"help": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
 			"section": "Dés remportés",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Non"
+					"value": 0,
+					"label": "Non"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "manuscrits",
-			"libelle": "Manuscrits",
-			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"label": "Manuscrits",
+			"help": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
 			"section": "Dés remportés",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Non"
+					"value": 0,
+					"label": "Non"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "grimoires",
-			"libelle": "Grimoires interdits",
-			"aide": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
+			"label": "Grimoires interdits",
+			"help": "La valeur du dé, si vous remportez cette catégorie. Sinon, « Non »",
 			"section": "Dés remportés",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Non"
+					"value": 0,
+					"label": "Non"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "or",
-			"libelle": "Or restant",
-			"aide": "La valeur totale de vos cartes Or. Ne rapporte rien : elle départage les égalités",
+			"label": "Or restant",
+			"help": "La valeur totale de vos cartes Or. Ne rapporte rien : elle départage les égalités",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"pigments",
 			"livres",
 			"moines",
@@ -243,12 +243,12 @@
 		]
 	},
 	"source": {
-		"titre": "Biblios, règle du jeu, IELLO, livret français, 2010",
+		"title": "Biblios, règle du jeu, IELLO, livret français, 2010",
 		"url": "https://www.letempledujeu.fr/IMG/pdf/biblios.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 7. Copie du livret hébergée par une boutique. Le partage de la victoire en dernier recours n'est pas dans le livret."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 7. Copie du livret hébergée par une boutique. Le partage de la victoire en dernier recours n'est pas dans le livret."
 	},
-	"remarques": [
+	"notes": [
 		"Pour chaque catégorie, additionnez les valeurs de vos cartes : le plus haut total remporte le dé. Les chiffres des cartes ne sont pas des points de victoire.",
 		"Égalité dans une catégorie : la carte de cette catégorie dont la lettre est la plus proche de A l'emporte.",
 		"Un dé ne va qu'à une seule personne : vérifiez que chaque catégorie n'est remportée qu'une fois.",

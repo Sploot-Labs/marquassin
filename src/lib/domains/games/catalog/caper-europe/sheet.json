@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "caper-europe",
 	"version": 1,
-	"nom": "Caper: Europe",
-	"motsCles": [
+	"name": "Caper: Europe",
+	"keywords": [
 		"caper",
 		"cambriolage",
 		"voleurs",
@@ -14,110 +14,110 @@
 		"draft",
 		"duel"
 	],
-	"symbole": "masque",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "mask",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 2
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pièces",
-			"valeur": {
-				"siVide": [
+			"label": "Pièces",
+			"value": {
+				"ifEmpty": [
 					"pieces",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Biens volés",
-			"valeur": {
-				"somme": [
+			"label": "Biens volés",
+			"value": {
+				"sum": [
 					"diamants",
 					"peintures",
 					"antiquites"
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "lieux",
-			"libelle": "Lieux",
-			"aide": "Points des lieux que vous avez gagnés, avec le bonus de la piste. Un lieu dont le pion est resté au milieu ne revient à personne",
-			"type": "nombre",
+			"label": "Lieux",
+			"help": "Points des lieux que vous avez gagnés, avec le bonus de la piste. Un lieu dont le pion est resté au milieu ne revient à personne",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "voleurs",
-			"libelle": "Voleurs",
-			"aide": "Points de vos cartes Voleur dans les trois lieux, même perdus",
-			"type": "nombre",
+			"label": "Voleurs",
+			"help": "Points de vos cartes Voleur dans les trois lieux, même perdus",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "materiel",
-			"libelle": "Matériel",
-			"aide": "Points de vos cartes Matériel dans les trois lieux, même perdus",
-			"type": "nombre",
+			"label": "Matériel",
+			"help": "Points de vos cartes Matériel dans les trois lieux, même perdus",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "diamants",
-			"libelle": "Diamants",
-			"unite": "un diamant",
-			"aide": "Nombre de jetons dans votre planque",
+			"label": "Diamants",
+			"unit": "un diamant",
+			"help": "Nombre de jetons dans votre planque",
 			"section": "Biens volés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "peintures",
-			"libelle": "Peintures",
-			"unite": "une peinture",
-			"aide": "Nombre de jetons dans votre planque",
+			"label": "Peintures",
+			"unit": "une peinture",
+			"help": "Nombre de jetons dans votre planque",
 			"section": "Biens volés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "antiquites",
-			"libelle": "Antiquités",
-			"unite": "une antiquité",
-			"aide": "Nombre de jetons dans votre planque",
+			"label": "Antiquités",
+			"unit": "une antiquité",
+			"help": "Nombre de jetons dans votre planque",
 			"section": "Biens volés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"unite": "une pièce",
-			"aide": "Ne rapportent aucun point : elles départagent une égalité",
+			"label": "Pièces",
+			"unit": "une pièce",
+			"help": "Ne rapportent aucun point : elles départagent une égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-series",
-			"libelle": "Séries de trois biens",
-			"valeur": {
+			"label": "Séries de trois biens",
+			"value": {
 				"min": [
 					"diamants",
 					"peintures",
@@ -127,8 +127,8 @@
 		},
 		{
 			"id": "interne-plus-nombreux",
-			"libelle": "Type de bien le plus nombreux",
-			"valeur": {
+			"label": "Type de bien le plus nombreux",
+			"value": {
 				"max": [
 					"diamants",
 					"peintures",
@@ -138,14 +138,14 @@
 		},
 		{
 			"id": "points-biens",
-			"libelle": "Points des biens volés",
-			"valeur": {
-				"somme": [
+			"label": "Points des biens volés",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							3,
 							{
-								"somme": [
+								"sum": [
 									"diamants",
 									"peintures",
 									"antiquites"
@@ -154,7 +154,7 @@
 						]
 					},
 					{
-						"oppose": "interne-plus-nombreux"
+						"negate": "interne-plus-nombreux"
 					},
 					"interne-series"
 				]
@@ -162,7 +162,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"lieux",
 			"voleurs",
 			"materiel",
@@ -170,12 +170,12 @@
 		]
 	},
 	"source": {
-		"titre": "Caper: Europe Rulebook, Keymaster Games, février 2022, livret anglais",
+		"title": "Caper: Europe Rulebook, Keymaster Games, février 2022, livret anglais",
 		"url": "https://gamers-hq.de/media/pdf/f6/e9/a9/Caper-Europe-Rulebook-MAIN-vFeb2022.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 14, exemple pages 15 et 16. Copie du livret hébergée par une boutique. Aucune édition française trouvée : les termes français sont les nôtres. Les plafonds des lieux, des voleurs et du matériel sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 14, exemple pages 15 et 16. Copie du livret hébergée par une boutique. Aucune édition française trouvée : les termes français sont les nôtres. Les plafonds des lieux, des voleurs et du matériel sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Biens volés : 9 points pour une série de trois biens différents, 5 points pour deux biens différents, 2 points pour un bien seul. L'application forme les séries les plus avantageuses.",
 		"Les points par bien volé inscrits sur une carte se comptent avec cette carte (lieu, voleur ou matériel).",
 		"Égalité : le plus de pièces l'emporte, puis le plus de biens volés, puis la victoire est partagée."

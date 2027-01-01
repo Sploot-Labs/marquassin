@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 7 : Rouge, 42 points. Ses 20 ducats sont supposés. Adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 7 : Rouge, 42 points. Ses 20 ducats sont supposés. Adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"navires": 6,
@@ -45,18 +45,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 39
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux ducats, deux personnes aussi riches",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux ducats, deux personnes aussi riches",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"navires": 6,
@@ -118,12 +118,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 42,
 			"C": 3
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

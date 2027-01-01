@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "calico",
 	"version": 1,
-	"nom": "Calico",
-	"motsCles": [
+	"name": "Calico",
+	"keywords": [
 		"chat",
 		"chats",
 		"courtepointe",
@@ -14,71 +14,71 @@
 		"flatout games",
 		"lucky duck games"
 	],
-	"symbole": "patte",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "paw",
+	"theme": "parlour",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jetons chat",
-			"valeur": "jetons-chat",
-			"sens": "plus-haut"
+			"label": "Jetons chat",
+			"value": "jetons-chat",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Jetons bouton",
-			"valeur": "boutons",
-			"sens": "plus-haut"
+			"label": "Jetons bouton",
+			"value": "boutons",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "objectifs",
-			"libelle": "Tuiles objectif",
-			"aide": "Total des 3 tuiles : cercle bleu si couleurs ou motifs, cercle jaune seul si les deux, 0 sinon",
-			"type": "nombre",
+			"label": "Tuiles objectif",
+			"help": "Total des 3 tuiles : cercle bleu si couleurs ou motifs, cercle jaune seul si les deux, 0 sinon",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "chats",
-			"libelle": "Points des chats",
-			"aide": "Chaque jeton chat vaut les points de sa tuile",
-			"type": "nombre",
+			"label": "Points des chats",
+			"help": "Chaque jeton chat vaut les points de sa tuile",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "boutons",
-			"libelle": "Jetons bouton",
-			"unite": "un bouton",
-			"aide": "Nombre de boutons, arc-en-ciel compris : 3 points chacun",
-			"type": "compteur",
+			"label": "Jetons bouton",
+			"unit": "un bouton",
+			"help": "Nombre de boutons, arc-en-ciel compris : 3 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "jetons-chat",
-			"libelle": "Nombre de jetons chat",
-			"unite": "un jeton chat",
-			"aide": "Ne rapporte rien : sert seulement à départager",
+			"label": "Nombre de jetons chat",
+			"unit": "un jeton chat",
+			"help": "Ne rapporte rien : sert seulement à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-boutons",
-			"libelle": "Points des boutons",
-			"valeur": {
-				"produit": [
+			"label": "Points des boutons",
+			"value": {
+				"product": [
 					"boutons",
 					3
 				]
@@ -86,19 +86,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"objectifs",
 			"chats",
 			"points-boutons"
 		]
 	},
 	"source": {
-		"titre": "Calico, règle du jeu, Flatout Games, version française",
+		"title": "Calico, règle du jeu, Flatout Games, version française",
 		"url": "https://cdn.1j1ju.com/medias/14/92/ca-calico-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français hébergé par 1jour-1jeu. Les scénarios et les réussites ne sont pas suivis par la feuille."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français hébergé par 1jour-1jeu. Les scénarios et les réussites ne sont pas suivis par la feuille."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de jetons chat, puis le plus de jetons bouton. Si l'égalité persiste, la victoire est partagée.",
 		"Variante familiale : les tuiles objectif sont retournées et ne rapportent rien, saisissez 0."
 	]

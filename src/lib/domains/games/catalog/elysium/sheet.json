@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "elysium",
 	"version": 1,
-	"nom": "Elysium",
-	"motsCles": [
+	"name": "Elysium",
+	"keywords": [
 		"space cowboys",
 		"dunstan",
 		"gilbert",
@@ -14,152 +14,152 @@
 		"dieux",
 		"cartes"
 	],
-	"symbole": "colonne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "column",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Or restant",
-			"valeur": "or",
-			"sens": "plus-haut"
+			"label": "Or restant",
+			"value": "or",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "pv",
-			"libelle": "Points de Victoire récoltés",
-			"aide": "Jetons PV gagnés pendant la partie, sans les tuiles Bonus",
-			"type": "nombre",
+			"label": "Points de Victoire récoltés",
+			"help": "Jetons PV gagnés pendant la partie, sans les tuiles Bonus",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "bonus",
-			"libelle": "Tuiles Bonus",
-			"aide": "Total des Bonus de Famille (5 ou 2) et de Niveau (3, 6 ou 9) en votre possession, 0 sinon",
-			"type": "nombre",
+			"label": "Tuiles Bonus",
+			"help": "Total des Bonus de Famille (5 ou 2) et de Niveau (3, 6 ou 9) en votre possession, 0 sinon",
+			"type": "number",
 			"min": 0,
 			"max": 53
 		},
 		{
 			"id": "chronos",
-			"libelle": "Pouvoirs Chronos",
-			"aide": "Total des cartes Chronos placées dans une Légende d'au moins 2 cartes, 0 sinon",
-			"type": "nombre",
+			"label": "Pouvoirs Chronos",
+			"help": "Total des cartes Chronos placées dans une Légende d'au moins 2 cartes, 0 sinon",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "famille-2",
-			"libelle": "Légendes de 2 cartes",
-			"unite": "une légende",
-			"aide": "Même Famille, Niveaux différents : 3 points chacune",
+			"label": "Légendes de 2 cartes",
+			"unit": "une légende",
+			"help": "Même Famille, Niveaux différents : 3 points chacune",
 			"section": "Légendes de Famille",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "famille-3",
-			"libelle": "Légendes de 3 cartes",
-			"unite": "une légende",
-			"aide": "6 points chacune",
+			"label": "Légendes de 3 cartes",
+			"unit": "une légende",
+			"help": "6 points chacune",
 			"section": "Légendes de Famille",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "niveau-2",
-			"libelle": "Légendes de 2 cartes",
-			"unite": "une légende",
-			"aide": "Même Niveau, Familles différentes : 2 points chacune",
+			"label": "Légendes de 2 cartes",
+			"unit": "une légende",
+			"help": "Même Niveau, Familles différentes : 2 points chacune",
 			"section": "Légendes de Niveau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "niveau-3",
-			"libelle": "Légendes de 3 cartes",
-			"unite": "une légende",
-			"aide": "4 points chacune",
+			"label": "Légendes de 3 cartes",
+			"unit": "une légende",
+			"help": "4 points chacune",
 			"section": "Légendes de Niveau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "niveau-4",
-			"libelle": "Légendes de 4 cartes",
-			"unite": "une légende",
-			"aide": "8 points chacune",
+			"label": "Légendes de 4 cartes",
+			"unit": "une légende",
+			"help": "8 points chacune",
 			"section": "Légendes de Niveau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "niveau-5",
-			"libelle": "Légendes de 5 cartes",
-			"unite": "une légende",
-			"aide": "12 points chacune",
+			"label": "Légendes de 5 cartes",
+			"unit": "une légende",
+			"help": "12 points chacune",
 			"section": "Légendes de Niveau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "citoyens",
-			"libelle": "Citoyens dans vos Légendes",
-			"unite": "un citoyen",
-			"aide": "2 points perdus par Citoyen",
+			"label": "Citoyens dans vos Légendes",
+			"unit": "un citoyen",
+			"help": "2 points perdus par Citoyen",
 			"section": "Citoyens et prestige",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "prestige",
-			"libelle": "Points de Prestige",
-			"aide": "Seulement avec la Famille d'Arès : 16, 8, 4 puis 2 points selon le rang, rien sans Point de Prestige",
+			"label": "Points de Prestige",
+			"help": "Seulement avec la Famille d'Arès : 16, 8, 4 puis 2 points selon le rang, rien sans Point de Prestige",
 			"section": "Citoyens et prestige",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "or",
-			"libelle": "Or restant",
-			"aide": "Le plus grand nombre l'emporte",
+			"label": "Or restant",
+			"help": "Le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-familles",
-			"libelle": "Points des Légendes de Famille",
-			"valeur": {
-				"somme": [
+			"label": "Points des Légendes de Famille",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							3,
 							"famille-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							6,
 							"famille-3"
 						]
@@ -169,29 +169,29 @@
 		},
 		{
 			"id": "points-niveaux",
-			"libelle": "Points des Légendes de Niveau",
-			"valeur": {
-				"somme": [
+			"label": "Points des Légendes de Niveau",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"niveau-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"niveau-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							8,
 							"niveau-4"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							12,
 							"niveau-5"
 						]
@@ -201,9 +201,9 @@
 		},
 		{
 			"id": "interne-prestige",
-			"libelle": "Points de Prestige, 0 si la case est vide",
-			"valeur": {
-				"siVide": [
+			"label": "Points de Prestige, 0 si la case est vide",
+			"value": {
+				"ifEmpty": [
 					"prestige",
 					0
 				]
@@ -211,13 +211,13 @@
 		},
 		{
 			"id": "interne-haut",
-			"libelle": "Prestige le plus haut des autres",
-			"valeur": {
-				"siVide": [
+			"label": "Prestige le plus haut des autres",
+			"value": {
+				"ifEmpty": [
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": "interne-prestige"
+							"value": "interne-prestige"
 						}
 					},
 					-1
@@ -226,160 +226,160 @@
 		},
 		{
 			"id": "interne-bas",
-			"libelle": "Prestige le plus bas des autres, à 3 ou 4",
-			"valeur": {
-				"si": {
+			"label": "Prestige le plus bas des autres, à 3 ou 4",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						">=",
 						3
 					]
 				},
-				"alors": {
-					"autres": {
+				"then": {
+					"others": {
 						"operation": "min",
-						"valeur": "interne-prestige"
+						"value": "interne-prestige"
 					}
 				},
-				"sinon": -1
+				"else": -1
 			}
 		},
 		{
 			"id": "interne-milieu",
-			"libelle": "Prestige restant des autres, à 4",
-			"valeur": {
-				"si": {
+			"label": "Prestige restant des autres, à 4",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						4
 					]
 				},
-				"alors": {
+				"then": {
 					"difference": [
 						{
-							"autres": {
-								"operation": "somme",
-								"valeur": "interne-prestige"
+							"others": {
+								"operation": "sum",
+								"value": "interne-prestige"
 							}
 						},
 						{
-							"somme": [
+							"sum": [
 								"interne-haut",
 								"interne-bas"
 							]
 						}
 					]
 				},
-				"sinon": -1
+				"else": -1
 			}
 		},
 		{
 			"id": "interne-devant",
-			"libelle": "Nombre de personnes devant",
-			"valeur": {
-				"somme": [
+			"label": "Nombre de personnes devant",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-haut",
 								">",
 								"interne-prestige"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-milieu",
 								">",
 								"interne-prestige"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-bas",
 								">",
 								"interne-prestige"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "interne-groupe",
-			"libelle": "Nombre de personnes au même rang",
-			"valeur": {
-				"somme": [
+			"label": "Nombre de personnes au même rang",
+			"value": {
+				"sum": [
 					1,
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-haut",
 								"=",
 								"interne-prestige"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-milieu",
 								"=",
 								"interne-prestige"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-bas",
 								"=",
 								"interne-prestige"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-prestige",
-			"libelle": "Points du prestige",
-			"valeur": {
-				"si": {
+			"label": "Points du prestige",
+			"value": {
+				"if": {
 					"compare": [
 						"prestige",
 						">",
 						0
 					]
 				},
-				"alors": {
+				"then": {
 					"quotient": [
 						{
 							"difference": [
 								{
 									"table": {
-										"valeur": {
-											"somme": [
+										"value": {
+											"sum": [
 												"interne-devant",
 												"interne-groupe"
 											]
@@ -395,7 +395,7 @@
 								},
 								{
 									"table": {
-										"valeur": "interne-devant",
+										"value": "interne-devant",
 										"points": [
 											0,
 											16,
@@ -410,12 +410,12 @@
 						"interne-groupe"
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"pv",
 			"bonus",
 			"chronos",
@@ -423,7 +423,7 @@
 			"points-niveaux",
 			"points-prestige",
 			{
-				"produit": [
+				"product": [
 					-2,
 					"citoyens"
 				]
@@ -431,12 +431,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Elysium, Space Cowboys, édition française de 2015",
+		"title": "Règle Elysium, Space Cowboys, édition française de 2015",
 		"url": "https://cdn.1j1ju.com/medias/90/c6/fb-elysium-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, Légendes et Bonus page 9, décompte page 10. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Il ne dit pas comment arrondir un partage du prestige : la feuille arrondit vers le bas."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, Légendes et Bonus page 9, décompte page 10. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Il ne dit pas comment arrondir un partage du prestige : la feuille arrondit vers le bas."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, retirez les cartes de votre Domaine et les cartes seules de votre Elysium : elles ne rapportent rien.",
 		"À égalité de Points de Prestige, les points des rangs occupés sont additionnés puis partagés, arrondis vers le bas (choix de la feuille, le livret n'en parle pas).",
 		"Si l'égalité persiste après l'Or, la victoire est partagée."

@@ -1,57 +1,57 @@
 {
-	"titre": "Qui tient la plus riche galerie ?",
-	"champs": {
+	"title": "Qui tient la plus riche galerie ?",
+	"fields": {
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"colonne-1": {
-			"icone": "pion",
-			"teinte": "vert"
+			"icon": "pawn",
+			"tint": "green"
 		},
 		"colonne-2": {
-			"icone": "pion",
-			"teinte": "vert"
+			"icon": "pawn",
+			"tint": "green"
 		},
 		"colonne-3": {
-			"icone": "pion",
-			"teinte": "vert"
+			"icon": "pawn",
+			"tint": "green"
 		},
 		"reputation": {
-			"icone": "laurier",
-			"teinte": "orange"
+			"icon": "laurel",
+			"tint": "orange"
 		},
 		"oeuvres": {
-			"icone": "pinceau",
-			"teinte": "rose"
+			"icon": "brush",
+			"tint": "pink"
 		},
 		"enchere": {
-			"icone": "medaille",
-			"teinte": "violet"
+			"icon": "medal",
+			"tint": "purple"
 		},
 		"conservateur": {
-			"icone": "grille",
-			"teinte": "bleu"
+			"icon": "grid",
+			"tint": "blue"
 		},
 		"marchand": {
-			"icone": "carte",
-			"teinte": "brun"
+			"icon": "card",
+			"tint": "brown"
 		},
 		"influence": {
-			"icone": "etoile",
-			"teinte": "rose"
+			"icon": "star",
+			"tint": "pink"
 		},
 		"acquises": {
-			"icone": "pinceau",
-			"teinte": "gris"
+			"icon": "brush",
+			"tint": "gray"
 		},
 		"visiteurs": {
-			"icone": "joueurs",
-			"teinte": "gris"
+			"icon": "players",
+			"tint": "gray"
 		},
 		"assistants": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		}
 	}
 }

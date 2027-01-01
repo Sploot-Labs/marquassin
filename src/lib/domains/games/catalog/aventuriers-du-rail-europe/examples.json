@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "partie inventée, calculée à la main avec la table du livret, chemin le plus long à égalité",
-		"manches": 1,
-		"saisies": {
+		"name": "partie inventée, calculée à la main avec la table du livret, chemin le plus long à égalité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"routes-1": 2,
@@ -35,19 +35,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 107,
 			"B": 112,
 			"C": -8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité inventée, billets puis gares",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité inventée, billets puis gares",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"routes-4": 2,
@@ -77,19 +77,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46,
 			"C": 46
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité inventée, tranchée par le chemin le plus long",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité inventée, tranchée par le chemin le plus long",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"billets-reussis": 20,
@@ -106,11 +106,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 24
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

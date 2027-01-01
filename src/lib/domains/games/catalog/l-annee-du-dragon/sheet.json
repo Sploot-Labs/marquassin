@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "l-annee-du-dragon",
 	"version": 1,
-	"nom": "L'Année du Dragon",
-	"motsCles": [
+	"name": "L'Année du Dragon",
+	"keywords": [
 		"in the year of the dragon",
 		"im jahr des drachen",
 		"feld",
@@ -16,117 +16,117 @@
 		"moines",
 		"yuan"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Piste des personnages",
-			"valeur": "piste-personnages",
-			"sens": "plus-haut"
+			"label": "Piste des personnages",
+			"value": "piste-personnages",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après le décompte du 12e tour. Ajoutez 100 par tour de piste complet",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après le décompte du 12e tour. Ajoutez 100 par tour de piste complet",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "personnages",
-			"libelle": "Tuiles Personnage",
-			"unite": "une tuile Personnage",
-			"aide": "2 points par tuile dans vos palais, moines compris",
+			"label": "Tuiles Personnage",
+			"unit": "une tuile Personnage",
+			"help": "2 points par tuile dans vos palais, moines compris",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "moines-1",
-			"libelle": "Dans vos palais à 1 étage",
-			"unite": "un Bouddha à 1 étage",
-			"aide": "Nombre de Bouddhas sur vos tuiles Moine. 1 point chacun",
+			"label": "Dans vos palais à 1 étage",
+			"unit": "un Bouddha à 1 étage",
+			"help": "Nombre de Bouddhas sur vos tuiles Moine. 1 point chacun",
 			"section": "Bouddhas des moines",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "moines-2",
-			"libelle": "Dans vos palais à 2 étages",
-			"unite": "un Bouddha à 2 étages",
-			"aide": "Nombre de Bouddhas sur vos tuiles Moine. 2 points chacun",
+			"label": "Dans vos palais à 2 étages",
+			"unit": "un Bouddha à 2 étages",
+			"help": "Nombre de Bouddhas sur vos tuiles Moine. 2 points chacun",
 			"section": "Bouddhas des moines",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "moines-3",
-			"libelle": "Dans vos palais à 3 étages",
-			"unite": "un Bouddha à 3 étages",
-			"aide": "Nombre de Bouddhas sur vos tuiles Moine. 3 points chacun",
+			"label": "Dans vos palais à 3 étages",
+			"unit": "un Bouddha à 3 étages",
+			"help": "Nombre de Bouddhas sur vos tuiles Moine. 3 points chacun",
 			"section": "Bouddhas des moines",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "yuan",
-			"libelle": "Yuan",
-			"aide": "Avant toute vente. Une pièce d'or vaut 3 yuan",
+			"label": "Yuan",
+			"help": "Avant toute vente. Une pièce d'or vaut 3 yuan",
 			"section": "Fortune",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "riz",
-			"libelle": "Sacs de riz",
-			"unite": "un sac de riz",
-			"aide": "Chaque tuile restante se vend 2 yuan",
+			"label": "Sacs de riz",
+			"unit": "un sac de riz",
+			"help": "Chaque tuile restante se vend 2 yuan",
 			"section": "Fortune",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "artifice",
-			"libelle": "Feux d'artifice",
-			"unite": "un feu d'artifice",
-			"aide": "Chaque tuile restante se vend 2 yuan",
+			"label": "Feux d'artifice",
+			"unit": "un feu d'artifice",
+			"help": "Chaque tuile restante se vend 2 yuan",
 			"section": "Fortune",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "piste-personnages",
-			"libelle": "Points sur la piste des personnages",
-			"aide": "La piste intérieure. Le plus haut l'emporte",
+			"label": "Points sur la piste des personnages",
+			"help": "La piste intérieure. Le plus haut l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-personnages",
-			"libelle": "Points des personnages",
-			"valeur": {
-				"produit": [
+			"label": "Points des personnages",
+			"value": {
+				"product": [
 					2,
 					"personnages"
 				]
@@ -134,18 +134,18 @@
 		},
 		{
 			"id": "points-moines",
-			"libelle": "Points des moines",
-			"valeur": {
-				"somme": [
+			"label": "Points des moines",
+			"value": {
+				"sum": [
 					"moines-1",
 					{
-						"produit": [
+						"product": [
 							2,
 							"moines-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"moines-3"
 						]
@@ -155,17 +155,17 @@
 		},
 		{
 			"id": "points-yuan",
-			"libelle": "Points de la fortune",
-			"valeur": {
+			"label": "Points de la fortune",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"yuan",
 							{
-								"produit": [
+								"product": [
 									2,
 									{
-										"somme": [
+										"sum": [
 											"riz",
 											"artifice"
 										]
@@ -180,7 +180,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-personnages",
 			"points-moines",
@@ -188,12 +188,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle L'Année du Dragon, alea et Filosofia, 2007, livret français",
+		"title": "Règle L'Année du Dragon, alea et Filosofia, 2007, livret français",
 		"url": "https://web.archive.org/web/20120227043435id_/http://jeuxstrategie1.free.fr/jeu_annee_du_dragon/regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie numérisée d'un site de joueurs, lue dans les archives du web, décompte page 8. Les extensions ne sont pas comptées."
+		"checkedOn": "2026-12-27",
+		"note": "Copie numérisée d'un site de joueurs, lue dans les archives du web, décompte page 8. Les extensions ne sont pas comptées."
 	},
-	"remarques": [
+	"notes": [
 		"Un Bouddha rapporte autant de points que le palais du moine a d'étages. Une tuile Moine en porte un ou deux.",
 		"Vendez d'abord vos sacs de riz et feux d'artifice restants, 2 yuan chacun. 3 yuan valent 1 point, le reste est perdu.",
 		"Les palais, courtisanes et privilèges se comptent à chaque tour, 12e compris, directement sur la piste de score.",

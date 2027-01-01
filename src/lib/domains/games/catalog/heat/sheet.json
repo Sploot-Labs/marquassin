@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "heat",
 	"version": 1,
-	"nom": "Heat",
-	"motsCles": [
+	"name": "Heat",
+	"keywords": [
 		"pedal to the metal",
 		"days of wonder",
 		"course",
@@ -11,94 +11,94 @@
 		"championnat",
 		"formule 1"
 	],
-	"symbole": "drapeaufin",
-	"ambiance": "rails",
-	"joueurs": {
+	"symbol": "finish-flag",
+	"theme": "rails",
+	"players": {
 		"min": 1,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": null,
-	"nomManche": "Course",
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": null,
+	"roundName": "Course",
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place à la dernière course",
-			"valeur": "derniere",
-			"sens": "plus-bas"
+			"label": "Place à la dernière course",
+			"value": "derniere",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "place",
-			"libelle": "Place à l'arrivée",
-			"aide": "9, 6, 4, 3, 2 ou 1 points ; les Légendes occupent aussi une place",
-			"type": "choix",
+			"label": "Place à l'arrivée",
+			"help": "9, 6, 4, 3, 2 ou 1 points ; les Légendes occupent aussi une place",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5e"
+					"value": 5,
+					"label": "5e"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6e"
+					"value": 6,
+					"label": "6e"
 				}
 			]
 		},
 		{
 			"id": "derniere",
-			"libelle": "Place à la dernière course",
-			"aide": "Ne rapporte rien : à remplir pour tous les ex aequo en cas d'égalité au championnat",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "choix",
+			"label": "Place à la dernière course",
+			"help": "Ne rapporte rien : à remplir pour tous les ex aequo en cas d'égalité au championnat",
+			"scope": "match",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5e"
+					"value": 5,
+					"label": "5e"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6e"
+					"value": 6,
+					"label": "6e"
 				}
 			]
 		}
 	],
 	"score": {
 		"table": {
-			"valeur": "place",
+			"value": "place",
 			"points": [
 				0,
 				9,
@@ -111,12 +111,12 @@
 		}
 	},
 	"source": {
-		"titre": "Heat, règles avancées et système de championnat, Days of Wonder",
+		"title": "Heat, règles avancées et système de championnat, Days of Wonder",
 		"url": "https://cdn.1j1ju.com/medias/0f/9e/f1-heat-regle-avancee-et-championnat.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu. Les points sont lus sur les images du Hall of Fame ; celui de la 6e place, peu net, vient du plateau montré dans le livret de base. Les cartes Évènement n'ont pas pu être lues une à une."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu. Les points sont lus sur les images du Hall of Fame ; celui de la 6e place, peu net, vient du plateau montré dans le livret de base. Les cartes Évènement n'ont pas pu être lues une à une."
 	},
-	"remarques": [
+	"notes": [
 		"Course seule : jouez une seule course, la première place l'emporte.",
 		"Championnat : 3 courses en 1961 et 1962, 4 en 1963 ou pour un championnat personnalisé.",
 		"Voitures arrivées dans la même manche : la plus avancée est devant, puis celle placée côté Ligne de course.",

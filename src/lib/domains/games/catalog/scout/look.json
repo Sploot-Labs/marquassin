@@ -1,21 +1,21 @@
 {
-	"titre": "Qui monte le plus beau spectacle ?",
-	"champs": {
+	"title": "Qui monte le plus beau spectacle ?",
+	"fields": {
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"jetons": {
-			"icone": "ticket",
-			"teinte": "orange"
+			"icon": "ticket",
+			"tint": "orange"
 		},
 		"main": {
-			"icone": "main",
-			"teinte": "rouge"
+			"icon": "hand",
+			"tint": "red"
 		},
 		"imbattu": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		}
 	}
 }

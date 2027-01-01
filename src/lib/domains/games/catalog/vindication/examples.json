@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, la maîtrise de la connaissance à égalité n'est donnée à personne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, la maîtrise de la connaissance à égalité n'est donnée à personne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -42,19 +42,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 97,
 			"B": 93,
 			"C": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité aux points et en conviction, départagée par le potentiel",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité aux points et en conviction, départagée par le potentiel",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -79,18 +79,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 61,
 			"B": 61
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par les jetons de déclenchement",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par les jetons de déclenchement",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -114,18 +114,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 42
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : départage laissé vide, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : départage laissé vide, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -144,11 +144,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 47
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

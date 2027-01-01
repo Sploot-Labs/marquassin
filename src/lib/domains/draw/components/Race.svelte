@@ -7,7 +7,7 @@
 		players,
 		open = $bindable(false),
 		onKeep
-	}: { players: { id: string; nom: string; couleur: string; joueurs?: unknown[] }[]; open?: boolean; onKeep: (winner: number) => void } = $props();
+	}: { players: { id: string; name: string; color: string; players?: unknown[] }[]; open?: boolean; onKeep: (winner: number) => void } = $props();
 
 	const id = $props.id();
 	let dialog: HTMLDialogElement;
@@ -37,8 +37,8 @@
 		race = runRace(
 			canvas!,
 			players.map((j, i) => ({
-				nom: j.nom,
-				couleur: getComputedStyle(colorProbe!.children[i]!).getPropertyValue('--player').trim() || '#55626a'
+				name: j.name,
+				color: getComputedStyle(colorProbe!.children[i]!).getPropertyValue('--player').trim() || '#55626a'
 			})),
 			s,
 			{
@@ -63,7 +63,7 @@
 <dialog bind:this={dialog} aria-labelledby="{id}-t" onclose={() => (open = false)}>
 	{#if open}
 		<canvas bind:this={canvas} aria-hidden="true"></canvas>
-		<div hidden bind:this={colorProbe}>{#each players as j (j.id)}<i data-color={j.couleur}></i>{/each}</div>
+		<div hidden bind:this={colorProbe}>{#each players as j (j.id)}<i data-color={j.color}></i>{/each}</div>
 		<p class="shout" aria-hidden="true">{shout}</p>
 		{#if winner === null}
 			<h2 class="sr" id="{id}-t">Course en cours</h2>
@@ -71,8 +71,8 @@
 			<button class="btn skip" type="button" autofocus bind:this={button} onclick={() => race?.skip()}>Passer la course</button>
 		{:else}
 			<div class="card stack tight" bind:this={card}>
-				<h2 id="{id}-t" tabindex="-1" bind:this={title}>{players[winner]!.nom} {(players[winner]!.joueurs?.length ?? 1) > 1 ? 'commencent' : 'commence'} !</h2>
-				<p>Ordre du tour : {startWith(players, winner).map((j) => j.nom).join(', ')}.</p>
+				<h2 id="{id}-t" tabindex="-1" bind:this={title}>{players[winner]!.name} {(players[winner]!.players?.length ?? 1) > 1 ? 'commencent' : 'commence'} !</h2>
+				<p>Ordre du tour : {startWith(players, winner).map((j) => j.name).join(', ')}.</p>
 				<div class="line">
 					<button class="btn primary" type="button" onclick={() => (onKeep(winner!), (open = false))}>Garder cet ordre</button>
 					<button class="btn" type="button" onclick={restart}>Refaire la course</button>

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 26, A est Rouge : 24 points de décompte final, sans sa piste (mise à 0). B, C et D sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 26, A est Rouge : 24 points de décompte final, sans sa piste (mise à 0). B, C et D sont inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -49,20 +49,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 28,
 			"C": 17,
 			"D": 18
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à trois, égalité départagée à l'argent restant",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, égalité départagée à l'argent restant",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 52,
@@ -99,19 +99,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 99,
 			"B": 99,
 			"C": 42
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à deux, égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -135,11 +135,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 31,
 			"B": 31
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

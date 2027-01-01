@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "shallow-sea",
 	"version": 1,
-	"nom": "Shallow Sea",
-	"motsCles": [
+	"name": "Shallow Sea",
+	"keywords": [
 		"récif",
 		"corail",
 		"poissons",
@@ -15,134 +15,134 @@
 		"yeom",
 		"bad comet"
 	],
-	"symbole": "poisson",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "fish",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Coquillages restants",
-			"valeur": "coquillages",
-			"sens": "plus-haut"
+			"label": "Coquillages restants",
+			"value": "coquillages",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "carte-orange",
-			"libelle": "Carte Écosystème orange",
-			"aide": "Points donnés par la condition de la carte orange",
+			"label": "Carte Écosystème orange",
+			"help": "Points donnés par la condition de la carte orange",
 			"section": "Cartes Écosystème",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "carte-bleue",
-			"libelle": "Carte Écosystème bleue",
-			"aide": "Points donnés par la condition de la carte bleue",
+			"label": "Carte Écosystème bleue",
+			"help": "Points donnés par la condition de la carte bleue",
 			"section": "Cartes Écosystème",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "rangee-1",
-			"libelle": "Rangée 1",
-			"aide": "Rangée du haut. Un corail inachevé ne vaut rien, un animal inachevé rapporte ce qu'indique sa tuile",
+			"label": "Rangée 1",
+			"help": "Rangée du haut. Un corail inachevé ne vaut rien, un animal inachevé rapporte ce qu'indique sa tuile",
 			"section": "Tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "rangee-2",
-			"libelle": "Rangée 2",
-			"aide": "Somme des points des tuiles de la rangée",
+			"label": "Rangée 2",
+			"help": "Somme des points des tuiles de la rangée",
 			"section": "Tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "rangee-3",
-			"libelle": "Rangée 3",
-			"aide": "Somme des points des tuiles de la rangée",
+			"label": "Rangée 3",
+			"help": "Somme des points des tuiles de la rangée",
 			"section": "Tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "rangee-4",
-			"libelle": "Rangée 4",
-			"aide": "Somme des points des tuiles de la rangée",
+			"label": "Rangée 4",
+			"help": "Somme des points des tuiles de la rangée",
 			"section": "Tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "rangee-5",
-			"libelle": "Rangée 5",
-			"aide": "Rangée du bas",
+			"label": "Rangée 5",
+			"help": "Rangée du bas",
 			"section": "Tuiles",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "animaux",
-			"libelle": "Animaux marins différents",
-			"unite": "un animal marin",
-			"aide": "Comptez chaque sorte achevée une seule fois. 2 points par sorte",
+			"label": "Animaux marins différents",
+			"unit": "un animal marin",
+			"help": "Comptez chaque sorte achevée une seule fois. 2 points par sorte",
 			"section": "Diversité et poissons",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "poissons",
-			"libelle": "Poissons libres",
-			"aide": "Pour chaque poisson posé sur une bulle, 1 point par corail achevé voisin. Un corail peut servir à plusieurs poissons",
+			"label": "Poissons libres",
+			"help": "Pour chaque poisson posé sur une bulle, 1 point par corail achevé voisin. Un corail peut servir à plusieurs poissons",
 			"section": "Diversité et poissons",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "coquillages",
-			"libelle": "Coquillages restants",
-			"unite": "un coquillage",
-			"aide": "Ils ne rapportent rien, ils départagent les égalités",
+			"label": "Coquillages restants",
+			"unit": "un coquillage",
+			"help": "Ils ne rapportent rien, ils départagent les égalités",
 			"section": "Fin de partie",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "poisson-lion",
-			"libelle": "Poissons sur la carte Poisson-lion",
-			"unite": "un poisson",
-			"aide": "En solo seulement. Les 2 premiers sont gratuits, chaque suivant coûte 2 points",
+			"label": "Poissons sur la carte Poisson-lion",
+			"unit": "un poisson",
+			"help": "En solo seulement. Les 2 premiers sont gratuits, chaque suivant coûte 2 points",
 			"section": "Fin de partie",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-animaux",
-			"libelle": "Points des animaux différents",
-			"valeur": {
-				"produit": [
+			"label": "Points des animaux différents",
+			"value": {
+				"product": [
 					"animaux",
 					2
 				]
@@ -150,9 +150,9 @@
 		},
 		{
 			"id": "interne-poisson-lion",
-			"libelle": "Malus du poisson-lion",
-			"valeur": {
-				"produit": [
+			"label": "Malus du poisson-lion",
+			"value": {
+				"product": [
 					-2,
 					{
 						"max": [
@@ -170,7 +170,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"carte-orange",
 			"carte-bleue",
 			"rangee-1",
@@ -184,12 +184,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret Shallow Sea, Bad Comet, anglais, 20 pages",
+		"title": "Livret Shallow Sea, Bad Comet, anglais, 20 pages",
 		"url": "https://c.tabletopia.com/games/shallow-sea/rules/shallow-sea-rulebook/en",
-		"consulteLe": "2026-12-27",
-		"remarque": "Départage page 10, décompte et exemple page 11, solo et mode famille page 12. Aucune édition française trouvée : les termes français sont les nôtres. Le livret donne 5 coquillages au plus, 10 sortes d'animaux par partie et 36 poissons en solo. Les autres maximums sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Départage page 10, décompte et exemple page 11, solo et mode famille page 12. Aucune édition française trouvée : les termes français sont les nôtres. Le livret donne 5 coquillages au plus, 10 sortes d'animaux par partie et 36 poissons en solo. Les autres maximums sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne qui a le plus de coquillages l'emporte. Si l'égalité persiste, la victoire est partagée.",
 		"En mode famille, comptez seulement les tuiles : mettez 0 aux cartes, aux animaux différents et aux poissons libres.",
 		"En solo, le livret donne un rang à partir de 130 points, puis à 145, 160, 170, 180 et 190."

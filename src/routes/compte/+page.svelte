@@ -37,7 +37,7 @@
 		photos = false;
 		if (!accountId) return;
 		let done = false;
-		callApi<{ photos?: object | null }>('GET', '/moi').then((d) => !done && (photos = !!d.photos), () => {});
+		callApi<{ photos?: object | null }>('GET', '/me').then((d) => !done && (photos = !!d.photos), () => {});
 		return () => (done = true);
 	});
 
@@ -46,7 +46,7 @@
 		try {
 			await app.store();
 			await countLocal();
-			const signInMethods = callApi<{ moyens?: { email: boolean } }>('GET', '/etat').then((d) => (byEmail = Boolean(d.moyens?.email)));
+			const signInMethods = callApi<{ methods?: { email: boolean } }>('GET', '/status').then((d) => (byEmail = Boolean(d.methods?.email)));
 			if (app.account) signInMethods.catch(() => {});
 			else await signInMethods;
 			status = 'pret';
@@ -70,52 +70,52 @@
 		}
 	}
 	async function onSignedIn(d: SignInResult) {
-		if (d.secours) recoveryCode = d.secours;
+		if (d.recoveryCode) recoveryCode = d.recoveryCode;
 		await sync.onSignedIn(d);
 		/* The address was just proven, then the account opened another way: it joins it. */
-		const p = readStep('preuve');
+		const p = readStep('proof');
 		if (p) {
-			saveStep('preuve', null);
-			await callApi('POST', '/acces/rattacher', { preuve: p.preuve }).catch((e) => messages.say(errorText(e)));
+			saveStep('proof', null);
+			await callApi('POST', '/access/attach', { proof: p.proof }).catch((e) => messages.say(errorText(e)));
 			version++;
 		}
 		await countLocal();
 		/* An invitation was waiting for this account. The recovery code, if there is one, is written down first. */
-		if (localSetting('invitation') && !d.secours) await goto(resolve('/relier'));
+		if (localSetting('invitation') && !d.recoveryCode) await goto(resolve('/relier'));
 	}
 	const register = (e: SubmitEvent) => {
 		e.preventDefault();
 		return attempt(async () => {
 			if (!name.trim()) throw new Error('Écrivez votre nom, ou un pseudonyme.');
 			const { startRegistration } = await import('@simplewebauthn/browser');
-			const d = await callApi<{ defi: string; options: Parameters<typeof startRegistration>[0]['optionsJSON'] }>('POST', '/inscription', { nom: name });
+			const d = await callApi<{ challenge: string; options: Parameters<typeof startRegistration>[0]['optionsJSON'] }>('POST', '/sign-up', { name });
 			const response = await startRegistration({ optionsJSON: d.options });
-			await onSignedIn(await callApi<SignInResult>('POST', '/inscription/verifier', { defi: d.defi, reponse: response }));
+			await onSignedIn(await callApi<SignInResult>('POST', '/sign-up/verify', { challenge: d.challenge, response }));
 		});
 	};
 	const signIn = () =>
 		attempt(async () => {
 			const { startAuthentication } = await import('@simplewebauthn/browser');
-			const d = await callApi<{ defi: string; options: Parameters<typeof startAuthentication>[0]['optionsJSON'] }>('POST', '/connexion', {});
+			const d = await callApi<{ challenge: string; options: Parameters<typeof startAuthentication>[0]['optionsJSON'] }>('POST', '/sign-in', {});
 			const response = await startAuthentication({ optionsJSON: d.options });
-			await onSignedIn(await callApi<SignInResult>('POST', '/connexion/verifier', { defi: d.defi, reponse: response }));
+			await onSignedIn(await callApi<SignInResult>('POST', '/sign-in/verify', { challenge: d.challenge, response }));
 		});
 	const useRecoveryCode = (e: SubmitEvent) => {
 		e.preventDefault();
-		return attempt(async () => onSignedIn(await callApi<SignInResult>('POST', '/connexion/secours', { code })));
+		return attempt(async () => onSignedIn(await callApi<SignInResult>('POST', '/sign-in/recovery', { code })));
 	};
 	const newKey = () =>
 		attempt(async () => {
 			const { startRegistration } = await import('@simplewebauthn/browser');
-			const d = await callApi<{ defi: string; options: Parameters<typeof startRegistration>[0]['optionsJSON'] }>('POST', '/cles', {});
+			const d = await callApi<{ challenge: string; options: Parameters<typeof startRegistration>[0]['optionsJSON'] }>('POST', '/passkeys', {});
 			const response = await startRegistration({ optionsJSON: d.options });
-			await callApi('POST', '/cles/verifier', { defi: d.defi, reponse: response });
+			await callApi('POST', '/passkeys/verify', { challenge: d.challenge, response });
 			version++;
 			messages.say("Clé d'accès ajoutée pour cet appareil.");
 		});
 	const newCode = () =>
 		attempt(async () => {
-			recoveryCode = (await callApi<{ secours: string }>('POST', '/secours', {})).secours;
+			recoveryCode = (await callApi<{ recoveryCode: string }>('POST', '/recovery-code', {})).recoveryCode;
 			version++;
 		});
 	const addLocalData = () =>
@@ -127,10 +127,14 @@
 	const leave = (keep: boolean) =>
 		attempt(async () => {
 			await sync.launch();
-			const unsentCount = (await (await app.store()).queue()).length;
+			const store = await app.store();
+			/* What was not converted from the old site counts too: it may be nowhere else. */
+			const old = !keep && (await store.getSetting('conversion')) ? await import('#lib/legacy/convert-device.ts') : null;
+			const unsentCount = (await store.queue()).length + ((await old?.oldPending()) ?? 0);
 			if (!keep && unsentCount) throw new Error(`${unsentCount} modification${unsentCount > 1 ? 's ne sont' : " n'est"} pas encore dans le compte. Retrouvez le réseau, ou gardez une copie ici.`);
-			await callApi('POST', '/deconnexion', {}).catch(() => {});
+			await callApi('POST', '/sign-out', {}).catch(() => {});
 			await sync.forgetAccount(keep);
+			await old?.forgetOldAccount();
 			leaving = false;
 			await countLocal();
 		});
@@ -138,29 +142,29 @@
 	const signOutEverywhere = () =>
 		attempt(async () => {
 			await sync.launch();
-			await callApi('POST', '/deconnexion/partout', {});
-			sync.status = 'deconnecte';
+			await callApi('POST', '/sign-out/everywhere', {});
+			sync.status = 'signed-out';
 			everywhere = false;
 			messages.say('Tous vos appareils sont déconnectés.');
 		});
 	const deleteAccount = () =>
 		attempt(async () => {
-			await callApi('DELETE', '/compte');
+			await callApi('DELETE', '/account');
 			await sync.forgetAccount(true);
 			erasing = false;
 			await countLocal();
 			messages.say('Compte supprimé. Vos parties restent sur cet appareil.');
 		});
 	const exportAccount = () =>
-		attempt(async () => downloadFile('marquassin-compte.json', JSON.stringify(await callApi('GET', '/compte/export')), 'application/json'));
+		attempt(async () => downloadFile('marquassin-compte.json', JSON.stringify(await callApi('GET', '/account/export')), 'application/json'));
 </script>
 
 <svelte:head><title>Compte, Marquassin</title></svelte:head>
 <div class="stack wide">
-	<h1>{!app.account ? 'Compte' : sync.status === 'deconnecte' ? `Reconnectez-vous, ${app.account.nom}` : app.account.nom}</h1>
+	<h1>{!app.account ? 'Compte' : sync.status === 'signed-out' ? `Reconnectez-vous, ${app.account.name}` : app.account.name}</h1>
 
 	{#if app.offline}
-		<div class="network"><Boar pose="endormie" /><p>Pas de réseau. Vos parties continuent de s'enregistrer sur cet appareil.</p></div>
+		<div class="network"><Boar pose="asleep" /><p>Pas de réseau. Vos parties continuent de s'enregistrer sur cet appareil.</p></div>
 	{/if}
 
 	{#if recoveryCode}
@@ -180,13 +184,13 @@
 		<p>Lecture du compte…</p>
 	{:else if status === 'sans-serveur'}
 		<p>Vous pouvez jouer sans compte. Pour garder vos parties ailleurs, utilisez l'export dans les <a href={resolve('/reglages')}>réglages</a>.</p>
-	{:else if app.account && sync.status !== 'deconnecte'}
+	{:else if app.account && sync.status !== 'signed-out'}
 		<section class="paper stack tight" aria-labelledby="sync">
 			<h2 id="sync">Synchronisation</h2>
 			<p role="status">
 				{#if app.offline}Hors ligne. Vos parties partiront au retour du réseau.
-				{:else if sync.status === 'en-cours'}Synchronisation en cours…
-				{:else if sync.status === 'erreur'}{sync.message}
+				{:else if sync.status === 'in-progress'}Synchronisation en cours…
+				{:else if sync.status === 'error'}{sync.message}
 				{:else}Tout est à jour{sync.last ? `, ${new Date(sync.last).toLocaleTimeString('fr-FR', { timeStyle: 'short' })}` : ''}.{/if}
 			</p>
 			{#if localCount}
@@ -199,8 +203,8 @@
 		</section>
 		<section class="paper stack tight" aria-labelledby="proches">
 			<h2 id="proches">Proches</h2>
-			{#if app.links}<p>Votre identifiant : <strong class="identifier">{app.links.identifiant}</strong></p>{/if}
-			<p>{app.links?.proches.length ? `Relié à ${joinNames(app.links.proches.map((p) => p.nom))}.` : 'Invitez un proche depuis sa carte de joueur : chacun retrouve les parties jouées ensemble.'}</p>
+			{#if app.links}<p>Votre identifiant : <strong class="identifier">{app.links.identifier}</strong></p>{/if}
+			<p>{app.links?.relatives.length ? `Relié à ${joinNames(app.links.relatives.map((p) => p.name))}.` : 'Invitez un proche depuis sa carte de joueur : chacun retrouve les parties jouées ensemble.'}</p>
 			<div><a class="btn" href={resolve('/joueurs')}>Mes joueurs</a></div>
 		</section>
 		<section class="paper stack tight" aria-labelledby="acces">

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "terraforming-mars-expedition-ares",
 	"version": 1,
-	"nom": "Terraforming Mars : Expédition Arès",
-	"motsCles": [
+	"name": "Terraforming Mars : Expédition Arès",
+	"keywords": [
 		"ares expedition",
 		"terraforming mars ares expedition",
 		"fryxgames",
@@ -17,72 +17,72 @@
 		"corporations",
 		"nt"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Chaleur, mégacrédits et plantes",
-			"valeur": "ressources",
-			"sens": "plus-haut"
+			"label": "Chaleur, mégacrédits et plantes",
+			"value": "ressources",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "nt",
-			"libelle": "Niveau de terraformation",
-			"aide": "Le NT atteint à la fin de la partie : 1 point par niveau",
-			"type": "nombre",
+			"label": "Niveau de terraformation",
+			"help": "Le NT atteint à la fin de la partie : 1 point par niveau",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "forets",
-			"libelle": "Points des forêts",
-			"aide": "Additionnez vos jetons forêt, qui valent 1 ou 5 points",
-			"type": "nombre",
+			"label": "Points des forêts",
+			"help": "Additionnez vos jetons forêt, qui valent 1 ou 5 points",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "cartes",
-			"libelle": "Points des cartes",
-			"aide": "Points imprimés sur vos cartes projet, avec ceux qui dépendent d'une condition ou des ressources posées dessus",
-			"type": "nombre",
+			"label": "Points des cartes",
+			"help": "Points imprimés sur vos cartes projet, avec ceux qui dépendent d'une condition ou des ressources posées dessus",
+			"type": "number",
 			"min": -20,
 			"max": 150
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"aide": "Chaleur, mégacrédits et plantes additionnés. Sert seulement à départager une égalité",
+			"label": "Ressources restantes",
+			"help": "Chaleur, mégacrédits et plantes additionnés. Sert seulement à départager une égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 999
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"nt",
 			"forets",
 			"cartes"
 		]
 	},
 	"source": {
-		"titre": "Terraforming Mars: Ares Expedition, livret anglais, Stronghold Games et FryxGames, 2021, « Final Scoring », page 16",
+		"title": "Terraforming Mars: Ares Expedition, livret anglais, Stronghold Games et FryxGames, 2021, « Final Scoring », page 16",
 		"url": "https://fryxgames.se/wp-content/uploads/2023/05/ARES_RULES_fromjpgi.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret lu sur image et comparé à une traduction française d'amateur hébergée par 1jour-1jeu. Le livret français d'Intrafin n'a pas été trouvé. Les maximums ne viennent pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Livret lu sur image et comparé à une traduction française d'amateur hébergée par 1jour-1jeu. Le livret français d'Intrafin n'a pas été trouvé. Les maximums ne viennent pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter vos ressources pour une égalité, défaussez les cartes de votre main : 3 mégacrédits chacune.",
 		"Égalité : le plus de chaleur, de mégacrédits et de plantes additionnés l'emporte. Le livret ne prévoit rien au-delà : la victoire est alors partagée ici.",
 		"En coopération à deux, vous gagnez ensemble si Mars est entièrement terraformée au bout de 15 manches et si vos deux scores additionnés atteignent au moins 80 points. L'application ne le vérifie pas : ne tenez pas compte du vainqueur affiché.",

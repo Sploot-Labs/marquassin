@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple 2 du livret : Shérif et Hors-la-loi éliminés, un Adjoint et le Renégat en vie, les Hors-la-loi gagnent (à cinq)",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple 2 du livret : Shérif et Hors-la-loi éliminés, un Adjoint et le Renégat en vie, les Hors-la-loi gagnent (à cinq)",
+    "rounds": 1,
+    "entries": {
       "Sherif": {},
       "Renegat": {},
       "Adjoint": {},
@@ -17,22 +17,22 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "Sherif": 0,
       "Renegat": 0,
       "Adjoint": 0,
       "Hors1": 1,
       "Hors2": 1
     },
-    "gagnants": [
+    "winners": [
       "Hors1",
       "Hors2"
     ]
   },
   {
-    "nom": "série inventée à quatre : Shérif, puis Renégat, puis les deux Hors-la-loi",
-    "manches": 3,
-    "saisies": {
+    "name": "série inventée à quatre : Shérif, puis Renégat, puis les deux Hors-la-loi",
+    "rounds": 3,
+    "entries": {
       "A": {
         "0": {
           "victoire": true
@@ -53,13 +53,13 @@
       },
       "D": {}
     },
-    "totaux": {
+    "totals": {
       "A": 2,
       "B": 1,
       "C": 1,
       "D": 0
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   }

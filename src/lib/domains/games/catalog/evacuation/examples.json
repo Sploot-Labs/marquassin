@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16, exemples réunis : productions 8, 10 et 12, visages à égalité à trois. Totaux déduits",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16, exemples réunis : productions 8, 10 et 12, visages à égalité à trois. Totaux déduits",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"production": 8,
@@ -43,19 +43,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 13,
 			"B": 22,
 			"C": 28
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : pénalités, stade manquant qui annule les visages, modules, paliers 9, 6 et 4",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pénalités, stade manquant qui annule les visages, modules, paliers 9, 6 et 4",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"production": 9,
@@ -99,19 +99,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 45,
 			"B": 3,
 			"C": -28
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, égalité, la victoire est partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, égalité, la victoire est partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"production": 7,
@@ -139,11 +139,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 24
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

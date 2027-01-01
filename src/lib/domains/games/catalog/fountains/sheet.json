@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "fountains",
 	"version": 1,
-	"nom": "Fountains",
-	"motsCles": [
+	"name": "Fountains",
+	"keywords": [
 		"fountains",
 		"fontaine",
 		"fontaines",
@@ -15,109 +15,109 @@
 		"the op",
 		"usaopoly"
 	],
-	"symbole": "goutte",
-	"ambiance": "mosaique",
-	"joueurs": {
+	"symbol": "drop",
+	"theme": "mosaic",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Le moins de jetons Algues",
-			"valeur": "algues",
-			"sens": "plus-bas"
+			"label": "Le moins de jetons Algues",
+			"value": "algues",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Le plus de jetons Bonus",
-			"valeur": "bonus",
-			"sens": "plus-haut"
+			"label": "Le plus de jetons Bonus",
+			"value": "bonus",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre score avant les récompenses finales. Il contient déjà les pièces, qui ne se recomptent pas",
+			"label": "Points sur la piste",
+			"help": "Votre score avant les récompenses finales. Il contient déjà les pièces, qui ne se recomptent pas",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "bassins",
-			"libelle": "Bassins",
-			"unite": "un bassin",
-			"aide": "Pools. Nombre de bassins alimentés en eau. L'application compare et donne 10, 6, 3, 1 ou 0 point. À deux : 7 ou 0",
+			"label": "Bassins",
+			"unit": "un bassin",
+			"help": "Pools. Nombre de bassins alimentés en eau. L'application compare et donne 10, 6, 3, 1 ou 0 point. À deux : 7 ou 0",
 			"section": "Récompenses finales",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "poissons",
-			"libelle": "Poissons",
-			"aide": "Fish. Une seule couleur, au choix de chacun, plus les poissons joker. Chaque poisson vaut son niveau, si l'eau arrive",
+			"label": "Poissons",
+			"help": "Fish. Une seule couleur, au choix de chacun, plus les poissons joker. Chaque poisson vaut son niveau, si l'eau arrive",
 			"section": "Récompenses finales",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "nenuphars",
-			"libelle": "Nénuphars",
-			"aide": "Lily pads. Votre plus grand groupe relié par l'eau. Chaque nénuphar vaut son niveau",
+			"label": "Nénuphars",
+			"help": "Lily pads. Votre plus grand groupe relié par l'eau. Chaque nénuphar vaut son niveau",
 			"section": "Récompenses finales",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes de la variante",
-			"aide": "Fountain Design. Total des trois cartes révélées. Laissez vide sans la variante avancée",
+			"label": "Cartes de la variante",
+			"help": "Fountain Design. Total des trois cartes révélées. Laissez vide sans la variante avancée",
 			"section": "Récompenses finales",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "algues",
-			"libelle": "Jetons Algues",
-			"unite": "un jeton Algues",
-			"aide": "Pond Weed. Le moins de jetons l'emporte. Ne change pas le total",
+			"label": "Jetons Algues",
+			"unit": "un jeton Algues",
+			"help": "Pond Weed. Le moins de jetons l'emporte. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "bonus",
-			"libelle": "Jetons Bonus",
-			"unite": "un jeton Bonus",
-			"aide": "Encore présents dans votre fontaine. Le plus de jetons l'emporte si l'égalité dure. Ne change pas le total",
+			"label": "Jetons Bonus",
+			"unit": "un jeton Bonus",
+			"help": "Encore présents dans votre fontaine. Le plus de jetons l'emporte si l'égalité dure. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 26
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-premier",
-			"libelle": "Plus grand nombre de bassins",
-			"valeur": {
+			"label": "Plus grand nombre de bassins",
+			"value": {
 				"max": [
 					"bassins",
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": "bassins"
+							"value": "bassins"
 						}
 					}
 				]
@@ -125,33 +125,33 @@
 		},
 		{
 			"id": "interne-deuxieme",
-			"libelle": "Deuxième nombre de bassins",
-			"valeur": {
+			"label": "Deuxième nombre de bassins",
+			"value": {
 				"max": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"bassins",
 								"<",
 								"interne-premier"
 							]
 						},
-						"alors": "bassins",
-						"sinon": -1
+						"then": "bassins",
+						"else": -1
 					},
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": {
-								"si": {
+							"value": {
+								"if": {
 									"compare": [
 										"bassins",
 										"<",
 										"interne-premier"
 									]
 								},
-								"alors": "bassins",
-								"sinon": -1
+								"then": "bassins",
+								"else": -1
 							}
 						}
 					}
@@ -160,33 +160,33 @@
 		},
 		{
 			"id": "interne-troisieme",
-			"libelle": "Troisième nombre de bassins",
-			"valeur": {
+			"label": "Troisième nombre de bassins",
+			"value": {
 				"max": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"bassins",
 								"<",
 								"interne-deuxieme"
 							]
 						},
-						"alors": "bassins",
-						"sinon": -1
+						"then": "bassins",
+						"else": -1
 					},
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": {
-								"si": {
+							"value": {
+								"if": {
 									"compare": [
 										"bassins",
 										"<",
 										"interne-deuxieme"
 									]
 								},
-								"alors": "bassins",
-								"sinon": -1
+								"then": "bassins",
+								"else": -1
 							}
 						}
 					}
@@ -195,33 +195,33 @@
 		},
 		{
 			"id": "interne-quatrieme",
-			"libelle": "Quatrième nombre de bassins",
-			"valeur": {
+			"label": "Quatrième nombre de bassins",
+			"value": {
 				"max": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"bassins",
 								"<",
 								"interne-troisieme"
 							]
 						},
-						"alors": "bassins",
-						"sinon": -1
+						"then": "bassins",
+						"else": -1
 					},
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": {
-								"si": {
+							"value": {
+								"if": {
 									"compare": [
 										"bassins",
 										"<",
 										"interne-troisieme"
 									]
 								},
-								"alors": "bassins",
-								"sinon": -1
+								"then": "bassins",
+								"else": -1
 							}
 						}
 					}
@@ -230,33 +230,33 @@
 		},
 		{
 			"id": "interne-nombre-1",
-			"libelle": "Personnes au premier rang",
-			"valeur": {
-				"somme": [
+			"label": "Personnes au premier rang",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"bassins",
 								"=",
 								"interne-premier"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"autres": {
-							"operation": "somme",
-							"valeur": {
-								"si": {
+						"others": {
+							"operation": "sum",
+							"value": {
+								"if": {
 									"compare": [
 										"bassins",
 										"=",
 										"interne-premier"
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						}
 					}
@@ -265,33 +265,33 @@
 		},
 		{
 			"id": "interne-nombre-2",
-			"libelle": "Personnes au deuxième nombre",
-			"valeur": {
-				"somme": [
+			"label": "Personnes au deuxième nombre",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"bassins",
 								"=",
 								"interne-deuxieme"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"autres": {
-							"operation": "somme",
-							"valeur": {
-								"si": {
+						"others": {
+							"operation": "sum",
+							"value": {
+								"if": {
 									"compare": [
 										"bassins",
 										"=",
 										"interne-deuxieme"
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						}
 					}
@@ -300,33 +300,33 @@
 		},
 		{
 			"id": "interne-nombre-3",
-			"libelle": "Personnes au troisième nombre",
-			"valeur": {
-				"somme": [
+			"label": "Personnes au troisième nombre",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"bassins",
 								"=",
 								"interne-troisieme"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					},
 					{
-						"autres": {
-							"operation": "somme",
-							"valeur": {
-								"si": {
+						"others": {
+							"operation": "sum",
+							"value": {
+								"if": {
 									"compare": [
 										"bassins",
 										"=",
 										"interne-troisieme"
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						}
 					}
@@ -335,78 +335,78 @@
 		},
 		{
 			"id": "points-bassins",
-			"libelle": "Points des bassins",
-			"valeur": {
-				"si": {
+			"label": "Points des bassins",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						2
 					]
 				},
-				"alors": {
-					"si": {
+				"then": {
+					"if": {
 						"compare": [
 							"bassins",
 							"=",
 							"interne-premier"
 						]
 					},
-					"alors": 7,
-					"sinon": 0
+					"then": 7,
+					"else": 0
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": {
-							"si": {
+						"value": {
+							"if": {
 								"compare": [
 									"bassins",
 									"=",
 									"interne-premier"
 								]
 							},
-							"alors": 0,
-							"sinon": {
-								"si": {
+							"then": 0,
+							"else": {
+								"if": {
 									"compare": [
 										"bassins",
 										"=",
 										"interne-deuxieme"
 									]
 								},
-								"alors": "interne-nombre-1",
-								"sinon": {
-									"si": {
+								"then": "interne-nombre-1",
+								"else": {
+									"if": {
 										"compare": [
 											"bassins",
 											"=",
 											"interne-troisieme"
 										]
 									},
-									"alors": {
-										"somme": [
+									"then": {
+										"sum": [
 											"interne-nombre-1",
 											"interne-nombre-2"
 										]
 									},
-									"sinon": {
-										"si": {
+									"else": {
+										"if": {
 											"compare": [
 												"bassins",
 												"=",
 												"interne-quatrieme"
 											]
 										},
-										"alors": {
-											"somme": [
+										"then": {
+											"sum": [
 												"interne-nombre-1",
 												"interne-nombre-2",
 												"interne-nombre-3"
 											]
 										},
-										"sinon": 4
+										"else": 4
 									}
 								}
 							}
@@ -424,7 +424,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-bassins",
 			"poissons",
@@ -433,12 +433,12 @@
 		]
 	},
 	"source": {
-		"titre": "Fountains, livret anglais, The Op Games, 2025 (transcription web)",
+		"title": "Fountains, livret anglais, The Op Games, 2025 (transcription web)",
 		"url": "https://www.rulespal.com/fountains/rulebook",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret lu dans la transcription de RulesPal, recoupée avec Dized Rules pour les bassins et la fin de partie. Le PDF de l'éditeur n'a pas été trouvé. Pas d'édition française trouvée : les noms français sont les nôtres. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Livret lu dans la transcription de RulesPal, recoupée avec Dized Rules pour les bassins et la fin de partie. Le PDF de l'éditeur n'a pas été trouvé. Pas d'édition française trouvée : les noms français sont les nôtres. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Bassins : à égalité, chacun marque les points du meilleur rang partagé, et les rangs occupés sont sautés (10, 10, puis 3).",
 		"Égalité au total : le moins de jetons Algues, puis le plus de jetons Bonus dans la fontaine, puis victoire partagée.",
 		"En solo, ajoutez la Machine comme deuxième participant. Ses bassins sont le nombre de tuiles qu'elle a prises."

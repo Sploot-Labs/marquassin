@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, égalité doublée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, égalité doublée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"points": 10,
@@ -20,19 +20,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 24,
 			"C": 10
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "strictement le plus bas",
-		"manches": 1,
-		"saisies": {
+		"name": "strictement le plus bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"points": 5,
@@ -45,18 +45,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 9
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "un score négatif n'est pas doublé",
-		"manches": 1,
-		"saisies": {
+		"name": "un score négatif n'est pas doublé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"points": -2,
@@ -69,11 +69,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -2,
 			"B": -5
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

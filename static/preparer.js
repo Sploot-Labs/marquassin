@@ -1,20 +1,56 @@
+/* Réglages d'avant les noms en anglais : traduits avant le premier affichage, pour garder le thème choisi. */
+(function () {
+	try {
+		var s = localStorage;
+		var renommer = function (ancien, nom, traduire) {
+			var v = s.getItem(ancien);
+			if (v === null) return;
+			s.removeItem(ancien);
+			v = traduire(v);
+			if (v && s.getItem(nom) === null) s.setItem(nom, v);
+		};
+		var mots = function (liste) {
+			return function (v) {
+				return v.split(' ').map(function (m) { return liste[m] || m; }).join(' ');
+			};
+		};
+		var non = mots({ non: 'no' });
+		var etape = function (v) {
+			var d = JSON.parse(v || 'null');
+			return d && JSON.stringify({ request: d.demande, proof: d.preuve, email: d.email, sentAt: d.envoyeLe, expiresAt: d.expireLe });
+		};
+		var t = { clair: 'light', sombre: 'dark' }[s.getItem('theme')];
+		if (t) s.setItem('theme', t);
+		if (s.getItem('invite-email') === 'non') s.setItem('invite-email', 'no');
+		renommer('installer', 'install', non);
+		renommer('jeu', 'game', String);
+		renommer('accueil', 'home', mots({ reprise: 'resume', rejouer: 'replay', jeux1: 'games1', jeux2: 'games2' }));
+		renommer('ambiance', 'mood', function () { return ''; });
+		renommer('entree:/entrer', 'step:/email-sign-in', etape);
+		renommer('entree:/acces/email', 'step:/access/email', etape);
+		renommer('entree:preuve', 'step:proof', etape);
+	} catch (e) {
+		/* Stockage bloqué : rien à traduire. */
+	}
+})();
+
 /* Avant le premier affichage : thème choisi, et place réservée aux parties en
    cours pour que l'accueil ne bouge pas quand elles s'affichent. */
 (function () {
 	try {
 		var h = document.documentElement;
 		var t = localStorage.getItem('theme');
-		if (t === 'clair' || t === 'sombre') h.dataset.theme = t;
+		if (t === 'light' || t === 'dark') h.dataset.theme = t;
 		/* Une partie rechargée retrouve ses couleurs sans clignoter. */
 		if (/\/partie\/?$/.test(location.pathname)) {
-			h.dataset.mood = localStorage.getItem('ambiance') || 'table';
-			var j = localStorage.getItem('jeu');
+			h.dataset.mood = localStorage.getItem('mood') || 'table';
+			var j = localStorage.getItem('game');
 			if (j) h.dataset.game = j;
 		}
 		/* Une feuille libre n'a pas de vidéo de règles : aucune place à garder. */
 		if (/\/nouvelle\/?$/.test(location.pathname) && /^(feuille-libre|$)/.test(new URLSearchParams(location.search).get('jeu') || ''))
 			h.dataset.noVideo = '';
-		h.dataset.home = localStorage.getItem('accueil') || '';
+		h.dataset.home = localStorage.getItem('home') || '';
 	} catch (e) {
 		/* Stockage bloqué : le thème du système s'applique. */
 	}
@@ -34,7 +70,7 @@
 	if (!mode || navigator.standalone || matchMedia('(display-mode: standalone)').matches) return;
 	h.dataset.install = mode;
 	try {
-		if (localStorage.getItem('installer') === 'non') h.dataset.installHidden = '';
+		if (localStorage.getItem('install') === 'no') h.dataset.installHidden = '';
 	} catch (e) {
 		/* Stockage bloqué : la proposition reste. */
 	}

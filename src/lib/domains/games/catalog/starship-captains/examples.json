@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : Capt. Harald, page 18, avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : Capt. Harald, page 18, avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 24,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43.5,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : un demi-point fait la différence",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : un demi-point fait la différence",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 22,
@@ -67,19 +67,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42.5,
 			"B": 42,
 			"C": 43
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 20,
@@ -101,11 +101,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37.5,
 			"B": 37.5
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

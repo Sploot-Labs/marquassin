@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : Alice, le Chapelier et le Lapin blanc",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : Alice, le Chapelier et le Lapin blanc",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"n-rouge": 3,
@@ -50,19 +50,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 27,
 			"C": 31
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : à deux, une carte d'avance ne donne pas la majorité",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : à deux, une carte d'avance ne donne pas la majorité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"n-rouge": 3,
@@ -93,18 +93,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 31
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : à trois, majorité partagée puis égalité départagée au nombre de cartes",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : à trois, majorité partagée puis égalité départagée au nombre de cartes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"n-rouge": 3,
@@ -139,12 +139,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12,
 			"C": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

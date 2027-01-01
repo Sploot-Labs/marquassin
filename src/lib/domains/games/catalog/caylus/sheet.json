@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "caylus",
 	"version": 1,
-	"nom": "Caylus",
-	"motsCles": [
+	"name": "Caylus",
+	"keywords": [
 		"château",
 		"ouvriers",
 		"philippe le bel",
@@ -12,61 +12,61 @@
 		"prévôt",
 		"bailli"
 	],
-	"symbole": "immeuble",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "building",
+	"theme": "table",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Points de prestige marqués, lus sur le plateau après le décompte des Tours",
+			"label": "Piste de score",
+			"help": "Points de prestige marqués, lus sur le plateau après le décompte des Tours",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "or",
-			"libelle": "Cubes d'or",
-			"unite": "un cube d'or",
-			"aide": "3 points par cube",
+			"label": "Cubes d'or",
+			"unit": "un cube d'or",
+			"help": "3 points par cube",
 			"section": "Ce qu'il vous reste",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "cubes",
-			"libelle": "Autres cubes",
-			"unite": "un cube",
-			"aide": "Nourriture, bois, pierre et tissu ensemble : 1 point par lot de 3",
+			"label": "Autres cubes",
+			"unit": "un cube",
+			"help": "Nourriture, bois, pierre et tissu ensemble : 1 point par lot de 3",
 			"section": "Ce qu'il vous reste",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 140
 		},
 		{
 			"id": "deniers",
-			"libelle": "Deniers",
-			"aide": "1 point par lot de 4",
+			"label": "Deniers",
+			"help": "1 point par lot de 4",
 			"section": "Ce qu'il vous reste",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-or",
-			"libelle": "Points de l'or",
-			"valeur": {
-				"produit": [
+			"label": "Points de l'or",
+			"value": {
+				"product": [
 					3,
 					"or"
 				]
@@ -74,8 +74,8 @@
 		},
 		{
 			"id": "points-cubes",
-			"libelle": "Points des autres cubes",
-			"valeur": {
+			"label": "Points des autres cubes",
+			"value": {
 				"quotient": [
 					"cubes",
 					3
@@ -84,8 +84,8 @@
 		},
 		{
 			"id": "points-deniers",
-			"libelle": "Points des deniers",
-			"valeur": {
+			"label": "Points des deniers",
+			"value": {
 				"quotient": [
 					"deniers",
 					4
@@ -94,7 +94,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-or",
 			"points-cubes",
@@ -102,12 +102,12 @@
 		]
 	},
 	"source": {
-		"titre": "Caylus, règle française, Ystari, « Fin du Jeu », dernière page",
+		"title": "Caylus, règle française, Ystari, « Fin du Jeu », dernière page",
 		"url": "https://cdn.1j1ju.com/medias/8a/5f/57-caylus-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne chiffre aucun décompte final : les exemples sont inventés. Les maximums des cases ne viennent pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne chiffre aucun décompte final : les exemples sont inventés. Les maximums des cases ne viennent pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"En cas d'égalité, la victoire est partagée.",
 		"N'ajoutez pas à la piste les points de l'or, des cubes et des deniers : la feuille s'en charge.",
 		"Cette feuille ne convient pas à Caylus 1303, dont le décompte est différent."

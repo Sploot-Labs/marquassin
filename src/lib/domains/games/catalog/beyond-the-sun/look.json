@@ -1,57 +1,57 @@
 {
-	"titre": "Quelle faction mènera l'humanité vers les étoiles ?",
-	"champs": {
+	"title": "Quelle faction mènera l'humanité vers les étoiles ?",
+	"fields": {
 		"tech-1": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		},
 		"tech-2": {
-			"icone": "livreouvert",
-			"teinte": "vert"
+			"icon": "open-book",
+			"tint": "green"
 		},
 		"tech-3": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"tech-4": {
-			"icone": "adn",
-			"teinte": "rose"
+			"icon": "dna",
+			"tint": "pink"
 		},
 		"automatisation": {
-			"icone": "robot",
-			"teinte": "turquoise"
+			"icon": "robot",
+			"tint": "turquoise"
 		},
 		"systemes": {
-			"icone": "planete",
-			"teinte": "orange"
+			"icon": "planet",
+			"tint": "orange"
 		},
 		"avant-postes": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"suprematie": {
-			"icone": "soucoupe",
-			"teinte": "gris"
+			"icon": "saucer",
+			"tint": "gray"
 		},
 		"evenements": {
-			"icone": "eclair",
-			"teinte": "jaune"
+			"icon": "bolt",
+			"tint": "yellow"
 		},
 		"accomplissements": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"disques": {
-			"icone": "rond",
-			"teinte": "vert"
+			"icon": "circle",
+			"tint": "green"
 		},
 		"population": {
-			"icone": "cube",
-			"teinte": "bleu"
+			"icon": "cube",
+			"tint": "blue"
 		},
 		"minerai": {
-			"icone": "pepite",
-			"teinte": "noir"
+			"icon": "nugget",
+			"tint": "black"
 		}
 	}
 }

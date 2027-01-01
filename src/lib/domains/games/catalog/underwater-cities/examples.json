@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 17, piste de score non donnée et mise à 0, total 46 déduit",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 17, piste de score non donnée et mise à 0, total 46 déduit",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -17,17 +17,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, sans métropole, restes ignorés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, sans métropole, restes ignorés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -68,19 +68,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 114,
 			"B": 94,
 			"C": 119
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -110,11 +110,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 82,
 			"B": 82
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

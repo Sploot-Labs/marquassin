@@ -1,57 +1,57 @@
 {
-	"titre": "Quel zoo attire les foules ?",
-	"champs": {
+	"title": "Quel zoo attire les foules ?",
+	"fields": {
 		"foret": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"plaine": {
-			"icone": "carre",
-			"teinte": "jaune"
+			"icon": "square",
+			"tint": "yellow"
 		},
 		"prairie": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		},
 		"trio": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"roi": {
-			"icone": "couronne",
-			"teinte": "orange"
+			"icon": "crown",
+			"tint": "orange"
 		},
 		"solitaire": {
-			"icone": "ile",
-			"teinte": "turquoise"
+			"icon": "island",
+			"tint": "turquoise"
 		},
 		"bois": {
-			"icone": "arbre",
-			"teinte": "bleu"
+			"icon": "tree",
+			"tint": "blue"
 		},
 		"pont": {
-			"icone": "coeur",
-			"teinte": "violet"
+			"icon": "heart",
+			"tint": "purple"
 		},
 		"pyramide": {
-			"icone": "pyramide",
-			"teinte": "violet"
+			"icon": "pyramid",
+			"tint": "purple"
 		},
 		"vue": {
-			"icone": "longuevue",
-			"teinte": "brun"
+			"icon": "spyglass",
+			"tint": "brown"
 		},
 		"riviere": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"enclos-trex": {
-			"icone": "dino",
-			"teinte": "rouge"
+			"icon": "dino",
+			"tint": "red"
 		},
 		"trex": {
-			"icone": "patte",
-			"teinte": "gris"
+			"icon": "paw",
+			"tint": "gray"
 		}
 	}
 }

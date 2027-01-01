@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 14 et 15 : A est le joueur orange, B le joueur turquoise. Faveur non précisée",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 14 et 15 : A est le joueur orange, B le joueur turquoise. Faveur non précisée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 116,
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 161,
 			"B": 180
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : plusieurs séries, Terreur au-delà de 6, majorités partagées, score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : plusieurs séries, Terreur au-delà de 6, majorités partagées, score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -105,19 +105,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 173,
 			"B": 158,
 			"C": -1
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à la Faveur",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à la Faveur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -155,18 +155,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité qui persiste, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité qui persiste, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -204,11 +204,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

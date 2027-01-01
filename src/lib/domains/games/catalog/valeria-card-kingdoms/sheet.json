@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "valeria-card-kingdoms",
 	"version": 1,
-	"nom": "Valeria : Le Royaume",
-	"motsCles": [
+	"name": "Valeria : Le Royaume",
+	"keywords": [
 		"valeria card kingdoms",
 		"card kingdoms",
 		"valeria",
@@ -17,68 +17,68 @@
 		"daily magic games",
 		"pixie games"
 	],
-	"symbole": "bouclier",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "shield",
+	"theme": "table",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Moins de cartes dans le Royaume",
-			"valeur": "cartes",
-			"sens": "plus-bas"
+			"label": "Moins de cartes dans le Royaume",
+			"value": "cartes",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "monstres",
-			"libelle": "Monstres",
-			"aide": "Somme des points inscrits sur les Monstres que vous avez terrassés",
-			"type": "nombre",
+			"label": "Monstres",
+			"help": "Somme des points inscrits sur les Monstres que vous avez terrassés",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "domaines",
-			"libelle": "Domaines",
-			"aide": "Somme des points inscrits en bas à droite de vos Domaines construits",
-			"type": "nombre",
+			"label": "Domaines",
+			"help": "Somme des points inscrits en bas à droite de vos Domaines construits",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons Points de Victoire",
-			"aide": "Valeur totale de vos jetons Points de Victoire",
-			"type": "nombre",
+			"label": "Jetons Points de Victoire",
+			"help": "Valeur totale de vos jetons Points de Victoire",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "duc",
-			"libelle": "Duc",
-			"aide": "Points donnés par le texte de votre Duc. S'il compte des symboles de rôle, prenez ceux de vos Citoyens et de vos Domaines",
-			"type": "nombre",
+			"label": "Duc",
+			"help": "Points donnés par le texte de votre Duc. S'il compte des symboles de rôle, prenez ceux de vos Citoyens et de vos Domaines",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes du Royaume",
-			"aide": "Seulement en cas d'égalité, pour toutes les personnes à égalité : nombre de cartes dans votre Royaume. Ne rapporte rien",
+			"label": "Cartes du Royaume",
+			"help": "Seulement en cas d'égalité, pour toutes les personnes à égalité : nombre de cartes dans votre Royaume. Ne rapporte rien",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"monstres",
 			"domaines",
 			"jetons",
@@ -86,12 +86,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles de Valeria: Card Kingdoms, Daily Magic Games, traduction française v1.1 de Takumi et Whisper",
+		"title": "Règles de Valeria: Card Kingdoms, Daily Magic Games, traduction française v1.1 de Takumi et Whisper",
 		"url": "https://cdn.1j1ju.com/medias/3f/5c/07-valeria-le-royaume-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu. Décompte et départage comparés au livret anglais, identiques. Le livret de la boîte Pixie Games et celui de la deuxième édition n'ont pas été lus. Les plafonds des cases sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu. Décompte et départage comparés au livret anglais, identiques. Le livret de la boîte Pixie Games et celui de la deuxième édition n'ont pas été lus. Les plafonds des cases sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Quand une condition de fin est remplie, on joue jusqu'à ce que tout le monde ait eu le même nombre de tours, puis on compte.",
 		"Un Duc qui rapporte des points par groupe ne compte que les groupes complets : avec 1 point pour 3 ressources, 17 ressources donnent 5 points.",
 		"Égalité : la personne qui a le moins de cartes dans son Royaume l'emporte. Le livret ne dit rien au-delà.",

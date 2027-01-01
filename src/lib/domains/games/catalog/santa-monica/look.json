@@ -1,41 +1,41 @@
 {
-	"titre": "Qui dessine le plus beau front de mer ?",
-	"champs": {
+	"title": "Qui dessine le plus beau front de mer ?",
+	"fields": {
 		"cercles": {
-			"icone": "anneau",
-			"teinte": "orange"
+			"icon": "ring",
+			"tint": "orange"
 		},
 		"vip": {
-			"icone": "pion",
-			"teinte": "vert"
+			"icon": "pawn",
+			"tint": "green"
 		},
 		"plage": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"rue": {
-			"icone": "immeuble",
-			"teinte": "gris"
+			"icon": "building",
+			"tint": "gray"
 		},
 		"objectif-1": {
-			"icone": "vague",
-			"teinte": "turquoise"
+			"icon": "wave",
+			"tint": "turquoise"
 		},
 		"objectif-2": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"objectif-3": {
-			"icone": "joueurs",
-			"teinte": "rouge"
+			"icon": "players",
+			"tint": "red"
 		},
 		"dollars": {
-			"icone": "piece",
-			"teinte": "brun"
+			"icon": "coin",
+			"tint": "brown"
 		},
 		"chaine": {
-			"icone": "rails",
-			"teinte": "rose"
+			"icon": "rails",
+			"tint": "pink"
 		}
 	}
 }

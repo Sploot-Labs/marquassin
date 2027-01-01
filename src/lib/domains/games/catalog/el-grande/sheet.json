@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "el-grande",
 	"version": 1,
-	"nom": "El Grande (édition 2023)",
-	"motsCles": [
+	"name": "El Grande (édition 2023)",
+	"keywords": [
 		"majorité",
 		"espagne",
 		"caballeros",
@@ -12,62 +12,62 @@
 		"kramer",
 		"roi"
 	],
-	"symbole": "couronne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 3,
-	"nomManche": "Décompte",
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 3,
+	"roundName": "Décompte",
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "castillo",
-			"libelle": "Castillo",
-			"aide": "5, 3 et 1 points pour les trois premières places, sauf tuile de décompte posée dessus. À égalité, chacun prend la place juste en dessous. À 2 ou 3, seules les deux premières places comptent.",
-			"type": "nombre",
+			"label": "Castillo",
+			"help": "5, 3 et 1 points pour les trois premières places, sauf tuile de décompte posée dessus. À égalité, chacun prend la place juste en dessous. À 2 ou 3, seules les deux premières places comptent.",
+			"type": "number",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "regions",
-			"libelle": "Régions",
-			"aide": "Total des points imprimés dans toutes les régions, sans les bonus. À égalité, chacun prend la place juste en dessous.",
-			"type": "nombre",
+			"label": "Régions",
+			"help": "Total des points imprimés dans toutes les régions, sans les bonus. À égalité, chacun prend la place juste en dessous.",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "roi",
-			"libelle": "Bonus du Roi",
-			"aide": "Seul en tête dans la région du Roi : 2 points",
-			"facultatif": true,
-			"type": "case",
+			"label": "Bonus du Roi",
+			"help": "Seul en tête dans la région du Roi : 2 points",
+			"optional": true,
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		},
 		{
 			"id": "grande",
-			"libelle": "Bonus du Grande",
-			"aide": "Seul en tête dans la région où se trouve votre Grande : 2 points",
-			"facultatif": true,
-			"type": "case",
+			"label": "Bonus du Grande",
+			"help": "Seul en tête dans la région où se trouve votre Grande : 2 points",
+			"optional": true,
+			"type": "check",
 			"points": 2
 		},
 		{
 			"id": "speciaux",
-			"libelle": "Décomptes spéciaux",
-			"aide": "Points gagnés par des cartes Action depuis le décompte général précédent, bonus du Roi et du Grande compris",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Décomptes spéciaux",
+			"help": "Points gagnés par des cartes Action depuis le décompte général précédent, bonus du Roi et du Grande compris",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"castillo",
 			"regions",
 			"roi",
@@ -76,12 +76,12 @@
 		]
 	},
 	"source": {
-		"titre": "El Grande, livret anglais de l'édition 2023, Hans im Glück",
+		"title": "El Grande, livret anglais de l'édition 2023, Hans im Glück",
 		"url": "https://www.hans-im-glueck.de/wp-content/uploads/2023/07/ElGrande_2023_rule_EN_20-07-23-komprimiert.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français de cette édition introuvable. Les termes français suivent en partie la règle de la Big Box de 2015. Les maximums des régions et des décomptes spéciaux ne viennent pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français de cette édition introuvable. Les termes français suivent en partie la règle de la Big Box de 2015. Les maximums des régions et des décomptes spéciaux ne viennent pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Un décompte général a lieu après les manches 3, 6 et 9. La partie courte en compte trois aussi.",
 		"Le Grande ne compte pas comme un Caballero pour la majorité.",
 		"Un même joueur peut cumuler le bonus du Roi et celui du Grande. Une égalité en tête les annule.",

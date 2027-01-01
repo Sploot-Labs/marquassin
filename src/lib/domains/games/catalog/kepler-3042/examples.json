@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : toutes les lignes du décompte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : toutes les lignes du décompte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"proche": 4,
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par le numéro de planète",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par le numéro de planète",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"proche": 3,
@@ -104,19 +104,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 27,
 			"C": 1
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans planète terraformée, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans planète terraformée, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"proche": 2,
@@ -152,11 +152,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 3
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

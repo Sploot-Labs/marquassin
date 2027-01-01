@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 12, A est le joueur rouge : 64 points. B est inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 12, A est le joueur rouge : 64 points. B est inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bistro": 13,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 64,
 			"B": 45
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à trois, égalité départagée aux fromages fabriqués",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, égalité départagée aux fromages fabriqués",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bistro": 10,
@@ -85,19 +85,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 47,
 			"C": 35
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à deux, égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bistro": 12,
@@ -127,11 +127,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

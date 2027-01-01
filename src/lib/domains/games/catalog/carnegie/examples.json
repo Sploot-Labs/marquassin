@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 13 : liaisons de Marie (A) et de Thomas (B), seules lignes chiffrées",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 13 : liaisons de Marie (A) et de Thomas (B), seules lignes chiffrées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"liaison": 4,
@@ -16,18 +16,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 18
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"immediats": 14,
@@ -70,19 +70,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 119,
 			"B": 107,
 			"C": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"immediats": 10,
@@ -110,11 +110,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

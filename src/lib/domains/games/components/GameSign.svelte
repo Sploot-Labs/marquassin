@@ -11,21 +11,21 @@
 	const logo = $derived(missing ? null : artwork?.logo);
 </script>
 
-<div class={['slate signboard', { illustrated: artwork, pale: logo && !logo.clair, written: artwork && !logo }]}>
+<div class={['slate signboard', { illustrated: artwork, pale: logo && !logo.light, written: artwork && !logo }]}>
 	{#if logo}
 		<h1>
 			<img
 				src={logo.src}
-				width={logo.largeur}
-				height={logo.hauteur}
-				style:--r={logo.largeur / logo.hauteur}
-				alt={sheet?.nom}
+				width={logo.width}
+				height={logo.height}
+				style:--r={logo.width / logo.height}
+				alt={sheet?.name}
 				{@attach onImageMissing(() => (missing = true))}
 			/>
 		</h1>
 	{:else}
-		{#if sheet && !artwork}<Emblem game={sheet.id} symbol={sheet.symbole} size={5} />{/if}
-		<h1>{sheet?.nom ?? 'Nouvelle partie'}</h1>
+		{#if sheet && !artwork}<Emblem game={sheet.id} symbol={sheet.symbol} size={5} />{/if}
+		<h1>{sheet?.name ?? 'Nouvelle partie'}</h1>
 	{/if}
 </div>
 

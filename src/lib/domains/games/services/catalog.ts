@@ -16,10 +16,10 @@ export const loadBox = async (id: string): Promise<Box | null> => (await fileOf(
 export async function loadSheet(id: string): Promise<Sheet | null> {
 	const game = await loadGame(id);
 	if (game) return game;
-	return (await (await app.store()).get('feuille', id))?.feuille ?? null;
+	return (await (await app.store()).get('sheet', id))?.sheet ?? null;
 }
 
 /** Matches started before themes existed take the one of the game in the catalogue. */
-export function themeOf(f: Pick<Sheet, 'id' | 'ambiance'>): string {
-	return f.ambiance ?? catalogue.find((j) => j.id === f.id)?.ambiance ?? 'table';
+export function themeOf(f: Pick<Sheet, 'id' | 'theme'>): string {
+	return f.theme ?? catalogue.find((j) => j.id === f.id)?.theme ?? 'table';
 }

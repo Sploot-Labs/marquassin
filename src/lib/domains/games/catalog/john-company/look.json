@@ -1,41 +1,41 @@
 {
-	"titre": "Quelle famille a le mieux profité de la Compagnie ?",
-	"champs": {
+	"title": "Quelle famille a le mieux profité de la Compagnie ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"firmes": {
-			"icone": "immeuble",
-			"teinte": "orange"
+			"icon": "building",
+			"tint": "orange"
 		},
 		"prix": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"parts": {
-			"icone": "coeur",
-			"teinte": "rouge"
+			"icon": "heart",
+			"tint": "red"
 		},
 		"ateliers": {
-			"icone": "roue",
-			"teinte": "jaune"
+			"icon": "wheel",
+			"tint": "yellow"
 		},
 		"valeur": {
-			"icone": "piece",
-			"teinte": "brun"
+			"icon": "coin",
+			"tint": "brown"
 		},
 		"derniere": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"fenetres": {
-			"icone": "grille",
-			"teinte": "bleu"
+			"icon": "grid",
+			"tint": "blue"
 		},
 		"ordre": {
-			"icone": "joueurs",
-			"teinte": "gris"
+			"icon": "players",
+			"tint": "gray"
 		}
 	}
 }

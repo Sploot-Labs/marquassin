@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : habitations de valeur 9 avec 3 étoiles",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : habitations de valeur 9 avec 3 étoiles",
+		"rounds": 1,
+		"entries": {
 			"Maxime": {
 				"0": {
 					"habitations": 9,
@@ -19,14 +19,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Maxime": 27
 		}
 	},
 	{
-		"nom": "quartiers sans place et égalité départagée aux pierres",
-		"manches": 1,
-		"saisies": {
+		"name": "quartiers sans place et égalité départagée aux pierres",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"habitations": 8,
@@ -58,18 +58,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "extension Athena, statue terminée : 6 pierres valent 30",
-		"manches": 1,
-		"saisies": {
+		"name": "extension Athena, statue terminée : 6 pierres valent 30",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pierres": 6,
@@ -82,11 +82,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

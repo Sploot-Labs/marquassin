@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, valeurs du vitrail page 16 (2, 2, 1, 0), nombres d'apôtres inventés, égalité tranchée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, valeurs du vitrail page 16 (2, 2, 1, 0), nombres d'apôtres inventés, égalité tranchée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -56,20 +56,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 79,
 			"B": 79,
 			"C": 73,
 			"D": 78
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : vitraux au maximum, tous les rouages cassés, score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : vitraux au maximum, tous les rouages cassés, score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 110,
@@ -110,19 +110,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 181,
 			"B": 136,
 			"C": -8
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -150,11 +150,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 107,
 			"B": 107
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

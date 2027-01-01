@@ -1,36 +1,36 @@
 {
-	"titre": "À vous de compter !",
-	"regles": [
+	"title": "À vous de compter !",
+	"rules": [
 		"Zone × 2",
 		"Zone × 3",
 		"Zone × 4"
 	],
-	"champs": {
+	"fields": {
 		"cartes": {
-			"icone": "carte",
-			"teinte": "vert",
-			"aide": "Touchez chaque chiffre validé : il rapporte sa valeur",
-			"tableau": "Cartes"
+			"icon": "card",
+			"tint": "green",
+			"help": "Touchez chaque chiffre validé : il rapporte sa valeur",
+			"table": "Cartes"
 		},
 		"spirales": {
-			"icone": "spirale",
-			"teinte": "vert",
-			"aide": "+1 chacune, cartes spéciales comprises"
+			"icon": "spiral",
+			"tint": "green",
+			"help": "+1 chacune, cartes spéciales comprises"
 		},
 		"croix": {
-			"icone": "x",
-			"teinte": "rouge",
-			"aide": "−1 chacune"
+			"icon": "x",
+			"tint": "red",
+			"help": "−1 chacune"
 		},
 		"zone": {
-			"icone": "zone",
-			"teinte": "violet",
-			"aide": [
+			"icon": "zone",
+			"tint": "purple",
+			"help": [
 				"2 points par carte, 2 cartes au minimum",
 				"3 points par carte, 2 cartes au minimum",
 				"4 points par carte, 2 cartes au minimum"
 			],
-			"tableau": "Zone"
+			"table": "Zone"
 		}
 	},
 	"video": "hSwDtOT-row"

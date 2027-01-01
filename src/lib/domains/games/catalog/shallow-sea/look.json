@@ -1,49 +1,49 @@
 {
-	"titre": "Quel récif est le plus vivant ?",
-	"champs": {
+	"title": "Quel récif est le plus vivant ?",
+	"fields": {
 		"carte-orange": {
-			"icone": "carte",
-			"teinte": "orange"
+			"icon": "card",
+			"tint": "orange"
 		},
 		"carte-bleue": {
-			"icone": "carte",
-			"teinte": "bleu"
+			"icon": "card",
+			"tint": "blue"
 		},
 		"rangee-1": {
-			"icone": "de1",
-			"teinte": "turquoise"
+			"icon": "die1",
+			"tint": "turquoise"
 		},
 		"rangee-2": {
-			"icone": "de2",
-			"teinte": "turquoise"
+			"icon": "die2",
+			"tint": "turquoise"
 		},
 		"rangee-3": {
-			"icone": "de3",
-			"teinte": "turquoise"
+			"icon": "die3",
+			"tint": "turquoise"
 		},
 		"rangee-4": {
-			"icone": "de4",
-			"teinte": "turquoise"
+			"icon": "die4",
+			"tint": "turquoise"
 		},
 		"rangee-5": {
-			"icone": "de5",
-			"teinte": "turquoise"
+			"icon": "die5",
+			"tint": "turquoise"
 		},
 		"animaux": {
-			"icone": "tentacule",
-			"teinte": "violet"
+			"icon": "tentacle",
+			"tint": "purple"
 		},
 		"poissons": {
-			"icone": "poisson",
-			"teinte": "jaune"
+			"icon": "fish",
+			"tint": "yellow"
 		},
 		"coquillages": {
-			"icone": "spirale",
-			"teinte": "rose"
+			"icon": "spiral",
+			"tint": "pink"
 		},
 		"poisson-lion": {
-			"icone": "poisson",
-			"teinte": "rouge"
+			"icon": "fish",
+			"tint": "red"
 		}
 	}
 }

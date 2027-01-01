@@ -1,41 +1,41 @@
 {
-	"titre": "Qui souffle le plus beau verre ?",
-	"champs": {
+	"title": "Qui souffle le plus beau verre ?",
+	"fields": {
 		"conversion": {
-			"icone": "usine",
-			"teinte": "bleu"
+			"icon": "factory",
+			"tint": "blue"
 		},
 		"immediats": {
-			"icone": "parchemin",
-			"teinte": "jaune"
+			"icon": "scroll",
+			"tint": "yellow"
 		},
 		"bonus": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"sable": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		},
 		"campement": {
-			"icone": "maison",
-			"teinte": "jaune"
+			"icon": "house",
+			"tint": "yellow"
 		},
 		"brique": {
-			"icone": "cube",
-			"teinte": "rouge"
+			"icon": "cube",
+			"tint": "red"
 		},
 		"confrerie": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"verre": {
-			"icone": "vase",
-			"teinte": "vert"
+			"icon": "vase",
+			"tint": "green"
 		},
 		"sylvestre": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		}
 	}
 }

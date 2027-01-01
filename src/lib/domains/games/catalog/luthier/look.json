@@ -1,41 +1,41 @@
 {
-	"titre": "Quel atelier donne le ton ?",
-	"champs": {
+	"title": "Quel atelier donne le ton ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"sieges": {
-			"icone": "fauteuil",
-			"teinte": "rouge"
+			"icon": "armchair",
+			"tint": "red"
 		},
 		"mecenes": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"objectifs": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"specialistes": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		},
 		"finition-1": {
-			"icone": "pinceau",
-			"teinte": "orange"
+			"icon": "brush",
+			"tint": "orange"
 		},
 		"finition-2": {
-			"icone": "pinceau",
-			"teinte": "orange"
+			"icon": "brush",
+			"tint": "orange"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"autres": {
-			"icone": "cube",
-			"teinte": "vert"
+			"icon": "cube",
+			"tint": "green"
 		}
 	}
 }

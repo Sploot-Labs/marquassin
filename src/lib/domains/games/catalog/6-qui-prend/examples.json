@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "66 têtes ne suffisent pas, la troisième manche termine la partie",
-		"manches": 3,
-		"saisies": {
+		"name": "66 têtes ne suffisent pas, la troisième manche termine la partie",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"tetes": 30
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 67,
 			"B": 37,
 			"C": 38
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tetes": 15
@@ -66,12 +66,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15,
 			"C": 70
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

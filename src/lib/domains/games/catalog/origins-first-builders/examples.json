@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 22 et 23 : 72 points en tout. Piste à 0, déduite du total",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 22 et 23 : 72 points en tout. Piste à 0, déduite du total",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -15,17 +15,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 72
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, deux Temples à égalité en tête, un Temple au départ, aucun Conseiller",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, deux Temples à égalité en tête, un Temple au départ, aucun Conseiller",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 112,
@@ -63,19 +63,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 206,
 			"B": 165,
 			"C": 196
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, les tuiles Bâtiment tranchent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, les tuiles Bâtiment tranchent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -101,11 +101,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 173,
 			"B": 173
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

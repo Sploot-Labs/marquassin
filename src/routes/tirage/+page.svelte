@@ -41,7 +41,7 @@
 		const groupOf = split(n, groups);
 		result = Array.from({ length: groups }, (_, g) => {
 			const l = groupOf.flatMap((x, i) => (x === g ? [String(i + 1)] : []));
-			return `Groupe ${g + 1} : ${l.length > 1 ? 'joueurs' : 'joueur'} ${joinNames(l)}.`;
+			return `Groupe ${g + 1} : ${l.length > 1 ? 'players' : 'player'} ${joinNames(l)}.`;
 		});
 	}
 </script>
@@ -51,11 +51,11 @@
 <div class={['draw', status.phase]}>
 	<div class="surface" bind:this={surface}><canvas bind:this={canvas} aria-hidden="true"></canvas></div>
 	<div class="head">
-		<a class="btn bare" href={resolve('/')} aria-label="Retour à l'accueil"><Icon name="retour" /></a>
+		<a class="btn bare" href={resolve('/')} aria-label="Retour à l'accueil"><Icon name="back" /></a>
 		<h1>Tirer au sort</h1>
 	</div>
 	<div class={['word', { top: status.atTop }]}>
-		{#if status.phase === 'idle'}<Boar pose="fete" onDark />{/if}
+		{#if status.phase === 'idle'}<Boar pose="celebrating" onDark />{/if}
 		{#if touch}
 			<p class="message" role="status">{status.message}</p>
 			{#if status.help}<p>{status.help}</p>{/if}

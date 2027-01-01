@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : 16 + 10 + 9 + 10 + 15",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : 16 + 10 + 9 + 10 + 15",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"points": 60
@@ -14,18 +14,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 48
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "deux manches, un score négatif et une égalité départagée par le tour",
-		"manches": 2,
-		"saisies": {
+		"name": "deux manches, un score négatif et une égalité départagée par le tour",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"points": -4
@@ -49,11 +49,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

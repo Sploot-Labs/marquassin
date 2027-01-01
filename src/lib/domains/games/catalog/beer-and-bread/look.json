@@ -1,25 +1,25 @@
 {
-	"titre": "Quel village équilibre le mieux ses ventes ?",
-	"champs": {
+	"title": "Quel village équilibre le mieux ses ventes ?",
+	"fields": {
 		"biere": {
-			"icone": "tonneau",
-			"teinte": "bleu"
+			"icon": "barrel",
+			"tint": "blue"
 		},
 		"bonus-biere": {
-			"icone": "piece",
-			"teinte": "bleu"
+			"icon": "coin",
+			"tint": "blue"
 		},
 		"pain": {
-			"icone": "epi",
-			"teinte": "orange"
+			"icon": "grain",
+			"tint": "orange"
 		},
 		"bonus-pain": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"moulin": {
-			"icone": "roue",
-			"teinte": "brun"
+			"icon": "wheel",
+			"tint": "brown"
 		}
 	}
 }

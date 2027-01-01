@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 15 : Violet 103, Marron battu de 2 points avec 2 Visions (le détail de Marron est inventé)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 15 : Violet 103, Marron battu de 2 points avec 2 Visions (le détail de Marron est inventé)",
+		"rounds": 1,
+		"entries": {
 			"Violet": {
 				"0": {
 					"piste": 67,
@@ -31,18 +31,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Violet": 103,
 			"Marron": 101
 		},
-		"gagnants": [
+		"winners": [
 			"Violet"
 		]
 	},
 	{
-		"nom": "inventé : les 7 types de Bitoku, égalité départagée aux Visions",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les 7 types de Bitoku, égalité départagée aux Visions",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 77,
@@ -71,18 +71,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 144,
 			"B": 144
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : Visions manquées, égalité départagée à la place dans l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Visions manquées, égalité départagée à la place dans l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -126,19 +126,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 41,
 			"B": 74,
 			"C": 74
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la tête de l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la tête de l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 53,
@@ -168,11 +168,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

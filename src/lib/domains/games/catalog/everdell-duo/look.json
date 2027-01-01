@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle ville brille le plus ?",
-	"champs": {
+	"title": "Quelle ville brille le plus ?",
+	"fields": {
 		"base": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"prosperite": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"evenements": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"nb-evenements": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"ressources": {
-			"icone": "feuille",
-			"teinte": "brun"
+			"icon": "leaf",
+			"tint": "brown"
 		},
 		"cartes-ville": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		},
 		"cartes-main": {
-			"icone": "main",
-			"teinte": "turquoise"
+			"icon": "hand",
+			"tint": "turquoise"
 		}
 	}
 }

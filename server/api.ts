@@ -12,6 +12,7 @@ import { createGroups } from './domains/groups/groups.ts';
 import { createPhoto, type PhotoConfig } from './domains/photo/photo.ts';
 import { createLinks } from './domains/players/links.ts';
 import { createSync } from './domains/sync/sync.ts';
+import { answerOldSite } from './legacy/routes.ts';
 import { createContext } from './shared/context.ts';
 import { Refusal } from './shared/refusal.ts';
 import type { ApiRequest, ApiResponse, PrivateRoute, PublicRoutes } from './shared/routing.ts';
@@ -42,7 +43,7 @@ export function createApi(db: DatabaseSync, config: ApiConfig, now: () => number
 	const accounts = createAccounts(ctx, groups, links, photo, emailAccess, me);
 
 	const publicRoutes: PublicRoutes = {
-		'GET /etat': () => ({ ok: true, moyens: { email: Boolean(config.mail) } }),
+		'GET /status': () => ({ ok: true, methods: { email: Boolean(config.mail) } }),
 		...gameRequests.publicRoutes,
 		...passkeys.publicRoutes,
 		...recoveryCodes.publicRoutes,
@@ -61,12 +62,13 @@ export function createApi(db: DatabaseSync, config: ApiConfig, now: () => number
 		if (!found) throw new Refusal(404, 'Adresse inconnue.');
 		const account = sessions.accountOf(r.session);
 		if (!account) throw new Refusal(401, 'Votre session a expiré. Reconnectez-vous.');
-		ctx.brake(`compte:${account}`, 300);
+		ctx.brake(`account:${account}`, 300);
+		if (r.client || r.path === '/sync') sessions.noteVisit(r.session!, r.client ?? 'converted');
 		const [, path, handle] = found;
 		return handle(r, account, path.exec(r.path)!.slice(1));
 	}
 
-	async function answer(r: ApiRequest): Promise<ApiResponse> {
+	async function answerCurrent(r: ApiRequest): Promise<ApiResponse> {
 		try {
 			const result = await route(r);
 			if (isObject(result) && 'session' in result)
@@ -78,5 +80,6 @@ export function createApi(db: DatabaseSync, config: ApiConfig, now: () => number
 			return { status: 500, body: { message: 'Le serveur a rencontré une erreur. Réessayez plus tard.' } };
 		}
 	}
+	const answer = async (r: ApiRequest): Promise<ApiResponse> => (await answerOldSite(r, answerCurrent)) ?? answerCurrent(r);
 	return Object.assign(answer, { isSignedIn: (session: string | undefined) => sessions.accountOf(session) !== undefined });
 }

@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle planète est la plus accueillante ?",
-	"champs": {
+	"title": "Quelle planète est la plus accueillante ?",
+	"fields": {
 		"planete": {
-			"icone": "planete",
-			"teinte": "orange"
+			"icon": "planet",
+			"tint": "orange"
 		},
 		"pistes": {
-			"icone": "cube",
-			"teinte": "bleu"
+			"icon": "cube",
+			"tint": "blue"
 		},
 		"modules": {
-			"icone": "tonneau",
-			"teinte": "turquoise"
+			"icon": "barrel",
+			"tint": "turquoise"
 		},
 		"meteorites": {
-			"icone": "feu",
-			"teinte": "rouge"
+			"icon": "fire",
+			"tint": "red"
 		},
 		"civ": {
-			"icone": "carte",
-			"teinte": "violet"
+			"icon": "card",
+			"tint": "purple"
 		},
 		"objectifs": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"libres": {
-			"icone": "grille",
-			"teinte": "gris"
+			"icon": "grid",
+			"tint": "gray"
 		},
 		"restantes": {
-			"icone": "feu",
-			"teinte": "brun"
+			"icon": "fire",
+			"tint": "brown"
 		}
 	}
 }

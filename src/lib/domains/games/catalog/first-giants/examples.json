@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : chaque ligne du décompte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : chaque ligne du décompte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"journaux-famille": 2,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 41
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"journaux-famille": 1,
@@ -62,20 +62,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 34,
 			"C": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : tous les journaux contre aucun point",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : tous les journaux contre aucun point",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"journaux-famille": 5,
@@ -95,11 +95,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

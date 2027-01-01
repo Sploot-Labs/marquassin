@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 13 : faveur des salles carrées seule, jaune, rouge, vert et bleu",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 13 : faveur des salles carrées seule, jaune, rouge, vert et bleu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"faveurs": 6
@@ -24,21 +24,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6,
 			"C": 2,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "livret, page 13 : piles épuisées de vert (A), adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 13 : piles épuisées de vert (A), adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piles": 4
@@ -50,18 +50,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 2
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : décompte complet à deux",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : décompte complet à deux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 74,
@@ -81,18 +81,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 107,
 			"B": 97
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité tranchée par la surface",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité tranchée par la surface",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -114,18 +114,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 74,
 			"B": 74
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : même surface, égalité tranchée par l'argent",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : même surface, égalité tranchée par l'argent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -147,11 +147,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 74,
 			"B": 74
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

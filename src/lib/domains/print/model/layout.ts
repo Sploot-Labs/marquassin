@@ -55,11 +55,11 @@ const PT = 0.3528;
 
 /** Only keeps the computations that depend on an entry: the others are known in advance. */
 function usefulComputations(f: Sheet): Computation[] {
-	const known = new Set(f.champs.map((c) => c.id));
+	const known = new Set(f.fields.map((c) => c.id));
 	const refersTo = (x: unknown): boolean =>
 		typeof x === 'string' ? known.has(x) : typeof x === 'object' && x !== null && Object.values(x).some(refersTo);
-	return (f.calculs ?? []).filter((c) => {
-		const useful = refersTo(c.valeur);
+	return (f.computations ?? []).filter((c) => {
+		const useful = refersTo(c.value);
 		if (useful) known.add(c.id);
 		return useful && isShown(c);
 	});
@@ -69,24 +69,24 @@ export function sheetContent(f: Sheet, columns: number): SheetContent {
 	const computations = usefulComputations(f);
 	const fields = fieldsOf(f, 0);
 	const notes = [
-		...f.champs.filter((c) => c.aide).map((c) => `${c.libelle} : ${c.aide}.`),
-		...(f.remarques ?? [])
+		...f.fields.filter((c) => c.help).map((c) => `${c.label} : ${c.help}.`),
+		...(f.notes ?? [])
 	];
 	const total: Line = { kind: 'total', label: 'Total', block: -1 };
 	let block = 0;
 
 	/* Cooperative game with several rounds: a log, one line per round and one column per thing to write. */
-	if (f.mode === 'cooperatif' && f.manches !== 1) {
+	if (f.mode === 'cooperative' && f.rounds !== 1) {
 		const line = (n: number): Line => ({
 			kind: 'field',
 			label: roundName(f, n),
-			checkboxes: [...fields.map((c) => c.type === 'case'), false],
+			checkboxes: [...fields.map((c) => c.type === 'check'), false],
 			block: n
 		});
 		return {
-			columns: [...fields.map((c) => c.libelle), 'Notes'],
-			round: f.manches === null ? line : null,
-			lines: Array.from({ length: f.manches ?? 0 }, (_, n) => line(n)),
+			columns: [...fields.map((c) => c.label), 'Notes'],
+			round: f.rounds === null ? line : null,
+			lines: Array.from({ length: f.rounds ?? 0 }, (_, n) => line(n)),
 			end: [],
 			notes
 		};
@@ -95,53 +95,53 @@ export function sheetContent(f: Sheet, columns: number): SheetContent {
 	const everywhere = (yes: boolean) => Array.from({ length: columns }, () => yes);
 	const final: Line[] = hasFinalRound(f)
 		? [
-				...fieldsOf(f, 'F').map((c): Line => ({ kind: 'field', label: c.libelle, checkboxes: everywhere(c.type === 'case'), block: -1 })),
-				...computations.filter((c) => c.portee === 'partie').map((c): Line => ({ kind: 'computed', label: c.libelle, block: -1 }))
+				...fieldsOf(f, 'F').map((c): Line => ({ kind: 'field', label: c.label, checkboxes: everywhere(c.type === 'check'), block: -1 })),
+				...computations.filter((c) => c.scope === 'match').map((c): Line => ({ kind: 'computed', label: c.label, block: -1 }))
 			]
 		: [];
 	/* A cooperative game in one round: one column per match played. */
 	const base = { columns: everywhere(true).map(() => ''), notes };
 
 	/* Free or many rounds: one line per round, with the detail above the score if there is little of it. */
-	if (f.manches === null || f.manches > 4) {
-		const detail = f.manches !== null && fields.length > 1;
+	if (f.rounds === null || f.rounds > 4) {
+		const detail = f.rounds !== null && fields.length > 1;
 		/* Points given by default, like the starting point of Dune, keep their line. */
-		const start = (f.calculs ?? [])
+		const start = (f.computations ?? [])
 			.filter((c) => !computations.includes(c) && JSON.stringify(f.score).includes(`"${c.id}"`))
-			.map((c): Line => ({ kind: 'field', label: c.libelle, block: -2 }));
+			.map((c): Line => ({ kind: 'field', label: c.label, block: -2 }));
 		const line = (n: number): Line => ({
 			kind: 'score',
 			label: roundName(f, n),
-			checkboxes: everywhere(fields.length === 1 && fields[0]!.type === 'case'),
+			checkboxes: everywhere(fields.length === 1 && fields[0]!.type === 'check'),
 			...(detail && { parts: fields.length }),
 			block: n
 		});
 		return {
 			...base,
-			notes: detail ? [`En haut de chaque case : ${fields.map((c) => c.libelle.toLowerCase()).join(', ')}. En dessous : le score.`, ...notes] : notes,
-			round: f.manches === null ? line : null,
-			lines: [...start, ...Array.from({ length: f.manches ?? 0 }, (_, n) => line(n))],
+			notes: detail ? [`En haut de chaque case : ${fields.map((c) => c.label.toLowerCase()).join(', ')}. En dessous : le score.`, ...notes] : notes,
+			round: f.rounds === null ? line : null,
+			lines: [...start, ...Array.from({ length: f.rounds ?? 0 }, (_, n) => line(n))],
 			end: [...final, total]
 		};
 	}
 
 	const lines: Line[] = [];
-	for (let m = 0; m < f.manches; m++) {
-		if (f.manches > 1) lines.push({ kind: 'title', label: roundName(f, m), block });
+	for (let m = 0; m < f.rounds; m++) {
+		if (f.rounds > 1) lines.push({ kind: 'title', label: roundName(f, m), block });
 		let section: string | undefined;
 		for (const c of fields) {
-			if (f.manches === 1) {
+			if (f.rounds === 1) {
 				block++;
 				if (c.section && c.section !== section) lines.push({ kind: 'title', label: c.section, block });
 				section = c.section;
 			}
-			lines.push({ kind: 'field', label: c.libelle, checkboxes: everywhere(c.type === 'case'), block });
+			lines.push({ kind: 'field', label: c.label, checkboxes: everywhere(c.type === 'check'), block });
 		}
-		for (const c of computations.filter((c) => c.portee !== 'partie')) {
-			if (f.manches === 1) block++;
-			lines.push({ kind: 'computed', label: c.libelle, block });
+		for (const c of computations.filter((c) => c.scope !== 'match')) {
+			if (f.rounds === 1) block++;
+			lines.push({ kind: 'computed', label: c.label, block });
 		}
-		if (f.manches > 1) lines.push({ kind: 'score', label: 'Score', block });
+		if (f.rounds > 1) lines.push({ kind: 'score', label: 'Score', block });
 		block++;
 	}
 	return { ...base, round: null, lines, end: [...final, total] };

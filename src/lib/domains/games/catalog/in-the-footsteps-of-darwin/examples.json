@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11, Anna ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11, Anna ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Anna": {
 				"0": {
 					"decouvertes": 4,
@@ -23,18 +23,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Anna": 40,
 			"Adversaire": 28
 		},
-		"gagnants": [
+		"winners": [
 			"Anna"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux Théories",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux Théories",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"decouvertes": 10,
@@ -64,19 +64,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"decouvertes": 8,
@@ -106,12 +106,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30,
 			"C": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

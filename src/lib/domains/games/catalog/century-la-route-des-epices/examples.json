@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "pièces et cubes décisifs, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "pièces et cubes décisifs, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 58,
@@ -28,19 +28,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 67,
 			"C": 59
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité, la dernière personne à avoir joué l'emporte, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, la dernière personne à avoir joué l'emporte, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 60,
@@ -69,19 +69,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 67,
 			"B": 67,
 			"C": 53
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "aucune carte réclamée, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "aucune carte réclamée, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 0,
@@ -99,11 +99,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 84
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

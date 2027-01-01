@@ -1,25 +1,25 @@
 {
-	"titre": "Quelle caravane fait fortune ?",
-	"champs": {
+	"title": "Quelle caravane fait fortune ?",
+	"fields": {
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "orange"
+			"icon": "cards",
+			"tint": "orange"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		},
 		"cubes": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"place": {
-			"icone": "joueurs",
-			"teinte": "violet"
+			"icon": "players",
+			"tint": "purple"
 		}
 	}
 }

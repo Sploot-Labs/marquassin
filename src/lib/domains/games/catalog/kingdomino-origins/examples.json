@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "territoire chiffré du livret pour M, mode Découverte, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "territoire chiffré du livret pour M, mode Découverte, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"M": {
 				"0": {
 					"desert": 2,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"M": 32,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"M"
 		]
 	},
 	{
-		"nom": "exemple inventé, mode Totem",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, mode Totem",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"desert": 10,
@@ -69,19 +69,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 39,
 			"C": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé, mode Tribu, avec les cro-magnons chiffrés du livret pour A (12 + 6, 5 et 12 + 1)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, mode Tribu, avec les cro-magnons chiffrés du livret pour A (12 + 6, 5 et 12 + 1)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"desert": 4,
@@ -109,18 +109,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 54
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé, les deux bonus optionnels",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, les deux bonus optionnels",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"desert": 10,
@@ -143,18 +143,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité, la région la plus étendue passe avant les feux",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité, la région la plus étendue passe avant les feux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"desert": 20,
@@ -178,18 +178,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé, seconde égalité, le plus de feux",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, seconde égalité, le plus de feux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"desert": 20,
@@ -213,18 +213,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"desert": 20,
@@ -248,11 +248,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

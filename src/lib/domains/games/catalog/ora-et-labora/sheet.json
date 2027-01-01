@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "ora-et-labora",
 	"version": 1,
-	"nom": "Ora & Labora",
-	"motsCles": [
+	"name": "Ora & Labora",
+	"keywords": [
 		"ora et labora",
 		"rosenberg",
 		"lookout",
@@ -14,125 +14,125 @@
 		"france",
 		"irlande"
 	],
-	"symbole": "tonneau",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "barrel",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"aide": "Valeur totale en pièces : 2 points par lot de 5. N'échangez ni vin ni whiskey, l'application s'en charge",
+			"label": "Pièces",
+			"help": "Valeur totale en pièces : 2 points par lot de 5. N'échangez ni vin ni whiskey, l'application s'en charge",
 			"section": "Tuiles Bien",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "livres",
-			"libelle": "Livres",
-			"unite": "un livre",
-			"aide": "2 points par tuile",
+			"label": "Livres",
+			"unit": "un livre",
+			"help": "2 points par tuile",
 			"section": "Tuiles Bien",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "ceramiques",
-			"libelle": "Céramiques",
-			"unite": "une céramique",
-			"aide": "3 points par tuile",
+			"label": "Céramiques",
+			"unit": "une céramique",
+			"help": "3 points par tuile",
 			"section": "Tuiles Bien",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "ornements",
-			"libelle": "Ornements",
-			"unite": "un ornement",
-			"aide": "4 points par tuile",
+			"label": "Ornements",
+			"unit": "un ornement",
+			"help": "4 points par tuile",
 			"section": "Tuiles Bien",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "reliquaires",
-			"libelle": "Reliquaires",
-			"unite": "un reliquaire",
-			"aide": "8 points par tuile",
+			"label": "Reliquaires",
+			"unit": "un reliquaire",
+			"help": "8 points par tuile",
 			"section": "Tuiles Bien",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "merveilles",
-			"libelle": "Merveilles",
-			"unite": "une merveille",
-			"aide": "30 points par tuile",
+			"label": "Merveilles",
+			"unit": "une merveille",
+			"help": "30 points par tuile",
 			"section": "Tuiles Bien",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "vin",
-			"libelle": "Vin",
-			"unite": "un vin",
-			"aide": "Version France : 1 point par tuile",
+			"label": "Vin",
+			"unit": "un vin",
+			"help": "Version France : 1 point par tuile",
 			"section": "Tuiles Bien",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "whiskey",
-			"libelle": "Whiskey",
-			"unite": "un whiskey",
-			"aide": "Version Irlande : 1 point par tuile",
+			"label": "Whiskey",
+			"unit": "un whiskey",
+			"help": "Version Irlande : 1 point par tuile",
 			"section": "Tuiles Bien",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "economie",
-			"libelle": "Valeur économique",
-			"aide": "Total des points inscrits sur vos bâtiments et vos agglomérations",
+			"label": "Valeur économique",
+			"help": "Total des points inscrits sur vos bâtiments et vos agglomérations",
 			"section": "Cartes sur votre terre",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "agglomerations",
-			"libelle": "Points des agglomérations",
-			"aide": "Pour chacune : sa valeur résidentielle, plus celle des 4 cases voisines (sans les diagonales). Eau : 3",
+			"label": "Points des agglomérations",
+			"help": "Pour chacune : sa valeur résidentielle, plus celle des 4 cases voisines (sans les diagonales). Eau : 3",
 			"section": "Cartes sur votre terre",
-			"type": "nombre",
+			"type": "number",
 			"min": -100,
 			"max": 500
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-reste",
-			"libelle": "Pièces hors des lots de 5",
-			"valeur": {
+			"label": "Pièces hors des lots de 5",
+			"value": {
 				"difference": [
 					"pieces",
 					{
-						"produit": [
+						"product": [
 							5,
 							{
 								"quotient": [
@@ -147,12 +147,12 @@
 		},
 		{
 			"id": "interne-echange",
-			"libelle": "Point gagné en échangeant une boisson",
-			"valeur": {
-				"si": {
-					"ou": [
+			"label": "Point gagné en échangeant une boisson",
+			"value": {
+				"if": {
+					"or": [
 						{
-							"et": [
+							"and": [
 								{
 									"compare": [
 										"interne-reste",
@@ -163,7 +163,7 @@
 								{
 									"compare": [
 										{
-											"siVide": [
+											"ifEmpty": [
 												"vin",
 												0
 											]
@@ -175,7 +175,7 @@
 							]
 						},
 						{
-							"et": [
+							"and": [
 								{
 									"compare": [
 										"interne-reste",
@@ -186,7 +186,7 @@
 								{
 									"compare": [
 										{
-											"siVide": [
+											"ifEmpty": [
 												"whiskey",
 												0
 											]
@@ -199,23 +199,23 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-boissons",
-			"libelle": "Points du vin et du whiskey",
-			"valeur": {
-				"somme": [
+			"label": "Points du vin et du whiskey",
+			"value": {
+				"sum": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"vin",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"whiskey",
 							0
 						]
@@ -226,9 +226,9 @@
 		},
 		{
 			"id": "points-pieces",
-			"libelle": "Points des pièces",
-			"valeur": {
-				"produit": [
+			"label": "Points des pièces",
+			"value": {
+				"product": [
 					2,
 					{
 						"quotient": [
@@ -241,35 +241,35 @@
 		},
 		{
 			"id": "points-objets",
-			"libelle": "Points des livres, objets et merveilles",
-			"valeur": {
-				"somme": [
+			"label": "Points des livres, objets et merveilles",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"livres"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"ceramiques"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"ornements"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							8,
 							"reliquaires"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							30,
 							"merveilles"
 						]
@@ -279,7 +279,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-pieces",
 			"points-objets",
 			"interne-boissons",
@@ -288,12 +288,12 @@
 		]
 	},
 	"source": {
-		"titre": "Ora & Labora, la règle détaillée, édition française Filosofia",
+		"title": "Ora & Labora, la règle détaillée, édition française Filosofia",
 		"url": "https://cdn.1j1ju.com/medias/f7/d1/eb-ora-labora-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 7, échanges page 4. Le livret ne chiffre que l'échange d'un vin : les décomptes complets sont inventés. Pour l'échange du whiskey, la page 4 dit 2 pièces et la page 7 dit 1 ; la feuille suit la page 4. Le bloc-notes de la boîte n'a pas été vu."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 7, échanges page 4. Le livret ne chiffre que l'échange d'un vin : les décomptes complets sont inventés. Pour l'échange du whiskey, la page 4 dit 2 pièces et la page 7 dit 1 ; la feuille suit la page 4. Le bloc-notes de la boîte n'a pas été vu."
 	},
-	"remarques": [
+	"notes": [
 		"Un vin peut s'échanger contre 1 pièce, un whiskey contre 2. L'application fait l'échange quand il complète un lot de 5 pièces et rapporte un point de plus.",
 		"Un bâtiment voisin de plusieurs agglomérations compte pour chacune. Une agglomération compte aussi pour ses voisines.",
 		"Une valeur résidentielle négative ne compte que si le bâtiment touche une agglomération.",

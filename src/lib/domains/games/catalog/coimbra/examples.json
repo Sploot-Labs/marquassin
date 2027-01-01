@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "composé : chiffres illustrés du livret (influence à trois, diplômes, réserve), réunis en une partie inventée",
-		"manches": 1,
-		"saisies": {
+		"name": "composé : chiffres illustrés du livret (influence à trois, diplômes, réserve), réunis en une partie inventée",
+		"rounds": 1,
+		"entries": {
 			"Bleu": {
 				"0": {
 					"piste": 0,
@@ -50,19 +50,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Bleu": 41,
 			"Noir": 24,
 			"Rouge": 18
 		},
-		"gagnants": [
+		"winners": [
 			"Bleu"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet à quatre, piste de score négative",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à quatre, piste de score négative",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 64,
@@ -129,20 +129,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 142,
 			"B": 132,
 			"C": 3,
 			"D": 59
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -176,11 +176,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 72,
 			"B": 72
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

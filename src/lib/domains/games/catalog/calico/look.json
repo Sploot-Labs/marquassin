@@ -1,21 +1,21 @@
 {
-	"titre": "Qui a cousu la plus belle courtepointe ?",
-	"champs": {
+	"title": "Qui a cousu la plus belle courtepointe ?",
+	"fields": {
 		"objectifs": {
-			"icone": "hexagone",
-			"teinte": "violet"
+			"icon": "hexagon",
+			"tint": "purple"
 		},
 		"chats": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"boutons": {
-			"icone": "rond",
-			"teinte": "turquoise"
+			"icon": "circle",
+			"tint": "turquoise"
 		},
 		"jetons-chat": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		}
 	}
 }

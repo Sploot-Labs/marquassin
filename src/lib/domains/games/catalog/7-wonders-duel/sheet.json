@@ -1,11 +1,11 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "7-wonders-duel",
 	"version": 2,
-	"nom": "7 Wonders Duel",
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"motsCles": [
+	"name": "7 Wonders Duel",
+	"symbol": "temple",
+	"theme": "antiquity",
+	"keywords": [
 		"cartes",
 		"civilisation",
 		"repos production",
@@ -18,167 +18,167 @@
 		"divinités",
 		"sénat"
 	],
-	"joueurs": {
+	"players": {
 		"min": 2,
 		"max": 2
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cartes bleues",
-			"valeur": "bleues",
-			"sens": "plus-haut"
+			"label": "Cartes bleues",
+			"value": "bleues",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "militaire-immediate",
-			"type": "case",
-			"libelle": "Suprématie militaire",
+			"type": "check",
+			"label": "Suprématie militaire",
 			"points": 1,
 			"exclusive": true,
-			"facultatif": true,
+			"optional": true,
 			"section": "Victoire immédiate",
-			"aide": "Pion Conflit arrivé dans la capitale adverse"
+			"help": "Pion Conflit arrivé dans la capitale adverse"
 		},
 		{
 			"id": "scientifique-immediate",
-			"type": "case",
-			"libelle": "Suprématie scientifique",
+			"type": "check",
+			"label": "Suprématie scientifique",
 			"points": 1,
 			"exclusive": true,
-			"facultatif": true,
+			"optional": true,
 			"section": "Victoire immédiate",
-			"aide": "Six symboles scientifiques différents"
+			"help": "Six symboles scientifiques différents"
 		},
 		{
 			"id": "bleues",
-			"type": "nombre",
-			"libelle": "Cartes bleues",
+			"type": "number",
+			"label": "Cartes bleues",
 			"min": 0,
 			"max": 60,
 			"section": "Décompte de fin d'Âge III"
 		},
 		{
 			"id": "vertes",
-			"type": "nombre",
-			"libelle": "Cartes vertes",
+			"type": "number",
+			"label": "Cartes vertes",
 			"min": 0,
 			"max": 30,
 			"section": "Décompte de fin d'Âge III"
 		},
 		{
 			"id": "jaunes",
-			"type": "nombre",
-			"libelle": "Cartes jaunes",
+			"type": "number",
+			"label": "Cartes jaunes",
 			"min": 0,
 			"max": 30,
 			"section": "Décompte de fin d'Âge III"
 		},
 		{
 			"id": "violettes",
-			"type": "nombre",
-			"libelle": "Guildes",
+			"type": "number",
+			"label": "Guildes",
 			"min": 0,
 			"max": 40,
-			"aide": "Cartes violettes",
+			"help": "Cartes violettes",
 			"section": "Décompte de fin d'Âge III"
 		},
 		{
 			"id": "merveilles",
-			"type": "nombre",
-			"libelle": "Merveilles",
+			"type": "number",
+			"label": "Merveilles",
 			"min": 0,
 			"max": 40,
 			"section": "Décompte de fin d'Âge III"
 		},
 		{
 			"id": "progres",
-			"type": "nombre",
-			"libelle": "Jetons Progrès",
+			"type": "number",
+			"label": "Jetons Progrès",
 			"min": 0,
 			"max": 40,
 			"section": "Décompte de fin d'Âge III"
 		},
 		{
 			"id": "pieces",
-			"type": "nombre",
-			"libelle": "Pièces du trésor",
+			"type": "number",
+			"label": "Pièces du trésor",
 			"min": 0,
 			"max": 100,
-			"aide": "Nombre de pièces : 1 point pour 3",
+			"help": "Nombre de pièces : 1 point pour 3",
 			"section": "Décompte de fin d'Âge III"
 		},
 		{
 			"id": "militaire",
-			"type": "choix",
-			"libelle": "Points militaires",
+			"type": "choice",
+			"label": "Points militaires",
 			"section": "Décompte de fin d'Âge III",
-			"aide": "Selon la zone du pion Conflit, 0 pour qui est menacé",
+			"help": "Selon la zone du pion Conflit, 0 pour qui est menacé",
 			"options": [
 				{
-					"valeur": 0
+					"value": 0
 				},
 				{
-					"valeur": 2
+					"value": 2
 				},
 				{
-					"valeur": 5
+					"value": 5
 				},
 				{
-					"valeur": 10
+					"value": 10
 				}
 			]
 		},
 		{
 			"id": "divinites",
-			"type": "nombre",
-			"libelle": "Divinités",
+			"type": "number",
+			"label": "Divinités",
 			"min": 0,
 			"max": 16,
-			"aide": "Aphrodite 9 points, Astarté 1 point par pièce restée sur sa carte",
+			"help": "Aphrodite 9 points, Astarté 1 point par pièce restée sur sa carte",
 			"section": "Extension Panthéon",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "grands-temples",
-			"type": "compteur",
-			"libelle": "Grands Temples",
-			"unite": "un Grand Temple",
+			"type": "counter",
+			"label": "Grands Temples",
+			"unit": "un Grand Temple",
 			"min": 0,
 			"max": 3,
-			"aide": "5, 12 ou 21 points pour 1, 2 ou 3 temples",
+			"help": "5, 12 ou 21 points pour 1, 2 ou 3 temples",
 			"section": "Extension Panthéon",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "politique-immediate",
-			"type": "case",
-			"libelle": "Suprématie politique",
+			"type": "check",
+			"label": "Suprématie politique",
 			"points": 1,
 			"exclusive": true,
-			"aide": "Contrôle des 6 Chambres : victoire immédiate",
+			"help": "Contrôle des 6 Chambres : victoire immédiate",
 			"section": "Extension Agora",
-			"facultatif": true
+			"optional": true
 		},
 		{
 			"id": "chambres",
-			"type": "nombre",
-			"libelle": "Chambres du Sénat",
+			"type": "number",
+			"label": "Chambres du Sénat",
 			"min": 0,
 			"max": 15,
-			"aide": "1, 2 ou 3 points par Chambre contrôlée",
+			"help": "1, 2 ou 3 points par Chambre contrôlée",
 			"section": "Extension Agora",
-			"facultatif": true
+			"optional": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "tresor",
-			"libelle": "Points du trésor",
-			"valeur": {
+			"label": "Points du trésor",
+			"value": {
 				"quotient": [
 					"pieces",
 					3
@@ -187,10 +187,10 @@
 		},
 		{
 			"id": "points-temples",
-			"libelle": "Points des Grands Temples",
-			"valeur": {
+			"label": "Points des Grands Temples",
+			"value": {
 				"table": {
-					"valeur": "grands-temples",
+					"value": "grands-temples",
 					"points": [
 						0,
 						5,
@@ -202,7 +202,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"bleues",
 			"vertes",
 			"jaunes",
@@ -217,30 +217,30 @@
 		]
 	},
 	"source": {
-		"titre": "Règle 7 Wonders Duel, Repos Production",
+		"title": "Règle 7 Wonders Duel, Repos Production",
 		"url": "https://cdn.1j1ju.com/medias/bd/ad/a7-7-wonders-duel-regles.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français de l'éditeur, copie hébergée par 1jour-1jeu. Extensions lues dans leurs livrets français : Panthéon (cdn.1j1ju.com) et Agora (play-in.com)."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français de l'éditeur, copie hébergée par 1jour-1jeu. Extensions lues dans leurs livrets français : Panthéon (cdn.1j1ju.com) et Agora (play-in.com)."
 	},
-	"remarques": [
+	"notes": [
 		"En cas de victoire immédiate, cochez la case : elle suffit, les points ne comptent plus.",
 		"Égalité aux points : le plus de points en cartes bleues l'emporte, puis la victoire est partagée.",
 		"Avec Panthéon, les Grands Temples remplacent les Guildes : saisir 0 pour les Guildes.",
 		"Les pièces posées sur Astarté ne font pas partie du trésor : ne les comptez qu'avec les Divinités.",
 		"Le jeton Mysticisme de Panthéon se compte avec les jetons Progrès : 2 points par jeton Mythologie ou Offrande restant."
 	],
-	"victoires": [
+	"victories": [
 		{
-			"libelle": "Suprématie militaire",
-			"valeur": "militaire-immediate"
+			"label": "Suprématie militaire",
+			"value": "militaire-immediate"
 		},
 		{
-			"libelle": "Suprématie scientifique",
-			"valeur": "scientifique-immediate"
+			"label": "Suprématie scientifique",
+			"value": "scientifique-immediate"
 		},
 		{
-			"libelle": "Suprématie politique",
-			"valeur": "politique-immediate"
+			"label": "Suprématie politique",
+			"value": "politique-immediate"
 		}
 	]
 }

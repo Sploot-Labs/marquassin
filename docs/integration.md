@@ -20,7 +20,7 @@ Le dossier [`deploy`](../deploy) contient un exemple avec Caddy, qui obtient le 
 1. Copiez `deploy` sur le serveur et renommez `env.example` en `.env`.
 2. Renseignez `ADRESSE` (le nom de domaine) et `VERSION` (une [version publiée](https://github.com/Sploot-Labs/marquassin/releases)).
 3. Lancez `docker compose up -d`.
-4. Vérifiez que `/api/etat` répond `{"ok":true}`.
+4. Vérifiez que `/api/status` répond `{"ok":true}`.
 
 Choisissez l'adresse définitive dès le départ. Les clés d'accès sont liées au nom de domaine : le changer les rend inutilisables, et seuls un code reçu par e-mail ou un code de secours ouvrent encore les comptes. Les parties enregistrées sans compte, elles, restent dans le navigateur à l'ancienne adresse.
 
@@ -28,38 +28,42 @@ Choisissez l'adresse définitive dès le départ. Les clés d'accès sont liées
 
 | Variable | Rôle | Par défaut |
 | --- | --- | --- |
-| `ORIGINE` | Adresse publique exacte, sans chemin ni barre finale | `http://localhost:4173` |
+| `ORIGIN` | Adresse publique exacte, sans chemin ni barre finale | `http://localhost:4173` |
 | `PORT` | Port d'écoute | 4173, 8080 dans l'image |
-| `SOUS_DOSSIER` | Chemin public, par exemple `/scores` | racine |
-| `MANDATAIRE` | `1` pour lire l'adresse du visiteur transmise par le mandataire | éteint |
-| `BASE_DONNEES` | Fichier SQLite | `donnees/marquassin.db`, `/donnees/marquassin.db` dans l'image |
-| `VISUELS` | Dossier de votre pack d'images | `visuels`, `/visuels` dans l'image |
+| `SUBFOLDER` | Chemin public, par exemple `/scores` | racine |
+| `TRUST_PROXY` | `1` pour lire l'adresse du visiteur transmise par le mandataire | éteint |
+| `DATABASE` | Fichier SQLite | `donnees/marquassin.db`, `/donnees/marquassin.db` dans l'image |
+| `VISUALS` | Dossier de votre pack d'images | `visuels`, `/visuels` dans l'image |
 | `SITE` | Dossier du site construit | `build` |
 | `ANTHROPIC_API_KEY` | Ouvre la lecture de photos | éteinte |
-| `PHOTO_COMPTES` | Comptes autorisés, séparés par des virgules | aucun |
-| `PHOTO_LIMITE` | Photos par jour et par compte | 50 |
-| `BREVO_CLE` | Clé Brevo, ouvre l'entrée par e-mail, avec `MAIL_DE` | éteinte |
-| `MAIL_DE` | Expéditeur des codes | aucun |
-| `MAIL_LIMITE` | Codes par jour pour tout le site | 250 |
-| `DEMANDES_JETON` | Jeton GitHub, ouvre les demandes de jeux | éteintes |
-| `DEMANDES_DEPOT` | Dépôt qui reçoit les demandes | `Sploot-Labs/marquassin` |
-| `DEMANDES_LIMITE` | Demandes par jour pour tout le site | 10 |
+| `PHOTO_ACCOUNTS` | Comptes autorisés, séparés par des virgules | aucun |
+| `PHOTO_LIMIT` | Photos par jour et par compte | 50 |
+| `BREVO_KEY` | Clé Brevo, ouvre l'entrée par e-mail, avec `MAIL_FROM` | éteinte |
+| `MAIL_FROM` | Expéditeur des codes | aucun |
+| `MAIL_LIMIT` | Codes par jour pour tout le site | 250 |
+| `REQUESTS_TOKEN` | Jeton GitHub, ouvre les demandes de jeux | éteintes |
+| `REQUESTS_REPOSITORY` | Dépôt qui reçoit les demandes | `Sploot-Labs/marquassin` |
+| `REQUESTS_LIMIT` | Demandes par jour pour tout le site | 10 |
 
-N'activez `MANDATAIRE` que si le serveur n'est joignable qu'à travers votre mandataire. Sinon, un visiteur peut falsifier son adresse et contourner les freins contre les essais répétés.
+N'activez `TRUST_PROXY` que si le serveur n'est joignable qu'à travers votre mandataire. Sinon, un visiteur peut falsifier son adresse et contourner les freins contre les essais répétés.
 
-L'inscription est ouverte à tous ceux qui atteignent le site. Si vous activez la lecture de photos, chaque image part chez Anthropic et vous est facturée : limitez `PHOTO_COMPTES` et fixez un plafond de dépense.
+L'inscription est ouverte à tous ceux qui atteignent le site. Si vous activez la lecture de photos, chaque image part chez Anthropic et vous est facturée : limitez `PHOTO_ACCOUNTS` et fixez un plafond de dépense.
 
 ### Dans un sous-dossier de votre site
 
-Pour servir Marquassin sous `https://exemple.fr/scores/`, donnez `SOUS_DOSSIER=/scores` et `ORIGINE=https://exemple.fr`. Votre mandataire doit transmettre le chemin complet, sans retirer `/scores`.
+Pour servir Marquassin sous `https://exemple.fr/scores/`, donnez `SUBFOLDER=/scores` et `ORIGIN=https://exemple.fr`. Votre mandataire doit transmettre le chemin complet, sans retirer `/scores`.
 
-Jusqu'à la version 0.12.0, la sonde de l'image Docker ignore le sous-dossier et déclare le conteneur en panne, et `compose.yaml` ne transmet pas `SOUS_DOSSIER`. Prenez une version plus récente.
+Jusqu'à la version 0.12.0, la sonde de l'image Docker ignore le sous-dossier et déclare le conteneur en panne, et `compose.yaml` ne transmet pas `SUBFOLDER`. Prenez une version plus récente.
 
 ### Sauvegarder et mettre à jour
 
-Toutes les heures, le serveur écrit une copie saine de la base à côté de l'original, `marquassin.db.copie`. Sauvegardez cette copie, sur une autre machine.
+Toutes les heures, le serveur écrit une copie saine de la base à côté de l'original, `marquassin.db.copy`. Sauvegardez cette copie, sur une autre machine. Elle existe aussi sous son ancien nom, `marquassin.db.copie`, le temps que les sauvegardes changent.
 
 Le retour en arrière n'est pas prévu : une version ancienne refuse une base plus récente. Gardez une copie avant chaque mise à jour.
+
+La version qui passe les noms en anglais convertit la base à son premier démarrage. Elle en garde d'abord une copie, `marquassin.db.format-1`, pendant 7 jours : prévoyez cinq fois la taille de la base, avec les copies de chaque heure. Pour revenir en arrière, arrêtez le serveur, remettez cette copie à la place de la base et relancez la version précédente. Ce qui a été écrit entre-temps est perdu. Les anciens noms des variables d'environnement sont encore lus, avec un avertissement au démarrage.
+
+`node server/legacy/report.ts`, dans le conteneur, compte les appareils connectés qui utilisent encore l'ancien site ou attendent la conversion. Le serveur écrit aussi ce compte au démarrage.
 
 ## Ouvrir le bon écran depuis votre site
 

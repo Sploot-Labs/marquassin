@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 14, une seule personne",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 14, une seule personne",
+		"rounds": 1,
+		"entries": {
 			"Vous": {
 				"0": {
 					"conforts": 21,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vous": 41
 		},
-		"gagnants": [
+		"winners": [
 			"Vous"
 		]
 	},
 	{
-		"nom": "inventé : aucun ou quatre espaces Maison vides, restes de Matériaux",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucun ou quatre espaces Maison vides, restes de Matériaux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"conforts": 30,
@@ -46,18 +46,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"conforts": 20,
@@ -89,12 +89,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 37,
 			"C": 26
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

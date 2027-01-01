@@ -1,57 +1,57 @@
 {
-	"titre": "Quelle forêt est la plus vivante ?",
-	"champs": {
+	"title": "Quelle forêt est la plus vivante ?",
+	"fields": {
 		"abeilles": {
-			"icone": "goutte",
-			"teinte": "jaune"
+			"icon": "drop",
+			"tint": "yellow"
 		},
 		"ours": {
-			"icone": "patte",
-			"teinte": "brun"
+			"icon": "paw",
+			"tint": "brown"
 		},
 		"truites": {
-			"icone": "poisson",
-			"teinte": "bleu"
+			"icon": "fish",
+			"tint": "blue"
 		},
 		"renards": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"aigles": {
-			"icone": "plume",
-			"teinte": "gris"
+			"icon": "feather",
+			"tint": "gray"
 		},
 		"libellules": {
-			"icone": "luciole",
-			"teinte": "turquoise"
+			"icon": "firefly",
+			"tint": "turquoise"
 		},
 		"cerfs": {
-			"icone": "arbre",
-			"teinte": "brun"
+			"icon": "tree",
+			"tint": "brown"
 		},
 		"lapins": {
-			"icone": "patte",
-			"teinte": "rose"
+			"icon": "paw",
+			"tint": "pink"
 		},
 		"clairieres": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"ruisseau": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"loups": {
-			"icone": "lune",
-			"teinte": "violet"
+			"icon": "moon",
+			"tint": "purple"
 		},
 		"neutre-ruisseau": {
-			"icone": "vague",
-			"teinte": "gris"
+			"icon": "wave",
+			"tint": "gray"
 		},
 		"neutre-loups": {
-			"icone": "lune",
-			"teinte": "gris"
+			"icon": "moon",
+			"tint": "gray"
 		}
 	}
 }

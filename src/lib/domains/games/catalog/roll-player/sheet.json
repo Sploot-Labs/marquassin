@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "roll-player",
 	"version": 1,
-	"nom": "Roll Player",
-	"motsCles": [
+	"name": "Roll Player",
+	"keywords": [
 		"dés",
 		"héros",
 		"fantasy",
@@ -13,107 +13,107 @@
 		"intrafin",
 		"jeu de rôle"
 	],
-	"symbole": "epee",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "sword",
+	"theme": "parlour",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pièces d'or",
-			"valeur": "or",
-			"sens": "plus-haut"
+			"label": "Pièces d'or",
+			"value": "or",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Le moins de dés à la couleur de la Classe",
-			"valeur": "des-classe",
-			"sens": "plus-bas"
+			"label": "Le moins de dés à la couleur de la Classe",
+			"value": "des-classe",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs de Caractéristique",
-			"aide": "Additionnez les étoiles des lignes dont l'objectif est atteint, bonus de Race et d'Armes compris",
-			"type": "nombre",
+			"label": "Objectifs de Caractéristique",
+			"help": "Additionnez les étoiles des lignes dont l'objectif est atteint, bonus de Race et d'Armes compris",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "des-classe",
-			"libelle": "Dés à la couleur de la Classe",
-			"unite": "un dé de Classe",
-			"aide": "1 point par dé de votre fiche",
-			"type": "compteur",
+			"label": "Dés à la couleur de la Classe",
+			"unit": "un dé de Classe",
+			"help": "1 point par dé de votre fiche",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "alignement",
-			"libelle": "Alignement",
-			"aide": "Points de la case où se trouve votre pion, parfois négatifs",
-			"type": "nombre",
+			"label": "Alignement",
+			"help": "Points de la case où se trouve votre pion, parfois négatifs",
+			"type": "number",
 			"min": -10,
 			"max": 10
 		},
 		{
 			"id": "antecedents",
-			"libelle": "Dés conformes aux Antécédents",
-			"unite": "un dé bien placé",
-			"aide": "Couleur et position justes. 2 ou 3 dés : 1 point, 4 ou 5 : 3 points, 6 : 6 points",
-			"type": "compteur",
+			"label": "Dés conformes aux Antécédents",
+			"unit": "un dé bien placé",
+			"help": "Couleur et position justes. 2 ou 3 dés : 1 point, 4 ou 5 : 3 points, 6 : 6 points",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "armure",
-			"libelle": "Points des ensembles d'Armure",
-			"aide": "Additionnez, pour la Maille, le Cuir et le Mystique, l'étoile qui correspond à votre nombre de cartes",
+			"label": "Points des ensembles d'Armure",
+			"help": "Additionnez, pour la Maille, le Cuir et le Mystique, l'étoile qui correspond à votre nombre de cartes",
 			"section": "Armure",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "ensembles",
-			"libelle": "Ensembles adaptés à la Classe",
-			"unite": "un ensemble adapté",
-			"aide": "1 point par ensemble porté dont la carte cite la couleur de votre Classe, pas par carte",
+			"label": "Ensembles adaptés à la Classe",
+			"unit": "un ensemble adapté",
+			"help": "1 point par ensemble porté dont la carte cite la couleur de votre Classe, pas par carte",
 			"section": "Armure",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "traits",
-			"libelle": "Traits de caractère",
-			"aide": "Total des points de vos cartes Trait",
-			"type": "nombre",
+			"label": "Traits de caractère",
+			"help": "Total des points de vos cartes Trait",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "or",
-			"libelle": "Pièces d'or restantes",
-			"aide": "Départage une égalité. En solo : 1 point par groupe de 8 pièces",
+			"label": "Pièces d'or restantes",
+			"help": "Départage une égalité. En solo : 1 point par groupe de 8 pièces",
 			"section": "Or",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-antecedents",
-			"libelle": "Points des Antécédents",
-			"valeur": {
+			"label": "Points des Antécédents",
+			"value": {
 				"table": {
-					"valeur": "antecedents",
+					"value": "antecedents",
 					"points": [
 						0,
 						0,
@@ -128,21 +128,21 @@
 		},
 		{
 			"id": "interne-or-solo",
-			"libelle": "Points de l'or en solo",
-			"valeur": {
-				"si": {
+			"label": "Points de l'or en solo",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"quotient": [
 						{
-							"siVide": [
+							"ifEmpty": [
 								"or",
 								0
 							]
@@ -150,12 +150,12 @@
 						8
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"objectifs",
 			"des-classe",
 			"alignement",
@@ -167,12 +167,12 @@
 		]
 	},
 	"source": {
-		"titre": "Roll Player, livret de règles français, Intrafin Games, « Score final », pages 11 et 12, et mode solo, page 15",
+		"title": "Roll Player, livret de règles français, Intrafin Games, « Score final », pages 11 et 12, et mode solo, page 15",
 		"url": "https://cdn.1j1ju.com/medias/fe/7e/61-roll-player-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne chiffre que l'armure, pas un score complet. Les maximums des objectifs, de l'alignement, de l'armure, des traits et de l'or ne viennent pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne chiffre que l'armure, pas un score complet. Les maximums des objectifs, de l'alignement, de l'armure, des traits et de l'or ne viennent pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Un objectif à valeur unique doit être atteint exactement ; une plage comprend ses deux bornes ; un « + » accepte toute valeur supérieure.",
 		"Égalité : le plus de pièces d'or, puis le moins de dés à la couleur de sa Classe, puis la victoire est partagée.",
 		"En solo : 21 ou moins, PNJ ; 22 à 25, Mercenaire ; 26 à 29, Aventurier ; 30 à 33, Sommité ; 34 à 37, Chef de Clan ; 38 et plus, Véritable Héros.",

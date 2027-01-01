@@ -1,37 +1,37 @@
 {
-	"titre": "Qui bâtit la plus grande cité ?",
-	"champs": {
+	"title": "Qui bâtit la plus grande cité ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"conseillers": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"foret": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"montagne": {
-			"icone": "montagne",
-			"teinte": "brun"
+			"icon": "mountain",
+			"tint": "brown"
 		},
 		"mer": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"sieges": {
-			"icone": "de",
-			"teinte": "rouge"
+			"icon": "die",
+			"tint": "red"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "gris"
+			"icon": "house",
+			"tint": "gray"
 		}
 	}
 }

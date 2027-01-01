@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "saint-petersbourg",
 	"version": 1,
-	"nom": "Saint-Pétersbourg",
-	"motsCles": [
+	"name": "Saint-Pétersbourg",
+	"keywords": [
 		"sankt petersburg",
 		"saint petersburg",
 		"st petersburg",
@@ -16,68 +16,68 @@
 		"roubles",
 		"russie"
 	],
-	"symbole": "couronne",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Roubles restants après l'échange",
-			"valeur": "interne-reste",
-			"sens": "plus-haut"
+			"label": "Roubles restants après l'échange",
+			"value": "interne-reste",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés à la fin de la dernière manche, avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés à la fin de la dernière manche, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "nobles",
-			"libelle": "Nobles différents",
-			"unite": "un noble",
-			"aide": "Dans votre aire de jeu, un même nom ne compte qu'une fois. De 1 à 55 points, le maximum dès 10 nobles",
+			"label": "Nobles différents",
+			"unit": "un noble",
+			"help": "Dans votre aire de jeu, un même nom ne compte qu'une fois. De 1 à 55 points, le maximum dès 10 nobles",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "roubles",
-			"libelle": "Roubles restants",
-			"aide": "1 point par tranche de 10 roubles. Le reste départage les égalités",
+			"label": "Roubles restants",
+			"help": "1 point par tranche de 10 roubles. Le reste départage les égalités",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 382
 		},
 		{
 			"id": "main",
-			"libelle": "Cartes restées en main",
-			"unite": "une carte",
-			"aide": "5 points perdus par carte",
+			"label": "Cartes restées en main",
+			"unit": "une carte",
+			"help": "5 points perdus par carte",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-nobles",
-			"libelle": "Points des nobles",
-			"valeur": {
+			"label": "Points des nobles",
+			"value": {
 				"table": {
-					"valeur": "nobles",
+					"value": "nobles",
 					"points": [
 						0,
 						1,
@@ -96,8 +96,8 @@
 		},
 		{
 			"id": "points-roubles",
-			"libelle": "Points des roubles",
-			"valeur": {
+			"label": "Points des roubles",
+			"value": {
 				"quotient": [
 					"roubles",
 					10
@@ -106,9 +106,9 @@
 		},
 		{
 			"id": "points-main",
-			"libelle": "Points perdus pour la main",
-			"valeur": {
-				"produit": [
+			"label": "Points perdus pour la main",
+			"value": {
+				"product": [
 					-5,
 					"main"
 				]
@@ -116,12 +116,12 @@
 		},
 		{
 			"id": "interne-reste",
-			"libelle": "Roubles restants après l'échange",
-			"valeur": {
+			"label": "Roubles restants après l'échange",
+			"value": {
 				"difference": [
 					"roubles",
 					{
-						"produit": [
+						"product": [
 							10,
 							"points-roubles"
 						]
@@ -131,7 +131,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-nobles",
 			"points-roubles",
@@ -139,12 +139,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Saint-Pétersbourg, deuxième édition, Filosofia, jeu de base",
+		"title": "Règle Saint-Pétersbourg, deuxième édition, Filosofia, jeu de base",
 		"url": "https://cdn.1j1ju.com/medias/79/16/9d-saint-petersbourg-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 12 et 13. L'exemple du livret ne donne ni le score de la piste ni les cartes en main. Les modules d'extension, dont Le Marché, ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte pages 12 et 13. L'exemple du livret ne donne ni le score de la piste ni les cartes en main. Les modules d'extension, dont Le Marché, ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Les points gagnés pendant la partie sont déjà sur la piste de score : relevez-la avant le décompte final.",
 		"Égalité : on compare les roubles qui restent une fois les dizaines échangées, donc de 0 à 9. Si l'égalité persiste, la victoire est partagée.",
 		"À cinq, le livret impose l'extension Le Marché, que cette feuille ne couvre pas."

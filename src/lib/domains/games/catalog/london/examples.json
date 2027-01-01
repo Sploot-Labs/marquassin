@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : emprunts remboursés en partie, pauvreté au-delà de 10",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : emprunts remboursés en partie, pauvreté au-delà de 10",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 21,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 33,
 			"C": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à la pauvreté",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à la pauvreté",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -68,18 +68,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même pauvreté et même nombre de quartiers, la meilleure carte tranche",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même pauvreté et même nombre de quartiers, la meilleure carte tranche",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 15,
@@ -105,11 +105,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 35
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

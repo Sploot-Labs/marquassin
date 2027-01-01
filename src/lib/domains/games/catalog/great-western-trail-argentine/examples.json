@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "cartes Objectif de Mary, exemple partiel du livret (adversaire inventé)",
-		"manches": 1,
-		"saisies": {
+		"name": "cartes Objectif de Mary, exemple partiel du livret (adversaire inventé)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 9
@@ -14,18 +14,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 9,
 			"B": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "décompte complet, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "décompte complet, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pesos": 23,
@@ -59,18 +59,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 111,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité, victoire partagée, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, victoire partagée, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pesos": 9,
@@ -85,11 +85,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

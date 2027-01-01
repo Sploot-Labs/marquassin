@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "troyes",
 	"version": 1,
-	"nom": "Troyes",
-	"motsCles": [
+	"name": "Troyes",
+	"keywords": [
 		"pearl games",
 		"cathédrale",
 		"dés",
@@ -13,121 +13,121 @@
 		"georges",
 		"orban"
 	],
-	"symbole": "temple",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "table",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "jetons",
-			"libelle": "Jetons de victoire",
-			"aide": "Valeur totale des jetons gagnés pendant la partie",
-			"type": "nombre",
+			"label": "Jetons de victoire",
+			"help": "Valeur totale des jetons gagnés pendant la partie",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "evenements",
-			"libelle": "Évènements non contrés",
-			"unite": "un évènement",
-			"aide": "1 point par carte encore en jeu où vous avez au moins un cube, Maraudage compris",
-			"type": "compteur",
+			"label": "Évènements non contrés",
+			"unit": "un évènement",
+			"help": "1 point par carte encore en jeu où vous avez au moins un cube, Maraudage compris",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "metiers",
-			"libelle": "Hommes de métier",
-			"aide": "Somme des points inscrits sur les emplacements que vous occupez, 0 pour un homme placé sur l'illustration",
-			"type": "nombre",
+			"label": "Hommes de métier",
+			"help": "Somme des points inscrits sur les emplacements que vous occupez, 0 pour un homme placé sur l'illustration",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "niveaux",
-			"libelle": "Niveaux de la Cathédrale sans votre cube",
-			"unite": "un niveau",
-			"aide": "De 0 à 3 : chaque niveau où vous n'avez aucun cube coûte 2 points",
-			"type": "compteur",
+			"label": "Niveaux de la Cathédrale sans votre cube",
+			"unit": "un niveau",
+			"help": "De 0 à 3 : chaque niveau où vous n'avez aucun cube coûte 2 points",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "chretien",
-			"libelle": "Chrétien de Troyes",
-			"unite": "un habitant",
-			"aide": "Vos habitants placés sur les 3 bâtiments principaux ; vide si ce personnage n'est pas en jeu",
+			"label": "Chrétien de Troyes",
+			"unit": "un habitant",
+			"help": "Vos habitants placés sur les 3 bâtiments principaux ; vide si ce personnage n'est pas en jeu",
 			"section": "Personnages en jeu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "urbain",
-			"libelle": "Urbain IV",
-			"unite": "un cube",
-			"aide": "Vos cubes à la Cathédrale ; vide si ce personnage n'est pas en jeu",
+			"label": "Urbain IV",
+			"unit": "un cube",
+			"help": "Vos cubes à la Cathédrale ; vide si ce personnage n'est pas en jeu",
 			"section": "Personnages en jeu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "thibaut",
-			"libelle": "Thibaut II",
-			"aide": "Vos deniers en fin de partie ; vide si ce personnage n'est pas en jeu",
+			"label": "Thibaut II",
+			"help": "Vos deniers en fin de partie ; vide si ce personnage n'est pas en jeu",
 			"section": "Personnages en jeu",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "hugues",
-			"libelle": "Hugues de Payns",
-			"aide": "Vos points d'influence restants ; vide si ce personnage n'est pas en jeu",
+			"label": "Hugues de Payns",
+			"help": "Vos points d'influence restants ; vide si ce personnage n'est pas en jeu",
 			"section": "Personnages en jeu",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "florentin",
-			"libelle": "Le Florentin",
-			"unite": "un homme de métier",
-			"aide": "Vos hommes de métier sur les cartes Activité ; vide si ce personnage n'est pas en jeu",
+			"label": "Le Florentin",
+			"unit": "un homme de métier",
+			"help": "Vos hommes de métier sur les cartes Activité ; vide si ce personnage n'est pas en jeu",
 			"section": "Personnages en jeu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "henry",
-			"libelle": "Henry Ier",
-			"unite": "une carte",
-			"aide": "Les cartes Évènement que vous avez gagnées ; vide si ce personnage n'est pas en jeu",
+			"label": "Henry Ier",
+			"unit": "une carte",
+			"help": "Les cartes Évènement que vous avez gagnées ; vide si ce personnage n'est pas en jeu",
 			"section": "Personnages en jeu",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "cathedrale",
-			"libelle": "Pénalité de la Cathédrale",
-			"valeur": {
-				"produit": [
+			"label": "Pénalité de la Cathédrale",
+			"value": {
+				"product": [
 					-2,
 					"niveaux"
 				]
@@ -135,23 +135,23 @@
 		},
 		{
 			"id": "interne-personnages",
-			"libelle": "Points des personnages",
-			"valeur": {
-				"somme": [
+			"label": "Points des personnages",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"nombreJoueurs": true
+									"playerCount": true
 								},
 								"=",
 								2
 							]
 						},
-						"alors": {
-							"paliers": {
-								"valeur": "chretien",
-								"seuils": [
+						"then": {
+							"tiers": {
+								"value": "chretien",
+								"thresholds": [
 									[
 										0,
 										0
@@ -171,10 +171,10 @@
 								]
 							}
 						},
-						"sinon": {
-							"paliers": {
-								"valeur": "chretien",
-								"seuils": [
+						"else": {
+							"tiers": {
+								"value": "chretien",
+								"thresholds": [
 									[
 										0,
 										0
@@ -196,19 +196,19 @@
 						}
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								{
-									"nombreJoueurs": true
+									"playerCount": true
 								},
 								"=",
 								2
 							]
 						},
-						"alors": {
-							"paliers": {
-								"valeur": "urbain",
-								"seuils": [
+						"then": {
+							"tiers": {
+								"value": "urbain",
+								"thresholds": [
 									[
 										0,
 										0
@@ -228,10 +228,10 @@
 								]
 							}
 						},
-						"sinon": {
-							"paliers": {
-								"valeur": "urbain",
-								"seuils": [
+						"else": {
+							"tiers": {
+								"value": "urbain",
+								"thresholds": [
 									[
 										0,
 										0
@@ -253,9 +253,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "thibaut",
-							"seuils": [
+						"tiers": {
+							"value": "thibaut",
+							"thresholds": [
 								[
 									0,
 									0
@@ -276,9 +276,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "hugues",
-							"seuils": [
+						"tiers": {
+							"value": "hugues",
+							"thresholds": [
 								[
 									0,
 									0
@@ -299,9 +299,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "florentin",
-							"seuils": [
+						"tiers": {
+							"value": "florentin",
+							"thresholds": [
 								[
 									0,
 									0
@@ -322,9 +322,9 @@
 						}
 					},
 					{
-						"paliers": {
-							"valeur": "henry",
-							"seuils": [
+						"tiers": {
+							"value": "henry",
+							"thresholds": [
 								[
 									0,
 									0
@@ -349,7 +349,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"jetons",
 			"evenements",
 			"metiers",
@@ -358,12 +358,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Troyes, Pearl Games, livret français de 2016",
+		"title": "Règle Troyes, Pearl Games, livret français de 2016",
 		"url": "https://pearlgames.be/wp-content/uploads/2017/08/TROYES_RULES_FR_29_06_16LD-1.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne donne ni exemple de décompte complet ni départage. L'extension Les Dames de Troyes n'est pas couverte."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne donne ni exemple de décompte complet ni départage. L'extension Les Dames de Troyes n'est pas couverte."
 	},
-	"remarques": [
+	"notes": [
 		"Tous les personnages distribués comptent pour tout le monde : un par personne, ou deux chacun à 2 joueurs. Laissez les autres vides.",
 		"Chaque personnage rapporte 1, 3 ou 6 points. À 2 joueurs, Chrétien de Troyes et Urbain IV demandent un habitant ou un cube de plus à chaque palier.",
 		"Le livret ne prévoit pas de départage : en cas d'égalité, la victoire est partagée.",

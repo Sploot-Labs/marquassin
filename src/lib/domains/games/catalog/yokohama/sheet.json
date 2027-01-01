@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "yokohama",
 	"version": 1,
-	"nom": "Yokohama",
-	"motsCles": [
+	"name": "Yokohama",
+	"keywords": [
 		"hisashi hayashi",
 		"okazu brand",
 		"synapses games",
@@ -13,209 +13,209 @@
 		"marchands",
 		"yokohama deluxe"
 	],
-	"symbole": "ancre",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "anchor",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place dans l'ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Place dans l'ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "1er : qui a commencé la partie, puis dans le sens horaire. Sert aux égalités",
-			"type": "choix",
+			"label": "Place dans l'ordre du tour",
+			"help": "1er : qui a commencé la partie, puis dans le sens horaire. Sert aux égalités",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		},
 		{
 			"id": "eglise",
-			"libelle": "Assistants à l'Église",
-			"unite": "un Assistant",
-			"aide": "Sur le plateau de gestion : 6 points au 1er rang, 3 au 2e",
+			"label": "Assistants à l'Église",
+			"unit": "un Assistant",
+			"help": "Sur le plateau de gestion : 6 points au 1er rang, 3 au 2e",
 			"section": "Gestion de l'Église et de la Douane",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "eglise-case",
-			"libelle": "Église : case la plus à droite",
-			"unite": "une case",
-			"aide": "Seulement en cas d'égalité : rang de la case de votre Assistant le plus à droite, 1 pour la case de gauche",
+			"label": "Église : case la plus à droite",
+			"unit": "une case",
+			"help": "Seulement en cas d'égalité : rang de la case de votre Assistant le plus à droite, 1 pour la case de gauche",
 			"section": "Gestion de l'Église et de la Douane",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 1,
 			"max": 8
 		},
 		{
 			"id": "douane",
-			"libelle": "Assistants à la Douane",
-			"unite": "un Assistant",
-			"aide": "Sur le plateau de gestion : 8 points au 1er rang, 4 au 2e",
+			"label": "Assistants à la Douane",
+			"unit": "un Assistant",
+			"help": "Sur le plateau de gestion : 8 points au 1er rang, 4 au 2e",
 			"section": "Gestion de l'Église et de la Douane",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "douane-case",
-			"libelle": "Douane : case la plus à droite",
-			"unite": "une case",
-			"aide": "Seulement en cas d'égalité : rang de la case de votre Assistant le plus à droite, 1 pour la case de gauche",
+			"label": "Douane : case la plus à droite",
+			"unit": "une case",
+			"help": "Seulement en cas d'égalité : rang de la case de votre Assistant le plus à droite, 1 pour la case de gauche",
 			"section": "Gestion de l'Église et de la Douane",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 1,
 			"max": 7
 		},
 		{
 			"id": "industrie",
-			"libelle": "Valeur de vos Technologies",
-			"aide": "Additionnez la valeur industrielle de vos cartes : 10 points au 1er rang, 5 au 2e",
+			"label": "Valeur de vos Technologies",
+			"help": "Additionnez la valeur industrielle de vos cartes : 10 points au 1er rang, 5 au 2e",
 			"section": "Technologies",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "angleterre",
-			"libelle": "Angleterre",
-			"unite": "un drapeau",
-			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"label": "Angleterre",
+			"unit": "un drapeau",
+			"help": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
 			"section": "Drapeaux des pays",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "etats-unis",
-			"libelle": "États-Unis",
-			"unite": "un drapeau",
-			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"label": "États-Unis",
+			"unit": "un drapeau",
+			"help": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
 			"section": "Drapeaux des pays",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "france",
-			"libelle": "France",
-			"unite": "un drapeau",
-			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"label": "France",
+			"unit": "un drapeau",
+			"help": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
 			"section": "Drapeaux des pays",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "allemagne",
-			"libelle": "Allemagne",
-			"unite": "un drapeau",
-			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"label": "Allemagne",
+			"unit": "un drapeau",
+			"help": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
 			"section": "Drapeaux des pays",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "pays-bas",
-			"libelle": "Pays-Bas",
-			"unite": "un drapeau",
-			"aide": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
+			"label": "Pays-Bas",
+			"unit": "un drapeau",
+			"help": "Drapeaux de vos cartes Technologie et de vos Commandes remplies",
 			"section": "Drapeaux des pays",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "negociants",
-			"libelle": "Négociants étrangers inutilisés",
-			"unite": "un Négociant",
-			"aide": "1 point par jeton",
+			"label": "Négociants étrangers inutilisés",
+			"unit": "un Négociant",
+			"help": "1 point par jeton",
 			"section": "Reste en réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "importees",
-			"libelle": "Marchandises importées",
-			"unite": "une Marchandise importée",
-			"aide": "1 point par jeton",
+			"label": "Marchandises importées",
+			"unit": "une Marchandise importée",
+			"help": "1 point par jeton",
 			"section": "Reste en réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 23
 		},
 		{
 			"id": "yens",
-			"libelle": "Yens",
-			"aide": "1 point pour 2 yens",
+			"label": "Yens",
+			"help": "1 point pour 2 yens",
 			"section": "Reste en réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "marchandises",
-			"libelle": "Marchandises",
-			"aide": "Cuivre, soie, thé et poisson réunis : 1 point pour 3",
+			"label": "Marchandises",
+			"help": "Cuivre, soie, thé et poisson réunis : 1 point pour 3",
 			"section": "Reste en réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 140
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-eglise-cle",
-			"libelle": "Église : ordre de comparaison",
-			"valeur": {
-				"somme": [
+			"label": "Église : ordre de comparaison",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							10,
 							"eglise"
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"eglise-case",
 							0
 						]
@@ -225,12 +225,12 @@
 		},
 		{
 			"id": "interne-eglise-premier",
-			"libelle": "Église : meilleur des autres",
-			"valeur": {
-				"autres": {
+			"label": "Église : meilleur des autres",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"interne-eglise-cle",
 							0
 						]
@@ -240,12 +240,12 @@
 		},
 		{
 			"id": "interne-eglise-dernier",
-			"libelle": "Église : dernier des autres",
-			"valeur": {
-				"autres": {
+			"label": "Église : dernier des autres",
+			"value": {
+				"others": {
 					"operation": "min",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"interne-eglise-cle",
 							0
 						]
@@ -255,38 +255,38 @@
 		},
 		{
 			"id": "interne-eglise-second",
-			"libelle": "Église : deuxième des autres",
-			"valeur": {
-				"si": {
+			"label": "Église : deuxième des autres",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						2
 					]
 				},
-				"alors": -1000,
-				"sinon": {
-					"si": {
+				"then": -1000,
+				"else": {
+					"if": {
 						"compare": [
 							{
-								"nombreJoueurs": true
+								"playerCount": true
 							},
 							"=",
 							3
 						]
 					},
-					"alors": "interne-eglise-dernier",
-					"sinon": {
+					"then": "interne-eglise-dernier",
+					"else": {
 						"difference": [
 							{
 								"difference": [
 									{
-										"autres": {
-											"operation": "somme",
-											"valeur": {
-												"siVide": [
+										"others": {
+											"operation": "sum",
+											"value": {
+												"ifEmpty": [
 													"interne-eglise-cle",
 													0
 												]
@@ -304,28 +304,28 @@
 		},
 		{
 			"id": "points-eglise",
-			"libelle": "Points, Église",
-			"valeur": {
-				"si": {
+			"label": "Points, Église",
+			"value": {
+				"if": {
 					"compare": [
 						"eglise",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							"interne-eglise-cle",
 							">",
 							"interne-eglise-premier"
 						]
 					},
-					"alors": 6,
-					"sinon": {
-						"si": {
-							"ou": [
+					"then": 6,
+					"else": {
+						"if": {
+							"or": [
 								{
 									"compare": [
 										"interne-eglise-cle",
@@ -342,22 +342,22 @@
 								}
 							]
 						},
-						"alors": {
+						"then": {
 							"quotient": [
 								0,
 								0
 							]
 						},
-						"sinon": {
-							"si": {
+						"else": {
+							"if": {
 								"compare": [
 									"interne-eglise-cle",
 									">",
 									"interne-eglise-second"
 								]
 							},
-							"alors": 3,
-							"sinon": 0
+							"then": 3,
+							"else": 0
 						}
 					}
 				}
@@ -365,17 +365,17 @@
 		},
 		{
 			"id": "interne-douane-cle",
-			"libelle": "Douane : ordre de comparaison",
-			"valeur": {
-				"somme": [
+			"label": "Douane : ordre de comparaison",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							10,
 							"douane"
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"douane-case",
 							0
 						]
@@ -385,12 +385,12 @@
 		},
 		{
 			"id": "interne-douane-premier",
-			"libelle": "Douane : meilleur des autres",
-			"valeur": {
-				"autres": {
+			"label": "Douane : meilleur des autres",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"interne-douane-cle",
 							0
 						]
@@ -400,12 +400,12 @@
 		},
 		{
 			"id": "interne-douane-dernier",
-			"libelle": "Douane : dernier des autres",
-			"valeur": {
-				"autres": {
+			"label": "Douane : dernier des autres",
+			"value": {
+				"others": {
 					"operation": "min",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"interne-douane-cle",
 							0
 						]
@@ -415,38 +415,38 @@
 		},
 		{
 			"id": "interne-douane-second",
-			"libelle": "Douane : deuxième des autres",
-			"valeur": {
-				"si": {
+			"label": "Douane : deuxième des autres",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						2
 					]
 				},
-				"alors": -1000,
-				"sinon": {
-					"si": {
+				"then": -1000,
+				"else": {
+					"if": {
 						"compare": [
 							{
-								"nombreJoueurs": true
+								"playerCount": true
 							},
 							"=",
 							3
 						]
 					},
-					"alors": "interne-douane-dernier",
-					"sinon": {
+					"then": "interne-douane-dernier",
+					"else": {
 						"difference": [
 							{
 								"difference": [
 									{
-										"autres": {
-											"operation": "somme",
-											"valeur": {
-												"siVide": [
+										"others": {
+											"operation": "sum",
+											"value": {
+												"ifEmpty": [
 													"interne-douane-cle",
 													0
 												]
@@ -464,28 +464,28 @@
 		},
 		{
 			"id": "points-douane",
-			"libelle": "Points, Douane",
-			"valeur": {
-				"si": {
+			"label": "Points, Douane",
+			"value": {
+				"if": {
 					"compare": [
 						"douane",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							"interne-douane-cle",
 							">",
 							"interne-douane-premier"
 						]
 					},
-					"alors": 8,
-					"sinon": {
-						"si": {
-							"ou": [
+					"then": 8,
+					"else": {
+						"if": {
+							"or": [
 								{
 									"compare": [
 										"interne-douane-cle",
@@ -502,22 +502,22 @@
 								}
 							]
 						},
-						"alors": {
+						"then": {
 							"quotient": [
 								0,
 								0
 							]
 						},
-						"sinon": {
-							"si": {
+						"else": {
+							"if": {
 								"compare": [
 									"interne-douane-cle",
 									">",
 									"interne-douane-second"
 								]
 							},
-							"alors": 4,
-							"sinon": 0
+							"then": 4,
+							"else": 0
 						}
 					}
 				}
@@ -525,11 +525,11 @@
 		},
 		{
 			"id": "interne-technologies-cle",
-			"libelle": "Technologies : ordre de comparaison",
-			"valeur": {
+			"label": "Technologies : ordre de comparaison",
+			"value": {
 				"difference": [
 					{
-						"produit": [
+						"product": [
 							10,
 							"industrie"
 						]
@@ -540,12 +540,12 @@
 		},
 		{
 			"id": "interne-technologies-premier",
-			"libelle": "Technologies : meilleur des autres",
-			"valeur": {
-				"autres": {
+			"label": "Technologies : meilleur des autres",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"interne-technologies-cle",
 							0
 						]
@@ -555,12 +555,12 @@
 		},
 		{
 			"id": "interne-technologies-dernier",
-			"libelle": "Technologies : dernier des autres",
-			"valeur": {
-				"autres": {
+			"label": "Technologies : dernier des autres",
+			"value": {
+				"others": {
 					"operation": "min",
-					"valeur": {
-						"siVide": [
+					"value": {
+						"ifEmpty": [
 							"interne-technologies-cle",
 							0
 						]
@@ -570,38 +570,38 @@
 		},
 		{
 			"id": "interne-technologies-second",
-			"libelle": "Technologies : deuxième des autres",
-			"valeur": {
-				"si": {
+			"label": "Technologies : deuxième des autres",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						2
 					]
 				},
-				"alors": -1000,
-				"sinon": {
-					"si": {
+				"then": -1000,
+				"else": {
+					"if": {
 						"compare": [
 							{
-								"nombreJoueurs": true
+								"playerCount": true
 							},
 							"=",
 							3
 						]
 					},
-					"alors": "interne-technologies-dernier",
-					"sinon": {
+					"then": "interne-technologies-dernier",
+					"else": {
 						"difference": [
 							{
 								"difference": [
 									{
-										"autres": {
-											"operation": "somme",
-											"valeur": {
-												"siVide": [
+										"others": {
+											"operation": "sum",
+											"value": {
+												"ifEmpty": [
 													"interne-technologies-cle",
 													0
 												]
@@ -619,28 +619,28 @@
 		},
 		{
 			"id": "points-technologies",
-			"libelle": "Points, Technologies",
-			"valeur": {
-				"si": {
+			"label": "Points, Technologies",
+			"value": {
+				"if": {
 					"compare": [
 						"industrie",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							"interne-technologies-cle",
 							">",
 							"interne-technologies-premier"
 						]
 					},
-					"alors": 10,
-					"sinon": {
-						"si": {
-							"ou": [
+					"then": 10,
+					"else": {
+						"if": {
+							"or": [
 								{
 									"compare": [
 										"interne-technologies-cle",
@@ -657,22 +657,22 @@
 								}
 							]
 						},
-						"alors": {
+						"then": {
 							"quotient": [
 								0,
 								0
 							]
 						},
-						"sinon": {
-							"si": {
+						"else": {
+							"if": {
 								"compare": [
 									"interne-technologies-cle",
 									">",
 									"interne-technologies-second"
 								]
 							},
-							"alors": 5,
-							"sinon": 0
+							"then": 5,
+							"else": 0
 						}
 					}
 				}
@@ -680,9 +680,9 @@
 		},
 		{
 			"id": "interne-series-2",
-			"libelle": "pays pris par deux",
-			"valeur": {
-				"somme": [
+			"label": "pays pris par deux",
+			"value": {
+				"sum": [
 					{
 						"min": [
 							"angleterre",
@@ -748,9 +748,9 @@
 		},
 		{
 			"id": "interne-series-3",
-			"libelle": "pays pris par trois",
-			"valeur": {
-				"somme": [
+			"label": "pays pris par trois",
+			"value": {
+				"sum": [
 					{
 						"min": [
 							"angleterre",
@@ -826,22 +826,22 @@
 		},
 		{
 			"id": "points-pays",
-			"libelle": "Points des séries de pays",
-			"valeur": {
+			"label": "Points des séries de pays",
+			"value": {
 				"difference": [
 					{
-						"somme": [
+						"sum": [
 							{
-								"produit": [
+								"product": [
 									2,
 									"interne-series-2"
 								]
 							},
 							{
-								"produit": [
+								"product": [
 									4,
 									{
-										"somme": [
+										"sum": [
 											{
 												"min": [
 													"angleterre",
@@ -889,15 +889,15 @@
 						]
 					},
 					{
-						"somme": [
+						"sum": [
 							{
-								"produit": [
+								"product": [
 									2,
 									"interne-series-3"
 								]
 							},
 							{
-								"produit": [
+								"product": [
 									8,
 									{
 										"min": [
@@ -917,8 +917,8 @@
 		},
 		{
 			"id": "points-yens",
-			"libelle": "Points des yens",
-			"valeur": {
+			"label": "Points des yens",
+			"value": {
 				"quotient": [
 					"yens",
 					2
@@ -927,8 +927,8 @@
 		},
 		{
 			"id": "points-marchandises",
-			"libelle": "Points des marchandises",
-			"valeur": {
+			"label": "Points des marchandises",
+			"value": {
 				"quotient": [
 					"marchandises",
 					3
@@ -937,7 +937,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-eglise",
 			"points-douane",
@@ -950,12 +950,12 @@
 		]
 	},
 	"source": {
-		"titre": "Yokohama Rulebook, livret anglais de la première édition",
+		"title": "Yokohama Rulebook, livret anglais de la première édition",
 		"url": "https://cdn.1j1ju.com/medias/00/9a/00-yokohama-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 9 et 10. Le livret français de Synapses Games, édition remaniée, n'a pas pu être lu : son barème et ses deux mini-extensions restent à vérifier."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 9 et 10. Le livret français de Synapses Games, édition remaniée, n'a pas pu être lu : son barème et ses deux mini-extensions restent à vérifier."
 	},
-	"remarques": [
+	"notes": [
 		"Les rangs se comparent entre toutes les personnes : le décompte est juste quand tout le monde a rempli ses cases.",
 		"Égalité à l'Église ou à la Douane : l'Assistant le plus à droite l'emporte. Toutes les personnes à égalité remplissent alors la case prévue. Sans elle, les points de ce rang ne sont pas comptés.",
 		"Égalité aux Technologies ou au total : la place la plus proche de la première dans l'ordre du tour l'emporte.",

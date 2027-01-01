@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, un sacrifice puis sept points",
-		"manches": 4,
-		"saisies": {
+		"name": "inventé, un sacrifice puis sept points",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"points": 3
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 7,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé, 7 points dépassés et sacrifice dans le même tour",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé, 7 points dépassés et sacrifice dans le même tour",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"points": 2
@@ -62,11 +62,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

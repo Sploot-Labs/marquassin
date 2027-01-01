@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemples du décompte final du livret, un par joueur",
-		"manches": 1,
-		"saisies": {
+		"name": "exemples du décompte final du livret, un par joueur",
+		"rounds": 1,
+		"entries": {
 			"Vert": {
 				"0": {
 					"piste": 0,
@@ -40,20 +40,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vert": 8,
 			"Jaune": 4,
 			"Bleu": 3,
 			"Rouge": 12
 		},
-		"gagnants": [
+		"winners": [
 			"Rouge"
 		]
 	},
 	{
-		"nom": "bazar perdu, forteresse et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "bazar perdu, forteresse et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -76,11 +76,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 88,
 			"B": 88
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

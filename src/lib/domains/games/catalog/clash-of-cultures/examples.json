@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois civilisations, demi-points, Merveille partagée et chef vaincu",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois civilisations, demi-points, Merveille partagée et chef vaincu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 14,
@@ -33,19 +33,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40.5,
 			"B": 38,
 			"C": 39.5
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, la Grande Pyramide passe avant les bâtiments",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, la Grande Pyramide passe avant les bâtiments",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 15,
@@ -64,18 +64,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 33
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans Pyramide, départagée aux bâtiments",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans Pyramide, départagée aux bâtiments",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 13,
@@ -93,18 +93,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 33
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée seulement par les cartes Événement",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée seulement par les cartes Événement",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 10,
@@ -124,18 +124,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : captifs aztèques et jetons celtes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : captifs aztèques et jetons celtes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 10,
@@ -155,18 +155,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 24
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 8,
@@ -184,11 +184,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 17.5,
 			"B": 17.5
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

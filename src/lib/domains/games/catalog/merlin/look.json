@@ -1,21 +1,21 @@
 {
-	"titre": "Qui succédera au roi Arthur ?",
-	"champs": {
+	"title": "Qui succédera au roi Arthur ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"pommes": {
-			"icone": "rond",
-			"teinte": "rouge"
+			"icon": "circle",
+			"tint": "red"
 		},
 		"batons": {
-			"icone": "etoile",
-			"teinte": "bleu"
+			"icon": "star",
+			"tint": "blue"
 		},
 		"accessoires": {
-			"icone": "bouclier",
-			"teinte": "violet"
+			"icon": "shield",
+			"tint": "purple"
 		}
 	}
 }

@@ -1,29 +1,29 @@
 {
-	"titre": "Qui explorera les nouveaux continents ?",
-	"champs": {
+	"title": "Qui explorera les nouveaux continents ?",
+	"fields": {
 		"couronnes": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"soldats": {
-			"icone": "epee",
-			"teinte": "rouge"
+			"icon": "sword",
+			"tint": "red"
 		},
 		"faveur-humains": {
-			"icone": "masque",
-			"teinte": "bleu"
+			"icon": "mask",
+			"tint": "blue"
 		},
 		"faveur-gobelins": {
-			"icone": "medaille",
-			"teinte": "vert"
+			"icon": "medal",
+			"tint": "green"
 		},
 		"faveur-betes": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"faveur-esprits": {
-			"icone": "goutte",
-			"teinte": "violet"
+			"icon": "drop",
+			"tint": "purple"
 		}
 	}
 }

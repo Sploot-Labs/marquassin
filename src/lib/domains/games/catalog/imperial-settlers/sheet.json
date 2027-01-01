@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "imperial-settlers",
 	"version": 1,
-	"nom": "Settlers : Naissance d'un Empire",
-	"motsCles": [
+	"name": "Settlers : Naissance d'un Empire",
+	"keywords": [
 		"imperial settlers",
 		"colons",
 		"empire",
@@ -17,90 +17,90 @@
 		"portal games",
 		"trzewiczek"
 	],
-	"symbole": "maison",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "house",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ouvriers et ressources",
-			"valeur": "marchandises",
-			"sens": "plus-haut"
+			"label": "Ouvriers et ressources",
+			"value": "marchandises",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Cartes en main",
-			"valeur": "main",
-			"sens": "plus-haut"
+			"label": "Cartes en main",
+			"value": "main",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Points gagnés pendant la partie, avant de compter vos lieux. Pensez aux tours de piste complets",
-			"type": "nombre",
+			"label": "Points sur la piste",
+			"help": "Points gagnés pendant la partie, avant de compter vos lieux. Pensez aux tours de piste complets",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "communs",
-			"libelle": "Lieux communs",
-			"unite": "un lieu commun",
-			"aide": "Lieux communs dans votre empire : 1 point chacun",
-			"type": "compteur",
+			"label": "Lieux communs",
+			"unit": "un lieu commun",
+			"help": "Lieux communs dans votre empire : 1 point chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 84
 		},
 		{
 			"id": "faction",
-			"libelle": "Lieux de faction",
-			"unite": "un lieu de faction",
-			"aide": "Lieux de faction dans votre empire : 2 points chacun",
-			"type": "compteur",
+			"label": "Lieux de faction",
+			"unit": "un lieu de faction",
+			"help": "Lieux de faction dans votre empire : 2 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "bonus",
-			"libelle": "Bonus de fin de partie",
-			"aide": "Points supplémentaires de certains lieux japonais, l'Oratoire et la Porte : suivez le texte de la carte",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Bonus de fin de partie",
+			"help": "Points supplémentaires de certains lieux japonais, l'Oratoire et la Porte : suivez le texte de la carte",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "marchandises",
-			"libelle": "Ouvriers et ressources restants",
-			"aide": "Ouvriers, bois, pierre et nourriture. Ne rapporte rien : sert seulement à départager",
+			"label": "Ouvriers et ressources restants",
+			"help": "Ouvriers, bois, pierre et nourriture. Ne rapporte rien : sert seulement à départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "main",
-			"libelle": "Cartes en main",
-			"aide": "Ne rapporte rien : départage si l'égalité persiste",
+			"label": "Cartes en main",
+			"help": "Ne rapporte rien : départage si l'égalité persiste",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-faction",
-			"libelle": "Points des lieux de faction",
-			"valeur": {
-				"produit": [
+			"label": "Points des lieux de faction",
+			"value": {
+				"product": [
 					2,
 					"faction"
 				]
@@ -108,7 +108,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"communs",
 			"points-faction",
@@ -116,12 +116,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Settlers : Naissance d'un Empire, Edge, livret français",
+		"title": "Règle Settlers : Naissance d'un Empire, Edge, livret français",
 		"url": "https://cdn.1j1ju.com/medias/31/92/00-settlers-naissance-dun-empire-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et égalités page 7, résumé page 15, solo page 14, lus sur l'image des pages. Le livret ne chiffre pas de décompte complet. Les maximums de saisie sont choisis larges. Le texte des cartes Oratoire et Porte et les extensions n'ont pas été vérifiés."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et égalités page 7, résumé page 15, solo page 14, lus sur l'image des pages. Le livret ne chiffre pas de décompte complet. Les maximums de saisie sont choisis larges. Le texte des cartes Oratoire et Porte et les extensions n'ont pas été vérifiés."
 	},
-	"remarques": [
+	"notes": [
 		"Le décompte se fait après le cinquième round, sans phase d'entretien : gardez vos marchandises pour départager une égalité.",
 		"Égalité : le plus d'ouvriers et de ressources, puis le plus de cartes en main, puis la victoire est partagée.",
 		"En solo, vous gagnez si vous avez strictement plus de lieux de faction que le joueur virtuel n'a de cartes dans sa réserve. L'application ne le vérifie pas : votre total sert ensuite à battre votre record."

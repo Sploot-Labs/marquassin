@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 17 pour A (Danilo) ; adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 17 pour A (Danilo) ; adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 22,
@@ -32,18 +32,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 86,
 			"B": 58
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : cartes négatives, toutes les capacités et paliers des restes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cartes négatives, toutes les capacités et paliers des restes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -87,19 +87,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 87,
 			"B": 56,
 			"C": 83
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -131,11 +131,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 73,
 			"B": 73
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

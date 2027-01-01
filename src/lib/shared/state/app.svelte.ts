@@ -7,18 +7,10 @@ import { localSetting } from '../storage/local.ts';
 import { restoreDrafts } from '../storage/rescue.ts';
 import type { Store } from '../storage/store.ts';
 
-export type Theme = 'auto' | 'clair' | 'sombre';
+export type Theme = 'auto' | 'light' | 'dark';
 
-/** Properties of `app` kept in the database, with the key already used on phones. */
-const SAVED_KEYS = {
-	keepAwake: 'ecranAllume',
-	colorBlind: 'daltonien',
-	favorites: 'favoris',
-	account: 'compte',
-	groups: 'groupes',
-	links: 'liens',
-	defaultShare: 'partage'
-} as const;
+/** Properties of `app` kept in the database, under the same names. */
+type Setting = 'keepAwake' | 'colorBlind' | 'favorites' | 'account' | 'groups' | 'links' | 'defaultShare';
 
 class App {
 	theme = $state<Theme>('auto');
@@ -31,25 +23,28 @@ class App {
 	groups = $state.raw<Group[]>([]);
 	links = $state.raw<Links | null>(null);
 	/** Share offered by default for new matches. */
-	defaultShare = $state.raw<Share>({ type: 'appareil' });
+	defaultShare = $state.raw<Share>({ type: 'device' });
 	offline = $state(false);
 	updated = $state(false);
 	failure = $state<string | null>(null);
+
+	/** Runs before the database is opened for the first time. */
+	beforeOpening: () => Promise<void> = async () => {};
 
 	#store: Promise<Store> | null = null;
 
 	/** Opens the database when first needed and loads the settings. */
 	store(): Promise<Store> {
-		this.#store ??= openStore().then(
+		this.#store ??= this.beforeOpening().then(() => openStore()).then(
 			async (d) => {
 				await restoreDrafts(d);
-				this.keepAwake = (await d.getSetting<boolean>(SAVED_KEYS.keepAwake)) ?? true;
-				this.colorBlind = (await d.getSetting<boolean>(SAVED_KEYS.colorBlind)) ?? false;
-				this.favorites = (await d.getSetting<string[]>(SAVED_KEYS.favorites)) ?? [];
-				this.account = (await d.getSetting<Account>(SAVED_KEYS.account)) ?? null;
-				this.groups = (await d.getSetting<Group[]>(SAVED_KEYS.groups)) ?? [];
-				this.links = (await d.getSetting<Links>(SAVED_KEYS.links)) ?? null;
-				this.defaultShare = (await d.getSetting<Share>(SAVED_KEYS.defaultShare)) ?? { type: 'appareil' };
+				this.keepAwake = (await d.getSetting<boolean>('keepAwake')) ?? true;
+				this.colorBlind = (await d.getSetting<boolean>('colorBlind')) ?? false;
+				this.favorites = (await d.getSetting<string[]>('favorites')) ?? [];
+				this.account = (await d.getSetting<Account>('account')) ?? null;
+				this.groups = (await d.getSetting<Group[]>('groups')) ?? [];
+				this.links = (await d.getSetting<Links>('links')) ?? null;
+				this.defaultShare = (await d.getSetting<Share>('defaultShare')) ?? { type: 'device' };
 				return d;
 			},
 			(e) => {
@@ -61,9 +56,9 @@ class App {
 		return this.#store;
 	}
 
-	async setSetting(name: keyof typeof SAVED_KEYS, value: unknown): Promise<void> {
+	async setSetting(name: Setting, value: unknown): Promise<void> {
 		Object.assign(this, { [name]: value });
-		await (await this.store()).setSetting(SAVED_KEYS[name], $state.snapshot(value));
+		await (await this.store()).setSetting(name, $state.snapshot(value));
 	}
 
 	chooseTheme(theme: Theme) {

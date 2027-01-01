@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16 : la cité à 61 points (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16 : la cité à 61 points (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 5,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 61,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : sept Brasiers, Expert 18 et réserve impaire",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : sept Brasiers, Expert 18 et réserve impaire",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -70,18 +70,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 107,
 			"B": 65
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au nombre de Brasiers",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au nombre de Brasiers",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -109,18 +109,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -148,11 +148,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "wingspan",
 	"version": 1,
-	"nom": "Wingspan",
-	"motsCles": [
+	"name": "Wingspan",
+	"keywords": [
 		"oiseaux",
 		"matagot",
 		"stonemaier",
@@ -12,99 +12,99 @@
 		"oeufs",
 		"volière"
 	],
-	"symbole": "plume",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "feather",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Nourriture inutilisée",
-			"valeur": {
-				"siVide": [
+			"label": "Nourriture inutilisée",
+			"value": {
+				"ifEmpty": [
 					"inutilisee",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "oiseaux",
-			"libelle": "Cartes Oiseau",
-			"aide": "Points imprimés sur vos oiseaux posés",
+			"label": "Cartes Oiseau",
+			"help": "Points imprimés sur vos oiseaux posés",
 			"section": "Points sur les cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "bonus",
-			"libelle": "Cartes Bonus",
-			"aide": "Points de chaque carte Bonus gardée",
+			"label": "Cartes Bonus",
+			"help": "Points de chaque carte Bonus gardée",
 			"section": "Points sur les cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs de manche",
-			"aide": "Total de vos quatre manches sur le plateau d'objectifs",
+			"label": "Objectifs de manche",
+			"help": "Total de vos quatre manches sur le plateau d'objectifs",
 			"section": "Points sur les cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "oeufs",
-			"libelle": "Œufs",
-			"unite": "un œuf",
-			"aide": "Œufs posés sur vos cartes Oiseau",
+			"label": "Œufs",
+			"unit": "un œuf",
+			"help": "Œufs posés sur vos cartes Oiseau",
 			"section": "1 point pour chaque",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "nourriture",
-			"libelle": "Nourriture stockée",
-			"unite": "un jeton stocké",
-			"aide": "Jetons posés sur vos cartes Oiseau, pas ceux de votre réserve",
+			"label": "Nourriture stockée",
+			"unit": "un jeton stocké",
+			"help": "Jetons posés sur vos cartes Oiseau, pas ceux de votre réserve",
 			"section": "1 point pour chaque",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "glissees",
-			"libelle": "Cartes glissées",
-			"unite": "une carte glissée",
-			"aide": "Cartes placées sous vos cartes Oiseau",
+			"label": "Cartes glissées",
+			"unit": "une carte glissée",
+			"help": "Cartes placées sous vos cartes Oiseau",
 			"section": "1 point pour chaque",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "inutilisee",
-			"libelle": "Nourriture inutilisée",
-			"unite": "un jeton restant",
-			"aide": "Jetons de votre réserve : aucun point, ils départagent",
+			"label": "Nourriture inutilisée",
+			"unit": "un jeton restant",
+			"help": "Jetons de votre réserve : aucun point, ils départagent",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"oiseaux",
 			"bonus",
 			"objectifs",
@@ -114,12 +114,12 @@
 		]
 	},
 	"source": {
-		"titre": "Wingspan, livret de règles français, Matagot (2018)",
+		"title": "Wingspan, livret de règles français, Matagot (2018)",
 		"url": "https://cdn.1j1ju.com/medias/70/bd/a0-wingspan-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu. Jeu de base seulement : le nectar et les autres ajouts des extensions ne sont pas comptés. Le livret ne donne pas d'exemple de décompte complet."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu. Jeu de base seulement : le nectar et les autres ajouts des extensions ne sont pas comptés. Le livret ne donne pas d'exemple de décompte complet."
 	},
-	"remarques": [
+	"notes": [
 		"Objectifs, côté vert du plateau : à égalité, additionnez les points de la place partagée et des suivantes, puis divisez entre les ex aequo en arrondissant vers le bas.",
 		"Objectifs, côté bleu : 1 point par succès, 5 au plus par manche.",
 		"Égalité : la nourriture inutilisée départage, puis la victoire est partagée."

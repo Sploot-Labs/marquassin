@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "partie inventée, 18 points dépassés dans la dernière manche",
-		"manches": 1,
-		"saisies": {
+		"name": "partie inventée, 18 points dépassés dans la dernière manche",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"notoriete": 18
@@ -20,19 +20,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 20,
 			"C": 13
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité inventée, départagée aux ressources restantes",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité inventée, départagée aux ressources restantes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"notoriete": 19,
@@ -46,18 +46,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 19,
 			"B": 19
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité inventée jusqu'aux ressources, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité inventée jusqu'aux ressources, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"notoriete": 18,
@@ -71,11 +71,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 18
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

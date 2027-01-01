@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"caravanes": 2,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 83,
 			"B": 79
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : une couleur à égalité et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : une couleur à égalité et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"caravanes": 2,
@@ -57,19 +57,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75,
 			"B": 75
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois joueurs, dont un sans zone fermée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois joueurs, dont un sans zone fermée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"caravanes": 3,
@@ -101,12 +101,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 56,
 			"B": 64,
 			"C": 65
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	}

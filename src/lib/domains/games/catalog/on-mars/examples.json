@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 21 : les cinq catégories chiffrées de Vert, additionnées par nos soins ; reste à 0 et adversaire B inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 21 : les cinq catégories chiffrées de Vert, additionnées par nos soins ; reste à 0 et adversaire B inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -34,18 +34,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : partie à trois, contrats remplis et manqués",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois, contrats remplis et manqués",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 34,
@@ -92,19 +92,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 146,
 			"B": 82,
 			"C": 51
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux Cristaux",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux Cristaux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -138,18 +138,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité de Cristaux, puis départage aux Bâtiments Avancés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de Cristaux, puis départage aux Bâtiments Avancés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -183,18 +183,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : mêmes Cristaux et mêmes Bâtiments Avancés, départage aux cubes Progrès",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : mêmes Cristaux et mêmes Bâtiments Avancés, départage aux cubes Progrès",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -228,11 +228,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 33
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,8 +1,8 @@
 [
   {
-    "nom": "partie inventée à vingt : seize villageois gagnent contre quatre Loups-Garous",
-    "manches": 1,
-    "saisies": {
+    "name": "partie inventée à vingt : seize villageois gagnent contre quatre Loups-Garous",
+    "rounds": 1,
+    "entries": {
       "J1": {
         "0": {
           "victoire": true
@@ -88,7 +88,7 @@
       "J19": {},
       "J20": {}
     },
-    "totaux": {
+    "totals": {
       "J1": 1,
       "J2": 1,
       "J3": 1,
@@ -110,7 +110,7 @@
       "J19": 0,
       "J20": 0
     },
-    "gagnants": [
+    "winners": [
       "J1",
       "J2",
       "J3",
@@ -130,9 +130,9 @@
     ]
   },
   {
-    "nom": "cas du livret : personne ne survit à la première partie, aucun camp ne gagne ; l'Ange gagne seul la seconde",
-    "manches": 2,
-    "saisies": {
+    "name": "cas du livret : personne ne survit à la première partie, aucun camp ne gagne ; l'Ange gagne seul la seconde",
+    "rounds": 2,
+    "entries": {
       "Ange": {
         "1": {
           "victoire": true
@@ -146,7 +146,7 @@
       "G": {},
       "H": {}
     },
-    "totaux": {
+    "totals": {
       "Ange": 1,
       "B": 0,
       "C": 0,
@@ -156,7 +156,7 @@
       "G": 0,
       "H": 0
     },
-    "gagnants": [
+    "winners": [
       "Ange"
     ]
   }

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 7 : 1 vin et 4 pièces valent 2 points (le reste à 0, adversaire inventé)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 7 : 1 vin et 4 pièces valent 2 points (le reste à 0, adversaire inventé)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 4,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2,
 			"B": 1
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : version France, décompte complet",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : version France, décompte complet",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 23,
@@ -69,18 +69,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 242,
 			"B": 215
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : version Irlande, échange du whiskey, agglomérations négatives et égalité partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : version Irlande, échange du whiskey, agglomérations négatives et égalité partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 3,
@@ -121,12 +121,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 18,
 			"C": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

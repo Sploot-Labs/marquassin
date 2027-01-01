@@ -1,49 +1,49 @@
 {
-	"titre": "Quelle classe prend le pouvoir ?",
-	"champs": {
+	"title": "Quelle classe prend le pouvoir ?",
+	"fields": {
 		"classe": {
-			"icone": "equipe",
-			"teinte": "gris"
+			"icon": "team",
+			"tint": "gray"
 		},
 		"piste": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"politiques": {
-			"icone": "colonne",
-			"teinte": "violet"
+			"icon": "column",
+			"tint": "purple"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"emprunts": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"nourriture": {
-			"icone": "ble",
-			"teinte": "vert"
+			"icon": "wheat",
+			"tint": "green"
 		},
 		"luxe": {
-			"icone": "perle",
-			"teinte": "bleu"
+			"icon": "pearl",
+			"tint": "blue"
 		},
 		"sante": {
-			"icone": "coeur",
-			"teinte": "rouge"
+			"icon": "heart",
+			"tint": "red"
 		},
 		"education": {
-			"icone": "livreouvert",
-			"teinte": "orange"
+			"icon": "open-book",
+			"tint": "orange"
 		},
 		"influence": {
-			"icone": "bulle",
-			"teinte": "violet"
+			"icon": "bubble",
+			"tint": "purple"
 		},
 		"cubes": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		}
 	}
 }

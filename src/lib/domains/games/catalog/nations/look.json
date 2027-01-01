@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle nation marquera l'Histoire ?",
-	"champs": {
+	"title": "Quelle nation marquera l'Histoire ?",
+	"fields": {
 		"pv": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"colonies": {
-			"icone": "ile",
-			"teinte": "vert"
+			"icon": "island",
+			"tint": "green"
 		},
 		"merveilles": {
-			"icone": "pyramide",
-			"teinte": "brun"
+			"icon": "pyramid",
+			"tint": "brown"
 		},
 		"batiments": {
-			"icone": "immeuble",
-			"teinte": "bleu"
+			"icon": "building",
+			"tint": "blue"
 		},
 		"ressources": {
-			"icone": "epi",
-			"teinte": "orange"
+			"icon": "grain",
+			"tint": "orange"
 		},
 		"ordre": {
-			"icone": "drapeau",
-			"teinte": "gris"
+			"icon": "flag",
+			"tint": "gray"
 		}
 	}
 }

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, trois manches, une par issue possible",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé, trois manches, une par issue possible",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"cache": true
@@ -20,20 +20,20 @@
 			},
 			"D": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 3,
 			"C": 0,
 			"D": 1
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé, égalité que le livret tranche par un vote",
-		"manches": 2,
-		"saisies": {
+		"name": "inventé, égalité que le livret tranche par un vote",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"cache": true
@@ -47,13 +47,13 @@
 			"C": {},
 			"D": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 3,
 			"C": 0,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

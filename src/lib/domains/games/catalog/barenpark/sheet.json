@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "barenpark",
 	"version": 1,
-	"nom": "Bärenpark",
-	"motsCles": [
+	"name": "Bärenpark",
+	"keywords": [
 		"barenpark",
 		"baerenpark",
 		"ours",
@@ -16,98 +16,98 @@
 		"lookout",
 		"polyominos"
 	],
-	"symbole": "patte",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "paw",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Valeur des tuiles restées en réserve",
-			"valeur": "reserve",
-			"sens": "plus-haut"
+			"label": "Valeur des tuiles restées en réserve",
+			"value": "reserve",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "statues",
-			"libelle": "Statues d'ours",
-			"aide": "Additionnez les valeurs des statues posées dans votre parc",
+			"label": "Statues d'ours",
+			"help": "Additionnez les valeurs des statues posées dans votre parc",
 			"section": "Votre parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 58
 		},
 		{
 			"id": "gobi",
-			"libelle": "Ours de Gobi",
-			"aide": "Tuiles jaunes : additionnez animaleries et enclos",
+			"label": "Ours de Gobi",
+			"help": "Tuiles jaunes : additionnez animaleries et enclos",
 			"section": "Votre parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 52
 		},
 		{
 			"id": "koalas",
-			"libelle": "Koalas",
-			"aide": "Tuiles vert foncé avec une valeur : additionnez animaleries et enclos",
+			"label": "Koalas",
+			"help": "Tuiles vert foncé avec une valeur : additionnez animaleries et enclos",
 			"section": "Votre parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 52
 		},
 		{
 			"id": "polaires",
-			"libelle": "Ours polaires",
-			"aide": "Tuiles bleu glacier : additionnez animaleries et enclos",
+			"label": "Ours polaires",
+			"help": "Tuiles bleu glacier : additionnez animaleries et enclos",
 			"section": "Votre parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 52
 		},
 		{
 			"id": "pandas",
-			"libelle": "Pandas",
-			"aide": "Tuiles à pandas : additionnez animaleries et enclos",
+			"label": "Pandas",
+			"help": "Tuiles à pandas : additionnez animaleries et enclos",
 			"section": "Votre parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 52
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs",
-			"aide": "Additionnez les valeurs de vos tuiles Objectif. Laissez vide sans cette variante",
+			"label": "Objectifs",
+			"help": "Additionnez les valeurs de vos tuiles Objectif. Laissez vide sans cette variante",
 			"section": "Variante pour experts",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 29
 		},
 		{
 			"id": "reserve",
-			"libelle": "Tuiles non posées",
-			"aide": "Total des valeurs des tuiles restées dans votre réserve. Ne compte pas dans le score",
+			"label": "Tuiles non posées",
+			"help": "Total des valeurs des tuiles restées dans votre réserve. Ne compte pas dans le score",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"statues",
 			"gobi",
 			"koalas",
 			"polaires",
 			"pandas",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"objectifs",
 					0
 				]
@@ -115,12 +115,12 @@
 		]
 	},
 	"source": {
-		"titre": "Bärenpark, règle anglaise, Lookout Games et Mayfair Games, « Game End » et « Expert Variant: Achievements », pages 5 et 6",
+		"title": "Bärenpark, règle anglaise, Lookout Games et Mayfair Games, « Game End » et « Expert Variant: Achievements », pages 5 et 6",
 		"url": "https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/Barenpark.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret français de Funforge introuvable en ligne. Copie de la règle anglaise hébergée par une université, décompte comparé à la règle allemande. Les maximums sont déduits du matériel, sauf celui des tuiles non posées, choisi large."
+		"checkedOn": "2026-12-27",
+		"note": "Livret français de Funforge introuvable en ligne. Copie de la règle anglaise hébergée par une université, décompte comparé à la règle allemande. Les maximums sont déduits du matériel, sauf celui des tuiles non posées, choisi large."
 	},
-	"remarques": [
+	"notes": [
 		"Quand une personne a terminé ses 4 sections de parc, chacune des autres joue encore un tour, puis on compte.",
 		"Seules les tuiles posées dans le parc rapportent des points. Les espaces verts n'en rapportent pas.",
 		"Avec les objectifs, on ne prend qu'une tuile de chaque type, donc 3 au plus.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : nobles et roubles de Daniel (A) ; piste et main à 0 faute d'indication, adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : nobles et roubles de Daniel (A) ; piste et main à 0 faute d'indication, adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 23,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : plafond des nobles à 55 points et cartes en main",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : plafond des nobles à 55 points et cartes en main",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 48,
@@ -57,19 +57,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 101,
 			"B": 115,
 			"C": 62
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux roubles après l'échange, pas au total des roubles",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux roubles après l'échange, pas au total des roubles",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 59,
@@ -87,18 +87,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 76,
 			"B": 76
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -116,11 +116,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 44
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,61 +1,61 @@
 {
-	"titre": "Quelle nation peuplera la galaxie ?",
-	"champs": {
+	"title": "Quelle nation peuplera la galaxie ?",
+	"fields": {
 		"proche": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"intermediaire": {
-			"icone": "etoile",
-			"teinte": "orange"
+			"icon": "star",
+			"tint": "orange"
 		},
 		"lointaine": {
-			"icone": "spirale",
-			"teinte": "violet"
+			"icon": "spiral",
+			"tint": "purple"
 		},
 		"cinq-types": {
-			"icone": "planete",
-			"teinte": "vert"
+			"icon": "planet",
+			"tint": "green"
 		},
 		"meme-type": {
-			"icone": "rond",
-			"teinte": "rouge"
+			"icon": "circle",
+			"tint": "red"
 		},
 		"terraformees": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"objectif": {
-			"icone": "carte",
-			"teinte": "rouge"
+			"icon": "card",
+			"tint": "red"
 		},
 		"piste-coloniale": {
-			"icone": "drapeau",
-			"teinte": "violet"
+			"icon": "flag",
+			"tint": "purple"
 		},
 		"piste-technologique": {
-			"icone": "eclair",
-			"teinte": "turquoise"
+			"icon": "bolt",
+			"tint": "turquoise"
 		},
 		"medailles": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"technologies": {
-			"icone": "adn",
-			"teinte": "bleu"
+			"icon": "dna",
+			"tint": "blue"
 		},
 		"mines": {
-			"icone": "pepite",
-			"teinte": "gris"
+			"icon": "nugget",
+			"tint": "gray"
 		},
 		"antimatiere": {
-			"icone": "cube",
-			"teinte": "noir"
+			"icon": "cube",
+			"tint": "black"
 		},
 		"numero": {
-			"icone": "as",
-			"teinte": "brun"
+			"icon": "ace",
+			"tint": "brown"
 		}
 	}
 }

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret p. 16 : exemples de l'entrepôt (A) et des bouteilles (B), réunis ici, autres cases à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "livret p. 16 : exemples de l'entrepôt (A) et des bouteilles (B), réunis ici, autres cases à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 14,
 			"B": 9
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 61,
@@ -82,19 +82,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 101,
 			"B": 94,
 			"C": 105
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à l'argent restant après l'échange",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à l'argent restant après l'échange",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -122,18 +122,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 52,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -161,11 +161,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 41,
 			"B": 41
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

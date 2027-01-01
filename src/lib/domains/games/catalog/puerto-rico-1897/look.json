@@ -1,41 +1,41 @@
 {
-	"titre": "Qui fera prospérer son île ?",
-	"champs": {
+	"title": "Qui fera prospérer son île ?",
+	"fields": {
 		"jetons": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"batiments": {
-			"icone": "immeuble",
-			"teinte": "brun"
+			"icon": "building",
+			"tint": "brown"
 		},
 		"petites-productions": {
-			"icone": "usine",
-			"teinte": "vert"
+			"icon": "factory",
+			"tint": "green"
 		},
 		"grandes-productions": {
-			"icone": "usine",
-			"teinte": "rouge"
+			"icon": "factory",
+			"tint": "red"
 		},
 		"terrains": {
-			"icone": "ble",
-			"teinte": "vert"
+			"icon": "wheat",
+			"tint": "green"
 		},
 		"ouvriers": {
-			"icone": "bouclier",
-			"teinte": "gris"
+			"icon": "shield",
+			"tint": "gray"
 		},
 		"douane": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"commerces": {
-			"icone": "colonne",
-			"teinte": "violet"
+			"icon": "column",
+			"tint": "purple"
 		},
 		"reserve": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

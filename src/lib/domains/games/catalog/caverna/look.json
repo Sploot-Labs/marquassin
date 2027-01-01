@@ -1,65 +1,65 @@
 {
-	"titre": "Quel clan a le plus prospéré ?",
-	"champs": {
+	"title": "Quel clan a le plus prospéré ?",
+	"fields": {
 		"chiens": {
-			"icone": "chien",
-			"teinte": "brun"
+			"icon": "dog",
+			"tint": "brown"
 		},
 		"moutons": {
-			"icone": "mouton",
-			"teinte": "blanc"
+			"icon": "sheep",
+			"tint": "white"
 		},
 		"anes": {
-			"icone": "patte",
-			"teinte": "gris"
+			"icon": "paw",
+			"tint": "gray"
 		},
 		"sangliers": {
-			"icone": "sanglier",
-			"teinte": "noir"
+			"icon": "boar",
+			"tint": "black"
 		},
 		"boeufs": {
-			"icone": "boeuf",
-			"teinte": "brun"
+			"icon": "ox",
+			"tint": "brown"
 		},
 		"cereales": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"legumes": {
-			"icone": "legume",
-			"teinte": "orange"
+			"icon": "vegetable",
+			"tint": "orange"
 		},
 		"rubis": {
-			"icone": "losange",
-			"teinte": "rouge"
+			"icon": "diamond",
+			"tint": "red"
 		},
 		"nains": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		},
 		"cases-inutilisees": {
-			"icone": "grille",
-			"teinte": "gris"
+			"icon": "grid",
+			"tint": "gray"
 		},
 		"tuiles": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"bonus": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"mendicite": {
-			"icone": "main",
-			"teinte": "rouge"
+			"icon": "hand",
+			"tint": "red"
 		},
 		"scriptorium": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		}
 	}
 }

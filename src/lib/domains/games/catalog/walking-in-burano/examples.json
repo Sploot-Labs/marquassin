@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16 : Maisherly, 64 points ; l'adversaire est inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16 : Maisherly, 64 points ; l'adversaire est inventé",
+		"rounds": 1,
+		"entries": {
 			"Maisherly": {
 				"0": {
 					"maison-1": 11,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Maisherly": 64,
 			"Adversaire inventé": 49
 		},
-		"gagnants": [
+		"winners": [
 			"Maisherly"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes, deux à égalité au plus grand nombre de fenêtres fermées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, deux à égalité au plus grand nombre de fenêtres fermées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"maison-1": 10,
@@ -97,20 +97,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 55,
 			"C": 49,
 			"D": 55
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 55 points et 3 pièces, départagée aux chats",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 55 points et 3 pièces, départagée aux chats",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"maison-1": 10,
@@ -140,18 +140,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 55,
 			"B": 55
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo, les fenêtres fermées comptent toujours",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, les fenêtres fermées comptent toujours",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"maison-1": 15,
@@ -165,10 +165,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "love-letter",
   "version": 1,
-  "nom": "Love Letter",
-  "symbole": "enveloppe",
-  "ambiance": "salon",
-  "motsCles": [
+  "name": "Love Letter",
+  "symbol": "envelope",
+  "theme": "parlour",
+  "keywords": [
     "cartes",
     "princesse",
     "lettre",
@@ -13,39 +13,39 @@
     "z-man",
     "asmodee"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 6
   },
-  "mode": "individuel",
-  "manches": null,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "winner": "highest",
+  "fields": [
     {
       "id": "gagnee",
-      "type": "case",
-      "libelle": "Manche gagnée",
+      "type": "check",
+      "label": "Manche gagnée",
       "points": 1,
-      "aide": "Dernière personne en jeu ou plus haute carte, toutes les personnes à égalité gagnent un pion"
+      "help": "Dernière personne en jeu ou plus haute carte, toutes les personnes à égalité gagnent un pion"
     },
     {
       "id": "espionne",
-      "type": "case",
-      "libelle": "Bonus de l'Espionne",
+      "type": "check",
+      "label": "Bonus de l'Espionne",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Seule personne encore en jeu à avoir joué ou défaussé une Espionne"
+      "optional": true,
+      "help": "Seule personne encore en jeu à avoir joué ou défaussé une Espionne"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "objectif",
-      "libelle": "Pions Faveur pour gagner",
-      "valeur": {
+      "label": "Pions Faveur pour gagner",
+      "value": {
         "table": {
-          "valeur": {
-            "nombreJoueurs": true
+          "value": {
+            "playerCount": true
           },
           "points": [
             0,
@@ -61,7 +61,7 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "gagnee",
       "espionne"
     ]
@@ -73,8 +73,8 @@
         "difference": [
           {
             "table": {
-              "valeur": {
-                "nombreJoueurs": true
+              "value": {
+                "playerCount": true
               },
               "points": [
                 0,
@@ -95,12 +95,12 @@
     ]
   },
   "source": {
-    "titre": "Livret de règles Love Letter, édition 2019, Z-Man Games",
+    "title": "Livret de règles Love Letter, édition 2019, Z-Man Games",
     "url": "https://cdn.1j1ju.com/medias/c0/d4/2b-love-letter-2019-rulebook.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Copie du livret anglais hébergée par 1jour-1jeu."
+    "checkedOn": "2026-12-25",
+    "note": "Copie du livret anglais hébergée par 1jour-1jeu."
   },
-  "remarques": [
+  "notes": [
     "La partie s'arrête dès que quelqu'un a assez de pions Faveur : 6 à 2, 5 à 3, 4 à 4, 3 à 5 ou 6.",
     "Le total est plafonné à cet objectif : si plusieurs personnes l'atteignent ensemble, elles gagnent toutes."
   ]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple de la notice : 18 atteint, chute près du 36",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple de la notice : 18 atteint, chute près du 36",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"numero": 18
@@ -14,15 +14,15 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 0
 		}
 	},
 	{
-		"nom": "cumul au-delà de 100 points",
-		"manches": 3,
-		"saisies": {
+		"name": "cumul au-delà de 100 points",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"numero": 18
@@ -46,11 +46,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 105,
 			"B": 64
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

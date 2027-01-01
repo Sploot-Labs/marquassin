@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "pillards-de-la-mer-du-nord",
 	"version": 1,
-	"nom": "Pillards de la Mer du Nord",
-	"motsCles": [
+	"name": "Pillards de la Mer du Nord",
+	"keywords": [
 		"raiders of the north sea",
 		"vikings",
 		"garphill",
@@ -11,104 +11,104 @@
 		"raid",
 		"valkyrie"
 	],
-	"symbole": "epee",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "sword",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Piste de Valkyrie",
-			"valeur": "valkyries",
-			"sens": "plus-haut"
+			"label": "Piste de Valkyrie",
+			"value": "valkyries",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Piste d'armement",
-			"valeur": "armement",
-			"sens": "plus-haut"
+			"label": "Piste d'armement",
+			"value": "armement",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de victoire",
-			"aide": "Points marqués pendant la partie, avant le décompte final. Ajoutez 50 si votre plateau est retourné",
-			"type": "nombre",
+			"label": "Piste de victoire",
+			"help": "Points marqués pendant la partie, avant le décompte final. Ajoutez 50 si votre plateau est retourné",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "valkyries",
-			"libelle": "Piste de Valkyrie",
-			"aide": "Points imprimés à droite de votre marqueur, pas le numéro de la case",
-			"type": "nombre",
+			"label": "Piste de Valkyrie",
+			"help": "Points imprimés à droite de votre marqueur, pas le numéro de la case",
+			"type": "number",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "armement",
-			"libelle": "Piste d'armement",
-			"aide": "Points imprimés à droite de la piste, pour le dernier palier atteint",
-			"type": "nombre",
+			"label": "Piste d'armement",
+			"help": "Points imprimés à droite de la piste, pour le dernier palier atteint",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "offrandes",
-			"libelle": "Tuiles d'offrandes",
-			"aide": "Total des valeurs de vos tuiles",
-			"type": "nombre",
+			"label": "Tuiles d'offrandes",
+			"help": "Total des valeurs de vos tuiles",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "equipage",
-			"libelle": "Champions et seigneurs de guerre",
-			"aide": "Points indiqués sur ces cartes, si elles sont recrutées devant vous",
-			"type": "nombre",
+			"label": "Champions et seigneurs de guerre",
+			"help": "Points indiqués sur ces cartes, si elles sont recrutées devant vous",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"unite": "un or",
-			"aide": "1 point chacun",
+			"label": "Or",
+			"unit": "un or",
+			"help": "1 point chacun",
 			"section": "Butin restant",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "fer",
-			"libelle": "Fer",
-			"unite": "un fer",
-			"aide": "1 point chacun",
+			"label": "Fer",
+			"unit": "un fer",
+			"help": "1 point chacun",
 			"section": "Butin restant",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "betail",
-			"libelle": "Bétail",
-			"unite": "un bétail",
-			"aide": "1 point pour 2, un bétail seul ne rapporte rien",
+			"label": "Bétail",
+			"unit": "un bétail",
+			"help": "1 point pour 2, un bétail seul ne rapporte rien",
 			"section": "Butin restant",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 26
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-betail",
-			"libelle": "Points du bétail",
-			"valeur": {
+			"label": "Points du bétail",
+			"value": {
 				"quotient": [
 					"betail",
 					2
@@ -117,7 +117,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"valkyries",
 			"armement",
@@ -129,12 +129,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Pillards de la Mer du Nord, Pixie Games (Garphill Games, 2015)",
+		"title": "Règle Pillards de la Mer du Nord, Pixie Games (Garphill Games, 2015)",
 		"url": "https://cdn.1j1ju.com/medias/25/d4/83-pillards-de-la-mer-du-nord-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Les points des pistes de Valkyrie et d'armement sont illisibles sur l'image du plateau : ils se recopient depuis le plateau. L'édition française de 2024 n'a pas été vérifiée."
+		"checkedOn": "2026-12-27",
+		"note": "Les points des pistes de Valkyrie et d'armement sont illisibles sur l'image du plateau : ils se recopient depuis le plateau. L'édition française de 2024 n'a pas été vérifiée."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la piste de Valkyrie départage, puis la piste d'armement.",
 		"Si deux marqueurs donnent les mêmes points sans être sur la même case, regardez lequel est le plus haut : la feuille ne connaît que les points.",
 		"Les extensions ne sont pas prises en compte."

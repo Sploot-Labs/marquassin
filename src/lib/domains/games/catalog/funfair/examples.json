@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "attractions de A et Animatrice Pirate tirées du livret page 11 (25, 16, 5 et 6 points), le reste et B inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "attractions de A et Animatrice Pirate tirées du livret page 11 (25, 16, 5 et 6 points), le reste et B inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"attraction-1": 6,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 87,
 			"B": 86
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux étoiles",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux étoiles",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"attraction-1": 7,
@@ -65,18 +65,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : récompense partagée, égalité départagée aux pièces, score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : récompense partagée, égalité départagée aux pièces, score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"attraction-1": 4,
@@ -115,19 +115,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 79,
 			"B": 79,
 			"C": -15
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : toutes les tailles restantes du tableau",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : toutes les tailles restantes du tableau",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"attraction-1": 17,
@@ -155,11 +155,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 350,
 			"B": 510
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

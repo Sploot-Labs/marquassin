@@ -1,5 +1,6 @@
 import { asset } from '$app/paths';
 
+/** As written in the pack, which is made outside this repository. */
 interface Artwork {
 	/** Width and height of the logo, `null` without a logo. */
 	logo: [number, number] | null;
@@ -9,7 +10,7 @@ interface Artwork {
 	credit?: { texte: string; url: string };
 }
 /*
- * The artwork pack is optional and is not in the app: the server serves it from the VISUELS
+ * The artwork pack is optional and is not in the app: the server serves it from the VISUALS
  * folder. Its script, read before the page, sets this list, and preparer.js gets the
  * backgrounds from it. Without a pack, it is empty and each game keeps its emblem.
  */
@@ -24,10 +25,10 @@ export function artworkOf(game: string) {
 	if (!v) return null;
 	const image = (kind: string) => `${folder()}${game}-${kind}.webp`;
 	return {
-		vignette: image('vignette'),
-		couverture: image('couverture'),
-		credit: v.credit,
-		logo: v.logo ? { src: image('logo'), largeur: v.logo[0], hauteur: v.logo[1], clair: v.clair } : null
+		thumbnail: image('vignette'),
+		cover: image('couverture'),
+		credit: v.credit && { text: v.credit.texte, url: v.credit.url },
+		logo: v.logo ? { src: image('logo'), width: v.logo[0], height: v.logo[1], light: v.clair } : null
 	};
 }
 

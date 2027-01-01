@@ -1,53 +1,53 @@
 {
-	"titre": "Quelle tribu a le mieux grandi ?",
-	"champs": {
+	"title": "Quelle tribu a le mieux grandi ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeaufin",
-			"teinte": "bleu"
+			"icon": "finish-flag",
+			"tint": "blue"
 		},
 		"serie1": {
-			"icone": "pot",
-			"teinte": "vert"
+			"icon": "pot",
+			"tint": "green"
 		},
 		"serie2": {
-			"icone": "pot",
-			"teinte": "turquoise"
+			"icon": "pot",
+			"tint": "turquoise"
 		},
 		"paysans": {
-			"icone": "pion",
-			"teinte": "jaune"
+			"icon": "pawn",
+			"tint": "yellow"
 		},
 		"agriculture": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"fabricants": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		},
 		"outils": {
-			"icone": "pelle",
-			"teinte": "gris"
+			"icon": "shovel",
+			"tint": "gray"
 		},
 		"constructeurs": {
-			"icone": "pion",
-			"teinte": "brun"
+			"icon": "pawn",
+			"tint": "brown"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"chamanes": {
-			"icone": "pion",
-			"teinte": "violet"
+			"icon": "pawn",
+			"tint": "purple"
 		},
 		"figurines": {
-			"icone": "joueurs",
-			"teinte": "violet"
+			"icon": "players",
+			"tint": "purple"
 		},
 		"ressources": {
-			"icone": "pepite",
-			"teinte": "orange"
+			"icon": "nugget",
+			"tint": "orange"
 		}
 	}
 }

@@ -1,29 +1,29 @@
 {
-	"titre": "Quel marchand brille à la foire ?",
-	"champs": {
+	"title": "Quel marchand brille à la foire ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"maisons": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		},
 		"piliers": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"batiments": {
-			"icone": "immeuble",
-			"teinte": "brun"
+			"icon": "building",
+			"tint": "brown"
 		},
 		"ressources": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"ordre": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		}
 	}
 }

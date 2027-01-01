@@ -1,25 +1,25 @@
 {
-	"titre": "Quel Seigneur tient la cité ?",
-	"champs": {
+	"title": "Quel Seigneur tient la cité ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"aventuriers": {
-			"icone": "cube",
-			"teinte": "orange"
+			"icon": "cube",
+			"tint": "orange"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"quetes": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		}
 	}
 }

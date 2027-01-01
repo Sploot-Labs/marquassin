@@ -1,41 +1,41 @@
 {
-	"titre": "Quelle tribu peuplera l'archipel ?",
-	"champs": {
+	"title": "Quelle tribu peuplera l'archipel ?",
+	"fields": {
 		"iles": {
-			"icone": "ile",
-			"teinte": "vert"
+			"icon": "island",
+			"tint": "green"
 		},
 		"liaisons": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"majorites": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"coco": {
-			"icone": "ballon",
-			"teinte": "blanc"
+			"icon": "ball",
+			"tint": "white"
 		},
 		"bambou": {
-			"icone": "plante",
-			"teinte": "jaune"
+			"icon": "plant",
+			"tint": "yellow"
 		},
 		"eau": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"pierres": {
-			"icone": "losange",
-			"teinte": "vert"
+			"icon": "diamond",
+			"tint": "green"
 		},
 		"statuettes": {
-			"icone": "masque",
-			"teinte": "rouge"
+			"icon": "mask",
+			"tint": "red"
 		},
 		"pions": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		}
 	}
 }

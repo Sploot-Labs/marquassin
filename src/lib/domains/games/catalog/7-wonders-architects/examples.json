@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : 35 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : 35 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"merveille": 10,
@@ -13,14 +13,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35
 		}
 	},
 	{
-		"nom": "égalité départagée aux étapes",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux étapes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"merveille": 14,
@@ -40,11 +40,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

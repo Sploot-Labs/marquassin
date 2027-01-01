@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "objectifs et argent converti",
-		"manches": 1,
-		"saisies": {
+		"name": "objectifs et argent converti",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"population": 78,
@@ -18,18 +18,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 117,
 			"B": 95
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée au revenu",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée au revenu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"population": 80,
@@ -49,18 +49,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 91,
 			"B": 91
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité départagée à l'argent non converti",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée à l'argent non converti",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"population": 60,
@@ -80,11 +80,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 62
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

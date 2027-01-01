@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "trismegistus",
 	"version": 1,
-	"nom": "Trismegistus : L'Ultime Formule",
-	"motsCles": [
+	"name": "Trismegistus : L'Ultime Formule",
+	"keywords": [
 		"trismegistus",
 		"the ultimate formula",
 		"hermes",
@@ -17,209 +17,209 @@
 		"transmutation",
 		"dés"
 	],
-	"symbole": "pot",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "pot",
+	"theme": "starry-night",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Expériences réalisées",
-			"valeur": {
-				"siVide": [
+			"label": "Expériences réalisées",
+			"value": {
+				"ifEmpty": [
 					"nombre-experiences",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés à la fin de la troisième manche, avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés à la fin de la troisième manche, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "experiences",
-			"libelle": "Expériences réalisées",
-			"aide": "Total des points du coin inférieur droit, Chef-d'oeuvre compris s'il est réalisé",
+			"label": "Expériences réalisées",
+			"help": "Total des points du coin inférieur droit, Chef-d'oeuvre compris s'il est réalisé",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "publications",
-			"libelle": "Publications validées",
-			"aide": "Total des points des cartes validées. Chaque symbole Élément ne sert que pour une seule carte",
+			"label": "Publications validées",
+			"help": "Total des points des cartes validées. Chaque symbole Élément ne sert que pour une seule carte",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "accomplissements",
-			"libelle": "Accomplissements validés",
-			"aide": "Variante : total des points de vos cartes Accomplissement",
+			"label": "Accomplissements validés",
+			"help": "Variante : total des points de vos cartes Accomplissement",
 			"section": "Cartes",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "formules",
-			"libelle": "Formules dans le Coffre",
-			"aide": "Nombre de Formules. De 1 à 7 : 0, 1, 4, 9, 16, 25 ou 36 points",
+			"label": "Formules dans le Coffre",
+			"help": "Nombre de Formules. De 1 à 7 : 0, 1, 4, 9, 16, 25 ou 36 points",
 			"section": "Plateau Laboratoire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "or",
-			"libelle": "Or restant",
-			"aide": "1 point par cube Or sur votre plateau",
+			"label": "Or restant",
+			"help": "1 point par cube Or sur votre plateau",
 			"section": "Plateau Laboratoire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "des",
-			"libelle": "Jetons Dé Éthéré restants",
-			"aide": "1 point par jeton sur votre plateau",
+			"label": "Jetons Dé Éthéré restants",
+			"help": "1 point par jeton sur votre plateau",
 			"section": "Plateau Laboratoire",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "feu",
-			"libelle": "Piste du Feu",
-			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"label": "Piste du Feu",
+			"help": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
 			"section": "Pistes de Maîtrise",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0 à 9"
+					"value": 0,
+					"label": "0 à 9"
 				},
 				{
-					"valeur": 2,
-					"libelle": "10"
+					"value": 2,
+					"label": "10"
 				},
 				{
-					"valeur": 4,
-					"libelle": "11"
+					"value": 4,
+					"label": "11"
 				},
 				{
-					"valeur": 7,
-					"libelle": "12"
+					"value": 7,
+					"label": "12"
 				}
 			]
 		},
 		{
 			"id": "eau",
-			"libelle": "Piste de l'Eau",
-			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"label": "Piste de l'Eau",
+			"help": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
 			"section": "Pistes de Maîtrise",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0 à 9"
+					"value": 0,
+					"label": "0 à 9"
 				},
 				{
-					"valeur": 2,
-					"libelle": "10"
+					"value": 2,
+					"label": "10"
 				},
 				{
-					"valeur": 4,
-					"libelle": "11"
+					"value": 4,
+					"label": "11"
 				},
 				{
-					"valeur": 7,
-					"libelle": "12"
+					"value": 7,
+					"label": "12"
 				}
 			]
 		},
 		{
 			"id": "terre",
-			"libelle": "Piste de la Terre",
-			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"label": "Piste de la Terre",
+			"help": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
 			"section": "Pistes de Maîtrise",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0 à 9"
+					"value": 0,
+					"label": "0 à 9"
 				},
 				{
-					"valeur": 2,
-					"libelle": "10"
+					"value": 2,
+					"label": "10"
 				},
 				{
-					"valeur": 4,
-					"libelle": "11"
+					"value": 4,
+					"label": "11"
 				},
 				{
-					"valeur": 7,
-					"libelle": "12"
+					"value": 7,
+					"label": "12"
 				}
 			]
 		},
 		{
 			"id": "air",
-			"libelle": "Piste de l'Air",
-			"aide": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
+			"label": "Piste de l'Air",
+			"help": "Case atteinte par votre marqueur : 2 points en 10, 4 en 11, 7 en 12",
 			"section": "Pistes de Maîtrise",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0 à 9"
+					"value": 0,
+					"label": "0 à 9"
 				},
 				{
-					"valeur": 2,
-					"libelle": "10"
+					"value": 2,
+					"label": "10"
 				},
 				{
-					"valeur": 4,
-					"libelle": "11"
+					"value": 4,
+					"label": "11"
 				},
 				{
-					"valeur": 7,
-					"libelle": "12"
+					"value": 7,
+					"label": "12"
 				}
 			]
 		},
 		{
 			"id": "nombre-experiences",
-			"libelle": "Nombre d'Expériences réalisées",
-			"aide": "Ne rapporte rien : en cas d'égalité, le plus grand nombre l'emporte",
+			"label": "Nombre d'Expériences réalisées",
+			"help": "Ne rapporte rien : en cas d'égalité, le plus grand nombre l'emporte",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 64
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "pierre",
-			"libelle": "Points de la Pierre Philosophale",
-			"valeur": {
+			"label": "Points de la Pierre Philosophale",
+			"value": {
 				"table": {
-					"valeur": "formules",
+					"value": "formules",
 					"points": [
 						0,
 						0,
@@ -235,12 +235,12 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"experiences",
 			"publications",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"accomplissements",
 					0
 				]
@@ -255,12 +255,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Trismegistus : L'Ultime Formule, Board&Dice et Pixie Games, livret français",
+		"title": "Règle Trismegistus : L'Ultime Formule, Board&Dice et Pixie Games, livret français",
 		"url": "https://cdn.1j1ju.com/medias/bc/cd/e6-trismegistus-lultime-formule-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 20, variante Accomplissements page 21, solo page 26. Barème comparé au livret anglais. Première édition (2019) : la nouvelle édition de Board&Dice n'a pas été vérifiée. Le livret ne donne pas d'exemple de décompte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 20, variante Accomplissements page 21, solo page 26. Barème comparé au livret anglais. Première édition (2019) : la nouvelle édition de Board&Dice n'a pas été vérifiée. Le livret ne donne pas d'exemple de décompte."
 	},
-	"remarques": [
+	"notes": [
 		"Les points gagnés tout de suite en réalisant une Expérience sont déjà sur la piste de score : ne comptez à la fin que ceux du coin inférieur droit.",
 		"Atteindre la case 12 d'une piste de Maîtrise donne aussi un symbole Élément de plus pour valider vos Publications.",
 		"Les Expériences non réalisées, les autres matériaux, les Artefacts, les Essences et les jetons Caméléon ne rapportent rien.",

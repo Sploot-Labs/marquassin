@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 26 : piste Arabica à 26 points. Reste à 0, adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 26 : piste Arabica à 26 points. Reste à 0, adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"livraisons": 0,
@@ -52,18 +52,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "livret page 27 : égalités à 5 en Éthiopie, Indonésie et Guatemala. Répartition choisie et totaux déduits",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 27 : égalités à 5 en Éthiopie, Indonésie et Guatemala. Répartition choisie et totaux déduits",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"livraisons": 0,
@@ -185,21 +185,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 23,
 			"C": 23,
 			"D": 7,
 			"E": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : partie complète à 3, avec jetons -3 PV",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète à 3, avec jetons -3 PV",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"livraisons": 28,
@@ -273,19 +273,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 188,
 			"B": 196,
 			"C": 87
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 124, les pièces tranchent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 124, les pièces tranchent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"livraisons": 30,
@@ -335,11 +335,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 124,
 			"B": 124
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

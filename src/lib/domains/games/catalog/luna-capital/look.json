@@ -1,49 +1,49 @@
 {
-	"titre": "Quelle colonie régnera sur la Lune ?",
-	"champs": {
+	"title": "Quelle colonie régnera sur la Lune ?",
+	"fields": {
 		"oxygene": {
-			"icone": "carre",
-			"teinte": "rose"
+			"icon": "square",
+			"tint": "pink"
 		},
 		"hydrogene": {
-			"icone": "triangle",
-			"teinte": "bleu"
+			"icon": "triangle",
+			"tint": "blue"
 		},
 		"eau": {
-			"icone": "hexagone",
-			"teinte": "noir"
+			"icon": "hexagon",
+			"tint": "black"
 		},
 		"serres": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"fruits": {
-			"icone": "legume",
-			"teinte": "rouge"
+			"icon": "vegetable",
+			"tint": "red"
 		},
 		"meteorites": {
-			"icone": "planete",
-			"teinte": "gris"
+			"icon": "planet",
+			"tint": "gray"
 		},
 		"bureaux": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"constructions": {
-			"icone": "maison",
-			"teinte": "jaune"
+			"icon": "house",
+			"tint": "yellow"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"concessions": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"echafaudages": {
-			"icone": "grille",
-			"teinte": "brun"
+			"icon": "grid",
+			"tint": "brown"
 		}
 	}
 }

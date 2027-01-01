@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 10 : exemples des sets (24 points) et des attaques (12 points perdus) réunis, autres cases à 0 inventées",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 10 : exemples des sets (24 points) et des attaques (12 points perdus) réunis, autres cases à 0 inventées",
+		"rounds": 1,
+		"entries": {
 			"Vous": {
 				"0": {
 					"gemmes-pures": 0,
@@ -43,19 +43,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vous": 12,
 			"B": -12,
 			"C": -8
 		},
-		"gagnants": [
+		"winners": [
 			"Vous"
 		]
 	},
 	{
-		"nom": "livret, page 10 : gemme pure (6), gemme infinie (7) et magie (21) réunies, adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 10 : gemme pure (6), gemme infinie (7) et magie (21) réunies, adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Vous": {
 				"0": {
 					"gemmes-pures": 6,
@@ -83,18 +83,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vous": 34,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"Vous"
 		]
 	},
 	{
-		"nom": "inventé : partie complète à quatre, une défense plus forte que les attaques",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète à quatre, une défense plus forte que les attaques",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gemmes-pures": 14,
@@ -148,20 +148,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 102,
 			"B": 74,
 			"C": 54,
 			"D": 71
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gemmes-pures": 10,
@@ -189,19 +189,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : partie en solitaire, sans attaque subie",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie en solitaire, sans attaque subie",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gemmes-pures": 18,
@@ -216,10 +216,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 92
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

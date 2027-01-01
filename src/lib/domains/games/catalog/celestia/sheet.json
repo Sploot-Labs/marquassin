@@ -1,25 +1,25 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "celestia",
   "version": 1,
-  "nom": "Celestia",
-  "symbole": "avion",
-  "ambiance": "nuit-etoilee",
-  "motsCles": ["cartes","dés","aéronef","trésor","blam","voyage"],
-  "joueurs": {"min":2,"max":6},
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "champs": [
-    {"id":"tresors","type":"nombre","libelle":"Cartes Trésor","min":0,"max":150,"aide":"Total des points inscrits, sans les longues-vues"},
-    {"id":"longues-vues","type":"compteur","libelle":"Longues-vues non utilisées","unite":"une longue-vue","min":0,"max":4,"facultatif":true,"aide":"2 points chacune"}
+  "name": "Celestia",
+  "symbol": "plane",
+  "theme": "starry-night",
+  "keywords": ["cartes","dés","aéronef","trésor","blam","voyage"],
+  "players": {"min":2,"max":6},
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "fields": [
+    {"id":"tresors","type":"number","label":"Cartes Trésor","min":0,"max":150,"help":"Total des points inscrits, sans les longues-vues"},
+    {"id":"longues-vues","type":"counter","label":"Longues-vues non utilisées","unit":"une longue-vue","min":0,"max":4,"optional":true,"help":"2 points chacune"}
   ],
-  "calculs": [
-    {"id":"points-longues-vues","libelle":"Points des longues-vues","valeur":{"produit":["longues-vues",2]}}
+  "computations": [
+    {"id":"points-longues-vues","label":"Points des longues-vues","value":{"product":["longues-vues",2]}}
   ],
-  "score": {"somme":["tresors","points-longues-vues"]},
-  "source": {"titre":"Règle Celestia, Blam !","url":"https://cdn.1j1ju.com/medias/5b/2f/b6-celestia-regle.pdf","consulteLe":"2026-12-25","remarque":"Copie du livret hébergée par le site 1jour-1jeu."},
-  "remarques": [
+  "score": {"sum":["tresors","points-longues-vues"]},
+  "source": {"title":"Règle Celestia, Blam !","url":"https://cdn.1j1ju.com/medias/5b/2f/b6-celestia-regle.pdf","checkedOn":"2026-12-25","note":"Copie du livret hébergée par le site 1jour-1jeu."},
+  "notes": [
     "La partie s'arrête avant un nouveau voyage quand quelqu'un a au moins 50 points.",
     "Le livret ne dit rien des égalités : la victoire est partagée ici.",
     "Les extensions ne sont pas prises en compte."

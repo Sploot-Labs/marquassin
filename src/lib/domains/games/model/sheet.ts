@@ -4,7 +4,7 @@ import type { BaseDocument } from '#lib/shared/model/document.ts';
 /** The round in question: its index, or `F` for the cells of the end of the match. */
 export type Round = number | 'F';
 
-export const SHEET_FORMAT = 1;
+export const SHEET_FORMAT = 2;
 
 /**
  * Expression to compute. A number is a constant, a text is the id of a field or of a
@@ -13,153 +13,153 @@ export const SHEET_FORMAT = 1;
 export type Expr =
 	| number
 	| string
-	| { somme: Expr[] }
-	| { produit: Expr[] }
-	| { oppose: Expr }
+	| { sum: Expr[] }
+	| { product: Expr[] }
+	| { negate: Expr }
 	| { difference: [Expr, Expr] }
-	| { absolu: Expr }
+	| { absolute: Expr }
 	| { min: Expr[] }
 	| { max: Expr[] }
 	/** Integer division, rounded down. */
 	| { quotient: [Expr, Expr] }
 	/** One value per round; the last one is used for the following rounds. */
-	| { parManche: number[] }
-	| { numeroManche: true }
-	| { nombreJoueurs: true }
+	| { perRound: number[] }
+	| { roundNumber: true }
+	| { playerCount: true }
 	/** Total of the rounds, usable at the end of the match only. */
 	| { total: true }
-	| { siVide: [Expr, Expr] }
-	| { si: Condition; alors: Expr; sinon: Expr }
+	| { ifEmpty: [Expr, Expr] }
+	| { if: Condition; then: Expr; else: Expr }
 	/** Points read in a list, at the index given by `valeur`. */
-	| { table: { valeur: Expr; points: number[] } }
+	| { table: { value: Expr; points: number[] } }
 	/** Points of the highest threshold reached. */
-	| { paliers: { valeur: Expr; seuils: [number, number][] } }
+	| { tiers: { value: Expr; thresholds: [number, number][] } }
 	/** Comparison with the other participants, in the same round. */
-	| { autres: { operation: 'min' | 'max' | 'somme'; valeur: Expr } };
+	| { others: { operation: 'min' | 'max' | 'sum'; value: Expr } };
 export type Condition =
 	| { compare: [Expr, '=' | '!=' | '<' | '<=' | '>' | '>=', Expr] }
-	| { et: Condition[] }
-	| { ou: Condition[] }
-	| { non: Condition };
+	| { and: Condition[] }
+	| { or: Condition[] }
+	| { not: Condition };
 
 interface FieldBase {
 	id: string;
-	libelle: string;
+	label: string;
 	/** Form used in labels: « Ajouter une spirale à Zoé ». */
-	unite?: string;
-	aide?: string;
+	unit?: string;
+	help?: string;
 	section?: string;
 	/** « partie »: entered only once, at the end. */
-	portee?: 'manche' | 'partie';
+	scope?: 'round' | 'match';
 	/** An empty cell does not make the round incomplete. */
-	facultatif?: boolean;
+	optional?: boolean;
 }
 
 export interface NumberField extends FieldBase {
-	type: 'nombre';
+	type: 'number';
 	min?: number;
 	max?: number;
 	/** Values added in one gesture. */
-	raccourcis?: number[];
+	shortcuts?: number[];
 }
 
 export interface CounterField extends FieldBase {
-	type: 'compteur';
+	type: 'counter';
 	min?: number;
 	max?: number;
 	/** Allowed values, in order. */
-	valeurs?: number[];
+	values?: number[];
 }
 
 export interface CellsField extends FieldBase {
-	type: 'cases';
-	valeurs: number[];
+	type: 'cells';
+	values: number[];
 }
 
 export interface CheckField extends FieldBase {
-	type: 'case';
+	type: 'check';
 	points: number;
 	/** Only one participant can check it per round. */
 	exclusive?: boolean;
 }
 
 export interface ChoiceField extends FieldBase {
-	type: 'choix';
-	options: { valeur: number; libelle?: string }[];
+	type: 'choice';
+	options: { value: number; label?: string }[];
 }
 export type Field = NumberField | CounterField | CellsField | CheckField | ChoiceField;
 
 export interface Computation {
 	id: string;
-	libelle: string;
-	valeur: Expr;
-	portee?: 'manche' | 'partie';
+	label: string;
+	value: Expr;
+	scope?: 'round' | 'match';
 }
 
 export interface Source {
-	titre: string;
+	title: string;
 	url?: string;
-	consulteLe: string;
-	remarque?: string;
+	checkedOn: string;
+	note?: string;
 }
 
 /** Original settings of a sheet made in the editor, to open it again. */
 export interface EditorModel {
-	ambiance?: string;
-	nom: string;
+	theme?: string;
+	name: string;
 	min: number;
 	max: number;
 	mode: GameMode;
-	manches: number | null;
-	gagnant: Direction;
-	seuil: number | null;
-	departage: { categorie: string; sens: Direction } | null;
+	rounds: number | null;
+	winner: Direction;
+	threshold: number | null;
+	tieBreak: { category: string; direction: Direction } | null;
 	categories: EditorCategory[];
 }
 
 export interface EditorCategory {
 	id: string;
-	nom: string;
-	type: 'nombre' | 'compteur' | 'bonus';
+	name: string;
+	type: 'number' | 'counter' | 'bonus';
 	/** Multiplier, or points of the bonus. */
 	points: number;
-	negatif: boolean;
-	finDePartie: boolean;
+	negative: boolean;
+	endOfMatch: boolean;
 }
-export type Direction = 'plus-haut' | 'plus-bas';
-export type GameMode = 'individuel' | 'equipes' | 'cooperatif';
+export type Direction = 'highest' | 'lowest';
+export type GameMode = 'individual' | 'teams' | 'cooperative';
 
 export interface Sheet {
 	format: number;
 	id: string;
 	version: number;
-	nom: string;
-	motsCles?: string[];
-	symbole: string;
+	name: string;
+	keywords?: string[];
+	symbol: string;
 	/** Theme, among those of themes.json. An unknown name makes the table neutral. */
-	ambiance?: string;
-	joueurs: { min: number; max: number };
+	theme?: string;
+	players: { min: number; max: number };
 	mode: GameMode;
 	/** `null`: free number of rounds. */
-	manches: number | null;
-	nomManche?: string;
+	rounds: number | null;
+	roundName?: string;
 	/** Total that ends the match when someone reaches it. */
-	seuilFin?: number;
-	gagnant: Direction;
+	endThreshold?: number;
+	winner: Direction;
 	/** Victories that come before the total: final won, supremacy. Designates whoever has a positive value. */
-	victoires?: { libelle: string; valeur: Expr }[];
-	departage?: { libelle: string; valeur: Expr; sens: Direction }[];
-	champs: Field[];
-	calculs?: Computation[];
+	victories?: { label: string; value: Expr }[];
+	tieBreaks?: { label: string; value: Expr; direction: Direction }[];
+	fields: Field[];
+	computations?: Computation[];
 	score: Expr;
 	/** Points added once to the total of the rounds. */
 	final?: Expr;
 	source?: Source;
-	remarques?: string[];
-	createur?: EditorModel;
+	notes?: string[];
+	editor?: EditorModel;
 }
 
 export interface CustomSheet extends BaseDocument {
-	feuille: Sheet;
+	sheet: Sheet;
 }
 export type Value = number | number[] | boolean;

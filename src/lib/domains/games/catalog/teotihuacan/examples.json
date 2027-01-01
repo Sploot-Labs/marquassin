@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : troisième Éclipse complète, deux personnes en tête de la pyramide",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : troisième Éclipse complète, deux personnes en tête de la pyramide",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 92,
@@ -38,19 +38,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 145,
 			"B": 124,
 			"C": 130
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : salaire impayé arrêté à 0, puis Bonus de Temple",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : salaire impayé arrêté à 0, puis Bonus de Temple",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 2,
@@ -74,18 +74,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 9,
 			"B": 58
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : pyramide achevée à la deuxième Éclipse, égalité départagée au cacao",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pyramide achevée à la deuxième Éclipse, égalité départagée au cacao",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -112,18 +112,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 64,
 			"B": 64
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au jeton Ordre du Tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au jeton Ordre du Tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -151,11 +151,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 34
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

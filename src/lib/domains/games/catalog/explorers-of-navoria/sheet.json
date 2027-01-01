@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "explorers-of-navoria",
 	"version": 1,
-	"nom": "Navoria",
-	"motsCles": [
+	"name": "Navoria",
+	"keywords": [
 		"explorers of navoria",
 		"explorateurs",
 		"sylex",
@@ -16,75 +16,75 @@
 		"soldat",
 		"habitants"
 	],
-	"symbole": "boussole",
-	"ambiance": "jungle",
-	"joueurs": {
+	"symbol": "compass",
+	"theme": "jungle",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "couronnes",
-			"libelle": "Couronnes sur la piste",
-			"aide": "Position de votre marqueur après la troisième phase Revenus, tours de piste compris",
-			"type": "nombre",
+			"label": "Couronnes sur la piste",
+			"help": "Position de votre marqueur après la troisième phase Revenus, tours de piste compris",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "soldats",
-			"libelle": "Soldats",
-			"aide": "Chaque carte Soldat (rouge) : 2 points par refuge construit sur la piste de son île",
-			"type": "nombre",
+			"label": "Soldats",
+			"help": "Chaque carte Soldat (rouge) : 2 points par refuge construit sur la piste de son île",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "faveur-humains",
-			"libelle": "Faveur des humains",
-			"aide": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
+			"label": "Faveur des humains",
+			"help": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
 			"section": "Tuiles Faveur",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "faveur-gobelins",
-			"libelle": "Faveur des gobelins",
-			"aide": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
+			"label": "Faveur des gobelins",
+			"help": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
 			"section": "Tuiles Faveur",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "faveur-betes",
-			"libelle": "Faveur des bêtes",
-			"aide": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
+			"label": "Faveur des bêtes",
+			"help": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
 			"section": "Tuiles Faveur",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "faveur-esprits",
-			"libelle": "Faveur des esprits",
-			"aide": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
+			"label": "Faveur des esprits",
+			"help": "Seulement si votre marqueur est sur cette tuile : points indiqués pour votre place, par carte de votre tableau qui remplit la condition",
 			"section": "Tuiles Faveur",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"couronnes",
 			"soldats",
 			"faveur-humains",
@@ -94,12 +94,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles du jeu Navoria, Sylex, livret français",
+		"title": "Règles du jeu Navoria, Sylex, livret français",
 		"url": "https://sylex-edition.fr/wp-content/uploads/2024/11/NAVORIA-Fr.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Score final page 15, cartes Soldat page 9, faveurs page 8, résumé page 16. Le livret ne donne ni carnet de score ni partie complète chiffrée. Les maximums de saisie sont choisis larges. L'extension Les Terres Oubliées n'est pas prise en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Score final page 15, cartes Soldat page 9, faveurs page 8, résumé page 16. Le livret ne donne ni carnet de score ni partie complète chiffrée. Les maximums de saisie sont choisis larges. L'extension Les Terres Oubliées n'est pas prise en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Les Marchands, les Aventuriers et les primes d'exploration se marquent sur la piste à chaque phase Revenus : ne les recomptez pas à la fin.",
 		"Égalité : les joueurs ex aequo se partagent la victoire."
 	]

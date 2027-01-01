@@ -1,49 +1,49 @@
 {
-	"titre": "Quelle famille a le plus de prestige ?",
-	"champs": {
+	"title": "Quelle famille a le plus de prestige ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"statues": {
-			"icone": "vase",
-			"teinte": "vert"
+			"icon": "vase",
+			"tint": "green"
 		},
 		"blanc": {
-			"icone": "temple",
-			"teinte": "blanc"
+			"icon": "temple",
+			"tint": "white"
 		},
 		"rouge": {
-			"icone": "temple",
-			"teinte": "rouge"
+			"icon": "temple",
+			"tint": "red"
 		},
 		"noir": {
-			"icone": "temple",
-			"teinte": "noir"
+			"icon": "temple",
+			"tint": "black"
 		},
 		"bleu": {
-			"icone": "temple",
-			"teinte": "bleu"
+			"icon": "temple",
+			"tint": "blue"
 		},
 		"objectifs": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"biens": {
-			"icone": "ble",
-			"teinte": "brun"
+			"icon": "wheat",
+			"tint": "brown"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"tours": {
-			"icone": "tour",
-			"teinte": "gris"
+			"icon": "tower",
+			"tint": "gray"
 		},
 		"murs": {
-			"icone": "barriere",
-			"teinte": "gris"
+			"icon": "fence",
+			"tint": "gray"
 		}
 	}
 }

@@ -1,25 +1,25 @@
 {
-	"titre": "Qui a fait la plus belle randonnée ?",
-	"champs": {
+	"title": "Qui a fait la plus belle randonnée ?",
+	"fields": {
 		"parcs": {
-			"icone": "montagne",
-			"teinte": "vert"
+			"icon": "mountain",
+			"tint": "green"
 		},
 		"photos": {
-			"icone": "photo",
-			"teinte": "bleu"
+			"icon": "photo",
+			"tint": "blue"
 		},
 		"annee": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"premier-randonneur": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"nombre-parcs": {
-			"icone": "arbre",
-			"teinte": "brun"
+			"icon": "tree",
+			"tint": "brown"
 		}
 	}
 }

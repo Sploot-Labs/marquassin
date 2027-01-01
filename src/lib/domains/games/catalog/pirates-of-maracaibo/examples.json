@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie complète, avec 6 quêtes réussies",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, avec 6 quêtes réussies",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 96,
@@ -41,18 +41,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 279,
 			"B": 204
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux trésors enterrés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux trésors enterrés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -90,18 +90,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 120,
 			"B": 120
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : quêtes négatives du module Chasseurs de quêtes, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quêtes négatives du module Chasseurs de quêtes, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -139,11 +139,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

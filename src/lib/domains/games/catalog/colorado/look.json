@@ -1,34 +1,34 @@
 {
-	"titre": "Qui a ouvert la route de l'Ouest ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Qui a ouvert la route de l'Ouest ?",
+	"columns": 2,
+	"fields": {
 		"drapeaux-rouge": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"drapeaux-bleu": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"drapeaux-vert": {
-			"icone": "drapeau",
-			"teinte": "vert"
+			"icon": "flag",
+			"tint": "green"
 		},
 		"drapeaux-jaune": {
-			"icone": "drapeau",
-			"teinte": "jaune"
+			"icon": "flag",
+			"tint": "yellow"
 		},
 		"points-medailles": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"medailles": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		},
 		"pepites": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		}
 	},
 	"video": "I3ltHdHRDoE"

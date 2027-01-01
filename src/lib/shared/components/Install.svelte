@@ -40,7 +40,7 @@
 		await invitation.prompt();
 	}
 	function hide() {
-		localSetting('installer', 'non');
+		localSetting('install', 'no');
 		document.documentElement.dataset.installHidden = '';
 		messages.say("Vous pourrez l'installer plus tard, depuis les réglages.");
 		const title = document.querySelector<HTMLElement>('main h1');
@@ -53,7 +53,7 @@
 	<img src={asset('favicon.svg')} alt="" width="44" height="44" />
 	<p><strong>Marquassin sur l'écran d'accueil</strong> <span class="quiet">Il s'ouvre comme une application, même sans réseau.</span></p>
 	<button class="btn" type="button" onclick={install}>Installer</button>
-	{#if !always}<button class="btn bare" type="button" aria-label="Masquer la proposition d'installation" onclick={hide}><Icon name="fermer" /></button>{/if}
+	{#if !always}<button class="btn bare" type="button" aria-label="Masquer la proposition d'installation" onclick={hide}><Icon name="close" /></button>{/if}
 </div>
 
 <Dialog title="Installer Marquassin" bind:open={help}>
@@ -74,7 +74,7 @@
 	}
 	:global([data-install]) .fixed,
 	/* On the home page, after a first finished match: not before it has been useful. */
-	:global([data-install][data-home~='rejouer']:not([data-install-hidden])) .install {
+	:global([data-install][data-home~='replay']:not([data-install-hidden])) .install {
 		display: flex;
 	}
 	img {

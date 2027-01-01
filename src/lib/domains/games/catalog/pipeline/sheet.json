@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "pipeline",
 	"version": 1,
-	"nom": "Pipeline",
-	"motsCles": [
+	"name": "Pipeline",
+	"keywords": [
 		"capstone games",
 		"ryan courtney",
 		"pétrole",
@@ -13,206 +13,206 @@
 		"argent",
 		"dollars"
 	],
-	"symbole": "tonneau",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "barrel",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place dans l'ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Place dans l'ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "baril-haut",
-			"libelle": "Barils de haute qualité",
-			"unite": "un baril",
-			"aide": "30 $ par baril raffiné gardé en réserve",
+			"label": "Barils de haute qualité",
+			"unit": "un baril",
+			"help": "30 $ par baril raffiné gardé en réserve",
 			"section": "Barils restants",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "baril-moyen",
-			"libelle": "Barils de qualité moyenne",
-			"unite": "un baril",
-			"aide": "20 $ par baril",
+			"label": "Barils de qualité moyenne",
+			"unit": "un baril",
+			"help": "20 $ par baril",
 			"section": "Barils restants",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "baril-bas",
-			"libelle": "Barils de basse qualité",
-			"unite": "un baril",
-			"aide": "10 $ par baril. Le pétrole brut ne rapporte rien",
+			"label": "Barils de basse qualité",
+			"unit": "un baril",
+			"help": "10 $ par baril. Le pétrole brut ne rapporte rien",
 			"section": "Barils restants",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "pipe-haut",
-			"libelle": "Du brut à la haute qualité",
-			"unite": "un pipeline",
-			"aide": "30 $ par pipeline assez long pour ce raffinage en une seule fois",
+			"label": "Du brut à la haute qualité",
+			"unit": "un pipeline",
+			"help": "30 $ par pipeline assez long pour ce raffinage en une seule fois",
 			"section": "Tous vos pipelines",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "pipe-moyen",
-			"libelle": "Du brut à la qualité moyenne",
-			"unite": "un pipeline",
-			"aide": "20 $ par pipeline qui ne va pas plus haut",
+			"label": "Du brut à la qualité moyenne",
+			"unit": "un pipeline",
+			"help": "20 $ par pipeline qui ne va pas plus haut",
 			"section": "Tous vos pipelines",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "pipe-bas",
-			"libelle": "Du brut à la basse qualité",
-			"unite": "un pipeline",
-			"aide": "10 $ par pipeline qui ne va pas plus haut. Les plus courts ne rapportent rien",
+			"label": "Du brut à la basse qualité",
+			"unit": "un pipeline",
+			"help": "10 $ par pipeline qui ne va pas plus haut. Les plus courts ne rapportent rien",
 			"section": "Tous vos pipelines",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "machine-haut",
-			"libelle": "Reliés, haute qualité",
-			"unite": "un pipeline",
-			"aide": "Tuile Évaluation, présente à chaque partie : ces pipelines paient une seconde fois, 30 $",
+			"label": "Reliés, haute qualité",
+			"unit": "un pipeline",
+			"help": "Tuile Évaluation, présente à chaque partie : ces pipelines paient une seconde fois, 30 $",
 			"section": "Pipelines reliés à une machine",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "machine-moyen",
-			"libelle": "Reliés, qualité moyenne",
-			"unite": "un pipeline",
-			"aide": "Encore 20 $ par pipeline relié",
+			"label": "Reliés, qualité moyenne",
+			"unit": "un pipeline",
+			"help": "Encore 20 $ par pipeline relié",
 			"section": "Pipelines reliés à une machine",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "machine-bas",
-			"libelle": "Reliés, basse qualité",
-			"unite": "un pipeline",
-			"aide": "Encore 10 $ par pipeline relié",
+			"label": "Reliés, basse qualité",
+			"unit": "un pipeline",
+			"help": "Encore 10 $ par pipeline relié",
 			"section": "Pipelines reliés à une machine",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "carte-1",
-			"libelle": "Première carte",
-			"aide": "Somme gagnée en dollars, 0 si rien",
+			"label": "Première carte",
+			"help": "Somme gagnée en dollars, 0 si rien",
 			"section": "Cartes Évaluation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 2000
 		},
 		{
 			"id": "carte-2",
-			"libelle": "Deuxième carte",
-			"aide": "Somme gagnée en dollars, 0 si rien",
+			"label": "Deuxième carte",
+			"help": "Somme gagnée en dollars, 0 si rien",
 			"section": "Cartes Évaluation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 2000
 		},
 		{
 			"id": "carte-3",
-			"libelle": "Troisième carte",
-			"aide": "Somme gagnée en dollars, 0 si rien",
+			"label": "Troisième carte",
+			"help": "Somme gagnée en dollars, 0 si rien",
 			"section": "Cartes Évaluation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 2000
 		},
 		{
 			"id": "penalites",
-			"libelle": "Marqueurs Pénalité",
-			"unite": "un marqueur",
-			"aide": "Ajoutez d'abord 1 marqueur par contrat non rempli, que vous retirez du jeu",
+			"label": "Marqueurs Pénalité",
+			"unit": "un marqueur",
+			"help": "Ajoutez d'abord 1 marqueur par contrat non rempli, que vous retirez du jeu",
 			"section": "Pénalités et argent",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent en main",
-			"aide": "Tout votre argent, en dollars",
+			"label": "Argent en main",
+			"help": "Tout votre argent, en dollars",
 			"section": "Pénalités et argent",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 10000
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "La personne la plus en avant l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "La personne la plus en avant l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "argent-barils",
-			"libelle": "Valeur des barils",
-			"valeur": {
-				"somme": [
+			"label": "Valeur des barils",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							30,
 							"baril-haut"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							20,
 							"baril-moyen"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"baril-bas"
 						]
@@ -222,23 +222,23 @@
 		},
 		{
 			"id": "argent-pipelines",
-			"libelle": "Valeur des pipelines",
-			"valeur": {
-				"somme": [
+			"label": "Valeur des pipelines",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							30,
 							"pipe-haut"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							20,
 							"pipe-moyen"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"pipe-bas"
 						]
@@ -248,23 +248,23 @@
 		},
 		{
 			"id": "argent-machines",
-			"libelle": "Tuile Évaluation",
-			"valeur": {
-				"somme": [
+			"label": "Tuile Évaluation",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							30,
 							"machine-haut"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							20,
 							"machine-moyen"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"machine-bas"
 						]
@@ -274,11 +274,11 @@
 		},
 		{
 			"id": "argent-penalites",
-			"libelle": "Argent perdu en pénalités",
-			"valeur": {
-				"oppose": {
+			"label": "Argent perdu en pénalités",
+			"value": {
+				"negate": {
 					"table": {
-						"valeur": "penalites",
+						"value": "penalites",
 						"points": [
 							0,
 							20,
@@ -298,7 +298,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"argent-barils",
 			"argent-pipelines",
 			"argent-machines",
@@ -310,12 +310,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Pipeline, Capstone Games, 2019, livret anglais v2",
+		"title": "Règle Pipeline, Capstone Games, 2019, livret anglais v2",
 		"url": "https://nastol.io/storage/games/files/pipeline/687964/Pipeline-rules-v2-web.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par nastol.io, décompte page 10, cartes Évaluation page 12. Aucun livret français trouvé : les termes français sont une traduction. Le livret ne chiffre aucun décompte complet, les exemples sont inventés. L'extension Emerging Markets n'est pas couverte."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par nastol.io, décompte page 10, cartes Évaluation page 12. Aucun livret français trouvé : les termes français sont une traduction. Le livret ne chiffre aucun décompte complet, les exemples sont inventés. L'extension Emerging Markets n'est pas couverte."
 	},
-	"remarques": [
+	"notes": [
 		"Le score est une somme d'argent, en dollars. Il peut être négatif.",
 		"Cartes « Number of... types » : 10, 30, 60, 100, 150, 210, 280, 360 ou 450 $ pour 1 à 9 types différents.",
 		"Une carte Évaluation peut payer une nouvelle fois ce qui a déjà été compté plus haut.",

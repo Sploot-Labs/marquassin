@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "imperium",
 	"version": 1,
-	"nom": "Imperium (Antique, Légendes, Horizons)",
-	"motsCles": [
+	"name": "Imperium (Antique, Légendes, Horizons)",
+	"keywords": [
 		"classics",
 		"legends",
 		"legendes",
@@ -17,79 +17,79 @@
 		"buckle",
 		"turczi"
 	],
-	"symbole": "couronne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"victoires": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"victories": [
 		{
-			"libelle": "Victoire par effondrement",
-			"valeur": "effondrement"
+			"label": "Victoire par effondrement",
+			"value": "effondrement"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "progres",
-			"libelle": "Jetons progrès",
-			"aide": "Jetons à chevron de votre réserve : 1 point chacun. Ceux posés sur des cartes ne comptent pas",
-			"type": "nombre",
+			"label": "Jetons progrès",
+			"help": "Jetons à chevron de votre réserve : 1 point chacun. Ceux posés sur des cartes ne comptent pas",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "paquet",
-			"libelle": "Pioche, main et défausse",
-			"aide": "Points de ces cartes, sans les cartes Unrest. Une carte à étoile rapporte 10 points au plus",
-			"type": "nombre",
+			"label": "Pioche, main et défausse",
+			"help": "Points de ces cartes, sans les cartes Unrest. Une carte à étoile rapporte 10 points au plus",
+			"type": "number",
 			"min": -50,
 			"max": 300
 		},
 		{
 			"id": "jeu",
-			"libelle": "Zone de jeu et carte Pouvoir",
-			"aide": "Points des cartes devant vous, carte Pouvoir comprise, sans les cartes Unrest. Une carte à étoile rapporte 10 points au plus",
-			"type": "nombre",
+			"label": "Zone de jeu et carte Pouvoir",
+			"help": "Points des cartes devant vous, carte Pouvoir comprise, sans les cartes Unrest. Une carte à étoile rapporte 10 points au plus",
+			"type": "number",
 			"min": -50,
 			"max": 300
 		},
 		{
 			"id": "histoire",
-			"libelle": "Histoire",
-			"aide": "Points des cartes de votre Histoire, de vos Légendes ou de votre pile engloutie, sans les cartes Unrest",
-			"type": "nombre",
+			"label": "Histoire",
+			"help": "Points des cartes de votre Histoire, de vos Légendes ou de votre pile engloutie, sans les cartes Unrest",
+			"type": "number",
 			"min": -50,
 			"max": 300
 		},
 		{
 			"id": "troubles",
-			"libelle": "Cartes Unrest (troubles)",
-			"unite": "une carte Unrest",
-			"aide": "Nombre de cartes à flamme rouge, où qu'elles soient parmi vos cartes comptées : chacune retire 2 points",
-			"type": "compteur",
+			"label": "Cartes Unrest (troubles)",
+			"unit": "une carte Unrest",
+			"help": "Nombre de cartes à flamme rouge, où qu'elles soient parmi vos cartes comptées : chacune retire 2 points",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "effondrement",
-			"libelle": "Victoire par effondrement",
-			"aide": "La partie s'arrête aussitôt. Cochez pour qui a le moins de cartes Unrest. À égalité, cochez pour chaque personne concernée : leurs points les départagent",
+			"label": "Victoire par effondrement",
+			"help": "La partie s'arrête aussitôt. Cochez pour qui a le moins de cartes Unrest. À égalité, cochez pour chaque personne concernée : leurs points les départagent",
 			"section": "Seulement si la pile Unrest est vide",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-troubles",
-			"libelle": "Points des troubles",
-			"valeur": {
-				"produit": [
+			"label": "Points des troubles",
+			"value": {
+				"product": [
 					-2,
 					"troubles"
 				]
@@ -97,7 +97,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"progres",
 			"paquet",
 			"jeu",
@@ -106,12 +106,12 @@
 		]
 	},
 	"source": {
-		"titre": "Imperium: Horizons Rulebook, Osprey Games, livret anglais",
+		"title": "Imperium: Horizons Rulebook, Osprey Games, livret anglais",
 		"url": "https://www.ospreypublishing.com/media/1kmpbipw/imperium-horizons-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 17, comparé à la page 13 du livret Classics et Legends : même barème. Livret français non trouvé, les termes français sont donc les nôtres. Les 2 points retirés par carte Unrest se lisent sur une carte reproduite dans le livret et page 32. Les maximums de saisie sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 17, comparé à la page 13 du livret Classics et Legends : même barème. Livret français non trouvé, les termes français sont donc les nôtres. Les 2 points retirés par carte Unrest se lisent sur une carte reproduite dans le livret et page 32. Les maximums de saisie sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Ne comptez ni les cartes restées dans votre paquet Nation, ni celles de votre zone de Développement.",
 		"Laissez les cartes à leur place pendant le décompte : certaines valent plus ou moins selon l'endroit.",
 		"Égalité aux points : la victoire est partagée.",

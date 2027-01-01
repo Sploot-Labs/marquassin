@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle faction façonne le monde ?",
-	"champs": {
+	"title": "Quelle faction façonne le monde ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "brun"
+			"icon": "laurel",
+			"tint": "brown"
 		},
 		"feu": {
-			"icone": "feu",
-			"teinte": "rouge"
+			"icon": "fire",
+			"tint": "red"
 		},
 		"eau": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"terre": {
-			"icone": "montagne",
-			"teinte": "brun"
+			"icon": "mountain",
+			"tint": "brown"
 		},
 		"air": {
-			"icone": "plume",
-			"teinte": "gris"
+			"icon": "feather",
+			"tint": "gray"
 		},
 		"reseau": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"alchimistes": {
-			"icone": "pot",
-			"teinte": "noir"
+			"icon": "pot",
+			"tint": "black"
 		}
 	}
 }

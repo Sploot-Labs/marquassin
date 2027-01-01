@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "floriferous",
 	"version": 1,
-	"nom": "Floriferous",
-	"motsCles": [
+	"name": "Floriferous",
+	"keywords": [
 		"floriferous",
 		"fleurs",
 		"jardin",
@@ -14,118 +14,118 @@
 		"campardou",
 		"pencil first"
 	],
-	"symbole": "pot",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "pot",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pion Jardinier le plus haut",
-			"valeur": "position",
-			"sens": "plus-bas"
+			"label": "Pion Jardinier le plus haut",
+			"value": "position",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "compositions",
-			"libelle": "Cartes Composition",
-			"aide": "Arrangement. Pour chaque carte : 1, 3 ou 5 points si vous remplissez 1, 2 ou 3 conditions",
+			"label": "Cartes Composition",
+			"help": "Arrangement. Pour chaque carte : 1, 3 ou 5 points si vous remplissez 1, 2 ou 3 conditions",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "desirs",
-			"libelle": "Cartes Désir",
-			"aide": "Desire. Total des points de vos cartes. Une carte à échelle compte une seule fois, pour votre plus grande série",
+			"label": "Cartes Désir",
+			"help": "Desire. Total des points de vos cartes. Une carte à échelle compte une seule fois, pour votre plus grande série",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "primes",
-			"libelle": "Cartes Prime",
-			"aide": "Bounty. Total des points sous vos jetons Fleur : 5, 3 ou 2 par carte selon le jour de la réussite",
+			"label": "Cartes Prime",
+			"help": "Bounty. Total des points sous vos jetons Fleur : 5, 3 ou 2 par carte selon le jour de la réussite",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "sculptures",
-			"libelle": "Cartes Sculpture",
-			"unite": "une Sculpture",
-			"aide": "Nombre de cartes. L'application compare et donne 5, 3 ou 1 point. En solo, mettez 0",
+			"label": "Cartes Sculpture",
+			"unit": "une Sculpture",
+			"help": "Nombre de cartes. L'application compare et donne 5, 3 ou 1 point. En solo, mettez 0",
 			"section": "Cartes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "pierres",
-			"libelle": "Pierres",
-			"unite": "une Pierre",
-			"aide": "Nombre de pierres : 1 point pour 2",
+			"label": "Pierres",
+			"unit": "une Pierre",
+			"help": "Nombre de pierres : 1 point pour 2",
 			"section": "Pierres et thé",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "the",
-			"libelle": "Tasse de thé",
-			"aide": "Pour qui a le plus de Pierres. À égalité, au pion Jardinier le plus bas. En solo, si vous ne l'avez pas utilisée",
+			"label": "Tasse de thé",
+			"help": "Pour qui a le plus de Pierres. À égalité, au pion Jardinier le plus bas. En solo, si vous ne l'avez pas utilisée",
 			"section": "Pierres et thé",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		},
 		{
 			"id": "position",
-			"libelle": "Place du pion Jardinier",
-			"aide": "À la fin du troisième jour, en partant du haut. Le plus haut gagne. Ne change pas le total",
+			"label": "Place du pion Jardinier",
+			"help": "À la fin du troisième jour, en partant du haut. Le plus haut gagne. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-premier",
-			"libelle": "Plus grand nombre de Sculptures",
-			"valeur": {
+			"label": "Plus grand nombre de Sculptures",
+			"value": {
 				"max": [
 					"sculptures",
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": "sculptures"
+							"value": "sculptures"
 						}
 					}
 				]
@@ -133,33 +133,33 @@
 		},
 		{
 			"id": "interne-second",
-			"libelle": "Deuxième nombre de Sculptures",
-			"valeur": {
+			"label": "Deuxième nombre de Sculptures",
+			"value": {
 				"max": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"sculptures",
 								"<",
 								"interne-premier"
 							]
 						},
-						"alors": "sculptures",
-						"sinon": 0
+						"then": "sculptures",
+						"else": 0
 					},
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": {
-								"si": {
+							"value": {
+								"if": {
 									"compare": [
 										"sculptures",
 										"<",
 										"interne-premier"
 									]
 								},
-								"alors": "sculptures",
-								"sinon": 0
+								"then": "sculptures",
+								"else": 0
 							}
 						}
 					}
@@ -168,33 +168,33 @@
 		},
 		{
 			"id": "interne-troisieme",
-			"libelle": "Troisième nombre de Sculptures",
-			"valeur": {
+			"label": "Troisième nombre de Sculptures",
+			"value": {
 				"max": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"sculptures",
 								"<",
 								"interne-second"
 							]
 						},
-						"alors": "sculptures",
-						"sinon": 0
+						"then": "sculptures",
+						"else": 0
 					},
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": {
-								"si": {
+							"value": {
+								"if": {
 									"compare": [
 										"sculptures",
 										"<",
 										"interne-second"
 									]
 								},
-								"alors": "sculptures",
-								"sinon": 0
+								"then": "sculptures",
+								"else": 0
 							}
 						}
 					}
@@ -203,44 +203,44 @@
 		},
 		{
 			"id": "points-sculptures",
-			"libelle": "Points des Sculptures",
-			"valeur": {
-				"si": {
+			"label": "Points des Sculptures",
+			"value": {
+				"if": {
 					"compare": [
 						"sculptures",
 						"=",
 						0
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"si": {
+				"then": 0,
+				"else": {
+					"if": {
 						"compare": [
 							"sculptures",
 							"=",
 							"interne-premier"
 						]
 					},
-					"alors": 5,
-					"sinon": {
-						"si": {
+					"then": 5,
+					"else": {
+						"if": {
 							"compare": [
 								"sculptures",
 								"=",
 								"interne-second"
 							]
 						},
-						"alors": 3,
-						"sinon": {
-							"si": {
+						"then": 3,
+						"else": {
+							"if": {
 								"compare": [
 									"sculptures",
 									"=",
 									"interne-troisieme"
 								]
 							},
-							"alors": 1,
-							"sinon": 0
+							"then": 1,
+							"else": 0
 						}
 					}
 				}
@@ -248,8 +248,8 @@
 		},
 		{
 			"id": "points-pierres",
-			"libelle": "Points des Pierres",
-			"valeur": {
+			"label": "Points des Pierres",
+			"value": {
 				"quotient": [
 					"pierres",
 					2
@@ -258,7 +258,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"compositions",
 			"desirs",
 			"primes",
@@ -268,12 +268,12 @@
 		]
 	},
 	"source": {
-		"titre": "Floriferous, livret anglais, Pencil First Games, 2021",
+		"title": "Floriferous, livret anglais, Pencil First Games, 2021",
 		"url": "https://www.rulespal.com/rulebooks/floriferous.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 10 à 13, solo page 18. Pas d'édition française trouvée : les noms français des cartes sont les nôtres. Copie du livret hébergée par RulesPal. Plafond des cartes Désir choisi large."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 10 à 13, solo page 18. Pas d'édition française trouvée : les noms français des cartes sont les nôtres. Copie du livret hébergée par RulesPal. Plafond des cartes Désir choisi large."
 	},
-	"remarques": [
+	"notes": [
 		"Sculptures : à égalité, chacun marque les points de la place, et le nombre suivant prend la place suivante. Sans Sculpture, aucun point.",
 		"Égalité au total : le pion Jardinier le plus haut à la fin du troisième jour l'emporte.",
 		"En solo, on joue sans les cartes Sculpture et le total se compare au tableau du livret."

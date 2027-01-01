@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : la région de Granada seule, avec les deux bonus",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : la région de Granada seule, avec les deux bonus",
+		"rounds": 1,
+		"entries": {
 			"Vous": {
 				"0": {
 					"castillo": 0,
@@ -28,19 +28,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vous": 10,
 			"Orange": 1,
 			"Vert": 1
 		},
-		"gagnants": [
+		"winners": [
 			"Vous"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois décomptes, égalité au Castillo et décomptes spéciaux",
-		"manches": 3,
-		"saisies": {
+		"name": "exemple inventé : trois décomptes, égalité au Castillo et décomptes spéciaux",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"castillo": 3,
@@ -126,20 +126,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 67,
 			"C": 56,
 			"D": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : victoire partagée à deux",
-		"manches": 3,
-		"saisies": {
+		"name": "exemple inventé : victoire partagée à deux",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"castillo": 5,
@@ -181,11 +181,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 82,
 			"B": 82
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

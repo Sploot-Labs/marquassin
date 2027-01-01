@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple calculé à la main, victoire à la fortune",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple calculé à la main, victoire à la fortune",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "billets": 640,
@@ -26,19 +26,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 2690,
       "B": 2410,
       "C": 205
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   },
   {
-    "nom": "exemple construit, égalité partagée",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple construit, égalité partagée",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "billets": 500,
@@ -52,19 +52,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 900,
       "B": 900
     },
-    "gagnants": [
+    "winners": [
       "A",
       "B"
     ]
   },
   {
-    "nom": "exemple construit, victoire par faillite sans compter la fortune",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple construit, victoire par faillite sans compter la fortune",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {}
       },
@@ -77,12 +77,12 @@
         "0": {}
       }
     },
-    "totaux": {
+    "totals": {
       "A": null,
       "B": null,
       "C": null
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   }

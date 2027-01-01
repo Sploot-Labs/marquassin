@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 19, Violet : 13 pièces, sans les 2 marchandises dessinées dans les usines ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 19, Violet : 13 pièces, sans les 2 marchandises dessinées dans les usines ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 109,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 188,
 			"B": 111
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : le dessin de la page 19 avec ses 15 pièces, soit 5 points et non les 4 du texte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : le dessin de la page 19 avec ses 15 pièces, soit 5 points et non les 4 du texte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 109,
@@ -65,18 +65,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 189,
 			"B": 111
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, la personne qui a joué le plus tard l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, la personne qui a joué le plus tard l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -106,12 +106,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 112,
 			"B": 112,
 			"C": 100
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

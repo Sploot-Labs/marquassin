@@ -16,7 +16,7 @@ const [id, dossier] = process.argv.slice(2);
 const jeu = loadPhotoGames().get(id ?? '');
 if (!jeu || !dossier) throw new Error('Usage : node scripts/photo-trial.ts <jeu> <dossier>, pour un jeu qui a une fiche photo.');
 const attendu = JSON.parse(readFileSync(join(dossier, 'attendu.json'), 'utf8')) as Record<string, Record<string, Value>>;
-const champs = fieldsOf(jeu.feuille, 0);
+const champs = fieldsOf(jeu.sheet, 0);
 for (const [photo, lignes] of Object.entries(attendu))
 	for (const c of champs) if (!Object.hasOwn(lignes, c.id)) throw new Error(`${photo} : la ligne « ${c.id} » manque dans attendu.json.`);
 
@@ -34,20 +34,20 @@ async function essayer(photo: string, lignes: Record<string, Value>) {
 	total += champs.length;
 	try {
 		const l = await lire(jeu!, readFileSync(join(dossier!, photo)).toString('base64'));
-		if (!l.lisible) sortie.push(`  illisible : ${l.probleme}`);
+		if (!l.readable) sortie.push(`  illisible : ${l.problem}`);
 		for (const c of champs) {
-			const ligne = l.champs[c.id]!;
-			const lue = l.lisible ? readValue(c, ligne) : null;
+			const ligne = l.fields[c.id]!;
+			const lue = l.readable ? readValue(c, ligne) : null;
 			if (JSON.stringify(lue) === JSON.stringify(lignes[c.id])) {
 				justes++;
 				continue;
 			}
 			fausses[c.id] = (fausses[c.id] ?? 0) + 1;
-			const signalee = !l.lisible || needsCheck(ligne);
+			const signalee = !l.readable || needsCheck(ligne);
 			if (!signalee) muettes++;
 			sortie.push(`  ${c.id} : lu ${JSON.stringify(lue)}, attendu ${JSON.stringify(lignes[c.id])}${signalee ? ', signalé' : ', NON SIGNALÉ'}`);
-			for (const e of ligne.elements) sortie.push(`    ${e.valeur} ${e.libelle}${e.sur ? '' : ' (douteux)'}`);
-			if (ligne.doute) sortie.push(`    doute : ${ligne.doute}`);
+			for (const e of ligne.items) sortie.push(`    ${e.value} ${e.label}${e.certain ? '' : ' (douteux)'}`);
+			if (ligne.doubt) sortie.push(`    doute : ${ligne.doubt}`);
 		}
 	} catch (e) {
 		for (const c of champs) fausses[c.id] = (fausses[c.id] ?? 0) + 1;

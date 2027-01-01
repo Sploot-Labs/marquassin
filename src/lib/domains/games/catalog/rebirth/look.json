@@ -1,33 +1,33 @@
 {
-	"titre": "Quel clan fait renaître sa terre ?",
-	"champs": {
+	"title": "Quel clan fait renaître sa terre ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"villes": {
-			"icone": "maison",
-			"teinte": "turquoise"
+			"icon": "house",
+			"tint": "turquoise"
 		},
 		"chateaux": {
-			"icone": "tour",
-			"teinte": "rose"
+			"icon": "tower",
+			"tint": "pink"
 		},
 		"missions": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"premier-chateau": {
-			"icone": "trefle",
-			"teinte": "blanc"
+			"icon": "clover",
+			"tint": "white"
 		},
 		"stirling": {
-			"icone": "trefle",
-			"teinte": "vert"
+			"icon": "clover",
+			"tint": "green"
 		},
 		"tara": {
-			"icone": "montagne",
-			"teinte": "vert"
+			"icon": "mountain",
+			"tint": "green"
 		}
 	}
 }

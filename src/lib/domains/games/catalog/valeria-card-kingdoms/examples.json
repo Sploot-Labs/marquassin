@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie à trois, avec les 5 points de Duc de l'exemple du livret page 15",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois, avec les 5 points de Duc de l'exemple du livret page 15",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"monstres": 14,
@@ -28,19 +28,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 42,
 			"C": 41
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, le moins de cartes l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, le moins de cartes l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"monstres": 12,
@@ -60,18 +60,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucun Monstre, aucun Domaine, contre un score élevé",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucun Monstre, aucun Domaine, contre un score élevé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"monstres": 0,
@@ -89,11 +89,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": 124
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : décompte de Jakub (67 $), adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : décompte de Jakub (67 $), adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 11,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 67,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "livret : Jakub sans aucune quête (15 $ de gloire), adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : Jakub sans aucune quête (15 $ de gloire), adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 11,
@@ -53,18 +53,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 52,
 			"B": 54
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par le total des catégories Gloire",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par le total des catégories Gloire",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 10,
@@ -95,19 +95,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 56,
 			"B": 56,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 12,
@@ -129,11 +129,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

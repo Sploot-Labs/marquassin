@@ -6,6 +6,6 @@ export type Identity = ReturnType<ReturnType<typeof createIdentity>>;
 export const createIdentity =
 	({ one }: Context, groups: Groups) =>
 	(account: string) => ({
-		compte: one<{ id: string; nom: string }>('SELECT id, nom FROM comptes WHERE id = ?', account),
-		groupes: groups.listFor(account)
+		account: one<{ id: string; name: string }>('SELECT id, name FROM accounts WHERE id = ?', account),
+		groups: groups.listFor(account)
 	});

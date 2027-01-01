@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : vases et autres cartes Trésor",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : vases et autres cartes Trésor",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 86,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 96
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : cinquième vase à 4 pièces, égalité départagée aux tours",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cinquième vase à 4 pièces, égalité départagée aux tours",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 80,
@@ -53,18 +53,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 100
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : mêmes tours, départage aux villages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : mêmes tours, départage aux villages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 70,
@@ -84,18 +84,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 75,
@@ -115,11 +115,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

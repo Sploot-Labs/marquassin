@@ -5,7 +5,7 @@ import type { Sheet } from './sheet.ts';
 export interface Box {
 	mm: number[] | null;
 	/** False: to be measured by oneself. */
-	sur: boolean;
+	certain: boolean;
 }
 /** What `npm run games` gathers for each game in src/lib/generated/games. A free sheet has neither look nor box. */
 export interface GameFile {

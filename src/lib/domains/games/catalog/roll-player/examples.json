@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : l'armure du Clerc, 4 cartes de Maille, seule partie chiffrée ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret : l'armure du Clerc, 4 cartes de Maille, seule partie chiffrée ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"armure": 7,
@@ -16,18 +16,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : décompte complet à trois, alignement négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : décompte complet à trois, alignement négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 9,
@@ -65,19 +65,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 26,
 			"C": 21
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée à l'or",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée à l'or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 10,
@@ -103,18 +103,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : même or, départage au moins de dés de Classe",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : même or, départage au moins de dés de Classe",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 10,
@@ -140,18 +140,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 10,
@@ -177,19 +177,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : solo, 17 pièces d'or rapportent 2 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : solo, 17 pièces d'or rapportent 2 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 10,
@@ -203,10 +203,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 11 (A), avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 11 (A), avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"industrie": 10,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 66,
 			"B": 37
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité partagée, avec trois Exploits",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité partagée, avec trois Exploits",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"exploit-1": 4,
@@ -91,20 +91,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 49,
 			"C": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : pistes au-delà de 15, et total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pistes au-delà de 15, et total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"industrie": 18,
@@ -132,11 +132,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 116,
 			"B": -6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

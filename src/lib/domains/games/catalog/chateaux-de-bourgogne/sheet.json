@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "chateaux-de-bourgogne",
 	"version": 1,
-	"nom": "Les Châteaux de Bourgogne",
-	"motsCles": [
+	"name": "Les Châteaux de Bourgogne",
+	"keywords": [
 		"the castles of burgundy",
 		"die burgen von burgund",
 		"stefan feld",
@@ -12,165 +12,165 @@
 		"dés",
 		"tuiles"
 	],
-	"symbole": "hexagone",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "hexagon",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Moins de cases vides",
-			"valeur": "vides",
-			"sens": "plus-bas"
+			"label": "Moins de cases vides",
+			"value": "vides",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Dernière place dans l'ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-haut"
+			"label": "Dernière place dans l'ordre du tour",
+			"value": "ordre",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Votre total après la cinquième phase, avec les 100 ou 200 points de votre tuile",
-			"type": "nombre",
+			"label": "Piste de score",
+			"help": "Votre total après la cinquième phase, avec les 100 ou 200 points de votre tuile",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "marchandises",
-			"libelle": "Marchandises invendues",
-			"unite": "une marchandise invendue",
-			"aide": "1 point par tuile",
+			"label": "Marchandises invendues",
+			"unit": "une marchandise invendue",
+			"help": "1 point par tuile",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 42
 		},
 		{
 			"id": "pepites",
-			"libelle": "Pépites d'argent restantes",
-			"unite": "une pépite",
-			"aide": "1 point par pépite",
+			"label": "Pépites d'argent restantes",
+			"unit": "une pépite",
+			"help": "1 point par pépite",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "ouvriers",
-			"libelle": "Tuiles ouvrier restantes",
-			"unite": "une tuile ouvrier",
-			"aide": "1 point pour deux tuiles",
+			"label": "Tuiles ouvrier restantes",
+			"unit": "une tuile ouvrier",
+			"help": "1 point pour deux tuiles",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "types-vendus",
-			"libelle": "Tuile 15 : types vendus",
-			"unite": "un type de marchandise vendu",
-			"aide": "3 points par type de marchandises vendu, si vous avez cette tuile",
+			"label": "Tuile 15 : types vendus",
+			"unit": "un type de marchandise vendu",
+			"help": "3 points par type de marchandises vendu, si vous avez cette tuile",
 			"section": "Tuiles jaunes de votre domaine",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "batiments",
-			"libelle": "Tuiles 16 à 23 : bâtiments visés",
-			"unite": "un bâtiment visé",
-			"aide": "4 points par bâtiment du type montré ; additionnez toutes vos tuiles de ce genre",
+			"label": "Tuiles 16 à 23 : bâtiments visés",
+			"unit": "un bâtiment visé",
+			"help": "4 points par bâtiment du type montré ; additionnez toutes vos tuiles de ce genre",
 			"section": "Tuiles jaunes de votre domaine",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 56
 		},
 		{
 			"id": "animaux",
-			"libelle": "Tuile 24 : types d'animaux",
-			"unite": "un type d'animal",
-			"aide": "4 points par type d'animal présent dans votre domaine, si vous avez cette tuile",
+			"label": "Tuile 24 : types d'animaux",
+			"unit": "un type d'animal",
+			"help": "4 points par type d'animal présent dans votre domaine, si vous avez cette tuile",
 			"section": "Tuiles jaunes de votre domaine",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "vendues",
-			"libelle": "Tuile 25 : marchandises vendues",
-			"unite": "une marchandise vendue",
-			"aide": "1 point par tuile vendue, si vous avez cette tuile",
+			"label": "Tuile 25 : marchandises vendues",
+			"unit": "une marchandise vendue",
+			"help": "1 point par tuile vendue, si vous avez cette tuile",
 			"section": "Tuiles jaunes de votre domaine",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 42
 		},
 		{
 			"id": "bonus",
-			"libelle": "Tuile 26 : tuiles bonus",
-			"unite": "une tuile bonus",
-			"aide": "2 points par tuile bonus, grande ou petite, si vous avez cette tuile",
+			"label": "Tuile 26 : tuiles bonus",
+			"unit": "une tuile bonus",
+			"help": "2 points par tuile bonus, grande ou petite, si vous avez cette tuile",
 			"section": "Tuiles jaunes de votre domaine",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "vides",
-			"libelle": "Cases vides du domaine",
-			"unite": "une case vide",
-			"aide": "Le moins de cases vides l'emporte",
+			"label": "Cases vides du domaine",
+			"unit": "une case vide",
+			"help": "Le moins de cases vides l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 37
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "Si les cases vides sont aussi à égalité, la personne qui joue le plus tard l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "Si les cases vides sont aussi à égalité, la personne qui joue le plus tard l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "reserve",
-			"libelle": "Points de la réserve",
-			"valeur": {
-				"somme": [
+			"label": "Points de la réserve",
+			"value": {
+				"sum": [
 					"marchandises",
 					"pepites",
 					{
@@ -184,30 +184,30 @@
 		},
 		{
 			"id": "jaunes",
-			"libelle": "Points des tuiles jaunes",
-			"valeur": {
-				"somme": [
+			"label": "Points des tuiles jaunes",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							3,
 							"types-vendus"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"batiments"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"animaux"
 						]
 					},
 					"vendues",
 					{
-						"produit": [
+						"product": [
 							2,
 							"bonus"
 						]
@@ -217,19 +217,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"reserve",
 			"jaunes"
 		]
 	},
 	"source": {
-		"titre": "Règle Les Châteaux de Bourgogne, alea et Ravensburger, première édition",
+		"title": "Règle Les Châteaux de Bourgogne, alea et Ravensburger, première édition",
 		"url": "https://cdn.1j1ju.com/medias/8a/af/e4-die-burgen-von-burgund-les-chateaux-de-bourgogne-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, comparée au livret anglais de la même édition. Les éditions de 2019 et suivantes, leurs extensions et le jeu en solo n'ont pas été vérifiés."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, comparée au livret anglais de la même édition. Les éditions de 2019 et suivantes, leurs extensions et le jeu en solo n'ont pas été vérifiés."
 	},
-	"remarques": [
+	"notes": [
 		"Animaux, districts terminés, ventes et tuiles bonus se marquent sur la piste pendant la partie.",
 		"Les tuiles hexagonales restées dans votre stock ne rapportent rien.",
 		"Pour chaque tuile jaune, remplissez la ligne seulement si la tuile est posée dans votre domaine."

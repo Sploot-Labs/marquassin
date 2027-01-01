@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "anno-1800",
 	"version": 1,
-	"nom": "Anno 1800 : le jeu de plateau",
-	"motsCles": [
+	"name": "Anno 1800 : le jeu de plateau",
+	"keywords": [
 		"anno 1800 the board game",
 		"anno 1800 das brettspiel",
 		"iello",
@@ -13,177 +13,177 @@
 		"industrie",
 		"îles"
 	],
-	"symbole": "usine",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "factory",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Usines, chantiers navals et navires",
-			"valeur": "constructions",
-			"sens": "plus-haut"
+			"label": "Usines, chantiers navals et navires",
+			"value": "constructions",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Cartes en main",
-			"valeur": "main",
-			"sens": "plus-bas"
+			"label": "Cartes en main",
+			"value": "main",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "cartes-3",
-			"libelle": "Cartes à 3 points",
-			"unite": "une carte",
-			"aide": "Fermiers et Ouvriers, face visible ou cachée",
+			"label": "Cartes à 3 points",
+			"unit": "une carte",
+			"help": "Fermiers et Ouvriers, face visible ou cachée",
 			"section": "Cartes Citoyen jouées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 102
 		},
 		{
 			"id": "cartes-5",
-			"libelle": "Cartes à 5 points",
-			"unite": "une carte",
-			"aide": "Nouveau Monde, face visible ou cachée",
+			"label": "Cartes à 5 points",
+			"unit": "une carte",
+			"help": "Nouveau Monde, face visible ou cachée",
 			"section": "Cartes Citoyen jouées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 102
 		},
 		{
 			"id": "cartes-8",
-			"libelle": "Cartes à 8 points",
-			"unite": "une carte",
-			"aide": "Artisans, Ingénieurs et Investisseurs, face visible ou cachée",
+			"label": "Cartes à 8 points",
+			"unit": "une carte",
+			"help": "Artisans, Ingénieurs et Investisseurs, face visible ou cachée",
 			"section": "Cartes Citoyen jouées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 102
 		},
 		{
 			"id": "expedition",
-			"libelle": "Cartes Expédition",
-			"aide": "Points sous les cases occupées par vos cubes, sans le bonus des objectifs Zoo et Musée",
+			"label": "Cartes Expédition",
+			"help": "Points sous les cases occupées par vos cubes, sans le bonus des objectifs Zoo et Musée",
 			"section": "Expéditions, Or et Feu d'artifice",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "or",
-			"libelle": "Or restant",
-			"aide": "Valeur totale de votre Or : 1 point pour 3",
+			"label": "Or restant",
+			"help": "Valeur totale de votre Or : 1 point pour 3",
 			"section": "Expéditions, Or et Feu d'artifice",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "feux",
-			"libelle": "Jeton Feu d'artifice",
-			"aide": "7 points pour qui a déclenché la fin de partie",
+			"label": "Jeton Feu d'artifice",
+			"help": "7 points pour qui a déclenché la fin de partie",
 			"section": "Expéditions, Or et Feu d'artifice",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 7,
 			"exclusive": true
 		},
 		{
 			"id": "objectif-1",
-			"libelle": "Objectif 1",
-			"aide": "Points de cette carte pour vous. Laissez vide si elle ne donne qu'un effet en cours de partie",
+			"label": "Objectif 1",
+			"help": "Points de cette carte pour vous. Laissez vide si elle ne donne qu'un effet en cours de partie",
 			"section": "Cartes Objectif",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 200
 		},
 		{
 			"id": "objectif-2",
-			"libelle": "Objectif 2",
-			"aide": "Même ordre de cartes pour tout le monde",
+			"label": "Objectif 2",
+			"help": "Même ordre de cartes pour tout le monde",
 			"section": "Cartes Objectif",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 200
 		},
 		{
 			"id": "objectif-3",
-			"libelle": "Objectif 3",
-			"aide": "Même ordre de cartes pour tout le monde",
+			"label": "Objectif 3",
+			"help": "Même ordre de cartes pour tout le monde",
 			"section": "Cartes Objectif",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 200
 		},
 		{
 			"id": "objectif-4",
-			"libelle": "Objectif 4",
-			"aide": "Même ordre de cartes pour tout le monde",
+			"label": "Objectif 4",
+			"help": "Même ordre de cartes pour tout le monde",
 			"section": "Cartes Objectif",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 200
 		},
 		{
 			"id": "objectif-5",
-			"libelle": "Objectif 5",
-			"aide": "Même ordre de cartes pour tout le monde",
+			"label": "Objectif 5",
+			"help": "Même ordre de cartes pour tout le monde",
 			"section": "Cartes Objectif",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 200
 		},
 		{
 			"id": "constructions",
-			"libelle": "Usines, chantiers navals et navires",
-			"aide": "Tuiles préimprimées non recouvertes comprises ; le plus grand nombre l'emporte",
+			"label": "Usines, chantiers navals et navires",
+			"help": "Tuiles préimprimées non recouvertes comprises ; le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "main",
-			"libelle": "Cartes Citoyen en main",
-			"aide": "Si l'égalité persiste, le plus petit nombre l'emporte",
+			"label": "Cartes Citoyen en main",
+			"help": "Si l'égalité persiste, le plus petit nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 102
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-population",
-			"libelle": "Points des cartes Citoyen",
-			"valeur": {
-				"somme": [
+			"label": "Points des cartes Citoyen",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							3,
 							"cartes-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							8,
 							"cartes-8"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							5,
 							"cartes-5"
 						]
@@ -193,8 +193,8 @@
 		},
 		{
 			"id": "points-or",
-			"libelle": "Points de l'Or",
-			"valeur": {
+			"label": "Points de l'Or",
+			"value": {
 				"quotient": [
 					"or",
 					3
@@ -203,7 +203,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-population",
 			"expedition",
 			"points-or",
@@ -216,12 +216,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Anno 1800 : le jeu de plateau, Iello, jeu de base",
+		"title": "Règle Anno 1800 : le jeu de plateau, Iello, jeu de base",
 		"url": "https://iello.fr/wp-content/uploads/2021/11/Anno1800_Manual_FR_light.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 11, cartes Objectif page 12, lignes de la fiche de score officielle. L'égalité à la première place des objectifs de majorité est précisée d'après le livret anglais. L'extension et les aventures en solo ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 11, cartes Objectif page 12, lignes de la fiche de score officielle. L'égalité à la première place des objectifs de majorité est précisée d'après le livret anglais. L'extension et les aventures en solo ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"Chaque cube Citoyen n'occupe qu'une seule case de carte Expédition, et une carte incomplète rapporte quand même ses cases occupées.",
 		"Objectifs de majorité : 10 points pour le plus grand nombre et 4 pour le deuxième. À égalité, tout le monde reçoit les points, et les 4 points sont toujours attribués.",
 		"Pyrophorien fait perdre 2 points par carte Citoyen encore en main : saisissez un nombre négatif.",

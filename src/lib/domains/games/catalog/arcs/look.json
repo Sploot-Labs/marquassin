@@ -1,25 +1,25 @@
 {
-	"titre": "Qui domine les Confins ?",
-	"champs": {
+	"title": "Qui domine les Confins ?",
+	"fields": {
 		"ambitions": {
-			"icone": "trophee",
-			"teinte": "turquoise"
+			"icon": "trophy",
+			"tint": "turquoise"
 		},
 		"remportees": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"cites": {
-			"icone": "immeuble",
-			"teinte": "orange"
+			"icon": "building",
+			"tint": "orange"
 		},
 		"autre": {
-			"icone": "carte",
-			"teinte": "violet"
+			"icon": "card",
+			"tint": "purple"
 		},
 		"ordre": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		}
 	}
 }

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "almadi",
 	"version": 1,
-	"nom": "Almadi",
-	"motsCles": [
+	"name": "Almadi",
+	"keywords": [
 		"shéhérazade",
 		"mille et une nuits",
 		"oasis",
@@ -15,137 +15,137 @@
 		"funnyfox",
 		"hachette"
 	],
-	"symbole": "soleil",
-	"ambiance": "mosaique",
-	"joueurs": {
+	"symbol": "sun",
+	"theme": "mosaic",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "oasis",
-			"libelle": "Oasis groupées",
-			"unite": "une Oasis groupée",
-			"aide": "Toutes vos Oasis qui touchent au moins une autre Oasis, tous groupes confondus : 3 points chacune",
+			"label": "Oasis groupées",
+			"unit": "une Oasis groupée",
+			"help": "Toutes vos Oasis qui touchent au moins une autre Oasis, tous groupes confondus : 3 points chacune",
 			"section": "Paysages",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "grand-groupe",
-			"libelle": "Plus grand groupe d'Oasis",
-			"unite": "une Oasis dans le plus grand groupe",
-			"aide": "Nombre d'Oasis de votre plus grand groupe, 0 si elles sont toutes isolées. Le plus grand de la table gagne 6 points, égalités comprises",
+			"label": "Plus grand groupe d'Oasis",
+			"unit": "une Oasis dans le plus grand groupe",
+			"help": "Nombre d'Oasis de votre plus grand groupe, 0 si elles sont toutes isolées. Le plus grand de la table gagne 6 points, égalités comprises",
 			"section": "Paysages",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "capacite",
-			"libelle": "Capacité des caravanes",
-			"aide": "Par groupe de 1, 2, 3, 4, 5, 6, 7 ou 8 Caravanes et plus : 2, 5, 10, 15, 20, 35, 50 ou 65. Additionnez vos groupes",
+			"label": "Capacité des caravanes",
+			"help": "Par groupe de 1, 2, 3, 4, 5, 6, 7 ou 8 Caravanes et plus : 2, 5, 10, 15, 20, 35, 50 ou 65. Additionnez vos groupes",
 			"section": "Paysages",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "marchandises",
-			"libelle": "Marchandises",
-			"aide": "Celles de vos Marchés et de vos cartes Étal : 1 point chacune, dans la limite de la capacité",
+			"label": "Marchandises",
+			"help": "Celles de vos Marchés et de vos cartes Étal : 1 point chacune, dans la limite de la capacité",
 			"section": "Paysages",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "palais",
-			"libelle": "Palais",
-			"aide": "Par Palais : 1 point par Oasis ou Marché adjacent, plus 1 pour lui-même s'il en touche au moins un",
+			"label": "Palais",
+			"help": "Par Palais : 1 point par Oasis ou Marché adjacent, plus 1 pour lui-même s'il en touche au moins un",
 			"section": "Paysages",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 110
 		},
 		{
 			"id": "jarres",
-			"libelle": "Jarres activées",
-			"unite": "une jarre activée",
-			"aide": "1 point chacune",
+			"label": "Jarres activées",
+			"unit": "une jarre activée",
+			"help": "1 point chacune",
 			"section": "Jarres, mosaïques et objectifs",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "mosaiques",
-			"libelle": "Mosaïques",
-			"aide": "Points des Palais qui reçoivent une Mosaïque, comptés une seconde fois. Une seule Mosaïque par Palais",
+			"label": "Mosaïques",
+			"help": "Points des Palais qui reçoivent une Mosaïque, comptés une seconde fois. Une seule Mosaïque par Palais",
 			"section": "Jarres, mosaïques et objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 220
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs réalisés",
-			"aide": "Total des points de vos cartes réalisées",
+			"label": "Objectifs réalisés",
+			"help": "Total des points de vos cartes réalisées",
 			"section": "Jarres, mosaïques et objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "objectifs-manques",
-			"libelle": "Objectifs non réalisés",
-			"aide": "Total des points de ces cartes, sans le signe moins : la feuille les retire",
+			"label": "Objectifs non réalisés",
+			"help": "Total des points de ces cartes, sans le signe moins : la feuille les retire",
 			"section": "Jarres, mosaïques et objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "rubis",
-			"libelle": "Rubis",
-			"unite": "un rubis",
-			"aide": "Nombre de rubis en votre possession : la feuille établit le classement et donne les points",
+			"label": "Rubis",
+			"unit": "un rubis",
+			"help": "Nombre de rubis en votre possession : la feuille établit le classement et donne les points",
 			"section": "Rubis",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "avec-personnages",
-			"libelle": "Partie avec les Personnages",
-			"aide": "Une seule personne la coche pour toute la table. Les rubis valent alors 1 point la paire, sans classement. La case ne donne pas de point",
+			"label": "Partie avec les Personnages",
+			"help": "Une seule personne la coche pour toute la table. Les rubis valent alors 1 point la paire, sans classement. La case ne donne pas de point",
 			"section": "Variante Personnages",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "personnages",
-			"libelle": "Points des Personnages",
-			"aide": "Points ajoutés par les Personnages que vous avez recrutés",
+			"label": "Points des Personnages",
+			"help": "Points ajoutés par les Personnages que vous avez recrutés",
 			"section": "Variante Personnages",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-oasis",
-			"libelle": "Points des Oasis",
-			"valeur": {
-				"produit": [
+			"label": "Points des Oasis",
+			"value": {
+				"product": [
 					3,
 					"oasis"
 				]
@@ -153,10 +153,10 @@
 		},
 		{
 			"id": "bonus-oasis",
-			"libelle": "Bonus du plus grand groupe d'Oasis",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Bonus du plus grand groupe d'Oasis",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"grand-groupe",
@@ -169,23 +169,23 @@
 								"grand-groupe",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "grand-groupe"
+										"value": "grand-groupe"
 									}
 								}
 							]
 						}
 					]
 				},
-				"alors": 6,
-				"sinon": 0
+				"then": 6,
+				"else": 0
 			}
 		},
 		{
 			"id": "points-caravanes",
-			"libelle": "Points des Caravanes",
-			"valeur": {
+			"label": "Points des Caravanes",
+			"value": {
 				"min": [
 					"capacite",
 					"marchandises"
@@ -194,22 +194,22 @@
 		},
 		{
 			"id": "interne-variante",
-			"libelle": "Personnages en jeu",
-			"valeur": {
+			"label": "Personnages en jeu",
+			"value": {
 				"max": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"avec-personnages",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"avec-personnages",
 											0
 										]
@@ -224,229 +224,229 @@
 		},
 		{
 			"id": "interne-tri-1",
-			"libelle": "Rubis après le tri 1",
-			"valeur": {
-				"si": {
+			"label": "Rubis après le tri 1",
+			"value": {
+				"if": {
 					"compare": [
 						"rubis",
 						">=",
 						{
-							"autres": {
+							"others": {
 								"operation": "max",
-								"valeur": "rubis"
+								"value": "rubis"
 							}
 						}
 					]
 				},
-				"alors": -1,
-				"sinon": "rubis"
+				"then": -1,
+				"else": "rubis"
 			}
 		},
 		{
 			"id": "interne-tri-2",
-			"libelle": "Rubis après le tri 2",
-			"valeur": {
-				"si": {
+			"label": "Rubis après le tri 2",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-tri-1",
 						"<",
 						0
 					]
 				},
-				"alors": -1,
-				"sinon": {
-					"si": {
+				"then": -1,
+				"else": {
+					"if": {
 						"compare": [
 							"interne-tri-1",
 							">=",
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "interne-tri-1"
+									"value": "interne-tri-1"
 								}
 							}
 						]
 					},
-					"alors": -1,
-					"sinon": "interne-tri-1"
+					"then": -1,
+					"else": "interne-tri-1"
 				}
 			}
 		},
 		{
 			"id": "interne-tri-3",
-			"libelle": "Rubis après le tri 3",
-			"valeur": {
-				"si": {
+			"label": "Rubis après le tri 3",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-tri-2",
 						"<",
 						0
 					]
 				},
-				"alors": -1,
-				"sinon": {
-					"si": {
+				"then": -1,
+				"else": {
+					"if": {
 						"compare": [
 							"interne-tri-2",
 							">=",
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "interne-tri-2"
+									"value": "interne-tri-2"
 								}
 							}
 						]
 					},
-					"alors": -1,
-					"sinon": "interne-tri-2"
+					"then": -1,
+					"else": "interne-tri-2"
 				}
 			}
 		},
 		{
 			"id": "interne-tri-4",
-			"libelle": "Rubis après le tri 4",
-			"valeur": {
-				"si": {
+			"label": "Rubis après le tri 4",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-tri-3",
 						"<",
 						0
 					]
 				},
-				"alors": -1,
-				"sinon": {
-					"si": {
+				"then": -1,
+				"else": {
+					"if": {
 						"compare": [
 							"interne-tri-3",
 							">=",
 							{
-								"autres": {
+								"others": {
 									"operation": "max",
-									"valeur": "interne-tri-3"
+									"value": "interne-tri-3"
 								}
 							}
 						]
 					},
-					"alors": -1,
-					"sinon": "interne-tri-3"
+					"then": -1,
+					"else": "interne-tri-3"
 				}
 			}
 		},
 		{
 			"id": "interne-devant-1",
-			"libelle": "Personnes placées au tri 1",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": {
-						"si": {
+			"label": "Personnes placées au tri 1",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": {
+						"if": {
 							"compare": [
 								"interne-tri-1",
 								"<",
 								0
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				}
 			}
 		},
 		{
 			"id": "interne-devant-2",
-			"libelle": "Personnes placées au tri 2",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": {
-						"si": {
+			"label": "Personnes placées au tri 2",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": {
+						"if": {
 							"compare": [
 								"interne-tri-2",
 								"<",
 								0
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				}
 			}
 		},
 		{
 			"id": "interne-devant-3",
-			"libelle": "Personnes placées au tri 3",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": {
-						"si": {
+			"label": "Personnes placées au tri 3",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": {
+						"if": {
 							"compare": [
 								"interne-tri-3",
 								"<",
 								0
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				}
 			}
 		},
 		{
 			"id": "interne-rang",
-			"libelle": "Rang aux rubis",
-			"valeur": {
-				"si": {
+			"label": "Rang aux rubis",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-tri-1",
 						"<",
 						0
 					]
 				},
-				"alors": 1,
-				"sinon": {
-					"si": {
+				"then": 1,
+				"else": {
+					"if": {
 						"compare": [
 							"interne-tri-2",
 							"<",
 							0
 						]
 					},
-					"alors": {
-						"somme": [
+					"then": {
+						"sum": [
 							1,
 							"interne-devant-1"
 						]
 					},
-					"sinon": {
-						"si": {
+					"else": {
+						"if": {
 							"compare": [
 								"interne-tri-3",
 								"<",
 								0
 							]
 						},
-						"alors": {
-							"somme": [
+						"then": {
+							"sum": [
 								1,
 								"interne-devant-2"
 							]
 						},
-						"sinon": {
-							"si": {
+						"else": {
+							"if": {
 								"compare": [
 									"interne-tri-4",
 									"<",
 									0
 								]
 							},
-							"alors": {
-								"somme": [
+							"then": {
+								"sum": [
 									1,
 									"interne-devant-3"
 								]
 							},
-							"sinon": 5
+							"else": 5
 						}
 					}
 				}
@@ -454,43 +454,43 @@
 		},
 		{
 			"id": "points-rubis",
-			"libelle": "Points des rubis",
-			"valeur": {
-				"si": {
+			"label": "Points des rubis",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-variante",
 						">",
 						0
 					]
 				},
-				"alors": {
+				"then": {
 					"quotient": [
 						"rubis",
 						2
 					]
 				},
-				"sinon": {
-					"si": {
+				"else": {
+					"if": {
 						"compare": [
 							"rubis",
 							"=",
 							0
 						]
 					},
-					"alors": 0,
-					"sinon": {
-						"si": {
+					"then": 0,
+					"else": {
+						"if": {
 							"compare": [
 								{
-									"nombreJoueurs": true
+									"playerCount": true
 								},
 								"=",
 								2
 							]
 						},
-						"alors": {
+						"then": {
 							"table": {
-								"valeur": "interne-rang",
+								"value": "interne-rang",
 								"points": [
 									0,
 									10,
@@ -498,9 +498,9 @@
 								]
 							}
 						},
-						"sinon": {
+						"else": {
 							"table": {
-								"valeur": "interne-rang",
+								"value": "interne-rang",
 								"points": [
 									0,
 									12,
@@ -517,7 +517,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-oasis",
 			"bonus-oasis",
 			"points-caravanes",
@@ -526,19 +526,19 @@
 			"mosaiques",
 			"objectifs",
 			{
-				"oppose": "objectifs-manques"
+				"negate": "objectifs-manques"
 			},
 			"points-rubis",
 			"personnages"
 		]
 	},
 	"source": {
-		"titre": "Règle Almadi, Funnyfox, 2021, livret français",
+		"title": "Règle Almadi, Funnyfox, 2021, livret français",
 		"url": "https://cdn.1j1ju.com/medias/a2/97/a0-almadi-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 7 à 9, exemple page 10, Personnages pages 11 et 14 à 16. Livret français en images, lu à l'œil et recoupé avec le livret anglais. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 7 à 9, exemple page 10, Personnages pages 11 et 14 à 16. Livret français en images, lu à l'œil et recoupé avec le livret anglais. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Les Paysages de votre tuile de départ comptent dans tous les décomptes.",
 		"Rubis à 2 : 10 et 4 points. De 3 à 5 : 12, 8, 4, 2 et 0. À égalité, chacun marque les points de son rang et les rangs suivants sont sautés. Sans rubis, 0 point.",
 		"Avec Zobeïde, comptez double les marchandises de vos cartes Étal. Avec Ali Cogia, toutes vos Caravanes forment un seul groupe. Avec Zubaydah, un Palais peut recevoir deux Mosaïques et compter une troisième fois : ajoutez ces points à la ligne Mosaïques.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois maisons, chaque ligne utilisée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois maisons, chaque ligne utilisée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"sites": 18,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 67,
 			"C": 56
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité au total, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité au total, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"sites": 14,
@@ -68,19 +68,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : valeur de deck négative et lignes à zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : valeur de deck négative et lignes à zéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"sites": 6,
@@ -102,11 +102,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 11,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

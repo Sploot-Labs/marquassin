@@ -27,6 +27,9 @@ const RULES: { from: RegExp; allow: RegExp[] }[] = [
 		from: /^server\//,
 		allow: [/^server\//, MODEL, under('shared/documents'), /^node:/, /^@anthropic-ai\/sdk$/, /^@simplewebauthn\/server$/]
 	},
+	/* Compatibility with the French names: only the entry points know it, so that it can be removed. */
+	{ from: /^server\/(?!legacy\/|(api|index)\.ts$)/, allow: [/^(?!server\/legacy\/)/] },
+	{ from: under('(domains|shared)'), allow: [/^(?!src\/lib\/legacy\/)/] },
 	/* Each domain of the server only knows those below it. */
 	{ from: /^server\/shared\//, allow: [/^server\/shared\//, MODEL, under('shared/documents'), /^node:/] },
 	{ from: /^server\/domains\/players\//, allow: [/^server\/(shared|domains\/players)\//, /^(?!server\/)/] },

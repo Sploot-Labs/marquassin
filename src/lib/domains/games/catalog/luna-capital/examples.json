@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 (Astro Burger), avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 (Astro Burger), avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Astro Burger": {
 				"0": {
 					"oxygene": 9,
@@ -32,18 +32,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Astro Burger": 120,
 			"Adversaire inventé": 48
 		},
-		"gagnants": [
+		"winners": [
 			"Astro Burger"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, égalité aux météorites (6 points chacune) et au total",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, égalité aux météorites (6 points chacune) et au total",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oxygene": 1,
@@ -89,19 +89,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 45,
 			"B": 45,
 			"C": 102
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes, deuxième place partagée aux météorites",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, deuxième place partagée aux météorites",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oxygene": 0,
@@ -161,20 +161,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 10,
 			"C": 8,
 			"D": 110
 		},
-		"gagnants": [
+		"winners": [
 			"D"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes, quatre rangs de météorites distincts, victoire aux échafaudages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, quatre rangs de météorites distincts, victoire aux échafaudages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"oxygene": 0,
@@ -234,13 +234,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 10,
 			"C": 2,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

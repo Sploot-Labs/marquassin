@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "trekking-through-history",
 	"version": 1,
-	"nom": "Trekking Through History : Retour vers le passé",
-	"motsCles": [
+	"name": "Trekking Through History : Retour vers le passé",
+	"keywords": [
 		"trekking through history",
 		"retour vers le passé",
 		"trekking",
@@ -13,156 +13,156 @@
 		"charlie bink",
 		"underdog games"
 	],
-	"symbole": "boussole",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "compass",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Trek le plus long",
-			"valeur": "interne-plus-long",
-			"sens": "plus-haut"
+			"label": "Trek le plus long",
+			"value": "interne-plus-long",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Treks suivants, du plus long au plus court",
-			"valeur": "interne-suite-des-treks",
-			"sens": "plus-haut"
+			"label": "Treks suivants, du plus long au plus court",
+			"value": "interne-suite-des-treks",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Points marqués pendant les trois jours : itinéraires, bonus de ponctualité et autres gains",
-			"type": "nombre",
+			"label": "Piste de score",
+			"help": "Points marqués pendant les trois jours : itinéraires, bonus de ponctualité et autres gains",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "cristaux",
-			"libelle": "Cristaux du temps",
-			"unite": "un cristal",
-			"aide": "Cristaux restants dans votre réservoir : 1 point chacun",
-			"type": "compteur",
+			"label": "Cristaux du temps",
+			"unit": "un cristal",
+			"help": "Cristaux restants dans votre réservoir : 1 point chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "trek-1",
-			"libelle": "Trek 1",
-			"unite": "une carte au Trek 1",
-			"aide": "Nombre de cartes, ancêtres compris. Comptez aussi le Trek en cours. Un Trek d'une seule carte coûte 3 points",
+			"label": "Trek 1",
+			"unit": "une carte au Trek 1",
+			"help": "Nombre de cartes, ancêtres compris. Comptez aussi le Trek en cours. Un Trek d'une seule carte coûte 3 points",
 			"section": "Cartes dans chaque Trek",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-2",
-			"libelle": "Trek 2",
-			"unite": "une carte au Trek 2",
-			"aide": "Une case par Trek, dans l'ordre de votre choix. Laissez vides les cases en trop",
+			"label": "Trek 2",
+			"unit": "une carte au Trek 2",
+			"help": "Une case par Trek, dans l'ordre de votre choix. Laissez vides les cases en trop",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-3",
-			"libelle": "Trek 3",
-			"unite": "une carte au Trek 3",
+			"label": "Trek 3",
+			"unit": "une carte au Trek 3",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-4",
-			"libelle": "Trek 4",
-			"unite": "une carte au Trek 4",
+			"label": "Trek 4",
+			"unit": "une carte au Trek 4",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-5",
-			"libelle": "Trek 5",
-			"unite": "une carte au Trek 5",
+			"label": "Trek 5",
+			"unit": "une carte au Trek 5",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-6",
-			"libelle": "Trek 6",
-			"unite": "une carte au Trek 6",
+			"label": "Trek 6",
+			"unit": "une carte au Trek 6",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-7",
-			"libelle": "Trek 7",
-			"unite": "une carte au Trek 7",
+			"label": "Trek 7",
+			"unit": "une carte au Trek 7",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-8",
-			"libelle": "Trek 8",
-			"unite": "une carte au Trek 8",
+			"label": "Trek 8",
+			"unit": "une carte au Trek 8",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-9",
-			"libelle": "Trek 9",
-			"unite": "une carte au Trek 9",
+			"label": "Trek 9",
+			"unit": "une carte au Trek 9",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		},
 		{
 			"id": "trek-10",
-			"libelle": "Trek 10",
-			"unite": "une carte au Trek 10",
+			"label": "Trek 10",
+			"unit": "une carte au Trek 10",
 			"section": "Cartes dans chaque Trek",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 36
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-treks",
-			"libelle": "Points des Treks",
-			"valeur": {
-				"somme": [
+			"label": "Points des Treks",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "trek-1",
+							"value": "trek-1",
 							"points": [
 								0,
 								-3,
@@ -206,7 +206,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-2",
+							"value": "trek-2",
 							"points": [
 								0,
 								-3,
@@ -250,7 +250,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-3",
+							"value": "trek-3",
 							"points": [
 								0,
 								-3,
@@ -294,7 +294,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-4",
+							"value": "trek-4",
 							"points": [
 								0,
 								-3,
@@ -338,7 +338,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-5",
+							"value": "trek-5",
 							"points": [
 								0,
 								-3,
@@ -382,7 +382,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-6",
+							"value": "trek-6",
 							"points": [
 								0,
 								-3,
@@ -426,7 +426,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-7",
+							"value": "trek-7",
 							"points": [
 								0,
 								-3,
@@ -470,7 +470,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-8",
+							"value": "trek-8",
 							"points": [
 								0,
 								-3,
@@ -514,7 +514,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-9",
+							"value": "trek-9",
 							"points": [
 								0,
 								-3,
@@ -558,7 +558,7 @@
 					},
 					{
 						"table": {
-							"valeur": "trek-10",
+							"value": "trek-10",
 							"points": [
 								0,
 								-3,
@@ -605,65 +605,65 @@
 		},
 		{
 			"id": "interne-plus-long",
-			"libelle": "Trek le plus long",
-			"valeur": {
+			"label": "Trek le plus long",
+			"value": {
 				"max": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-1",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-2",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-3",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-4",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-5",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-6",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-7",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-8",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-9",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"trek-10",
 							0
 						]
@@ -673,15 +673,15 @@
 		},
 		{
 			"id": "interne-suite-des-treks",
-			"libelle": "Rang des Treks",
-			"valeur": {
-				"somme": [
+			"label": "Rang des Treks",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-1",
 											0
 										]
@@ -708,8 +708,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-1",
 											0
 										]
@@ -737,11 +737,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-2",
 											0
 										]
@@ -768,8 +768,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-2",
 											0
 										]
@@ -797,11 +797,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-3",
 											0
 										]
@@ -828,8 +828,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-3",
 											0
 										]
@@ -857,11 +857,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-4",
 											0
 										]
@@ -888,8 +888,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-4",
 											0
 										]
@@ -917,11 +917,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-5",
 											0
 										]
@@ -948,8 +948,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-5",
 											0
 										]
@@ -977,11 +977,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-6",
 											0
 										]
@@ -1008,8 +1008,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-6",
 											0
 										]
@@ -1037,11 +1037,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-7",
 											0
 										]
@@ -1068,8 +1068,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-7",
 											0
 										]
@@ -1097,11 +1097,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-8",
 											0
 										]
@@ -1128,8 +1128,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-8",
 											0
 										]
@@ -1157,11 +1157,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-9",
 											0
 										]
@@ -1188,8 +1188,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-9",
 											0
 										]
@@ -1217,11 +1217,11 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-10",
 											0
 										]
@@ -1248,8 +1248,8 @@
 							},
 							{
 								"table": {
-									"valeur": {
-										"siVide": [
+									"value": {
+										"ifEmpty": [
 											"trek-10",
 											0
 										]
@@ -1281,19 +1281,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"cristaux",
 			"points-treks"
 		]
 	},
 	"source": {
-		"titre": "Livret Trekking Through History, Underdog Games, français, 8 pages",
+		"title": "Livret Trekking Through History, Underdog Games, français, 8 pages",
 		"url": "https://cdn.shopify.com/s/files/1/0008/7703/5638/files/TTH_Rulebook_-_French.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et départage page 8. Le barème des Treks est lu sur l'image du tableau, page 8. Ce livret mis en ligne par l'éditeur peut différer de celui de la boîte française. Les maximums sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et départage page 8. Le barème des Treks est lu sur l'image du tableau, page 8. Ce livret mis en ligne par l'éditeur peut différer de celui de la boîte française. Les maximums sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Un Trek de 1 carte coûte 3 points, 2 cartes : 0, 3 : 2, 4 : 4, 5 : 7, 6 : 10, 7 : 15, 8 : 18, 9 : 21, 10 : 30, puis 3 points par carte en plus.",
 		"Égalité : le Trek le plus long l'emporte, puis le deuxième plus long, et ainsi de suite. Si tout est égal, la victoire est partagée.",
 		"Les points des itinéraires et le bonus de ponctualité sont déjà sur la piste de score : ne les recomptez pas.",

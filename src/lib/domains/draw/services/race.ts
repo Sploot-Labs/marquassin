@@ -13,8 +13,8 @@ const TAIL = 'M5 42Q-2 40-1 33';
 const LEGS = [[12, 50, 0], [22, 50, 2.4], [37, 50, 3.1], [46, 48, 5.5]] as const;
 
 export interface Entrant {
-	nom: string;
-	couleur: string;
+	name: string;
+	color: string;
 }
 
 /** Draws the race on `canvas`. `getBottom` gives the height taken by the result, so as not to draw under it. */
@@ -45,7 +45,7 @@ export function runRace(
 		for (let i = 0; i < 110; i++)
 			particles.push({
 				fixed: true, x: randomBetween(0, canvas.clientWidth), y: randomBetween(-canvas.clientHeight / 2, 0), vx: randomBetween(-40, 40), vy: randomBetween(0, 120),
-				r: randomBetween(3, 7), life: 3, color: entrants[i % n]!.couleur
+				r: randomBetween(3, 7), life: 3, color: entrants[i % n]!.color
 			});
 	}
 
@@ -204,7 +204,7 @@ export function runRace(
 		runners.forEach((r, i) => {
 			const y = y0 + stride * (Math.floor(i / perLane) + 1) - ground + laneStep * ((i % perLane) + 0.5);
 			const x = positions[i]!;
-			const { couleur: color, nom: name } = entrants[i]!;
+			const { color, name } = entrants[i]!;
 			const visible = (z: number) => z - view > -80 && z - view < l + 80;
 			for (const b of r.mud)
 				if (visible(b * trackLength)) {

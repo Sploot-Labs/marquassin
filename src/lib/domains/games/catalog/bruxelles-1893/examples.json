@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 15 : Orlando et ses notables (total additionné par nous), avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 15 : Orlando et ses notables (total additionné par nous), avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Orlando": {
 				"0": {
 					"piste": 80,
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Orlando": 135,
 			"B": 99
 		},
-		"gagnants": [
+		"winners": [
 			"Orlando"
 		]
 	},
 	{
-		"nom": "inventé : tuiles Belle Époque, deux notables impayés, moins de 3 pions libres",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : tuiles Belle Époque, deux notables impayés, moins de 3 pions libres",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 91,
@@ -86,18 +86,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 210,
 			"B": 59
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -132,11 +132,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

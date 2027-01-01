@@ -39,20 +39,20 @@
 	} = $props();
 
 	const notice = $derived(limitNotice(field, value));
-	const below = $derived(!tile && isLong(view.aide));
+	const below = $derived(!tile && isLong(view.help));
 </script>
 
 <div class="head">
-	{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}
+	{#if view.icon}<Badge icon={view.icon} tint={view.tint} />{/if}
 	<div class="title">
-		<label class="name" for={id}><FieldName name={field.libelle} short={view.court} /><span class="sr">, {from}</span></label>
-		{#if view.aide && !below}<p class={['hint', { sr: narrow }]} id="{id}-a">{view.aide}</p>{/if}
+		<label class="name" for={id}><FieldName name={field.label} short={view.short} /><span class="sr">, {from}</span></label>
+		{#if view.help && !below}<p class={['hint', { sr: narrow }]} id="{id}-a">{view.help}</p>{/if}
 		{#if notice}<p class="hint error" id="{id}-e">{notice}</p>{/if}
 	</div>
-	<div class="erase">{#if value !== null && !active}<ClearButton label="{field.libelle} {from}" {onClear} />{/if}</div>
+	<div class="erase">{#if value !== null && !active}<ClearButton label="{field.label} {from}" {onClear} />{/if}</div>
 </div>
-{#if below}<p class="hint below" id="{id}-a">{view.aide}</p>{/if}
-<TypingBox {id} {value} {active} ownKeypad described={[view.aide && `${id}-a`, notice && `${id}-e`]} {onFocus} {onType} {onConfirm} />
+{#if below}<p class="hint below" id="{id}-a">{view.help}</p>{/if}
+<TypingBox {id} {value} {active} ownKeypad described={[view.help && `${id}-a`, notice && `${id}-e`]} {onFocus} {onType} {onConfirm} />
 
 <style>
 	.title {

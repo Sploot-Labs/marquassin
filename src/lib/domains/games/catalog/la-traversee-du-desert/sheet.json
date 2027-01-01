@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "la-traversee-du-desert",
 	"version": 1,
-	"nom": "La Traversée du désert",
-	"motsCles": [
+	"name": "La Traversée du désert",
+	"keywords": [
 		"through the desert",
 		"durch die wüste",
 		"chameaux",
@@ -13,90 +13,90 @@
 		"knizia",
 		"allplay"
 	],
-	"symbole": "soleil",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "sun",
+	"theme": "starry-night",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "caravanes",
-			"libelle": "Plus grandes caravanes",
-			"unite": "une plus grande caravane",
-			"aide": "10 points par couleur où vous êtes seul en tête",
+			"label": "Plus grandes caravanes",
+			"unit": "une plus grande caravane",
+			"help": "10 points par couleur où vous êtes seul en tête",
 			"section": "Jetons",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "cinq",
-			"libelle": "Jetons 5 points",
-			"unite": "un jeton 5 points",
-			"aide": "Oasis, fleuve franchi et égalités de plus grande caravane",
+			"label": "Jetons 5 points",
+			"unit": "un jeton 5 points",
+			"help": "Oasis, fleuve franchi et égalités de plus grande caravane",
 			"section": "Jetons",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 35
 		},
 		{
 			"id": "eau3",
-			"libelle": "Points d'eau de valeur 3",
-			"unite": "un point d'eau de 3",
-			"aide": "Retournez vos jetons Eau et comptez les 3",
+			"label": "Points d'eau de valeur 3",
+			"unit": "un point d'eau de 3",
+			"help": "Retournez vos jetons Eau et comptez les 3",
 			"section": "Points d'eau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 45
 		},
 		{
 			"id": "eau2",
-			"libelle": "Points d'eau de valeur 2",
-			"unite": "un point d'eau de 2",
-			"aide": "Nombre de jetons, pas leur total",
+			"label": "Points d'eau de valeur 2",
+			"unit": "un point d'eau de 2",
+			"help": "Nombre de jetons, pas leur total",
 			"section": "Points d'eau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 45
 		},
 		{
 			"id": "eau1",
-			"libelle": "Points d'eau de valeur 1",
-			"unite": "un point d'eau de 1",
-			"aide": "Nombre de jetons, pas leur total",
+			"label": "Points d'eau de valeur 1",
+			"unit": "un point d'eau de 1",
+			"help": "Nombre de jetons, pas leur total",
 			"section": "Points d'eau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 45
 		},
 		{
 			"id": "zones",
-			"libelle": "Cases vides encerclées",
-			"aide": "1 point par case vide, sans compter les oasis",
+			"label": "Cases vides encerclées",
+			"help": "1 point par case vide, sans compter les oasis",
 			"section": "Zones fermées",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-eau",
-			"libelle": "Total des points d'eau",
-			"valeur": {
-				"somme": [
+			"label": "Total des points d'eau",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							3,
 							"eau3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							"eau2"
 						]
@@ -107,15 +107,15 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			{
-				"produit": [
+				"product": [
 					10,
 					"caravanes"
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					5,
 					"cinq"
 				]
@@ -125,12 +125,12 @@
 		]
 	},
 	"source": {
-		"titre": "Through the Desert, règle anglaise, Allplay, « Final scoring », page 4",
+		"title": "Through the Desert, règle anglaise, Allplay, « Final scoring », page 4",
 		"url": "https://assets.allplay.com/board-games-through-the-desert-rulebook-link.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret français n'a pas été trouvé en ligne : barème lu dans le livret anglais du même éditeur, libellés traduits par nos soins. Ce livret ne dit rien des égalités ; la victoire partagée vient de la règle Z-Man Games de 2017. Le maximum des cases encerclées ne vient pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret français n'a pas été trouvé en ligne : barème lu dans le livret anglais du même éditeur, libellés traduits par nos soins. Ce livret ne dit rien des égalités ; la victoire partagée vient de la règle Z-Man Games de 2017. Le maximum des cases encerclées ne vient pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Attribuez d'abord les jetons de plus grande caravane, couleur par couleur. En cas d'égalité, chaque personne à égalité prend un jeton 5 points et personne ne prend celui de 10.",
 		"Chaque caravane marque une même oasis une seule fois, en la touchant ou en l'encerclant.",
 		"Côté fleuve : 5 points la première fois que chaque caravane le franchit.",

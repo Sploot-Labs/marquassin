@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 25 : décompte de Jérôme (A), adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 25 : décompte de Jérôme (A), adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 6,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 29,
 			"B": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : pistes de 6 et 7 technologies, portails et bonus de Planta",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : pistes de 6 et 7 technologies, portails et bonus de Planta",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 0,
@@ -80,19 +80,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 29,
 			"C": -2
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux ressources en stock",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux ressources en stock",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 4,
@@ -118,11 +118,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 17,
 			"B": 17
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

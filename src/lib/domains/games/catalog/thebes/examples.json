@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 8 : 67 points, avec des livres et un adversaire inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 8 : 67 points, avec des livres et un adversaire inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objets": 39,
@@ -30,18 +30,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 67,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalités à deux et à trois, plus de 7 congrès, lieu sans livre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalités à deux et à trois, plus de 7 congrès, lieu sans livre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objets": 10,
@@ -82,19 +82,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 56,
 			"C": 42
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité au total, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité au total, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objets": 20,
@@ -148,13 +148,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 35,
 			"C": 33,
 			"D": 5
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

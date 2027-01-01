@@ -17,15 +17,15 @@ export default defineConfig({
 	webServer: [
 		{
 			command: 'node server/index.ts',
-			url: `http://localhost:${port}/api/etat`,
-			env: { PORT: String(port), BASE_DONNEES: ':memory:' },
+			url: `http://localhost:${port}/api/status`,
+			env: { PORT: String(port), DATABASE: ':memory:' },
 			reuseExistingServer: false
 		},
 		/* Le même serveur avec l'entrée par e-mail, et la boîte qui reçoit ses courriels. */
 		{
 			command: 'node server/index.ts',
-			url: `http://localhost:${port + 1000}/api/etat`,
-			env: { PORT: String(port + 1000), BASE_DONNEES: ':memory:', MANDATAIRE: '1', MAIL_LOCAL: `http://localhost:${port + 2000}`, MAIL_LIMITE: '1000' },
+			url: `http://localhost:${port + 1000}/api/status`,
+			env: { PORT: String(port + 1000), DATABASE: ':memory:', TRUST_PROXY: '1', MAIL_LOCAL: `http://localhost:${port + 2000}`, MAIL_LIMIT: '1000' },
 			reuseExistingServer: false
 		},
 		{

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "hallertau",
 	"version": 1,
-	"nom": "Hallertau",
-	"motsCles": [
+	"name": "Hallertau",
+	"keywords": [
 		"rosenberg",
 		"funforge",
 		"lookout",
@@ -13,119 +13,119 @@
 		"foyer rural",
 		"ouvriers"
 	],
-	"symbole": "feuille",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "leaf",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Reste de la division par 5",
-			"valeur": "interne-reste",
-			"sens": "plus-haut"
+			"label": "Reste de la division par 5",
+			"value": "interne-reste",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "foyer",
-			"libelle": "Tuile Foyer rural",
-			"aide": "Points dans la fenêtre de la tuile. 0 si elle a glissé moins de 7 fois",
+			"label": "Tuile Foyer rural",
+			"help": "Points dans la fenêtre de la tuile. 0 si elle a glissé moins de 7 fois",
 			"section": "Plateau Foyer rural",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 18,
-					"libelle": "18"
+					"value": 18,
+					"label": "18"
 				},
 				{
-					"valeur": 34,
-					"libelle": "34"
+					"value": 34,
+					"label": "34"
 				},
 				{
-					"valeur": 50,
-					"libelle": "50"
+					"value": 50,
+					"label": "50"
 				},
 				{
-					"valeur": 70,
-					"libelle": "70"
+					"value": 70,
+					"label": "70"
 				}
 			]
 		},
 		{
 			"id": "artisans",
-			"libelle": "Symboles « 3 PV » des artisans",
-			"unite": "un symbole",
-			"aide": "3 points par symbole visible à gauche d'un artisan. Ceux de droite ne comptent pas",
+			"label": "Symboles « 3 PV » des artisans",
+			"unit": "un symbole",
+			"help": "3 points par symbole visible à gauche d'un artisan. Ceux de droite ne comptent pas",
 			"section": "Plateau Foyer rural",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "moutons",
-			"libelle": "Moutons",
-			"unite": "un mouton",
-			"aide": "1 point par mouton dans vos étables",
+			"label": "Moutons",
+			"unit": "un mouton",
+			"help": "1 point par mouton dans vos étables",
 			"section": "Étables et bijoux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "bijoux",
-			"libelle": "Bijoux",
-			"unite": "un bijou",
-			"aide": "1 point par bijou restant",
+			"label": "Bijoux",
+			"unit": "un bijou",
+			"help": "1 point par bijou restant",
 			"section": "Étables et bijoux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "champs",
-			"libelle": "Valeur des champs",
-			"aide": "Additionnez la rangée de chaque champ, de 2 à 5",
+			"label": "Valeur des champs",
+			"help": "Additionnez la rangée de chaque champ, de 2 à 5",
 			"section": "Champs, outils et marchandises",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "reserve",
-			"libelle": "Outils et marchandises",
-			"aide": "Nombre total restant. Avec les champs : 1 point par tranche de 5",
+			"label": "Outils et marchandises",
+			"help": "Nombre total restant. Avec les champs : 1 point par tranche de 5",
 			"section": "Champs, outils et marchandises",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes jouées",
-			"aide": "Points des cartes Bonus et Point devant vous, pas celles en main. 0 sans cartes",
+			"label": "Cartes jouées",
+			"help": "Points des cartes Bonus et Point devant vous, pas celles en main. 0 sans cartes",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-foyer",
-			"libelle": "Points du plateau Foyer rural",
-			"valeur": {
-				"somme": [
+			"label": "Points du plateau Foyer rural",
+			"value": {
+				"sum": [
 					"foyer",
 					{
-						"produit": [
+						"product": [
 							3,
 							"artisans"
 						]
@@ -135,11 +135,11 @@
 		},
 		{
 			"id": "points-reserve",
-			"libelle": "Points des champs, outils et marchandises",
-			"valeur": {
+			"label": "Points des champs, outils et marchandises",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"champs",
 							"reserve"
 						]
@@ -150,17 +150,17 @@
 		},
 		{
 			"id": "interne-reste",
-			"libelle": "Reste de la division par 5",
-			"valeur": {
+			"label": "Reste de la division par 5",
+			"value": {
 				"difference": [
 					{
-						"somme": [
+						"sum": [
 							"champs",
 							"reserve"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							5,
 							"points-reserve"
 						]
@@ -170,7 +170,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-foyer",
 			"moutons",
 			"bijoux",
@@ -179,12 +179,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Hallertau, Funforge, édition française de 2021",
+		"title": "Règle Hallertau, Funforge, édition française de 2021",
 		"url": "https://cdn.1j1ju.com/medias/02/8e/e7-hallertau-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 13. Les nombres maximums de symboles, de moutons, de bijoux et de marchandises ne sont pas vérifiés : les limites de saisie sont larges."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 13. Les nombres maximums de symboles, de moutons, de bijoux et de marchandises ne sont pas vérifiés : les limites de saisie sont larges."
 	},
-	"remarques": [
+	"notes": [
 		"Après la manche 6, chacun peut encore jouer des cartes de sa main avant le décompte.",
 		"Si l'égalité persiste après la comparaison des restes, la victoire est partagée.",
 		"En solo, l'objectif est de 100 points, et plus de 110 est un score extraordinaire. Sans cartes, l'objectif est de 80 points, et plus de 85 est un très bon score."

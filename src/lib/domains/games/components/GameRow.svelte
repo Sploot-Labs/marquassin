@@ -7,25 +7,25 @@
 	let { game }: { game: CatalogEntry } = $props();
 	const favorite = $derived(app.favorites.includes(game.id));
 	const playerCount = $derived(
-		game.joueurs.min === game.joueurs.max
-			? `${game.joueurs.min} joueurs`
-			: `${game.joueurs.min} à ${game.joueurs.max} joueurs`
+		game.players.min === game.players.max
+			? `${game.players.min} joueurs`
+			: `${game.players.min} à ${game.players.max} joueurs`
 	);
 </script>
 
 <li>
 	<a href={resolve(`/nouvelle?jeu=${game.id}`)}>
-		<span class="box" data-mood={game.ambiance ?? 'table'} data-game={game.id}><Cover game={game.id} symbol={game.symbole} /></span>
-		<strong>{game.nom}</strong>
+		<span class="box" data-mood={game.theme ?? 'table'} data-game={game.id}><Cover game={game.id} symbol={game.symbol} /></span>
+		<strong>{game.name}</strong>
 		<span class="quiet">{playerCount}</span>
 	</a>
 	<button
 		type="button"
 		aria-pressed={favorite}
-		aria-label="{game.nom} en favori"
+		aria-label="{game.name} en favori"
 		onclick={() => app.toggleFavorite(game.id)}
 	>
-		<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class={{ favorite: favorite }}>
+		<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class={{ favorite }}>
 			<path
 				d="M11.48 3.19q.52-1.19 1.04 0l1.9 4.37q.52 1.19 1.81 1.32l4.75.46q1.29.12.32.98l-3.57 3.16q-.97.87-.69 2.13l1.03 4.66q.28 1.27-.84.61l-4.11-2.42q-1.12-.66-2.24 0l-4.11 2.42q-1.12.66-.84-.61l1.03-4.66q.28-1.26-.69-2.13l-3.57-3.16q-.97-.86.32-.98l4.75-.46q1.29-.13 1.81-1.32z"
 			/>

@@ -1,45 +1,45 @@
 {
-	"titre": "Quelle armée ira défier le dragon ?",
-	"champs": {
+	"title": "Quelle armée ira défier le dragon ?",
+	"fields": {
 		"guerriers": {
-			"icone": "epee",
-			"teinte": "rouge"
+			"icon": "sword",
+			"tint": "red"
 		},
 		"majorite": {
-			"icone": "medaille",
-			"teinte": "rouge"
+			"icon": "medal",
+			"tint": "red"
 		},
 		"chasseurs": {
-			"icone": "sanglier",
-			"teinte": "vert"
+			"icon": "boar",
+			"tint": "green"
 		},
 		"mineurs-points": {
-			"icone": "pepite",
-			"teinte": "orange"
+			"icon": "nugget",
+			"tint": "orange"
 		},
 		"mineurs-grades": {
-			"icone": "pelle",
-			"teinte": "orange"
+			"icon": "shovel",
+			"tint": "orange"
 		},
 		"forgerons": {
-			"icone": "feu",
-			"teinte": "violet"
+			"icon": "fire",
+			"tint": "purple"
 		},
 		"explorateurs": {
-			"icone": "longuevue",
-			"teinte": "bleu"
+			"icon": "spyglass",
+			"tint": "blue"
 		},
 		"heros": {
-			"icone": "bouclier",
-			"teinte": "noir"
+			"icon": "shield",
+			"tint": "black"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"gemme": {
-			"icone": "losange",
-			"teinte": "orange"
+			"icon": "diamond",
+			"tint": "orange"
 		}
 	}
 }

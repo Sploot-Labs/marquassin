@@ -1,65 +1,65 @@
 {
-	"titre": "Quelle jungle est la plus vivante ?",
-	"champs": {
+	"title": "Quelle jungle est la plus vivante ?",
+	"fields": {
 		"pics": {
-			"icone": "plume",
-			"teinte": "vert"
+			"icon": "feather",
+			"tint": "green"
 		},
 		"rainettes": {
-			"icone": "goutte",
-			"teinte": "vert"
+			"icon": "drop",
+			"tint": "green"
 		},
 		"tamarins": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"toucans": {
-			"icone": "plume",
-			"teinte": "noir"
+			"icon": "feather",
+			"tint": "black"
 		},
 		"aras": {
-			"icone": "plume",
-			"teinte": "rouge"
+			"icon": "feather",
+			"tint": "red"
 		},
 		"caimans": {
-			"icone": "vague",
-			"teinte": "brun"
+			"icon": "wave",
+			"tint": "brown"
 		},
 		"loutres": {
-			"icone": "poisson",
-			"teinte": "brun"
+			"icon": "fish",
+			"tint": "brown"
 		},
 		"jaguars": {
-			"icone": "patte",
-			"teinte": "jaune"
+			"icon": "paw",
+			"tint": "yellow"
 		},
 		"paysages": {
-			"icone": "carte",
-			"teinte": "turquoise"
+			"icon": "card",
+			"tint": "turquoise"
 		},
 		"piste-terrain": {
-			"icone": "hexagone",
-			"teinte": "vert"
+			"icon": "hexagon",
+			"tint": "green"
 		},
 		"piste-arbres": {
-			"icone": "arbre",
-			"teinte": "brun"
+			"icon": "tree",
+			"tint": "brown"
 		},
 		"piste-fleurs": {
-			"icone": "plante",
-			"teinte": "rose"
+			"icon": "plant",
+			"tint": "pink"
 		},
 		"graines": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"fin": {
-			"icone": "drapeaufin",
-			"teinte": "blanc"
+			"icon": "finish-flag",
+			"tint": "white"
 		},
 		"nombre-animaux": {
-			"icone": "patte",
-			"teinte": "gris"
+			"icon": "paw",
+			"tint": "gray"
 		}
 	}
 }

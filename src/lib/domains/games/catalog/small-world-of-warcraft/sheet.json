@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "small-world-of-warcraft",
   "version": 1,
-  "nom": "Small World of Warcraft",
-  "symbole": "epee",
-  "ambiance": "nuit-etoilee",
-  "motsCles": [
+  "name": "Small World of Warcraft",
+  "symbol": "sword",
+  "theme": "starry-night",
+  "keywords": [
     "smallworld",
     "days of wonder",
     "azeroth",
@@ -13,49 +13,49 @@
     "déclin",
     "wow"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Pions de Peuple",
-      "valeur": "pions",
-      "sens": "plus-haut"
+      "label": "Pions de Peuple",
+      "value": "pions",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "jetons",
-      "type": "nombre",
-      "libelle": "Jetons de victoire",
+      "type": "number",
+      "label": "Jetons de victoire",
       "min": 0,
       "max": 250,
-      "aide": "Valeur totale de vos jetons"
+      "help": "Valeur totale de vos jetons"
     },
     {
       "id": "pions",
-      "type": "compteur",
-      "libelle": "Pions de Peuple en jeu",
-      "unite": "un pion",
+      "type": "counter",
+      "label": "Pions de Peuple en jeu",
+      "unit": "un pion",
       "min": 0,
       "max": 40,
-      "facultatif": true,
+      "optional": true,
       "section": "En cas d'égalité",
-      "aide": "Sur les plateaux, ceux en déclin compris"
+      "help": "Sur les plateaux, ceux en déclin compris"
     }
   ],
   "score": "jetons",
   "source": {
-    "titre": "Livret de règles Small World of Warcraft, Days of Wonder",
+    "title": "Livret de règles Small World of Warcraft, Days of Wonder",
     "url": "https://cdn.1j1ju.com/medias/ac/f6/17-small-world-of-warcraft-regle.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Copie du livret français hébergée par 1jour-1jeu. La variante par équipes n'est pas prise en compte."
+    "checkedOn": "2026-12-25",
+    "note": "Copie du livret français hébergée par 1jour-1jeu. La variante par équipes n'est pas prise en compte."
   },
-  "remarques": [
+  "notes": [
     "Égalité : le plus de pions de Peuple sur les plateaux, actifs et en déclin."
   ]
 }

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 15 : majorités du Marché International seules, le reste laissé vide",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 15 : majorités du Marché International seules, le reste laissé vide",
+		"rounds": 1,
+		"entries": {
 			"Jaune": {
 				"0": {
 					"argent": 0,
@@ -36,21 +36,21 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jaune": 10,
 			"Orange": 18,
 			"Violet": 13,
 			"Bleu": 18
 		},
-		"gagnants": [
+		"winners": [
 			"Orange",
 			"Bleu"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet, triple égalité dans la deuxième colonne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet, triple égalité dans la deuxième colonne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 62,
@@ -93,19 +93,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 180,
 			"B": 148,
 			"C": 165
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : quatre à égalité dans la troisième colonne, partages arrondis",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre à égalité dans la troisième colonne, partages arrondis",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 10,
@@ -139,20 +139,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 32,
 			"C": 42,
 			"D": 56
 		},
-		"gagnants": [
+		"winners": [
 			"D"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux Visiteurs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux Visiteurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"argent": 100,
@@ -186,11 +186,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 104,
 			"B": 104
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

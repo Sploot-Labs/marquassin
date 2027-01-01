@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 8 : le score de Gabe, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 8 : le score de Gabe, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Gabe": {
 				"0": {
 					"piste": 32,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Gabe": 57,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"Gabe"
 		]
 	},
 	{
-		"nom": "inventé : Trek d'une carte, Treks de 10 et de 12 cartes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Trek d'une carte, Treks de 10 et de 12 cartes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -50,18 +50,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 66
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au Trek le plus long",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au Trek le plus long",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 36,
@@ -79,18 +79,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même plus long Trek, départage au deuxième, cases dans le désordre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même plus long Trek, départage au deuxième, cases dans le désordre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 29,
@@ -110,18 +110,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : départage au troisième Trek",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : départage au troisième Trek",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 26,
@@ -140,18 +140,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 24,
@@ -169,11 +169,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

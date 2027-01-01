@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 37 : la console illustrée (A), total de 96 calculé par nous, avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 37 : la console illustrée (A), total de 96 calculé par nous, avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -44,18 +44,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 96,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : partie complète, étage 5 actif et tour de piste",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, étage 5 actif et tour de piste",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 112,
@@ -97,18 +97,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 283,
 			"B": 207
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux améliorations",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux améliorations",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -152,18 +152,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 52,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -209,11 +209,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 52,
 			"B": 52
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

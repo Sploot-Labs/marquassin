@@ -1,25 +1,25 @@
 {
-	"titre": "Quel empire colonisera la galaxie ?",
-	"champs": {
+	"title": "Quel empire colonisera la galaxie ?",
+	"fields": {
 		"planetes": {
-			"icone": "planete",
-			"teinte": "orange"
+			"icon": "planet",
+			"tint": "orange"
 		},
 		"empire": {
-			"icone": "couronne",
-			"teinte": "bleu"
+			"icon": "crown",
+			"tint": "blue"
 		},
 		"mission": {
-			"icone": "enveloppe",
-			"teinte": "rouge"
+			"icon": "envelope",
+			"tint": "red"
 		},
 		"nombre-planetes": {
-			"icone": "drapeau",
-			"teinte": "vert"
+			"icon": "flag",
+			"tint": "green"
 		},
 		"ressources": {
-			"icone": "eclair",
-			"teinte": "jaune"
+			"icon": "bolt",
+			"tint": "yellow"
 		}
 	}
 }

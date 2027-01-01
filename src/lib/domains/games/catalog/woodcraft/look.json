@@ -1,37 +1,37 @@
 {
-	"titre": "Quel atelier fait la fierté de la forêt ?",
-	"champs": {
+	"title": "Quel atelier fait la fierté de la forêt ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"contrats": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"des": {
-			"icone": "de5",
-			"teinte": "vert"
+			"icon": "die5",
+			"tint": "green"
 		},
 		"myrtilles": {
-			"icone": "rond",
-			"teinte": "bleu"
+			"icon": "circle",
+			"tint": "blue"
 		},
 		"jetons": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"commandes": {
-			"icone": "coche",
-			"teinte": "orange"
+			"icon": "tick",
+			"tint": "orange"
 		},
 		"reputation": {
-			"icone": "medaille",
-			"teinte": "rouge"
+			"icon": "medal",
+			"tint": "red"
 		},
 		"ordre": {
-			"icone": "drapeau",
-			"teinte": "turquoise"
+			"icon": "flag",
+			"tint": "turquoise"
 		}
 	}
 }

@@ -1,65 +1,65 @@
 {
-	"titre": "Qui fait fortune dans le pétrole ?",
-	"champs": {
+	"title": "Qui fait fortune dans le pétrole ?",
+	"fields": {
 		"baril-haut": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"baril-moyen": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"baril-bas": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"pipe-haut": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"pipe-moyen": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"pipe-bas": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"machine-haut": {
-			"icone": "usine",
-			"teinte": "gris"
+			"icon": "factory",
+			"tint": "gray"
 		},
 		"machine-moyen": {
-			"icone": "usine",
-			"teinte": "gris"
+			"icon": "factory",
+			"tint": "gray"
 		},
 		"machine-bas": {
-			"icone": "usine",
-			"teinte": "gris"
+			"icon": "factory",
+			"tint": "gray"
 		},
 		"carte-1": {
-			"icone": "carte",
-			"teinte": "bleu"
+			"icon": "card",
+			"tint": "blue"
 		},
 		"carte-2": {
-			"icone": "carte",
-			"teinte": "bleu"
+			"icon": "card",
+			"tint": "blue"
 		},
 		"carte-3": {
-			"icone": "carte",
-			"teinte": "bleu"
+			"icon": "card",
+			"tint": "blue"
 		},
 		"penalites": {
-			"icone": "cube",
-			"teinte": "rouge"
+			"icon": "cube",
+			"tint": "red"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"ordre": {
-			"icone": "drapeau",
-			"teinte": "gris"
+			"icon": "flag",
+			"tint": "gray"
 		}
 	}
 }

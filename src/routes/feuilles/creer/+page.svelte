@@ -19,7 +19,7 @@
 
 	let m = $state<EditorModel>(emptyModel());
 	let original = $state.raw<CustomSheet | null>(null);
-	let where = $state('appareil');
+	let where = $state('device');
 	let errors = $state.raw<EditorError[]>([]);
 	let confirming = $state(false);
 	let notFound = $state(false);
@@ -27,33 +27,33 @@
 	onMount(async () => {
 		const id = new URL(location.href).searchParams.get('id');
 		const store = await app.store();
-		where = app.account ? 'compte' : 'appareil';
+		where = app.account ? 'account' : 'device';
 		if (!id) return;
-		original = await store.get('feuille', id);
-		if (!original?.feuille.createur) {
+		original = await store.get('sheet', id);
+		if (!original?.sheet.editor) {
 			notFound = true;
 			return;
 		}
-		m = structuredClone(original.feuille.createur);
-		where = original.partage.type === 'groupe' ? original.partage.id : original.partage.type;
+		m = structuredClone(original.sheet.editor);
+		where = original.share.type === 'group' ? original.share.id : original.share.type;
 	});
 	/* The choice shows at once, on the whole page. */
-	$effect(() => applyTheme(m.ambiance ?? 'table'));
+	$effect(() => applyTheme(m.theme ?? 'table'));
 	const errorOf = (field: string) => errors.find((e) => e.field === field)?.message;
 
 	/* Live trial: the same entry and the same computation as in a match. */
 	const preview = $derived.by(() => {
 		const s = $state.snapshot(m);
-		if (checkModel({ ...s, nom: s.nom || 'x' }).length) return null;
-		return toSheet({ ...s, nom: s.nom || 'Essai' }, 'essai', 1);
+		if (checkModel({ ...s, name: s.name || 'x' }).length) return null;
+		return toSheet({ ...s, name: s.name || 'Essai' }, 'essai', 1);
 	});
 	let trial = $state.raw<Match | null>(null);
 	$effect(() => {
 		trial = preview
-			? createMatch(preview, [{ id: 'a', nom: 'Exemple', couleur: 'vert', symbole: 'etoile', joueurs: [] }], { type: 'appareil' })
+			? createMatch(preview, [{ id: 'a', name: 'Exemple', color: 'green', symbol: 'star', players: [] }], { type: 'device' })
 			: null;
 	});
-	const trialRounds = $derived<Round[]>(trial?.feuille.final ? [0, 'F'] : [0]);
+	const trialRounds = $derived<Round[]>(trial?.sheet.final ? [0, 'F'] : [0]);
 	const trialResult = $derived(trial && computeScores(trial).participants[0]);
 
 	async function addCategory() {
@@ -67,8 +67,8 @@
 	}
 	function removeCategory(i: number) {
 		const [c] = m.categories.splice(i, 1);
-		if (m.departage?.categorie === c!.id) m.departage = null;
-		messages.say(`Catégorie ${c!.nom || 'sans nom'} retirée.`, {
+		if (m.tieBreak?.category === c!.id) m.tieBreak = null;
+		messages.say(`Catégorie ${c!.name || 'sans nom'} retirée.`, {
 			label: 'Annuler',
 			run: () => m.categories.splice(i, 0, c!)
 		});
@@ -83,22 +83,22 @@
 			return;
 		}
 		const id = original?.id ?? newId();
-		const sheet = toSheet(model, id, (original?.feuille.version ?? 0) + 1);
+		const sheet = toSheet(model, id, (original?.sheet.version ?? 0) + 1);
 		const { parseSheet } = await import('#lib/domains/games/model/sheet-schema.ts');
 		const l = parseSheet(sheet);
 		if (!l.ok) {
-			errors = [{ field: 'nom', message: l.message }];
+			errors = [{ field: 'name', message: l.message }];
 			return;
 		}
 		const t = Date.now();
-		const share: Share = where === 'appareil' ? { type: 'appareil' } : where === 'compte' ? { type: 'compte', id: app.account?.id ?? '' } : { type: 'groupe', id: where };
-		await (await app.store()).save('feuille', { id, feuille: sheet, partage: share, creeLe: original?.creeLe ?? t, modifieLe: Math.max(t, (original?.modifieLe ?? 0) + 1) });
+		const share: Share = where === 'device' ? { type: 'device' } : where === 'account' ? { type: 'account', id: app.account?.id ?? '' } : { type: 'group', id: where };
+		await (await app.store()).save('sheet', { id, sheet, share, createdAt: original?.createdAt ?? t, updatedAt: Math.max(t, (original?.updatedAt ?? 0) + 1) });
 		messages.say(original ? 'Feuille modifiée. Les parties commencées gardent leur ancienne version.' : 'Feuille enregistrée.');
 		await goto(resolve('/feuilles'));
 	}
 	async function deleteSheet() {
 		if (!original) return;
-		await (await app.store()).delete('feuille', original.id);
+		await (await app.store()).delete('sheet', original.id);
 		messages.say('Feuille supprimée. Les parties jouées avec elle sont intactes.');
 		await goto(resolve('/feuilles'));
 	}
@@ -124,15 +124,15 @@
 	<div class="columns">
 		<div class="stack">
 			<div class="field">
-				<label for="nom">Nom du jeu</label>
-				<input id="nom" bind:value={m.nom} maxlength="60" autocomplete="off" aria-invalid={errorOf('nom') ? 'true' : undefined} aria-describedby={errorOf('nom') ? 'e-nom' : undefined} />
-				{@render fieldError('nom')}
+				<label for="name">Nom du jeu</label>
+				<input id="name" bind:value={m.name} maxlength="60" autocomplete="off" aria-invalid={errorOf('name') ? 'true' : undefined} aria-describedby={errorOf('name') ? 'e-nom' : undefined} />
+				{@render fieldError('name')}
 			</div>
 			<fieldset>
 				<legend>Ambiance</legend>
 				<div class="line">
 					{#each Object.entries(themes) as [v, a] (v)}
-						<label class="toggle"><input type="radio" name="ambiance" checked={(m.ambiance ?? 'table') === v} onchange={() => (m.ambiance = v)} /><span><i class="dot" data-mood={v}></i>{a.nom}</span></label>
+						<label class="toggle"><input type="radio" name="ambiance" checked={(m.theme ?? 'table') === v} onchange={() => (m.theme = v)} /><span><i class="dot" data-mood={v}></i>{a.name}</span></label>
 					{/each}
 				</div>
 			</fieldset>
@@ -151,7 +151,7 @@
 			<fieldset>
 				<legend>Qui marque des points ?</legend>
 				<div class="line">
-					{#each [['individuel', 'Chaque joueur'], ['equipes', 'Des équipes'], ['cooperatif', 'Tous ensemble']] as const as [v, l] (v)}
+					{#each [['individual', 'Chaque joueur'], ['teams', 'Des équipes'], ['cooperative', 'Tous ensemble']] as const as [v, l] (v)}
 						<label class="toggle"><input type="radio" name="mode" value={v} bind:group={m.mode} /><span>{l}</span></label>
 					{/each}
 				</div>
@@ -159,25 +159,25 @@
 			<fieldset>
 				<legend>Qui gagne ?</legend>
 				<div class="line">
-					<label class="toggle"><input type="radio" name="gagnant" value="plus-haut" bind:group={m.gagnant} /><span>Le plus haut score</span></label>
-					<label class="toggle"><input type="radio" name="gagnant" value="plus-bas" bind:group={m.gagnant} /><span>Le plus bas score</span></label>
+					<label class="toggle"><input type="radio" name="gagnant" value="highest" bind:group={m.winner} /><span>Le plus haut score</span></label>
+					<label class="toggle"><input type="radio" name="gagnant" value="lowest" bind:group={m.winner} /><span>Le plus bas score</span></label>
 				</div>
 			</fieldset>
 			<div class="two">
 				<div class="field">
-					<label class="check"><input type="checkbox" checked={m.manches !== null} onchange={(e) => (m.manches = e.currentTarget.checked ? 3 : null)} />Nombre de manches fixe</label>
-					{#if m.manches !== null}
-						<input id="manches" type="number" inputmode="numeric" min="1" max="100" aria-label="Nombre de manches" bind:value={() => m.manches, (v) => (m.manches = v ?? 0)} aria-describedby={errorOf('manches') ? 'e-manches' : undefined} />
+					<label class="check"><input type="checkbox" checked={m.rounds !== null} onchange={(e) => (m.rounds = e.currentTarget.checked ? 3 : null)} />Nombre de manches fixe</label>
+					{#if m.rounds !== null}
+						<input id="rounds" type="number" inputmode="numeric" min="1" max="100" aria-label="Nombre de manches" bind:value={() => m.rounds, (v) => (m.rounds = v ?? 0)} aria-describedby={errorOf('rounds') ? 'e-manches' : undefined} />
 					{/if}
-					{@render fieldError('manches')}
+					{@render fieldError('rounds')}
 				</div>
-				{#if m.manches !== 1}
+				{#if m.rounds !== 1}
 					<div class="field">
-						<label class="check"><input type="checkbox" checked={m.seuil !== null} onchange={(e) => (m.seuil = e.currentTarget.checked ? 100 : null)} />Fin à un certain total</label>
-						{#if m.seuil !== null}
-							<input id="seuil" type="number" inputmode="numeric" aria-label="Total qui arrête la partie" bind:value={() => m.seuil, (v) => (m.seuil = v ?? NaN)} aria-describedby={errorOf('seuil') ? 'e-seuil' : undefined} />
+						<label class="check"><input type="checkbox" checked={m.threshold !== null} onchange={(e) => (m.threshold = e.currentTarget.checked ? 100 : null)} />Fin à un certain total</label>
+						{#if m.threshold !== null}
+							<input id="threshold" type="number" inputmode="numeric" aria-label="Total qui arrête la partie" bind:value={() => m.threshold, (v) => (m.threshold = v ?? NaN)} aria-describedby={errorOf('threshold') ? 'e-seuil' : undefined} />
 						{/if}
-						{@render fieldError('seuil')}
+						{@render fieldError('threshold')}
 					</div>
 				{/if}
 			</div>
@@ -185,19 +185,19 @@
 			<h2>Catégories de points</h2>
 			<ol class="stack tight">
 				{#each m.categories as c, i (c.id)}
-					{const name = $derived(c.nom || `catégorie ${i + 1}`)}
+					{const name = $derived(c.name || `catégorie ${i + 1}`)}
 					<li class="paper stack tight">
 						<div class="field">
 							<label for="{c.id}-nom">Catégorie {i + 1}</label>
-							<input id="{c.id}-nom" bind:value={c.nom} maxlength="60" autocomplete="off" aria-invalid={errorOf(`${c.id}-nom`) ? 'true' : undefined} aria-describedby={errorOf(`${c.id}-nom`) ? `e-${c.id}-nom` : undefined} />
+							<input id="{c.id}-nom" bind:value={c.name} maxlength="60" autocomplete="off" aria-invalid={errorOf(`${c.id}-nom`) ? 'true' : undefined} aria-describedby={errorOf(`${c.id}-nom`) ? `e-${c.id}-nom` : undefined} />
 							{@render fieldError(`${c.id}-nom`)}
 						</div>
 						<div class="two">
 							<div class="field">
 								<label for="{c.id}-type">Saisie <span class="sr">de {name}</span></label>
 								<select id="{c.id}-type" bind:value={c.type}>
-									<option value="nombre">Pavé numérique</option>
-									<option value="compteur">Boutons + et −</option>
+									<option value="number">Pavé numérique</option>
+									<option value="counter">Boutons + et −</option>
 									<option value="bonus">Bonus à cocher</option>
 								</select>
 							</div>
@@ -207,14 +207,14 @@
 								{@render fieldError(`${c.id}-points`)}
 							</div>
 						</div>
-						<label class="check"><input type="checkbox" bind:checked={c.negatif} />Fait perdre des points<span class="sr">, {name}</span></label>
-						{#if m.manches !== 1}
-							<label class="check"><input id="{c.id}-fin" type="checkbox" bind:checked={c.finDePartie} />Comptée une seule fois, à la fin<span class="sr">, {name}</span></label>
+						<label class="check"><input type="checkbox" bind:checked={c.negative} />Fait perdre des points<span class="sr">, {name}</span></label>
+						{#if m.rounds !== 1}
+							<label class="check"><input id="{c.id}-fin" type="checkbox" bind:checked={c.endOfMatch} />Comptée une seule fois, à la fin<span class="sr">, {name}</span></label>
 							{@render fieldError(`${c.id}-fin`)}
 						{/if}
 						<div class="line">
-							{#if i > 0}<button class="btn" type="button" aria-label="Monter {name}" onclick={() => moveCategory(i, -1)}><Icon name="haut" /></button>{/if}
-							{#if i < m.categories.length - 1}<button class="btn" type="button" aria-label="Descendre {name}" onclick={() => moveCategory(i, 1)}><Icon name="bas" /></button>{/if}
+							{#if i > 0}<button class="btn" type="button" aria-label="Monter {name}" onclick={() => moveCategory(i, -1)}><Icon name="up" /></button>{/if}
+							{#if i < m.categories.length - 1}<button class="btn" type="button" aria-label="Descendre {name}" onclick={() => moveCategory(i, 1)}><Icon name="down" /></button>{/if}
 							{#if m.categories.length > 1}<button class="btn" type="button" aria-label="Retirer {name}" onclick={() => removeCategory(i)}>Retirer</button>{/if}
 						</div>
 					</li>
@@ -225,15 +225,15 @@
 			<div class="two">
 				<div class="field">
 					<label for="departage">En cas d'égalité</label>
-					<select id="departage" value={m.departage?.categorie ?? ''} onchange={(e) => { const v = e.currentTarget.value; m.departage = v ? { categorie: v, sens: m.departage?.sens ?? 'plus-haut' } : null; }}>
+					<select id="departage" value={m.tieBreak?.category ?? ''} onchange={(e) => { const v = e.currentTarget.value; m.tieBreak = v ? { category: v, direction: m.tieBreak?.direction ?? 'highest' } : null; }}>
 						<option value="">Victoire partagée</option>
-						{#each m.categories as c, i (c.id)}<option value={c.id}>Départager par {c.nom || `catégorie ${i + 1}`}</option>{/each}
+						{#each m.categories as c, i (c.id)}<option value={c.id}>Départager par {c.name || `catégorie ${i + 1}`}</option>{/each}
 					</select>
 				</div>
-				{#if m.departage}
+				{#if m.tieBreak}
 					<div class="field">
 						<label for="sens">L'emporte</label>
-						<select id="sens" bind:value={m.departage.sens}><option value="plus-haut">Le plus</option><option value="plus-bas">Le moins</option></select>
+						<select id="sens" bind:value={m.tieBreak.direction}><option value="highest">Le plus</option><option value="lowest">Le moins</option></select>
 					</div>
 				{/if}
 			</div>
@@ -241,9 +241,9 @@
 				<div class="field">
 					<label for="ou">Enregistrer la feuille dans</label>
 					<select id="ou" bind:value={where}>
-						{#if original?.partage.type !== 'groupe'}<option value="appareil">{shareName({ type: 'appareil' })}</option>{/if}
-						<option value="compte">Mon compte</option>
-						{#each app.groups as g (g.id)}<option value={g.id}>Groupe {g.nom}</option>{/each}
+						{#if original?.share.type !== 'group'}<option value="device">{shareName({ type: 'device' })}</option>{/if}
+						<option value="account">Mon compte</option>
+						{#each app.groups as g (g.id)}<option value={g.id}>Groupe {g.name}</option>{/each}
 					</select>
 				</div>
 			{/if}
@@ -266,7 +266,7 @@
 				{#each trialRounds as round (round)}
 					{#if round === 'F'}<h3>En fin de partie</h3>{/if}
 					<Entry
-						match={{ ...trial, position: { ...trial.position, manche: round } }}
+						match={{ ...trial, position: { ...trial.position, round } }}
 						participant={trial.participants[0]!}
 						result={round === 'F' ? trialResult.final : trialResult.rounds[0]}
 						onEnter={(c, v, f) => (trial = enterValue(trial!, round, 'a', c.id, v, f))}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 20 et 21 : 23, 22, 8 et 6 points. Piste et réserve à 0, le livret ne les compte pas",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 20 et 21 : 23, 22, 8 et 6 points. Piste et réserve à 0, le livret ne les compte pas",
+		"rounds": 1,
+		"entries": {
 			"Violet": {
 				"0": {
 					"piste": 0,
@@ -44,20 +44,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Violet": 23,
 			"Jaune": 22,
 			"Bleu": 8,
 			"Vert": 6
 		},
-		"gagnants": [
+		"winners": [
 			"Violet"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, réserve impaire arrondie vers le bas, piste au-delà de 100",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, réserve impaire arrondie vers le bas, piste au-delà de 100",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 104,
@@ -89,19 +89,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 152,
 			"B": 141,
 			"C": 129
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, l'Ordre du Tour tranche",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, l'Ordre du Tour tranche",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -125,11 +125,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 112,
 			"B": 112
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

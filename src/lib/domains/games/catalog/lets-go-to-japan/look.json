@@ -1,49 +1,49 @@
 {
-	"titre": "Qui a fait le plus beau voyage ?",
-	"champs": {
+	"title": "Qui a fait le plus beau voyage ?",
+	"fields": {
 		"lundi": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"mardi": {
-			"icone": "temple",
-			"teinte": "rouge"
+			"icon": "temple",
+			"tint": "red"
 		},
 		"mercredi": {
-			"icone": "poisson",
-			"teinte": "bleu"
+			"icon": "fish",
+			"tint": "blue"
 		},
 		"jeudi": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"vendredi": {
-			"icone": "ticket",
-			"teinte": "violet"
+			"icon": "ticket",
+			"tint": "purple"
 		},
 		"samedi": {
-			"icone": "drapeaufin",
-			"teinte": "orange"
+			"icon": "finish-flag",
+			"tint": "orange"
 		},
 		"humeur": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		},
 		"experiences": {
-			"icone": "etoile",
-			"teinte": "turquoise"
+			"icon": "star",
+			"tint": "turquoise"
 		},
 		"trains": {
-			"icone": "train",
-			"teinte": "gris"
+			"icon": "train",
+			"tint": "gray"
 		},
 		"recherche": {
-			"icone": "livreouvert",
-			"teinte": "brun"
+			"icon": "open-book",
+			"tint": "brown"
 		},
 		"cases": {
-			"icone": "boussole",
-			"teinte": "bleu"
+			"icon": "compass",
+			"tint": "blue"
 		}
 	}
 }

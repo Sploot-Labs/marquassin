@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, joueur bleu (réserves lues sur la photo)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, joueur bleu (réserves lues sur la photo)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 8,
@@ -20,17 +20,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 76
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : seuils des réserves et guerriers sans courtisan à l'intérieur",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : seuils des réserves et guerriers sans courtisan à l'intérieur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -64,18 +64,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité tranchée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité tranchée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 12,
@@ -111,11 +111,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

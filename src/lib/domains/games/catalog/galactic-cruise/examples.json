@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 32, Vert : 115 points avant le décompte, 183 à la fin",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 32, Vert : 115 points avant le décompte, 183 à la fin",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 115,
@@ -17,17 +17,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 183
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "livret page 43, B est Rachel : 184 points (réputation de 15 et 3 cubes déduits). A est un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 43, B est Rachel : 184 points (réputation de 15 et 3 cubes déduits). A est un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 110,
@@ -55,18 +55,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 199,
 			"B": 184
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, réputation à égalité, l'ordre du tour départage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, réputation à égalité, l'ordre du tour départage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -113,12 +113,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 133,
 			"C": 36
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle abbaye brasse la meilleure bière ?",
-	"champs": {
+	"title": "Quelle abbaye brasse la meilleure bière ?",
+	"fields": {
 		"maitre": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"ressource": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"gros": {
-			"icone": "tonneau",
-			"teinte": "brun"
+			"icon": "barrel",
+			"tint": "brown"
 		},
 		"petits": {
-			"icone": "tonneau",
-			"teinte": "orange"
+			"icon": "barrel",
+			"tint": "orange"
 		},
 		"carte": {
-			"icone": "carte",
-			"teinte": "vert"
+			"icon": "card",
+			"tint": "green"
 		},
 		"premier": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		}
 	}
 }

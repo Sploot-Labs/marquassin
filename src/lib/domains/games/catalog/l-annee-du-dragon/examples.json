@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret p. 8 : les 25 points de Jean-François (piste laissée à 0), adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret p. 8 : les 25 points de Jean-François (piste laissée à 0), adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 13
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 88,
@@ -77,19 +77,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 114,
 			"B": 110,
 			"C": 108
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la piste des personnages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la piste des personnages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -117,11 +117,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 93,
 			"B": 93
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

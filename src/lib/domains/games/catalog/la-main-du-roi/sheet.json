@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "la-main-du-roi",
   "version": 1,
-  "nom": "Le Trône de Fer : La Main du Roi",
-  "symbole": "couronne",
-  "ambiance": "salon",
-  "motsCles": [
+  "name": "Le Trône de Fer : La Main du Roi",
+  "symbol": "crown",
+  "theme": "parlour",
+  "keywords": [
     "hand of the king",
     "game of thrones",
     "bruno cathala",
@@ -14,129 +14,129 @@
     "varys",
     "bannières"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 4
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Bannière de la plus grande maison",
-      "valeur": "plus-grande",
-      "sens": "plus-haut"
+      "label": "Bannière de la plus grande maison",
+      "value": "plus-grande",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "stark",
-      "type": "case",
-      "libelle": "Bannière Stark",
+      "type": "check",
+      "label": "Bannière Stark",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Maison de 8 personnages"
+      "optional": true,
+      "help": "Maison de 8 personnages"
     },
     {
       "id": "greyjoy",
-      "type": "case",
-      "libelle": "Bannière Greyjoy",
+      "type": "check",
+      "label": "Bannière Greyjoy",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Maison de 7 personnages"
+      "optional": true,
+      "help": "Maison de 7 personnages"
     },
     {
       "id": "lannister",
-      "type": "case",
-      "libelle": "Bannière Lannister",
+      "type": "check",
+      "label": "Bannière Lannister",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Maison de 6 personnages"
+      "optional": true,
+      "help": "Maison de 6 personnages"
     },
     {
       "id": "targaryen",
-      "type": "case",
-      "libelle": "Bannière Targaryen",
+      "type": "check",
+      "label": "Bannière Targaryen",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Maison de 5 personnages"
+      "optional": true,
+      "help": "Maison de 5 personnages"
     },
     {
       "id": "baratheon",
-      "type": "case",
-      "libelle": "Bannière Baratheon",
+      "type": "check",
+      "label": "Bannière Baratheon",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Maison de 4 personnages"
+      "optional": true,
+      "help": "Maison de 4 personnages"
     },
     {
       "id": "tyrell",
-      "type": "case",
-      "libelle": "Bannière Tyrell",
+      "type": "check",
+      "label": "Bannière Tyrell",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Maison de 3 personnages"
+      "optional": true,
+      "help": "Maison de 3 personnages"
     },
     {
       "id": "tully",
-      "type": "case",
-      "libelle": "Bannière Tully",
+      "type": "check",
+      "label": "Bannière Tully",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
-      "aide": "Maison de 2 personnages"
+      "optional": true,
+      "help": "Maison de 2 personnages"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "plus-grande",
-      "libelle": "Plus grande maison tenue",
-      "valeur": {
+      "label": "Plus grande maison tenue",
+      "value": {
         "max": [
           {
-            "produit": [
+            "product": [
               8,
               "stark"
             ]
           },
           {
-            "produit": [
+            "product": [
               7,
               "greyjoy"
             ]
           },
           {
-            "produit": [
+            "product": [
               6,
               "lannister"
             ]
           },
           {
-            "produit": [
+            "product": [
               5,
               "targaryen"
             ]
           },
           {
-            "produit": [
+            "product": [
               4,
               "baratheon"
             ]
           },
           {
-            "produit": [
+            "product": [
               3,
               "tyrell"
             ]
           },
           {
-            "produit": [
+            "product": [
               2,
               "tully"
             ]
@@ -146,7 +146,7 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "stark",
       "greyjoy",
       "lannister",
@@ -157,12 +157,12 @@
     ]
   },
   "source": {
-    "titre": "A Game of Thrones: Hand of the King, transcription anglaise du livret, RulesPal",
+    "title": "A Game of Thrones: Hand of the King, transcription anglaise du livret, RulesPal",
     "url": "https://rulespal.com/hand-of-the-king/rulebook",
-    "consulteLe": "2026-12-26",
-    "remarque": "Le livret français n'a pas été trouvé. Les effectifs des maisons sont confirmés par une critique française (scifi-universe.com), le nombre de joueurs par une fiche de vente."
+    "checkedOn": "2026-12-26",
+    "note": "Le livret français n'a pas été trouvé. Les effectifs des maisons sont confirmés par une critique française (scifi-universe.com), le nombre de joueurs par une fiche de vente."
   },
-  "remarques": [
+  "notes": [
     "La partie s'arrête quand Varys ne peut plus bouger. Cochez les bannières tenues à ce moment : le plus grand nombre gagne.",
     "Égalité : parmi les ex aequo, la bannière de la maison qui a le plus de personnages l'emporte. La feuille le fait seule.",
     "À quatre par équipes de deux, créez une ligne par équipe et réunissez ses bannières."

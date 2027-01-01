@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 14 (B est un adversaire inventé)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 14 (B est un adversaire inventé)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"estampe": 13,
@@ -23,18 +23,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"estampe": 12,
@@ -55,11 +55,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 10 et 11, décompte partiel de Chloe : plan (5 demandes, 7 points) et chemins (8 et 6) ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 10 et 11, décompte partiel de Chloe : plan (5 demandes, 7 points) et chemins (8 et 6) ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Chloe": {
 				"0": {
 					"plan": 5,
@@ -18,18 +18,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Chloe": 21,
 			"Adversaire inventé": 12
 		},
-		"gagnants": [
+		"winners": [
 			"Chloe"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, égalité départagée par la priorité",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, égalité départagée par la priorité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"priorite": 2,
@@ -70,19 +70,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 84,
 			"B": 84,
 			"C": 75
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : cinq personnes, réputation négative et égalité entre la 4e et la 5e priorité",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cinq personnes, réputation négative et égalité entre la 4e et la 5e priorité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"priorite": 1,
@@ -149,14 +149,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 23,
 			"B": 32,
 			"C": 37,
 			"D": 80,
 			"E": 80
 		},
-		"gagnants": [
+		"winners": [
 			"D"
 		]
 	}

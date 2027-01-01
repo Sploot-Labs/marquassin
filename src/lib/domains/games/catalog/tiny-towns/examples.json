@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, une seule ville, sans monument",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, une seule ville, sans monument",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chaumieres-nourries": 4,
@@ -17,17 +17,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité tranchée par les tours de maître bâtisseur",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité tranchée par les tours de maître bâtisseur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chaumieres-nourries": 5,
@@ -55,18 +55,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité tranchée par les chaumières et score négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité tranchée par les chaumières et score négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chaumieres-nourries": 3,
@@ -108,12 +108,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 11,
 			"B": 11,
 			"C": -11
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

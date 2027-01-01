@@ -1,25 +1,25 @@
 {
-	"titre": "Qui montera sur le trône de Valeria ?",
-	"champs": {
+	"title": "Qui montera sur le trône de Valeria ?",
+	"fields": {
 		"monstres": {
-			"icone": "crane",
-			"teinte": "rouge"
+			"icon": "skull",
+			"tint": "red"
 		},
 		"domaines": {
-			"icone": "temple",
-			"teinte": "bleu"
+			"icon": "temple",
+			"tint": "blue"
 		},
 		"jetons": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"duc": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "gris"
+			"icon": "cards",
+			"tint": "gray"
 		}
 	}
 }

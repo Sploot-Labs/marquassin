@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 8 : la courtepointe d'Ari",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 8 : la courtepointe d'Ari",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 29,
@@ -12,17 +12,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 73
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux jetons chat",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux jetons chat",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 20,
@@ -40,18 +40,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité de points et de chats, départagée aux boutons",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité de points et de chats, départagée aux boutons",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 15,
@@ -69,18 +69,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 39
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : aucun objectif validé, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : aucun objectif validé, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 0,
@@ -98,11 +98,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

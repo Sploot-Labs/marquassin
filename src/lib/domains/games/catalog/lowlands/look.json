@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle ferme tiendra face à la mer ?",
-	"champs": {
+	"title": "Quelle ferme tiendra face à la mer ?",
+	"fields": {
 		"extensions": {
-			"icone": "eclair",
-			"teinte": "violet"
+			"icon": "bolt",
+			"tint": "purple"
 		},
 		"repere": {
-			"icone": "options",
-			"teinte": "gris"
+			"icon": "options",
+			"tint": "gray"
 		},
 		"digue": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"moutons": {
-			"icone": "mouton",
-			"teinte": "blanc"
+			"icon": "sheep",
+			"tint": "white"
 		},
 		"tuiles": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"devant": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		}
 	}
 }

@@ -1,57 +1,57 @@
 {
-	"titre": "Qui retrouvera son honneur ?",
-	"champs": {
+	"title": "Qui retrouvera son honneur ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"territoires": {
-			"icone": "zone",
-			"teinte": "vert"
+			"icon": "zone",
+			"tint": "green"
 		},
 		"cartes": {
-			"icone": "crane",
-			"teinte": "orange"
+			"icon": "skull",
+			"tint": "orange"
 		},
 		"quetes": {
-			"icone": "parchemin",
-			"teinte": "turquoise"
+			"icon": "scroll",
+			"tint": "turquoise"
 		},
 		"conviction": {
-			"icone": "coeur",
-			"teinte": "blanc"
+			"icon": "heart",
+			"tint": "white"
 		},
 		"potentiel": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		},
 		"jetons": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		},
 		"maitrise-inspiration": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"maitrise-connaissance": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		},
 		"maitrise-force": {
-			"icone": "boeuf",
-			"teinte": "rouge"
+			"icon": "ox",
+			"tint": "red"
 		},
 		"maitrise-courage": {
-			"icone": "epee",
-			"teinte": "orange"
+			"icon": "sword",
+			"tint": "orange"
 		},
 		"maitrise-sagesse": {
-			"icone": "plume",
-			"teinte": "vert"
+			"icon": "feather",
+			"tint": "green"
 		},
 		"maitrise-vision": {
-			"icone": "longuevue",
-			"teinte": "violet"
+			"icon": "spyglass",
+			"tint": "purple"
 		}
 	}
 }

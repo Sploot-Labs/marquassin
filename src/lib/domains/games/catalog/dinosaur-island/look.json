@@ -1,29 +1,29 @@
 {
-	"titre": "Quel parc fait rugir les foules ?",
-	"champs": {
+	"title": "Quel parc fait rugir les foules ?",
+	"fields": {
 		"piste": {
-			"icone": "joueurs",
-			"teinte": "jaune"
+			"icon": "players",
+			"tint": "yellow"
 		},
 		"attractions": {
-			"icone": "roue",
-			"teinte": "bleu"
+			"icon": "wheel",
+			"tint": "blue"
 		},
 		"dinosaures": {
-			"icone": "dino",
-			"teinte": "rose"
+			"icon": "dino",
+			"tint": "pink"
 		},
 		"enclos-vides": {
-			"icone": "barriere",
-			"teinte": "rouge"
+			"icon": "fence",
+			"tint": "red"
 		},
 		"objectifs": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		}
 	}
 }

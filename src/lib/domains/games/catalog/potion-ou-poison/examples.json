@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, trois parties, une sans survivant",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé, trois parties, une sans survivant",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"victoire": true
@@ -20,13 +20,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1,
 			"B": 1,
 			"C": 0,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

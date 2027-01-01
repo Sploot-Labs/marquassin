@@ -11,17 +11,17 @@ import { resultSentence } from '../../src/lib/domains/match/model/text.ts';
 describe('exemples de chaque jeu', () => {
 	for (const [id, cas] of Object.entries(exemples()))
 		for (const ex of cas)
-			it(`${id} : ${ex.nom}`, () => {
+			it(`${id} : ${ex.name}`, () => {
 				const r = jouerExemple(id, ex);
-				expect(r.totaux).toEqual(ex.totaux);
-				if (ex.gagnants) expect(r.gagnants).toEqual(ex.gagnants);
+				expect(r.totals).toEqual(ex.totals);
+				if (ex.winners) expect(r.winners).toEqual(ex.winners);
 			});
 	it('une victoire désignée passe devant les points et clôt la partie', () => {
 		const p = avec(partie('7-wonders-duel', 'Zoé', 'Max'), [0, 'Zoé', 'bleues', 30], [0, 'Max', 'militaire-immediate', true]);
 		const r = computeScores(p);
 		expect(r.endReached).toBe(true);
 		expect(r.emptyCells).toBe(0);
-		expect(r.ranking[0]?.participant.nom).toBe('Max');
+		expect(r.ranking[0]?.participant.name).toBe('Max');
 		expect(resultSentence(p, r)).toBe('Victoire de Max : suprématie militaire.');
 	});
 	it('tous les fichiers de jeu sont valides et ont un exemple', () => {
@@ -104,7 +104,7 @@ describe('classement', () => {
 			[0, 'C', 'points', 20]
 		);
 		expect(computeScores(p).participants[0]!.total).toBe(20);
-		p.participants[1]!.retire = true;
+		p.participants[1]!.removed = true;
 		const r = computeScores(p);
 		expect(r.participants[0]!.total).toBe(10);
 		expect(r.ranking).toHaveLength(2);
@@ -120,13 +120,13 @@ describe('fin de partie', () => {
 	it('Pixies : après la troisième manche complète', () => {
 		const p = partie('pixies', 'A', 'B');
 		p.position.participant = 'B';
-		expect(nextStep(p)).toEqual({ type: 'nouvelle-manche', participant: 'A' });
-		expect(nextStep({ ...p, manches: 3, position: { ...p.position, manche: 2 } })).toEqual({
-			type: 'terminer'
+		expect(nextStep(p)).toEqual({ type: 'new-round', participant: 'A' });
+		expect(nextStep({ ...p, rounds: 3, position: { ...p.position, round: 2 } })).toEqual({
+			type: 'finish'
 		});
 	});
 	it('8 joueurs à Skull King : 8 cartes au plus', () => {
-		const p = { ...partie('skull-king', ...'ABCDEFGH'), manches: 10 };
+		const p = { ...partie('skull-king', ...'ABCDEFGH'), rounds: 10 };
 		expect(computeScores(p).participants[0]!.rounds[9]!.computations.cartes).toBe(8);
 	});
 });
@@ -134,10 +134,10 @@ describe('fin de partie', () => {
 describe('opérations', () => {
 	const f = (score: Expr, final?: Expr): Sheet => ({
 		...jeu('feuille-libre'),
-		champs: [
-			{ id: 'a', type: 'nombre', libelle: 'A' },
-			{ id: 'b', type: 'nombre', libelle: 'B' },
-			{ id: 'z', type: 'nombre', libelle: 'Z', portee: 'partie' }
+		fields: [
+			{ id: 'a', type: 'number', label: 'A' },
+			{ id: 'b', type: 'number', label: 'B' },
+			{ id: 'z', type: 'number', label: 'Z', scope: 'match' }
 		],
 		score,
 		final
@@ -145,36 +145,36 @@ describe('opérations', () => {
 	const score = (e: Expr, a: number | null, b: number | null) =>
 		computeScores(
 			avec(
-				createMatch(f(e), participants('A', 'B'), { type: 'appareil' }, 1),
+				createMatch(f(e), participants('A', 'B'), { type: 'device' }, 1),
 				[0, 'A', 'a', a],
 				[0, 'A', 'b', b]
 			)
 		).participants[0]!.rounds[0]!.score;
 	it.each<[Expr, number | null, number | null, number | null]>([
-		[{ somme: ['a', 'b'] }, 2, null, 2],
-		[{ produit: ['a', 'b'] }, 2, null, null],
-		[{ produit: ['a', 'b'] }, -2, 3, -6],
-		[{ oppose: 'a' }, 0, null, 0],
+		[{ sum: ['a', 'b'] }, 2, null, 2],
+		[{ product: ['a', 'b'] }, 2, null, null],
+		[{ product: ['a', 'b'] }, -2, 3, -6],
+		[{ negate: 'a' }, 0, null, 0],
 		[{ difference: ['a', 'b'] }, 2, 5, -3],
-		[{ absolu: 'a' }, -4, null, 4],
+		[{ absolute: 'a' }, -4, null, 4],
 		[{ quotient: ['a', 'b'] }, 7, 2, 3],
 		[{ quotient: ['a', 'b'] }, 7, 0, null],
 		[{ min: ['a', 'b'] }, 7, 2, 2],
 		[{ max: ['a', 'b'] }, 7, null, null],
-		[{ siVide: ['b', 9] }, 1, null, 9],
-		[{ table: { valeur: 'a', points: [0, 1, 4] } }, 8, null, 4],
-		[{ table: { valeur: 'a', points: [0, 1, 4] } }, -1, null, 0],
-		[{ paliers: { valeur: 'a', seuils: [[10, 5], [20, 9]] } }, 19, null, 5],
-		[{ paliers: { valeur: 'a', seuils: [[10, 5], [20, 9]] } }, 9, null, 0],
-		[{ si: { ou: [{ compare: ['a', '>', 0] }, { compare: ['b', '>', 0] }] }, alors: 1, sinon: 0 }, 1, null, 1],
-		[{ si: { non: { compare: ['a', '=', 1] } }, alors: 1, sinon: 0 }, 1, null, 0],
-		[{ si: { compare: ['b', '=', 1] }, alors: 1, sinon: 0 }, 1, null, null]
+		[{ ifEmpty: ['b', 9] }, 1, null, 9],
+		[{ table: { value: 'a', points: [0, 1, 4] } }, 8, null, 4],
+		[{ table: { value: 'a', points: [0, 1, 4] } }, -1, null, 0],
+		[{ tiers: { value: 'a', thresholds: [[10, 5], [20, 9]] } }, 19, null, 5],
+		[{ tiers: { value: 'a', thresholds: [[10, 5], [20, 9]] } }, 9, null, 0],
+		[{ if: { or: [{ compare: ['a', '>', 0] }, { compare: ['b', '>', 0] }] }, then: 1, else: 0 }, 1, null, 1],
+		[{ if: { not: { compare: ['a', '=', 1] } }, then: 1, else: 0 }, 1, null, 0],
+		[{ if: { compare: ['b', '=', 1] }, then: 1, else: 0 }, 1, null, null]
 	])('%j avec a=%s, b=%s donne %s', (e, a, b, attendu) => {
 		expect(score(e, a, b)).toBe(attendu);
 	});
 	it('ajoute les points de fin de partie au total', () => {
 		const p = avec(
-			createMatch(f('a', { produit: ['z', 2] }), participants('A'), { type: 'appareil' }, 1),
+			createMatch(f('a', { product: ['z', 2] }), participants('A'), { type: 'device' }, 1),
 			[0, 'A', 'a', 10],
 			['F', 'A', 'z', -3]
 		);
@@ -189,9 +189,9 @@ describe('schéma', () => {
 		['propriété inconnue', { ...base, script: 'alert(1)' }],
 		['opération inconnue', { ...base, score: { eval: '1+1' } }],
 		['nombre infini', { ...base, score: Infinity }],
-		['identifiant en double', { ...base, champs: [base.champs[0], base.champs[0]] }],
-		['minimum supérieur au maximum', { ...base, joueurs: { min: 5, max: 2 } }],
-		['lien javascript', { ...base, source: { titre: 'x', url: 'javascript:alert(1)', consulteLe: '' } }],
+		['identifiant en double', { ...base, fields: [base.fields[0], base.fields[0]] }],
+		['minimum supérieur au maximum', { ...base, players: { min: 5, max: 2 } }],
+		['lien javascript', { ...base, source: { title: 'x', url: 'javascript:alert(1)', checkedOn: '' } }],
 		['texte', 'bonjour'],
 		['rien', null]
 	])('refuse : %s', (_, d) => {
@@ -199,15 +199,15 @@ describe('schéma', () => {
 	});
 	it('refuse un calcul trop profond sans planter', () => {
 		let e: unknown = 1;
-		for (let i = 0; i < 5000; i++) e = { oppose: e };
+		for (let i = 0; i < 5000; i++) e = { negate: e };
 		expect(parseSheet({ ...base, score: e }).ok).toBe(false);
 	});
 	it('refuse un calcul trop large', () => {
-		const large = { somme: Array(40).fill({ somme: Array(40).fill(1) }) };
+		const large = { sum: Array(40).fill({ sum: Array(40).fill(1) }) };
 		expect(parseSheet({ ...base, score: large }).ok).toBe(false);
 	});
 	it("un calcul ne peut pas se citer lui-même", () => {
-		const calculs = [{ id: 'x', libelle: 'X', valeur: 'x' }];
-		expect(parseSheet({ ...base, calculs, score: 'x' }).ok).toBe(false);
+		const calculs = [{ id: 'x', label: 'X', value: 'x' }];
+		expect(parseSheet({ ...base, computations: calculs, score: 'x' }).ok).toBe(false);
 	});
 });

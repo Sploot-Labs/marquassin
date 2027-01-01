@@ -27,7 +27,7 @@
 		<div class="head">
 			<h2 id="{id}-t">{title}</h2>
 			<button class="btn" type="button" aria-label="Fermer" onclick={() => (open = false)}>
-				<Icon name="fermer" />
+				<Icon name="close" />
 			</button>
 		</div>
 		{#if open}{@render children()}{/if}

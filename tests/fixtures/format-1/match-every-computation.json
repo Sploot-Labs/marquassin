@@ -1,0 +1,1065 @@
+{
+	"type": "partie",
+	"document": {
+		"id": "01010101010101010101010101010101",
+		"format": 1,
+		"partage": {
+			"type": "compte",
+			"id": "c0ffee00000000000000000000000009"
+		},
+		"creeLe": 1766700001000,
+		"modifieLe": 1766700045000,
+		"feuille": {
+			"format": 1,
+			"version": 1,
+			"symbole": "crayon",
+			"mode": "individuel",
+			"gagnant": "plus-haut",
+			"id": "tous-les-calculs",
+			"nom": "Tous les calculs",
+			"motsCles": [
+				"essai"
+			],
+			"ambiance": "nuit-etoilee",
+			"joueurs": {
+				"min": 2,
+				"max": 4
+			},
+			"manches": 4,
+			"nomManche": "Tour",
+			"seuilFin": 500,
+			"victoires": [
+				{
+					"libelle": "Suprématie",
+					"valeur": {
+						"si": {
+							"et": [
+								{
+									"compare": [
+										"points",
+										">",
+										900
+									]
+								},
+								{
+									"non": {
+										"compare": [
+											"joker",
+											"=",
+											1
+										]
+									}
+								}
+							]
+						},
+						"alors": 1,
+						"sinon": 0
+					}
+				}
+			],
+			"departage": [
+				{
+					"libelle": "Moins de cartes",
+					"valeur": {
+						"autres": {
+							"operation": "min",
+							"valeur": {
+								"oppose": "cartes"
+							}
+						}
+					},
+					"sens": "plus-bas"
+				}
+			],
+			"champs": [
+				{
+					"id": "points",
+					"type": "nombre",
+					"libelle": "Points",
+					"unite": "un point",
+					"aide": "Au total",
+					"section": "Base",
+					"portee": "manche",
+					"min": -50,
+					"max": 1000,
+					"raccourcis": [
+						5,
+						10
+					]
+				},
+				{
+					"id": "cartes",
+					"type": "compteur",
+					"libelle": "Cartes",
+					"valeurs": [
+						0,
+						1,
+						2,
+						4
+					],
+					"facultatif": true
+				},
+				{
+					"id": "cases",
+					"type": "cases",
+					"libelle": "Cases",
+					"valeurs": [
+						1,
+						2,
+						3
+					]
+				},
+				{
+					"id": "joker",
+					"type": "case",
+					"libelle": "Joker",
+					"points": 7,
+					"exclusive": true
+				},
+				{
+					"id": "choix",
+					"type": "choix",
+					"libelle": "Choix",
+					"options": [
+						{
+							"valeur": 0,
+							"libelle": "Rien"
+						},
+						{
+							"valeur": 3
+						}
+					]
+				},
+				{
+					"id": "reste",
+					"type": "compteur",
+					"libelle": "Reste",
+					"portee": "partie",
+					"min": 0,
+					"max": 9
+				}
+			],
+			"calculs": [
+				{
+					"id": "facteur",
+					"libelle": "Facteur",
+					"valeur": {
+						"produit": [
+							{
+								"parManche": [
+									1,
+									2
+								]
+							},
+							{
+								"max": [
+									1,
+									{
+										"quotient": [
+											"cartes",
+											2
+										]
+									}
+								]
+							}
+						]
+					}
+				},
+				{
+					"id": "palier",
+					"libelle": "Palier",
+					"valeur": {
+						"somme": [
+							{
+								"table": {
+									"valeur": {
+										"siVide": [
+											"cartes",
+											0
+										]
+									},
+									"points": [
+										0,
+										1,
+										3,
+										6,
+										10
+									]
+								}
+							},
+							{
+								"paliers": {
+									"valeur": "points",
+									"seuils": [
+										[
+											0,
+											0
+										],
+										[
+											10,
+											2
+										]
+									]
+								}
+							}
+						]
+					}
+				},
+				{
+					"id": "rang",
+					"libelle": "Rang",
+					"valeur": {
+						"si": {
+							"ou": [
+								{
+									"compare": [
+										"points",
+										">=",
+										{
+											"autres": {
+												"operation": "max",
+												"valeur": "points"
+											}
+										}
+									]
+								},
+								{
+									"compare": [
+										{
+											"numeroManche": true
+										},
+										"=",
+										9
+									]
+								}
+							]
+						},
+						"alors": {
+							"nombreJoueurs": true
+						},
+						"sinon": {
+							"absolu": {
+								"difference": [
+									1,
+									3
+								]
+							}
+						}
+					}
+				},
+				{
+					"id": "bilan",
+					"libelle": "Bilan",
+					"portee": "partie",
+					"valeur": {
+						"min": [
+							{
+								"total": true
+							},
+							400
+						]
+					}
+				}
+			],
+			"score": {
+				"somme": [
+					{
+						"produit": [
+							"points",
+							"facteur"
+						]
+					},
+					"cases",
+					"joker",
+					"choix",
+					"palier",
+					"rang"
+				]
+			},
+			"final": {
+				"somme": [
+					"reste",
+					{
+						"quotient": [
+							"bilan",
+							10
+						]
+					}
+				]
+			},
+			"source": {
+				"titre": "Livret",
+				"url": "https://example.com/a.pdf",
+				"consulteLe": "2026-12-29",
+				"remarque": "Page 2"
+			},
+			"remarques": [
+				"Une remarque"
+			]
+		},
+		"participants": [
+			{
+				"id": "c0ffee00000000000000000000000001",
+				"nom": "Zoé",
+				"couleur": "turquoise",
+				"symbole": "marcassin",
+				"joueurs": [
+					{
+						"id": "c0ffee00000000000000000000000001",
+						"nom": "Zoé"
+					}
+				]
+			},
+			{
+				"id": "c0ffee00000000000000000000000002",
+				"nom": "Max",
+				"couleur": "rouge",
+				"symbole": "hexagone",
+				"joueurs": [
+					{
+						"id": "c0ffee00000000000000000000000002",
+						"nom": "Max"
+					}
+				]
+			}
+		],
+		"manches": 4,
+		"saisies": {
+			"0|c0ffee00000000000000000000000001|points": {
+				"v": 5,
+				"t": 1766700002000
+			},
+			"0|c0ffee00000000000000000000000002|points": {
+				"v": 12,
+				"t": 1766700003000
+			},
+			"0|c0ffee00000000000000000000000001|cartes": {
+				"v": 4,
+				"t": 1766700004000
+			},
+			"0|c0ffee00000000000000000000000002|cases": {
+				"v": [
+					1,
+					3
+				],
+				"t": 1766700005000
+			},
+			"0|c0ffee00000000000000000000000001|cases": {
+				"v": [],
+				"t": 1766700006000
+			},
+			"0|c0ffee00000000000000000000000001|joker": {
+				"v": false,
+				"t": 1766700008000
+			},
+			"0|c0ffee00000000000000000000000002|joker": {
+				"v": true,
+				"t": 1766700008000
+			},
+			"0|c0ffee00000000000000000000000001|choix": {
+				"v": 3,
+				"t": 1766700009000
+			},
+			"0|c0ffee00000000000000000000000002|choix": {
+				"v": 0,
+				"t": 1766700010000
+			},
+			"1|c0ffee00000000000000000000000001|points": {
+				"v": 6,
+				"t": 1766700012000
+			},
+			"1|c0ffee00000000000000000000000002|points": {
+				"v": 11,
+				"t": 1766700013000
+			},
+			"1|c0ffee00000000000000000000000001|cartes": {
+				"v": 4,
+				"t": 1766700014000
+			},
+			"1|c0ffee00000000000000000000000002|cases": {
+				"v": [
+					1,
+					3
+				],
+				"t": 1766700015000
+			},
+			"1|c0ffee00000000000000000000000001|cases": {
+				"v": [],
+				"t": 1766700016000
+			},
+			"1|c0ffee00000000000000000000000001|joker": {
+				"v": false,
+				"t": 1766700018000
+			},
+			"1|c0ffee00000000000000000000000002|joker": {
+				"v": true,
+				"t": 1766700018000
+			},
+			"1|c0ffee00000000000000000000000001|choix": {
+				"v": 3,
+				"t": 1766700019000
+			},
+			"1|c0ffee00000000000000000000000002|choix": {
+				"v": 0,
+				"t": 1766700020000
+			},
+			"2|c0ffee00000000000000000000000001|points": {
+				"v": 7,
+				"t": 1766700022000
+			},
+			"2|c0ffee00000000000000000000000002|points": {
+				"v": 10,
+				"t": 1766700023000
+			},
+			"2|c0ffee00000000000000000000000001|cartes": {
+				"v": 4,
+				"t": 1766700024000
+			},
+			"2|c0ffee00000000000000000000000002|cases": {
+				"v": [
+					1,
+					3
+				],
+				"t": 1766700025000
+			},
+			"2|c0ffee00000000000000000000000001|cases": {
+				"v": [],
+				"t": 1766700026000
+			},
+			"2|c0ffee00000000000000000000000001|joker": {
+				"v": false,
+				"t": 1766700028000
+			},
+			"2|c0ffee00000000000000000000000002|joker": {
+				"v": true,
+				"t": 1766700028000
+			},
+			"2|c0ffee00000000000000000000000001|choix": {
+				"v": 3,
+				"t": 1766700029000
+			},
+			"2|c0ffee00000000000000000000000002|choix": {
+				"v": 0,
+				"t": 1766700030000
+			},
+			"3|c0ffee00000000000000000000000001|points": {
+				"v": 8,
+				"t": 1766700032000
+			},
+			"3|c0ffee00000000000000000000000002|points": {
+				"v": 9,
+				"t": 1766700033000
+			},
+			"3|c0ffee00000000000000000000000001|cartes": {
+				"v": 4,
+				"t": 1766700034000
+			},
+			"3|c0ffee00000000000000000000000002|cases": {
+				"v": [
+					1,
+					3
+				],
+				"t": 1766700035000
+			},
+			"3|c0ffee00000000000000000000000001|cases": {
+				"v": [],
+				"t": 1766700036000
+			},
+			"3|c0ffee00000000000000000000000001|joker": {
+				"v": false,
+				"t": 1766700038000
+			},
+			"3|c0ffee00000000000000000000000002|joker": {
+				"v": true,
+				"t": 1766700038000
+			},
+			"3|c0ffee00000000000000000000000001|choix": {
+				"v": 3,
+				"t": 1766700039000
+			},
+			"3|c0ffee00000000000000000000000002|choix": {
+				"v": 0,
+				"t": 1766700040000
+			},
+			"F|c0ffee00000000000000000000000001|reste": {
+				"v": 4,
+				"t": 1766700041000
+			},
+			"F|c0ffee00000000000000000000000002|reste": {
+				"v": 0,
+				"t": 1766700042000
+			}
+		},
+		"note": "Une note",
+		"statut": "en-cours",
+		"termineeLe": null,
+		"dates": {
+			"manches": 1766700031000,
+			"note": 1766700043000,
+			"statut": 1766700045000,
+			"termineeLe": 1766700045000
+		},
+		"journal": [
+			{
+				"id": "02020202020202020202020202020202",
+				"t": 1766700002000,
+				"libelle": "Points de Zoé, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000001|points",
+						"avant": null,
+						"apres": 5
+					}
+				]
+			},
+			{
+				"id": "03030303030303030303030303030303",
+				"t": 1766700003000,
+				"libelle": "Points de Max, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000002|points",
+						"avant": null,
+						"apres": 12
+					}
+				]
+			},
+			{
+				"id": "04040404040404040404040404040404",
+				"t": 1766700004000,
+				"libelle": "Cartes de Zoé, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000001|cartes",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "05050505050505050505050505050505",
+				"t": 1766700005000,
+				"libelle": "Cases de Max, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000002|cases",
+						"avant": null,
+						"apres": [
+							1,
+							3
+						]
+					}
+				]
+			},
+			{
+				"id": "06060606060606060606060606060606",
+				"t": 1766700006000,
+				"libelle": "Cases de Zoé, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000001|cases",
+						"avant": null,
+						"apres": []
+					}
+				]
+			},
+			{
+				"id": "07070707070707070707070707070707",
+				"t": 1766700007000,
+				"libelle": "Joker de Zoé, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000001|joker",
+						"avant": null,
+						"apres": true
+					}
+				]
+			},
+			{
+				"id": "08080808080808080808080808080808",
+				"t": 1766700008000,
+				"libelle": "Joker de Max, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000002|joker",
+						"avant": null,
+						"apres": true
+					},
+					{
+						"c": "s:0|c0ffee00000000000000000000000001|joker",
+						"avant": true,
+						"apres": false
+					}
+				]
+			},
+			{
+				"id": "09090909090909090909090909090909",
+				"t": 1766700009000,
+				"libelle": "Choix de Zoé, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000001|choix",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+				"t": 1766700010000,
+				"libelle": "Choix de Max, tour 1",
+				"changements": [
+					{
+						"c": "s:0|c0ffee00000000000000000000000002|choix",
+						"avant": null,
+						"apres": 0
+					}
+				]
+			},
+			{
+				"id": "0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b",
+				"t": 1766700011000,
+				"libelle": "Tour 2 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 1,
+						"apres": 2
+					}
+				]
+			},
+			{
+				"id": "0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c",
+				"t": 1766700012000,
+				"libelle": "Points de Zoé, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000001|points",
+						"avant": null,
+						"apres": 6
+					}
+				]
+			},
+			{
+				"id": "0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d",
+				"t": 1766700013000,
+				"libelle": "Points de Max, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000002|points",
+						"avant": null,
+						"apres": 11
+					}
+				]
+			},
+			{
+				"id": "0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e",
+				"t": 1766700014000,
+				"libelle": "Cartes de Zoé, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000001|cartes",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+				"t": 1766700015000,
+				"libelle": "Cases de Max, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000002|cases",
+						"avant": null,
+						"apres": [
+							1,
+							3
+						]
+					}
+				]
+			},
+			{
+				"id": "10101010101010101010101010101010",
+				"t": 1766700016000,
+				"libelle": "Cases de Zoé, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000001|cases",
+						"avant": null,
+						"apres": []
+					}
+				]
+			},
+			{
+				"id": "11111111111111111111111111111111",
+				"t": 1766700017000,
+				"libelle": "Joker de Zoé, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000001|joker",
+						"avant": null,
+						"apres": true
+					}
+				]
+			},
+			{
+				"id": "12121212121212121212121212121212",
+				"t": 1766700018000,
+				"libelle": "Joker de Max, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000002|joker",
+						"avant": null,
+						"apres": true
+					},
+					{
+						"c": "s:1|c0ffee00000000000000000000000001|joker",
+						"avant": true,
+						"apres": false
+					}
+				]
+			},
+			{
+				"id": "13131313131313131313131313131313",
+				"t": 1766700019000,
+				"libelle": "Choix de Zoé, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000001|choix",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "14141414141414141414141414141414",
+				"t": 1766700020000,
+				"libelle": "Choix de Max, tour 2",
+				"changements": [
+					{
+						"c": "s:1|c0ffee00000000000000000000000002|choix",
+						"avant": null,
+						"apres": 0
+					}
+				]
+			},
+			{
+				"id": "15151515151515151515151515151515",
+				"t": 1766700021000,
+				"libelle": "Tour 3 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 2,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "16161616161616161616161616161616",
+				"t": 1766700022000,
+				"libelle": "Points de Zoé, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000001|points",
+						"avant": null,
+						"apres": 7
+					}
+				]
+			},
+			{
+				"id": "17171717171717171717171717171717",
+				"t": 1766700023000,
+				"libelle": "Points de Max, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000002|points",
+						"avant": null,
+						"apres": 10
+					}
+				]
+			},
+			{
+				"id": "18181818181818181818181818181818",
+				"t": 1766700024000,
+				"libelle": "Cartes de Zoé, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000001|cartes",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "19191919191919191919191919191919",
+				"t": 1766700025000,
+				"libelle": "Cases de Max, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000002|cases",
+						"avant": null,
+						"apres": [
+							1,
+							3
+						]
+					}
+				]
+			},
+			{
+				"id": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a",
+				"t": 1766700026000,
+				"libelle": "Cases de Zoé, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000001|cases",
+						"avant": null,
+						"apres": []
+					}
+				]
+			},
+			{
+				"id": "1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+				"t": 1766700027000,
+				"libelle": "Joker de Zoé, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000001|joker",
+						"avant": null,
+						"apres": true
+					}
+				]
+			},
+			{
+				"id": "1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c",
+				"t": 1766700028000,
+				"libelle": "Joker de Max, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000002|joker",
+						"avant": null,
+						"apres": true
+					},
+					{
+						"c": "s:2|c0ffee00000000000000000000000001|joker",
+						"avant": true,
+						"apres": false
+					}
+				]
+			},
+			{
+				"id": "1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d",
+				"t": 1766700029000,
+				"libelle": "Choix de Zoé, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000001|choix",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+				"t": 1766700030000,
+				"libelle": "Choix de Max, tour 3",
+				"changements": [
+					{
+						"c": "s:2|c0ffee00000000000000000000000002|choix",
+						"avant": null,
+						"apres": 0
+					}
+				]
+			},
+			{
+				"id": "1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f",
+				"t": 1766700031000,
+				"libelle": "Tour 4 ajoutée",
+				"changements": [
+					{
+						"c": "manches",
+						"avant": 3,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "20202020202020202020202020202020",
+				"t": 1766700032000,
+				"libelle": "Points de Zoé, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000001|points",
+						"avant": null,
+						"apres": 8
+					}
+				]
+			},
+			{
+				"id": "21212121212121212121212121212121",
+				"t": 1766700033000,
+				"libelle": "Points de Max, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000002|points",
+						"avant": null,
+						"apres": 9
+					}
+				]
+			},
+			{
+				"id": "22222222222222222222222222222222",
+				"t": 1766700034000,
+				"libelle": "Cartes de Zoé, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000001|cartes",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "23232323232323232323232323232323",
+				"t": 1766700035000,
+				"libelle": "Cases de Max, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000002|cases",
+						"avant": null,
+						"apres": [
+							1,
+							3
+						]
+					}
+				]
+			},
+			{
+				"id": "24242424242424242424242424242424",
+				"t": 1766700036000,
+				"libelle": "Cases de Zoé, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000001|cases",
+						"avant": null,
+						"apres": []
+					}
+				]
+			},
+			{
+				"id": "25252525252525252525252525252525",
+				"t": 1766700037000,
+				"libelle": "Joker de Zoé, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000001|joker",
+						"avant": null,
+						"apres": true
+					}
+				]
+			},
+			{
+				"id": "26262626262626262626262626262626",
+				"t": 1766700038000,
+				"libelle": "Joker de Max, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000002|joker",
+						"avant": null,
+						"apres": true
+					},
+					{
+						"c": "s:3|c0ffee00000000000000000000000001|joker",
+						"avant": true,
+						"apres": false
+					}
+				]
+			},
+			{
+				"id": "27272727272727272727272727272727",
+				"t": 1766700039000,
+				"libelle": "Choix de Zoé, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000001|choix",
+						"avant": null,
+						"apres": 3
+					}
+				]
+			},
+			{
+				"id": "28282828282828282828282828282828",
+				"t": 1766700040000,
+				"libelle": "Choix de Max, tour 4",
+				"changements": [
+					{
+						"c": "s:3|c0ffee00000000000000000000000002|choix",
+						"avant": null,
+						"apres": 0
+					}
+				]
+			},
+			{
+				"id": "29292929292929292929292929292929",
+				"t": 1766700041000,
+				"libelle": "Reste de Zoé, fin de partie",
+				"changements": [
+					{
+						"c": "s:F|c0ffee00000000000000000000000001|reste",
+						"avant": null,
+						"apres": 4
+					}
+				]
+			},
+			{
+				"id": "2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a",
+				"t": 1766700042000,
+				"libelle": "Reste de Max, fin de partie",
+				"changements": [
+					{
+						"c": "s:F|c0ffee00000000000000000000000002|reste",
+						"avant": null,
+						"apres": 0
+					}
+				]
+			},
+			{
+				"id": "note-1",
+				"t": 1766700043000,
+				"libelle": "Note",
+				"changements": [
+					{
+						"c": "note",
+						"avant": "",
+						"apres": "Une note"
+					}
+				]
+			}
+		],
+		"refaire": [
+			{
+				"id": "2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b",
+				"t": 1766700044000,
+				"libelle": "Fin de partie",
+				"changements": [
+					{
+						"c": "statut",
+						"avant": "en-cours",
+						"apres": "terminee"
+					},
+					{
+						"c": "termineeLe",
+						"avant": null,
+						"apres": 1766700044000
+					}
+				]
+			}
+		],
+		"position": {
+			"vue": "saisie",
+			"participant": "c0ffee00000000000000000000000001",
+			"manche": 0
+		}
+	}
+}

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "cascadia",
 	"version": 1,
-	"nom": "Cascadia",
-	"motsCles": [
+	"name": "Cascadia",
+	"keywords": [
 		"tuiles",
 		"faune",
 		"habitats",
@@ -12,128 +12,128 @@
 		"randy flynn",
 		"nature"
 	],
-	"symbole": "montagne",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "mountain",
+	"theme": "undergrowth",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jetons Nature",
-			"valeur": "nature",
-			"sens": "plus-haut"
+			"label": "Jetons Nature",
+			"value": "nature",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "ours",
-			"libelle": "Ours",
-			"aide": "Points donnés par la carte Décompte de chaque espèce",
+			"label": "Ours",
+			"help": "Points donnés par la carte Décompte de chaque espèce",
 			"section": "Faune",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "wapitis",
-			"libelle": "Wapitis",
+			"label": "Wapitis",
 			"section": "Faune",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "saumons",
-			"libelle": "Saumons",
+			"label": "Saumons",
 			"section": "Faune",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "buses",
-			"libelle": "Buses",
+			"label": "Buses",
 			"section": "Faune",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "renards",
-			"libelle": "Renards",
+			"label": "Renards",
 			"section": "Faune",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "montagnes",
-			"libelle": "Montagnes",
-			"unite": "une tuile",
-			"aide": "Tuiles de votre plus grand ensemble de ce type ; le bonus de majorité est calculé",
+			"label": "Montagnes",
+			"unit": "une tuile",
+			"help": "Tuiles de votre plus grand ensemble de ce type ; le bonus de majorité est calculé",
 			"section": "Plus grands ensembles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "forets",
-			"libelle": "Forêts",
-			"unite": "une tuile",
+			"label": "Forêts",
+			"unit": "une tuile",
 			"section": "Plus grands ensembles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "prairies",
-			"libelle": "Prairies",
-			"unite": "une tuile",
+			"label": "Prairies",
+			"unit": "une tuile",
 			"section": "Plus grands ensembles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "marais",
-			"libelle": "Marais",
-			"unite": "une tuile",
+			"label": "Marais",
+			"unit": "une tuile",
 			"section": "Plus grands ensembles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "rivieres",
-			"libelle": "Rivières",
-			"unite": "une tuile",
+			"label": "Rivières",
+			"unit": "une tuile",
 			"section": "Plus grands ensembles",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "nature",
-			"libelle": "Jetons Nature",
-			"unite": "un jeton Nature",
-			"aide": "1 point par jeton encore en votre possession",
+			"label": "Jetons Nature",
+			"unit": "un jeton Nature",
+			"help": "1 point par jeton encore en votre possession",
 			"section": "Nature",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-premier-montagnes",
-			"libelle": "En tête des montagnes",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "En tête des montagnes",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"montagnes",
@@ -146,11 +146,11 @@
 								"montagnes",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "montagnes"
+												"value": "montagnes"
 											}
 										},
 										0
@@ -160,27 +160,27 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-bonus-montagnes",
-			"libelle": "Bonus des montagnes",
-			"valeur": {
-				"si": {
+			"label": "Bonus des montagnes",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
-					"paliers": {
-						"valeur": "montagnes",
-						"seuils": [
+				"then": {
+					"tiers": {
+						"value": "montagnes",
+						"thresholds": [
 							[
 								0,
 								0
@@ -192,50 +192,50 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": {
-							"somme": [
+						"value": {
+							"sum": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
-												"operation": "somme",
-												"valeur": "interne-premier-montagnes"
+											"others": {
+												"operation": "sum",
+												"value": "interne-premier-montagnes"
 											}
 										},
 										0
 									]
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											"interne-premier-montagnes",
 											"=",
 											1
 										]
 									},
-									"alors": 0,
-									"sinon": {
-										"si": {
+									"then": 0,
+									"else": {
+										"if": {
 											"compare": [
 												"montagnes",
 												">",
 												{
-													"siVide": [
+													"ifEmpty": [
 														{
-															"autres": {
+															"others": {
 																"operation": "max",
-																"valeur": {
-																	"si": {
+																"value": {
+																	"if": {
 																		"compare": [
 																			"interne-premier-montagnes",
 																			"=",
 																			1
 																		]
 																	},
-																	"alors": 0,
-																	"sinon": "montagnes"
+																	"then": 0,
+																	"else": "montagnes"
 																}
 															}
 														},
@@ -244,22 +244,22 @@
 												}
 											]
 										},
-										"alors": 8,
-										"sinon": 4
+										"then": 8,
+										"else": 4
 									}
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											{
-												"nombreJoueurs": true
+												"playerCount": true
 											},
 											"=",
 											2
 										]
 									},
-									"alors": 12,
-									"sinon": 0
+									"then": 12,
+									"else": 0
 								}
 							]
 						},
@@ -295,25 +295,25 @@
 		},
 		{
 			"id": "bonus-montagnes",
-			"libelle": "Bonus des montagnes",
-			"valeur": {
-				"si": {
+			"label": "Bonus des montagnes",
+			"value": {
+				"if": {
 					"compare": [
 						"montagnes",
 						">=",
 						0
 					]
 				},
-				"alors": "interne-bonus-montagnes",
-				"sinon": "montagnes"
+				"then": "interne-bonus-montagnes",
+				"else": "montagnes"
 			}
 		},
 		{
 			"id": "interne-premier-forets",
-			"libelle": "En tête des forêts",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "En tête des forêts",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"forets",
@@ -326,11 +326,11 @@
 								"forets",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "forets"
+												"value": "forets"
 											}
 										},
 										0
@@ -340,27 +340,27 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-bonus-forets",
-			"libelle": "Bonus des forêts",
-			"valeur": {
-				"si": {
+			"label": "Bonus des forêts",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
-					"paliers": {
-						"valeur": "forets",
-						"seuils": [
+				"then": {
+					"tiers": {
+						"value": "forets",
+						"thresholds": [
 							[
 								0,
 								0
@@ -372,50 +372,50 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": {
-							"somme": [
+						"value": {
+							"sum": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
-												"operation": "somme",
-												"valeur": "interne-premier-forets"
+											"others": {
+												"operation": "sum",
+												"value": "interne-premier-forets"
 											}
 										},
 										0
 									]
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											"interne-premier-forets",
 											"=",
 											1
 										]
 									},
-									"alors": 0,
-									"sinon": {
-										"si": {
+									"then": 0,
+									"else": {
+										"if": {
 											"compare": [
 												"forets",
 												">",
 												{
-													"siVide": [
+													"ifEmpty": [
 														{
-															"autres": {
+															"others": {
 																"operation": "max",
-																"valeur": {
-																	"si": {
+																"value": {
+																	"if": {
 																		"compare": [
 																			"interne-premier-forets",
 																			"=",
 																			1
 																		]
 																	},
-																	"alors": 0,
-																	"sinon": "forets"
+																	"then": 0,
+																	"else": "forets"
 																}
 															}
 														},
@@ -424,22 +424,22 @@
 												}
 											]
 										},
-										"alors": 8,
-										"sinon": 4
+										"then": 8,
+										"else": 4
 									}
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											{
-												"nombreJoueurs": true
+												"playerCount": true
 											},
 											"=",
 											2
 										]
 									},
-									"alors": 12,
-									"sinon": 0
+									"then": 12,
+									"else": 0
 								}
 							]
 						},
@@ -475,25 +475,25 @@
 		},
 		{
 			"id": "bonus-forets",
-			"libelle": "Bonus des forêts",
-			"valeur": {
-				"si": {
+			"label": "Bonus des forêts",
+			"value": {
+				"if": {
 					"compare": [
 						"forets",
 						">=",
 						0
 					]
 				},
-				"alors": "interne-bonus-forets",
-				"sinon": "forets"
+				"then": "interne-bonus-forets",
+				"else": "forets"
 			}
 		},
 		{
 			"id": "interne-premier-prairies",
-			"libelle": "En tête des prairies",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "En tête des prairies",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"prairies",
@@ -506,11 +506,11 @@
 								"prairies",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "prairies"
+												"value": "prairies"
 											}
 										},
 										0
@@ -520,27 +520,27 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-bonus-prairies",
-			"libelle": "Bonus des prairies",
-			"valeur": {
-				"si": {
+			"label": "Bonus des prairies",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
-					"paliers": {
-						"valeur": "prairies",
-						"seuils": [
+				"then": {
+					"tiers": {
+						"value": "prairies",
+						"thresholds": [
 							[
 								0,
 								0
@@ -552,50 +552,50 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": {
-							"somme": [
+						"value": {
+							"sum": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
-												"operation": "somme",
-												"valeur": "interne-premier-prairies"
+											"others": {
+												"operation": "sum",
+												"value": "interne-premier-prairies"
 											}
 										},
 										0
 									]
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											"interne-premier-prairies",
 											"=",
 											1
 										]
 									},
-									"alors": 0,
-									"sinon": {
-										"si": {
+									"then": 0,
+									"else": {
+										"if": {
 											"compare": [
 												"prairies",
 												">",
 												{
-													"siVide": [
+													"ifEmpty": [
 														{
-															"autres": {
+															"others": {
 																"operation": "max",
-																"valeur": {
-																	"si": {
+																"value": {
+																	"if": {
 																		"compare": [
 																			"interne-premier-prairies",
 																			"=",
 																			1
 																		]
 																	},
-																	"alors": 0,
-																	"sinon": "prairies"
+																	"then": 0,
+																	"else": "prairies"
 																}
 															}
 														},
@@ -604,22 +604,22 @@
 												}
 											]
 										},
-										"alors": 8,
-										"sinon": 4
+										"then": 8,
+										"else": 4
 									}
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											{
-												"nombreJoueurs": true
+												"playerCount": true
 											},
 											"=",
 											2
 										]
 									},
-									"alors": 12,
-									"sinon": 0
+									"then": 12,
+									"else": 0
 								}
 							]
 						},
@@ -655,25 +655,25 @@
 		},
 		{
 			"id": "bonus-prairies",
-			"libelle": "Bonus des prairies",
-			"valeur": {
-				"si": {
+			"label": "Bonus des prairies",
+			"value": {
+				"if": {
 					"compare": [
 						"prairies",
 						">=",
 						0
 					]
 				},
-				"alors": "interne-bonus-prairies",
-				"sinon": "prairies"
+				"then": "interne-bonus-prairies",
+				"else": "prairies"
 			}
 		},
 		{
 			"id": "interne-premier-marais",
-			"libelle": "En tête des marais",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "En tête des marais",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"marais",
@@ -686,11 +686,11 @@
 								"marais",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "marais"
+												"value": "marais"
 											}
 										},
 										0
@@ -700,27 +700,27 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-bonus-marais",
-			"libelle": "Bonus des marais",
-			"valeur": {
-				"si": {
+			"label": "Bonus des marais",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
-					"paliers": {
-						"valeur": "marais",
-						"seuils": [
+				"then": {
+					"tiers": {
+						"value": "marais",
+						"thresholds": [
 							[
 								0,
 								0
@@ -732,50 +732,50 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": {
-							"somme": [
+						"value": {
+							"sum": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
-												"operation": "somme",
-												"valeur": "interne-premier-marais"
+											"others": {
+												"operation": "sum",
+												"value": "interne-premier-marais"
 											}
 										},
 										0
 									]
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											"interne-premier-marais",
 											"=",
 											1
 										]
 									},
-									"alors": 0,
-									"sinon": {
-										"si": {
+									"then": 0,
+									"else": {
+										"if": {
 											"compare": [
 												"marais",
 												">",
 												{
-													"siVide": [
+													"ifEmpty": [
 														{
-															"autres": {
+															"others": {
 																"operation": "max",
-																"valeur": {
-																	"si": {
+																"value": {
+																	"if": {
 																		"compare": [
 																			"interne-premier-marais",
 																			"=",
 																			1
 																		]
 																	},
-																	"alors": 0,
-																	"sinon": "marais"
+																	"then": 0,
+																	"else": "marais"
 																}
 															}
 														},
@@ -784,22 +784,22 @@
 												}
 											]
 										},
-										"alors": 8,
-										"sinon": 4
+										"then": 8,
+										"else": 4
 									}
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											{
-												"nombreJoueurs": true
+												"playerCount": true
 											},
 											"=",
 											2
 										]
 									},
-									"alors": 12,
-									"sinon": 0
+									"then": 12,
+									"else": 0
 								}
 							]
 						},
@@ -835,25 +835,25 @@
 		},
 		{
 			"id": "bonus-marais",
-			"libelle": "Bonus des marais",
-			"valeur": {
-				"si": {
+			"label": "Bonus des marais",
+			"value": {
+				"if": {
 					"compare": [
 						"marais",
 						">=",
 						0
 					]
 				},
-				"alors": "interne-bonus-marais",
-				"sinon": "marais"
+				"then": "interne-bonus-marais",
+				"else": "marais"
 			}
 		},
 		{
 			"id": "interne-premier-rivieres",
-			"libelle": "En tête des rivières",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "En tête des rivières",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"rivieres",
@@ -866,11 +866,11 @@
 								"rivieres",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "rivieres"
+												"value": "rivieres"
 											}
 										},
 										0
@@ -880,27 +880,27 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-bonus-rivieres",
-			"libelle": "Bonus des rivières",
-			"valeur": {
-				"si": {
+			"label": "Bonus des rivières",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": {
-					"paliers": {
-						"valeur": "rivieres",
-						"seuils": [
+				"then": {
+					"tiers": {
+						"value": "rivieres",
+						"thresholds": [
 							[
 								0,
 								0
@@ -912,50 +912,50 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": {
-							"somme": [
+						"value": {
+							"sum": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
-												"operation": "somme",
-												"valeur": "interne-premier-rivieres"
+											"others": {
+												"operation": "sum",
+												"value": "interne-premier-rivieres"
 											}
 										},
 										0
 									]
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											"interne-premier-rivieres",
 											"=",
 											1
 										]
 									},
-									"alors": 0,
-									"sinon": {
-										"si": {
+									"then": 0,
+									"else": {
+										"if": {
 											"compare": [
 												"rivieres",
 												">",
 												{
-													"siVide": [
+													"ifEmpty": [
 														{
-															"autres": {
+															"others": {
 																"operation": "max",
-																"valeur": {
-																	"si": {
+																"value": {
+																	"if": {
 																		"compare": [
 																			"interne-premier-rivieres",
 																			"=",
 																			1
 																		]
 																	},
-																	"alors": 0,
-																	"sinon": "rivieres"
+																	"then": 0,
+																	"else": "rivieres"
 																}
 															}
 														},
@@ -964,22 +964,22 @@
 												}
 											]
 										},
-										"alors": 8,
-										"sinon": 4
+										"then": 8,
+										"else": 4
 									}
 								},
 								{
-									"si": {
+									"if": {
 										"compare": [
 											{
-												"nombreJoueurs": true
+												"playerCount": true
 											},
 											"=",
 											2
 										]
 									},
-									"alors": 12,
-									"sinon": 0
+									"then": 12,
+									"else": 0
 								}
 							]
 						},
@@ -1015,22 +1015,22 @@
 		},
 		{
 			"id": "bonus-rivieres",
-			"libelle": "Bonus des rivières",
-			"valeur": {
-				"si": {
+			"label": "Bonus des rivières",
+			"value": {
+				"if": {
 					"compare": [
 						"rivieres",
 						">=",
 						0
 					]
 				},
-				"alors": "interne-bonus-rivieres",
-				"sinon": "rivieres"
+				"then": "interne-bonus-rivieres",
+				"else": "rivieres"
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"ours",
 			"wapitis",
 			"saumons",
@@ -1050,12 +1050,12 @@
 		]
 	},
 	"source": {
-		"titre": "Cascadia, livret de règles français, Lucky Duck Games",
+		"title": "Cascadia, livret de règles français, Lucky Duck Games",
 		"url": "https://website.cdn77.luckyduckgames.com/downloads/October2021/be16da4d22ba4dec4500e147b74f084e.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Jeu de base, de 1 à 4 joueurs. L'extension Paysages n'est pas comptée. Les points de la faune dépendent des cartes tirées : ils sont à relever sur ces cartes."
+		"checkedOn": "2026-12-27",
+		"note": "Jeu de base, de 1 à 4 joueurs. L'extension Paysages n'est pas comptée. Les points de la faune dépendent des cartes tirées : ils sont à relever sur ces cartes."
 	},
-	"remarques": [
+	"notes": [
 		"Bonus à 3 ou 4 : 3 points au plus grand ensemble, 1 au deuxième. À égalité en tête : 2 points chacun à deux, 1 point chacun à trois ou quatre, et rien pour le deuxième rang.",
 		"Égalité au deuxième rang : aucun point.",
 		"Bonus à 2 : 2 points au plus grand ensemble, ou 1 point chacun à égalité.",

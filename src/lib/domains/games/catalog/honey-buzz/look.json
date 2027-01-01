@@ -1,25 +1,25 @@
 {
-	"titre": "Quelle ruche fera son miel ?",
-	"champs": {
+	"title": "Quelle ruche fera son miel ?",
+	"fields": {
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"excedent": {
-			"icone": "goutte",
-			"teinte": "orange"
+			"icon": "drop",
+			"tint": "orange"
 		},
 		"concours": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"commandes": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"nombre-commandes": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		}
 	}
 }

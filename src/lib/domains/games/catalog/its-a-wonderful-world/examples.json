@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, Simon",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, Simon",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 12,
@@ -13,17 +13,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux cartes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux cartes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -44,18 +44,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 35
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même nombre de cartes, départage aux Personnages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même nombre de cartes, départage aux Personnages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -75,18 +75,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bruts": 20,
@@ -106,11 +106,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

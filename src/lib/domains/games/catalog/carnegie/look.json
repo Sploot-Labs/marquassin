@@ -1,45 +1,45 @@
 {
-	"titre": "Qui bâtira la plus belle fortune ?",
-	"champs": {
+	"title": "Qui bâtira la plus belle fortune ?",
+	"fields": {
 		"immediats": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"tuile": {
-			"icone": "hexagone",
-			"teinte": "turquoise"
+			"icon": "hexagon",
+			"tint": "turquoise"
 		},
 		"employes": {
-			"icone": "pion",
-			"teinte": "orange"
+			"icon": "pawn",
+			"tint": "orange"
 		},
 		"haut": {
-			"icone": "immeuble",
-			"teinte": "bleu"
+			"icon": "building",
+			"tint": "blue"
 		},
 		"languettes": {
-			"icone": "roue",
-			"teinte": "violet"
+			"icon": "wheel",
+			"tint": "purple"
 		},
 		"projets": {
-			"icone": "usine",
-			"teinte": "brun"
+			"icon": "factory",
+			"tint": "brown"
 		},
 		"donations": {
-			"icone": "coeur",
-			"teinte": "rouge"
+			"icon": "heart",
+			"tint": "red"
 		},
 		"liaison": {
-			"icone": "rails",
-			"teinte": "gris"
+			"icon": "rails",
+			"tint": "gray"
 		},
 		"transport": {
-			"icone": "train",
-			"teinte": "vert"
+			"icon": "train",
+			"tint": "green"
 		},
 		"autres-rangees": {
-			"icone": "immeuble",
-			"teinte": "turquoise"
+			"icon": "building",
+			"tint": "turquoise"
 		}
 	}
 }

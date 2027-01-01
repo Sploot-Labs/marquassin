@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 25, avec un adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 25, avec un adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"force": 11,
@@ -40,18 +40,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 66,
 			"B": 7
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : bouts des pistes et total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : bouts des pistes et total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"force": 12,
@@ -88,18 +88,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 83,
 			"B": -6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux ordres du Roi",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux ordres du Roi",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"force": 0,
@@ -138,18 +138,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux cartes Suspicion",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux cartes Suspicion",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"force": 0,
@@ -187,11 +187,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 5
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

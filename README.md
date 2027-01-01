@@ -58,7 +58,7 @@ Le dépôt et l'image Docker ne contiennent aucune image d'éditeur, et n'en acc
 
 ### Images des éditeurs
 
-Le serveur peut montrer votre propre pack de logos et d'illustrations. Donnez-lui son dossier dans `VISUELS` ; par défaut il lit `visuels`, à la racine, que Git ignore. Sans pack, rien ne change. Le serveur en lit `visuels.js` et les images `.webp`, et refuse le reste. `python -I scripts/artwork.py <dossier>` le fabrique à partir d'un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`), avec Pillow, puis `npm run games` écrit `visuels.js`.
+Le serveur peut montrer votre propre pack de logos et d'illustrations. Donnez-lui son dossier dans `VISUALS` ; par défaut il lit `visuels`, à la racine, que Git ignore. Sans pack, rien ne change. Le serveur en lit `visuels.js` et les images `.webp`, et refuse le reste. `python -I scripts/artwork.py <dossier>` le fabrique à partir d'un sous-dossier par jeu (`logo.png`, `fond.jpg`, `fiche.json`), avec Pillow, puis `npm run games` écrit `visuels.js`.
 
 Ces images appartiennent aux éditeurs. Avant de les montrer sur un site ouvert au public, demandez leur accord.
 
@@ -66,7 +66,7 @@ Les polices des titres sont libres, leurs licences sont dans `src/polices`. Les 
 
 ## Présentation de chaque jeu
 
-`look.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`colonnes`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/domains/games/components/Pictogram.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
+`look.json` habille l'écran de partie sans toucher au décompte : une phrase au-dessus du tableau, un pictogramme et une couleur par ligne, la règle propre à chaque manche, et les nombres en tuiles (`columns`) quand il y en a beaucoup. Les pictogrammes sont dans `src/lib/domains/games/components/Pictogram.svelte`, les couleurs permises dans `src/app.css`. Un jeu sans présentation, comme une feuille créée par l'utilisateur, garde l'affichage simple. Un test vérifie que chaque ligne de chaque jeu fourni est habillée.
 
 ## Règles en vidéo
 
@@ -142,19 +142,19 @@ Le serveur est un seul programme Node, avec une base SQLite dans un fichier. Les
 
 Le dossier `deploy` contient un exemple complet avec Caddy, qui obtient le certificat. Copiez-le sur le serveur, renommez `env.example` en `.env`, renseignez l'adresse et la version, puis lancez `docker compose up -d`.
 
-`ORIGINE` est l'adresse publique exacte, sans chemin ni barre finale : le serveur refuse de démarrer sinon. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `MANDATAIRE=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `BASE_DONNEES`, `VISUELS`, `SITE` et `SOUS_DOSSIER` (par exemple `/scores`) règlent le reste. `/api/etat` répond quand le serveur est prêt.
+`ORIGIN` est l'adresse publique exacte, sans chemin ni barre finale : le serveur refuse de démarrer sinon. La changer plus tard rend les clés d'accès inutilisables, seuls les codes de secours ouvriront encore les comptes. `TRUST_PROXY=1` lit l'adresse du visiteur transmise par le mandataire : à n'activer que si le serveur n'est pas joignable directement. `PORT`, `DATABASE`, `VISUALS`, `SITE` et `SUBFOLDER` (par exemple `/scores`) règlent le reste. `/api/status` répond quand le serveur est prêt.
 
-L'entrée par e-mail est facultative. Elle envoie un code à 6 chiffres par [Brevo](https://www.brevo.com/fr/). `BREVO_CLE` est la clé d'API et `MAIL_DE` l'expéditeur, par exemple `Marquassin <contact@exemple.fr>` : les deux, ou aucune. `MAIL_LIMITE` borne les codes par jour pour tout le site, 250 par défaut. Dans Brevo, authentifiez votre domaine (DKIM et DMARC, sans retirer le SPF en place) et coupez le suivi des ouvertures et des clics. Sans ces variables, on entre avec une clé d'accès ou un code de secours. Si vous coupez l'envoi plus tard, les comptes qui n'ont qu'une adresse ne s'ouvrent plus.
+L'entrée par e-mail est facultative. Elle envoie un code à 6 chiffres par [Brevo](https://www.brevo.com/fr/). `BREVO_KEY` est la clé d'API et `MAIL_FROM` l'expéditeur, par exemple `Marquassin <contact@exemple.fr>` : les deux, ou aucune. `MAIL_LIMIT` borne les codes par jour pour tout le site, 250 par défaut. Dans Brevo, authentifiez votre domaine (DKIM et DMARC, sans retirer le SPF en place) et coupez le suivi des ouvertures et des clics. Sans ces variables, on entre avec une clé d'accès ou un code de secours. Si vous coupez l'envoi plus tard, les comptes qui n'ont qu'une adresse ne s'ouvrent plus.
 
 Gardez une copie de la base avant chaque mise à jour : une ancienne version du serveur refuse une base plus récente.
 
 En développement, `MAIL_LOCAL=http://localhost:8026` envoie les codes à une boîte [Mailpit](https://mailpit.axllent.org) locale, par son API. Le serveur refuse ce réglage sur une adresse https.
 
-Trois variables facultatives ouvrent la lecture des photos. `ANTHROPIC_API_KEY` est votre clé : sans elle, la fonction est éteinte. `PHOTO_COMPTES` liste les comptes autorisés, séparés par des virgules ; une fois la clé en place, chacun trouve son identifiant sur la page Compte. `PHOTO_LIMITE` borne les photos par jour et par compte, 50 par défaut. L'inscription est ouverte à tous, mais un compte absent de la liste ne dépense rien. Fixez tout de même un plafond de dépense dans la console Anthropic.
+Trois variables facultatives ouvrent la lecture des photos. `ANTHROPIC_API_KEY` est votre clé : sans elle, la fonction est éteinte. `PHOTO_ACCOUNTS` liste les comptes autorisés, séparés par des virgules ; une fois la clé en place, chacun trouve son identifiant sur la page Compte. `PHOTO_LIMIT` borne les photos par jour et par compte, 50 par défaut. L'inscription est ouverte à tous, mais un compte absent de la liste ne dépense rien. Fixez tout de même un plafond de dépense dans la console Anthropic.
 
-`DEMANDES_JETON` ouvre la page « Demander un jeu » : c'est un jeton GitHub qui n'a que le droit d'écrire des issues dans `DEMANDES_DEPOT`, par défaut `Sploot-Labs/marquassin`. Sans lui, la page renvoie vers GitHub. `DEMANDES_LIMITE` borne les demandes par jour pour tout le site, 10 par défaut. La suite est décrite dans [docs/demandes-de-jeux.md](./docs/demandes-de-jeux.md).
+`REQUESTS_TOKEN` ouvre la page « Demander un jeu » : c'est un jeton GitHub qui n'a que le droit d'écrire des issues dans `REQUESTS_REPOSITORY`, par défaut `Sploot-Labs/marquassin`. Sans lui, la page renvoie vers GitHub. `REQUESTS_LIMIT` borne les demandes par jour pour tout le site, 10 par défaut. La suite est décrite dans [docs/demandes-de-jeux.md](./docs/demandes-de-jeux.md).
 
-Toutes les heures, le serveur écrit à côté de la base une copie saine, `marquassin.db.copie`. C'est elle qu'il faut sauvegarder et restaurer, pas `marquassin.db`, qui peut être en cours d'écriture.
+Toutes les heures, le serveur écrit à côté de la base une copie saine, `marquassin.db.copy`. C'est elle qu'il faut sauvegarder et restaurer, pas `marquassin.db`, qui peut être en cours d'écriture.
 
 Pousser une étiquette `vX.Y.Z` publie l'image `ghcr.io/sploot-labs/marquassin:X.Y.Z`.
 

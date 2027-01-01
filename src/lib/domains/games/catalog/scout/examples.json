@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "les trois exemples du livret, réunis dans une manche",
-		"manches": 1,
-		"saisies": {
+		"name": "les trois exemples du livret, réunis dans une manche",
+		"rounds": 1,
+		"entries": {
 			"Main pleine": {
 				"0": {
 					"cartes": 2,
@@ -26,19 +26,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Main pleine": -2,
 			"Main vide": 5,
 			"Imbattu": 7
 		},
-		"gagnants": [
+		"winners": [
 			"Imbattu"
 		]
 	},
 	{
-		"nom": "deux joueurs, deux manches, victoire partagée",
-		"manches": 2,
-		"saisies": {
+		"name": "deux joueurs, deux manches, victoire partagée",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 6,
@@ -65,11 +65,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2,
 			"B": 2
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

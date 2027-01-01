@@ -13,7 +13,7 @@ const TIMEOUT = 10_000;
 function parseSender(from: string) {
 	const x = /^\s*(.*?)\s*<([^<>\s]+@[^<>\s]+)>\s*$/.exec(from);
 	const email = x ? x[2]! : from.trim();
-	if (!/^[^\s@]+@[^\s@]+$/.test(email)) throw new Error('MAIL_DE doit ressembler à Marquassin <contact@exemple.fr>.');
+	if (!/^[^\s@]+@[^\s@]+$/.test(email)) throw new Error('MAIL_FROM doit ressembler à Marquassin <contact@exemple.fr>.');
 	return { name: x?.[1] || 'Marquassin', email };
 }
 

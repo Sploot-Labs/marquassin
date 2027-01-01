@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemples du livret pour les tuiles jaunes 15, 17, 22 et 24",
-		"manches": 1,
-		"saisies": {
+		"name": "exemples du livret pour les tuiles jaunes 15, 17, 22 et 24",
+		"rounds": 1,
+		"entries": {
 			"Dario": {
 				"0": {
 					"piste": 0,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Dario": 12,
 			"Benno": 24,
 			"Anna": 12
 		},
-		"gagnants": [
+		"winners": [
 			"Benno"
 		]
 	},
 	{
-		"nom": "décompte complet, une tuile ouvrier isolée ne rapporte rien",
-		"manches": 1,
-		"saisies": {
+		"name": "décompte complet, une tuile ouvrier isolée ne rapporte rien",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 180,
@@ -63,18 +63,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 204,
 			"B": 195
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux cases vides",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux cases vides",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 150,
@@ -96,18 +96,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 150,
 			"B": 150
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité départagée à l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée à l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 150,
@@ -129,11 +129,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 150,
 			"B": 150
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

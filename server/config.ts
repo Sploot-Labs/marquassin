@@ -26,21 +26,21 @@ export interface Settings {
 
 export function readSettings(env: NodeJS.ProcessEnv): Settings {
 	const port = Number(env.PORT ?? 4173);
-	const origin = env.ORIGINE ?? `http://localhost:${port}`;
+	const origin = env.ORIGIN ?? `http://localhost:${port}`;
 	/* Compared as is with the Origin header: the slightest difference would refuse every sign-in. */
 	if (!/^https?:/.test(origin) || !URL.canParse(origin) || new URL(origin).origin !== origin)
-		throw new Error('ORIGINE doit être une adresse sans chemin ni barre finale, par exemple https://scores.exemple.fr. Le sous-dossier se règle dans SOUS_DOSSIER.');
+		throw new Error('ORIGIN doit être une adresse sans chemin ni barre finale, par exemple https://scores.exemple.fr. Le sous-dossier se règle dans SUBFOLDER.');
 	const secure = origin.startsWith('https:');
-	const database = env.BASE_DONNEES ?? join(import.meta.dirname, '../donnees/marquassin.db');
+	const database = env.DATABASE ?? join(import.meta.dirname, '../donnees/marquassin.db');
 	return {
 		port,
 		origin,
 		secure,
-		prefix: (env.SOUS_DOSSIER ?? '').replace(/\/$/, ''),
+		prefix: (env.SUBFOLDER ?? '').replace(/\/$/, ''),
 		site: resolve(env.SITE ?? join(import.meta.dirname, '../build')),
-		visuals: resolve(env.VISUELS ?? join(import.meta.dirname, '../visuels')),
+		visuals: resolve(env.VISUALS ?? join(import.meta.dirname, '../visuels')),
 		database: database === ':memory:' ? database : resolve(database),
-		trustProxy: Boolean(env.MANDATAIRE),
+		trustProxy: Boolean(env.TRUST_PROXY),
 		api: { origin, photo: readPhoto(env), gameRequests: readGameRequests(env), mail: readMail(env, secure) }
 	};
 }
@@ -55,31 +55,31 @@ function readLimit(name: string, value: string | undefined, usual: number): numb
 function readPhoto(env: NodeJS.ProcessEnv): ApiConfig['photo'] {
 	const apiKey = env.ANTHROPIC_API_KEY?.trim();
 	if (!apiKey) return undefined;
-	const limit = readLimit('PHOTO_LIMITE', env.PHOTO_LIMITE, 50);
-	const accounts = new Set((env.PHOTO_COMPTES ?? '').split(',').map((c) => c.trim()).filter(Boolean));
+	const limit = readLimit('PHOTO_LIMIT', env.PHOTO_LIMIT, 50);
+	const accounts = new Set((env.PHOTO_ACCOUNTS ?? '').split(',').map((c) => c.trim()).filter(Boolean));
 	return { accounts, limit, games: loadPhotoGames(), read: createPhotoReader(new Anthropic({ apiKey })) };
 }
 
 /** Without a token, the page for requests points to GitHub. */
 function readGameRequests(env: NodeJS.ProcessEnv): ApiConfig['gameRequests'] {
-	const token = env.DEMANDES_JETON?.trim();
+	const token = env.REQUESTS_TOKEN?.trim();
 	if (!token) return undefined;
-	const limit = readLimit('DEMANDES_LIMITE', env.DEMANDES_LIMITE, 10);
-	const repository = env.DEMANDES_DEPOT || 'Sploot-Labs/marquassin';
-	if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('DEMANDES_DEPOT doit ressembler à compte/depot.');
+	const limit = readLimit('REQUESTS_LIMIT', env.REQUESTS_LIMIT, 10);
+	const repository = env.REQUESTS_REPOSITORY || 'Sploot-Labs/marquassin';
+	if (!/^[\w.-]+\/[\w.-]+$/.test(repository)) throw new Error('REQUESTS_REPOSITORY doit ressembler à compte/depot.');
 	return { limit, submit: createSubmitter(token, repository) };
 }
 
 /** Without Brevo or a local mailbox, one signs in with a passkey or a recovery code. */
 function readMail(env: NodeJS.ProcessEnv, secure: boolean): ApiConfig['mail'] {
-	const key = env.BREVO_CLE?.trim();
-	const from = env.MAIL_DE?.trim();
+	const key = env.BREVO_KEY?.trim();
+	const from = env.MAIL_FROM?.trim();
 	const local = env.MAIL_LOCAL?.trim();
 	/* The local mailbox shows the codes to whoever opens it: never behind a public address. */
 	if (local && secure) throw new Error('MAIL_LOCAL sert au développement, sur une adresse http.');
-	if (local && key) throw new Error('Choisissez BREVO_CLE ou MAIL_LOCAL, pas les deux.');
-	if (!local && Boolean(key) !== Boolean(from)) throw new Error('BREVO_CLE et MAIL_DE vont ensemble.');
+	if (local && key) throw new Error('Choisissez BREVO_KEY ou MAIL_LOCAL, pas les deux.');
+	if (!local && Boolean(key) !== Boolean(from)) throw new Error('BREVO_KEY et MAIL_FROM vont ensemble.');
 	if (!local && !key) return undefined;
-	const limit = readLimit('MAIL_LIMITE', env.MAIL_LIMITE, 250);
+	const limit = readLimit('MAIL_LIMIT', env.MAIL_LIMIT, 250);
 	return { limit, send: local ? createLocalMailbox(local, from || 'Marquassin <essai@exemple.fr>') : createBrevo(key!, from!) };
 }

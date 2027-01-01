@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "funfair",
 	"version": 1,
-	"nom": "Funfair",
-	"motsCles": [
+	"name": "Funfair",
+	"keywords": [
 		"funfair",
 		"unfair",
 		"fete foraine",
@@ -15,166 +15,166 @@
 		"good games publishing",
 		"lucky duck games"
 	],
-	"symbole": "ticket",
-	"ambiance": "fete",
-	"joueurs": {
+	"symbol": "ticket",
+	"theme": "party",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Étoiles du parc",
-			"valeur": "etoiles",
-			"sens": "plus-haut"
+			"label": "Étoiles du parc",
+			"value": "etoiles",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Objectifs réussis",
-			"valeur": "nombre-objectifs",
-			"sens": "plus-haut"
+			"label": "Objectifs réussis",
+			"value": "nombre-objectifs",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Pièces",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Pièces",
+			"value": "pieces",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "attraction-1",
-			"libelle": "Première attraction",
-			"unite": "une icône",
-			"aide": "Nombre d'icônes de son ruban : l'attraction et toutes ses améliorations, intégrées ou non. 1 icône vaut 5 points, 4 en valent 16, 10 en valent 55",
+			"label": "Première attraction",
+			"unit": "une icône",
+			"help": "Nombre d'icônes de son ruban : l'attraction et toutes ses améliorations, intégrées ou non. 1 icône vaut 5 points, 4 en valent 16, 10 en valent 55",
 			"section": "Attractions",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 17
 		},
 		{
 			"id": "attraction-2",
-			"libelle": "Deuxième attraction",
-			"unite": "une icône",
-			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"label": "Deuxième attraction",
+			"unit": "une icône",
+			"help": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
 			"section": "Attractions",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 17
 		},
 		{
 			"id": "attraction-3",
-			"libelle": "Troisième attraction",
-			"unite": "une icône",
-			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"label": "Troisième attraction",
+			"unit": "une icône",
+			"help": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
 			"section": "Attractions",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 17
 		},
 		{
 			"id": "attraction-4",
-			"libelle": "Quatrième attraction",
-			"unite": "une icône",
-			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"label": "Quatrième attraction",
+			"unit": "une icône",
+			"help": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
 			"section": "Attractions",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 17
 		},
 		{
 			"id": "attraction-5",
-			"libelle": "Cinquième attraction",
-			"unite": "une icône",
-			"aide": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
+			"label": "Cinquième attraction",
+			"unit": "une icône",
+			"help": "Nombre d'icônes de son ruban. Laissez vide si vous ne l'avez pas construite",
 			"section": "Attractions",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 17
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs réussis",
-			"aide": "Total des points de vos cartes Objectif réussies, avec leur section bonus si elle est remplie aussi",
+			"label": "Objectifs réussis",
+			"help": "Total des points de vos cartes Objectif réussies, avec leur section bonus si elle est remplie aussi",
 			"section": "Objectifs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "objectifs-rates",
-			"libelle": "Objectifs ratés",
-			"unite": "un objectif raté",
-			"aide": "Nombre de cartes dont les éléments requis manquent : 10 points perdus chacune. Un bonus raté ne coûte rien",
+			"label": "Objectifs ratés",
+			"unit": "un objectif raté",
+			"help": "Nombre de cartes dont les éléments requis manquent : 10 points perdus chacune. Un bonus raté ne coûte rien",
 			"section": "Objectifs",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"aide": "Nombre de pièces : 1 point pour 2. Celles posées sur une attraction phare non construite ne comptent pas",
+			"label": "Pièces",
+			"help": "Nombre de pièces : 1 point pour 2. Celles posées sur une attraction phare non construite ne comptent pas",
 			"section": "Reste du parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "personnel",
-			"libelle": "Personnel",
-			"aide": "Total des points de vos cartes Personnel. Une carte Animateur ou Animatrice rapporte 3 points par icône de son thème dans votre parc",
+			"label": "Personnel",
+			"help": "Total des points de vos cartes Personnel. Une carte Animateur ou Animatrice rapporte 3 points par icône de son thème dans votre parc",
 			"section": "Reste du parc",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "recompense",
-			"libelle": "Récompense",
-			"aide": "Points de la carte Récompense si vous la remplissez. À égalité, tout le monde les marque",
+			"label": "Récompense",
+			"help": "Points de la carte Récompense si vous la remplissez. À égalité, tout le monde les marque",
 			"section": "Reste du parc",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50,
-			"raccourcis": [
+			"shortcuts": [
 				15
 			]
 		},
 		{
 			"id": "etoiles",
-			"libelle": "Étoiles du parc",
-			"aide": "Ne rapporte rien : premier départage. Comptez aussi l'étoile de la porte",
+			"label": "Étoiles du parc",
+			"help": "Ne rapporte rien : premier départage. Comptez aussi l'étoile de la porte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "nombre-objectifs",
-			"libelle": "Nombre d'objectifs réussis",
-			"unite": "un objectif réussi",
-			"aide": "Ne rapporte rien : deuxième départage",
+			"label": "Nombre d'objectifs réussis",
+			"unit": "un objectif réussi",
+			"help": "Ne rapporte rien : deuxième départage",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-attraction-1",
-			"libelle": "Points de l'attraction 1",
-			"valeur": {
+			"label": "Points de l'attraction 1",
+			"value": {
 				"table": {
-					"valeur": "attraction-1",
+					"value": "attraction-1",
 					"points": [
 						0,
 						5,
@@ -200,10 +200,10 @@
 		},
 		{
 			"id": "interne-attraction-2",
-			"libelle": "Points de l'attraction 2",
-			"valeur": {
+			"label": "Points de l'attraction 2",
+			"value": {
 				"table": {
-					"valeur": "attraction-2",
+					"value": "attraction-2",
 					"points": [
 						0,
 						5,
@@ -229,10 +229,10 @@
 		},
 		{
 			"id": "interne-attraction-3",
-			"libelle": "Points de l'attraction 3",
-			"valeur": {
+			"label": "Points de l'attraction 3",
+			"value": {
 				"table": {
-					"valeur": "attraction-3",
+					"value": "attraction-3",
 					"points": [
 						0,
 						5,
@@ -258,10 +258,10 @@
 		},
 		{
 			"id": "interne-attraction-4",
-			"libelle": "Points de l'attraction 4",
-			"valeur": {
+			"label": "Points de l'attraction 4",
+			"value": {
 				"table": {
-					"valeur": "attraction-4",
+					"value": "attraction-4",
 					"points": [
 						0,
 						5,
@@ -287,10 +287,10 @@
 		},
 		{
 			"id": "interne-attraction-5",
-			"libelle": "Points de l'attraction 5",
-			"valeur": {
+			"label": "Points de l'attraction 5",
+			"value": {
 				"table": {
-					"valeur": "attraction-5",
+					"value": "attraction-5",
 					"points": [
 						0,
 						5,
@@ -316,9 +316,9 @@
 		},
 		{
 			"id": "points-attractions",
-			"libelle": "Points des attractions",
-			"valeur": {
-				"somme": [
+			"label": "Points des attractions",
+			"value": {
+				"sum": [
 					"interne-attraction-1",
 					"interne-attraction-2",
 					"interne-attraction-3",
@@ -329,9 +329,9 @@
 		},
 		{
 			"id": "penalite",
-			"libelle": "Pénalité des objectifs ratés",
-			"valeur": {
-				"produit": [
+			"label": "Pénalité des objectifs ratés",
+			"value": {
+				"product": [
 					"objectifs-rates",
 					-10
 				]
@@ -339,8 +339,8 @@
 		},
 		{
 			"id": "points-pieces",
-			"libelle": "Points des pièces",
-			"valeur": {
+			"label": "Points des pièces",
+			"value": {
 				"quotient": [
 					"pieces",
 					2
@@ -349,7 +349,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-attractions",
 			"objectifs",
 			"penalite",
@@ -359,12 +359,12 @@
 		]
 	},
 	"source": {
-		"titre": "Funfair, livret français, Lucky Duck Games et Good Games Publishing",
+		"title": "Funfair, livret français, Lucky Duck Games et Good Games Publishing",
 		"url": "https://cdn.1j1ju.com/medias/b2/c7/47-funfair-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 11, objectifs et récompense page 7. Le tableau des tailles imprimé s'arrête à 17 icônes. Bloc de score de la boîte non vu. Plafonds des points choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 11, objectifs et récompense page 7. Le tableau des tailles imprimé s'arrête à 17 icônes. Bloc de score de la boîte non vu. Plafonds des points choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Comptez chaque attraction séparément. La porte et le personnel n'ajoutent aucune icône.",
 		"Un même élément du parc peut servir à plusieurs objectifs.",
 		"Égalité : le plus d'étoiles, puis le plus d'objectifs réussis, puis le plus de pièces. Ensuite, la victoire est partagée."

@@ -1,57 +1,57 @@
 {
-	"titre": "Qui fera avancer la science ?",
-	"champs": {
+	"title": "Qui fera avancer la science ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"argentes": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		},
 		"dores": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"colonne": {
-			"icone": "coche",
-			"teinte": "vert"
+			"icon": "tick",
+			"tint": "green"
 		},
 		"tentes": {
-			"icone": "triangle",
-			"teinte": "orange"
+			"icon": "triangle",
+			"tint": "orange"
 		},
 		"cinq": {
-			"icone": "pion",
-			"teinte": "rouge"
+			"icon": "pawn",
+			"tint": "red"
 		},
 		"six": {
-			"icone": "pion",
-			"teinte": "violet"
+			"icon": "pawn",
+			"tint": "purple"
 		},
 		"rangees": {
-			"icone": "colonne",
-			"teinte": "brun"
+			"icon": "column",
+			"tint": "brown"
 		},
 		"livres": {
-			"icone": "livreouvert",
-			"teinte": "turquoise"
+			"icon": "open-book",
+			"tint": "turquoise"
 		},
 		"livre-bonus": {
-			"icone": "livreouvert",
-			"teinte": "turquoise"
+			"icon": "open-book",
+			"tint": "turquoise"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"savoir": {
-			"icone": "bulle",
-			"teinte": "violet"
+			"icon": "bubble",
+			"tint": "purple"
 		},
 		"position": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		}
 	}
 }

@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "twilight-imperium-4",
   "version": 1,
-  "nom": "Twilight Imperium (quatrième édition)",
-  "symbole": "couronne",
-  "ambiance": "galaxie",
-  "motsCles": [
+  "name": "Twilight Imperium (quatrième édition)",
+  "symbol": "crown",
+  "theme": "galaxy",
+  "keywords": [
     "ti4",
     "espace",
     "mecatol rex",
@@ -14,110 +14,110 @@
     "civilisation",
     "prophétie des rois"
   ],
-  "joueurs": {
+  "players": {
     "min": 3,
     "max": 8
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Ordre d'initiative",
-      "valeur": "initiative",
-      "sens": "plus-bas"
+      "label": "Ordre d'initiative",
+      "value": "initiative",
+      "direction": "lowest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "objectifs-1",
-      "type": "compteur",
-      "libelle": "Objectifs publics de niveau I",
-      "unite": "un objectif de niveau I",
+      "type": "counter",
+      "label": "Objectifs publics de niveau I",
+      "unit": "un objectif de niveau I",
       "min": 0,
       "max": 5,
       "section": "Objectifs",
-      "aide": "1 point chacun"
+      "help": "1 point chacun"
     },
     {
       "id": "objectifs-2",
-      "type": "compteur",
-      "libelle": "Objectifs publics de niveau II",
-      "unite": "un objectif de niveau II",
+      "type": "counter",
+      "label": "Objectifs publics de niveau II",
+      "unit": "un objectif de niveau II",
       "min": 0,
       "max": 5,
       "section": "Objectifs",
-      "aide": "2 points chacun"
+      "help": "2 points chacun"
     },
     {
       "id": "secrets",
-      "type": "compteur",
-      "libelle": "Objectifs secrets",
-      "unite": "un objectif secret",
+      "type": "counter",
+      "label": "Objectifs secrets",
+      "unit": "un objectif secret",
       "min": 0,
       "max": 3,
       "section": "Objectifs",
-      "aide": "1 point chacun, trois au plus"
+      "help": "1 point chacun, trois au plus"
     },
     {
       "id": "mecatol",
-      "type": "case",
-      "libelle": "Premier sur Mecatol Rex",
+      "type": "check",
+      "label": "Premier sur Mecatol Rex",
       "points": 1,
       "exclusive": true,
-      "facultatif": true,
+      "optional": true,
       "section": "Mecatol Rex",
-      "aide": "A retiré le jeton posé sur la planète en début de partie"
+      "help": "A retiré le jeton posé sur la planète en début de partie"
     },
     {
       "id": "imperial",
-      "type": "compteur",
-      "libelle": "Points de la carte Impérial",
-      "unite": "un point de la carte Impérial",
+      "type": "counter",
+      "label": "Points de la carte Impérial",
+      "unit": "un point de la carte Impérial",
       "min": 0,
       "max": 10,
       "section": "Mecatol Rex",
-      "facultatif": true,
-      "aide": "1 point à chaque usage en contrôlant Mecatol Rex"
+      "optional": true,
+      "help": "1 point à chaque usage en contrôlant Mecatol Rex"
     },
     {
       "id": "soutiens",
-      "type": "compteur",
-      "libelle": "Soutien pour le Trône",
-      "unite": "un Soutien pour le Trône",
+      "type": "counter",
+      "label": "Soutien pour le Trône",
+      "unit": "un Soutien pour le Trône",
       "min": 0,
       "max": 7,
       "section": "Autres points",
-      "facultatif": true,
-      "aide": "Cartes reçues et encore devant vous, 1 point chacune"
+      "optional": true,
+      "help": "Cartes reçues et encore devant vous, 1 point chacune"
     },
     {
       "id": "autres",
-      "type": "compteur",
-      "libelle": "Lois, reliques et divers",
-      "unite": "un point divers",
+      "type": "counter",
+      "label": "Lois, reliques et divers",
+      "unit": "un point divers",
       "min": -3,
       "max": 6,
       "section": "Autres points",
-      "facultatif": true,
-      "aide": "Points gagnés moins points perdus"
+      "optional": true,
+      "help": "Points gagnés moins points perdus"
     },
     {
       "id": "initiative",
-      "type": "nombre",
-      "libelle": "Initiative",
+      "type": "number",
+      "label": "Initiative",
       "min": 0,
       "max": 8,
       "section": "Départage",
-      "facultatif": true,
-      "aide": "Plus petit numéro de vos cartes Stratégie, seulement en cas d'égalité"
+      "optional": true,
+      "help": "Plus petit numéro de vos cartes Stratégie, seulement en cas d'égalité"
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "objectifs-1",
       {
-        "produit": [
+        "product": [
           2,
           "objectifs-2"
         ]
@@ -130,12 +130,12 @@
     ]
   },
   "source": {
-    "titre": "Twilight Imperium Fourth Edition, Living Rules Reference 2.0, Fantasy Flight Games",
+    "title": "Twilight Imperium Fourth Edition, Living Rules Reference 2.0, Fantasy Flight Games",
     "url": "https://web.archive.org/web/2022id_/https://images-cdn.fantasyflightgames.com/filer_public/51/55/51552c7f-c05c-445b-84bf-4b073456d008/ti10_pok_living_rules_reference_20_web.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Copie archivée du guide de référence en anglais, avec l'extension Prophecy of Kings, complétée par le livret d'apprentissage. Le livret français n'a pas été trouvé en ligne, les termes français peuvent différer."
+    "checkedOn": "2026-12-25",
+    "note": "Copie archivée du guide de référence en anglais, avec l'extension Prophecy of Kings, complétée par le livret d'apprentissage. Le livret français n'a pas été trouvé en ligne, les termes français peuvent différer."
   },
-  "remarques": [
+  "notes": [
     "Ajustez les compteurs au fil de la partie : elle s'arrête dès que quelqu'un atteint 10 points, ou 14 avec l'autre face de la piste.",
     "On ne dépasse jamais 10 points (ou 14) : un excédent affiché ici ne compte pas.",
     "Égalité : la première personne dans l'ordre d'initiative l'emporte. Sans carte Stratégie en jeu, c'est la plus proche de l'Orateur dans le sens horaire, lui compris.",

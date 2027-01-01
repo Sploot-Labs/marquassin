@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "mesos",
 	"version": 1,
-	"nom": "Mesos",
-	"motsCles": [
+	"name": "Mesos",
+	"keywords": [
 		"cranio",
 		"gigamic",
 		"luciani",
@@ -14,102 +14,102 @@
 		"cartes",
 		"prestige"
 	],
-	"symbole": "feu",
-	"ambiance": "nuit-etoilee",
-	"joueurs": {
+	"symbol": "fire",
+	"theme": "starry-night",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Nourriture restante",
-			"valeur": {
-				"siVide": [
+			"label": "Nourriture restante",
+			"value": {
+				"ifEmpty": [
 					"nourriture",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "prestige",
-			"libelle": "Prestige de la partie",
-			"aide": "Jetons de prestige devant vous, après les derniers événements. Peut être négatif",
+			"label": "Prestige de la partie",
+			"help": "Jetons de prestige devant vous, après les derniers événements. Peut être négatif",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "batisseurs",
-			"libelle": "Bâtisseurs",
-			"aide": "Total des points en bas à gauche de vos bâtisseurs",
+			"label": "Bâtisseurs",
+			"help": "Total des points en bas à gauche de vos bâtisseurs",
 			"section": "Tribu",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "inventeurs",
-			"libelle": "Inventeurs",
-			"unite": "un inventeur",
-			"aide": "Nombre de cartes, doublons compris",
+			"label": "Inventeurs",
+			"unit": "un inventeur",
+			"help": "Nombre de cartes, doublons compris",
 			"section": "Tribu",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "inventions",
-			"libelle": "Inventions différentes",
-			"unite": "une invention",
-			"aide": "Icônes différentes sur vos inventeurs. Elles multiplient le nombre d'inventeurs",
+			"label": "Inventions différentes",
+			"unit": "une invention",
+			"help": "Icônes différentes sur vos inventeurs. Elles multiplient le nombre d'inventeurs",
 			"section": "Tribu",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "artistes",
-			"libelle": "Artistes",
-			"unite": "un artiste",
-			"aide": "Nombre de cartes : 10 points par paire",
+			"label": "Artistes",
+			"unit": "un artiste",
+			"help": "Nombre de cartes : 10 points par paire",
 			"section": "Tribu",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments",
-			"aide": "Points imprimés sur vos bâtiments, plus leurs effets de fin de partie. Si un bâtiment double vos bâtisseurs, ajoutez ici leurs points une seconde fois",
+			"label": "Bâtiments",
+			"help": "Points imprimés sur vos bâtiments, plus leurs effets de fin de partie. Si un bâtiment double vos bâtisseurs, ajoutez ici leurs points une seconde fois",
 			"section": "Bâtiments",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "nourriture",
-			"libelle": "Nourriture restante",
-			"aide": "Seulement en cas d'égalité. Elle ne rapporte aucun point",
+			"label": "Nourriture restante",
+			"help": "Seulement en cas d'égalité. Elle ne rapporte aucun point",
 			"section": "Égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-inventeurs",
-			"libelle": "Points des inventeurs",
-			"valeur": {
-				"produit": [
+			"label": "Points des inventeurs",
+			"value": {
+				"product": [
 					"inventeurs",
 					"inventions"
 				]
@@ -117,9 +117,9 @@
 		},
 		{
 			"id": "points-artistes",
-			"libelle": "Points des artistes",
-			"valeur": {
-				"produit": [
+			"label": "Points des artistes",
+			"value": {
+				"product": [
 					10,
 					{
 						"quotient": [
@@ -132,7 +132,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"prestige",
 			"batisseurs",
 			"points-inventeurs",
@@ -141,12 +141,12 @@
 		]
 	},
 	"source": {
-		"titre": "Mesos, livret italien, Cranio Creations, 2024",
+		"title": "Mesos, livret italien, Cranio Creations, 2024",
 		"url": "https://www.craniocreations.it/storage/media/product_downloads/144/1859/Mesos_ITA_Rules_compressed.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 7, bâtiments page 8. Le livret français de Gigamic n'a pas été trouvé en ligne : les noms français des cartes sont traduits de l'italien. Plafonds choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 7, bâtiments page 8. Le livret français de Gigamic n'a pas été trouvé en ligne : les noms français des cartes sont traduits de l'italien. Plafonds choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de nourriture restante l'emporte, puis la victoire est partagée.",
 		"Résolvez tous les événements encore visibles à la fin du dixième tour avant de compter, la subsistance en dernier."
 	]

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "wayfarers-of-the-south-tigris",
 	"version": 1,
-	"nom": "Voyageurs du Tigre du Sud",
-	"motsCles": [
+	"name": "Voyageurs du Tigre du Sud",
+	"keywords": [
 		"wayfarers of the south tigris",
 		"wayfarers",
 		"voyageurs",
@@ -17,129 +17,129 @@
 		"shem phillips",
 		"macdonald"
 	],
-	"symbole": "boussole",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "compass",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Influence dans la guilde noire",
-			"valeur": "guilde-noire",
-			"sens": "plus-haut"
+			"label": "Influence dans la guilde noire",
+			"value": "guilde-noire",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Influence dans la guilde jaune",
-			"valeur": "guilde-jaune",
-			"sens": "plus-haut"
+			"label": "Influence dans la guilde jaune",
+			"value": "guilde-jaune",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Influence dans la guilde bleue",
-			"valeur": "guilde-bleue",
-			"sens": "plus-haut"
+			"label": "Influence dans la guilde bleue",
+			"value": "guilde-bleue",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "cites",
-			"libelle": "Cités",
-			"unite": "une cité",
-			"aide": "Comptez aussi les symboles de votre plateau et de votre caravane",
+			"label": "Cités",
+			"unit": "une cité",
+			"help": "Comptez aussi les symboles de votre plateau et de votre caravane",
 			"section": "Symboles principaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "panoramas",
-			"libelle": "Panoramas",
-			"unite": "un panorama",
-			"aide": "Comptez aussi les symboles de votre plateau et de votre caravane",
+			"label": "Panoramas",
+			"unit": "un panorama",
+			"help": "Comptez aussi les symboles de votre plateau et de votre caravane",
 			"section": "Symboles principaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "ports",
-			"libelle": "Ports",
-			"unite": "un port",
-			"aide": "Comptez aussi les symboles de votre plateau et de votre caravane",
+			"label": "Ports",
+			"unit": "un port",
+			"help": "Comptez aussi les symboles de votre plateau et de votre caravane",
 			"section": "Symboles principaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "mers",
-			"libelle": "Pleines mers",
-			"unite": "une pleine mer",
-			"aide": "Comptez aussi les symboles de votre plateau et de votre caravane",
+			"label": "Pleines mers",
+			"unit": "une pleine mer",
+			"help": "Comptez aussi les symboles de votre plateau et de votre caravane",
 			"section": "Symboles principaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "espace",
-			"libelle": "Cartes Espace et Inspiration",
-			"aide": "Total de vos cartes Espace, avec celle de votre plateau. Une carte Inspiration réussie double la carte qu'elle surmonte. Une comète vaut 4 points si vous avez seul le plus de symboles comète",
-			"type": "nombre",
+			"label": "Cartes Espace et Inspiration",
+			"help": "Total de vos cartes Espace, avec celle de votre plateau. Une carte Inspiration réussie double la carte qu'elle surmonte. Une comète vaut 4 points si vous avez seul le plus de symboles comète",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "caravane",
-			"libelle": "Caravane",
-			"aide": "Total des points imprimés sur vos tuiles Amélioration",
-			"type": "nombre",
+			"label": "Caravane",
+			"help": "Total des points imprimés sur vos tuiles Amélioration",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "guilde-noire",
-			"libelle": "Guilde noire (science)",
-			"unite": "une influence",
-			"aide": "Nombre de vos influences dans cette guilde. 3 points si vous en avez seul le plus, rien en cas d'égalité",
+			"label": "Guilde noire (science)",
+			"unit": "une influence",
+			"help": "Nombre de vos influences dans cette guilde. 3 points si vous en avez seul le plus, rien en cas d'égalité",
 			"section": "Influence dans les guildes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "guilde-jaune",
-			"libelle": "Guilde jaune (commerce)",
-			"unite": "une influence",
-			"aide": "Nombre de vos influences dans cette guilde. 3 points si vous en avez seul le plus, rien en cas d'égalité",
+			"label": "Guilde jaune (commerce)",
+			"unit": "une influence",
+			"help": "Nombre de vos influences dans cette guilde. 3 points si vous en avez seul le plus, rien en cas d'égalité",
 			"section": "Influence dans les guildes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "guilde-bleue",
-			"libelle": "Guilde bleue (exploration)",
-			"unite": "une influence",
-			"aide": "Nombre de vos influences dans cette guilde. 3 points si vous en avez seul le plus, rien en cas d'égalité",
+			"label": "Guilde bleue (exploration)",
+			"unit": "une influence",
+			"help": "Nombre de vos influences dans cette guilde. 3 points si vous en avez seul le plus, rien en cas d'égalité",
 			"section": "Influence dans les guildes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-symboles",
-			"libelle": "Points des symboles identiques",
-			"valeur": {
-				"somme": [
+			"label": "Points des symboles identiques",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "cites",
+							"value": "cites",
 							"points": [
 								0,
 								0,
@@ -154,7 +154,7 @@
 					},
 					{
 						"table": {
-							"valeur": "panoramas",
+							"value": "panoramas",
 							"points": [
 								0,
 								0,
@@ -169,7 +169,7 @@
 					},
 					{
 						"table": {
-							"valeur": "ports",
+							"value": "ports",
 							"points": [
 								0,
 								0,
@@ -184,7 +184,7 @@
 					},
 					{
 						"table": {
-							"valeur": "mers",
+							"value": "mers",
 							"points": [
 								0,
 								0,
@@ -202,9 +202,9 @@
 		},
 		{
 			"id": "points-series",
-			"libelle": "Séries de 4 symboles différents",
-			"valeur": {
-				"produit": [
+			"label": "Séries de 4 symboles différents",
+			"value": {
+				"product": [
 					5,
 					{
 						"min": [
@@ -219,67 +219,67 @@
 		},
 		{
 			"id": "majorite-noire",
-			"libelle": "Majorité de la guilde noire",
-			"valeur": {
-				"si": {
+			"label": "Majorité de la guilde noire",
+			"value": {
+				"if": {
 					"compare": [
 						"guilde-noire",
 						">",
 						{
-							"autres": {
+							"others": {
 								"operation": "max",
-								"valeur": "guilde-noire"
+								"value": "guilde-noire"
 							}
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "majorite-jaune",
-			"libelle": "Majorité de la guilde jaune",
-			"valeur": {
-				"si": {
+			"label": "Majorité de la guilde jaune",
+			"value": {
+				"if": {
 					"compare": [
 						"guilde-jaune",
 						">",
 						{
-							"autres": {
+							"others": {
 								"operation": "max",
-								"valeur": "guilde-jaune"
+								"value": "guilde-jaune"
 							}
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "majorite-bleue",
-			"libelle": "Majorité de la guilde bleue",
-			"valeur": {
-				"si": {
+			"label": "Majorité de la guilde bleue",
+			"value": {
+				"if": {
 					"compare": [
 						"guilde-bleue",
 						">",
 						{
-							"autres": {
+							"others": {
 								"operation": "max",
-								"valeur": "guilde-bleue"
+								"value": "guilde-bleue"
 							}
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-symboles",
 			"points-series",
 			"espace",
@@ -290,12 +290,12 @@
 		]
 	},
 	"source": {
-		"titre": "Wayfarers of the South Tigris, Rulebook, Garphill Games, livret anglais de 24 pages",
+		"title": "Wayfarers of the South Tigris, Rulebook, Garphill Games, livret anglais de 24 pages",
 		"url": "https://www.garphill.com/cdn/shop/files/WayfarersRulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 6, 9, 18 et 19. Points des symboles identiques lus sur l'image de la page 6. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums sont choisis larges, sauf les 15 influences."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 6, 9, 18 et 19. Points des symboles identiques lus sur l'image de la page 6. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums sont choisis larges, sauf les 15 influences."
 	},
-	"remarques": [
+	"notes": [
 		"Symboles identiques : 2, 3, 5, 8, 12 et 16 points pour 2, 3, 4, 5, 6 et 7 symboles du même type. Au-delà de 7, rien de plus.",
 		"Égalité : le plus d'influence dans la guilde noire l'emporte, puis dans la jaune, puis dans la bleue. Ensuite, la victoire est partagée.",
 		"Le mode solo et les extensions ne sont pas couverts."

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 10 : A Fred, B Eric, C Vinz, D Chris. Bêtes réparties par nous pour obtenir 6, 15, 10 et 17 points",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 10 : A Fred, B Eric, C Vinz, D Chris. Bêtes réparties par nous pour obtenir 6, 15, 10 et 17 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cochon": 1,
@@ -68,20 +68,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 42,
 			"C": 42,
 			"D": 45
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé, sauf le bétail de A : exemple du livret page 11, 28 points. B livre toutes les bêtes restantes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, sauf le bétail de A : exemple du livret page 11, 28 points. B livre toutes les bêtes restantes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cochon": 1,
@@ -115,18 +115,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 68
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux Vikings morts",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux Vikings morts",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cochon": 0,
@@ -162,18 +162,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 11,
 			"B": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : même nombre de Vikings morts, départage au nombre de colonies",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même nombre de Vikings morts, départage au nombre de colonies",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cochon": 0,
@@ -209,18 +209,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 10
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité qui persiste, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité qui persiste, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cochon": 0,
@@ -256,11 +256,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

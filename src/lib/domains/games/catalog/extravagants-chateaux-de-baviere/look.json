@@ -1,29 +1,29 @@
 {
-	"titre": "Quel château ravira le roi ?",
-	"champs": {
+	"title": "Quel château ravira le roi ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"piles": {
-			"icone": "maison",
-			"teinte": "gris"
+			"icon": "house",
+			"tint": "gray"
 		},
 		"faveurs": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"bonus": {
-			"icone": "cartes",
-			"teinte": "orange"
+			"icon": "cards",
+			"tint": "orange"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"surface": {
-			"icone": "grille",
-			"teinte": "brun"
+			"icon": "grid",
+			"tint": "brown"
 		}
 	}
 }

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 18, deux exemples réunis : restes 1 point, commandes 20. Le reste vaut 0, total 21 déduit",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 18, deux exemples réunis : restes 1 point, commandes 20. Le reste vaut 0, total 21 déduit",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -15,17 +15,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 21
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, restes à 20, 19 et 0",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, restes à 20, 19 et 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 78,
@@ -60,19 +60,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 122,
 			"C": 125
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, la personne qui joue le plus tard gagne, restes à 10 et 9",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, la personne qui joue le plus tard gagne, restes à 10 et 9",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -98,11 +98,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 98,
 			"B": 98
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

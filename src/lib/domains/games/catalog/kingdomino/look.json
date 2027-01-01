@@ -1,45 +1,45 @@
 {
-	"titre": "Qui a bâti le plus beau royaume ?",
-	"champs": {
+	"title": "Qui a bâti le plus beau royaume ?",
+	"fields": {
 		"ble": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"foret": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"lac": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"prairie": {
-			"icone": "mouton",
-			"teinte": "turquoise"
+			"icon": "sheep",
+			"tint": "turquoise"
 		},
 		"marais": {
-			"icone": "goutte",
-			"teinte": "brun"
+			"icon": "drop",
+			"tint": "brown"
 		},
 		"mine": {
-			"icone": "pepite",
-			"teinte": "noir"
+			"icon": "nugget",
+			"tint": "black"
 		},
 		"milieu": {
-			"icone": "tour",
-			"teinte": "violet"
+			"icon": "tower",
+			"tint": "purple"
 		},
 		"harmonie": {
-			"icone": "grille",
-			"teinte": "orange"
+			"icon": "grid",
+			"tint": "orange"
 		},
 		"plus-grand": {
-			"icone": "zone",
-			"teinte": "gris"
+			"icon": "zone",
+			"tint": "gray"
 		},
 		"couronnes": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		}
 	}
 }

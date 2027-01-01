@@ -1,42 +1,42 @@
 {
-	"titre": "Qui a la main verte ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Qui a la main verte ?",
+	"columns": 2,
+	"fields": {
 		"plantes": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"verdure": {
-			"icone": "feuille",
-			"teinte": "turquoise"
+			"icon": "leaf",
+			"tint": "turquoise"
 		},
 		"pots": {
-			"icone": "pot",
-			"teinte": "orange"
+			"icon": "pot",
+			"tint": "orange"
 		},
 		"pieces": {
-			"icone": "maison",
-			"teinte": "bleu"
+			"icon": "house",
+			"tint": "blue"
 		},
 		"objets": {
-			"icone": "fauteuil",
-			"teinte": "brun"
+			"icon": "armchair",
+			"tint": "brown"
 		},
 		"collection": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"decoration": {
-			"icone": "maison",
-			"teinte": "violet"
+			"icon": "house",
+			"tint": "purple"
 		},
 		"objectifs": {
-			"icone": "drapeaufin",
-			"teinte": "rouge"
+			"icon": "finish-flag",
+			"tint": "red"
 		},
 		"pouces": {
-			"icone": "pouce",
-			"teinte": "vert"
+			"icon": "thumb",
+			"tint": "green"
 		}
 	},
 	"video": "eRsJ0KK-pr4"

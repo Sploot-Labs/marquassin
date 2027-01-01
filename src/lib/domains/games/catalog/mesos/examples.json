@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 7, Yaniv à 68 points ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 7, Yaniv à 68 points ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Yaniv": {
 				"0": {
 					"prestige": 19,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Yaniv": 68,
 			"Adversaire": 56
 		},
-		"gagnants": [
+		"winners": [
 			"Yaniv"
 		]
 	},
 	{
-		"nom": "inventé : prestige négatif, artistes impairs, égalité départagée à la nourriture",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : prestige négatif, artistes impairs, égalité départagée à la nourriture",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"prestige": -6,
@@ -70,19 +70,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40,
 			"C": 26
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"prestige": 18,
@@ -106,11 +106,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 45,
 			"B": 45
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -8,7 +8,7 @@ export function merge<T extends DocumentType>(
 	a: Documents[T],
 	b: Documents[T]
 ): Documents[T] {
-	return (type === 'partie'
+	return (type === 'match'
 		? mergeMatch(a as Match, b as Match)
 		: mergeDocument(a, b)) as Documents[T];
 }

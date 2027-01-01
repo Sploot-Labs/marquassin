@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "mito",
   "version": 1,
-  "nom": "Mito",
-  "symbole": "cartes",
-  "ambiance": "fete",
-  "motsCles": [
+  "name": "Mito",
+  "symbol": "cards",
+  "theme": "party",
+  "keywords": [
     "cartes",
     "triche",
     "bluff",
@@ -14,50 +14,50 @@
     "mogel motte",
     "gigamic"
   ],
-  "joueurs": {
+  "players": {
     "min": 3,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": null,
-  "gagnant": "plus-bas",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "winner": "lowest",
+  "fields": [
     {
       "id": "nombres",
-      "type": "compteur",
-      "libelle": "Cartes Nombre en main",
-      "unite": "une carte Nombre",
+      "type": "counter",
+      "label": "Cartes Nombre en main",
+      "unit": "une carte Nombre",
       "min": 0,
       "max": 43,
-      "aide": "1 point chacune, 0 si la main est vide"
+      "help": "1 point chacune, 0 si la main est vide"
     },
     {
       "id": "actions",
-      "type": "compteur",
-      "libelle": "Cartes Action en main",
-      "unite": "une carte Action",
+      "type": "counter",
+      "label": "Cartes Action en main",
+      "unit": "une carte Action",
       "min": 0,
       "max": 20,
-      "facultatif": true,
-      "aide": "5 points chacune : araignée, moustique, cafard, fourmi"
+      "optional": true,
+      "help": "5 points chacune : araignée, moustique, cafard, fourmi"
     },
     {
       "id": "mitos",
-      "type": "compteur",
-      "libelle": "Cartes Mito en main",
-      "unite": "une carte Mito",
+      "type": "counter",
+      "label": "Cartes Mito en main",
+      "unit": "une carte Mito",
       "min": 0,
       "max": 8,
-      "facultatif": true,
-      "aide": "10 points chacune"
+      "optional": true,
+      "help": "10 points chacune"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "points-actions",
-      "libelle": "Points des cartes Action",
-      "valeur": {
-        "produit": [
+      "label": "Points des cartes Action",
+      "value": {
+        "product": [
           5,
           "actions"
         ]
@@ -65,9 +65,9 @@
     },
     {
       "id": "points-mitos",
-      "libelle": "Points des cartes Mito",
-      "valeur": {
-        "produit": [
+      "label": "Points des cartes Mito",
+      "value": {
+        "product": [
           10,
           "mitos"
         ]
@@ -75,19 +75,19 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "nombres",
       "points-actions",
       "points-mitos"
     ]
   },
   "source": {
-    "titre": "Règle Mito, Gigamic",
+    "title": "Règle Mito, Gigamic",
     "url": "https://www.lesjouetsenbois.com/files/catalog/products/documents/rules-mito-fr-web.pdf",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret français, copie hébergée par une boutique."
+    "checkedOn": "2026-12-26",
+    "note": "Livret français, copie hébergée par une boutique."
   },
-  "remarques": [
+  "notes": [
     "Jouez autant de manches qu'il y a de personnes à table.",
     "La manche s'arrête dès que quelqu'un n'a plus de carte en main.",
     "Le livret ne dit rien des égalités : la victoire est partagée ici."

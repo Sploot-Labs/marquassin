@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "bruxelles-1893",
 	"version": 1,
-	"nom": "Bruxelles 1893 : Belle Époque",
-	"motsCles": [
+	"name": "Bruxelles 1893 : Belle Époque",
+	"keywords": [
 		"bruxelles 1893",
 		"belle époque",
 		"art nouveau",
@@ -15,174 +15,174 @@
 		"geek attitude games",
 		"pearl games"
 	],
-	"symbole": "compas",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "dividers",
+	"theme": "parlour",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre score à la fin de la cinquième manche, avant tout décompte. Ajoutez 100 par tuile 100 PV",
+			"label": "Points sur la piste",
+			"help": "Votre score à la fin de la cinquième manche, avant tout décompte. Ajoutez 100 par tuile 100 PV",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "belle-epoque",
-			"libelle": "Tuiles Belle Époque",
-			"aide": "Seulement avec l'extension : points gagnés directement par les tuiles où vous avez un pion. Les autres effets se comptent dans les cases suivantes",
+			"label": "Tuiles Belle Époque",
+			"help": "Seulement avec l'extension : points gagnés directement par les tuiles où vous avez un pion. Les autres effets se comptent dans les cases suivantes",
 			"section": "Pendant la partie",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "impayes",
-			"libelle": "Notables impayés",
-			"unite": "un notable impayé",
-			"aide": "Cartes défaussées faute d'argent : 5 points de moins chacune",
+			"label": "Notables impayés",
+			"unit": "un notable impayé",
+			"help": "Cartes défaussées faute d'argent : 5 points de moins chacune",
 			"section": "Pendant la partie",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments construits",
-			"unite": "un bâtiment",
-			"aide": "Vos maisons et vos pavillons, plus la maison supplémentaire d'une tuile Belle Époque",
+			"label": "Bâtiments construits",
+			"unit": "un bâtiment",
+			"help": "Vos maisons et vos pavillons, plus la maison supplémentaire d'une tuile Belle Époque",
 			"section": "Constructions et matériaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "niveau",
-			"libelle": "Niveau Architecte",
-			"aide": "Le nombre inscrit sur la case de votre disque, piste Architecte. Chaque bâtiment vaut autant de points",
+			"label": "Niveau Architecte",
+			"help": "Le nombre inscrit sur la case de votre disque, piste Architecte. Chaque bâtiment vaut autant de points",
 			"section": "Constructions et matériaux",
-			"type": "nombre",
+			"type": "number",
 			"min": 1,
 			"max": 20
 		},
 		{
 			"id": "materiaux",
-			"libelle": "Matériaux nobles",
-			"unite": "un matériau noble",
-			"aide": "Vos cubes restants, sans les jokers blancs : 1 point chacun",
+			"label": "Matériaux nobles",
+			"unit": "un matériau noble",
+			"help": "Vos cubes restants, sans les jokers blancs : 1 point chacun",
 			"section": "Constructions et matériaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "premier",
-			"libelle": "Tuile Premier Joueur",
-			"aide": "Cochez si vous la possédez à la fin : 5 points",
+			"label": "Tuile Premier Joueur",
+			"help": "Cochez si vous la possédez à la fin : 5 points",
 			"section": "Constructions et matériaux",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5,
 			"exclusive": true
 		},
 		{
 			"id": "pions",
-			"libelle": "Pions Architecte libres",
-			"unite": "un pion libre",
-			"aide": "Tous vos pions hors du Palais de Justice. L'application retire les 2 premiers, qui ne rapportent rien",
+			"label": "Pions Architecte libres",
+			"unit": "un pion libre",
+			"help": "Tous vos pions hors du Palais de Justice. L'application retire les 2 premiers, qui ne rapportent rien",
 			"section": "Lignes stratégiques",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "pv-pions",
-			"libelle": "Symboles PV des pions",
-			"unite": "un symbole PV",
-			"aide": "Tous les symboles PV de la ligne des pions, celui imprimé sur le plateau compris : au moins 1",
+			"label": "Symboles PV des pions",
+			"unit": "un symbole PV",
+			"help": "Tous les symboles PV de la ligne des pions, celui imprimé sur le plateau compris : au moins 1",
 			"section": "Lignes stratégiques",
-			"type": "compteur",
+			"type": "counter",
 			"min": 1,
 			"max": 20
 		},
 		{
 			"id": "notables",
-			"libelle": "Cartes Notable",
-			"unite": "une carte Notable",
-			"aide": "Vos cartes conservées et payées, sans les impayées",
+			"label": "Cartes Notable",
+			"unit": "une carte Notable",
+			"help": "Vos cartes conservées et payées, sans les impayées",
 			"section": "Lignes stratégiques",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "pv-notables",
-			"libelle": "Symboles PV des notables",
-			"unite": "un symbole PV",
-			"aide": "Tous les symboles PV de la ligne des notables, celui imprimé sur le plateau compris : au moins 1",
+			"label": "Symboles PV des notables",
+			"unit": "un symbole PV",
+			"help": "Tous les symboles PV de la ligne des notables, celui imprimé sur le plateau compris : au moins 1",
 			"section": "Lignes stratégiques",
-			"type": "compteur",
+			"type": "counter",
 			"min": 1,
 			"max": 20
 		},
 		{
 			"id": "oeuvres",
-			"libelle": "Tuiles Œuvre",
-			"unite": "une œuvre",
-			"aide": "Vos œuvres non vendues, noires comprises. Les blanches ne comptent pas",
+			"label": "Tuiles Œuvre",
+			"unit": "une œuvre",
+			"help": "Vos œuvres non vendues, noires comprises. Les blanches ne comptent pas",
 			"section": "Lignes stratégiques",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 34
 		},
 		{
 			"id": "pv-oeuvres",
-			"libelle": "Symboles PV des œuvres",
-			"unite": "un symbole PV",
-			"aide": "Tous les symboles PV de la ligne des œuvres, celui imprimé sur le plateau compris : au moins 1",
+			"label": "Symboles PV des œuvres",
+			"unit": "un symbole PV",
+			"help": "Tous les symboles PV de la ligne des œuvres, celui imprimé sur le plateau compris : au moins 1",
 			"section": "Lignes stratégiques",
-			"type": "compteur",
+			"type": "counter",
 			"min": 1,
 			"max": 20
 		},
 		{
 			"id": "francs",
-			"libelle": "Francs belges",
-			"aide": "Argent restant après le paiement des notables. Chaque lot de 4 FB rapporte",
+			"label": "Francs belges",
+			"help": "Argent restant après le paiement des notables. Chaque lot de 4 FB rapporte",
 			"section": "Lignes stratégiques",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "pv-francs",
-			"libelle": "Symboles PV de l'argent",
-			"unite": "un symbole PV",
-			"aide": "Tous les symboles PV de la ligne de l'argent, celui imprimé sur le plateau compris : au moins 1",
+			"label": "Symboles PV de l'argent",
+			"unit": "un symbole PV",
+			"help": "Tous les symboles PV de la ligne de l'argent, celui imprimé sur le plateau compris : au moins 1",
 			"section": "Lignes stratégiques",
-			"type": "compteur",
+			"type": "counter",
 			"min": 1,
 			"max": 20
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-impayes",
-			"libelle": "Perte des notables impayés",
-			"valeur": {
-				"produit": [
+			"label": "Perte des notables impayés",
+			"value": {
+				"product": [
 					-5,
 					{
-						"siVide": [
+						"ifEmpty": [
 							"impayes",
 							0
 						]
@@ -192,9 +192,9 @@
 		},
 		{
 			"id": "points-batiments",
-			"libelle": "Points des bâtiments",
-			"valeur": {
-				"produit": [
+			"label": "Points des bâtiments",
+			"value": {
+				"product": [
 					"batiments",
 					"niveau"
 				]
@@ -202,9 +202,9 @@
 		},
 		{
 			"id": "points-pions",
-			"libelle": "Points des pions",
-			"valeur": {
-				"produit": [
+			"label": "Points des pions",
+			"value": {
+				"product": [
 					{
 						"max": [
 							0,
@@ -222,9 +222,9 @@
 		},
 		{
 			"id": "points-notables",
-			"libelle": "Points des notables",
-			"valeur": {
-				"produit": [
+			"label": "Points des notables",
+			"value": {
+				"product": [
 					"notables",
 					"pv-notables"
 				]
@@ -232,9 +232,9 @@
 		},
 		{
 			"id": "points-oeuvres",
-			"libelle": "Points des œuvres",
-			"valeur": {
-				"produit": [
+			"label": "Points des œuvres",
+			"value": {
+				"product": [
 					"oeuvres",
 					"pv-oeuvres"
 				]
@@ -242,9 +242,9 @@
 		},
 		{
 			"id": "points-francs",
-			"libelle": "Points de l'argent",
-			"valeur": {
-				"produit": [
+			"label": "Points de l'argent",
+			"value": {
+				"product": [
 					{
 						"quotient": [
 							"francs",
@@ -257,7 +257,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"belle-epoque",
 			"interne-impayes",
@@ -271,12 +271,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles Bruxelles 1893 - Belle Époque, Geek Attitude Games, 2023, livret français",
+		"title": "Règles Bruxelles 1893 - Belle Époque, Geek Attitude Games, 2023, livret français",
 		"url": "https://www.geekattitudegames.com/wp-content/uploads/2023/07/regles-bxl93-FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 14 et 15, extension page 21, variante asymétrique page 22. Le livret détaille un exemple sans en écrire le total. Plafonds de la piste, de l'argent, des symboles PV et du niveau choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 14 et 15, extension page 21, variante asymétrique page 22. Le livret détaille un exemple sans en écrire le total. Plafonds de la piste, de l'argent, des symboles PV et du niveau choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"La partie dure cinq manches, mais cette feuille se remplit une seule fois, à la fin.",
 		"Avant de compter, défaussez vos matériaux jokers et payez vos notables.",
 		"Avec l'extension, appliquez vos tuiles Belle Époque en premier, d'abord celle qui donne 1 point par tranche de 7. Notez dans « Tuiles Belle Époque » les points de cette tranche, de la piste Couronne, des cartes Prestige, des maisons voisines, des œuvres blanches et des 2 points par bâtiment.",

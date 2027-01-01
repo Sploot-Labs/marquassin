@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "décompte du livret, sans les points Succès qu'il ne chiffre pas (total additionné par nous)",
-		"manches": 1,
-		"saisies": {
+		"name": "décompte du livret, sans les points Succès qu'il ne chiffre pas (total additionné par nous)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fin": 3,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 78
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité tranchée par les cartes en main",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité tranchée par les cartes en main",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"semaine-1": 7,
@@ -54,18 +54,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 99,
 			"B": 99
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"semaine-1": 5,
@@ -109,12 +109,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 58,
 			"B": 58,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

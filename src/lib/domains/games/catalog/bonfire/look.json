@@ -1,45 +1,45 @@
 {
-	"titre": "Quelle cité retrouve la lumière ?",
-	"champs": {
+	"title": "Quelle cité retrouve la lumière ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"brasiers": {
-			"icone": "feu",
-			"teinte": "orange"
+			"icon": "fire",
+			"tint": "orange"
 		},
 		"valeur-brasiers": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"gardiennes": {
-			"icone": "couronne",
-			"teinte": "turquoise"
+			"icon": "crown",
+			"tint": "turquoise"
 		},
 		"expert": {
-			"icone": "masque",
-			"teinte": "bleu"
+			"icon": "mask",
+			"tint": "blue"
 		},
 		"portails": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"chemins": {
-			"icone": "losange",
-			"teinte": "rose"
+			"icon": "diamond",
+			"tint": "pink"
 		},
 		"conseil": {
-			"icone": "equipe",
-			"teinte": "violet"
+			"icon": "team",
+			"tint": "purple"
 		},
 		"destin": {
-			"icone": "grille",
-			"teinte": "brun"
+			"icon": "grid",
+			"tint": "brown"
 		},
 		"reste": {
-			"icone": "cube",
-			"teinte": "vert"
+			"icon": "cube",
+			"tint": "green"
 		}
 	}
 }

@@ -196,10 +196,10 @@ const ecranEnregistre = (page: Page) =>
 	page.evaluate(
 		() =>
 			new Promise<unknown>((ok, ko) => {
-				const d = indexedDB.open('ardoise');
+				const d = indexedDB.open('marquassin');
 				d.onerror = () => ko(d.error);
 				d.onsuccess = () => {
-					const l = d.result.transaction('reglage').objectStore('reglage').get('ecranAllume');
+					const l = d.result.transaction('setting').objectStore('setting').get('keepAwake');
 					l.onerror = () => ko(l.error);
 					l.onsuccess = () => {
 						d.result.close();

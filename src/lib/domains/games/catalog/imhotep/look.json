@@ -1,37 +1,37 @@
 {
-	"titre": "Qui a bâti la gloire du pharaon ?",
-	"champs": {
+	"title": "Qui a bâti la gloire du pharaon ?",
+	"fields": {
 		"piste": {
-			"icone": "pyramide",
-			"teinte": "jaune"
+			"icon": "pyramid",
+			"tint": "yellow"
 		},
 		"chambre": {
-			"icone": "zone",
-			"teinte": "rouge"
+			"icon": "zone",
+			"tint": "red"
 		},
 		"obelisques": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"decorations": {
-			"icone": "vase",
-			"teinte": "vert"
+			"icon": "vase",
+			"tint": "green"
 		},
 		"statues": {
-			"icone": "masque",
-			"teinte": "violet"
+			"icon": "mask",
+			"tint": "purple"
 		},
 		"bleues": {
-			"icone": "carte",
-			"teinte": "bleu"
+			"icon": "card",
+			"tint": "blue"
 		},
 		"colere": {
-			"icone": "eclair",
-			"teinte": "orange"
+			"icon": "bolt",
+			"tint": "orange"
 		},
 		"reserve": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		}
 	}
 }

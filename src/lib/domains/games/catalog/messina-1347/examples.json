@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 17 et 19, deux exemples réunis : 7 rats font -13, 4 bateaux à 4 points font 16. Total 3 déduit",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 17 et 19, deux exemples réunis : 7 rats font -13, 4 bateaux à 4 points font 16. Total 3 déduit",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -20,17 +20,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, plus de 6 bâtiments, plus de 10 rats",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, plus de 6 bâtiments, plus de 10 rats",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -80,19 +80,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 157,
 			"B": 117,
 			"C": 123
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : variante avancée à deux, égalité de points et de quartiers, le meilleur quartier départage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : variante avancée à deux, égalité de points et de quartiers, le meilleur quartier départage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -132,11 +132,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 116,
 			"B": 116
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

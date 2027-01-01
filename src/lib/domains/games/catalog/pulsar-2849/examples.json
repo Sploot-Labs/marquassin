@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 17 : objectif et deux bonus, 18 points déduits. Le reste vaut 0, adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 17 : objectif et deux bonus, 18 points déduits. Le reste vaut 0, adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 18,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : trois personnes, stations à 10, 8 et 14, cube seul sans point",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, stations à 10, 8 et 14, cube seul sans point",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 82,
@@ -77,19 +77,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 147,
 			"B": 139,
 			"C": 145
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, l'avance sur la piste d'Initiative tranche, stations à 1 et 5",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, l'avance sur la piste d'Initiative tranche, stations à 1 et 5",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -115,11 +115,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 89,
 			"B": 89
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

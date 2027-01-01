@@ -1,29 +1,29 @@
 {
-	"titre": "Quel empire marquera son temps ?",
-	"champs": {
+	"title": "Quel empire marquera son temps ?",
+	"fields": {
 		"progres": {
-			"icone": "haut",
-			"teinte": "jaune"
+			"icon": "up",
+			"tint": "yellow"
 		},
 		"paquet": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"jeu": {
-			"icone": "couronne",
-			"teinte": "orange"
+			"icon": "crown",
+			"tint": "orange"
 		},
 		"histoire": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"troubles": {
-			"icone": "feu",
-			"teinte": "rouge"
+			"icon": "fire",
+			"tint": "red"
 		},
 		"effondrement": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		}
 	}
 }

@@ -10,16 +10,16 @@
 	let scoringNotes = $state('');
 	let error = $state('');
 	let sending = $state(false);
-	let sent = $state.raw<{ lien: string; deja: boolean } | null>(null);
+	let sent = $state.raw<{ link: string; already: boolean } | null>(null);
 	/** `null` while the server has not answered. */
 	let isOpen = $state<boolean | null>(null);
 	let endTitle = $state<HTMLElement>();
 
-	const existing = $derived(game.trim() ? catalogue.find((j) => normalize(j.nom) === normalize(game.trim())) : undefined);
+	const existing = $derived(game.trim() ? catalogue.find((j) => normalize(j.name) === normalize(game.trim())) : undefined);
 
 	onMount(async () => {
 		game = (new URLSearchParams(location.search).get('jeu') ?? '').slice(0, 80);
-		isOpen = await callApi<{ ouvert: boolean }>('GET', '/demandes').then((r) => r.ouvert, () => false);
+		isOpen = await callApi<{ open: boolean }>('GET', '/game-requests').then((r) => r.open, () => false);
 	});
 
 	async function send(e: SubmitEvent) {
@@ -28,7 +28,7 @@
 		sending = true;
 		error = '';
 		try {
-			sent = await callApi('POST', '/demandes', { jeu: game, lien: link, decompte: scoringNotes });
+			sent = await callApi('POST', '/game-requests', { game, link, scoring: scoringNotes });
 			requestAnimationFrame(() => endTitle?.focus());
 		} catch (x) {
 			error = errorText(x);
@@ -43,10 +43,10 @@
 	<h1>Demander un jeu</h1>
 	{#if sent}
 		<div class="paper stack">
-			<h2 tabindex="-1" bind:this={endTitle}>{sent.deja ? 'Ce jeu est déjà demandé' : 'Votre demande est partie'}</h2>
-			<p>{sent.deja ? 'Quelqu\'un l\'a demandé avant vous.' : 'Merci. Nous cherchons le livret, puis nous préparons la feuille.'} Gardez le lien pour suivre la suite.</p>
+			<h2 tabindex="-1" bind:this={endTitle}>{sent.already ? 'Ce jeu est déjà demandé' : 'Votre demande est partie'}</h2>
+			<p>{sent.already ? 'Quelqu\'un l\'a demandé avant vous.' : 'Merci. Nous cherchons le livret, puis nous préparons la feuille.'} Gardez le lien pour suivre la suite.</p>
 			<div class="line">
-				<a class="btn primary" href={sent.lien} rel="noreferrer">Suivre la demande</a>
+				<a class="btn primary" href={sent.link} rel="noreferrer">Suivre la demande</a>
 				<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}>Jouer avec la feuille libre</a>
 			</div>
 		</div>
@@ -64,7 +64,7 @@
 				<input id="jeu" required maxlength="80" autocomplete="off" aria-describedby="aide-jeu" bind:value={game} />
 				<p id="aide-jeu" class="quiet">Par exemple : Wingspan, édition française.</p>
 				<div role="status">
-					{#if existing}<p>Ce jeu est déjà là : <a href={resolve(`/nouvelle?jeu=${existing.id}`)}>jouer à {existing.nom}</a>.</p>{/if}
+					{#if existing}<p>Ce jeu est déjà là : <a href={resolve(`/nouvelle?jeu=${existing.id}`)}>jouer à {existing.name}</a>.</p>{/if}
 				</div>
 			</div>
 			<div class="field">

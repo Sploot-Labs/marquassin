@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 23, A est Turquoise : décompte final sans sa piste (mise à 0), 53 est notre somme. B est inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 23, A est Turquoise : décompte final sans sa piste (mise à 0), 53 est notre somme. B est inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 53,
 			"B": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à trois, égalité départagée par le niveau de réputation",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, égalité départagée par le niveau de réputation",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -96,19 +96,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 89,
 			"B": 89,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : à deux, même score et même niveau de réputation, le premier arrivé sur la case l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à deux, même score et même niveau de réputation, le premier arrivé sur la case l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -142,11 +142,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,8 +1,8 @@
 [
   {
-    "nom": "toutes les sources de points",
-    "manches": 1,
-    "saisies": {
+    "name": "toutes les sources de points",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "objectifs-1": 3,
@@ -29,19 +29,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 10,
       "B": 7,
       "C": 4
     },
-    "gagnants": [
+    "winners": [
       "A"
     ]
   },
   {
-    "nom": "égalité tranchée par l'initiative la plus basse",
-    "manches": 1,
-    "saisies": {
+    "name": "égalité tranchée par l'initiative la plus basse",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "objectifs-1": 5,
@@ -68,12 +68,12 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 9,
       "B": 9,
       "C": 5
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   }

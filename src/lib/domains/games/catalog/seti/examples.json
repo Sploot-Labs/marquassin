@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : décompte complet à deux",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : décompte complet à deux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 142,
@@ -29,18 +29,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 217,
 			"B": 197
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100
@@ -54,19 +54,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 100
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : marqueur sans aucune série",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : marqueur sans aucune série",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -81,11 +81,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

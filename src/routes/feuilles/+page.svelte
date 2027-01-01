@@ -8,11 +8,11 @@
 
 	let sheets = $state.raw<CustomSheet[] | null>(null);
 	const load = async () => {
-		sheets = await (await app.store()).list('feuille');
+		sheets = await (await app.store()).list('sheet');
 	};
 	onMount(() => {
 		load().catch(console.error);
-		return onDocumentChange((t) => t === 'feuille' && void load());
+		return onDocumentChange((t) => t === 'sheet' && void load());
 	});
 </script>
 
@@ -25,12 +25,12 @@
 		<ul class="stack tight">
 			{#each sheets as f (f.id)}
 				<li class="paper">
-					<h2>{f.feuille.nom}</h2>
-					<p class="quiet">{f.feuille.champs.length} catégorie{f.feuille.champs.length > 1 ? 's' : ''}{app.account ? `, ${shareName(f.partage)}` : ''}</p>
+					<h2>{f.sheet.name}</h2>
+					<p class="quiet">{f.sheet.fields.length} catégorie{f.sheet.fields.length > 1 ? 's' : ''}{app.account ? `, ${shareName(f.share)}` : ''}</p>
 					<div class="line">
-						<a class="btn" aria-label="Jouer à {f.feuille.nom}" href={resolve(`/nouvelle?jeu=${f.id}`)}>Jouer</a>
-						<a class="btn" aria-label="Modifier {f.feuille.nom}" href={resolve(`/feuilles/creer?id=${f.id}`)}>Modifier</a>
-						<a class="btn" aria-label="Imprimer {f.feuille.nom}" href={resolve(`/imprimer?jeu=${f.id}`)}>Imprimer</a>
+						<a class="btn" aria-label="Jouer à {f.sheet.name}" href={resolve(`/nouvelle?jeu=${f.id}`)}>Jouer</a>
+						<a class="btn" aria-label="Modifier {f.sheet.name}" href={resolve(`/feuilles/creer?id=${f.id}`)}>Modifier</a>
+						<a class="btn" aria-label="Imprimer {f.sheet.name}" href={resolve(`/imprimer?jeu=${f.id}`)}>Imprimer</a>
 					</div>
 				</li>
 			{/each}

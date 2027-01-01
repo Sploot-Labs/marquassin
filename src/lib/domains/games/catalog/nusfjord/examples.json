@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 15 (actions et or séparés d'après l'image : 5 et 16)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 15 (actions et or séparés d'après l'image : 5 et 16)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"navires": 7,
@@ -15,17 +15,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : bâtiments à valeur négative et score sous 0",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : bâtiments à valeur négative et score sous 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"navires": 0,
@@ -60,19 +60,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -7,
 			"B": 38,
 			"C": 12
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"navires": 6,
@@ -96,11 +96,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

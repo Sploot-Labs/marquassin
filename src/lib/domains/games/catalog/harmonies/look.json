@@ -1,54 +1,54 @@
 {
-	"titre": "Quel paysage prend vie ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Quel paysage prend vie ?",
+	"columns": 2,
+	"fields": {
 		"arbres": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"montagnes": {
-			"icone": "montagne",
-			"teinte": "gris"
+			"icon": "mountain",
+			"tint": "gray"
 		},
 		"champs": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"riviere": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"iles": {
-			"icone": "ile",
-			"teinte": "turquoise"
+			"icon": "island",
+			"tint": "turquoise"
 		},
 		"animaux": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"esprit": {
-			"icone": "lune",
-			"teinte": "violet"
+			"icon": "moon",
+			"tint": "purple"
 		},
 		"cubes": {
-			"icone": "cube",
-			"teinte": "orange"
+			"icon": "cube",
+			"tint": "orange"
 		},
 		"sanctuaires": {
-			"icone": "temple",
-			"teinte": "brun"
+			"icon": "temple",
+			"tint": "brown"
 		},
 		"murmures-seuls": {
-			"icone": "plume",
-			"teinte": "rose"
+			"icon": "feather",
+			"tint": "pink"
 		},
 		"murmures-duo": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		}
 	},
 	"video": "7VIU4vw3kSw"

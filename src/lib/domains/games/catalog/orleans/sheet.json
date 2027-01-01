@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "orleans",
 	"version": 1,
-	"nom": "Orléans",
-	"motsCles": [
+	"name": "Orléans",
+	"keywords": [
 		"orleans",
 		"reiner stockhausen",
 		"matagot",
@@ -12,171 +12,171 @@
 		"sac",
 		"moyen âge"
 	],
-	"symbole": "tonneau",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "barrel",
+	"theme": "table",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Avance sur la piste de développement",
-			"valeur": "piste",
-			"sens": "plus-haut"
+			"label": "Avance sur la piste de développement",
+			"value": "piste",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"aide": "Valeur totale de vos pièces : 1 point par pièce",
-			"type": "nombre",
+			"label": "Pièces",
+			"help": "Valeur totale de vos pièces : 1 point par pièce",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "brocart",
-			"libelle": "Brocart",
-			"unite": "un brocart",
-			"aide": "5 points par jeton",
+			"label": "Brocart",
+			"unit": "un brocart",
+			"help": "5 points par jeton",
 			"section": "Marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "laine",
-			"libelle": "Laine",
-			"unite": "une laine",
-			"aide": "4 points par jeton",
+			"label": "Laine",
+			"unit": "une laine",
+			"help": "4 points par jeton",
 			"section": "Marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "vin",
-			"libelle": "Vin",
-			"unite": "un vin",
-			"aide": "3 points par jeton",
+			"label": "Vin",
+			"unit": "un vin",
+			"help": "3 points par jeton",
 			"section": "Marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "fromage",
-			"libelle": "Fromage",
-			"unite": "un fromage",
-			"aide": "2 points par jeton",
+			"label": "Fromage",
+			"unit": "un fromage",
+			"help": "2 points par jeton",
 			"section": "Marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 21
 		},
 		{
 			"id": "cereales",
-			"libelle": "Céréales",
-			"unite": "une céréale",
-			"aide": "1 point par jeton",
+			"label": "Céréales",
+			"unit": "une céréale",
+			"help": "1 point par jeton",
 			"section": "Marchandises",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "comptoirs",
-			"libelle": "Comptoirs construits",
-			"unite": "un comptoir",
-			"aide": "Ceux posés sur le plateau, pas ceux de votre réserve",
+			"label": "Comptoirs construits",
+			"unit": "un comptoir",
+			"help": "Ceux posés sur le plateau, pas ceux de votre réserve",
 			"section": "Développement",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "citoyens",
-			"libelle": "Jetons Citoyen",
-			"unite": "un citoyen",
-			"aide": "Si vous êtes seul à avoir le plus de comptoirs, ajoutez le dernier jeton Citoyen",
+			"label": "Jetons Citoyen",
+			"unit": "un citoyen",
+			"help": "Si vous êtes seul à avoir le plus de comptoirs, ajoutez le dernier jeton Citoyen",
 			"section": "Développement",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 14
 		},
 		{
 			"id": "niveau",
-			"libelle": "Niveau de développement",
-			"aide": "Dernière étoile atteinte ou dépassée sur la piste, 1 au départ",
+			"label": "Niveau de développement",
+			"help": "Dernière étoile atteinte ou dépassée sur la piste, 1 au départ",
 			"section": "Développement",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5"
+					"value": 5,
+					"label": "5"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				}
 			]
 		},
 		{
 			"id": "piste",
-			"libelle": "Case sur la piste de développement",
-			"aide": "Comptez les cases franchies depuis le départ ; la plus avancée l'emporte",
+			"label": "Case sur la piste de développement",
+			"help": "Comptez les cases franchies depuis le départ ; la plus avancée l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "marchandises",
-			"libelle": "Points des marchandises",
-			"valeur": {
-				"somme": [
+			"label": "Points des marchandises",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							5,
 							"brocart"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"laine"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"vin"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							"fromage"
 						]
@@ -187,11 +187,11 @@
 		},
 		{
 			"id": "developpement",
-			"libelle": "Comptoirs et citoyens",
-			"valeur": {
-				"produit": [
+			"label": "Comptoirs et citoyens",
+			"value": {
+				"product": [
 					{
-						"somme": [
+						"sum": [
 							"comptoirs",
 							"citoyens"
 						]
@@ -202,19 +202,19 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"pieces",
 			"marchandises",
 			"developpement"
 		]
 	},
 	"source": {
-		"titre": "Règle Orléans, Matagot et dlp games, jeu de base",
+		"title": "Règle Orléans, Matagot et dlp games, jeu de base",
 		"url": "https://cdn.1j1ju.com/medias/f0/58/2d-orleans-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, comparée au livret anglais. Les extensions, dont celle pour cinq joueurs, et les éditions suivantes n'ont pas été vérifiées."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, comparée au livret anglais. Les extensions, dont celle pour cinq joueurs, et les éditions suivantes n'ont pas été vérifiées."
 	},
-	"remarques": [
+	"notes": [
 		"Le dernier jeton Citoyen va à la personne qui a construit le plus de comptoirs. En cas d'égalité, personne ne le reçoit.",
 		"Si l'égalité persiste après la piste de développement, la victoire est partagée."
 	]

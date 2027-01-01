@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rouges": 8,
@@ -13,17 +13,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 29
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux jetons inspiration",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux jetons inspiration",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rouges": 8,
@@ -45,18 +45,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 24
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : rubans bonus seuls",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : rubans bonus seuls",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"rouges": 0,
@@ -78,11 +78,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 8,
 			"B": 7
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

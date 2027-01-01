@@ -1,13 +1,17 @@
 /** Starts the server: the built site and the API, without any web framework. */
-import { mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, renameSync } from 'node:fs';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { dirname } from 'node:path';
 import { createApi } from './api.ts';
 import { readSettings } from './config.ts';
 import { SESSION_DURATION } from './domains/accounts/sessions.ts';
-import { backupDatabase, openDatabase } from './shared/database.ts';
+import { report } from './legacy/clients.ts';
+import { translateVariables } from './legacy/env.ts';
+import { backupDatabase, openDatabase, removeOldCopy } from './shared/database.ts';
+import { DAY } from './shared/time.ts';
 import { commonHeaders, createStaticSite } from './static-site.ts';
 
+translateVariables(process.env);
 const settings = readSettings(process.env);
 const { prefix, secure, database } = settings;
 /* The __Host- prefix requires HTTPS. */
@@ -79,13 +83,30 @@ const server = createServer((req, res) => {
 		});
 	else serveSite(req, res, path);
 });
-server.listen(settings.port, () => console.log(`Marquassin écoute sur ${settings.origin}${prefix}/`));
+/* Every day: how many devices still use the old site. */
+const logClients = () => console.log(report(db));
+server.listen(settings.port, () => {
+	console.log(`Marquassin écoute sur ${settings.origin}${prefix}/`);
+	logClients();
+});
+setInterval(logClients, DAY).unref();
 
 /* A backup that reads the folder may fall in the middle of a write: this copy is always sound. */
 if (database !== ':memory:') {
-	const backUp = () => backupDatabase(db, `${database}.copie`).catch((e) => console.error('Copie de la base impossible', e));
-	backUp();
-	setInterval(backUp, 3_600_000).unref();
+	/* The second name is the first one this copy had: backups made elsewhere still read it. */
+	const backUp = async () => {
+		try {
+			/* First: it must go even if there is no room for a new copy. */
+			removeOldCopy(database);
+			await backupDatabase(db, `${database}.copy`);
+			copyFileSync(`${database}.copy`, `${database}.copie.partial`);
+			renameSync(`${database}.copie.partial`, `${database}.copie`);
+		} catch (e) {
+			console.error('Copie de la base impossible', e);
+		}
+	};
+	void backUp();
+	setInterval(() => void backUp(), 3_600_000).unref();
 }
 
 for (const signal of ['SIGINT', 'SIGTERM'] as const)

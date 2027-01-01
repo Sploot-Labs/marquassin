@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "concordia",
 	"version": 1,
-	"nom": "Concordia",
-	"motsCles": [
+	"name": "Concordia",
+	"keywords": [
 		"rome",
 		"empire romain",
 		"mac gerdts",
@@ -12,148 +12,148 @@
 		"villas",
 		"colons"
 	],
-	"symbole": "colonne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "column",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Præfectus Magnus",
-			"valeur": {
-				"siVide": [
+			"label": "Præfectus Magnus",
+			"value": {
+				"ifEmpty": [
 					"praefectus",
 					9
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "sesterces",
-			"libelle": "Sesterces, entrepôt vendu",
-			"aide": "Votre argent plus vos marchandises au prix normal, écrit sur le toit de l'entrepôt. 1 point pour 10 sesterces",
+			"label": "Sesterces, entrepôt vendu",
+			"help": "Votre argent plus vos marchandises au prix normal, écrit sur le toit de l'entrepôt. 1 point pour 10 sesterces",
 			"section": "Vesta",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "villas",
-			"libelle": "Villas hors brique",
-			"unite": "une villa hors brique",
-			"aide": "Vos villas dans les cités qui ne produisent pas de brique. 1 point chacune, par carte Jupiter",
+			"label": "Villas hors brique",
+			"unit": "une villa hors brique",
+			"help": "Vos villas dans les cités qui ne produisent pas de brique. 1 point chacune, par carte Jupiter",
 			"section": "Jupiter",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "cartes-jupiter",
-			"libelle": "Cartes Jupiter",
-			"unite": "une carte Jupiter",
+			"label": "Cartes Jupiter",
+			"unit": "une carte Jupiter",
 			"section": "Jupiter",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "provinces",
-			"libelle": "Provinces habitées",
-			"unite": "une province",
-			"aide": "Provinces où vous avez au moins une villa. 1 point chacune, par carte Saturne",
+			"label": "Provinces habitées",
+			"unit": "une province",
+			"help": "Provinces où vous avez au moins une villa. 1 point chacune, par carte Saturne",
 			"section": "Saturne",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "cartes-saturne",
-			"libelle": "Cartes Saturne",
-			"unite": "une carte Saturne",
+			"label": "Cartes Saturne",
+			"unit": "une carte Saturne",
 			"section": "Saturne",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "types",
-			"libelle": "Types de marchandises produits",
-			"unite": "un type de marchandise",
-			"aide": "Types différents produits par vos villas. 2 points chacun, par carte Mercure",
+			"label": "Types de marchandises produits",
+			"unit": "un type de marchandise",
+			"help": "Types différents produits par vos villas. 2 points chacun, par carte Mercure",
 			"section": "Mercure",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "cartes-mercure",
-			"libelle": "Cartes Mercure",
-			"unite": "une carte Mercure",
+			"label": "Cartes Mercure",
+			"unit": "une carte Mercure",
 			"section": "Mercure",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "colons",
-			"libelle": "Colons sur le plateau",
-			"unite": "un colon",
-			"aide": "Ne comptez pas ceux de l'entrepôt. 2 points chacun, par carte Mars",
+			"label": "Colons sur le plateau",
+			"unit": "un colon",
+			"help": "Ne comptez pas ceux de l'entrepôt. 2 points chacun, par carte Mars",
 			"section": "Mars",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "cartes-mars",
-			"libelle": "Cartes Mars",
-			"unite": "une carte Mars",
+			"label": "Cartes Mars",
+			"unit": "une carte Mars",
 			"section": "Mars",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "minerve",
-			"libelle": "Points des spécialistes",
-			"aide": "Pour chaque spécialiste (maçon, fermier, forgeron, négociant en vin, tisserand) : vos villas dans les cités de son type, fois les points écrits sur sa carte",
+			"label": "Points des spécialistes",
+			"help": "Pour chaque spécialiste (maçon, fermier, forgeron, négociant en vin, tisserand) : vos villas dans les cités de son type, fois les points écrits sur sa carte",
 			"section": "Minerve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "concordia",
-			"libelle": "Carte Concordia",
-			"aide": "Pour qui a acheté la dernière carte ou construit sa quinzième villa",
+			"label": "Carte Concordia",
+			"help": "Pour qui a acheté la dernière carte ou construit sa quinzième villa",
 			"section": "Fin de partie",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 7,
 			"exclusive": true
 		},
 		{
 			"id": "praefectus",
-			"libelle": "Rang du Præfectus Magnus",
-			"aide": "Utile en cas d'égalité : 1 pour qui a la carte, 2 pour la personne assise à sa droite, et ainsi de suite",
+			"label": "Rang du Præfectus Magnus",
+			"help": "Utile en cas d'égalité : 1 pour qui a la carte, 2 pour la personne assise à sa droite, et ainsi de suite",
 			"section": "Fin de partie",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 1,
 			"max": 5
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-vesta",
-			"libelle": "Points de Vesta",
-			"valeur": {
+			"label": "Points de Vesta",
+			"value": {
 				"quotient": [
 					"sesterces",
 					10
@@ -162,9 +162,9 @@
 		},
 		{
 			"id": "points-jupiter",
-			"libelle": "Points de Jupiter",
-			"valeur": {
-				"produit": [
+			"label": "Points de Jupiter",
+			"value": {
+				"product": [
 					"villas",
 					"cartes-jupiter"
 				]
@@ -172,9 +172,9 @@
 		},
 		{
 			"id": "points-saturne",
-			"libelle": "Points de Saturne",
-			"valeur": {
-				"produit": [
+			"label": "Points de Saturne",
+			"value": {
+				"product": [
 					"provinces",
 					"cartes-saturne"
 				]
@@ -182,9 +182,9 @@
 		},
 		{
 			"id": "points-mercure",
-			"libelle": "Points de Mercure",
-			"valeur": {
-				"produit": [
+			"label": "Points de Mercure",
+			"value": {
+				"product": [
 					2,
 					"types",
 					"cartes-mercure"
@@ -193,9 +193,9 @@
 		},
 		{
 			"id": "points-mars",
-			"libelle": "Points de Mars",
-			"valeur": {
-				"produit": [
+			"label": "Points de Mars",
+			"value": {
+				"product": [
 					2,
 					"colons",
 					"cartes-mars"
@@ -204,7 +204,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-vesta",
 			"points-jupiter",
 			"points-saturne",
@@ -215,12 +215,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle française de Concordia (jeu de base)",
+		"title": "Règle française de Concordia (jeu de base)",
 		"url": "https://cdn.1j1ju.com/medias/19/f4/58-concordia-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret du jeu de base, hébergé par 1jour-1jeu. Les variantes Venus et Salsa ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Livret du jeu de base, hébergé par 1jour-1jeu. Les variantes Venus et Salsa ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"Rassemblez toutes vos cartes, main et défausse, et triez-les par dieu.",
 		"Saturne : 12 provinces au plus sur la carte Imperium, 11 sur la carte Italia.",
 		"Égalité : la personne qui a la carte Præfectus Magnus l'emporte, sinon celle qui l'aurait reçue en premier. La carte passe à la personne assise à droite."

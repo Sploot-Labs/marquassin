@@ -24,34 +24,34 @@ export function createLinks(ctx: Context) {
 
 	/** Sent with every synchronisation. */
 	const state = (account: string) => ({
-		identifiant: relatives.identifierOf(account),
-		moi: people.selfIn(account),
-		proches: relatives.listOf(account),
-		fiches: Object.fromEntries(
+		identifier: relatives.identifierOf(account),
+		me: people.selfIn(account),
+		relatives: relatives.listOf(account),
+		cards: Object.fromEntries(
 			people.cardsOf(account).map((f) => [
-				f.joueur,
+				f.player,
 				{
-					compte: f.compte,
+					account: f.account,
 					/* Who this player without an account is shared with. */
-					avec: f.compte ? [] : all<{ nom: string }>(
-						`SELECT DISTINCT c.nom FROM fiches f JOIN comptes c ON c.id = f.compte WHERE f.personne = ?1 AND f.compte <> ?2
-							 AND EXISTS (SELECT 1 FROM fiches m WHERE m.personne = ?1 AND m.compte = ?2) ORDER BY c.nom`,
-						f.personne, account
-					).map((x) => x.nom)
+					with: f.account ? [] : all<{ name: string }>(
+						`SELECT DISTINCT c.name FROM cards f JOIN accounts c ON c.id = f.account WHERE f.person = ?1 AND f.account <> ?2
+							 AND EXISTS (SELECT 1 FROM cards m WHERE m.person = ?1 AND m.account = ?2) ORDER BY c.name`,
+						f.person, account
+					).map((x) => x.name)
 				}
 			])
 		),
 		alias: aliases.aliasesOf(account),
-		demandes: proposals.pendingFor(account)
+		requests: proposals.pendingFor(account)
 	});
 
 	/** "This player is me." */
 	function claim(account: string, player: string) {
 		const known = people.personOf(player);
-		if (known?.compte && known.compte !== account) throw new Refusal(409, ALREADY_LINKED);
+		if (known?.account && known.account !== account) throw new Refusal(409, ALREADY_LINKED);
 		const self = people.personOfAccount(account);
 		if (self) people.attach(account, player, self);
-		else run('UPDATE personnes SET compte = ? WHERE id = ?', account, people.designate(account, player).id);
+		else run('UPDATE people SET account = ? WHERE id = ?', account, people.designate(account, player).id);
 		people.removeUnused();
 		relatives.linkWithinGroups(account);
 		visibility.redistribute(people.around(account));
@@ -60,10 +60,10 @@ export function createLinks(ctx: Context) {
 	function unite(account: string, a: string, b: string) {
 		const x = people.designate(account, a);
 		const y = people.designate(account, b);
-		if (x.compte && y.compte && x.compte !== y.compte) throw new Refusal(409, 'Ces deux joueurs ont chacun leur compte : ce sont deux personnes.');
+		if (x.account && y.account && x.account !== y.account) throw new Refusal(409, 'Ces deux joueurs ont chacun leur compte : ce sont deux personnes.');
 		const person = people.merge(x, y);
-		if (person.compte === account) relatives.linkWithinGroups(account);
-		visibility.redistribute(person.compte === account ? people.around(account) : [person.id]);
+		if (person.account === account) relatives.linkWithinGroups(account);
+		visibility.redistribute(person.account === account ? people.around(account) : [person.id]);
 	}
 	/** Runs a change in one transaction, then returns the new state. */
 	const changing = (account: string, change: () => void) =>
@@ -73,20 +73,20 @@ export function createLinks(ctx: Context) {
 		});
 
 	const privateRoutes: PrivateRoute[] = [
-		['GET', /^\/liens$/, (_, account) => state(account)],
+		['GET', /^\/links$/, (_, account) => state(account)],
 		[
 			'GET',
-			/^\/bilans$/,
+			/^\/records$/,
 			(_, account) => {
 				ctx.brake(`bilans:${account}`, 30);
 				return aliases.recordsOf(account);
 			}
 		],
-		['POST', /^\/liens\/demander$/, (r, account) => proposals.invite(account, r.body)],
-		['POST', /^\/liens\/partager$/, (r, account) => proposals.share(account, r.body)],
+		['POST', /^\/links\/request$/, (r, account) => proposals.invite(account, r.body)],
+		['POST', /^\/links\/share$/, (r, account) => proposals.share(account, r.body)],
 		[
 			'POST',
-			/^\/liens\/lire$/,
+			/^\/links\/read$/,
 			(r, account) => {
 				ctx.brake(`code:${r.ip}`, 20);
 				return proposals.read(account, r.body);
@@ -94,7 +94,7 @@ export function createLinks(ctx: Context) {
 		],
 		[
 			'POST',
-			/^\/liens\/accepter$/,
+			/^\/links\/accept$/,
 			(r, account) => {
 				ctx.brake(`code:${r.ip}`, 20);
 				return changing(account, () => proposals.accept(account, r.body));
@@ -102,7 +102,7 @@ export function createLinks(ctx: Context) {
 		],
 		[
 			'POST',
-			/^\/liens\/ignorer$/,
+			/^\/links\/ignore$/,
 			(r, account) => {
 				proposals.ignore(account, r.body);
 				return state(account);
@@ -110,35 +110,35 @@ export function createLinks(ctx: Context) {
 		],
 		[
 			'POST',
-			/^\/liens\/moi$/,
+			/^\/links\/me$/,
 			(r, account) => {
-				const player = readKey(r.body, 'joueur');
+				const player = readKey(r.body, 'player');
 				return changing(account, () => claim(account, player));
 			}
 		],
 		[
 			'POST',
-			/^\/liens\/reunir$/,
+			/^\/links\/merge$/,
 			(r, account) => {
-				const [a, b] = [readKey(r.body, 'joueur'), readKey(r.body, 'avec')];
+				const [a, b] = [readKey(r.body, 'player'), readKey(r.body, 'with')];
 				return changing(account, () => unite(account, a, b));
 			}
 		],
-		['POST', /^\/liens\/separer$/, (r, account) => changing(account, () => separation.detach(account, readKey(r.body, 'joueur')))],
+		['POST', /^\/links\/detach$/, (r, account) => changing(account, () => separation.detach(account, readKey(r.body, 'player')))],
 		[
 			'POST',
-			/^\/liens\/groupe$/,
+			/^\/links\/group$/,
 			(r, account) => {
-				const group = readKey(r.body, 'groupe');
+				const group = readKey(r.body, 'group');
 				if (!people.isMember(group, account)) throw new Refusal(404, "Ce groupe n'existe pas, ou vous n'en faites pas partie.");
 				return changing(account, () => {
-					const player = readKey(r.body, 'joueur');
+					const player = readKey(r.body, 'player');
 					people.requirePlayer(account, player);
 					visibility.copyToGroup(account, group, player);
 				});
 			}
 		],
-		['DELETE', /^\/liens\/joueurs\/([\w-]{1,64})$/, (_, account, [player]) => changing(account, () => separation.stop(account, player!))]
+		['DELETE', /^\/links\/players\/([\w-]{1,64})$/, (_, account, [player]) => changing(account, () => separation.stop(account, player!))]
 	];
 	return {
 		state,

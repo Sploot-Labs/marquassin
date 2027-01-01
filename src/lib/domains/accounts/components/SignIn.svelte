@@ -2,9 +2,9 @@
 	import type { Group } from '#lib/domains/groups/model/group.ts';
 	import type { Account } from '../model/account.ts';
 	export interface SignInResult {
-		compte: Account;
-		groupes: Group[];
-		secours?: string;
+		account: Account;
+		groups: Group[];
+		recoveryCode?: string;
 	}
 </script>
 
@@ -25,7 +25,7 @@
 		withoutEmail
 	}: { known: boolean; onSignIn: (d: SignInResult) => Promise<void>; existing: Snippet; withoutEmail: Snippet } = $props();
 
-	let proof = $state.raw(readStep('preuve'));
+	let proof = $state.raw(readStep('proof'));
 	let hasAccount = $state(false);
 	let name = $state('');
 	let error = $state('');
@@ -33,10 +33,10 @@
 	let heading = $state<HTMLElement>();
 	const focusHeading = () => tick().then(() => heading?.focus());
 
-	async function onProven(r: SignInResult | { preuve: string }, email: string) {
-		if (!('preuve' in r)) return onSignIn(r);
-		proof = { preuve: r.preuve, email, expireLe: Date.now() + 30 * 60_000 };
-		saveStep('preuve', proof);
+	async function onProven(r: SignInResult | { proof: string }, email: string) {
+		if (!('proof' in r)) return onSignIn(r);
+		proof = { proof: r.proof, email, expiresAt: Date.now() + 30 * 60_000 };
+		saveStep('proof', proof);
 		await focusHeading();
 	}
 	async function createAccount(e: SubmitEvent) {
@@ -46,8 +46,8 @@
 		if (!name.trim()) return void (error = 'Écrivez votre nom, ou un pseudonyme.');
 		busy = true;
 		try {
-			const d = await callApi<SignInResult>('POST', '/entrer/creer', { preuve: proof!.preuve, nom: name });
-			saveStep('preuve', null);
+			const d = await callApi<SignInResult>('POST', '/email-sign-in/create', { proof: proof!.proof, name });
+			saveStep('proof', null);
 			await onSignIn(d);
 		} catch (x) {
 			error = errorText(x);
@@ -59,13 +59,13 @@
 		proof = null;
 		hasAccount = false;
 		error = '';
-		saveStep('preuve', null);
+		saveStep('proof', null);
 	}
 </script>
 
 <section class="paper stack tight" aria-label={known ? 'Se reconnecter' : 'Entrer'}>
 	{#if !proof}
-		<CodeForm path="/entrer" title="Entrer avec votre e-mail" help={known ? undefined : 'Pour ouvrir votre compte ou en créer un. Pas de mot de passe : vous recevez un code.'} onDone={onProven} />
+		<CodeForm path="/email-sign-in" title="Entrer avec votre e-mail" help={known ? undefined : 'Pour ouvrir votre compte ou en créer un. Pas de mot de passe : vous recevez un code.'} onDone={onProven} />
 	{:else if known || hasAccount}
 		<h2 tabindex="-1" bind:this={heading}>{hasAccount ? 'Ouvrez votre compte actuel' : "Cette adresse n'est pas celle de ce compte"}</h2>
 		<p>Entrez avec votre clé d'accès ou votre code de secours. {proof.email} sera ajoutée à ce compte s'il n'a pas encore d'adresse.</p>

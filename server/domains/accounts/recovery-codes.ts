@@ -13,7 +13,7 @@ export function createRecoveryCodes(ctx: Context, sessions: Sessions, me: (accou
 	function renew(account: string): string {
 		const code = newCode(24);
 		run(
-			'INSERT INTO secours VALUES (?, ?) ON CONFLICT (compte) DO UPDATE SET empreinte = excluded.empreinte',
+			'INSERT INTO recovery_codes VALUES (?, ?) ON CONFLICT (account) DO UPDATE SET hash = excluded.hash',
 			account,
 			hash(code)
 		);
@@ -21,18 +21,18 @@ export function createRecoveryCodes(ctx: Context, sessions: Sessions, me: (accou
 	}
 
 	const publicRoutes: PublicRoutes = {
-		'POST /connexion/secours': (r) => {
-			ctx.brake(`secours:${r.ip}`, 10);
+		'POST /sign-in/recovery': (r) => {
+			ctx.brake(`draft:${r.ip}`, 10);
 			const code = normalizeCode(readText(r.body, 'code', 60, 'Écrivez votre code de secours.'));
 			return ctx.transaction(() => {
 				/* It works once: a new one replaces it at once. */
-				const used = one<{ compte: string }>('DELETE FROM secours WHERE empreinte = ? RETURNING compte', hash(code));
+				const used = one<{ account: string }>('DELETE FROM recovery_codes WHERE hash = ? RETURNING account', hash(code));
 				if (!used) throw new Refusal(401, "Ce code n'est pas reconnu. Vérifiez-le, puis réessayez.");
-				const secours = renew(used.compte);
-				return { session: sessions.open(used.compte), body: { ...me(used.compte), secours } };
+				const secours = renew(used.account);
+				return { session: sessions.open(used.account), body: { ...me(used.account), recoveryCode: secours } };
 			});
 		}
 	};
-	const privateRoutes: PrivateRoute[] = [['POST', /^\/secours$/, (_, account) => ({ secours: renew(account) })]];
+	const privateRoutes: PrivateRoute[] = [['POST', /^\/recovery-code$/, (_, account) => ({ recoveryCode: renew(account) })]];
 	return { renew, publicRoutes, privateRoutes };
 }

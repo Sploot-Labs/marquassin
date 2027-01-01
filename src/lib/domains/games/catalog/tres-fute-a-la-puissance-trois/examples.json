@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 11 (A), total additionné par nos soins, adversaire inventé (B)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 11 (A), total additionné par nos soins, adversaire inventé (B)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jaune": 34,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 188,
 			"B": 163
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : une zone à 0 annule les renards",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : une zone à 0 annule les renards",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jaune": 42,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 167,
 			"B": 140
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée par la meilleure zone",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée par la meilleure zone",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jaune": 30,
@@ -90,18 +90,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 150,
 			"B": 150
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jaune": 40,
@@ -123,11 +123,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 130,
 			"B": 130
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -15,7 +15,7 @@ const path = join(import.meta.dirname, '../fixtures/score-reference.json');
 /** One game to a test: the whole library in one go is too slow when every suite runs at once. */
 function results(id: string): Record<string, unknown> {
 	const cases = all[id] ?? [];
-	const now = Object.fromEntries(cases.map((ex) => [`${id} | ${ex.nom}`, summary(partieExemple(id, ex))]));
+	const now = Object.fromEntries(cases.map((ex) => [`${id} | ${ex.name}`, summary(partieExemple(id, ex))]));
 	if (Object.keys(now).length !== cases.length) throw new Error(`${id}: two examples share a name`);
 	/* Through JSON, like the file: it writes -0 as 0. */
 	return JSON.parse(JSON.stringify(now)) as Record<string, unknown>;

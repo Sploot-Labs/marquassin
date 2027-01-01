@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "endeavor-age-of-sail",
 	"version": 1,
-	"nom": "Endeavor : L'Âge de la Voile",
-	"motsCles": [
+	"name": "Endeavor : L'Âge de la Voile",
+	"keywords": [
 		"endeavor",
 		"age of sail",
 		"âge de la voile",
@@ -17,143 +17,143 @@
 		"carl de visser",
 		"jarratt gray"
 	],
-	"symbole": "ancre",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "anchor",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "exploit-1",
-			"libelle": "Exploit 1",
-			"aide": "Gloire gagnée grâce à cet Exploit. Laissez vide sans les Exploits",
+			"label": "Exploit 1",
+			"help": "Gloire gagnée grâce à cet Exploit. Laissez vide sans les Exploits",
 			"section": "Exploits",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "exploit-2",
-			"libelle": "Exploit 2",
-			"aide": "Gloire gagnée grâce à cet Exploit. Laissez vide sans les Exploits",
+			"label": "Exploit 2",
+			"help": "Gloire gagnée grâce à cet Exploit. Laissez vide sans les Exploits",
 			"section": "Exploits",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "exploit-3",
-			"libelle": "Exploit 3",
-			"aide": "Gloire gagnée grâce à cet Exploit. Laissez vide sans les Exploits",
+			"label": "Exploit 3",
+			"help": "Gloire gagnée grâce à cet Exploit. Laissez vide sans les Exploits",
 			"section": "Exploits",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "industrie",
-			"libelle": "Industrie",
-			"unite": "une case",
-			"aide": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
+			"label": "Industrie",
+			"unit": "une case",
+			"help": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
 			"section": "Pistes de caractéristique",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "culture",
-			"libelle": "Culture",
-			"unite": "une case",
-			"aide": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
+			"label": "Culture",
+			"unit": "une case",
+			"help": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
 			"section": "Pistes de caractéristique",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "richesse",
-			"libelle": "Richesse",
-			"unite": "une case",
-			"aide": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
+			"label": "Richesse",
+			"unit": "une case",
+			"help": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
 			"section": "Pistes de caractéristique",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "influence",
-			"libelle": "Influence",
-			"unite": "une case",
-			"aide": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
+			"label": "Influence",
+			"unit": "une case",
+			"help": "Case où se trouve votre cube, sans le redescendre : la feuille s'en charge",
 			"section": "Pistes de caractéristique",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes et liaisons",
-			"aide": "Symboles Gloire des Villes que vous contrôlez (1 ou 2), plus 1 par liaison contrôlée. Une Flotte ne rapporte rien, mais compte comme extrémité d'une liaison",
+			"label": "Villes et liaisons",
+			"help": "Symboles Gloire des Villes que vous contrôlez (1 ou 2), plus 1 par liaison contrôlée. Une Flotte ne rapporte rien, mais compte comme extrémité d'une liaison",
 			"section": "Plateau et cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments et cartes",
-			"aide": "Symboles Gloire de vos Bâtiments et de vos cartes, Gouverneurs compris. Hôtel de Ville : 1 par symbole Piocher sur vos Bâtiments, le sien compris",
+			"label": "Bâtiments et cartes",
+			"help": "Symboles Gloire de vos Bâtiments et de vos cartes, Gouverneurs compris. Hôtel de Ville : 1 par symbole Piocher sur vos Bâtiments, le sien compris",
 			"section": "Plateau et cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "gouverneur",
-			"libelle": "Emplacement Gouverneur Libre vide",
-			"aide": "3 points si aucune carte Gouverneur n'occupe cet emplacement",
+			"label": "Emplacement Gouverneur Libre vide",
+			"help": "3 points si aucune carte Gouverneur n'occupe cet emplacement",
 			"section": "Plateau et cartes",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 3
 		},
 		{
 			"id": "port",
-			"libelle": "Disques sur votre Port",
-			"unite": "un disque",
-			"aide": "1 point par groupe de 3, les autres sont ignorés",
+			"label": "Disques sur votre Port",
+			"unit": "un disque",
+			"help": "1 point par groupe de 3, les autres sont ignorés",
 			"section": "Port et esclavage",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 35
 		},
 		{
 			"id": "esclavage",
-			"libelle": "Cartes Esclavage retournées",
-			"unite": "une carte",
-			"aide": "1 point perdu par carte retournée à côté de votre plateau, défaussée ou mise de côté à l'abolition",
+			"label": "Cartes Esclavage retournées",
+			"unit": "une carte",
+			"help": "1 point perdu par carte retournée à côté de votre plateau, défaussée ou mise de côté à l'abolition",
 			"section": "Port et esclavage",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-pistes",
-			"libelle": "Points des pistes",
-			"valeur": {
-				"somme": [
+			"label": "Points des pistes",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "industrie",
+							"value": "industrie",
 							"points": [
 								0,
 								0,
@@ -179,7 +179,7 @@
 					},
 					{
 						"table": {
-							"valeur": "culture",
+							"value": "culture",
 							"points": [
 								0,
 								0,
@@ -205,7 +205,7 @@
 					},
 					{
 						"table": {
-							"valeur": "richesse",
+							"value": "richesse",
 							"points": [
 								0,
 								0,
@@ -231,7 +231,7 @@
 					},
 					{
 						"table": {
-							"valeur": "influence",
+							"value": "influence",
 							"points": [
 								0,
 								0,
@@ -260,8 +260,8 @@
 		},
 		{
 			"id": "points-port",
-			"libelle": "Points du Port",
-			"valeur": {
+			"label": "Points du Port",
+			"value": {
 				"quotient": [
 					"port",
 					3
@@ -270,7 +270,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"exploit-1",
 			"exploit-2",
 			"exploit-3",
@@ -280,17 +280,17 @@
 			"gouverneur",
 			"points-port",
 			{
-				"oppose": "esclavage"
+				"negate": "esclavage"
 			}
 		]
 	},
 	"source": {
-		"titre": "Endeavor : L'Âge de la Voile, livret de règles principal, Super Meeple, livret français de 12 pages",
+		"title": "Endeavor : L'Âge de la Voile, livret de règles principal, Super Meeple, livret français de 12 pages",
 		"url": "https://cdn.1j1ju.com/medias/c4/c6/79-endeavor-lage-de-la-voile-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et exemple page 11, pistes page 3, lus sur les images du livret. Le livret ne dit pas clairement comment compter une caractéristique au-delà de 15 : la feuille retient le nombre de la case, de 16 à 18. Les maximums des Exploits, des Villes et des Bâtiments sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et exemple page 11, pistes page 3, lus sur les images du livret. Le livret ne dit pas clairement comment compter une caractéristique au-delà de 15 : la feuille retient le nombre de la case, de 16 à 18. Les maximums des Exploits, des Villes et des Bâtiments sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : les personnes à égalité gagnent ensemble.",
 		"Pistes : un cube posé sur une case sans symbole redescend jusqu'au symbole précédent. 8 et 9 valent 7, 5 et 6 valent 4, 3 vaut 2, 1 ne vaut rien.",
 		"Exploits : trois par partie au plus, une ligne chacun comme sur le carnet de score. Leur gain se calcule selon le livret des Exploits.",

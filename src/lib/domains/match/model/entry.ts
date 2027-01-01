@@ -16,7 +16,7 @@ export type TileKind = false | 'simple' | 'alone';
 
 /** Numbers that follow each other become tiles; the last of an odd series takes the row. */
 export function tileKind(fields: Field[], i: number, columns: number): TileKind {
-	const isNumber = (n: number) => fields[n]?.type === 'nombre';
+	const isNumber = (n: number) => fields[n]?.type === 'number';
 	if (columns < 2 || !isNumber(i) || (!isNumber(i - 1) && !isNumber(i + 1))) return false;
 	let first = i;
 	while (isNumber(first - 1)) first--;
@@ -32,7 +32,7 @@ export function parseTyped(text: string): number | null | undefined {
 
 /** Where a button of the counter leads, `null` when it leads nowhere. */
 export function nextAllowed(field: CounterField, value: Value | null, direction: 1 | -1): number | null {
-	const list = field.valeurs;
+	const list = field.values;
 	const min = list?.[0] ?? field.min ?? -Infinity;
 	if (typeof value !== 'number') {
 		if (direction === -1) return null;

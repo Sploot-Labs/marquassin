@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 23 pour les fidèles de A, qui est Jade : 4 fidèles, 3 points. Tout le reste et B sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 23 pour les fidèles de A, qui est Jade : 4 fidèles, 3 points. Tout le reste et B sont inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fideles": 4,
@@ -32,18 +32,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 91,
 			"B": 66
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux sorcières, pistes au maximum, score nul",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux sorcières, pistes au maximum, score nul",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fideles": 5,
@@ -87,19 +87,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 125,
 			"B": 125,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité qui persiste, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité qui persiste, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fideles": 3,
@@ -129,11 +129,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : trois corporations, découvertes en plus et en moins",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois corporations, découvertes en plus et en moins",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 12,
@@ -30,19 +30,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 48,
 			"C": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : glace partagée à deux, égalité départagée aux jetons",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : glace partagée à deux, égalité départagée aux jetons",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 5,
@@ -68,19 +68,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 27,
 			"C": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : glace partagée à quatre et arrondie, 2 points chacun",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : glace partagée à quatre et arrondie, 2 points chacun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 10,
@@ -115,20 +115,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 7,
 			"C": 13,
 			"D": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 5,
@@ -146,19 +146,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 26
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : aucun jeton Glace, pas de monopole",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : aucun jeton Glace, pas de monopole",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"missions": 4,
@@ -176,11 +176,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 7,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

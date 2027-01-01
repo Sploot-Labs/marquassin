@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle faction règne sur la galaxie ?",
-	"champs": {
+	"title": "Quelle faction règne sur la galaxie ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"objectif1": {
-			"icone": "planete",
-			"teinte": "vert"
+			"icon": "planet",
+			"tint": "green"
 		},
 		"neutre1": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		},
 		"objectif2": {
-			"icone": "immeuble",
-			"teinte": "violet"
+			"icon": "building",
+			"tint": "purple"
 		},
 		"neutre2": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		},
 		"recherche": {
-			"icone": "adn",
-			"teinte": "bleu"
+			"icon": "dna",
+			"tint": "blue"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "orange"
+			"icon": "cube",
+			"tint": "orange"
 		}
 	}
 }

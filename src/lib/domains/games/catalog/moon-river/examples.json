@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 9 : Charlie marque 89 points (les scores de B sont inventés)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 9 : Charlie marque 89 points (les scores de B sont inventés)",
+		"rounds": 1,
+		"entries": {
 			"Charlie": {
 				"0": {
 					"deserts": 5,
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Charlie": 89,
 			"B": 68
 		},
-		"gagnants": [
+		"winners": [
 			"Charlie"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 61 points et même plus grand territoire, départagée par les vaches",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 61 points et même plus grand territoire, départagée par les vaches",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"deserts": 0,
@@ -102,19 +102,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 61,
 			"B": 61,
 			"C": 59
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 12 points, le territoire le plus étendu passe avant les vaches",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 12 points, le territoire le plus étendu passe avant les vaches",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"deserts": 10,
@@ -150,18 +150,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : Légendes de l'Ouest, une coupe de bois de 6 forêts (40) contre une de 3 (10), et deux trappeurs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Légendes de l'Ouest, une coupe de bois de 6 forêts (40) contre une de 3 (10), et deux trappeurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"deserts": 0,
@@ -195,11 +195,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 89,
 			"B": 73
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

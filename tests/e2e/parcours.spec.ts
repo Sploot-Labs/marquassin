@@ -163,7 +163,7 @@ test('créer une feuille, y jouer et la modifier sans toucher aux parties', asyn
 	await page.getByLabel('Nom du jeu').fill('Mon jeu <b>');
 	await page.getByLabel('Catégorie 1', { exact: true }).fill('Plis');
 	await page.getByLabel('Multiplié par, Plis').fill('3');
-	await page.getByLabel('Saisie de Plis').selectOption('compteur');
+	await page.getByLabel('Saisie de Plis').selectOption('counter');
 	await page.getByRole('button', { name: 'Ajouter une catégorie' }).click();
 	await page.getByLabel('Catégorie 2', { exact: true }).fill('Capot');
 	await page.getByLabel('Saisie de Capot').selectOption('bonus');

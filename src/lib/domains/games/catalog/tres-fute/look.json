@@ -1,29 +1,29 @@
 {
-	"titre": "Qui est le plus malin ?",
-	"champs": {
+	"title": "Qui est le plus malin ?",
+	"fields": {
 		"jaune": {
-			"icone": "carre",
-			"teinte": "jaune"
+			"icon": "square",
+			"tint": "yellow"
 		},
 		"bleu": {
-			"icone": "carre",
-			"teinte": "bleu"
+			"icon": "square",
+			"tint": "blue"
 		},
 		"vert": {
-			"icone": "carre",
-			"teinte": "vert"
+			"icon": "square",
+			"tint": "green"
 		},
 		"orange": {
-			"icone": "carre",
-			"teinte": "orange"
+			"icon": "square",
+			"tint": "orange"
 		},
 		"violet": {
-			"icone": "carre",
-			"teinte": "violet"
+			"icon": "square",
+			"tint": "purple"
 		},
 		"renards": {
-			"icone": "patte",
-			"teinte": "rouge"
+			"icon": "paw",
+			"tint": "red"
 		}
 	}
 }

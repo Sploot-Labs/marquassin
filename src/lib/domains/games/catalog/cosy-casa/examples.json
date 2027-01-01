@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret (Helena), avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret (Helena), avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"commun1": 8,
@@ -27,18 +27,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 29
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à trois, départagée par la place à table",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à trois, départagée par la place à table",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"commun1": 8,
@@ -77,19 +77,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16,
 			"C": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : première partie avec une seule carte Objectif commun, objectif personnel complet ou vide",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : première partie avec une seule carte Objectif commun, objectif personnel complet ou vide",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"commun1": 8,
@@ -112,11 +112,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 5
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

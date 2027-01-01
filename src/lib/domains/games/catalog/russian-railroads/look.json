@@ -1,37 +1,37 @@
 {
-	"titre": "Quel réseau traverse la Russie ?",
-	"champs": {
+	"title": "Quel réseau traverse la Russie ?",
+	"fields": {
 		"transsiberien": {
-			"icone": "rails",
-			"teinte": "rouge"
+			"icon": "rails",
+			"tint": "red"
 		},
 		"petersbourg": {
-			"icone": "train",
-			"teinte": "bleu"
+			"icon": "train",
+			"tint": "blue"
 		},
 		"kiev": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"industrie": {
-			"icone": "usine",
-			"teinte": "violet"
+			"icon": "factory",
+			"tint": "purple"
 		},
 		"immediats": {
-			"icone": "eclair",
-			"teinte": "orange"
+			"icon": "bolt",
+			"tint": "orange"
 		},
 		"cartes": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"premier": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"second": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		}
 	}
 }

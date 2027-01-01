@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 13 : A est Rémi, B est Vincent, C est Adrien",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 13 : A est Rémi, B est Vincent, C est Adrien",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"monuments": 40,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 40,
 			"C": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par le savoir perdu",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par le savoir perdu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"monuments": 25,
@@ -63,18 +63,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : total négatif et égalité complète, à trancher par l'âge",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : total négatif et égalité complète, à trancher par l'âge",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"monuments": 4,
@@ -112,13 +112,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -4,
 			"B": 29,
 			"C": 29,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]

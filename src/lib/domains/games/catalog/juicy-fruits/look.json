@@ -1,29 +1,29 @@
 {
-	"titre": "Qui fera fructifier son île ?",
-	"champs": {
+	"title": "Qui fera fructifier son île ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "orange"
+			"icon": "laurel",
+			"tint": "orange"
 		},
 		"plages": {
-			"icone": "ile",
-			"teinte": "turquoise"
+			"icon": "island",
+			"tint": "turquoise"
 		},
 		"mobiles": {
-			"icone": "pot",
-			"teinte": "bleu"
+			"icon": "pot",
+			"tint": "blue"
 		},
 		"etoiles": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"bouteilles": {
-			"icone": "cocktail",
-			"teinte": "rose"
+			"icon": "cocktail",
+			"tint": "pink"
 		},
 		"ordre": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		}
 	}
 }

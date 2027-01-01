@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "scholars-of-the-south-tigris",
 	"version": 1,
-	"nom": "Érudits du Tigre du Sud",
-	"motsCles": [
+	"name": "Érudits du Tigre du Sud",
+	"keywords": [
 		"scholars of the south tigris",
 		"scholars",
 		"érudits",
@@ -19,222 +19,222 @@
 		"shem phillips",
 		"macdonald"
 	],
-	"symbole": "parchemin",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "scroll",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Traducteurs encore employés",
-			"valeur": "employes",
-			"sens": "plus-haut"
+			"label": "Traducteurs encore employés",
+			"value": "employes",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Ouvriers restants",
-			"valeur": "ouvriers",
-			"sens": "plus-haut"
+			"label": "Ouvriers restants",
+			"value": "ouvriers",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "des-couleur",
-			"libelle": "Dés de couleur",
-			"unite": "un dé",
-			"aide": "Tous vos dés de couleur : réserve, plateau et sac",
+			"label": "Dés de couleur",
+			"unit": "un dé",
+			"help": "Tous vos dés de couleur : réserve, plateau et sac",
 			"section": "Dés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 75
 		},
 		{
 			"id": "des-blancs",
-			"libelle": "Dés blancs",
-			"unite": "un dé",
-			"aide": "Tous vos dés blancs : réserve, plateau et sac. Le dé imprimé sur la carte Objectif ne compte pas. À partir de 6, votre parchemin de départ coûte 3 points",
+			"label": "Dés blancs",
+			"unit": "un dé",
+			"help": "Tous vos dés blancs : réserve, plateau et sac. Le dé imprimé sur la carte Objectif ne compte pas. À partir de 6, votre parchemin de départ coûte 3 points",
 			"section": "Dés",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "traducteurs",
-			"libelle": "Traducteurs retraités",
-			"aide": "Total des points imprimés sur les traducteurs glissés sous votre plateau",
-			"type": "nombre",
+			"label": "Traducteurs retraités",
+			"help": "Total des points imprimés sur les traducteurs glissés sous votre plateau",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "guilde-violette",
-			"libelle": "Guilde violette",
-			"aide": "1 point si vous contrôlez cette guilde, votre influence en haut du minaret",
+			"label": "Guilde violette",
+			"help": "1 point si vous contrôlez cette guilde, votre influence en haut du minaret",
 			"section": "Influence",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "guilde-orange",
-			"libelle": "Guilde orange",
-			"aide": "2 points si vous contrôlez cette guilde, votre influence en haut du minaret",
+			"label": "Guilde orange",
+			"help": "2 points si vous contrôlez cette guilde, votre influence en haut du minaret",
 			"section": "Influence",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		},
 		{
 			"id": "guilde-verte",
-			"libelle": "Guilde verte",
-			"aide": "3 points si vous contrôlez cette guilde, votre influence en haut du minaret",
+			"label": "Guilde verte",
+			"help": "3 points si vous contrôlez cette guilde, votre influence en haut du minaret",
 			"section": "Influence",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 3,
 			"exclusive": true
 		},
 		{
 			"id": "calife-haut",
-			"libelle": "Cartes Calife, case du haut",
-			"unite": "une influence",
-			"aide": "3 points par influence",
+			"label": "Cartes Calife, case du haut",
+			"unit": "une influence",
+			"help": "3 points par influence",
 			"section": "Influence",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "calife-milieu",
-			"libelle": "Cartes Calife, case du milieu",
-			"unite": "une influence",
-			"aide": "1 point par influence. La case du bas ne rapporte rien",
+			"label": "Cartes Calife, case du milieu",
+			"unit": "une influence",
+			"help": "1 point par influence. La case du bas ne rapporte rien",
 			"section": "Influence",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "piste-violette",
-			"libelle": "Piste violette",
-			"unite": "un niveau",
-			"aide": "Niveau atteint par votre marqueur, de 0 à 7",
+			"label": "Piste violette",
+			"unit": "un niveau",
+			"help": "Niveau atteint par votre marqueur, de 0 à 7",
 			"section": "Pistes de recherche",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "piste-rouge",
-			"libelle": "Piste rouge",
-			"unite": "un niveau",
-			"aide": "Niveau atteint par votre marqueur, de 0 à 7",
+			"label": "Piste rouge",
+			"unit": "un niveau",
+			"help": "Niveau atteint par votre marqueur, de 0 à 7",
 			"section": "Pistes de recherche",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "piste-orange",
-			"libelle": "Piste orange",
-			"unite": "un niveau",
-			"aide": "Niveau atteint par votre marqueur, de 0 à 7",
+			"label": "Piste orange",
+			"unit": "un niveau",
+			"help": "Niveau atteint par votre marqueur, de 0 à 7",
 			"section": "Pistes de recherche",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "piste-jaune",
-			"libelle": "Piste jaune",
-			"unite": "un niveau",
-			"aide": "Niveau atteint par votre marqueur, de 0 à 7",
+			"label": "Piste jaune",
+			"unit": "un niveau",
+			"help": "Niveau atteint par votre marqueur, de 0 à 7",
 			"section": "Pistes de recherche",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "piste-verte",
-			"libelle": "Piste verte",
-			"unite": "un niveau",
-			"aide": "Niveau atteint par votre marqueur, de 0 à 7",
+			"label": "Piste verte",
+			"unit": "un niveau",
+			"help": "Niveau atteint par votre marqueur, de 0 à 7",
 			"section": "Pistes de recherche",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "piste-bleue",
-			"libelle": "Piste bleue",
-			"unite": "un niveau",
-			"aide": "Niveau atteint par votre marqueur, de 0 à 7",
+			"label": "Piste bleue",
+			"unit": "un niveau",
+			"help": "Niveau atteint par votre marqueur, de 0 à 7",
 			"section": "Pistes de recherche",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "parchemins",
-			"libelle": "Parchemins traduits",
-			"aide": "Total des points des cartes au-dessus de votre plateau, sans le parchemin de départ. Deux cartes de même condition comptent chacune en entier",
-			"type": "nombre",
+			"label": "Parchemins traduits",
+			"help": "Total des points des cartes au-dessus de votre plateau, sans le parchemin de départ. Deux cartes de même condition comptent chacune en entier",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"unite": "un or",
-			"aide": "Avec l'or repris sur vos traducteurs employés. 1 point pour 2 or",
+			"label": "Or",
+			"unit": "un or",
+			"help": "Avec l'or repris sur vos traducteurs employés. 1 point pour 2 or",
 			"section": "Or et argent",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent",
-			"unite": "un argent",
-			"aide": "2 argent valent 1 or",
+			"label": "Argent",
+			"unit": "un argent",
+			"help": "2 argent valent 1 or",
 			"section": "Or et argent",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "employes",
-			"libelle": "Traducteurs encore employés",
-			"unite": "un traducteur",
-			"aide": "Vos traducteurs restés sur le plateau principal. Utile seulement pour départager",
+			"label": "Traducteurs encore employés",
+			"unit": "un traducteur",
+			"help": "Vos traducteurs restés sur le plateau principal. Utile seulement pour départager",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "ouvriers",
-			"libelle": "Ouvriers restants",
-			"unite": "un ouvrier",
-			"aide": "Ouvriers dans votre réserve. Second départage",
+			"label": "Ouvriers restants",
+			"unit": "un ouvrier",
+			"help": "Ouvriers dans votre réserve. Second départage",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 56
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "somme-des",
-			"libelle": "Somme des dés",
-			"valeur": {
+			"label": "Somme des dés",
+			"value": {
 				"difference": [
 					"des-couleur",
 					"des-blancs"
@@ -243,62 +243,62 @@
 		},
 		{
 			"id": "interne-adversaires",
-			"libelle": "Adversaires comptés",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": {
-						"si": {
+			"label": "Adversaires comptés",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": {
+						"if": {
 							"compare": [
 								"somme-des",
 								"=",
 								"somme-des"
 							]
 						},
-						"alors": 1,
-						"sinon": 0
+						"then": 1,
+						"else": 0
 					}
 				}
 			}
 		},
 		{
 			"id": "interne-min",
-			"libelle": "Somme adverse, min",
-			"valeur": {
-				"autres": {
+			"label": "Somme adverse, min",
+			"value": {
+				"others": {
 					"operation": "min",
-					"valeur": "somme-des"
+					"value": "somme-des"
 				}
 			}
 		},
 		{
 			"id": "interne-max",
-			"libelle": "Somme adverse, max",
-			"valeur": {
-				"autres": {
+			"label": "Somme adverse, max",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": "somme-des"
+					"value": "somme-des"
 				}
 			}
 		},
 		{
 			"id": "interne-total",
-			"libelle": "Somme adverse, total",
-			"valeur": {
-				"autres": {
-					"operation": "somme",
-					"valeur": "somme-des"
+			"label": "Somme adverse, total",
+			"value": {
+				"others": {
+					"operation": "sum",
+					"value": "somme-des"
 				}
 			}
 		},
 		{
 			"id": "interne-milieu",
-			"libelle": "Somme adverse du milieu",
-			"valeur": {
+			"label": "Somme adverse du milieu",
+			"value": {
 				"difference": [
 					"interne-total",
 					{
-						"somme": [
+						"sum": [
 							"interne-min",
 							"interne-max"
 						]
@@ -308,112 +308,112 @@
 		},
 		{
 			"id": "points-des",
-			"libelle": "Points de la somme des dés",
-			"valeur": {
-				"somme": [
+			"label": "Points de la somme des dés",
+			"value": {
+				"sum": [
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-adversaires",
 								">=",
 								1
 							]
 						},
-						"alors": {
-							"si": {
+						"then": {
+							"if": {
 								"compare": [
 									"somme-des",
 									">",
 									"interne-min"
 								]
 							},
-							"alors": 2,
-							"sinon": {
-								"si": {
+							"then": 2,
+							"else": {
+								"if": {
 									"compare": [
 										"somme-des",
 										"=",
 										"interne-min"
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						},
-						"sinon": 0
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-adversaires",
 								">=",
 								2
 							]
 						},
-						"alors": {
-							"si": {
+						"then": {
+							"if": {
 								"compare": [
 									"somme-des",
 									">",
 									"interne-max"
 								]
 							},
-							"alors": 2,
-							"sinon": {
-								"si": {
+							"then": 2,
+							"else": {
+								"if": {
 									"compare": [
 										"somme-des",
 										"=",
 										"interne-max"
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						},
-						"sinon": 0
+						"else": 0
 					},
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"interne-adversaires",
 								">=",
 								3
 							]
 						},
-						"alors": {
-							"si": {
+						"then": {
+							"if": {
 								"compare": [
 									"somme-des",
 									">",
 									"interne-milieu"
 								]
 							},
-							"alors": 2,
-							"sinon": {
-								"si": {
+							"then": 2,
+							"else": {
+								"if": {
 									"compare": [
 										"somme-des",
 										"=",
 										"interne-milieu"
 									]
 								},
-								"alors": 1,
-								"sinon": 0
+								"then": 1,
+								"else": 0
 							}
 						},
-						"sinon": 0
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-calife",
-			"libelle": "Points des cartes Calife",
-			"valeur": {
-				"somme": [
+			"label": "Points des cartes Calife",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"calife-haut",
 							3
 						]
@@ -424,12 +424,12 @@
 		},
 		{
 			"id": "points-recherche",
-			"libelle": "Points de recherche",
-			"valeur": {
-				"somme": [
+			"label": "Points de recherche",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "piste-violette",
+							"value": "piste-violette",
 							"points": [
 								0,
 								1,
@@ -444,7 +444,7 @@
 					},
 					{
 						"table": {
-							"valeur": "piste-rouge",
+							"value": "piste-rouge",
 							"points": [
 								0,
 								1,
@@ -459,7 +459,7 @@
 					},
 					{
 						"table": {
-							"valeur": "piste-orange",
+							"value": "piste-orange",
 							"points": [
 								0,
 								1,
@@ -474,7 +474,7 @@
 					},
 					{
 						"table": {
-							"valeur": "piste-jaune",
+							"value": "piste-jaune",
 							"points": [
 								0,
 								1,
@@ -489,7 +489,7 @@
 					},
 					{
 						"table": {
-							"valeur": "piste-verte",
+							"value": "piste-verte",
 							"points": [
 								0,
 								1,
@@ -504,7 +504,7 @@
 					},
 					{
 						"table": {
-							"valeur": "piste-bleue",
+							"value": "piste-bleue",
 							"points": [
 								0,
 								1,
@@ -522,11 +522,11 @@
 		},
 		{
 			"id": "points-or",
-			"libelle": "Points de l'or et de l'argent",
-			"valeur": {
+			"label": "Points de l'or et de l'argent",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"or",
 							{
 								"quotient": [
@@ -542,22 +542,22 @@
 		},
 		{
 			"id": "malus-blancs",
-			"libelle": "Malus des dés blancs",
-			"valeur": {
-				"si": {
+			"label": "Malus des dés blancs",
+			"value": {
+				"if": {
 					"compare": [
 						"des-blancs",
 						">=",
 						6
 					]
 				},
-				"alors": -3,
-				"sinon": 0
+				"then": -3,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-des",
 			"malus-blancs",
 			"traducteurs",
@@ -571,12 +571,12 @@
 		]
 	},
 	"source": {
-		"titre": "Scholars of the South Tigris, Rulebook, Garphill Games, livret anglais de 28 pages",
+		"title": "Scholars of the South Tigris, Rulebook, Garphill Games, livret anglais de 28 pages",
 		"url": "https://www.garphill.com/cdn/shop/files/ScholarsRulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 20, parchemin de départ page 27. Points des guildes lus sur l'image de la page 18, ceux de la somme des dés sur l'image de la page 20. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Certains maximums sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 20, parchemin de départ page 27. Points des guildes lus sur l'image de la page 18, ceux de la somme des dés sur l'image de la page 20. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Certains maximums sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Somme des dés : la plus basse rapporte 0, puis 2, 4 et 6 en montant. À égalité, les places occupées sont partagées. Le calcul est juste quand tout le monde a saisi ses dés.",
 		"Le parchemin de départ, identique pour tous, est compté automatiquement : l'or, l'argent et le malus de 3 points à partir de 6 dés blancs.",
 		"Si l'égalité persiste après les ouvriers, la victoire est partagée.",

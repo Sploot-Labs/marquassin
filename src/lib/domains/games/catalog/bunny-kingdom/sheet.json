@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "bunny-kingdom",
 	"version": 1,
-	"nom": "Bunny Kingdom",
-	"motsCles": [
+	"name": "Bunny Kingdom",
+	"keywords": [
 		"lapins",
 		"carottes",
 		"draft",
@@ -11,60 +11,60 @@
 		"iello",
 		"garfield"
 	],
-	"symbole": "couronne",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 4,
-	"nomManche": "Manche",
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 4,
+	"roundName": "Manche",
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "fiefs",
-			"libelle": "Récolte des fiefs",
-			"aide": "Pour chaque fief, tours de ses cités multipliées par ses ressources différentes. Additionnez vos fiefs",
-			"type": "nombre",
+			"label": "Récolte des fiefs",
+			"help": "Pour chaque fief, tours de ses cités multipliées par ses ressources différentes. Additionnez vos fiefs",
+			"type": "number",
 			"min": 0,
 			"max": 540
 		},
 		{
 			"id": "tresors",
-			"libelle": "Parchemins Trésor",
-			"aide": "Carottes inscrites sur vos trésors",
+			"label": "Parchemins Trésor",
+			"help": "Carottes inscrites sur vos trésors",
 			"section": "Parchemins",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "missions",
-			"libelle": "Parchemins Mission",
-			"aide": "Carottes de toutes vos missions remplies",
+			"label": "Parchemins Mission",
+			"help": "Carottes de toutes vos missions remplies",
 			"section": "Parchemins",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		}
 	],
 	"score": "fiefs",
 	"final": {
-		"somme": [
+		"sum": [
 			"tresors",
 			"missions"
 		]
 	},
 	"source": {
-		"titre": "Règle de Bunny Kingdom, IELLO",
+		"title": "Règle de Bunny Kingdom, IELLO",
 		"url": "https://iello.fr/wp-content/uploads/2017/09/BK_Rules_FR_Light.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne chiffre pas de partie complète. Le détail de chaque parchemin figure sur les cartes et n'a pas été vérifié."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne chiffre pas de partie complète. Le détail de chaque parchemin figure sur les cartes et n'a pas été vérifié."
 	},
-	"remarques": [
+	"notes": [
 		"Un fief sans cité ou sans ressource ne rapporte rien.",
 		"Une ressource produite deux fois dans un même fief ne compte qu'une fois pour sa richesse. Les missions, elles, comptent toutes les ressources.",
 		"Égalité : la victoire est partagée."

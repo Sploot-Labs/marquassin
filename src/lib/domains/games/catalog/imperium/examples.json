@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte ordinaire à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte ordinaire à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"progres": 14,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 79,
 			"B": 72,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée, et total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée, et total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"progres": 10,
@@ -72,20 +72,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46,
 			"C": -14
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : effondrement, deux personnes ont le moins de troubles et leurs points les départagent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : effondrement, deux personnes ont le moins de troubles et leurs points les départagent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"progres": 12,
@@ -116,12 +116,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75,
 			"B": 27,
 			"C": 32
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	}

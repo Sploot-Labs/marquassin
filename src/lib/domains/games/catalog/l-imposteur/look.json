@@ -1,17 +1,17 @@
 {
-	"titre": "Qui n'avait pas le mot ?",
-	"champs": {
+	"title": "Qui n'avait pas le mot ?",
+	"fields": {
 		"cache": {
-			"icone": "masque",
-			"teinte": "noir"
+			"icon": "mask",
+			"tint": "black"
 		},
 		"devine": {
-			"icone": "bulle",
-			"teinte": "orange"
+			"icon": "bubble",
+			"tint": "orange"
 		},
 		"battu": {
-			"icone": "pouce",
-			"teinte": "rouge"
+			"icon": "thumb",
+			"tint": "red"
 		}
 	}
 }

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "monumental",
 	"version": 1,
-	"nom": "Monumental",
-	"motsCles": [
+	"name": "Monumental",
+	"keywords": [
 		"civilisation",
 		"deckbuilding",
 		"merveilles",
@@ -14,112 +14,112 @@
 		"funforge",
 		"dunstan"
 	],
-	"symbole": "pyramide",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "pyramid",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Or restant",
-			"valeur": {
-				"siVide": [
+			"label": "Or restant",
+			"value": {
+				"ifEmpty": [
 					"or",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Jetons Culture",
-			"valeur": {
-				"siVide": [
+			"label": "Jetons Culture",
+			"value": {
+				"ifEmpty": [
 					"culture",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "provinces",
-			"libelle": "Provinces contrôlées",
-			"unite": "une Province",
-			"aide": "1 point chacune",
-			"type": "compteur",
+			"label": "Provinces contrôlées",
+			"unit": "une Province",
+			"help": "1 point chacune",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "connaissances",
-			"libelle": "Connaissances possédées",
-			"unite": "une Connaissance",
-			"aide": "1 point chacune. Ne comptez ni la carte de départ de votre civilisation, ni les cartes archivées",
-			"type": "compteur",
+			"label": "Connaissances possédées",
+			"unit": "une Connaissance",
+			"help": "1 point chacune. Ne comptez ni la carte de départ de votre civilisation, ni les cartes archivées",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "merveilles",
-			"libelle": "Merveilles complétées",
-			"unite": "une Merveille",
-			"aide": "2 points chacune, sans les cartes archivées",
-			"type": "compteur",
+			"label": "Merveilles complétées",
+			"unit": "une Merveille",
+			"help": "2 points chacune, sans les cartes archivées",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "politiques",
-			"libelle": "Politiques Culturelles développées",
-			"unite": "une Politique Culturelle",
-			"aide": "2 points chacune",
-			"type": "compteur",
+			"label": "Politiques Culturelles développées",
+			"unit": "une Politique Culturelle",
+			"help": "2 points chacune",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "or",
-			"libelle": "Or restant",
-			"aide": "Départage les égalités. Rapporte des points à l'Automa seulement",
+			"label": "Or restant",
+			"help": "Départage les égalités. Rapporte des points à l'Automa seulement",
 			"section": "Départage et Automa",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "culture",
-			"libelle": "Jetons Culture restants",
-			"aide": "Départage si l'Or est aussi à égalité",
+			"label": "Jetons Culture restants",
+			"help": "Départage si l'Or est aussi à égalité",
 			"section": "Départage et Automa",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "automa",
-			"libelle": "C'est l'Automa",
-			"aide": "À cocher pour cet adversaire seulement : 1 point par tranche de 3 Or",
+			"label": "C'est l'Automa",
+			"help": "À cocher pour cet adversaire seulement : 1 point par tranche de 3 Or",
 			"section": "Départage et Automa",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-dom-provinces",
-			"libelle": "Domination, provinces",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Domination, provinces",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"provinces",
@@ -132,11 +132,11 @@
 								"provinces",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "provinces"
+												"value": "provinces"
 											}
 										},
 										0
@@ -146,16 +146,16 @@
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-dom-connaissances",
-			"libelle": "Domination, connaissances",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Domination, connaissances",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"connaissances",
@@ -168,11 +168,11 @@
 								"connaissances",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "connaissances"
+												"value": "connaissances"
 											}
 										},
 										0
@@ -182,16 +182,16 @@
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-dom-merveilles",
-			"libelle": "Domination, merveilles",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Domination, merveilles",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"merveilles",
@@ -204,11 +204,11 @@
 								"merveilles",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "merveilles"
+												"value": "merveilles"
 											}
 										},
 										0
@@ -218,16 +218,16 @@
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-dom-politiques",
-			"libelle": "Domination, politiques",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Domination, politiques",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								"politiques",
@@ -240,11 +240,11 @@
 								"politiques",
 								">=",
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "politiques"
+												"value": "politiques"
 											}
 										},
 										0
@@ -254,15 +254,15 @@
 						}
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		},
 		{
 			"id": "domination",
-			"libelle": "Bonus de domination",
-			"valeur": {
-				"somme": [
+			"label": "Bonus de domination",
+			"value": {
+				"sum": [
 					"interne-dom-provinces",
 					"interne-dom-connaissances",
 					"interne-dom-merveilles",
@@ -272,19 +272,19 @@
 		},
 		{
 			"id": "interne-or-automa",
-			"libelle": "Or de l'Automa",
-			"valeur": {
-				"si": {
+			"label": "Or de l'Automa",
+			"value": {
+				"if": {
 					"compare": [
 						"automa",
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"quotient": [
 						{
-							"siVide": [
+							"ifEmpty": [
 								"or",
 								0
 							]
@@ -292,22 +292,22 @@
 						3
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"provinces",
 			"connaissances",
 			{
-				"produit": [
+				"product": [
 					"merveilles",
 					2
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"politiques",
 					2
 				]
@@ -317,12 +317,12 @@
 		]
 	},
 	"source": {
-		"titre": "Monumental, livret de règles français, Funforge",
+		"title": "Monumental, livret de règles français, Funforge",
 		"url": "https://cdn.shopify.com/s/files/1/0618/9996/4569/files/monumental_rules.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 11, Automa pages 11 à 13. Le livret ne donne pas d'exemple chiffré ni de maximum. Il ne dit pas si le bonus de domination revient à tout le monde quand personne n'a rien dans une catégorie : la feuille n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 11, Automa pages 11 à 13. Le livret ne donne pas d'exemple chiffré ni de maximum. Il ne dit pas si le bonus de domination revient à tout le monde quand personne n'a rien dans une catégorie : la feuille n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus d'Or l'emporte, puis le plus de jetons Culture, sinon la victoire est partagée.",
 		"Domination : 3 points pour le plus grand nombre dans chacune des quatre catégories. En cas d'égalité, chaque personne concernée marque 3 points.",
 		"En solo, ajoutez l'Automa à la partie et cochez sa case. Il marque comme une personne, bonus de domination compris."

@@ -1,45 +1,45 @@
 {
-	"titre": "Quel océan grouille de vie ?",
-	"champs": {
+	"title": "Quel océan grouille de vie ?",
+	"fields": {
 		"semaine-1": {
-			"icone": "de1",
-			"teinte": "turquoise"
+			"icon": "die1",
+			"tint": "turquoise"
 		},
 		"semaine-2": {
-			"icone": "de2",
-			"teinte": "turquoise"
+			"icon": "die2",
+			"tint": "turquoise"
 		},
 		"semaine-3": {
-			"icone": "de3",
-			"teinte": "turquoise"
+			"icon": "die3",
+			"tint": "turquoise"
 		},
 		"fin": {
-			"icone": "drapeaufin",
-			"teinte": "jaune"
+			"icon": "finish-flag",
+			"tint": "yellow"
 		},
 		"poissons": {
-			"icone": "poisson",
-			"teinte": "bleu"
+			"icon": "fish",
+			"tint": "blue"
 		},
 		"oeufs": {
-			"icone": "rond",
-			"teinte": "orange"
+			"icon": "circle",
+			"tint": "orange"
 		},
 		"juveniles": {
-			"icone": "goutte",
-			"teinte": "vert"
+			"icon": "drop",
+			"tint": "green"
 		},
 		"bancs": {
-			"icone": "vague",
-			"teinte": "rose"
+			"icon": "wave",
+			"tint": "pink"
 		},
 		"consommes": {
-			"icone": "viande",
-			"teinte": "brun"
+			"icon": "meat",
+			"tint": "brown"
 		},
 		"main": {
-			"icone": "main",
-			"teinte": "gris"
+			"icon": "hand",
+			"tint": "gray"
 		}
 	}
 }

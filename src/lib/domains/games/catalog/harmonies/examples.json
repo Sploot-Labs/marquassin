@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, 116 points",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, 116 points",
+		"rounds": 1,
+		"entries": {
 			"Pauline": {
 				"0": {
 					"arbres": 4,
@@ -14,14 +14,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Pauline": 116
 		}
 	},
 	{
-		"nom": "exemples du livret : rivière de 6 et 4 îles",
-		"manches": 1,
-		"saisies": {
+		"name": "exemples du livret : rivière de 6 et 4 îles",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"arbres": 0,
@@ -43,15 +43,15 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 20
 		}
 	},
 	{
-		"nom": "Crescendo : sanctuaire à 12 points et murmures à 7 points du livret, égalité aux cubes",
-		"manches": 1,
-		"saisies": {
+		"name": "Crescendo : sanctuaire à 12 points et murmures à 7 points du livret, égalité aux cubes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"arbres": 4,
@@ -79,11 +79,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "champions-of-midgard",
 	"version": 1,
-	"nom": "Champions of Midgard",
-	"motsCles": [
+	"name": "Champions of Midgard",
+	"keywords": [
 		"champions de midgard",
 		"grey fox games",
 		"don't panic games",
@@ -14,133 +14,133 @@
 		"ouvriers",
 		"jarl"
 	],
-	"symbole": "epee",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "sword",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ennemis vaincus, Trolls compris",
-			"valeur": "interne-ennemis",
-			"sens": "plus-haut"
+			"label": "Ennemis vaincus, Trolls compris",
+			"value": "interne-ennemis",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Gloire sur la piste",
-			"aide": "Relevée après le huitième tour, avant le décompte final",
-			"type": "nombre",
+			"label": "Gloire sur la piste",
+			"help": "Relevée après le huitième tour, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "destinee",
-			"libelle": "Cartes Destinée",
-			"aide": "Total des cartes réussies : nombre de gauche si vous êtes seul à remplir la condition, celui de droite sinon",
-			"type": "nombre",
+			"label": "Cartes Destinée",
+			"help": "Total des cartes réussies : nombre de gauche si vous êtes seul à remplir la condition, celui de droite sinon",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "rouges",
-			"libelle": "Ennemis rouges",
-			"unite": "un ennemi rouge",
-			"aide": "Draugar et Monstres. Un ennemi de chaque couleur : 5 points",
+			"label": "Ennemis rouges",
+			"unit": "un ennemi rouge",
+			"help": "Draugar et Monstres. Un ennemi de chaque couleur : 5 points",
 			"section": "Ennemis vaincus",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "jaunes",
-			"libelle": "Ennemis jaunes",
-			"unite": "un ennemi jaune",
-			"aide": "Draugar et Monstres",
+			"label": "Ennemis jaunes",
+			"unit": "un ennemi jaune",
+			"help": "Draugar et Monstres",
 			"section": "Ennemis vaincus",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "bleus",
-			"libelle": "Ennemis bleus",
-			"unite": "un ennemi bleu",
-			"aide": "Draugar et Monstres",
+			"label": "Ennemis bleus",
+			"unit": "un ennemi bleu",
+			"help": "Draugar et Monstres",
 			"section": "Ennemis vaincus",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "trolls",
-			"libelle": "Trolls",
-			"unite": "un Troll",
-			"aide": "Sans point ici : ils ne servent qu'à départager une égalité",
+			"label": "Trolls",
+			"unit": "un Troll",
+			"help": "Sans point ici : ils ne servent qu'à départager une égalité",
 			"section": "Ennemis vaincus",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 16
 		},
 		{
 			"id": "runes",
-			"libelle": "Cartes Rune",
-			"aide": "Total des points inscrits sur vos cartes, utilisées ou non",
+			"label": "Cartes Rune",
+			"help": "Total des points inscrits sur vos cartes, utilisées ou non",
 			"section": "Biens et réputation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "drakkars",
-			"libelle": "Drakkars privés",
-			"aide": "Total des points inscrits sur vos bateaux",
+			"label": "Drakkars privés",
+			"help": "Total des points inscrits sur vos bateaux",
 			"section": "Biens et réputation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "faveurs",
-			"libelle": "Jetons Faveur",
-			"unite": "une Faveur",
-			"aide": "2 points par jeton inutilisé",
+			"label": "Jetons Faveur",
+			"unit": "une Faveur",
+			"help": "2 points par jeton inutilisé",
 			"section": "Biens et réputation",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 54
 		},
 		{
 			"id": "or",
-			"libelle": "Pièces d'Or",
-			"aide": "Nombre de pièces : 1 point pour 3",
+			"label": "Pièces d'Or",
+			"help": "Nombre de pièces : 1 point pour 3",
 			"section": "Biens et réputation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "deshonneur",
-			"libelle": "Jetons Déshonneur",
-			"unite": "un Déshonneur",
-			"aide": "1, 3, 6, 10 ou 15 points perdus pour 1 à 5 jetons, 21 à partir de 6",
+			"label": "Jetons Déshonneur",
+			"unit": "un Déshonneur",
+			"help": "1, 3, 6, 10 ou 15 points perdus pour 1 à 5 jetons, 21 à partir de 6",
 			"section": "Biens et réputation",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 28
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-series",
-			"libelle": "Points des séries d'ennemis",
-			"valeur": {
-				"produit": [
+			"label": "Points des séries d'ennemis",
+			"value": {
+				"product": [
 					5,
 					{
 						"min": [
@@ -154,9 +154,9 @@
 		},
 		{
 			"id": "interne-ennemis",
-			"libelle": "Ennemis vaincus",
-			"valeur": {
-				"somme": [
+			"label": "Ennemis vaincus",
+			"value": {
+				"sum": [
 					"rouges",
 					"jaunes",
 					"bleus",
@@ -166,9 +166,9 @@
 		},
 		{
 			"id": "points-faveurs",
-			"libelle": "Points des Faveurs",
-			"valeur": {
-				"produit": [
+			"label": "Points des Faveurs",
+			"value": {
+				"product": [
 					2,
 					"faveurs"
 				]
@@ -176,8 +176,8 @@
 		},
 		{
 			"id": "points-or",
-			"libelle": "Points des Pièces d'Or",
-			"valeur": {
+			"label": "Points des Pièces d'Or",
+			"value": {
 				"quotient": [
 					"or",
 					3
@@ -186,10 +186,10 @@
 		},
 		{
 			"id": "points-deshonneur",
-			"libelle": "Points perdus par Déshonneur",
-			"valeur": {
+			"label": "Points perdus par Déshonneur",
+			"value": {
 				"table": {
-					"valeur": {
+					"value": {
 						"min": [
 							"deshonneur",
 							6
@@ -209,7 +209,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"destinee",
 			"points-series",
@@ -221,12 +221,12 @@
 		]
 	},
 	"source": {
-		"titre": "Livret de règles Champions of Midgard, Don't Panic Games, jeu de base",
+		"title": "Livret de règles Champions of Midgard, Don't Panic Games, jeu de base",
 		"url": "https://www.dontpanicgames.com/static/MIDGARD_Rulebook_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 13. Le tableau du Déshonneur et les trois couleurs d'ennemis ont été lus sur les images du livret. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les extensions ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 13. Le tableau du Déshonneur et les trois couleurs d'ennemis ont été lus sur les images du livret. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les extensions ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"La Gloire gagnée pendant les combats est déjà sur la piste : ne recomptez pas la valeur des ennemis vaincus.",
 		"Une carte Destinée ne rapporte rien si vous ne possédez aucun des éléments demandés.",
 		"Si le nombre d'ennemis vaincus est égal lui aussi, la victoire est partagée."

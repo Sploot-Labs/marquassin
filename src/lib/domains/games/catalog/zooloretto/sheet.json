@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "zooloretto",
 	"version": 1,
-	"nom": "Zooloretto",
-	"motsCles": [
+	"name": "Zooloretto",
+	"keywords": [
 		"zoo",
 		"animaux",
 		"enclos",
@@ -13,176 +13,176 @@
 		"abacus",
 		"coloretto"
 	],
-	"symbole": "patte",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "paw",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Argent",
-			"valeur": "argent",
-			"sens": "plus-haut"
+			"label": "Argent",
+			"value": "argent",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "animaux-4",
-			"libelle": "Animaux, enclos à 4 places",
-			"unite": "un animal",
-			"aide": "Petits compris ; 0 si l'enclos est vide",
+			"label": "Animaux, enclos à 4 places",
+			"unit": "un animal",
+			"help": "Petits compris ; 0 si l'enclos est vide",
 			"section": "Enclos du zoo",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "boutique-4",
-			"libelle": "Boutique voisine, enclos à 4 places",
-			"aide": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
+			"label": "Boutique voisine, enclos à 4 places",
+			"help": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
 			"section": "Enclos du zoo",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "animaux-5",
-			"libelle": "Animaux, enclos à 5 places",
-			"unite": "un animal",
-			"aide": "Petits compris ; 0 si l'enclos est vide",
+			"label": "Animaux, enclos à 5 places",
+			"unit": "un animal",
+			"help": "Petits compris ; 0 si l'enclos est vide",
 			"section": "Enclos du zoo",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "boutique-5",
-			"libelle": "Boutique voisine, enclos à 5 places",
-			"aide": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
+			"label": "Boutique voisine, enclos à 5 places",
+			"help": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
 			"section": "Enclos du zoo",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "animaux-6",
-			"libelle": "Animaux, enclos à 6 places",
-			"unite": "un animal",
-			"aide": "Petits compris ; 0 si l'enclos est vide",
+			"label": "Animaux, enclos à 6 places",
+			"unit": "un animal",
+			"help": "Petits compris ; 0 si l'enclos est vide",
 			"section": "Enclos du zoo",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "boutique-6",
-			"libelle": "Boutique voisine, enclos à 6 places",
-			"aide": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
+			"label": "Boutique voisine, enclos à 6 places",
+			"help": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
 			"section": "Enclos du zoo",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "animaux-extension",
-			"libelle": "Animaux, extension",
-			"unite": "un animal",
-			"aide": "Petits compris ; laissez vide si vous ne l'avez pas achetée",
+			"label": "Animaux, extension",
+			"unit": "un animal",
+			"help": "Petits compris ; laissez vide si vous ne l'avez pas achetée",
 			"section": "Extensions du zoo",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "boutique-extension",
-			"libelle": "Boutique voisine, extension",
-			"aide": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
+			"label": "Boutique voisine, extension",
+			"help": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
 			"section": "Extensions du zoo",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "animaux-extension-2",
-			"libelle": "Animaux, deuxième extension",
-			"unite": "un animal",
-			"aide": "Partie à deux joueurs seulement ; laissez vide sinon",
+			"label": "Animaux, deuxième extension",
+			"unit": "un animal",
+			"help": "Partie à deux joueurs seulement ; laissez vide sinon",
 			"section": "Extensions du zoo",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "boutique-extension-2",
-			"libelle": "Boutique voisine, deuxième extension",
-			"aide": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
+			"label": "Boutique voisine, deuxième extension",
+			"help": "Cochez si au moins une boutique borde cet enclos. Elle compte 1 point par animal quand il manque au moins deux animaux",
 			"section": "Extensions du zoo",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "types-boutiques",
-			"libelle": "Types de boutiques placés",
-			"unite": "un type de boutique",
-			"aide": "Types différents installés dans le zoo, hors étable : 2 points chacun",
+			"label": "Types de boutiques placés",
+			"unit": "un type de boutique",
+			"help": "Types différents installés dans le zoo, hors étable : 2 points chacun",
 			"section": "Boutiques et étable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "especes-etable",
-			"libelle": "Espèces dans l'étable",
-			"unite": "une espèce à l'étable",
-			"aide": "Espèces différentes, quel que soit le nombre d'animaux : 2 points perdus chacune",
+			"label": "Espèces dans l'étable",
+			"unit": "une espèce à l'étable",
+			"help": "Espèces différentes, quel que soit le nombre d'animaux : 2 points perdus chacune",
 			"section": "Boutiques et étable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "boutiques-etable",
-			"libelle": "Types de boutiques dans l'étable",
-			"unite": "un type de boutique à l'étable",
-			"aide": "Types différents : 2 points perdus chacun",
+			"label": "Types de boutiques dans l'étable",
+			"unit": "un type de boutique à l'étable",
+			"help": "Types différents : 2 points perdus chacun",
 			"section": "Boutiques et étable",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "argent",
-			"libelle": "Pièces restantes",
-			"aide": "Ne rapporte aucun point, sert seulement en cas d'égalité",
+			"label": "Pièces restantes",
+			"help": "Ne rapporte aucun point, sert seulement en cas d'égalité",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-4",
-			"libelle": "Points, enclos à 4 places",
-			"valeur": {
-				"si": {
+			"label": "Points, enclos à 4 places",
+			"value": {
+				"if": {
 					"compare": [
 						"boutique-4",
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "animaux-4",
+						"value": "animaux-4",
 						"points": [
 							0,
 							1,
@@ -192,9 +192,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "animaux-4",
+						"value": "animaux-4",
 						"points": [
 							0,
 							0,
@@ -208,18 +208,18 @@
 		},
 		{
 			"id": "points-5",
-			"libelle": "Points, enclos à 5 places",
-			"valeur": {
-				"si": {
+			"label": "Points, enclos à 5 places",
+			"value": {
+				"if": {
 					"compare": [
 						"boutique-5",
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "animaux-5",
+						"value": "animaux-5",
 						"points": [
 							0,
 							1,
@@ -230,9 +230,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "animaux-5",
+						"value": "animaux-5",
 						"points": [
 							0,
 							0,
@@ -247,18 +247,18 @@
 		},
 		{
 			"id": "points-6",
-			"libelle": "Points, enclos à 6 places",
-			"valeur": {
-				"si": {
+			"label": "Points, enclos à 6 places",
+			"value": {
+				"if": {
 					"compare": [
 						"boutique-6",
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "animaux-6",
+						"value": "animaux-6",
 						"points": [
 							0,
 							1,
@@ -270,9 +270,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "animaux-6",
+						"value": "animaux-6",
 						"points": [
 							0,
 							0,
@@ -288,18 +288,18 @@
 		},
 		{
 			"id": "points-extension",
-			"libelle": "Points, extension",
-			"valeur": {
-				"si": {
+			"label": "Points, extension",
+			"value": {
+				"if": {
 					"compare": [
 						"boutique-extension",
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "animaux-extension",
+						"value": "animaux-extension",
 						"points": [
 							0,
 							1,
@@ -310,9 +310,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "animaux-extension",
+						"value": "animaux-extension",
 						"points": [
 							0,
 							0,
@@ -327,18 +327,18 @@
 		},
 		{
 			"id": "points-extension-2",
-			"libelle": "Points, deuxième extension",
-			"valeur": {
-				"si": {
+			"label": "Points, deuxième extension",
+			"value": {
+				"if": {
 					"compare": [
 						"boutique-extension-2",
 						"=",
 						1
 					]
 				},
-				"alors": {
+				"then": {
 					"table": {
-						"valeur": "animaux-extension-2",
+						"value": "animaux-extension-2",
 						"points": [
 							0,
 							1,
@@ -349,9 +349,9 @@
 						]
 					}
 				},
-				"sinon": {
+				"else": {
 					"table": {
-						"valeur": "animaux-extension-2",
+						"value": "animaux-extension-2",
 						"points": [
 							0,
 							0,
@@ -366,9 +366,9 @@
 		},
 		{
 			"id": "points-boutiques",
-			"libelle": "Points des boutiques",
-			"valeur": {
-				"produit": [
+			"label": "Points des boutiques",
+			"value": {
+				"product": [
 					2,
 					"types-boutiques"
 				]
@@ -376,12 +376,12 @@
 		},
 		{
 			"id": "points-etable",
-			"libelle": "Points perdus à l'étable",
-			"valeur": {
-				"produit": [
+			"label": "Points perdus à l'étable",
+			"value": {
+				"product": [
 					-2,
 					{
-						"somme": [
+						"sum": [
 							"especes-etable",
 							"boutiques-etable"
 						]
@@ -391,7 +391,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-4",
 			"points-5",
 			"points-6",
@@ -402,12 +402,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle de Zooloretto en français, Abacusspiele, 2007",
+		"title": "Règle de Zooloretto en français, Abacusspiele, 2007",
 		"url": "https://www.letempledujeu.fr/IMG/pdf/zooloretto.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie du livret hébergée par un site tiers. Les valeurs des enclos sont lues sur l'illustration de l'exemple de score. Le livret de l'édition 2023 n'a pas été comparé. Les extensions du jeu ne sont pas comptées."
+		"checkedOn": "2026-12-27",
+		"note": "Copie du livret hébergée par un site tiers. Les valeurs des enclos sont lues sur l'illustration de l'exemple de score. Le livret de l'édition 2023 n'a pas été comparé. Les extensions du jeu ne sont pas comptées."
 	},
-	"remarques": [
+	"notes": [
 		"Enclos plein : la plus haute des deux valeurs imprimées. Une seule place libre : la plus basse.",
 		"Deux places libres ou plus : 1 point par animal si une boutique borde l'enclos, sinon rien.",
 		"Égalité : le plus d'argent l'emporte, puis la victoire est partagée."

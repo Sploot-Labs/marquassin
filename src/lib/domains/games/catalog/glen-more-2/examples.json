@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret : cartes Lieu Emblématique, un seul décompte (A Matthias, B André, C Stéphane)",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple du livret : cartes Lieu Emblématique, un seul décompte (A Matthias, B André, C Stéphane)",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"lieux": 5
@@ -19,19 +19,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 2,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple du livret : taille des Territoires seule (A André, B Matthias, C Stéphane)",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple du livret : taille des Territoires seule (A André, B Matthias, C Stéphane)",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"F": {
 					"tuiles": 15
@@ -48,19 +48,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -6,
 			"B": 0,
 			"C": -9
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : partie complète à deux, écarts de plus de 5 et Armadale Castle",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : partie complète à deux, écarts de plus de 5 et Armadale Castle",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"ecossais": 2,
@@ -125,18 +125,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité à trois, ressources puis victoire partagée",
-		"manches": 4,
-		"saisies": {
+		"name": "exemple inventé : égalité à trois, ressources puis victoire partagée",
+		"rounds": 4,
+		"entries": {
 			"A": {
 				"0": {
 					"ecossais": 1,
@@ -234,12 +234,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 24,
 			"C": 24
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"C"
 		]

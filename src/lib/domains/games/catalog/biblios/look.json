@@ -1,29 +1,29 @@
 {
-	"titre": "Qui aura la plus belle bibliothèque ?",
-	"champs": {
+	"title": "Qui aura la plus belle bibliothèque ?",
+	"fields": {
 		"pigments": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"livres": {
-			"icone": "livreouvert",
-			"teinte": "vert"
+			"icon": "open-book",
+			"tint": "green"
 		},
 		"moines": {
-			"icone": "pion",
-			"teinte": "brun"
+			"icon": "pawn",
+			"tint": "brown"
 		},
 		"manuscrits": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"grimoires": {
-			"icone": "crane",
-			"teinte": "rouge"
+			"icon": "skull",
+			"tint": "red"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

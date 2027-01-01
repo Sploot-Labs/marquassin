@@ -10,10 +10,10 @@ import type { Visibility } from './visibility.ts';
 
 interface Proposal {
 	id: string;
-	de: string;
-	vers: string | null;
-	cible: string | null;
-	joueurs: string;
+	sender: string;
+	recipient: string | null;
+	target: string | null;
+	players: string;
 }
 
 /** Reads a short required value, usually an id. */
@@ -26,28 +26,28 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 	/** A player one can share: one's own, and without an account. */
 	function requireShareable(account: string, player: string) {
 		people.requirePlayer(account, player);
-		if (people.personOf(player)?.compte) throw new Refusal(409, "Ce joueur a son propre compte : c'est à cette personne de se relier.");
+		if (people.personOf(player)?.account) throw new Refusal(409, "Ce joueur a son propre compte : c'est à cette personne de se relier.");
 	}
 	function save(from: string, to: string | null, target: string | null, players: string[], duration: number, codeHash: string | null = null) {
-		run('DELETE FROM propositions WHERE expire_le < ?', now());
-		run('INSERT INTO propositions VALUES (?, ?, ?, ?, ?, ?, 0, ?)', newId(), from, to, codeHash, target, JSON.stringify(players), now() + duration);
+		run('DELETE FROM proposals WHERE expires_at < ?', now());
+		run('INSERT INTO proposals VALUES (?, ?, ?, ?, ?, ?, 0, ?)', newId(), from, to, codeHash, target, JSON.stringify(players), now() + duration);
 	}
 	function find(account: string, body: unknown): Proposal {
 		const byCode = isObject(body) && typeof body.code === 'string';
 		const p = byCode
-			? one<Proposal>('SELECT * FROM propositions WHERE empreinte = ? AND expire_le > ?', hash(normalizeCode(readKey(body, 'code'))), now())
-			: one<Proposal>('SELECT * FROM propositions WHERE id = ? AND vers = ? AND ignoree = 0 AND expire_le > ?', readKey(body, 'id'), account, now());
-		if (!p || (p.cible && !people.findPlayer(p.de, p.cible))) throw new Refusal(404, 'Cette invitation a déjà servi ou a expiré. Demandez-en une nouvelle.');
-		if (p.de === account) throw new Refusal(400, "C'est votre propre invitation. Envoyez le lien à la personne à relier.");
+			? one<Proposal>('SELECT * FROM proposals WHERE hash = ? AND expires_at > ?', hash(normalizeCode(readKey(body, 'code'))), now())
+			: one<Proposal>('SELECT * FROM proposals WHERE id = ? AND recipient = ? AND ignored = 0 AND expires_at > ?', readKey(body, 'id'), account, now());
+		if (!p || (p.target && !people.findPlayer(p.sender, p.target))) throw new Refusal(404, 'Cette invitation a déjà servi ou a expiré. Demandez-en une nouvelle.');
+		if (p.sender === account) throw new Refusal(400, "C'est votre propre invitation. Envoyez le lien à la personne à relier.");
 		return p;
 	}
 	/** Those who already share the player this person is about to become. */
 	const otherKeepers = (p: Proposal, account: string) => {
-		const person = p.cible ? people.personOf(p.cible) : undefined;
+		const person = p.target ? people.personOf(p.target) : undefined;
 		return person
-			? all<{ id: string; nom: string }>(
-					'SELECT DISTINCT c.id, c.nom FROM fiches f JOIN comptes c ON c.id = f.compte WHERE f.personne = ? AND f.compte NOT IN (?, ?) ORDER BY c.nom',
-					person.id, p.de, account
+			? all<{ id: string; name: string }>(
+					'SELECT DISTINCT c.id, c.name FROM cards f JOIN accounts c ON c.id = f.account WHERE f.person = ? AND f.account NOT IN (?, ?) ORDER BY c.name',
+					person.id, p.sender, account
 				)
 			: [];
 	};
@@ -55,29 +55,29 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 	/** Invites the person behind one of my players, by a code to send or by their identifier. */
 	function invite(account: string, body: unknown) {
 		const d = isObject(body) ? body : {};
-		const target = readKey(d, 'joueur');
-		const players = readIds(d.joueurs).filter((x) => x !== target);
+		const target = readKey(d, 'player');
+		const players = readIds(d.players).filter((x) => x !== target);
 		return ctx.transaction(() => {
-			people.ensureSelf(account, d.moi);
+			people.ensureSelf(account, d.me);
 			const self = people.selfIn(account);
 			if (target === self || players.includes(self!)) throw new Refusal(400, 'Ce joueur, c\'est vous. Choisissez-en un autre.');
-			const owner = people.personOf(target)?.compte;
+			const owner = people.personOf(target)?.account;
 			if (owner && relatives.areLinked(account, owner)) throw new Refusal(409, 'Ce joueur est déjà relié à son compte.');
 			people.requirePlayer(account, target);
 			for (const player of players) requireShareable(account, player);
-			if (d.identifiant === undefined) {
+			if (d.identifier === undefined) {
 				ctx.brake(`invitations:${account}`, 50, DAY);
 				const code = newCode(12);
 				save(account, null, target, players, 7 * DAY, hash(code));
 				return { code: groupByFour(code) };
 			}
 			ctx.brake(`demandes:${account}`, 20, DAY, "Vous avez envoyé beaucoup de demandes aujourd'hui. Envoyez plutôt un lien.");
-			const to = relatives.findByIdentifier(readText(d, 'identifiant', 60, 'Un identifiant ressemble à Léa#2075.'));
+			const to = relatives.findByIdentifier(readText(d, 'identifier', 60, 'Un identifiant ressemble à Léa#2075.'));
 			if (to === account) throw new Refusal(400, "C'est votre propre identifiant. Écrivez celui de la personne à relier.");
 			if (to && relatives.areLinked(account, to)) throw new Refusal(409, 'Vous êtes déjà reliés.');
-			const ignored = to && one('SELECT 1 FROM propositions WHERE de = ? AND vers = ? AND ignoree = 1 AND expire_le > ?', account, to, now());
+			const ignored = to && one('SELECT 1 FROM proposals WHERE sender = ? AND recipient = ? AND ignored = 1 AND expires_at > ?', account, to, now());
 			if (to && !ignored) {
-				run('DELETE FROM propositions WHERE de = ? AND vers = ?', account, to);
+				run('DELETE FROM proposals WHERE sender = ? AND recipient = ?', account, to);
 				save(account, to, target, players, 30 * DAY);
 			}
 			/* Same answer whether the identifier exists, does not exist or ignores us. */
@@ -86,14 +86,14 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 	}
 	/** Offers a player without an account to someone already linked. */
 	function share(account: string, body: unknown) {
-		const withAccount = readKey(body, 'avec');
-		const player = readKey(body, 'joueur');
+		const withAccount = readKey(body, 'with');
+		const player = readKey(body, 'player');
 		if (!relatives.areLinked(account, withAccount)) throw new Refusal(404, "Vous n'êtes pas relié à cette personne.");
 		return ctx.transaction(() => {
 			requireShareable(account, player);
 			const p = people.personOf(player);
-			if (p && one('SELECT 1 FROM fiches WHERE personne = ? AND compte = ?', p.id, withAccount)) throw new Refusal(409, 'Ce joueur est déjà partagé avec cette personne.');
-			run('DELETE FROM propositions WHERE de = ? AND vers = ? AND cible IS NULL AND joueurs = ?', account, withAccount, JSON.stringify([player]));
+			if (p && one('SELECT 1 FROM cards WHERE person = ? AND account = ?', p.id, withAccount)) throw new Refusal(409, 'Ce joueur est déjà partagé avec cette personne.');
+			run('DELETE FROM proposals WHERE sender = ? AND recipient = ? AND target IS NULL AND players = ?', account, withAccount, JSON.stringify([player]));
 			save(account, withAccount, null, [player], 30 * DAY);
 			return { ok: true };
 		});
@@ -101,26 +101,26 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 	function read(account: string, body: unknown) {
 		const p = find(account, body);
 		const show = (id: string) => {
-			const { nom, couleur, symbole } = people.requirePlayer(p.de, id);
-			return { id, nom, couleur, symbole };
+			const { name, color, symbol } = people.requirePlayer(p.sender, id);
+			return { id, name, color, symbol };
 		};
-		const living = (JSON.parse(p.joueurs) as string[]).filter((id) => people.findPlayer(p.de, id));
+		const living = (JSON.parse(p.players) as string[]).filter((id) => people.findPlayer(p.sender, id));
 		return {
-			de: relatives.nameOf(p.de),
+			from: relatives.nameOf(p.sender),
 			/* The name this person has in the other's list. */
-			cible: p.cible ? show(p.cible).nom : null,
+			target: p.target ? show(p.target).name : null,
 			/* Their avatars in the other's list, to recognise each other at a glance. */
-			visages: [people.selfIn(p.de), p.cible].map((x) => (x && people.findPlayer(p.de, x) ? show(x) : null)),
-			joueurs: living.map(show),
-			aussi: otherKeepers(p, account).map((x) => x.nom),
-			moi: people.selfIn(account)
+			faces: [people.selfIn(p.sender), p.target].map((x) => (x && people.findPlayer(p.sender, x) ? show(x) : null)),
+			players: living.map(show),
+			alsoLinked: otherKeepers(p, account).map((x) => x.name),
+			me: people.selfIn(account)
 		};
 	}
 	/** Call within a transaction. */
 	function accept(account: string, body: unknown) {
 		const p = find(account, body);
 		const d = body as Record<string, unknown>;
-		const choices = isObject(d.joueurs) ? d.joueurs : {};
+		const choices = isObject(d.players) ? d.players : {};
 		const touched: string[] = [];
 		const taken = new Set<string>();
 		/** One player cannot stand for two people. */
@@ -130,44 +130,44 @@ export function createProposals(ctx: Context, relatives: Relatives, people: Peop
 			taken.add(id);
 			return id;
 		};
-		if (p.cible) {
-			const target = people.designate(p.de, p.cible);
-			if (target.compte && target.compte !== account) throw new Refusal(409, ALREADY_LINKED);
+		if (p.target) {
+			const target = people.designate(p.sender, p.target);
+			if (target.account && target.account !== account) throw new Refusal(409, ALREADY_LINKED);
 			const keepers = otherKeepers(p, account);
-			const author = people.personOfAccount(p.de);
+			const author = people.personOfAccount(p.sender);
 			if (!author) throw new Refusal(409, 'Cette invitation ne marche plus. Demandez-en une nouvelle.');
 			const present = people.selfIn(account);
 			if (present) taken.add(present);
-			const from = choose(d.de);
-			const self = present ? people.personOfAccount(account)! : people.ensureSelf(account, choose(d.moi));
-			const merged = people.merge(people.personOf(present ?? String(d.moi)) ?? self, people.personOf(p.cible)!);
-			people.attach(account, from, people.personOfAccount(p.de)!);
-			relatives.link(account, p.de);
+			const from = choose(d.from);
+			const self = present ? people.personOfAccount(account)! : people.ensureSelf(account, choose(d.me));
+			const merged = people.merge(people.personOf(present ?? String(d.me)) ?? self, people.personOf(p.target)!);
+			people.attach(account, from, people.personOfAccount(p.sender)!);
+			relatives.link(account, p.sender);
 			for (const keeper of keepers) relatives.link(account, keeper.id);
-			touched.push(merged.id, people.personOfAccount(p.de)!.id);
-		} else if (!relatives.areLinked(account, p.de)) throw new Refusal(409, "Vous n'êtes plus relié à cette personne.");
-		for (const id of JSON.parse(p.joueurs) as string[]) {
+			touched.push(merged.id, people.personOfAccount(p.sender)!.id);
+		} else if (!relatives.areLinked(account, p.sender)) throw new Refusal(409, "Vous n'êtes plus relié à cette personne.");
+		for (const id of JSON.parse(p.players) as string[]) {
 			if (typeof choices[id] !== 'string') continue;
-			requireShareable(p.de, id);
-			const person = people.designate(p.de, id);
+			requireShareable(p.sender, id);
+			const person = people.designate(p.sender, id);
 			const mine = choose(choices[id]);
-			if (people.personOf(mine)?.compte) throw new Refusal(409, ALREADY_LINKED);
+			if (people.personOf(mine)?.account) throw new Refusal(409, ALREADY_LINKED);
 			people.attach(account, mine, person);
 			touched.push(person.id);
 		}
-		run('DELETE FROM propositions WHERE id = ?', p.id);
+		run('DELETE FROM proposals WHERE id = ?', p.id);
 		people.removeUnused();
 		visibility.redistribute(touched);
 	}
 	/** Kept for a while, so that asking again stays without effect. */
 	const ignore = (account: string, body: unknown) =>
-		run('UPDATE propositions SET ignoree = 1, expire_le = ? WHERE id = ? AND vers = ?', now() + 30 * DAY, readKey(body, 'id'), account);
+		run('UPDATE proposals SET ignored = 1, expires_at = ? WHERE id = ? AND recipient = ?', now() + 30 * DAY, readKey(body, 'id'), account);
 	const pendingFor = (account: string) =>
-		all<{ id: string; de: string; cible: string | null }>(
-			`SELECT p.id, c.nom AS de, p.cible FROM propositions p JOIN comptes c ON c.id = p.de
-				 WHERE p.vers = ? AND p.ignoree = 0 AND p.expire_le > ? ORDER BY p.expire_le`,
+		all<{ id: string; sender: string; target: string | null }>(
+			`SELECT p.id, c.name AS sender, p.target FROM proposals p JOIN accounts c ON c.id = p.sender
+				 WHERE p.recipient = ? AND p.ignored = 0 AND p.expires_at > ? ORDER BY p.expires_at`,
 			account, now()
-		).map(({ id, de, cible }) => ({ id, de, relier: cible !== null }));
+		).map(({ id, sender, target }) => ({ id, from: sender, link: target !== null }));
 
 	return { invite, share, read, accept, ignore, pendingFor };
 }

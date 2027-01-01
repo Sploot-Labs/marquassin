@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : sortie, hors de combat en surface et aventure perdue",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : sortie, hors de combat en surface et aventure perdue",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"destin": 1,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 66,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, l'Artefact le plus précieux l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, l'Artefact le plus précieux l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"destin": 1,
@@ -69,18 +69,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 55,
 			"B": 55
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"destin": 2,
@@ -102,11 +102,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

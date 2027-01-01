@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "wonderland-s-war",
 	"version": 1,
-	"nom": "Wonderland's War",
-	"motsCles": [
+	"name": "Wonderland's War",
+	"keywords": [
 		"alice",
 		"pays des merveilles",
 		"guerre",
@@ -19,112 +19,112 @@
 		"eisner",
 		"moss"
 	],
-	"symbole": "coeur",
-	"ambiance": "fete",
-	"joueurs": {
+	"symbol": "heart",
+	"theme": "party",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Éclats (le moins)",
-			"valeur": "eclats",
-			"sens": "plus-bas"
+			"label": "Éclats (le moins)",
+			"value": "eclats",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Unités sur le plateau",
-			"valeur": {
-				"siVide": [
+			"label": "Unités sur le plateau",
+			"value": {
+				"ifEmpty": [
 					"unites",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre total à la fin de la troisième phase de guerre, avant le décompte final",
+			"label": "Points sur la piste",
+			"help": "Votre total à la fin de la troisième phase de guerre, avant le décompte final",
 			"section": "Piste",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "chateaux",
-			"libelle": "Châteaux",
-			"unite": "un château",
-			"aide": "Vos châteaux sur le plateau. À deux, seulement ceux qui sont debout",
+			"label": "Châteaux",
+			"unit": "un château",
+			"help": "Vos châteaux sur le plateau. À deux, seulement ceux qui sont debout",
 			"section": "Châteaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "valeur-chateau",
-			"libelle": "Valeur d'un château",
-			"aide": "3 points au départ, davantage selon la ligne du bas de votre forge. 6 au plus, ou 7 à deux. Case vide : 3 points",
+			"label": "Valeur d'un château",
+			"help": "3 points au départ, davantage selon la ligne du bas de votre forge. 6 au plus, ou 7 à deux. Case vide : 3 points",
 			"section": "Châteaux",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 3,
 			"max": 7
 		},
 		{
 			"id": "quetes-moitie",
-			"libelle": "Quêtes à moitié réussies",
-			"unite": "une quête à moitié réussie",
-			"aide": "3 points par carte dont une seule des deux parties est remplie, celle du haut ou celle du bas",
+			"label": "Quêtes à moitié réussies",
+			"unit": "une quête à moitié réussie",
+			"help": "3 points par carte dont une seule des deux parties est remplie, celle du haut ou celle du bas",
 			"section": "Quêtes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "quetes-entieres",
-			"libelle": "Quêtes entièrement réussies",
-			"unite": "une quête entière",
-			"aide": "9 points par carte dont les deux parties sont remplies. Ne la comptez pas aussi au-dessus",
+			"label": "Quêtes entièrement réussies",
+			"unit": "une quête entière",
+			"help": "9 points par carte dont les deux parties sont remplies. Ne la comptez pas aussi au-dessus",
 			"section": "Quêtes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "eclats",
-			"libelle": "Éclats de folie",
-			"unite": "un éclat",
-			"aide": "1 point de moins par éclat. Les jetons Folie de votre sac ne comptent pas",
+			"label": "Éclats de folie",
+			"unit": "un éclat",
+			"help": "1 point de moins par éclat. Les jetons Folie de votre sac ne comptent pas",
 			"section": "Folie",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "unites",
-			"libelle": "Unités sur le plateau",
-			"aide": "Seulement si l'égalité persiste après les éclats : le plus grand nombre l'emporte",
+			"label": "Unités sur le plateau",
+			"help": "Seulement si l'égalité persiste après les éclats : le plus grand nombre l'emporte",
 			"section": "Égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-chateaux",
-			"libelle": "Points des châteaux",
-			"valeur": {
-				"produit": [
+			"label": "Points des châteaux",
+			"value": {
+				"product": [
 					"chateaux",
 					{
-						"siVide": [
+						"ifEmpty": [
 							"valeur-chateau",
 							3
 						]
@@ -134,33 +134,33 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"interne-chateaux",
 			{
-				"produit": [
+				"product": [
 					"quetes-moitie",
 					3
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"quetes-entieres",
 					9
 				]
 			},
 			{
-				"oppose": "eclats"
+				"negate": "eclats"
 			}
 		]
 	},
 	"source": {
-		"titre": "Wonderland's War, livret de règles en anglais, Druid City Games et Skybound",
+		"title": "Wonderland's War, livret de règles en anglais, Druid City Games et Skybound",
 		"url": "https://www.dropbox.com/s/woryibmm20b2gk5/WW%20Rulebook%20-%20Final%2012in.pdf?dl=0",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 15, quêtes pages 14 et 20, partie à deux page 21. Livret français de Lucky Duck Games non trouvé : les termes français sont à comparer à la boîte. Extensions non prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 15, quêtes pages 14 et 20, partie à deux page 21. Livret français de Lucky Duck Games non trouvé : les termes français sont à comparer à la boîte. Extensions non prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le moins d'éclats l'emporte, puis le plus d'unités sur le plateau. Le livret ne dit rien au-delà.",
 		"Les victoires de région et les étoiles de la forge sont déjà sur la piste : ne les comptez pas une seconde fois."
 	]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : partie à trois, avec la faction japonaise",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : partie à trois, avec la faction japonaise",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 31,
@@ -26,19 +26,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 53,
 			"C": 51
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux ouvriers et ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux ouvriers et ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -58,18 +58,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux cartes en main",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux cartes en main",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -89,18 +89,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 46
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -127,12 +127,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32,
 			"C": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

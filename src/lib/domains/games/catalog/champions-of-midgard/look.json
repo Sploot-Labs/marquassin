@@ -1,49 +1,49 @@
 {
-	"titre": "Qui sera le prochain Jarl ?",
-	"champs": {
+	"title": "Qui sera le prochain Jarl ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"destinee": {
-			"icone": "spirale",
-			"teinte": "turquoise"
+			"icon": "spiral",
+			"tint": "turquoise"
 		},
 		"rouges": {
-			"icone": "crane",
-			"teinte": "rouge"
+			"icon": "skull",
+			"tint": "red"
 		},
 		"jaunes": {
-			"icone": "crane",
-			"teinte": "jaune"
+			"icon": "skull",
+			"tint": "yellow"
 		},
 		"bleus": {
-			"icone": "crane",
-			"teinte": "bleu"
+			"icon": "skull",
+			"tint": "blue"
 		},
 		"trolls": {
-			"icone": "masque",
-			"teinte": "vert"
+			"icon": "mask",
+			"tint": "green"
 		},
 		"runes": {
-			"icone": "tablette",
-			"teinte": "gris"
+			"icon": "tablet",
+			"tint": "gray"
 		},
 		"drakkars": {
-			"icone": "ancre",
-			"teinte": "brun"
+			"icon": "anchor",
+			"tint": "brown"
 		},
 		"faveurs": {
-			"icone": "eclair",
-			"teinte": "orange"
+			"icon": "bolt",
+			"tint": "orange"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"deshonneur": {
-			"icone": "pouce",
-			"teinte": "noir"
+			"icon": "thumb",
+			"tint": "black"
 		}
 	}
 }

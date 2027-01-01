@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"unites": 9,
@@ -40,19 +40,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 53,
 			"B": 47,
 			"C": 44
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, le plus de pions Science l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, le plus de pions Science l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"unites": 6,
@@ -80,18 +80,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": 35
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"unites": 2,
@@ -119,11 +119,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

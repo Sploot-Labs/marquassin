@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "the-white-castle",
 	"version": 1,
-	"nom": "Le Château Blanc",
-	"motsCles": [
+	"name": "Le Château Blanc",
+	"keywords": [
 		"the white castle",
 		"white castle",
 		"devir",
@@ -14,186 +14,186 @@
 		"daimyo",
 		"llama dice"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place dans l'ordre du tour",
-			"valeur": {
-				"siVide": [
+			"label": "Place dans l'ordre du tour",
+			"value": {
+				"ifEmpty": [
 					"ordre",
 					5
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points gagnés en cours de partie",
-			"aide": "Position de votre marqueur sur la piste Points de clan, avant le décompte final",
+			"label": "Points gagnés en cours de partie",
+			"help": "Position de votre marqueur sur la piste Points de clan, avant le décompte final",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces et sceaux Daimyo",
-			"aide": "Additionnez la valeur des pièces et le nombre de sceaux : 1 point par tranche de 5",
+			"label": "Pièces et sceaux Daimyo",
+			"help": "Additionnez la valeur des pièces et le nombre de sceaux : 1 point par tranche de 5",
 			"section": "Fin de partie : réserves",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "nourriture",
-			"libelle": "Nourriture",
-			"unite": "une nourriture",
-			"aide": "1 point de 3 à 6 unités, 2 points à 7",
+			"label": "Nourriture",
+			"unit": "une nourriture",
+			"help": "1 point de 3 à 6 unités, 2 points à 7",
 			"section": "Fin de partie : réserves",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "fer",
-			"libelle": "Fer",
-			"unite": "un fer",
-			"aide": "1 point de 3 à 6 unités, 2 points à 7",
+			"label": "Fer",
+			"unit": "un fer",
+			"help": "1 point de 3 à 6 unités, 2 points à 7",
 			"section": "Fin de partie : réserves",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "nacre",
-			"libelle": "Nacre",
-			"unite": "une nacre",
-			"aide": "1 point de 3 à 6 unités, 2 points à 7",
+			"label": "Nacre",
+			"unit": "une nacre",
+			"help": "1 point de 3 à 6 unités, 2 points à 7",
 			"section": "Fin de partie : réserves",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "temps",
-			"libelle": "Passage du temps",
-			"aide": "Points indiqués sous votre marqueur Influence",
+			"label": "Passage du temps",
+			"help": "Points indiqués sous votre marqueur Influence",
 			"section": "Fin de partie : clan",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0
+					"value": 0
 				},
 				{
-					"valeur": 3
+					"value": 3
 				},
 				{
-					"valeur": 6
+					"value": 6
 				},
 				{
-					"valeur": 10
+					"value": 10
 				},
 				{
-					"valeur": 11
+					"value": 11
 				},
 				{
-					"valeur": 12
+					"value": 12
 				},
 				{
-					"valeur": 13
+					"value": 13
 				},
 				{
-					"valeur": 14
+					"value": 14
 				},
 				{
-					"valeur": 15
+					"value": 15
 				}
 			]
 		},
 		{
 			"id": "portes",
-			"libelle": "Courtisans aux portes",
-			"unite": "un courtisan",
-			"aide": "1 point chacun, sans effet sur les guerriers",
+			"label": "Courtisans aux portes",
+			"unit": "un courtisan",
+			"help": "1 point chacun, sans effet sur les guerriers",
 			"section": "Fin de partie : clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "intendants",
-			"libelle": "Courtisans au premier étage",
-			"unite": "un courtisan",
-			"aide": "3 points chacun",
+			"label": "Courtisans au premier étage",
+			"unit": "un courtisan",
+			"help": "3 points chacun",
 			"section": "Fin de partie : clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "diplomates",
-			"libelle": "Courtisans au deuxième étage",
-			"unite": "un courtisan",
-			"aide": "6 points chacun",
+			"label": "Courtisans au deuxième étage",
+			"unit": "un courtisan",
+			"help": "6 points chacun",
 			"section": "Fin de partie : clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "daimyo",
-			"libelle": "Courtisans au troisième étage",
-			"unite": "un courtisan",
-			"aide": "10 points chacun",
+			"label": "Courtisans au troisième étage",
+			"unit": "un courtisan",
+			"help": "10 points chacun",
 			"section": "Fin de partie : clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "guerriers",
-			"libelle": "Valeur des guerriers",
-			"aide": "Chaque guerrier vaut 1 ou 2 selon son terrain. L'application multiplie par vos courtisans des trois étages",
+			"label": "Valeur des guerriers",
+			"help": "Chaque guerrier vaut 1 ou 2 selon son terrain. L'application multiplie par vos courtisans des trois étages",
 			"section": "Fin de partie : clan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "jardiniers",
-			"libelle": "Jardiniers",
-			"aide": "Total des points inscrits sur les cartes Jardin où ils se trouvent",
+			"label": "Jardiniers",
+			"help": "Total des points inscrits sur les cartes Jardin où ils se trouvent",
 			"section": "Fin de partie : clan",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "1 pour la première personne, après la mise à jour de la troisième manche",
+			"label": "Place dans l'ordre du tour",
+			"help": "1 pour la première personne, après la mise à jour de la troisième manche",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 1,
 			"max": 4
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-pieces",
-			"libelle": "Points des pièces et sceaux",
-			"valeur": {
+			"label": "Points des pièces et sceaux",
+			"value": {
 				"quotient": [
 					"pieces",
 					5
@@ -202,12 +202,12 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
-				"somme": [
+			"label": "Points des ressources",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "nourriture",
+							"value": "nourriture",
 							"points": [
 								0,
 								0,
@@ -222,7 +222,7 @@
 					},
 					{
 						"table": {
-							"valeur": "fer",
+							"value": "fer",
 							"points": [
 								0,
 								0,
@@ -237,7 +237,7 @@
 					},
 					{
 						"table": {
-							"valeur": "nacre",
+							"value": "nacre",
 							"points": [
 								0,
 								0,
@@ -255,24 +255,24 @@
 		},
 		{
 			"id": "points-courtisans",
-			"libelle": "Points des courtisans",
-			"valeur": {
-				"somme": [
+			"label": "Points des courtisans",
+			"value": {
+				"sum": [
 					"portes",
 					{
-						"produit": [
+						"product": [
 							3,
 							"intendants"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							6,
 							"diplomates"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"daimyo"
 						]
@@ -282,9 +282,9 @@
 		},
 		{
 			"id": "interne-etages",
-			"libelle": "Courtisans à l'intérieur",
-			"valeur": {
-				"somme": [
+			"label": "Courtisans à l'intérieur",
+			"value": {
+				"sum": [
 					"intendants",
 					"diplomates",
 					"daimyo"
@@ -293,9 +293,9 @@
 		},
 		{
 			"id": "points-guerriers",
-			"libelle": "Points des guerriers",
-			"valeur": {
-				"produit": [
+			"label": "Points des guerriers",
+			"value": {
+				"product": [
 					"guerriers",
 					"interne-etages"
 				]
@@ -303,7 +303,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-pieces",
 			"points-ressources",
@@ -314,12 +314,12 @@
 		]
 	},
 	"source": {
-		"titre": "Le Château Blanc, livret de règles en français, iello et Devir",
+		"title": "Le Château Blanc, livret de règles en français, iello et Devir",
 		"url": "https://iello.fr/wp-content/uploads/2023/11/White-Castle_Rulebook_FR_V1.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Jeu de base seul, sans extension."
+		"checkedOn": "2026-12-27",
+		"note": "Jeu de base seul, sans extension."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne la mieux placée dans l'ordre du tour, mis à jour à la fin de la troisième manche, l'emporte.",
 		"En solo, l'adversaire se compte comme une autre personne, avec 0 aux pièces et aux ressources."
 	]

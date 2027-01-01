@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 23 : Jean, 34 points hors Palais, saisis ici en une fois (A). Adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 23 : Jean, 34 points hors Palais, saisis ici en une fois (A). Adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 34,
@@ -16,18 +16,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 29
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "livret pages 22, 27 et 28 : Hôtel de ville (A), Guilde (B), Résidence (C), Cathédrale (D), exemples séparés réunis ici",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 22, 27 et 28 : Hôtel de ville (A), Guilde (B), Résidence (C), Cathédrale (D), exemples séparés réunis ici",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 0,
@@ -54,20 +54,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 9,
 			"B": 8,
 			"C": 7,
 			"D": 10
 		},
-		"gagnants": [
+		"winners": [
 			"D"
 		]
 	},
 	{
-		"nom": "inventé : Arc de Triomphe et Palais, égalité tranchée par les cartes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Arc de Triomphe et Palais, égalité tranchée par les cartes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 20,
@@ -93,19 +93,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 38,
 			"B": 38,
 			"C": 22
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : l'extension compte dans le Palais, arrondi vers le bas",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : l'extension compte dans le Palais, arrondi vers le bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 17,
@@ -124,11 +124,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 35
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

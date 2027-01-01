@@ -1,57 +1,57 @@
 {
-	"titre": "Quel clan gagne la faveur du daimyo ?",
-	"champs": {
+	"title": "Quel clan gagne la faveur du daimyo ?",
+	"fields": {
 		"piste": {
-			"icone": "trophee",
-			"teinte": "turquoise"
+			"icon": "trophy",
+			"tint": "turquoise"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"nourriture": {
-			"icone": "ble",
-			"teinte": "orange"
+			"icon": "wheat",
+			"tint": "orange"
 		},
 		"fer": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		},
 		"nacre": {
-			"icone": "perle",
-			"teinte": "blanc"
+			"icon": "pearl",
+			"tint": "white"
 		},
 		"temps": {
-			"icone": "lune",
-			"teinte": "bleu"
+			"icon": "moon",
+			"tint": "blue"
 		},
 		"portes": {
-			"icone": "barriere",
-			"teinte": "brun"
+			"icon": "fence",
+			"tint": "brown"
 		},
 		"intendants": {
-			"icone": "pion",
-			"teinte": "vert"
+			"icon": "pawn",
+			"tint": "green"
 		},
 		"diplomates": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"daimyo": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"guerriers": {
-			"icone": "epee",
-			"teinte": "rouge"
+			"icon": "sword",
+			"tint": "red"
 		},
 		"jardiniers": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"ordre": {
-			"icone": "drapeau",
-			"teinte": "rose"
+			"icon": "flag",
+			"tint": "pink"
 		}
 	}
 }

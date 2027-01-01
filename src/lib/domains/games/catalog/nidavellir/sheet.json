@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "nidavellir",
 	"version": 1,
-	"nom": "Nidavellir",
-	"motsCles": [
+	"name": "Nidavellir",
+	"keywords": [
 		"nains",
 		"enchères",
 		"tavernes",
@@ -14,118 +14,118 @@
 		"dragon",
 		"fafnir"
 	],
-	"symbole": "epee",
-	"ambiance": "table",
-	"joueurs": {
+	"symbol": "sword",
+	"theme": "table",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "guerriers",
-			"libelle": "Points des guerriers",
-			"aide": "Somme des points de la colonne rouge, héros compris, sans la pièce de majorité",
+			"label": "Points des guerriers",
+			"help": "Somme des points de la colonne rouge, héros compris, sans la pièce de majorité",
 			"section": "Armée",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "majorite",
-			"libelle": "Pièce de majorité",
-			"aide": "Votre plus forte pièce si vous avez le plus de grades de guerriers, même à égalité. Sinon, 0",
+			"label": "Pièce de majorité",
+			"help": "Votre plus forte pièce si vous avez le plus de grades de guerriers, même à égalité. Sinon, 0",
 			"section": "Armée",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "chasseurs",
-			"libelle": "Grades de chasseurs",
-			"unite": "un grade",
-			"aide": "Nombre de grades de la colonne verte, mis au carré",
+			"label": "Grades de chasseurs",
+			"unit": "un grade",
+			"help": "Nombre de grades de la colonne verte, mis au carré",
 			"section": "Armée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 21
 		},
 		{
 			"id": "mineurs-points",
-			"libelle": "Points des mineurs",
-			"aide": "Somme des points de la colonne orange, avant multiplication",
+			"label": "Points des mineurs",
+			"help": "Somme des points de la colonne orange, avant multiplication",
 			"section": "Armée",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "mineurs-grades",
-			"libelle": "Grades de mineurs",
-			"unite": "un grade",
-			"aide": "Nombre de grades de la colonne orange : il multiplie les points",
+			"label": "Grades de mineurs",
+			"unit": "un grade",
+			"help": "Nombre de grades de la colonne orange : il multiplie les points",
 			"section": "Armée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "forgerons",
-			"libelle": "Grades de forgerons",
-			"unite": "un grade",
-			"aide": "Nombre de grades de la colonne violette : 3, 7, 12, 18, 25 points, etc.",
+			"label": "Grades de forgerons",
+			"unit": "un grade",
+			"help": "Nombre de grades de la colonne violette : 3, 7, 12, 18, 25 points, etc.",
 			"section": "Armée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "explorateurs",
-			"libelle": "Points des explorateurs",
-			"aide": "Somme des points de la colonne bleue, héros compris",
+			"label": "Points des explorateurs",
+			"help": "Somme des points de la colonne bleue, héros compris",
 			"section": "Armée",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "heros",
-			"libelle": "Héros neutres",
-			"aide": "Points des héros de la zone de commandement. Frères Dwerg : 13, 40, 81, 108 ou 135 points pour 1 à 5 frères",
+			"label": "Héros neutres",
+			"help": "Points des héros de la zone de commandement. Frères Dwerg : 13, 40, 81, 108 ou 135 points pour 1 à 5 frères",
 			"section": "Commandement et trésor",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces d'or",
-			"aide": "Valeur totale de vos cinq pièces",
+			"label": "Pièces d'or",
+			"help": "Valeur totale de vos cinq pièces",
 			"section": "Commandement et trésor",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 125
 		},
 		{
 			"id": "gemme",
-			"libelle": "Gemme spéciale de valeur 6",
-			"aide": "3 points pour qui la possède",
+			"label": "Gemme spéciale de valeur 6",
+			"help": "3 points pour qui la possède",
 			"section": "Commandement et trésor",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 3,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "valeur-chasseurs",
-			"libelle": "Bravoure des chasseurs",
-			"valeur": {
-				"produit": [
+			"label": "Bravoure des chasseurs",
+			"value": {
+				"product": [
 					"chasseurs",
 					"chasseurs"
 				]
@@ -133,9 +133,9 @@
 		},
 		{
 			"id": "valeur-mineurs",
-			"libelle": "Bravoure des mineurs",
-			"valeur": {
-				"produit": [
+			"label": "Bravoure des mineurs",
+			"value": {
+				"product": [
 					"mineurs-points",
 					"mineurs-grades"
 				]
@@ -143,10 +143,10 @@
 		},
 		{
 			"id": "valeur-forgerons",
-			"libelle": "Bravoure des forgerons",
-			"valeur": {
+			"label": "Bravoure des forgerons",
+			"value": {
 				"table": {
-					"valeur": "forgerons",
+					"value": "forgerons",
 					"points": [
 						0,
 						3,
@@ -180,7 +180,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"guerriers",
 			"majorite",
 			"valeur-chasseurs",
@@ -193,12 +193,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Nidavellir, version FR02, Grrre Games",
+		"title": "Règle Nidavellir, version FR02, Grrre Games",
 		"url": "https://www.grrre-games.com/wp-content/uploads/2021/10/GG003_RULES_240x240_FR02.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Jeu de base seul : les extensions Thingvellir et Idavoll ne sont pas prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Jeu de base seul : les extensions Thingvellir et Idavoll ne sont pas prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité au total : la victoire est partagée.",
 		"La majorité des guerriers se compte en grades, pas en points ni en cartes. En cas d'égalité, chaque personne à égalité ajoute sa plus forte pièce.",
 		"La pièce de majorité compte deux fois : chez les guerriers et dans le total des pièces.",

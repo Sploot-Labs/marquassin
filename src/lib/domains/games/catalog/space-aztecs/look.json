@@ -1,34 +1,34 @@
 {
-	"titre": "La récolte a été bonne ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "La récolte a été bonne ?",
+	"columns": 2,
+	"fields": {
 		"codex": {
-			"icone": "livreouvert",
-			"teinte": "brun"
+			"icon": "open-book",
+			"tint": "brown"
 		},
 		"epis": {
-			"icone": "ble",
-			"teinte": "jaune"
+			"icon": "wheat",
+			"tint": "yellow"
 		},
 		"villageois": {
-			"icone": "joueurs",
-			"teinte": "rose"
+			"icon": "players",
+			"tint": "pink"
 		},
 		"guerriers": {
-			"icone": "bouclier",
-			"teinte": "rouge"
+			"icon": "shield",
+			"tint": "red"
 		},
 		"haute": {
-			"icone": "masque",
-			"teinte": "jaune"
+			"icon": "mask",
+			"tint": "yellow"
 		},
 		"espions": {
-			"icone": "longuevue",
-			"teinte": "noir"
+			"icon": "spyglass",
+			"tint": "black"
 		},
 		"enlevees": {
-			"icone": "soucoupe",
-			"teinte": "vert"
+			"icon": "saucer",
+			"tint": "green"
 		}
 	},
 	"video": "TSzsdD7BF3c"

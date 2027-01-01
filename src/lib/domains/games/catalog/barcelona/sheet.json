@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "barcelona",
 	"version": 1,
-	"nom": "Barcelona",
-	"motsCles": [
+	"name": "Barcelona",
+	"keywords": [
 		"barcelone",
 		"pixie games",
 		"board & dice",
@@ -14,242 +14,242 @@
 		"modernisme",
 		"tram"
 	],
-	"symbole": "immeuble",
-	"ambiance": "mosaique",
-	"joueurs": {
+	"symbol": "building",
+	"theme": "mosaic",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Piste Cerdà",
-			"valeur": "cerda",
-			"sens": "plus-haut"
+			"label": "Piste Cerdà",
+			"value": "cerda",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Piste Sagrada Família",
-			"valeur": "sagrada",
-			"sens": "plus-haut"
+			"label": "Piste Sagrada Família",
+			"value": "sagrada",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Marqueurs de bâtiment",
-			"valeur": "batiments",
-			"sens": "plus-haut"
+			"label": "Marqueurs de bâtiment",
+			"value": "batiments",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après la troisième évaluation Cerdà et le dernier tour, tuiles +100 à +400 comprises",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après la troisième évaluation Cerdà et le dernier tour, tuiles +100 à +400 comprises",
+			"type": "number",
 			"min": 0,
 			"max": 600
 		},
 		{
 			"id": "paves",
-			"libelle": "Points des pavés",
-			"aide": "Le nombre visible le plus à droite dans votre entrepôt, 0 si aucun pavé n'est parti",
+			"label": "Points des pavés",
+			"help": "Le nombre visible le plus à droite dans votre entrepôt, 0 si aucun pavé n'est parti",
 			"section": "Plateau personnel",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "passagers",
-			"libelle": "Points des passagers",
-			"aide": "Le nombre découvert le plus à droite sur la ligne du tram, 0 si aucun passager n'est placé",
+			"label": "Points des passagers",
+			"help": "Le nombre découvert le plus à droite sur la ligne du tram, 0 si aucun passager n'est placé",
 			"section": "Plateau personnel",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "tuile-1",
-			"libelle": "Première tuile",
-			"aide": "Emplacement le plus à gauche. Points de la tuile avant multiplication. Vide sans tuile",
+			"label": "Première tuile",
+			"help": "Emplacement le plus à gauche. Points de la tuile avant multiplication. Vide sans tuile",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "marqueur-1",
-			"libelle": "Marqueur de la première tuile",
-			"aide": "Sans choix, le marqueur compte en bas : x1",
+			"label": "Marqueur de la première tuile",
+			"help": "Sans choix, le marqueur compte en bas : x1",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "En bas, x1"
+					"value": 1,
+					"label": "En bas, x1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "En haut, x2"
+					"value": 2,
+					"label": "En haut, x2"
 				}
 			]
 		},
 		{
 			"id": "tuile-2",
-			"libelle": "Deuxième tuile",
-			"aide": "Points de la tuile avant multiplication. Vide sans tuile",
+			"label": "Deuxième tuile",
+			"help": "Points de la tuile avant multiplication. Vide sans tuile",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "marqueur-2",
-			"libelle": "Marqueur de la deuxième tuile",
-			"aide": "Sans choix, le marqueur compte en bas : x1",
+			"label": "Marqueur de la deuxième tuile",
+			"help": "Sans choix, le marqueur compte en bas : x1",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "En bas, x1"
+					"value": 1,
+					"label": "En bas, x1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "En haut, x2"
+					"value": 2,
+					"label": "En haut, x2"
 				}
 			]
 		},
 		{
 			"id": "tuile-3",
-			"libelle": "Troisième tuile",
-			"aide": "Points de la tuile avant multiplication. Vide sans tuile",
+			"label": "Troisième tuile",
+			"help": "Points de la tuile avant multiplication. Vide sans tuile",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "marqueur-3",
-			"libelle": "Marqueur de la troisième tuile",
-			"aide": "Sans choix, le marqueur compte en bas : x1",
+			"label": "Marqueur de la troisième tuile",
+			"help": "Sans choix, le marqueur compte en bas : x1",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "En bas, x1"
+					"value": 1,
+					"label": "En bas, x1"
 				},
 				{
-					"valeur": 3,
-					"libelle": "En haut, x3"
+					"value": 3,
+					"label": "En haut, x3"
 				}
 			]
 		},
 		{
 			"id": "tuile-4",
-			"libelle": "Quatrième tuile",
-			"aide": "Points de la tuile avant multiplication. Vide sans tuile",
+			"label": "Quatrième tuile",
+			"help": "Points de la tuile avant multiplication. Vide sans tuile",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "marqueur-4",
-			"libelle": "Marqueur de la quatrième tuile",
-			"aide": "Sans choix, le marqueur compte en bas : x2",
+			"label": "Marqueur de la quatrième tuile",
+			"help": "Sans choix, le marqueur compte en bas : x2",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 2,
-					"libelle": "En bas, x2"
+					"value": 2,
+					"label": "En bas, x2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "En haut, x3"
+					"value": 3,
+					"label": "En haut, x3"
 				}
 			]
 		},
 		{
 			"id": "tuile-5",
-			"libelle": "Cinquième tuile",
-			"aide": "Emplacement le plus à droite. Points de la tuile avant multiplication. Vide sans tuile",
+			"label": "Cinquième tuile",
+			"help": "Emplacement le plus à droite. Points de la tuile avant multiplication. Vide sans tuile",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "marqueur-5",
-			"libelle": "Marqueur de la cinquième tuile",
-			"aide": "Sans choix, le marqueur compte en bas : x2",
+			"label": "Marqueur de la cinquième tuile",
+			"help": "Sans choix, le marqueur compte en bas : x2",
 			"section": "Tuiles modernisme",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 2,
-					"libelle": "En bas, x2"
+					"value": 2,
+					"label": "En bas, x2"
 				},
 				{
-					"valeur": 4,
-					"libelle": "En haut, x4"
+					"value": 4,
+					"label": "En haut, x4"
 				}
 			]
 		},
 		{
 			"id": "cerda",
-			"libelle": "Position sur la piste Cerdà",
-			"aide": "0 tout en bas, 3 au départ, 9 tout en haut. La plus avancée l'emporte",
+			"label": "Position sur la piste Cerdà",
+			"help": "0 tout en bas, 3 au départ, 9 tout en haut. La plus avancée l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 9
 		},
 		{
 			"id": "sagrada",
-			"libelle": "Pas sur la piste Sagrada Família",
-			"aide": "Cases franchies depuis le départ, si l'égalité persiste",
+			"label": "Pas sur la piste Sagrada Família",
+			"help": "Cases franchies depuis le départ, si l'égalité persiste",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "batiments",
-			"libelle": "Marqueurs de bâtiment posés",
-			"unite": "un marqueur",
-			"aide": "Sur le plateau principal, en dernier recours",
+			"label": "Marqueurs de bâtiment posés",
+			"unit": "un marqueur",
+			"help": "Sur le plateau principal, en dernier recours",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "modernisme",
-			"libelle": "Points du modernisme",
-			"valeur": {
-				"somme": [
+			"label": "Points du modernisme",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							"tuile-1",
 							{
-								"siVide": [
+								"ifEmpty": [
 									"marqueur-1",
 									1
 								]
@@ -257,10 +257,10 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"tuile-2",
 							{
-								"siVide": [
+								"ifEmpty": [
 									"marqueur-2",
 									1
 								]
@@ -268,10 +268,10 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"tuile-3",
 							{
-								"siVide": [
+								"ifEmpty": [
 									"marqueur-3",
 									1
 								]
@@ -279,10 +279,10 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"tuile-4",
 							{
-								"siVide": [
+								"ifEmpty": [
 									"marqueur-4",
 									2
 								]
@@ -290,10 +290,10 @@
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"tuile-5",
 							{
-								"siVide": [
+								"ifEmpty": [
 									"marqueur-5",
 									2
 								]
@@ -305,7 +305,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"paves",
 			"passagers",
@@ -313,12 +313,12 @@
 		]
 	},
 	"source": {
-		"titre": "Barcelona Rulebook, Board&Dice, 2023, jeu de base (en anglais)",
+		"title": "Barcelona Rulebook, Board&Dice, 2023, jeu de base (en anglais)",
 		"url": "https://www.dropbox.com/scl/fi/jq0u5u5f1snqmdaw9esvv/barcelona_rulebook_ENG_web.pdf?rlkey=jtz3yorbpii7s2h2xnm3rw79k&dl=0",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret lié par la page de téléchargement de l'éditeur, décompte page 16. Livret français de Pixie Games introuvable : les termes français sont traduits. Multiplicateurs lus sur l'image de la page 5. Le mode solo et l'extension ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Livret lié par la page de téléchargement de l'éditeur, décompte page 16. Livret français de Pixie Games introuvable : les termes français sont traduits. Multiplicateurs lus sur l'image de la page 5. Le mode solo et l'extension ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Les trois évaluations Cerdà se marquent en cours de partie : leurs points sont déjà sur la piste de score.",
 		"Pour chaque tuile modernisme, comptez ses points comme si elle ne valait qu'une fois. La feuille applique le multiplicateur de l'emplacement.",
 		"Si l'égalité persiste après les trois départages, la victoire est partagée."

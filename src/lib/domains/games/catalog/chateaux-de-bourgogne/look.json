@@ -1,49 +1,49 @@
 {
-	"titre": "Quel domaine prospère le mieux ?",
-	"champs": {
+	"title": "Quel domaine prospère le mieux ?",
+	"fields": {
 		"piste": {
-			"icone": "drapeaufin",
-			"teinte": "rouge"
+			"icon": "finish-flag",
+			"tint": "red"
 		},
 		"marchandises": {
-			"icone": "tonneau",
-			"teinte": "brun"
+			"icon": "barrel",
+			"tint": "brown"
 		},
 		"pepites": {
-			"icone": "pepite",
-			"teinte": "gris"
+			"icon": "nugget",
+			"tint": "gray"
 		},
 		"ouvriers": {
-			"icone": "pion",
-			"teinte": "orange"
+			"icon": "pawn",
+			"tint": "orange"
 		},
 		"types-vendus": {
-			"icone": "losange",
-			"teinte": "jaune"
+			"icon": "diamond",
+			"tint": "yellow"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "jaune"
+			"icon": "house",
+			"tint": "yellow"
 		},
 		"animaux": {
-			"icone": "mouton",
-			"teinte": "vert"
+			"icon": "sheep",
+			"tint": "green"
 		},
 		"vendues": {
-			"icone": "coche",
-			"teinte": "jaune"
+			"icon": "tick",
+			"tint": "yellow"
 		},
 		"bonus": {
-			"icone": "medaille",
-			"teinte": "violet"
+			"icon": "medal",
+			"tint": "purple"
 		},
 		"vides": {
-			"icone": "hexagone",
-			"teinte": "vert"
+			"icon": "hexagon",
+			"tint": "green"
 		},
 		"ordre": {
-			"icone": "de",
-			"teinte": "blanc"
+			"icon": "die",
+			"tint": "white"
 		}
 	}
 }

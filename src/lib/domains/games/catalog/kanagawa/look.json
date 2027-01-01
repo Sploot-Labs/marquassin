@@ -1,29 +1,29 @@
 {
-	"titre": "Quelle estampe séduira le maître ?",
-	"champs": {
+	"title": "Quelle estampe séduira le maître ?",
+	"fields": {
 		"estampe": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"saisons": {
-			"icone": "feuille",
-			"teinte": "orange"
+			"icon": "leaf",
+			"tint": "orange"
 		},
 		"harmonie-estampe": {
-			"icone": "pinceau",
-			"teinte": "rouge"
+			"icon": "brush",
+			"tint": "red"
 		},
 		"harmonie-atelier": {
-			"icone": "pot",
-			"teinte": "brun"
+			"icon": "pot",
+			"tint": "brown"
 		},
 		"diplomes": {
-			"icone": "parchemin",
-			"teinte": "vert"
+			"icon": "scroll",
+			"tint": "green"
 		},
 		"grand-maitre": {
-			"icone": "pion",
-			"teinte": "jaune"
+			"icon": "pawn",
+			"tint": "yellow"
 		}
 	}
 }

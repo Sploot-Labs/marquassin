@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "paris-la-cite-de-la-lumiere",
 	"version": 1,
-	"nom": "Paris : Ville Lumière",
-	"motsCles": [
+	"name": "Paris : Ville Lumière",
+	"keywords": [
 		"paris la cité de la lumière",
 		"city of light",
 		"réverbères",
@@ -15,74 +15,74 @@
 		"devir",
 		"iello"
 	],
-	"symbole": "immeuble",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "building",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 2
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Plus de cases visibles de sa couleur",
-			"valeur": "visibles",
-			"sens": "plus-haut"
+			"label": "Plus de cases visibles de sa couleur",
+			"value": "visibles",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "eclaires",
-			"libelle": "Bâtiments éclairés",
-			"aide": "Pour chaque bâtiment, sa taille en cases multipliée par le nombre de réverbères qui le touchent par un côté. Additionnez. Un même réverbère compte une fois par bâtiment",
-			"type": "nombre",
+			"label": "Bâtiments éclairés",
+			"help": "Pour chaque bâtiment, sa taille en cases multipliée par le nombre de réverbères qui le touchent par un côté. Additionnez. Un même réverbère compte une fois par bâtiment",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "groupe",
-			"libelle": "Plus grand groupe",
-			"aide": "Nombre de cases de votre plus grand groupe de bâtiments qui se touchent par un côté, éclairés ou non : 1 point par case",
-			"type": "nombre",
+			"label": "Plus grand groupe",
+			"help": "Nombre de cases de votre plus grand groupe de bâtiments qui se touchent par un côté, éclairés ou non : 1 point par case",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "non-construits",
-			"libelle": "Bâtiments non construits",
-			"unite": "un bâtiment non construit",
-			"aide": "Bâtiments restés dans votre réserve : 3 points de moins chacun. Mettez 0 si vous avez utilisé le Sacré-Coeur",
-			"type": "compteur",
+			"label": "Bâtiments non construits",
+			"unit": "un bâtiment non construit",
+			"help": "Bâtiments restés dans votre réserve : 3 points de moins chacun. Mettez 0 si vous avez utilisé le Sacré-Coeur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes postales",
-			"aide": "Total de vos cartes. Peintre : 2 par réverbère de sa zone. Danseuse : 1, plus 1 par case libre de sa zone. Fontaine : 3 par bâtiment à vous qui la touche. Penseur : voir les remarques",
-			"type": "nombre",
+			"label": "Cartes postales",
+			"help": "Total de vos cartes. Peintre : 2 par réverbère de sa zone. Danseuse : 1, plus 1 par case libre de sa zone. Fontaine : 3 par bâtiment à vous qui la touche. Penseur : voir les remarques",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "visibles",
-			"libelle": "Cases visibles de votre couleur",
-			"aide": "Seulement en cas d'égalité : cases pavées de votre couleur encore visibles sur le plateau, le plus l'emporte. Ne rapporte rien",
+			"label": "Cases visibles de votre couleur",
+			"help": "Seulement en cas d'égalité : cases pavées de votre couleur encore visibles sur le plateau, le plus l'emporte. Ne rapporte rien",
 			"section": "Départage",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "nombre",
+			"scope": "match",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 64
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "malus",
-			"libelle": "Malus des non construits",
-			"valeur": {
-				"produit": [
+			"label": "Malus des non construits",
+			"value": {
+				"product": [
 					"non-construits",
 					-3
 				]
@@ -90,7 +90,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"eclaires",
 			"groupe",
 			"malus",
@@ -98,12 +98,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Paris : Ville Lumière, IELLO, 2020, livret français",
+		"title": "Règle Paris : Ville Lumière, IELLO, 2020, livret français",
 		"url": "https://cdn.1j1ju.com/medias/04/be/14-paris-ville-lumiere-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et départage page 5, exemple page 6, cartes postales pages 7 et 8. Le livret ne donne aucun plafond : les maximums sont larges. L'extension Eiffel n'est pas comptée."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et départage page 5, exemple page 6, cartes postales pages 7 et 8. Le livret ne donne aucun plafond : les maximums sont larges. L'extension Eiffel n'est pas comptée."
 	},
-	"remarques": [
+	"notes": [
 		"Le Penseur rapporte 2 points par case pavée à côté de la statue et 1 par case en diagonale, mais 0 si la case devant elle est occupée.",
 		"Les bâtiments non éclairés ne rapportent rien par eux-mêmes, mais comptent dans le plus grand groupe.",
 		"Le Jardin des plantes compte comme un bâtiment de taille 2, et l'Annexe agrandit de 1 le bâtiment qu'elle touche.",

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret face à une personne inventée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret face à une personne inventée",
+		"rounds": 1,
+		"entries": {
 			"Livret": {
 				"0": {
 					"arbres": 23,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Livret": 85,
 			"Invente": 57
 		},
-		"gagnants": [
+		"winners": [
 			"Livret"
 		]
 	},
 	{
-		"nom": "égalité, victoire partagée, grotte comprise",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, victoire partagée, grotte comprise",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"arbres": 40,
@@ -57,12 +57,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 140,
 			"B": 140,
 			"C": 7
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

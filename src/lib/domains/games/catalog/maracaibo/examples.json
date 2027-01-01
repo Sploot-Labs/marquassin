@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 11 (A), face à un adversaire inventé (B) en tête des trois nations",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 11 (A), face à un adversaire inventé (B) en tête des trois nations",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -32,18 +32,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 76,
 			"B": 73
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité en tête d'une nation, nation restée à 0, rang maximal",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité en tête d'une nation, nation restée à 0, rang maximal",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 110,
@@ -87,19 +87,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 231,
 			"B": 227,
 			"C": 207
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité au total, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité au total, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -129,11 +129,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 90
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

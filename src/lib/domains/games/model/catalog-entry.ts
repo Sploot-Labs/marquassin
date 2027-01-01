@@ -2,17 +2,17 @@ import type { Direction, GameMode, Sheet } from './sheet.ts';
 
 export interface CatalogEntry {
 	id: string;
-	nom: string;
-	symbole: string;
-	ambiance?: string;
-	motsCles: string[];
-	joueurs: { min: number; max: number };
+	name: string;
+	symbol: string;
+	theme?: string;
+	keywords: string[];
+	players: { min: number; max: number };
 	mode: GameMode;
-	gagnant: Direction;
-	manches: number | null;
+	winner: Direction;
+	rounds: number | null;
 }
 
 export function catalogEntry(f: Sheet): CatalogEntry {
-	const { id, nom, symbole, ambiance, joueurs, mode, gagnant, manches, motsCles = [] } = f;
-	return { id, nom, symbole, ambiance, joueurs, mode, gagnant, manches, motsCles };
+	const { id, name, symbol, theme, players, mode, winner, rounds, keywords = [] } = f;
+	return { id, name, symbol, theme, players, mode, winner, rounds, keywords };
 }

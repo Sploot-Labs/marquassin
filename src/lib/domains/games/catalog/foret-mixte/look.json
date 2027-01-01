@@ -1,21 +1,21 @@
 {
-	"titre": "Quelle forêt abrite le plus de vie ?",
-	"champs": {
+	"title": "Quelle forêt abrite le plus de vie ?",
+	"fields": {
 		"arbres": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"haut-bas": {
-			"icone": "plume",
-			"teinte": "bleu"
+			"icon": "feather",
+			"tint": "blue"
 		},
 		"gauche-droite": {
-			"icone": "patte",
-			"teinte": "orange"
+			"icon": "paw",
+			"tint": "orange"
 		},
 		"grotte": {
-			"icone": "montagne",
-			"teinte": "gris"
+			"icon": "mountain",
+			"tint": "gray"
 		}
 	}
 }

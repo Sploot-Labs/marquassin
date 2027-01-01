@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, 13 ressources à 10 de popularité",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, 13 ressources à 10 de popularité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 0,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "les trois tranches de popularité",
-		"manches": 1,
-		"saisies": {
+		"name": "les trois tranches de popularité",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 10,
@@ -56,19 +56,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 43,
 			"C": 53
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "l'Usine vaut trois territoires",
-		"manches": 1,
-		"saisies": {
+		"name": "l'Usine vaut trois territoires",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 0,
@@ -91,18 +91,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité départagée aux unités, puis à la puissance",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée aux unités, puis à la puissance",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 20,
@@ -140,12 +140,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

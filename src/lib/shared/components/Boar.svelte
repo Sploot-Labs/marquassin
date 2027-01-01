@@ -1,19 +1,19 @@
 <script lang="ts" module>
 	/* The mascot. Same outline as static/favicon.svg, always in the colours of the brand. */
 	const poses = {
-		fete: {
+		celebrating: {
 			place: 'translate(15 7) rotate(-18 32 36)',
 			tail: 'translate(15 7) rotate(-18 32 36)',
 			legs: 'M12 50L9 60M22 51L21 61M36 51L43 61M44 49L53 58',
 			eye: 'M38.5 35Q42 30.5 45.5 35'
 		},
-		cherche: {
+		searching: {
 			place: 'translate(13 4) rotate(13 32 60)',
 			tail: 'translate(13 4) rotate(13 32 60)',
 			legs: 'M12 48L10 60M22 50L21 63M37 50L33 66M45 50L43 69',
 			eye: ''
 		},
-		endormie: { place: 'translate(16 17)', tail: 'translate(16 17) rotate(-20 5 42)', legs: '', eye: 'M38.5 33.5Q42 37.5 45.5 33.5' }
+		asleep: { place: 'translate(16 17)', tail: 'translate(16 17) rotate(-20 5 42)', legs: '', eye: 'M38.5 33.5Q42 37.5 45.5 33.5' }
 	};
 </script>
 
@@ -25,9 +25,9 @@
 
 <svg viewBox="0 0 96 80" class={{ 'on-dark': onDark }} aria-hidden="true" focusable="false">
 	<path class="body" transform={p.tail} stroke-width="3.4" fill="none" d="M5 42Q-2 40-1 33" />
-	{#if pose === 'fete'}
+	{#if pose === 'celebrating'}
 		<path class="sparks" d="M13 17h.01M88 40h.01M29 6h.01M80 9h.01" />
-	{:else if pose === 'cherche'}
+	{:else if pose === 'searching'}
 		<path class="body" stroke-width="3.8" d="M80 71h.01M87 71h.01" />
 	{/if}
 	<g transform={p.place}>

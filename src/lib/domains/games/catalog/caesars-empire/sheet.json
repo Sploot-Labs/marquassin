@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "caesars-empire",
 	"version": 1,
-	"nom": "L'Empire de César",
-	"motsCles": [
+	"name": "L'Empire de César",
+	"keywords": [
 		"caesar's empire",
 		"caesars empire",
 		"astérix",
@@ -15,130 +15,130 @@
 		"synapses games",
 		"holy grail games"
 	],
-	"symbole": "laurier",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "laurel",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Plus de couleurs de Villes",
-			"valeur": "couleurs",
-			"sens": "plus-haut"
+			"label": "Plus de couleurs de Villes",
+			"value": "couleurs",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Plus de Pièces d'Or",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Plus de Pièces d'Or",
+			"value": "pieces",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Plus de Routes restantes",
-			"valeur": "routes",
-			"sens": "plus-haut"
+			"label": "Plus de Routes restantes",
+			"value": "routes",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points de la partie",
-			"aide": "Points déjà marqués avec vos Routes : votre jeton sur la piste de score. Ajoutez 100 si vous avez fait un tour complet",
-			"type": "nombre",
+			"label": "Points de la partie",
+			"help": "Points déjà marqués avec vos Routes : votre jeton sur la piste de score. Ajoutez 100 si vous avez fait un tour complet",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes",
-			"aide": "Pour chaque couleur, comptez seulement votre jeton Ville le plus fort, puis faites la somme",
-			"type": "nombre",
+			"label": "Villes",
+			"help": "Pour chaque couleur, comptez seulement votre jeton Ville le plus fort, puis faites la somme",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "rangee-1",
-			"libelle": "Rangée du bas",
-			"unite": "un jeton",
-			"aide": "Nombre de jetons dans la rangée du bas de votre plateau, sans les Pièces d'Or",
+			"label": "Rangée du bas",
+			"unit": "un jeton",
+			"help": "Nombre de jetons dans la rangée du bas de votre plateau, sans les Pièces d'Or",
 			"section": "Richesses",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "rangee-2",
-			"libelle": "Deuxième rangée",
-			"unite": "un jeton",
-			"aide": "Jetons de la deuxième rangée en partant du bas",
+			"label": "Deuxième rangée",
+			"unit": "un jeton",
+			"help": "Jetons de la deuxième rangée en partant du bas",
 			"section": "Richesses",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "rangee-3",
-			"libelle": "Troisième rangée",
-			"unite": "un jeton",
-			"aide": "Jetons de la troisième rangée en partant du bas",
+			"label": "Troisième rangée",
+			"unit": "un jeton",
+			"help": "Jetons de la troisième rangée en partant du bas",
 			"section": "Richesses",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "rangee-4",
-			"libelle": "Rangée du haut",
-			"unite": "un jeton",
-			"aide": "Jetons de la quatrième rangée, tout en haut",
+			"label": "Rangée du haut",
+			"unit": "un jeton",
+			"help": "Jetons de la quatrième rangée, tout en haut",
 			"section": "Richesses",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces d'Or",
-			"unite": "une pièce",
-			"aide": "Nombre de Pièces d'Or : 0, 4, 9, 16, 25, 36, 49 ou 64 points pour 1 à 8 pièces",
+			"label": "Pièces d'Or",
+			"unit": "une pièce",
+			"help": "Nombre de Pièces d'Or : 0, 4, 9, 16, 25, 36, 49 ou 64 points pour 1 à 8 pièces",
 			"section": "Richesses",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "routes",
-			"libelle": "Routes restantes",
-			"unite": "une Route",
-			"aide": "Nombre de Routes qu'il vous reste, 0 compris. Le plus grand nombre rapporte 10 points",
+			"label": "Routes restantes",
+			"unit": "une Route",
+			"help": "Nombre de Routes qu'il vous reste, 0 compris. Le plus grand nombre rapporte 10 points",
 			"section": "Bonus de Routes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "couleurs",
-			"libelle": "Couleurs de Villes",
-			"unite": "une couleur",
-			"aide": "Seulement en cas d'égalité : nombre de couleurs différentes parmi vos Villes. Ne rapporte rien",
+			"label": "Couleurs de Villes",
+			"unit": "une couleur",
+			"help": "Seulement en cas d'égalité : nombre de couleurs différentes parmi vos Villes. Ne rapporte rien",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-differentes",
-			"libelle": "Richesses différentes",
-			"valeur": {
-				"somme": [
+			"label": "Richesses différentes",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "rangee-1",
+							"value": "rangee-1",
 							"points": [
 								0,
 								0,
@@ -154,7 +154,7 @@
 					},
 					{
 						"table": {
-							"valeur": "rangee-2",
+							"value": "rangee-2",
 							"points": [
 								0,
 								0,
@@ -170,7 +170,7 @@
 					},
 					{
 						"table": {
-							"valeur": "rangee-3",
+							"value": "rangee-3",
 							"points": [
 								0,
 								0,
@@ -186,7 +186,7 @@
 					},
 					{
 						"table": {
-							"valeur": "rangee-4",
+							"value": "rangee-4",
 							"points": [
 								0,
 								0,
@@ -205,23 +205,23 @@
 		},
 		{
 			"id": "points-identiques",
-			"libelle": "Richesses de même type",
-			"valeur": {
-				"somme": [
+			"label": "Richesses de même type",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"rangee-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							8,
 							"rangee-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"rangee-4"
 						]
@@ -231,10 +231,10 @@
 		},
 		{
 			"id": "points-pieces",
-			"libelle": "Points des Pièces d'Or",
-			"valeur": {
+			"label": "Points des Pièces d'Or",
+			"value": {
 				"table": {
-					"valeur": "pieces",
+					"value": "pieces",
 					"points": [
 						0,
 						0,
@@ -251,18 +251,18 @@
 		},
 		{
 			"id": "points-routes",
-			"libelle": "Bonus de Routes",
-			"valeur": {
-				"si": {
+			"label": "Bonus de Routes",
+			"value": {
+				"if": {
 					"compare": [
 						"routes",
 						">=",
 						{
-							"siVide": [
+							"ifEmpty": [
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "routes"
+										"value": "routes"
 									}
 								},
 								0
@@ -270,13 +270,13 @@
 						}
 					]
 				},
-				"alors": 10,
-				"sinon": 0
+				"then": 10,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"villes",
 			"points-differentes",
@@ -286,12 +286,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles du jeu L'Empire de César, Synapses Games et Holy Grail Games, 2021, livret français",
+		"title": "Règles du jeu L'Empire de César, Synapses Games et Holy Grail Games, 2021, livret français",
 		"url": "https://cdn.1j1ju.com/medias/16/18/0a-lempire-de-cesar-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret en images, barèmes lus à l'œil page 5, variantes page 4. Copie hébergée par 1jour-1jeu. Les plafonds de la piste et des Villes ne sont pas donnés par le livret : ils sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Livret en images, barèmes lus à l'œil page 5, variantes page 4. Copie hébergée par 1jour-1jeu. Les plafonds de la piste et des Villes ne sont pas donnés par le livret : ils sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Richesses : chaque rangée du plateau est une collection de types différents, chaque colonne une collection de même type. L'application compte les deux à partir des quatre rangées.",
 		"Bonus de Routes : les ex aequo reçoivent tous 10 points. Il n'est définitif qu'une fois la case remplie pour tout le monde.",
 		"Variante à 2 ou 3 : si vous avez toutes les Villes d'une couleur, comptez la somme de ces Villes dans la case Villes.",

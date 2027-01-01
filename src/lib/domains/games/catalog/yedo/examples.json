@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie sans module",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie sans module",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 47,
@@ -28,19 +28,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 56,
 			"C": 44
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : Maison de thé et clan Généreux",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Maison de thé et clan Généreux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 59,
 			"B": 58
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -101,19 +101,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 47,
 			"C": 32
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité gagnée par le clan Fortuné",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité gagnée par le clan Fortuné",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -134,11 +134,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": 47
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

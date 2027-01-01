@@ -1,25 +1,25 @@
 {
-	"titre": "Qui a fait fortune sur les quais ?",
-	"champs": {
+	"title": "Qui a fait fortune sur les quais ?",
+	"fields": {
 		"batiments": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"bateaux": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"bonus": {
-			"icone": "plus",
-			"teinte": "vert"
+			"icon": "plus",
+			"tint": "green"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"emprunts": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		}
 	}
 }

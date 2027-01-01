@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 3 : le carnet de Toni, Ted, Gage et Dakota",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 3 : le carnet de Toni, Ted, Gage et Dakota",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"parts-8": true,
@@ -36,20 +36,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 30,
 			"C": 34,
 			"D": 37
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux parts mangées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux parts mangées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"parts-11": true,
@@ -67,18 +67,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : anchois, plat du jour négatif et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : anchois, plat du jour négatif et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"parts-7": true,
@@ -104,12 +104,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 10,
 			"C": -3
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

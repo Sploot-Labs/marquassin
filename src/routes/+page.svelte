@@ -23,11 +23,11 @@
 	let custom = $state.raw<CatalogEntry[]>([]);
 	let query = $state('');
 	let shownCount = $state(0);
-	let sort = $state<'tous' | 'favoris' | 'recents'>('tous');
+	let sort = $state<'tous' | 'favorites' | 'recents'>('tous');
 
-	const ongoing = $derived(matches.filter((p) => p.statut === 'en-cours'));
-	const last = $derived(matches.find((p) => p.statut === 'terminee'));
-	const recent = $derived([...new Set(matches.map((p) => p.feuille.id))].slice(0, 8));
+	const ongoing = $derived(matches.filter((p) => p.status === 'in-progress'));
+	const last = $derived(matches.find((p) => p.status === 'finished'));
+	const recent = $derived([...new Set(matches.map((p) => p.sheet.id))].slice(0, 8));
 	/** Recent games, then favourites. Read once: touching a star does not move the page. */
 	let yours = $state.raw<CatalogEntry[]>([]);
 
@@ -35,8 +35,8 @@
 		const known = new Set(catalogue.map((j) => j.id));
 		const list = search([...catalogue, ...custom.filter((p) => !known.has(p.id))], query).filter((j) => {
 			return (
-				(!shownCount || (j.joueurs.min <= shownCount && shownCount <= j.joueurs.max)) &&
-				(sort !== 'favoris' || app.favorites.includes(j.id)) &&
+				(!shownCount || (j.players.min <= shownCount && shownCount <= j.players.max)) &&
+				(sort !== 'favorites' || app.favorites.includes(j.id)) &&
 				(sort !== 'recents' || recent.includes(j.id))
 			);
 		});
@@ -47,15 +47,15 @@
 
 	async function load() {
 		const store = await app.store();
-		const [p, f] = await Promise.all([store.list('partie'), store.list('feuille')]);
+		const [p, f] = await Promise.all([store.list('match'), store.list('sheet')]);
 		matches = p;
-		custom = f.map((x) => catalogEntry(x.feuille));
+		custom = f.map((x) => catalogEntry(x.sheet));
 		const all = [...catalogue, ...custom];
 		const list = [...new Set([...recent, ...app.favorites])].flatMap((id) => all.find((j) => j.id === id) ?? []).slice(0, 4);
 		/* Useless if they are all already offered just above. */
-		yours = list.every((j) => j.id === ongoing[0]?.feuille.id || j.id === last?.feuille.id) ? [] : list;
-		const skeleton = [ongoing.length && 'reprise', last && 'rejouer', yours.length && `jeux${yours.length > 2 ? 2 : 1}`].filter(Boolean).join(' ');
-		localSetting('accueil', skeleton);
+		yours = list.every((j) => j.id === ongoing[0]?.sheet.id || j.id === last?.sheet.id) ? [] : list;
+		const skeleton = [ongoing.length && 'resume', last && 'replay', yours.length && `games${yours.length > 2 ? 2 : 1}`].filter(Boolean).join(' ');
+		localSetting('home', skeleton);
 		document.documentElement.dataset.home = skeleton;
 	}
 	onMount(() => {
@@ -63,7 +63,7 @@
 		return onDocumentChange(() => void load());
 	});
 
-	const names = (p: Match) => joinNames(p.participants.filter((x) => !x.retire).map((x) => x.nom));
+	const names = (p: Match) => joinNames(p.participants.filter((x) => !x.removed).map((x) => x.name));
 </script>
 
 <svelte:head><title>Jouer, Marquassin</title></svelte:head>
@@ -75,16 +75,16 @@
 	<div class="resume">
 		{#if ongoing[0]}
 			{const p = $derived(ongoing[0])}
-			<a class="slate" data-mood={themeOf(p.feuille)} data-game={p.feuille.id} href={resolve(`/partie?id=${p.id}`)}>
-				<span class="box"><Cover game={p.feuille.id} symbol={p.feuille.symbole} /></span>
+			<a class="slate" data-mood={themeOf(p.sheet)} data-game={p.sheet.id} href={resolve(`/partie?id=${p.id}`)}>
+				<span class="box"><Cover game={p.sheet.id} symbol={p.sheet.symbol} /></span>
 				<span class="text">
-					<strong>Reprendre {p.feuille.nom}</strong>
+					<strong>Reprendre {p.sheet.name}</strong>
 					<span class="two-lines">{names(p)}</span>
 					<span class="one-line chalk-2">
 						{#if ongoing.length > 1}
-							{roundName(p.feuille, p.position.manche)}, et {ongoing.length - 1} autre{ongoing.length > 2 ? 's' : ''} en cours
+							{roundName(p.sheet, p.position.round)}, et {ongoing.length - 1} autre{ongoing.length > 2 ? 's' : ''} en cours
 						{:else}
-							{p.feuille.manches === 1 ? 'Partie en cours' : roundName(p.feuille, p.position.manche)}
+							{p.sheet.rounds === 1 ? 'Partie en cours' : roundName(p.sheet, p.position.round)}
 						{/if}
 					</span>
 				</span>
@@ -95,9 +95,9 @@
 		{#if last}
 			{const p = $derived(last)}
 			<button class="btn" type="button" onclick={() => replay(p)}>
-				<span class="thumbnail" data-mood={themeOf(p.feuille)} data-game={p.feuille.id}><Emblem game={p.feuille.id} symbol={p.feuille.symbole} /></span>
-				<span class="text"><strong class="one-line">Rejouer à {p.feuille.nom}</strong> <span class="one-line quiet">avec {names(p)}</span></span>
-				<Icon name="rejouer" />
+				<span class="thumbnail" data-mood={themeOf(p.sheet)} data-game={p.sheet.id}><Emblem game={p.sheet.id} symbol={p.sheet.symbol} /></span>
+				<span class="text"><strong class="one-line">Rejouer à {p.sheet.name}</strong> <span class="one-line quiet">avec {names(p)}</span></span>
+				<Icon name="replay" />
 			</button>
 		{/if}
 	</div>
@@ -119,8 +119,8 @@
 		</div>
 	</form>
 	<div class="shortcuts">
-		<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}><Icon name="crayon" />Feuille libre</a>
-		<a class="btn" href={resolve('/tirage')}><Icon name="de" />Tirer au sort</a>
+		<a class="btn" href={resolve('/nouvelle?jeu=feuille-libre')}><Icon name="pencil" />Feuille libre</a>
+		<a class="btn" href={resolve('/tirage')}><Icon name="die" />Tirer au sort</a>
 	</div>
 	</div>
 
@@ -131,7 +131,7 @@
 					<h2 id="vos">Vos jeux</h2>
 					<ul>
 						{#each yours as game (game.id)}
-							<li><a class="paper" href={resolve(`/nouvelle?jeu=${game.id}`)}><span class="thumbnail" data-mood={game.ambiance ?? 'table'} data-game={game.id}><Emblem game={game.id} symbol={game.symbole} /></span><span class="two-lines">{game.nom}</span></a></li>
+							<li><a class="paper" href={resolve(`/nouvelle?jeu=${game.id}`)}><span class="thumbnail" data-mood={game.theme ?? 'table'} data-game={game.id}><Emblem game={game.id} symbol={game.symbol} /></span><span class="two-lines">{game.name}</span></a></li>
 						{/each}
 					</ul>
 				</section>
@@ -145,7 +145,7 @@
 			<h2 id="jeux">Bibliothèque</h2>
 			<fieldset class="segments">
 				<legend class="sr">Jeux affichés</legend>
-				{#each [['tous', 'Tous'], ['favoris', 'Favoris'], ['recents', 'Récents']] as const as [v, l] (v)}
+				{#each [['tous', 'Tous'], ['favorites', 'Favoris'], ['recents', 'Récents']] as const as [v, l] (v)}
 					<label class="toggle">
 						<input type="radio" name="tri" value={v} bind:group={sort} /><span>{l}</span>
 					</label>
@@ -159,12 +159,12 @@
 			</ul>
 		{:else}
 			<div class="paper stack tight">
-				{#if sort === 'favoris' && !app.favorites.length}
+				{#if sort === 'favorites' && !app.favorites.length}
 					<p>Aucun favori. Touchez l'étoile d'un jeu pour le retrouver ici.</p>
 				{:else if sort === 'recents' && !recent.length}
 					<p>Aucune partie jouée. Choisissez un jeu dans « Tous » pour commencer.</p>
 				{:else}
-					<Boar pose="cherche" />
+					<Boar pose="searching" />
 					<p>Aucun jeu ne correspond. Comptez avec la feuille libre, ou demandez-nous ce jeu.</p>
 					<div class="line">
 						<a class="btn primary" href={resolve('/nouvelle?jeu=feuille-libre')}>Ouvrir la feuille libre</a>
@@ -185,7 +185,7 @@
 	.next-part:not(:has(.slate, .btn)) {
 		display: none;
 	}
-	:global(:is([data-home~='reprise'], [data-home~='rejouer'])) .next-part {
+	:global(:is([data-home~='resume'], [data-home~='replay'])) .next-part {
 		display: grid;
 	}
 	.slate {
@@ -245,18 +245,18 @@
 		flex: 1;
 	}
 	/* Heights reserved before the database is read: the home page does not jump. */
-	:global([data-home~='reprise']) .resume {
+	:global([data-home~='resume']) .resume {
 		min-height: 8.5rem;
 	}
-	:global([data-home~='rejouer']) .replay {
+	:global([data-home~='replay']) .replay {
 		min-height: 5rem;
 	}
 	.resume:empty,
 	.replay:empty {
 		display: none;
 	}
-	:global([data-home~='reprise']) .resume:empty,
-	:global([data-home~='rejouer']) .replay:empty {
+	:global([data-home~='resume']) .resume:empty,
+	:global([data-home~='replay']) .replay:empty {
 		display: block;
 	}
 	.filters {
@@ -305,13 +305,13 @@
 		border-radius: 0.7rem;
 	}
 	/* Height kept, as for the match to resume. Title, then one or two rows. */
-	:global([data-home~='jeux1']) .games-slot {
+	:global([data-home~='games1']) .games-slot {
 		min-height: 5.75rem;
 	}
-	:global([data-home~='jeux2']) .games-slot {
+	:global([data-home~='games2']) .games-slot {
 		min-height: 10rem;
 	}
-	:global(html:not([data-home*='jeux'])) .games-slot:empty {
+	:global(html:not([data-home*='games'])) .games-slot:empty {
 		display: none;
 	}
 	.games {
@@ -336,7 +336,7 @@
 		.your-games ul {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:global([data-home*='jeux']) .games-slot {
+		:global([data-home*='games']) .games-slot {
 			min-height: 5.75rem;
 		}
 		.games {

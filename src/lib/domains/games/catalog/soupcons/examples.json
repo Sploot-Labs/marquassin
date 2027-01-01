@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, à quatre, une victoire du jour puis une de la nuit",
-		"manches": 2,
-		"saisies": {
+		"name": "inventé, à quatre, une victoire du jour puis une de la nuit",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"victoire": true
@@ -23,20 +23,20 @@
 			},
 			"D": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 2,
 			"B": 1,
 			"C": 1,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé, à trois, le camp du jour gagne ensemble",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, à trois, le camp du jour gagne ensemble",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"victoire": true
@@ -49,12 +49,12 @@
 			},
 			"C": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1,
 			"B": 1,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

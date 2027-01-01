@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois civilisations, provinces et connaissances à égalité de domination",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois civilisations, provinces et connaissances à égalité de domination",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"provinces": 6,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 29,
 			"B": 25,
 			"C": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité aux points et à l'Or, départagée par la Culture",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité aux points et à l'Or, départagée par la Culture",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"provinces": 5,
@@ -68,18 +68,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 25
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo, B est l'Automa et son Or rapporte 2 points, celui de A aucun",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, B est l'Automa et son Or rapporte 2 points, celui de A aucun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"provinces": 7,
@@ -102,18 +102,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : aucune Connaissance, égalité parfaite et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucune Connaissance, égalité parfaite et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"provinces": 3,
@@ -131,11 +131,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

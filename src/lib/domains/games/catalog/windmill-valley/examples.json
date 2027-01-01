@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie complète, sans les cases de départage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, sans les cases de départage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 118,
 			"B": 97
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux tulipes plantées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux tulipes plantées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -111,19 +111,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80,
 			"C": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux moulins construits",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux moulins construits",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 55,
@@ -165,18 +165,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 62
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 48,
@@ -218,11 +218,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 54,
 			"B": 54
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

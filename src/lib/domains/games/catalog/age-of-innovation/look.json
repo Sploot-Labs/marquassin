@@ -1,37 +1,37 @@
 {
-	"titre": "Quelle faction invente l'avenir ?",
-	"champs": {
+	"title": "Quelle faction invente l'avenir ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "brun"
+			"icon": "laurel",
+			"tint": "brown"
 		},
 		"agglomeration": {
-			"icone": "immeuble",
-			"teinte": "vert"
+			"icon": "building",
+			"tint": "green"
 		},
 		"economie": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"droit": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		},
 		"ingenierie": {
-			"icone": "roue",
-			"teinte": "orange"
+			"icon": "wheel",
+			"tint": "orange"
 		},
 		"medecine": {
-			"icone": "coeur",
-			"teinte": "blanc"
+			"icon": "heart",
+			"tint": "white"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"neutre": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		}
 	}
 }

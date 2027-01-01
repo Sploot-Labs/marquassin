@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie complète, B a plus de cartes que sa limite",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, B a plus de cartes que sa limite",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 38,
@@ -46,18 +46,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 128,
 			"B": 98
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux ressources, une habitation dans un élément sans marqueur",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux ressources, une habitation dans un élément sans marqueur",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -104,18 +104,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 37
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucune habitation donc aucune carte aventure, contre six habitations",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucune habitation donc aucune carte aventure, contre six habitations",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -159,11 +159,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 112
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

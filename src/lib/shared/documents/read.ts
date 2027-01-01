@@ -1,17 +1,23 @@
 import { parseCustomSheet } from '#lib/domains/games/model/sheet-schema.ts';
 import { parseMatch } from '#lib/domains/match/model/schema.ts';
 import { parsePlayer } from '#lib/domains/players/model/schema.ts';
-import { isObject, type ParseResult } from '../model/parse.ts';
-import { migrateMatch, migrateSheet } from './migrations.ts';
+import { isObject, type ParseResult, type Raw } from '../model/parse.ts';
+import { isOldDocument, type OldType, toEnglish } from './convert.ts';
+import { upgrade } from './migrations.ts';
 import type { Documents, DocumentType } from './types.ts';
 
-/** Migrates then validates an untrusted document: imported file or data from the network. */
+const PARSERS = { match: parseMatch, player: parsePlayer, sheet: parseCustomSheet };
+
+const OLD_TYPES: Record<DocumentType, OldType> = { match: 'partie', player: 'joueur', sheet: 'feuille' };
+
+/** Brings a document of any format, even in French, to the current one. */
+export const upgradeAny = (type: DocumentType, d: Raw): Raw => upgrade(type, isOldDocument(d) ? toEnglish(OLD_TYPES[type], d) : d);
+
+/** Upgrades then validates an untrusted document: imported file or data from the network. */
 export function parseDocument(type: DocumentType, d: unknown): ParseResult<Documents[DocumentType]> {
 	if (!isObject(d)) return { ok: false, message: 'Format inattendu.' };
 	try {
-		if (type === 'joueur') return parsePlayer(d);
-		if (type === 'partie') return parseMatch(migrateMatch(d));
-		return parseCustomSheet({ ...d, feuille: isObject(d.feuille) ? migrateSheet(d.feuille) : null });
+		return PARSERS[type](upgradeAny(type, d));
 	} catch (e) {
 		return { ok: false, message: e instanceof Error ? e.message : 'Format inattendu.' };
 	}

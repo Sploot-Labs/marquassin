@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "science, trésor et conflits négatifs",
-		"manches": 1,
-		"saisies": {
+		"name": "science, trésor et conflits négatifs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"merveille": 10,
@@ -22,15 +22,15 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 47,
 			"B": -3
 		}
 	},
 	{
-		"nom": "égalité départagée au trésor",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée au trésor",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 10,
@@ -44,18 +44,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 11,
 			"B": 11
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "Leaders : ligne ajoutée au total",
-		"manches": 1,
-		"saisies": {
+		"name": "Leaders : ligne ajoutée au total",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"merveille": 10,
@@ -84,19 +84,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 21,
 			"C": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "Cities : 5 pièces et 3 dettes font -2, exemple du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "Cities : 5 pièces et 3 dettes font -2, exemple du livret",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 5,
@@ -116,19 +116,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -2,
 			"B": 3,
 			"C": 4
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "Armada : flotte, îles et conflits maritimes négatifs",
-		"manches": 1,
-		"saisies": {
+		"name": "Armada : flotte, îles et conflits maritimes négatifs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 10,
@@ -156,19 +156,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 29,
 			"B": 49,
 			"C": 34
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "trois extensions ensemble, égalité départagée au trésor",
-		"manches": 1,
-		"saisies": {
+		"name": "trois extensions ensemble, égalité départagée au trésor",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"bleues": 20,
@@ -194,12 +194,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43,
 			"C": 8
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

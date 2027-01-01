@@ -1,25 +1,25 @@
 {
-	"titre": "Qui règne sur le coton ?",
-	"champs": {
+	"title": "Qui règne sur le coton ?",
+	"fields": {
 		"liaisons": {
-			"icone": "rails",
-			"teinte": "gris"
+			"icon": "rails",
+			"tint": "gray"
 		},
 		"industries": {
-			"icone": "usine",
-			"teinte": "orange"
+			"icon": "factory",
+			"tint": "orange"
 		},
 		"argent": {
-			"icone": "livre",
-			"teinte": "jaune"
+			"icon": "book",
+			"tint": "yellow"
 		},
 		"impayes": {
-			"icone": "moins",
-			"teinte": "rouge"
+			"icon": "minus",
+			"tint": "red"
 		},
 		"revenu": {
-			"icone": "stats",
-			"teinte": "vert"
+			"icon": "stats",
+			"tint": "green"
 		}
 	}
 }

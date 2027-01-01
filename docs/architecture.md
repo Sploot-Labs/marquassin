@@ -53,6 +53,8 @@ Le dossier `server` tient en un seul processus Node, sans framework web. Il sert
 
 Le code est rangé par domaine dans `server/domains` : `accounts` (comptes et façons d'entrer), `groups`, `sync`, `players` (joueurs reliés entre comptes), `photo` et `game-requests`. Chaque domaine apporte ses routes, et `server/api.ts` les assemble. Ce qui sert à tous est dans `server/shared`, les réglages dans `server/config.ts`. Un domaine ne connaît que ceux dont il dépend : `tests/unitaires/architecture.test.ts` le vérifie. Une étape publiée de la base ne se modifie jamais, on en ajoute une.
 
+Deux dossiers à part, `server/legacy` et `src/lib/legacy`, parlent au site d'avant les noms en anglais et convertissent ses données. Aucun domaine ne les importe : ils pourront être supprimés d'un coup. Voir les [données](./architecture/donnees.md#le-format-1-en-français).
+
 Anthropic, GitHub et Brevo sont facultatifs et éteints par défaut. Rien ne part vers eux sans la clé ou le jeton correspondant.
 
 ## Les feuilles de jeu
@@ -60,7 +62,7 @@ Anthropic, GitHub et Brevo sont facultatifs et éteints par défaut. Rien ne par
 Un jeu est un dossier de fichiers JSON dans `src/lib/domains/games/catalog`, jamais du code. `sheet.json` décrit les champs à saisir, des calculs intermédiaires et le score, sous forme d'arbres d'opérations pris dans une liste fermée. Rien n'est évalué comme du code. Par exemple, le score de Pixies :
 
 ```json
-"score": { "somme": ["cartes", "spirales", { "oppose": "croix" }, "points-zone"] }
+"score": { "sum": ["cartes", "spirales", { "negate": "croix" }, "points-zone"] }
 ```
 
 Les autres fichiers du dossier l'habillent et l'éprouvent : l'écran, l'emblème, la boîte, les parties d'exemple. `npm run games` vérifie tout et écrit dans `src/lib/generated` le catalogue, les couleurs, les emblèmes et un module par jeu. Le site télécharge ce module à l'ouverture du jeu. Une partie s'affiche même si l'habillage tarde ou manque.
@@ -69,14 +71,14 @@ Les types complets sont dans `src/lib/domains/games/model/sheet.ts`, la validati
 
 ## Les données
 
-Trois types de documents circulent : `partie`, `joueur` et `feuille` (créée par l'utilisateur). Chacun porte un partage, qui dit où il vit : sur l'appareil seulement, dans un compte ou dans un groupe. Un document resté sur l'appareil n'est jamais envoyé par la synchronisation.
+Trois types de documents circulent : `match`, `player` et `sheet` (créée par l'utilisateur). Chacun porte un partage, qui dit où il vit : sur l'appareil seulement, dans un compte ou dans un groupe. Un document resté sur l'appareil n'est jamais envoyé par la synchronisation.
 
 La partie garde une copie de sa feuille de jeu : une mise à jour du décompte ne change pas une partie commencée. Chaque saisie porte sa date. Une case vide n'est pas un zéro.
 
 ## La synchronisation
 
 1. Toute modification d'un document partagé entre dans une file d'envoi locale.
-2. Le navigateur envoie la file à `POST /api/synchro`, avec un curseur par compte et par groupe.
+2. Le navigateur envoie la file à `POST /api/sync`, avec un curseur par compte et par groupe.
 3. Le serveur valide chaque document, le fusionne avec sa copie et renvoie ce qui a changé depuis le curseur.
 4. Le navigateur fusionne à son tour ce qu'il reçoit.
 
@@ -88,4 +90,4 @@ Deux copies d'une partie se réunissent case par case, et la saisie la plus réc
 
 Un compte s'ouvre sans mot de passe : avec un code à 6 chiffres reçu par e-mail si Brevo est réglé, ou avec une clé d'accès (WebAuthn). Un code de secours à usage unique les remplace en cas de perte. Deux comptes peuvent aussi relier leurs joueurs, voir `server/domains/players`. La session dure 180 jours, dans un cookie illisible par JavaScript.
 
-Toute écriture dont l'en-tête `Origin` diffère de `ORIGINE` est refusée.
+Toute écriture dont l'en-tête `Origin` diffère de `ORIGIN` est refusée.

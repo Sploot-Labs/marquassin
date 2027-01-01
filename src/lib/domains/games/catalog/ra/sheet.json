@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "ra",
 	"version": 1,
-	"nom": "Ra",
-	"motsCles": [
+	"name": "Ra",
+	"keywords": [
 		"reiner knizia",
 		"25th century games",
 		"edge",
@@ -14,235 +14,235 @@
 		"soleil",
 		"pharaon"
 	],
-	"symbole": "soleil",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "sun",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 3,
-	"nomManche": "Époque",
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 3,
+	"roundName": "Époque",
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Soleil le plus élevé",
-			"valeur": "soleil-haut",
-			"sens": "plus-haut"
+			"label": "Soleil le plus élevé",
+			"value": "soleil-haut",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "dieux",
-			"libelle": "Tuiles Dieu",
-			"unite": "un dieu",
-			"aide": "2 points par tuile non dépensée",
-			"type": "compteur",
+			"label": "Tuiles Dieu",
+			"unit": "un dieu",
+			"help": "2 points par tuile non dépensée",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "pharaons",
-			"libelle": "Tuiles Pharaon",
-			"unite": "un pharaon",
-			"aide": "Toutes celles gardées depuis le début. Le plus : 5 points, le moins : 2 de moins",
-			"type": "compteur",
+			"label": "Tuiles Pharaon",
+			"unit": "un pharaon",
+			"help": "Toutes celles gardées depuis le début. Le plus : 5 points, le moins : 2 de moins",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "nil",
-			"libelle": "Tuiles Nil",
-			"unite": "un Nil",
-			"aide": "Toutes celles gardées depuis le début. 1 point chacune, seulement avec une crue",
-			"type": "compteur",
+			"label": "Tuiles Nil",
+			"unit": "un Nil",
+			"help": "Toutes celles gardées depuis le début. 1 point chacune, seulement avec une crue",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "crues",
-			"libelle": "Tuiles Crue",
-			"unite": "une crue",
-			"aide": "1 point chacune",
-			"type": "compteur",
+			"label": "Tuiles Crue",
+			"unit": "une crue",
+			"help": "1 point chacune",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "or",
-			"libelle": "Tuiles Or",
-			"unite": "un or",
-			"aide": "3 points par tuile",
-			"type": "compteur",
+			"label": "Tuiles Or",
+			"unit": "un or",
+			"help": "3 points par tuile",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "civilisations",
-			"libelle": "Types de civilisation différents",
-			"unite": "un type",
-			"aide": "Aucun : 5 points de moins. 3, 4 ou 5 types : 5, 10 ou 15 points",
-			"type": "compteur",
+			"label": "Types de civilisation différents",
+			"unit": "un type",
+			"help": "Aucun : 5 points de moins. 3, 4 ou 5 types : 5, 10 ou 15 points",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "perte-non-payee",
-			"libelle": "Perte non payée",
-			"aide": "À la 2e époque seulement : ce que vous perdez de plus que vos points. Le total ne descend pas sous 0",
-			"facultatif": true,
-			"type": "nombre",
+			"label": "Perte non payée",
+			"help": "À la 2e époque seulement : ce que vous perdez de plus que vos points. Le total ne descend pas sous 0",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "monuments-types",
-			"libelle": "Types de monuments différents",
-			"unite": "un type",
-			"aide": "1 point par type, 10 points pour 7 types, 15 pour 8",
+			"label": "Types de monuments différents",
+			"unit": "un type",
+			"help": "1 point par type, 10 points pour 7 types, 15 pour 8",
 			"section": "Monuments",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "monuments-trois",
-			"libelle": "Groupes de 3 identiques",
-			"unite": "un groupe de 3",
-			"aide": "5 points par groupe",
+			"label": "Groupes de 3 identiques",
+			"unit": "un groupe de 3",
+			"help": "5 points par groupe",
 			"section": "Monuments",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "monuments-quatre",
-			"libelle": "Groupes de 4 identiques",
-			"unite": "un groupe de 4",
-			"aide": "10 points par groupe, à ne pas recompter en groupe de 3",
+			"label": "Groupes de 4 identiques",
+			"unit": "un groupe de 4",
+			"help": "10 points par groupe, à ne pas recompter en groupe de 3",
 			"section": "Monuments",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "monuments-cinq",
-			"libelle": "Groupes de 5 identiques",
-			"unite": "un groupe de 5",
-			"aide": "15 points par groupe, à ne pas recompter ailleurs",
+			"label": "Groupes de 5 identiques",
+			"unit": "un groupe de 5",
+			"help": "15 points par groupe, à ne pas recompter ailleurs",
 			"section": "Monuments",
-			"portee": "partie",
-			"type": "compteur",
+			"scope": "match",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "soleils",
-			"libelle": "Somme de vos soleils",
-			"aide": "Faces visibles et cachées. La plus haute : 5 points, la plus basse : 5 de moins",
+			"label": "Somme de vos soleils",
+			"help": "Faces visibles et cachées. La plus haute : 5 points, la plus basse : 5 de moins",
 			"section": "Soleils",
-			"portee": "partie",
-			"type": "nombre",
+			"scope": "match",
+			"type": "number",
 			"min": 0,
 			"max": 58
 		},
 		{
 			"id": "soleil-haut",
-			"libelle": "Votre soleil le plus élevé",
-			"aide": "Utile seulement en cas d'égalité",
+			"label": "Votre soleil le plus élevé",
+			"help": "Utile seulement en cas d'égalité",
 			"section": "Soleils",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "nombre",
+			"scope": "match",
+			"optional": true,
+			"type": "number",
 			"min": 1,
 			"max": 16
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-pharaons-haut",
-			"libelle": "Le plus chez les autres",
-			"valeur": {
-				"autres": {
+			"label": "Le plus chez les autres",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": "pharaons"
+					"value": "pharaons"
 				}
 			}
 		},
 		{
 			"id": "interne-pharaons-bas",
-			"libelle": "Le moins chez les autres",
-			"valeur": {
-				"autres": {
+			"label": "Le moins chez les autres",
+			"value": {
+				"others": {
 					"operation": "min",
-					"valeur": "pharaons"
+					"value": "pharaons"
 				}
 			}
 		},
 		{
 			"id": "points-pharaons",
-			"libelle": "Points des pharaons",
-			"valeur": {
-				"si": {
+			"label": "Points des pharaons",
+			"value": {
+				"if": {
 					"compare": [
 						"pharaons",
 						">=",
 						"interne-pharaons-haut"
 					]
 				},
-				"alors": {
-					"si": {
+				"then": {
+					"if": {
 						"compare": [
 							"pharaons",
 							">",
 							"interne-pharaons-bas"
 						]
 					},
-					"alors": 5,
-					"sinon": 0
+					"then": 5,
+					"else": 0
 				},
-				"sinon": {
-					"si": {
+				"else": {
+					"if": {
 						"compare": [
 							"pharaons",
 							"<=",
 							"interne-pharaons-bas"
 						]
 					},
-					"alors": -2,
-					"sinon": 0
+					"then": -2,
+					"else": 0
 				}
 			}
 		},
 		{
 			"id": "points-nil",
-			"libelle": "Points du Nil et des crues",
-			"valeur": {
-				"si": {
+			"label": "Points du Nil et des crues",
+			"value": {
+				"if": {
 					"compare": [
 						"crues",
 						">",
 						0
 					]
 				},
-				"alors": {
-					"somme": [
+				"then": {
+					"sum": [
 						"nil",
 						"crues"
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		},
 		{
 			"id": "points-civilisation",
-			"libelle": "Points de civilisation",
-			"valeur": {
+			"label": "Points de civilisation",
+			"value": {
 				"table": {
-					"valeur": "civilisations",
+					"value": "civilisations",
 					"points": [
 						-5,
 						0,
@@ -256,11 +256,11 @@
 		},
 		{
 			"id": "interne-epoque",
-			"libelle": "Points de l'époque",
-			"valeur": {
-				"somme": [
+			"label": "Points de l'époque",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"dieux"
 						]
@@ -268,7 +268,7 @@
 					"points-pharaons",
 					"points-nil",
 					{
-						"produit": [
+						"product": [
 							3,
 							"or"
 						]
@@ -279,12 +279,12 @@
 		},
 		{
 			"id": "points-monuments",
-			"libelle": "Points des monuments",
-			"valeur": {
-				"somme": [
+			"label": "Points des monuments",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": "monuments-types",
+							"value": "monuments-types",
 							"points": [
 								0,
 								1,
@@ -299,130 +299,130 @@
 						}
 					},
 					{
-						"produit": [
+						"product": [
 							5,
 							"monuments-trois"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							10,
 							"monuments-quatre"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							15,
 							"monuments-cinq"
 						]
 					}
 				]
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "interne-soleils-haut",
-			"libelle": "Le plus chez les autres",
-			"valeur": {
-				"autres": {
+			"label": "Le plus chez les autres",
+			"value": {
+				"others": {
 					"operation": "max",
-					"valeur": "soleils"
+					"value": "soleils"
 				}
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "interne-soleils-bas",
-			"libelle": "Le moins chez les autres",
-			"valeur": {
-				"autres": {
+			"label": "Le moins chez les autres",
+			"value": {
+				"others": {
 					"operation": "min",
-					"valeur": "soleils"
+					"value": "soleils"
 				}
 			},
-			"portee": "partie"
+			"scope": "match"
 		},
 		{
 			"id": "points-soleils",
-			"libelle": "Points des soleils",
-			"valeur": {
-				"si": {
+			"label": "Points des soleils",
+			"value": {
+				"if": {
 					"compare": [
 						"soleils",
 						">=",
 						"interne-soleils-haut"
 					]
 				},
-				"alors": {
-					"si": {
+				"then": {
+					"if": {
 						"compare": [
 							"soleils",
 							">",
 							"interne-soleils-bas"
 						]
 					},
-					"alors": 5,
-					"sinon": 0
+					"then": 5,
+					"else": 0
 				},
-				"sinon": {
-					"si": {
+				"else": {
+					"if": {
 						"compare": [
 							"soleils",
 							"<=",
 							"interne-soleils-bas"
 						]
 					},
-					"alors": -5,
-					"sinon": 0
+					"then": -5,
+					"else": 0
 				}
 			},
-			"portee": "partie"
+			"scope": "match"
 		}
 	],
 	"score": {
-		"si": {
+		"if": {
 			"compare": [
 				{
-					"numeroManche": true
+					"roundNumber": true
 				},
 				"=",
 				1
 			]
 		},
-		"alors": {
+		"then": {
 			"max": [
 				0,
 				"interne-epoque"
 			]
 		},
-		"sinon": {
-			"si": {
+		"else": {
+			"if": {
 				"compare": [
 					{
-						"numeroManche": true
+						"roundNumber": true
 					},
 					"=",
 					2
 				]
 			},
-			"alors": {
-				"somme": [
+			"then": {
+				"sum": [
 					"interne-epoque",
 					"perte-non-payee"
 				]
 			},
-			"sinon": "interne-epoque"
+			"else": "interne-epoque"
 		}
 	},
 	"final": {
 		"max": [
 			{
-				"oppose": {
+				"negate": {
 					"total": true
 				}
 			},
 			{
-				"somme": [
+				"sum": [
 					"points-monuments",
 					"points-soleils"
 				]
@@ -430,12 +430,12 @@
 		]
 	},
 	"source": {
-		"titre": "English Rules for RA (règle anglaise de la première édition)",
+		"title": "English Rules for RA (règle anglaise de la première édition)",
 		"url": "https://kubix.com.ua/upload/iblock/47e/6dq2jgtp6w775eebf6yvb2lbxzpl8fvy.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret en anglais, hébergé par une boutique. Le barème a été comparé au texte de l'édition 25th Century Games repris par rulespal.com, qui donne aussi le jeu à 2. Livret français non trouvé : le nom français des tuiles est une traduction."
+		"checkedOn": "2026-12-27",
+		"note": "Livret en anglais, hébergé par une boutique. Le barème a été comparé au texte de l'édition 25th Century Games repris par rulespal.com, qui donne aussi le jeu à 2. Livret français non trouvé : le nom français des tuiles est une traduction."
 	},
-	"remarques": [
+	"notes": [
 		"Après chaque époque, défaussez dieux, crues, or et civilisations. Gardez pharaons, Nil et monuments.",
 		"Pharaons et soleils : tous les ex aequo gagnent ou perdent les points en entier. Si tout le monde est à égalité, personne ne marque ni ne perd.",
 		"Un total ne descend jamais sous 0. L'application s'en charge à la 1re et à la 3e époque ; à la 2e, notez la perte non payée.",

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "bonsai",
 	"version": 1,
-	"nom": "Bonsai",
-	"motsCles": [
+	"name": "Bonsai",
+	"keywords": [
 		"bonsai",
 		"bonsaï",
 		"arbre",
@@ -17,103 +17,103 @@
 		"gigamic",
 		"ravensburger"
 	],
-	"symbole": "arbre",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "tree",
+	"theme": "undergrowth",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place la plus tardive dans l'ordre du tour",
-			"valeur": "position",
-			"sens": "plus-haut"
+			"label": "Place la plus tardive dans l'ordre du tour",
+			"value": "position",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "feuilles",
-			"libelle": "Tuiles Feuilles",
-			"unite": "une tuile Feuilles",
-			"aide": "Nombre de tuiles posées : 3 points chacune. Le Bois et la réserve ne rapportent rien",
+			"label": "Tuiles Feuilles",
+			"unit": "une tuile Feuilles",
+			"help": "Nombre de tuiles posées : 3 points chacune. Le Bois et la réserve ne rapportent rien",
 			"section": "Tuiles du bonsaï",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 52
 		},
 		{
 			"id": "fleurs",
-			"libelle": "Points des Fleurs",
-			"aide": "1 point par côté de Fleur qui ne touche aucune autre tuile, de 0 à 5 par Fleur. Notez le total",
+			"label": "Points des Fleurs",
+			"help": "1 point par côté de Fleur qui ne touche aucune autre tuile, de 0 à 5 par Fleur. Notez le total",
 			"section": "Tuiles du bonsaï",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 130
 		},
 		{
 			"id": "fruits",
-			"libelle": "Tuiles Fruit",
-			"unite": "une tuile Fruit",
-			"aide": "Nombre de tuiles posées : 7 points chacune",
+			"label": "Tuiles Fruit",
+			"unit": "une tuile Fruit",
+			"help": "Nombre de tuiles posées : 7 points chacune",
 			"section": "Tuiles du bonsaï",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 26
 		},
 		{
 			"id": "parchemins",
-			"libelle": "Cartes Parchemin",
-			"aide": "Total des cartes. 1 point par tuile Bois (bourgeon compris) ou Feuilles, 2 par Fleur, Fruit, carte Croissance, Apprenti ou Maître, selon l'image",
+			"label": "Cartes Parchemin",
+			"help": "Total des cartes. 1 point par tuile Bois (bourgeon compris) ou Feuilles, 2 par Fleur, Fruit, carte Croissance, Apprenti ou Maître, selon l'image",
 			"section": "Bonus",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Tuiles Objectif",
-			"aide": "Total des points inscrits sur vos tuiles revendiquées, une au plus par couleur",
+			"label": "Tuiles Objectif",
+			"help": "Total des points inscrits sur vos tuiles revendiquées, une au plus par couleur",
 			"section": "Bonus",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 52
 		},
 		{
 			"id": "position",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "À partir du premier joueur. Le plus tardif gagne. Ne change pas le total",
+			"label": "Place dans l'ordre du tour",
+			"help": "À partir du premier joueur. Le plus tardif gagne. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-feuilles",
-			"libelle": "Points des Feuilles",
-			"valeur": {
-				"produit": [
+			"label": "Points des Feuilles",
+			"value": {
+				"product": [
 					"feuilles",
 					3
 				]
@@ -121,9 +121,9 @@
 		},
 		{
 			"id": "points-fruits",
-			"libelle": "Points des Fruits",
-			"valeur": {
-				"produit": [
+			"label": "Points des Fruits",
+			"value": {
+				"product": [
 					"fruits",
 					7
 				]
@@ -131,7 +131,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-feuilles",
 			"fleurs",
 			"points-fruits",
@@ -140,12 +140,12 @@
 		]
 	},
 	"source": {
-		"titre": "Bonsaï, livret français, DV Games et Gigamic, 2023",
+		"title": "Bonsaï, livret français, DV Games et Gigamic, 2023",
 		"url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=453",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 6, cartes et objectifs page 12, solo pages 7 à 9. Plafond des cartes Parchemin choisi large. L'édition française de Ravensburger n'a pas été lue."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 6, cartes et objectifs page 12, solo pages 7 à 9. Plafond des cartes Parchemin choisi large. L'édition française de Ravensburger n'a pas été lue."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité au total : parmi les ex aequo, la personne qui jouait le plus tard dans l'ordre du tour l'emporte.",
 		"Les tuiles restées en réserve ne rapportent rien.",
 		"En solo, il faut atteindre le total du niveau choisi (80, 100, 120 ou 140) et remplir les objectifs demandés par le livret : l'application ne le vérifie pas."

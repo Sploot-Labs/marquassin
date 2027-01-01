@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie à trois, tuile Objectif bleue (malus de 4 et 2 points)",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois, tuile Objectif bleue (malus de 4 et 2 points)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cercles": 21,
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 74,
 			"B": 78,
 			"C": 69
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par les dollars de sable, cartes Plage négatives",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par les dollars de sable, cartes Plage négatives",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cercles": 20,
@@ -77,18 +77,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 63,
 			"B": 63
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité aux points et aux dollars de sable, départagée par la plus longue chaîne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité aux points et aux dollars de sable, départagée par la plus longue chaîne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cercles": 15,
@@ -116,11 +116,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 59,
 			"B": 59
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

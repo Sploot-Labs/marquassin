@@ -1,76 +1,76 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "uno",
   "version": 1,
-  "nom": "UNO",
-  "symbole": "cartes",
-  "ambiance": "fete",
-  "motsCles": [
+  "name": "UNO",
+  "symbol": "cards",
+  "theme": "party",
+  "keywords": [
     "cartes",
     "mattel",
     "deluxe",
     "couleurs",
     "famille"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 10
   },
-  "mode": "individuel",
-  "manches": null,
-  "seuilFin": 500,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "endThreshold": 500,
+  "winner": "highest",
+  "fields": [
     {
       "id": "termine",
-      "type": "case",
-      "libelle": "A posé toutes ses cartes",
+      "type": "check",
+      "label": "A posé toutes ses cartes",
       "points": 1,
       "exclusive": true,
-      "aide": "Cette personne marque les cartes restées dans les autres mains"
+      "help": "Cette personne marque les cartes restées dans les autres mains"
     },
     {
       "id": "main",
-      "type": "nombre",
-      "libelle": "Cartes restées en main",
+      "type": "number",
+      "label": "Cartes restées en main",
       "min": 0,
       "max": 500,
-      "raccourcis": [
+      "shortcuts": [
         20,
         50
       ],
-      "facultatif": true,
-      "aide": "Valeur des numéros, 20 par +2, Inversion ou Passer, 50 par carte Joker ou +4"
+      "optional": true,
+      "help": "Valeur des numéros, 20 par +2, Inversion ou Passer, 50 par carte Joker ou +4"
     }
   ],
   "score": {
-    "si": {
+    "if": {
       "compare": [
         "termine",
         "=",
         1
       ]
     },
-    "alors": {
-      "autres": {
-        "operation": "somme",
-        "valeur": "main"
+    "then": {
+      "others": {
+        "operation": "sum",
+        "value": "main"
       }
     },
-    "sinon": {
-      "produit": [
+    "else": {
+      "product": [
         "main",
         0
       ]
     }
   },
   "source": {
-    "titre": "Notice UNO Deluxe, Mattel",
+    "title": "Notice UNO Deluxe, Mattel",
     "url": "https://service.mattel.com/instruction_sheets/M2062-Eng.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Notice anglaise de l'édition Deluxe M2062. La notice française Mattel du UNO classique (FFK04) donne le même décompte."
+    "checkedOn": "2026-12-25",
+    "note": "Notice anglaise de l'édition Deluxe M2062. La notice française Mattel du UNO classique (FFK04) donne le même décompte."
   },
-  "remarques": [
+  "notes": [
     "La première personne à 500 points gagne.",
     "Si la dernière carte posée est un +2 ou un +4, la personne suivante pioche avant le décompte.",
     "Les cartes spéciales de certaines éditions, Mélanger les mains ou à personnaliser, valent 40 points.",

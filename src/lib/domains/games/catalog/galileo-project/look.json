@@ -1,37 +1,37 @@
 {
-	"titre": "Qui aménagera les lunes de Jupiter ?",
-	"champs": {
+	"title": "Qui aménagera les lunes de Jupiter ?",
+	"fields": {
 		"io": {
-			"icone": "planete",
-			"teinte": "orange"
+			"icon": "planet",
+			"tint": "orange"
 		},
 		"europe": {
-			"icone": "planete",
-			"teinte": "jaune"
+			"icon": "planet",
+			"tint": "yellow"
 		},
 		"ganymede": {
-			"icone": "planete",
-			"teinte": "gris"
+			"icon": "planet",
+			"tint": "gray"
 		},
 		"callisto": {
-			"icone": "robot",
-			"teinte": "rouge"
+			"icon": "robot",
+			"tint": "red"
 		},
 		"personnages": {
-			"icone": "joueurs",
-			"teinte": "violet"
+			"icon": "players",
+			"tint": "purple"
 		},
 		"technologies": {
-			"icone": "reglages",
-			"teinte": "rose"
+			"icon": "settings",
+			"tint": "pink"
 		},
 		"objectifs": {
-			"icone": "medaille",
-			"teinte": "bleu"
+			"icon": "medal",
+			"tint": "blue"
 		},
 		"influence": {
-			"icone": "drapeau",
-			"teinte": "turquoise"
+			"icon": "flag",
+			"tint": "turquoise"
 		}
 	}
 }

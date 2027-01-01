@@ -32,10 +32,10 @@ const startsWord = (text: string, word: string) => ` ${text}`.includes(` ${word}
 
 /** The smaller the number, the better the game matches the search. `null`: it does not match. */
 function matchScore(j: CatalogEntry, q: string, words: string[]): number | null {
-	const name = normalize(j.nom);
+	const name = normalize(j.name);
 	if (name === q) return 0;
 	if (name.startsWith(q)) return 1;
-	const keywords = j.motsCles.map(normalize);
+	const keywords = j.keywords.map(normalize);
 	let total = 2;
 	for (const word of words) {
 		const place = ` ${name}`.indexOf(` ${word}`);
@@ -68,7 +68,7 @@ export function search<J extends CatalogEntry>(games: J[], query: string): J[] {
 		const knownWords = text.split(' ');
 		return isClose(joined, text.replaceAll(' ', '')) || words.every((m) => knownWords.some((c) => c === m || isClose(m, c)));
 	};
-	const byName = games.filter((j) => matches(normalize(j.nom)));
+	const byName = games.filter((j) => matches(normalize(j.name)));
 	/* A close name rules out close keywords: « pixis » aims at Pixies, not at a game by Pixie Games. */
-	return byName.length ? byName : games.filter((j) => matches(normalize([j.nom, ...j.motsCles].join(' '))));
+	return byName.length ? byName : games.filter((j) => matches(normalize([j.name, ...j.keywords].join(' '))));
 }

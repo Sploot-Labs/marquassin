@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : les pièces et les dragons lunaires renversent la tête",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : les pièces et les dragons lunaires renversent la tête",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 62,
@@ -18,18 +18,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 75
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux Dragons Artisans en main",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux Dragons Artisans en main",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 60,
@@ -49,18 +49,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux denrées",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux denrées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"reputation": 50,
@@ -87,12 +87,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60,
 			"C": 41
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

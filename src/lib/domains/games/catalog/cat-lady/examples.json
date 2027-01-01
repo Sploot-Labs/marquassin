@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 6 : 9 points de jouets pour A (5 + 3 + 1), tout le reste et l'adversaire sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 6 : 9 points de jouets pour A (5 + 3 + 1), tout le reste et l'adversaire sont inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"nourris": 5,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 18
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalités aux costumes et à la nourriture en trop, série de 5, aucun costume",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalités aux costumes et à la nourriture en trop, série de 5, aucun costume",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"nourris": 6,
@@ -97,19 +97,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 45,
 			"B": 27,
 			"C": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes à égalité aux costumes, soit 1,5 point chacune, et aucun reste",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes à égalité aux costumes, soit 1,5 point chacune, et aucun reste",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"nourris": 4,
@@ -175,20 +175,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 13.5,
 			"B": 11.5,
 			"C": 9.5,
 			"D": 2.5
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité au total, départagée par les chats nourris",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité au total, départagée par les chats nourris",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"nourris": 4,
@@ -222,11 +222,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,8 +1,8 @@
 [
   {
-    "nom": "exemple du livret, Stanley à 64 points",
-    "manches": 1,
-    "saisies": {
+    "name": "exemple du livret, Stanley à 64 points",
+    "rounds": 1,
+    "entries": {
       "Stanley": {
         "0": {
           "nt": 38,
@@ -35,19 +35,19 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "Stanley": 64,
       "Kim": 53,
       "Robinson": 44
     },
-    "gagnants": [
+    "winners": [
       "Stanley"
     ]
   },
   {
-    "nom": "à deux, seconde place sans valeur et égalité départagée aux mégacrédits",
-    "manches": 1,
-    "saisies": {
+    "name": "à deux, seconde place sans valeur et égalité départagée aux mégacrédits",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "nt": 40,
@@ -73,11 +73,11 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 80,
       "B": 80
     },
-    "gagnants": [
+    "winners": [
       "B"
     ]
   }

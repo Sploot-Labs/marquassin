@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemples du livret, page 7, réunis : 15, 8 et 18 points (A), puis 9 points chacun (A, B) ; le reste est inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemples du livret, page 7, réunis : 15, 8 et 18 points (A), puis 9 points chacun (A, B) ; le reste est inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"coton": 6,
@@ -28,19 +28,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 17,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre joueurs, deuxièmes à égalité partout, une enchère",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre joueurs, deuxièmes à égalité partout, une enchère",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gloire": 30,
@@ -99,20 +99,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 100,
 			"B": 70,
 			"C": 76,
 			"D": 32
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : deux joueurs, tout à égalité (coton le plus rare, puis tabac), victoire départagée à l'argent restant",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : deux joueurs, tout à égalité (coton le plus rare, puis tabac), victoire départagée à l'argent restant",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gloire": 20,
@@ -142,18 +142,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 49,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : deux joueurs, le deuxième ne marque rien aux classements",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : deux joueurs, le deuxième ne marque rien aux classements",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gloire": 10,
@@ -183,18 +183,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois joueurs à égalité partout, 6 points pour les contrats, 12 pour les villages",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois joueurs à égalité partout, 6 points pour les contrats, 12 pour les villages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gloire": 12,
@@ -238,19 +238,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 29,
 			"C": 28
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois premiers à égalité aux contrats, 6 points chacun, quatre aux villages, 9 chacun",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois premiers à égalité aux contrats, 6 points chacun, quatre aux villages, 9 chacun",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gloire": 10,
@@ -308,20 +308,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 25,
 			"B": 26,
 			"C": 27,
 			"D": 22
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "exemple inventé : partie en solitaire, 6 contrats et 12 villages",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : partie en solitaire, 6 contrats et 12 villages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gloire": 40,
@@ -337,17 +337,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 124
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : variante des marchandises importées fixes, 4 points chacune",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : variante des marchandises importées fixes, 4 points chacune",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"gloire": 10,
@@ -379,11 +379,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 54,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

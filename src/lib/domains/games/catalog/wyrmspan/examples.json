@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "partie inventée, calculée à la main, 7 éléments restants pour 1 point",
-		"manches": 1,
-		"saisies": {
+		"name": "partie inventée, calculée à la main, 7 éléments restants pour 1 point",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"dragons": 34,
@@ -27,18 +27,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 77,
 			"B": 68
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité inventée, départagée aux dragons visibles, encore partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité inventée, départagée aux dragons visibles, encore partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"dragons": 40,
@@ -62,12 +62,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50,
 			"C": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B",
 			"C"
 		]

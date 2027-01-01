@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "world-wonders",
 	"version": 1,
-	"nom": "World Wonders",
-	"motsCles": [
+	"name": "World Wonders",
+	"keywords": [
 		"merveilles",
 		"monuments",
 		"cité",
@@ -14,124 +14,124 @@
 		"meeple br",
 		"antiquité"
 	],
-	"symbole": "colonne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "column",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Monuments construits",
-			"valeur": "nombre-monuments",
-			"sens": "plus-haut"
+			"label": "Monuments construits",
+			"value": "nombre-monuments",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "population",
-			"libelle": "Anneaux de population",
-			"unite": "un anneau",
-			"aide": "Anneaux atteints ou dépassés sur votre piste Population, 1 point chacun",
+			"label": "Anneaux de population",
+			"unit": "un anneau",
+			"help": "Anneaux atteints ou dépassés sur votre piste Population, 1 point chacun",
 			"section": "Population",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "nourriture",
-			"libelle": "Nourriture",
-			"aide": "Case atteinte sur la piste verte",
+			"label": "Nourriture",
+			"help": "Case atteinte sur la piste verte",
 			"section": "Pistes de ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "poterie",
-			"libelle": "Poterie",
-			"aide": "Case atteinte sur la piste rouge",
+			"label": "Poterie",
+			"help": "Case atteinte sur la piste rouge",
 			"section": "Pistes de ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "engrenages",
-			"libelle": "Engrenages",
-			"aide": "Case atteinte sur la piste bleue",
+			"label": "Engrenages",
+			"help": "Case atteinte sur la piste bleue",
 			"section": "Pistes de ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "monuments",
-			"libelle": "Points des monuments",
-			"aide": "Additionnez les anneaux de vos cartes Monument",
+			"label": "Points des monuments",
+			"help": "Additionnez les anneaux de vos cartes Monument",
 			"section": "Cité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "naturelles",
-			"libelle": "Ressources naturelles",
-			"unite": "une ressource naturelle",
-			"aide": "Icônes encore visibles qui touchent au moins un élément construit, 1 point chacune",
+			"label": "Ressources naturelles",
+			"unit": "une ressource naturelle",
+			"help": "Icônes encore visibles qui touchent au moins un élément construit, 1 point chacune",
 			"section": "Cité",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "quartiers",
-			"libelle": "Quartiers",
-			"unite": "un quartier",
-			"aide": "Tuiles Bâtiment qui ne touchent aucune case verte vide, 1 point chacune",
+			"label": "Quartiers",
+			"unit": "un quartier",
+			"help": "Tuiles Bâtiment qui ne touchent aucune case verte vide, 1 point chacune",
 			"section": "Cité",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 80
 		},
 		{
 			"id": "emprunt",
-			"libelle": "Emprunt non remboursé",
-			"aide": "2 points de moins",
+			"label": "Emprunt non remboursé",
+			"help": "2 points de moins",
 			"section": "Cité",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": -2
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Cartes Objectif",
-			"aide": "Total de vos points sur les 3 cartes. Laissez vide sans le mode avancé",
+			"label": "Cartes Objectif",
+			"help": "Total de vos points sur les 3 cartes. Laissez vide sans le mode avancé",
 			"section": "Mode avancé",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "nombre-monuments",
-			"libelle": "Nombre de monuments",
-			"aide": "Monuments que vous avez construits",
+			"label": "Nombre de monuments",
+			"help": "Monuments que vous avez construits",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 21
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "ressource-faible",
-			"libelle": "Ressource la moins produite",
-			"valeur": {
+			"label": "Ressource la moins produite",
+			"value": {
 				"min": [
 					"nourriture",
 					"poterie",
@@ -141,7 +141,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"population",
 			"ressource-faible",
 			"monuments",
@@ -149,7 +149,7 @@
 			"quartiers",
 			"emprunt",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"objectifs",
 					0
 				]
@@ -157,12 +157,12 @@
 		]
 	},
 	"source": {
-		"titre": "World Wonders, règle française, Super Meeple, « Fin de la partie et décompte final », page 5",
+		"title": "World Wonders, règle française, Super Meeple, « Fin de la partie et décompte final », page 5",
 		"url": "https://cdn.shopify.com/s/files/1/0354/4137/7413/files/World-wonders-regle-du-jeu.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne chiffre que la ressource la moins produite, pas un décompte complet. Les maximums sont des garde-fous larges, sauf ceux des quartiers et du nombre de monuments, tirés du matériel. Extensions Mundo et Europa non prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne chiffre que la ressource la moins produite, pas un décompte complet. Les maximums sont des garde-fous larges, sauf ceux des quartiers et du nombre de monuments, tirés du matériel. Extensions Mundo et Europa non prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"Seule la ressource la moins produite rapporte : ses points sont ceux de la case atteinte.",
 		"On ne peut avoir qu'un seul emprunt à la fois.",
 		"Mode avancé : à égalité pour la première place d'un objectif, additionnez les points des deux places et donnez-en la moitié, arrondie au supérieur, à chaque personne concernée. À égalité pour la seconde place, chacun marque 1 point.",

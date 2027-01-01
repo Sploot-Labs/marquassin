@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "galactic-cruise",
 	"version": 1,
-	"nom": "Galactic Cruise",
-	"motsCles": [
+	"name": "Galactic Cruise",
+	"keywords": [
 		"croisière",
 		"espace",
 		"fusée",
@@ -17,178 +17,178 @@
 		"o'toole",
 		"ouvriers"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cubes sur toute la piste Progression",
-			"valeur": "cubes-total",
-			"sens": "plus-haut"
+			"label": "Cubes sur toute la piste Progression",
+			"value": "cubes-total",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Réputation",
-			"valeur": "reputation",
-			"sens": "plus-haut"
+			"label": "Réputation",
+			"value": "reputation",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Points des cockpits",
-			"valeur": "points-cockpits",
-			"sens": "plus-haut"
+			"label": "Points des cockpits",
+			"value": "points-cockpits",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Place la plus lointaine dans l'ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-haut"
+			"label": "Place la plus lointaine dans l'ordre du tour",
+			"value": "ordre",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final, RGA A et B comprises. Ajoutez 100 ou 200 si votre jeton le montre",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final, RGA A et B comprises. Ajoutez 100 ou 200 si votre jeton le montre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "possessions",
-			"libelle": "Possessions restantes",
-			"aide": "Comptez ensemble ressources, crédits, pubs, cartes Projet et plans. 3 possessions donnent 1 point",
-			"type": "nombre",
+			"label": "Possessions restantes",
+			"help": "Comptez ensemble ressources, crédits, pubs, cartes Projet et plans. 3 possessions donnent 1 point",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "reputation",
-			"libelle": "Réputation",
-			"aide": "La case de votre pion, de 0 à 18. 3 points dès 7, 8 points dès 11, 15 points dès 15",
-			"type": "nombre",
+			"label": "Réputation",
+			"help": "La case de votre pion, de 0 à 18. 3 points dès 7, 8 points dès 11, 15 points dès 15",
+			"type": "number",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "cubes",
-			"libelle": "Vos cubes dans la section 3",
-			"unite": "un cube",
-			"aide": "Avec ceux de la zone de débordement. N'ajoutez pas le cube de la meilleure réputation, l'application s'en charge",
+			"label": "Vos cubes dans la section 3",
+			"unit": "un cube",
+			"help": "Avec ceux de la zone de débordement. N'ajoutez pas le cube de la meilleure réputation, l'application s'en charge",
 			"section": "Progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "ailes",
-			"libelle": "Icônes Ailes révélées",
-			"unite": "une icône Ailes",
-			"aide": "Une au départ, plus une par objectif d'entreprise accompli",
+			"label": "Icônes Ailes révélées",
+			"unit": "une icône Ailes",
+			"help": "Une au départ, plus une par objectif d'entreprise accompli",
 			"section": "Progression",
-			"type": "compteur",
+			"type": "counter",
 			"min": 1,
 			"max": 4
 		},
 		{
 			"id": "segments",
-			"libelle": "Points des segments",
-			"aide": "Additionnez les points inscrits sur tous les segments de vos vaisseaux",
+			"label": "Points des segments",
+			"help": "Additionnez les points inscrits sur tous les segments de vos vaisseaux",
 			"section": "Vaisseaux",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "cockpits",
-			"libelle": "Points des cockpits",
-			"aide": "Additionnez les points gagnés selon le critère de chaque cockpit, sans retirer les pénalités",
+			"label": "Points des cockpits",
+			"help": "Additionnez les points gagnés selon le critère de chaque cockpit, sans retirer les pénalités",
 			"section": "Vaisseaux",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "non-lances",
-			"libelle": "Vaisseaux jamais lancés",
-			"unite": "un vaisseau jamais lancé",
-			"aide": "Chacun coûte 5 points",
+			"label": "Vaisseaux jamais lancés",
+			"unit": "un vaisseau jamais lancé",
+			"help": "Chacun coûte 5 points",
 			"section": "Vaisseaux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "developpements",
-			"libelle": "Colonne de développements vide",
-			"aide": "La colonne entièrement vide la plus à droite sur votre plateau Joueur",
+			"label": "Colonne de développements vide",
+			"help": "La colonne entièrement vide la plus à droite sur votre plateau Joueur",
 			"section": "Développements",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Aucune"
+					"value": 0,
+					"label": "Aucune"
 				},
 				{
-					"valeur": 5,
-					"libelle": "5 points"
+					"value": 5,
+					"label": "5 points"
 				},
 				{
-					"valeur": 15,
-					"libelle": "15 points"
+					"value": 15,
+					"label": "15 points"
 				},
 				{
-					"valeur": 30,
-					"libelle": "30 points"
+					"value": 30,
+					"label": "30 points"
 				}
 			]
 		},
 		{
 			"id": "cubes-total",
-			"libelle": "Vos cubes sur toute la piste",
-			"unite": "un cube",
-			"aide": "Sections 1, 2 et 3, débordement compris. Ne change pas le total",
+			"label": "Vos cubes sur toute la piste",
+			"unit": "un cube",
+			"help": "Sections 1, 2 et 3, débordement compris. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "La 1re place est celle du jeton Premier joueur. Ne change pas le total",
+			"label": "Place dans l'ordre du tour",
+			"help": "La 1re place est celle du jeton Premier joueur. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-possessions",
-			"libelle": "Points des possessions",
-			"valeur": {
+			"label": "Points des possessions",
+			"value": {
 				"quotient": [
 					"possessions",
 					3
@@ -197,11 +197,11 @@
 		},
 		{
 			"id": "points-reputation",
-			"libelle": "Points de réputation",
-			"valeur": {
-				"paliers": {
-					"valeur": "reputation",
-					"seuils": [
+			"label": "Points de réputation",
+			"value": {
+				"tiers": {
+					"value": "reputation",
+					"thresholds": [
 						[
 							0,
 							0
@@ -224,18 +224,18 @@
 		},
 		{
 			"id": "interne-cube-bonus",
-			"libelle": "Cube de la meilleure réputation",
-			"valeur": {
-				"si": {
+			"label": "Cube de la meilleure réputation",
+			"value": {
+				"if": {
 					"compare": [
 						"reputation",
 						">=",
 						{
-							"siVide": [
+							"ifEmpty": [
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "reputation"
+										"value": "reputation"
 									}
 								},
 								-1
@@ -243,20 +243,20 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "points-progression",
-			"libelle": "Points de progression",
-			"valeur": {
-				"produit": [
+			"label": "Points de progression",
+			"value": {
+				"product": [
 					{
 						"difference": [
 							"cubes",
 							{
-								"oppose": "interne-cube-bonus"
+								"negate": "interne-cube-bonus"
 							}
 						]
 					},
@@ -266,12 +266,12 @@
 		},
 		{
 			"id": "points-cockpits",
-			"libelle": "Cockpits, pénalités déduites",
-			"valeur": {
+			"label": "Cockpits, pénalités déduites",
+			"value": {
 				"difference": [
 					"cockpits",
 					{
-						"produit": [
+						"product": [
 							"non-lances",
 							5
 						]
@@ -281,7 +281,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-possessions",
 			"points-reputation",
@@ -292,12 +292,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Galactic Cruise, Super Meeple, livret français",
+		"title": "Règle Galactic Cruise, Super Meeple, livret français",
 		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/Rulebook-v24_FR_comp.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et exemple page 32, RGA A et B page 31, solo page 43. Les paliers de réputation et les points des colonnes de développements sont lus sur les images du livret. Les extensions ne sont pas prises en compte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et exemple page 32, RGA A et B page 31, solo page 43. Les paliers de réputation et les points des colonnes de développements sont lus sur les images du livret. Les extensions ne sont pas prises en compte."
 	},
-	"remarques": [
+	"notes": [
 		"La meilleure réputation donne un cube de plus au décompte de progression. En cas d'égalité, toutes les personnes concernées en profitent.",
 		"En solo, ajoutez Rachel à la partie : elle peut vous prendre le cube de la meilleure réputation. Mettez 0 à ses possessions. Ses cockpits rapportent leurs points imprimés plus ceux de leurs segments.",
 		"Variante du conseil d'administration exigeant : ne comptez aucun point pour les vaisseaux jamais lancés, la pénalité de 5 points reste."

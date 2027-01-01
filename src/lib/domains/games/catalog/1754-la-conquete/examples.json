@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "victoire au nombre de marqueurs",
-		"manches": 1,
-		"saisies": {
+		"name": "victoire au nombre de marqueurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"controle": 7
@@ -14,18 +14,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 7,
 			"B": 5
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité, match nul",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, match nul",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"controle": 6
@@ -37,11 +37,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : décompte complet à trois",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 98,
@@ -43,19 +43,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 106,
 			"C": 142
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux plats, boissons et couronnes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux plats, boissons et couronnes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 80,
@@ -83,18 +83,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 86,
 			"B": 86
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : hôtel complet contre hôtel vide avec trois hôtes au Café",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : hôtel complet contre hôtel vide avec trois hôtes au Café",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 150,
@@ -122,11 +122,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 220,
 			"B": -11
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

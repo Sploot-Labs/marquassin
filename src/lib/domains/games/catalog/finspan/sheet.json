@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "finspan",
 	"version": 1,
-	"nom": "Finspan",
-	"motsCles": [
+	"name": "Finspan",
+	"keywords": [
 		"poissons",
 		"océan",
 		"matagot",
@@ -14,131 +14,131 @@
 		"juvéniles",
 		"un jeu wingspan"
 	],
-	"symbole": "poisson",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "fish",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cartes Poisson en main",
-			"valeur": {
-				"siVide": [
+			"label": "Cartes Poisson en main",
+			"value": {
+				"ifEmpty": [
 					"main",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "semaine-1",
-			"libelle": "Succès, 1re semaine",
-			"aide": "Succès de la semaine. Côté B : ajoutez 3 points si vous en avez marqué le plus",
+			"label": "Succès, 1re semaine",
+			"help": "Succès de la semaine. Côté B : ajoutez 3 points si vous en avez marqué le plus",
 			"section": "Succès des semaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "semaine-2",
-			"libelle": "Succès, 2e semaine",
-			"aide": "Succès de la semaine. Côté B : ajoutez 3 points si vous en avez marqué le plus",
+			"label": "Succès, 2e semaine",
+			"help": "Succès de la semaine. Côté B : ajoutez 3 points si vous en avez marqué le plus",
 			"section": "Succès des semaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "semaine-3",
-			"libelle": "Succès, 3e semaine",
-			"aide": "Succès de la semaine. Côté B : ajoutez 3 points si vous en avez marqué le plus",
+			"label": "Succès, 3e semaine",
+			"help": "Succès de la semaine. Côté B : ajoutez 3 points si vous en avez marqué le plus",
 			"section": "Succès des semaines",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "fin",
-			"libelle": "Points « Fin de partie »",
-			"aide": "Capacités jaunes de vos poissons visibles, pas des poissons consommés",
+			"label": "Points « Fin de partie »",
+			"help": "Capacités jaunes de vos poissons visibles, pas des poissons consommés",
 			"section": "Points des cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "poissons",
-			"libelle": "Poissons visibles",
-			"aide": "Points imprimés sur vos poissons, sauf ceux qui sont consommés",
+			"label": "Poissons visibles",
+			"help": "Points imprimés sur vos poissons, sauf ceux qui sont consommés",
 			"section": "Points des cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 250
 		},
 		{
 			"id": "oeufs",
-			"libelle": "Œufs",
-			"unite": "un œuf",
-			"aide": "1 point par œuf",
+			"label": "Œufs",
+			"unit": "un œuf",
+			"help": "1 point par œuf",
 			"section": "Dans votre océan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "juveniles",
-			"libelle": "Juvéniles",
-			"unite": "un juvénile",
-			"aide": "1 point par juvénile hors des bancs",
+			"label": "Juvéniles",
+			"unit": "un juvénile",
+			"help": "1 point par juvénile hors des bancs",
 			"section": "Dans votre océan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "bancs",
-			"libelle": "Bancs",
-			"unite": "un banc",
-			"aide": "6 points par banc",
+			"label": "Bancs",
+			"unit": "un banc",
+			"help": "6 points par banc",
 			"section": "Dans votre océan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "consommes",
-			"libelle": "Poissons consommés",
-			"unite": "un poisson consommé",
-			"aide": "1 point par carte ou poisson fourrage placé sous un poisson",
+			"label": "Poissons consommés",
+			"unit": "un poisson consommé",
+			"help": "1 point par carte ou poisson fourrage placé sous un poisson",
 			"section": "Dans votre océan",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "main",
-			"libelle": "Cartes Poisson en main",
-			"unite": "une carte en main",
-			"aide": "Aucun point : elles départagent",
+			"label": "Cartes Poisson en main",
+			"unit": "une carte en main",
+			"help": "Aucun point : elles départagent",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 100
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-bancs",
-			"libelle": "Points des bancs",
-			"valeur": {
-				"produit": [
+			"label": "Points des bancs",
+			"value": {
+				"product": [
 					"bancs",
 					6
 				]
@@ -146,7 +146,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"semaine-1",
 			"semaine-2",
 			"semaine-3",
@@ -159,12 +159,12 @@
 		]
 	},
 	"source": {
-		"titre": "Finspan, livret de règles français, Matagot (2025)",
+		"title": "Finspan, livret de règles français, Matagot (2025)",
 		"url": "https://cdn10.trictrac.net/trictrac/6b/40/d8ea53d32c5a5acfdec38a360f93e10b8a5add2a7ce2cf7226a5078315a8.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par Tric Trac. Jeu de base seulement. Le mode solo a son propre livret (Nautoma), qui n'a pas été lu. Les maximums sont des bornes larges, le livret n'en donne pas."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par Tric Trac. Jeu de base seulement. Le mode solo a son propre livret (Nautoma), qui n'a pas été lu. Les maximums sont des bornes larges, le livret n'en donne pas."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, activez les capacités « Fin de partie » qui ne rapportent pas de points.",
 		"Plateau Succès, côté B : le bonus de 3 points va à chaque personne à égalité pour le plus de points de la semaine.",
 		"Égalité : le plus de cartes Poisson en main l'emporte, puis la victoire est partagée."

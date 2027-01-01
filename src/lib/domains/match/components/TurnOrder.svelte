@@ -20,8 +20,8 @@
 </script>
 
 <section class="stack tight" aria-labelledby="ordre">
-	<h2 id="ordre">{mode === 'equipes' ? 'Équipes' : 'Ordre du tour'}</h2>
-	{#if mode === 'equipes'}
+	<h2 id="ordre">{mode === 'teams' ? 'Équipes' : 'Ordre du tour'}</h2>
+	{#if mode === 'teams'}
 		<div class="line">
 			<label for="nb">Nombre d'équipes</label>
 			<select id="nb" class="btn" bind:value={teams.count}>
@@ -32,19 +32,19 @@
 	<ol class="order paper">
 		{#each players as j, i (j.id)}
 			<li>
-				<span class="place"><span class="digits quiet">{i + 1}</span><Token {...j} /><span>{j.nom}</span></span>
-				{#if mode === 'equipes'}
+				<span class="place"><span class="digits quiet">{i + 1}</span><Token {...j} /><span>{j.name}</span></span>
+				{#if mode === 'teams'}
 					<select
 						class="btn"
-						aria-label="Équipe de {j.nom}"
+						aria-label="Équipe de {j.name}"
 						value={teamOf(teams, j.id, i)}
 						onchange={(e) => (teams.choices[j.id] = Number(e.currentTarget.value))}
 					>
 						{#each { length: teams.count }, n}<option value={n}>Équipe {n + 1}</option>{/each}
 					</select>
 				{:else if i > 0}
-					<button class="btn" type="button" aria-label="Avancer {j.nom} d'une place" onclick={() => onMoveUp(i)}>
-						<Icon name="haut" />
+					<button class="btn" type="button" aria-label="Avancer {j.name} d'une place" onclick={() => onMoveUp(i)}>
+						<Icon name="up" />
 					</button>
 				{/if}
 			</li>

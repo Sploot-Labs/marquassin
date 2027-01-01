@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : réseau d'Ann seul, 9 comptoirs et Clés à 3 (adversaire et cases à 0 inventés)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : réseau d'Ann seul, 9 comptoirs et Clés à 3 (adversaire et cases à 0 inventés)",
+		"rounds": 1,
+		"entries": {
 			"Ann": {
 				"0": {
 					"piste": 0,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Ann": 27,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"Ann"
 		]
 	},
 	{
-		"nom": "inventé : décompte complet à trois, toutes les catégories",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : décompte complet à trois, toutes les catégories",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 21,
@@ -74,19 +74,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 85,
 			"B": 65,
 			"C": 75
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par la capacité Actions",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par la capacité Actions",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 20,
@@ -110,18 +110,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 39
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : Actions à égalité, le plus gros réseau l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Actions à égalité, le plus gros réseau l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -145,11 +145,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,37 +1,37 @@
 {
-	"titre": "Qui domine la Hanse ?",
-	"champs": {
+	"title": "Qui domine la Hanse ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"capacites": {
-			"icone": "livreouvert",
-			"teinte": "violet"
+			"icon": "open-book",
+			"tint": "purple"
 		},
 		"jetons": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"coellen": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"villes": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"comptoirs": {
-			"icone": "cube",
-			"teinte": "bleu"
+			"icon": "cube",
+			"tint": "blue"
 		},
 		"cles": {
-			"icone": "cle",
-			"teinte": "gris"
+			"icon": "key",
+			"tint": "gray"
 		},
 		"actions": {
-			"icone": "main",
-			"teinte": "vert"
+			"icon": "hand",
+			"tint": "green"
 		}
 	}
 }

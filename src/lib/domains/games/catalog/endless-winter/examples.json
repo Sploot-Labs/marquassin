@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : A réunit les exemples partiels du livret, piste de score et adversaire inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : A réunit les exemples partiels du livret, piste de score et adversaire inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 68,
 			"B": 65
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : quatre personnes, tous les encarts et les paliers",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre personnes, tous les encarts et les paliers",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -83,20 +83,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 87,
 			"B": 73,
 			"C": 60,
 			"D": 44
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : marqueurs jamais avancés, aucun point pour les ressources ni pour les cartes Enterrées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : marqueurs jamais avancés, aucun point pour les ressources ni pour les cartes Enterrées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -131,19 +131,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 51,
 			"C": 49
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'Ordre des Tours",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'Ordre des Tours",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -169,11 +169,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

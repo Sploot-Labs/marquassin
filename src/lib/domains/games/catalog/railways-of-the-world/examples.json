@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : carte Baron réussie, manquée ou sans objet",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : carte Baron réussie, manquée ou sans objet",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 52,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 49,
 			"C": 31
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux liaisons terminées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux liaisons terminées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 45,
@@ -63,18 +63,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : même total, mêmes liaisons, départage à l'argent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même total, mêmes liaisons, départage à l'argent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -94,18 +94,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : cases facultatives laissées vides, plus d'obligations que de points",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cases facultatives laissées vides, plus d'obligations que de points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 21,
@@ -119,11 +119,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 17,
 			"B": -2
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

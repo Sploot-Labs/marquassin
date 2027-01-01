@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "great-western-trail-argentine",
 	"version": 1,
-	"nom": "Great Western Trail : Argentine",
-	"motsCles": [
+	"name": "Great Western Trail : Argentine",
+	"keywords": [
 		"great western trail argentina",
 		"great western",
 		"gwt",
@@ -16,121 +16,121 @@
 		"pfister",
 		"eggertspiele"
 	],
-	"symbole": "boeuf",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "ox",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "pesos",
-			"libelle": "Argent restant",
-			"aide": "Nombre de pesos : 1 point par tranche complète de 5",
-			"type": "nombre",
+			"label": "Argent restant",
+			"help": "Nombre de pesos : 1 point par tranche complète de 5",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments",
-			"aide": "Points inscrits sur vos tuiles Bâtiment posées sur le plateau de jeu",
-			"type": "nombre",
+			"label": "Bâtiments",
+			"help": "Points inscrits sur vos tuiles Bâtiment posées sur le plateau de jeu",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "navires",
-			"libelle": "Navires",
-			"aide": "Points débloqués par vos disques sur les navires, moins les points négatifs",
-			"type": "nombre",
+			"label": "Navires",
+			"help": "Points débloqués par vos disques sur les navires, moins les points négatifs",
+			"type": "number",
 			"min": -60,
 			"max": 150
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes d'Europe",
-			"aide": "Points débloqués par vos disques sur les plans des villes, quais compris",
-			"type": "nombre",
+			"label": "Villes d'Europe",
+			"help": "Points débloqués par vos disques sur les plans des villes, quais compris",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "gares",
-			"libelle": "Gares",
-			"aide": "Points inscrits à côté des gares où vous avez un disque ; la dernière compte une fois par disque",
-			"type": "nombre",
+			"label": "Gares",
+			"help": "Points inscrits à côté des gares où vous avez un disque ; la dernière compte une fois par disque",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "fermiers",
-			"libelle": "Tuiles Fermier",
-			"unite": "une tuile Fermier",
-			"aide": "Nombre de tuiles devant vous, sans celles posées sur votre plateau individuel : 2 points chacune",
-			"type": "compteur",
+			"label": "Tuiles Fermier",
+			"unit": "une tuile Fermier",
+			"help": "Nombre de tuiles devant vous, sans celles posées sur votre plateau individuel : 2 points chacune",
+			"type": "counter",
 			"min": 0,
 			"max": 51
 		},
 		{
 			"id": "betail",
-			"libelle": "Cartes Bétail et Fatigue",
-			"aide": "Points de toutes vos cartes (main, pioche et défausse), moins les points négatifs",
-			"type": "nombre",
+			"label": "Cartes Bétail et Fatigue",
+			"help": "Points de toutes vos cartes (main, pioche et défausse), moins les points négatifs",
+			"type": "number",
 			"min": -60,
 			"max": 200
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Cartes Objectif",
-			"aide": "Points des cartes entièrement remplies, moins les points négatifs des autres cartes de votre zone",
-			"type": "nombre",
+			"label": "Cartes Objectif",
+			"help": "Points des cartes entièrement remplies, moins les points négatifs des autres cartes de votre zone",
+			"type": "number",
 			"min": -60,
 			"max": 100
 		},
 		{
 			"id": "chefs",
-			"libelle": "Chefs de gare",
-			"aide": "Points rapportés par les tâches de vos tuiles Chef de gare",
-			"type": "nombre",
+			"label": "Chefs de gare",
+			"help": "Points rapportés par les tâches de vos tuiles Chef de gare",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "travailleurs",
-			"libelle": "Travailleurs des cases 5 et 6",
-			"unite": "un travailleur",
-			"aide": "Nombre de travailleurs sur la cinquième ou la sixième case d'une rangée de votre plateau : 4 points chacun",
-			"type": "compteur",
+			"label": "Travailleurs des cases 5 et 6",
+			"unit": "un travailleur",
+			"help": "Nombre de travailleurs sur la cinquième ou la sixième case d'une rangée de votre plateau : 4 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "disque",
-			"libelle": "Emplacement à 2 points libéré",
-			"aide": "À cocher si vous avez retiré le disque placé sous le 2, sur votre plateau individuel",
-			"facultatif": true,
-			"type": "case",
+			"label": "Emplacement à 2 points libéré",
+			"help": "À cocher si vous avez retiré le disque placé sous le 2, sur votre plateau individuel",
+			"optional": true,
+			"type": "check",
 			"points": 2
 		},
 		{
 			"id": "jeton",
-			"libelle": "Jeton Marché de l'emploi",
-			"aide": "Pour la personne qui a déclenché la fin de la partie : 2 points",
-			"facultatif": true,
-			"type": "case",
+			"label": "Jeton Marché de l'emploi",
+			"help": "Pour la personne qui a déclenché la fin de la partie : 2 points",
+			"optional": true,
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-argent",
-			"libelle": "Points de l'argent",
-			"valeur": {
+			"label": "Points de l'argent",
+			"value": {
 				"quotient": [
 					"pesos",
 					5
@@ -139,9 +139,9 @@
 		},
 		{
 			"id": "points-fermiers",
-			"libelle": "Points des fermiers",
-			"valeur": {
-				"produit": [
+			"label": "Points des fermiers",
+			"value": {
+				"product": [
 					"fermiers",
 					2
 				]
@@ -149,9 +149,9 @@
 		},
 		{
 			"id": "points-travailleurs",
-			"libelle": "Points des travailleurs",
-			"valeur": {
-				"produit": [
+			"label": "Points des travailleurs",
+			"value": {
+				"product": [
 					"travailleurs",
 					4
 				]
@@ -159,7 +159,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-argent",
 			"batiments",
 			"navires",
@@ -175,12 +175,12 @@
 		]
 	},
 	"source": {
-		"titre": "Great Western Trail: Argentina, livret de règles anglais, eggertspiele (2022), page 19",
+		"title": "Great Western Trail: Argentina, livret de règles anglais, eggertspiele (2022), page 19",
 		"url": "https://cdn.1j1ju.com/medias/52/60/43-great-western-trail-argentina-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu. Le livret français n'a pas été trouvé : les noms des cases sont notre traduction et peuvent différer de ceux du carnet. Le mode solo n'est pas prévu. Le livret ne chiffre aucun décompte complet."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu. Le livret français n'a pas été trouvé : les noms des cases sont notre traduction et peuvent différer de ceux du carnet. Le mode solo n'est pas prévu. Le livret ne chiffre aucun décompte complet."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, sortez les cartes Objectif encore dans votre paquet : pour chacune, choisissez de la retirer du jeu ou de l'ajouter à votre zone. Celles déjà dans votre zone comptent toujours.",
 		"Chaque tâche accomplie ne sert qu'à une seule carte Objectif. Les tâches des tuiles Chef de gare se comptent à part.",
 		"Égalité : la victoire est partagée."

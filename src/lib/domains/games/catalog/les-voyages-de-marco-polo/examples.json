@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, cartes Objectif de Vert seules (4 et 6 points) ; les autres cases à 0 et l'adversaire Bleu sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, cartes Objectif de Vert seules (4 et 6 points) ; les autres cases à 0 et l'adversaire Bleu sont inventés",
+		"rounds": 1,
+		"entries": {
 			"Vert": {
 				"0": {
 					"piste": 0,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Vert": 10,
 			"Bleu": 7
 		},
-		"gagnants": [
+		"winners": [
 			"Vert"
 		]
 	},
 	{
-		"nom": "inventé : partie complète, égalité aux contrats, marchandises sans comptoir à Beijing",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, égalité aux contrats, marchandises sans comptoir à Beijing",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 42,
@@ -72,19 +72,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 85,
 			"B": 66,
 			"C": 50
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux chameaux",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux chameaux",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -110,18 +110,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -147,11 +147,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 41,
 			"B": 41
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "john-company",
 	"version": 1,
-	"nom": "John Company, Seconde Édition",
-	"motsCles": [
+	"name": "John Company, Seconde Édition",
+	"keywords": [
 		"john company second edition",
 		"compagnie des indes",
 		"wehrle",
@@ -14,163 +14,163 @@
 		"familles",
 		"londres"
 	],
-	"symbole": "ancre",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "anchor",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Icônes de fenêtre",
-			"valeur": {
-				"siVide": [
+			"label": "Icônes de fenêtre",
+			"value": {
+				"ifEmpty": [
 					"fenetres",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Ordre depuis le Premier ministre",
-			"valeur": {
-				"siVide": [
+			"label": "Ordre depuis le Premier ministre",
+			"value": {
+				"ifEmpty": [
 					"ordre",
 					99
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Position sur la piste de points",
-			"aide": "Relevée juste avant le décompte final. Retraites, objets de luxe et conjoints y sont déjà comptés",
-			"type": "nombre",
+			"label": "Position sur la piste de points",
+			"help": "Relevée juste avant le décompte final. Retraites, objets de luxe et conjoints y sont déjà comptés",
+			"type": "number",
 			"min": -50,
 			"max": 150
 		},
 		{
 			"id": "firmes",
-			"libelle": "Firmes privées",
-			"aide": "Seulement si la Compagnie est dérégulée. Valeur de la firme pour chaque part, moins 1 par pièce en prison pour dettes, arrondi vers le bas, plus la retraite spéciale",
+			"label": "Firmes privées",
+			"help": "Seulement si la Compagnie est dérégulée. Valeur de la firme pour chaque part, moins 1 par pièce en prison pour dettes, arrondi vers le bas, plus la retraite spéciale",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -50,
 			"max": 100
 		},
 		{
 			"id": "prix",
-			"libelle": "Prix de pouvoir",
-			"aide": "Points lus dans le tableau du plateau, selon le dernier tour. Le plus de pouvoir, puis le deuxième",
+			"label": "Prix de pouvoir",
+			"help": "Points lus dans le tableau du plateau, selon le dernier tour. Le plus de pouvoir, puis le deuxième",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "parts",
-			"libelle": "Parts de la Compagnie",
-			"unite": "une part",
-			"aide": "Vos pièces à la Cour des directeurs",
+			"label": "Parts de la Compagnie",
+			"unit": "une part",
+			"help": "Vos pièces à la Cour des directeurs",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 18
 		},
 		{
 			"id": "ateliers",
-			"libelle": "Ateliers",
-			"unite": "un atelier",
-			"aide": "1 point chacun, seulement si la Compagnie a fait faillite. Sans les ateliers investis dans une firme",
+			"label": "Ateliers",
+			"unit": "un atelier",
+			"help": "1 point chacun, seulement si la Compagnie a fait faillite. Sans les ateliers investis dans une firme",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "valeur",
-			"libelle": "Valeur d'une part",
-			"aide": "Lue à la Cour des directeurs. Une seule personne la remplit, elle vaut pour toute la table",
+			"label": "Valeur d'une part",
+			"help": "Lue à la Cour des directeurs. Une seule personne la remplit, elle vaut pour toute la table",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": -1,
-					"libelle": "Faillite, -1"
+					"value": -1,
+					"label": "Faillite, -1"
 				},
 				{
-					"valeur": -2,
-					"libelle": "Faillite, -2"
+					"value": -2,
+					"label": "Faillite, -2"
 				},
 				{
-					"valeur": -3,
-					"libelle": "Faillite, -3"
+					"value": -3,
+					"label": "Faillite, -3"
 				}
 			]
 		},
 		{
 			"id": "derniere",
-			"libelle": "Dernière retraite ou carte de faillite",
-			"aide": "La Compagnie survit : points des dernières retraites. Elle fait faillite : effet de la carte tirée",
+			"label": "Dernière retraite ou carte de faillite",
+			"help": "La Compagnie survit : points des dernières retraites. Elle fait faillite : effet de la carte tirée",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -50,
 			"max": 50
 		},
 		{
 			"id": "fenetres",
-			"libelle": "Icônes de fenêtre",
-			"aide": "À remplir en cas d'égalité seulement",
+			"label": "Icônes de fenêtre",
+			"help": "À remplir en cas d'égalité seulement",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "ordre",
-			"libelle": "Rang depuis le Premier ministre",
-			"aide": "Si les fenêtres sont aussi à égalité : 1 pour le Premier ministre, puis dans le sens horaire",
+			"label": "Rang depuis le Premier ministre",
+			"help": "Si les fenêtres sont aussi à égalité : 1 pour le Premier ministre, puis dans le sens horaire",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 1,
 			"max": 6
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-valeur",
-			"libelle": "Valeur commune d'une part",
-			"valeur": {
-				"siVide": [
+			"label": "Valeur commune d'une part",
+			"value": {
+				"ifEmpty": [
 					"valeur",
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": "valeur"
+							"value": "valeur"
 						}
 					}
 				]
@@ -178,9 +178,9 @@
 		},
 		{
 			"id": "points-parts",
-			"libelle": "Points des parts",
-			"valeur": {
-				"produit": [
+			"label": "Points des parts",
+			"value": {
+				"product": [
 					"parts",
 					"interne-valeur"
 				]
@@ -188,12 +188,12 @@
 		},
 		{
 			"id": "interne-ateliers",
-			"libelle": "Points des ateliers",
-			"valeur": {
-				"si": {
+			"label": "Points des ateliers",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"siVide": [
+							"ifEmpty": [
 								"interne-valeur",
 								0
 							]
@@ -202,18 +202,18 @@
 						0
 					]
 				},
-				"alors": {
-					"siVide": [
+				"then": {
+					"ifEmpty": [
 						"ateliers",
 						0
 					]
 				},
-				"sinon": 0
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"firmes",
 			"prix",
@@ -223,12 +223,12 @@
 		]
 	},
 	"source": {
-		"titre": "John Company: Second Edition, Rules of Play, Wehrlegig Games (en anglais)",
+		"title": "John Company: Second Edition, Rules of Play, Wehrlegig Games (en anglais)",
 		"url": "https://www.rulespal.com/rulebooks/john-company.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 9, firmes page 37. Livret français non trouvé : les termes français sont les nôtres. Le tableau du prix de pouvoir est imprimé sur le plateau et illisible dans le livret, ses points se saisissent donc à la main. Aucun exemple chiffré de décompte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 9, firmes page 37. Livret français non trouvé : les termes français sont les nôtres. Le tableau du prix de pouvoir est imprimé sur le plateau et illisible dans le livret, ses points se saisissent donc à la main. Aucun exemple chiffré de décompte."
 	},
-	"remarques": [
+	"notes": [
 		"Prix de pouvoir : à égalité pour la première place, chaque personne à égalité reçoit la plus petite des deux valeurs et personne d'autre ne marque. À égalité pour la deuxième place, personne ne reçoit le deuxième prix.",
 		"Pouvoir : vos entreprises et parts selon la piste de pouvoir, 1 par loi adoptée, 2 pour le Premier ministre, 1 par trophée, plus celui de vos cartes.",
 		"Faillite : les parts retirent des points, les ateliers en rapportent. Il n'y a pas de dernière retraite, on tire une carte de faillite.",

@@ -13,7 +13,7 @@ export async function callApi<T>(method: string, path: string, body?: unknown): 
 	let r: Response;
 	try {
 		r = await fetch(`${resolve('/').replace(/\/$/, '')}/api${path}`, {
-			method: method,
+			method,
 			credentials: 'same-origin',
 			headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
 			body: body === undefined ? undefined : JSON.stringify(body)

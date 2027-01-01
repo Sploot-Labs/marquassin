@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "exploding-kittens",
   "version": 1,
-  "nom": "Exploding Kittens",
-  "symbole": "bombe",
-  "ambiance": "fete",
-  "motsCles": [
+  "name": "Exploding Kittens",
+  "symbol": "bomb",
+  "theme": "party",
+  "keywords": [
     "cartes",
     "chatons",
     "chats",
@@ -14,33 +14,33 @@
     "désamorçage",
     "asmodee"
   ],
-  "joueurs": {
+  "players": {
     "min": 2,
     "max": 5
   },
-  "mode": "individuel",
-  "manches": null,
-  "nomManche": "Partie",
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": null,
+  "roundName": "Partie",
+  "winner": "highest",
+  "fields": [
     {
       "id": "victoire",
-      "type": "case",
-      "libelle": "Dernière personne en vie",
+      "type": "check",
+      "label": "Dernière personne en vie",
       "points": 1,
-      "facultatif": true,
+      "optional": true,
       "exclusive": true,
-      "aide": "La seule à ne pas avoir explosé"
+      "help": "La seule à ne pas avoir explosé"
     }
   ],
   "score": "victoire",
   "source": {
-    "titre": "Règles du jeu Exploding Kittens, édition originale, 2017",
+    "title": "Règles du jeu Exploding Kittens, édition originale, 2017",
     "url": "https://www.le-chat-chouette-des-jeux.fr/_downloads/42ee11e5a4c080683e2b17c2bad24c6b",
-    "consulteLe": "2026-12-26",
-    "remarque": "Livret français numérisé, hébergé par un bar à jeux. La règle anglaise actuelle de l'éditeur, lue aussi, donne la même fin de partie."
+    "checkedOn": "2026-12-26",
+    "note": "Livret français numérisé, hébergé par un bar à jeux. La règle anglaise actuelle de l'éditeur, lue aussi, donne la même fin de partie."
   },
-  "remarques": [
+  "notes": [
     "Le livret ne compte pas de points : le total est le nombre de parties gagnées.",
     "Une partie n'a qu'une seule personne gagnante. Le livret ne dit rien d'une série de parties, une égalité y est donc partagée."
   ]

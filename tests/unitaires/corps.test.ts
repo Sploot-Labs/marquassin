@@ -12,13 +12,13 @@ let serveur: ChildProcess;
 beforeAll(async () => {
 	const chemin = join(dossier, 'base.db');
 	const base = openDatabase(chemin);
-	base.prepare('INSERT INTO comptes VALUES (?, ?, 1)').run('1'.repeat(32), 'Ana');
+	base.prepare('INSERT INTO accounts VALUES (?, ?, 1)').run('1'.repeat(32), 'Ana');
 	base
-		.prepare('INSERT INTO sessions VALUES (?, ?, ?)')
+		.prepare('INSERT INTO sessions (hash, account, expires_at) VALUES (?, ?, ?)')
 		.run(createHash('sha256').update('jeton').digest('hex'), '1'.repeat(32), Date.now() + 1e9);
 	base.close();
-	serveur = spawn(process.execPath, ['server/index.ts'], { env: { ...process.env, PORT: '4198', ORIGINE: adresse, BASE_DONNEES: chemin } });
-	while (!(await fetch(`${adresse}/api/etat`).then((r) => r.ok, () => false))) await new Promise((r) => setTimeout(r, 100));
+	serveur = spawn(process.execPath, ['server/index.ts'], { env: { ...process.env, PORT: '4198', ORIGIN: adresse, DATABASE: chemin } });
+	while (!(await fetch(`${adresse}/api/status`).then((r) => r.ok, () => false))) await new Promise((r) => setTimeout(r, 100));
 }, 20_000);
 afterAll(async () => {
 	const fini = new Promise((r) => serveur.once('exit', r));
@@ -37,13 +37,13 @@ const envoyer = async (chemin: string, corps: object, octets: number, jeton?: st
 	).status;
 
 it('sans connexion, un envoi volumineux n’est pas lu', async () => {
-	expect(await envoyer('/connexion/secours', { code: 'FAUX' }, 10_000)).toBe(401);
-	expect(await envoyer('/connexion/secours', { code: 'FAUX' }, 3_000_000)).toBe(400);
+	expect(await envoyer('/sign-in/recovery', { code: 'FAUX' }, 10_000)).toBe(401);
+	expect(await envoyer('/sign-in/recovery', { code: 'FAUX' }, 3_000_000)).toBe(400);
 });
 it('une session expirée reste une session expirée, même avec beaucoup à envoyer', async () => {
-	expect(await envoyer('/synchro', {}, 3_000_000)).toBe(401);
-	expect(await envoyer('/synchro', {}, 3_000_000, 'perime')).toBe(401);
+	expect(await envoyer('/sync', {}, 3_000_000)).toBe(401);
+	expect(await envoyer('/sync', {}, 3_000_000, 'perime')).toBe(401);
 });
 it('une fois connecté, la synchronisation accepte un gros envoi', async () => {
-	expect(await envoyer('/synchro', {}, 3_000_000, 'jeton')).toBe(200);
+	expect(await envoyer('/sync', {}, 3_000_000, 'jeton')).toBe(200);
 });

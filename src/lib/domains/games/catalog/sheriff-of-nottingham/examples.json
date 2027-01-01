@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 12 : David de Doncaster, 125 points, avec trois adversaires inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 12 : David de Doncaster, 125 points, avec trois adversaires inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 4,
@@ -56,20 +56,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 125,
 			"B": 116,
 			"C": 102,
 			"D": 107
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé d'après la page 13 : 10 fromages et un gouda royal passent devant 11 fromages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé d'après la page 13 : 10 fromages et un gouda royal passent devant 11 fromages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 0,
@@ -110,19 +110,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 43,
 			"C": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : Roi partagé à deux et à trois, Reine partagée, marché noir, départage aux marchandises légales",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Roi partagé à deux et à trois, Reine partagée, marché noir, départage aux marchandises légales",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 5,
@@ -164,19 +164,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 87,
 			"B": 87,
 			"C": 67
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à la contrebande",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à la contrebande",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 0,
@@ -217,19 +217,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 28,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pommes": 2,
@@ -270,12 +270,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36,
 			"B": 36,
 			"C": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

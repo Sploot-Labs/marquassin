@@ -1,49 +1,49 @@
 {
-	"titre": "Quelle civilisation rayonne le plus ?",
-	"champs": {
+	"title": "Quelle civilisation rayonne le plus ?",
+	"fields": {
 		"colonies": {
-			"icone": "ile",
-			"teinte": "rouge"
+			"icon": "island",
+			"tint": "red"
 		},
 		"statues": {
-			"icone": "colonne",
-			"teinte": "bleu"
+			"icon": "column",
+			"tint": "blue"
 		},
 		"argent-1": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		},
 		"argent-2": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		},
 		"or": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"series": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"cartes": {
-			"icone": "carte",
-			"teinte": "brun"
+			"icon": "card",
+			"tint": "brown"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"argent-entier": {
-			"icone": "medaille",
-			"teinte": "violet"
+			"icon": "medal",
+			"tint": "purple"
 		},
 		"series-plus": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"joker": {
-			"icone": "as",
-			"teinte": "violet"
+			"icon": "ace",
+			"tint": "purple"
 		}
 	}
 }

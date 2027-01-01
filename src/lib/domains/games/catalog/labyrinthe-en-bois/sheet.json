@@ -1,23 +1,23 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "labyrinthe-en-bois",
   "version": 1,
-  "nom": "Labyrinthe en bois",
-  "symbole": "grille",
-  "ambiance": "salon",
-  "motsCles": ["adresse","bille","trous","brio","labyrinthe à bille"],
-  "joueurs": {"min":1,"max":20},
-  "mode": "individuel",
-  "manches": null,
-  "nomManche": "Tour",
-  "seuilFin": 100,
-  "gagnant": "plus-haut",
-  "champs": [
-    {"id":"numero","type":"nombre","libelle":"Numéro atteint","min":0,"max":100,"aide":"Plus haut numéro franchi en suivant le chemin, pas celui du trou où la bille tombe"}
+  "name": "Labyrinthe en bois",
+  "symbol": "grid",
+  "theme": "parlour",
+  "keywords": ["adresse","bille","trous","brio","labyrinthe à bille"],
+  "players": {"min":1,"max":20},
+  "mode": "individual",
+  "rounds": null,
+  "roundName": "Tour",
+  "endThreshold": 100,
+  "winner": "highest",
+  "fields": [
+    {"id":"numero","type":"number","label":"Numéro atteint","min":0,"max":100,"help":"Plus haut numéro franchi en suivant le chemin, pas celui du trou où la bille tombe"}
   ],
   "score": "numero",
-  "source": {"titre":"Labyrinth, Instructions, Fundex Games, 2000","url":"https://archive.org/download/manualsonline-id-44b2140f-ab0f-4e1f-93f6-0a6bdc1f39bd/44b2140f-ab0f-4e1f-93f6-0a6bdc1f39bd.pdf","consulteLe":"2026-12-25","remarque":"Notice anglaise d'un labyrinthe du même type. La règle de votre modèle peut différer."},
-  "remarques": [
+  "source": {"title":"Labyrinth, Instructions, Fundex Games, 2000","url":"https://archive.org/download/manualsonline-id-44b2140f-ab0f-4e1f-93f6-0a6bdc1f39bd/44b2140f-ab0f-4e1f-93f6-0a6bdc1f39bd.pdf","checkedOn":"2026-12-25","note":"Notice anglaise d'un labyrinthe du même type. La règle de votre modèle peut différer."},
+  "notes": [
     "La première personne à cumuler 100 points gagne. Pour une partie longue, la notice propose 500 points.",
     "La notice ne dit rien des égalités : la victoire est partagée ici."
   ]

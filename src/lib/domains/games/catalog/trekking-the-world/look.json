@@ -1,29 +1,29 @@
 {
-	"titre": "Qui a le plus beau carnet de voyage ?",
-	"champs": {
+	"title": "Qui a le plus beau carnet de voyage ?",
+	"fields": {
 		"majorites": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"regions": {
-			"icone": "parchemin",
-			"teinte": "turquoise"
+			"icon": "scroll",
+			"tint": "turquoise"
 		},
 		"jetons": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"destinations": {
-			"icone": "photo",
-			"teinte": "rouge"
+			"icon": "photo",
+			"tint": "red"
 		},
 		"sets": {
-			"icone": "cube",
-			"teinte": "bleu"
+			"icon": "cube",
+			"tint": "blue"
 		},
 		"cubes": {
-			"icone": "cube",
-			"teinte": "gris"
+			"icon": "cube",
+			"tint": "gray"
 		}
 	}
 }

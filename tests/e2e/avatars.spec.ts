@@ -9,7 +9,7 @@ test("changer l'animal d'un joueur, il reste après un rechargement", async ({ p
 	expect((await planche).ok()).toBe(true);
 	await page.goto('joueurs/');
 	const carte = page.getByRole('button', { name: /Fiche de Zoé/ });
-	await expect(carte.locator('use')).toHaveAttribute('href', /#renard$/);
+	await expect(carte.locator('use')).toHaveAttribute('href', /#fox$/);
 	await carte.click();
 	await page.getByRole('button', { name: "Changer le nom ou l'avatar" }).click();
 	await expect(page.getByRole('radio', { name: 'renard', exact: true })).toBeChecked();
@@ -17,9 +17,9 @@ test("changer l'animal d'un joueur, il reste après un rechargement", async ({ p
 	await sansDebordement(page);
 	await page.getByRole('button', { name: 'Enregistrer' }).click();
 	await page.getByRole('button', { name: 'Fermer', exact: true }).click();
-	await expect(carte.locator('use')).toHaveAttribute('href', /#pieuvre$/);
+	await expect(carte.locator('use')).toHaveAttribute('href', /#octopus$/);
 	await page.reload();
-	await expect(carte.locator('use')).toHaveAttribute('href', /#pieuvre$/);
+	await expect(carte.locator('use')).toHaveAttribute('href', /#octopus$/);
 });
 
 test('le mode daltonien ajoute un symbole, seulement quand on le demande', async ({ page }) => {

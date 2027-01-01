@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "zones de Felix dans le livret, avec un renard et un total calculé par nous",
-		"manches": 1,
-		"saisies": {
+		"name": "zones de Felix dans le livret, avec un renard et un total calculé par nous",
+		"rounds": 1,
+		"entries": {
 			"Felix": {
 				"0": {
 					"jaune": 46,
@@ -14,17 +14,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Felix": 142
 		},
-		"gagnants": [
+		"winners": [
 			"Felix"
 		]
 	},
 	{
-		"nom": "une zone vide annule les renards",
-		"manches": 1,
-		"saisies": {
+		"name": "une zone vide annule les renards",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jaune": 0,
@@ -46,18 +46,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 137,
 			"B": 144
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité départagée par la meilleure zone",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité départagée par la meilleure zone",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jaune": 30,
@@ -79,11 +79,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 110,
 			"B": 110
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

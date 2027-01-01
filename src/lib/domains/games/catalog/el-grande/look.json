@@ -1,25 +1,25 @@
 {
-	"titre": "Qui dominera l'Espagne ?",
-	"champs": {
+	"title": "Qui dominera l'Espagne ?",
+	"fields": {
 		"castillo": {
-			"icone": "tour",
-			"teinte": "gris"
+			"icon": "tower",
+			"tint": "gray"
 		},
 		"regions": {
-			"icone": "carte",
-			"teinte": "vert"
+			"icon": "card",
+			"tint": "green"
 		},
 		"roi": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"grande": {
-			"icone": "laurier",
-			"teinte": "violet"
+			"icon": "laurel",
+			"tint": "purple"
 		},
 		"speciaux": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		}
 	}
 }

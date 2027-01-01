@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 22 pour A (bleu), piste à 0 car non chiffrée ; adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 22 pour A (bleu), piste à 0 car non chiffrée ; adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 0,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 37,
 			"B": 13
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : paliers des bâtiments et restes de ressources",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : paliers des bâtiments et restes de ressources",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 90,
@@ -71,20 +71,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 176,
 			"B": 141,
 			"C": 191,
 			"D": 102
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 100,
@@ -106,11 +106,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 126,
 			"B": 126
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

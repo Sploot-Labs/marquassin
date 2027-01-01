@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "le plus bas gagne, une case vide ne vaut pas zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "le plus bas gagne, une case vide ne vaut pas zéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"points": 3
@@ -10,11 +10,11 @@
 			},
 			"B": {}
 		},
-		"totaux": {
+		"totals": {
 			"A": 3,
 			"B": null
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

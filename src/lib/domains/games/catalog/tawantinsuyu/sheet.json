@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "tawantinsuyu",
 	"version": 1,
-	"nom": "Tawantinsuyu : L'Empire Inca",
-	"motsCles": [
+	"name": "Tawantinsuyu : L'Empire Inca",
+	"keywords": [
 		"tawantinsuyu",
 		"the inca empire",
 		"inca",
@@ -17,54 +17,54 @@
 		"ouvriers",
 		"festival"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Total des ressources, or compris",
-			"valeur": {
-				"somme": [
+			"label": "Total des ressources, or compris",
+			"value": {
+				"sum": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"or",
 							0
 						]
 					},
 					{
-						"siVide": [
+						"ifEmpty": [
 							"ressources",
 							0
 						]
 					}
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après le troisième Festival, avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après le troisième Festival, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "temple",
-			"libelle": "Piste du Temple",
-			"aide": "Le nombre au centre de votre case, sur les 4 dernières cases. 0 plus bas",
-			"type": "compteur",
+			"label": "Piste du Temple",
+			"help": "Le nombre au centre de votre case, sur les 4 dernières cases. 0 plus bas",
+			"type": "counter",
 			"min": 0,
 			"max": 20,
-			"valeurs": [
+			"values": [
 				0,
 				2,
 				6,
@@ -74,118 +74,118 @@
 		},
 		{
 			"id": "tapisserie1",
-			"libelle": "Plus grande tapisserie",
-			"aide": "Nombre de tissus différents. De 1 à 7 tissus : 0, 1, 3, 6, 10, 15 ou 21 points",
+			"label": "Plus grande tapisserie",
+			"help": "Nombre de tissus différents. De 1 à 7 tissus : 0, 1, 3, 6, 10, 15 ou 21 points",
 			"section": "Tapisseries",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "tapisserie2",
-			"libelle": "Deuxième tapisserie",
-			"aide": "Nombre de tissus, si vous en avez une deuxième",
+			"label": "Deuxième tapisserie",
+			"help": "Nombre de tissus, si vous en avez une deuxième",
 			"section": "Tapisseries",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "tapisserie3",
-			"libelle": "Troisième tapisserie",
-			"aide": "Nombre de tissus, si vous en avez une troisième",
+			"label": "Troisième tapisserie",
+			"help": "Nombre de tissus, si vous en avez une troisième",
 			"section": "Tapisseries",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "tapisseries-autres",
-			"libelle": "Points des tapisseries suivantes",
-			"aide": "Rarement utile : les points, pas les tissus, à partir de la quatrième tapisserie",
+			"label": "Points des tapisseries suivantes",
+			"help": "Rarement utile : les points, pas les tissus, à partir de la quatrième tapisserie",
 			"section": "Tapisseries",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "batiments",
-			"libelle": "Bâtiments face visible",
-			"aide": "2 points chacun, Bâtiments passifs compris",
+			"label": "Bâtiments face visible",
+			"help": "2 points chacun, Bâtiments passifs compris",
 			"section": "Zone de jeu et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "dieux",
-			"libelle": "Cartes Dieu en main",
-			"aide": "1 point chacune",
+			"label": "Cartes Dieu en main",
+			"help": "1 point chacune",
 			"section": "Zone de jeu et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 42
 		},
 		{
 			"id": "z06",
-			"libelle": "Bâtiment passif Z06",
-			"aide": "À cocher si vous le possédez : 1 point de plus par carte Dieu en main",
+			"label": "Bâtiment passif Z06",
+			"help": "À cocher si vous le possédez : 1 point de plus par carte Dieu en main",
 			"section": "Zone de jeu et réserve",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "armee",
-			"libelle": "Cartes Armée face visible",
-			"aide": "1 point chacune, devant vous. Celles de votre main ne comptent pas",
+			"label": "Cartes Armée face visible",
+			"help": "1 point chacune, devant vous. Celles de votre main ne comptent pas",
 			"section": "Zone de jeu et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "ouvriers",
-			"libelle": "Ouvriers en réserve",
-			"aide": "1 point chacun",
+			"label": "Ouvriers en réserve",
+			"help": "1 point chacun",
 			"section": "Zone de jeu et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 45
 		},
 		{
 			"id": "or",
-			"libelle": "Or en réserve",
-			"aide": "1 point par or",
+			"label": "Or en réserve",
+			"help": "1 point par or",
 			"section": "Zone de jeu et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "ressources",
-			"libelle": "Pommes de terre, maïs et pierres",
-			"aide": "Ne rapportent rien : avec l'or, ils départagent les égalités",
+			"label": "Pommes de terre, maïs et pierres",
+			"help": "Ne rapportent rien : avec l'or, ils départagent les égalités",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 500
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-tapisseries",
-			"libelle": "Points des tapisseries",
-			"valeur": {
+			"label": "Points des tapisseries",
+			"value": {
 				"difference": [
 					{
 						"table": {
-							"valeur": "tapisserie1",
+							"value": "tapisserie1",
 							"points": [
 								0,
 								0,
@@ -199,12 +199,12 @@
 						}
 					},
 					{
-						"oppose": {
-							"somme": [
+						"negate": {
+							"sum": [
 								{
 									"table": {
-										"valeur": {
-											"siVide": [
+										"value": {
+											"ifEmpty": [
 												"tapisserie2",
 												0
 											]
@@ -223,8 +223,8 @@
 								},
 								{
 									"table": {
-										"valeur": {
-											"siVide": [
+										"value": {
+											"ifEmpty": [
 												"tapisserie3",
 												0
 											]
@@ -242,7 +242,7 @@
 									}
 								},
 								{
-									"siVide": [
+									"ifEmpty": [
 										"tapisseries-autres",
 										0
 									]
@@ -255,9 +255,9 @@
 		},
 		{
 			"id": "points-batiments",
-			"libelle": "Points des Bâtiments",
-			"valeur": {
-				"produit": [
+			"label": "Points des Bâtiments",
+			"value": {
+				"product": [
 					"batiments",
 					2
 				]
@@ -265,15 +265,15 @@
 		},
 		{
 			"id": "points-dieux",
-			"libelle": "Points des cartes Dieu",
-			"valeur": {
-				"produit": [
+			"label": "Points des cartes Dieu",
+			"value": {
+				"product": [
 					"dieux",
 					{
-						"somme": [
+						"sum": [
 							1,
 							{
-								"siVide": [
+								"ifEmpty": [
 									"z06",
 									0
 								]
@@ -285,7 +285,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"temple",
 			"points-tapisseries",
@@ -297,12 +297,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Tawantinsuyu : L'Empire Inca, Board&Dice et Pixie Games, livret français",
+		"title": "Règle Tawantinsuyu : L'Empire Inca, Board&Dice et Pixie Games, livret français",
 		"url": "https://cdn.1j1ju.com/medias/94/7c/3a-tawantinsuyu-lempire-inca-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final page 18, Bâtiment Z06 page 19, solo page 27. Les points du Temple (2, 6, 12 et 20) sont lus sur l'image du plateau, page 5 du livret anglais, plus nette. Le livret ne donne pas d'exemple de décompte."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final page 18, Bâtiment Z06 page 19, solo page 27. Les points du Temple (2, 6, 12 et 20) sont lus sur l'image du plateau, page 5 du livret anglais, plus nette. Le livret ne donne pas d'exemple de décompte."
 	},
-	"remarques": [
+	"notes": [
 		"Les points du troisième Festival, piste du Temple et régions de Conquête comprises, se marquent sur la piste de score avant de remplir la feuille.",
 		"Une tapisserie d'un seul tissu ne rapporte rien.",
 		"Égalité : le plus de ressources l'emporte (pommes de terre, maïs, pierres et or), puis la personne la plus âgée.",

@@ -1,73 +1,73 @@
 {
-	"titre": "Qui a le mieux servi le roi ?",
-	"champs": {
+	"title": "Qui a le mieux servi le roi ?",
+	"fields": {
 		"ordre-1": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"ordre-2": {
-			"icone": "parchemin",
-			"teinte": "orange"
+			"icon": "scroll",
+			"tint": "orange"
 		},
 		"ordre-3": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"force": {
-			"icone": "epee",
-			"teinte": "rouge"
+			"icon": "sword",
+			"tint": "red"
 		},
 		"influence": {
-			"icone": "bulle",
-			"teinte": "bleu"
+			"icon": "bubble",
+			"tint": "blue"
 		},
 		"foi": {
-			"icone": "croix",
-			"teinte": "noir"
+			"icon": "cross",
+			"tint": "black"
 		},
 		"ateliers": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		},
 		"moines": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		},
 		"garnisons": {
-			"icone": "tour",
-			"teinte": "rouge"
+			"icon": "tower",
+			"tint": "red"
 		},
 		"absolutions": {
-			"icone": "vase",
-			"teinte": "turquoise"
+			"icon": "vase",
+			"tint": "turquoise"
 		},
 		"remparts": {
-			"icone": "barriere",
-			"teinte": "gris"
+			"icon": "fence",
+			"tint": "gray"
 		},
 		"points-cartes-rempart": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"envahisseurs": {
-			"icone": "bouclier",
-			"teinte": "violet"
+			"icon": "shield",
+			"tint": "purple"
 		},
 		"dettes-payees": {
-			"icone": "coche",
-			"teinte": "vert"
+			"icon": "tick",
+			"tint": "green"
 		},
 		"dettes-non-payees": {
-			"icone": "x",
-			"teinte": "noir"
+			"icon": "x",
+			"tint": "black"
 		},
 		"ressources": {
-			"icone": "piece",
-			"teinte": "brun"
+			"icon": "coin",
+			"tint": "brown"
 		},
 		"suspicions": {
-			"icone": "masque",
-			"teinte": "violet"
+			"icon": "mask",
+			"tint": "purple"
 		}
 	}
 }

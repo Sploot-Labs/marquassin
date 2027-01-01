@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "its-a-wonderful-world",
 	"version": 1,
-	"nom": "It's a Wonderful World",
-	"motsCles": [
+	"name": "It's a Wonderful World",
+	"keywords": [
 		"cartes",
 		"draft",
 		"empire",
@@ -12,115 +12,115 @@
 		"origames",
 		"iww"
 	],
-	"symbole": "cube",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "cube",
+	"theme": "metropolis",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Cartes dans l'Empire",
-			"valeur": "cartes",
-			"sens": "plus-haut"
+			"label": "Cartes dans l'Empire",
+			"value": "cartes",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Personnages",
-			"valeur": {
-				"somme": [
+			"label": "Personnages",
+			"value": {
+				"sum": [
 					"generaux",
 					"financiers"
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "bruts",
-			"libelle": "Points bruts",
-			"aide": "Points inscrits sans multiplicateur sur vos cartes construites",
-			"type": "nombre",
+			"label": "Points bruts",
+			"help": "Points inscrits sans multiplicateur sur vos cartes construites",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "combos",
-			"libelle": "Points combos",
-			"aide": "Pour chaque carte construite ou carte Empire qui multiplie un type de carte : multiplicateur x nombre de cartes de ce type",
-			"type": "nombre",
+			"label": "Points combos",
+			"help": "Pour chaque carte construite ou carte Empire qui multiplie un type de carte : multiplicateur x nombre de cartes de ce type",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "generaux",
-			"libelle": "Généraux",
-			"unite": "un Général",
-			"aide": "Jetons Général en votre possession, 1 point chacun",
+			"label": "Généraux",
+			"unit": "un Général",
+			"help": "Jetons Général en votre possession, 1 point chacun",
 			"section": "Généraux",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-generaux",
-			"libelle": "Bonus par Général",
-			"unite": "un point de bonus",
-			"aide": "Total des bonus par Général de vos cartes, sans le point de base",
+			"label": "Bonus par Général",
+			"unit": "un point de bonus",
+			"help": "Total des bonus par Général de vos cartes, sans le point de base",
 			"section": "Généraux",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "financiers",
-			"libelle": "Financiers",
-			"unite": "un Financier",
-			"aide": "Jetons Financier en votre possession, 1 point chacun",
+			"label": "Financiers",
+			"unit": "un Financier",
+			"help": "Jetons Financier en votre possession, 1 point chacun",
 			"section": "Financiers",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-financiers",
-			"libelle": "Bonus par Financier",
-			"unite": "un point de bonus",
-			"aide": "Total des bonus par Financier de vos cartes, sans le point de base",
+			"label": "Bonus par Financier",
+			"unit": "un point de bonus",
+			"help": "Total des bonus par Financier de vos cartes, sans le point de base",
 			"section": "Financiers",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes dans l'Empire",
-			"unite": "une carte",
-			"aide": "Cartes construites. Sert seulement en cas d'égalité",
+			"label": "Cartes dans l'Empire",
+			"unit": "une carte",
+			"help": "Cartes construites. Sert seulement en cas d'égalité",
 			"section": "Égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-generaux",
-			"libelle": "Points des Généraux",
-			"valeur": {
-				"produit": [
+			"label": "Points des Généraux",
+			"value": {
+				"product": [
 					"generaux",
 					{
-						"somme": [
+						"sum": [
 							1,
 							{
-								"siVide": [
+								"ifEmpty": [
 									"bonus-generaux",
 									0
 								]
@@ -132,15 +132,15 @@
 		},
 		{
 			"id": "points-financiers",
-			"libelle": "Points des Financiers",
-			"valeur": {
-				"produit": [
+			"label": "Points des Financiers",
+			"value": {
+				"product": [
 					"financiers",
 					{
-						"somme": [
+						"sum": [
 							1,
 							{
-								"siVide": [
+								"ifEmpty": [
 									"bonus-financiers",
 									0
 								]
@@ -152,7 +152,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"bruts",
 			"combos",
 			"points-generaux",
@@ -160,12 +160,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles du jeu It's a Wonderful World, La Boîte de Jeu et Origames",
+		"title": "Règles du jeu It's a Wonderful World, La Boîte de Jeu et Origames",
 		"url": "https://www.laboitedejeu.fr/wp-content/uploads/2020/12/ITS-FR-STD-rules.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret cite un carnet de score sans le montrer : les lignes suivent les quatre étapes de son décompte."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret cite un carnet de score sans le montrer : les lignes suivent les quatre étapes de son décompte."
 	},
-	"remarques": [
+	"notes": [
 		"Les Krystallium et les cartes encore en construction ne rapportent et ne coûtent rien.",
 		"Égalité : le plus de cartes dans l'Empire, puis le plus de Personnages, sinon la victoire est partagée.",
 		"En solo, si vous jouez la face A de la carte Empire, retirez 15 points avant de lire le tableau du livret : Dictateur dès 60, Empereur dès 80, Dieu vivant dès 100."

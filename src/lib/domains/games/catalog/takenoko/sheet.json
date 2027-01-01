@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "takenoko",
 	"version": 1,
-	"nom": "Takenoko",
-	"motsCles": [
+	"name": "Takenoko",
+	"keywords": [
 		"matagot",
 		"bombyx",
 		"antoine bauza",
@@ -12,32 +12,32 @@
 		"jardinier",
 		"empereur"
 	],
-	"symbole": "plante",
-	"ambiance": "jungle",
-	"joueurs": {
+	"symbol": "plant",
+	"theme": "jungle",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Objectifs Panda",
-			"valeur": "panda",
-			"sens": "plus-haut"
+			"label": "Objectifs Panda",
+			"value": "panda",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "parcelles",
-			"libelle": "Objectifs Parcelles",
-			"aide": "Additionnez les points des cartes posées devant vous",
+			"label": "Objectifs Parcelles",
+			"help": "Additionnez les points des cartes posées devant vous",
 			"section": "Objectifs validés",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 120,
-			"raccourcis": [
+			"shortcuts": [
 				2,
 				3,
 				4,
@@ -48,13 +48,13 @@
 		},
 		{
 			"id": "jardinier",
-			"libelle": "Objectifs Jardinier",
-			"aide": "Les cartes restées en main ne comptent pas",
+			"label": "Objectifs Jardinier",
+			"help": "Les cartes restées en main ne comptent pas",
 			"section": "Objectifs validés",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 120,
-			"raccourcis": [
+			"shortcuts": [
 				2,
 				3,
 				4,
@@ -65,13 +65,13 @@
 		},
 		{
 			"id": "panda",
-			"libelle": "Objectifs Panda",
-			"aide": "Départage aussi les égalités",
+			"label": "Objectifs Panda",
+			"help": "Départage aussi les égalités",
 			"section": "Objectifs validés",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 120,
-			"raccourcis": [
+			"shortcuts": [
 				2,
 				3,
 				4,
@@ -82,15 +82,15 @@
 		},
 		{
 			"id": "empereur",
-			"libelle": "Carte Empereur",
-			"aide": "Pour la personne qui a déclenché le dernier tour : 2 points",
-			"type": "case",
+			"label": "Carte Empereur",
+			"help": "Pour la personne qui a déclenché le dernier tour : 2 points",
+			"type": "check",
 			"points": 2,
 			"exclusive": true
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"parcelles",
 			"jardinier",
 			"panda",
@@ -98,12 +98,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles de Takenoko, Bombyx et Matagot",
+		"title": "Règles de Takenoko, Bombyx et Matagot",
 		"url": "https://cdn.1j1ju.com/medias/d2/b4/dd-takenoko-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu. Le livret français de l'édition Matagot, lu aussi, décrit le même décompte. L'extension Chibis n'est pas prise en charge."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu. Le livret français de l'édition Matagot, lu aussi, décrit le même décompte. L'extension Chibis n'est pas prise en charge."
 	},
-	"remarques": [
+	"notes": [
 		"Le dernier tour commence au 9e objectif validé à 2 joueurs, au 8e à 3 et au 7e à 4.",
 		"Égalité : le plus de points d'objectifs Panda l'emporte, puis la victoire est partagée."
 	]

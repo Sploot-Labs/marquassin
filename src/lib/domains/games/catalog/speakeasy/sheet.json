@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "speakeasy",
 	"version": 1,
-	"nom": "Speakeasy",
-	"motsCles": [
+	"name": "Speakeasy",
+	"keywords": [
 		"lacerda",
 		"eagle-gryphon",
 		"prohibition",
@@ -16,153 +16,153 @@
 		"o'toole",
 		"argent"
 	],
-	"symbole": "cocktail",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "cocktail",
+	"theme": "metropolis",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Bâtiments protégés",
-			"valeur": "proteges",
-			"sens": "plus-haut"
+			"label": "Bâtiments protégés",
+			"value": "proteges",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Tous les bâtiments",
-			"valeur": "batiments",
-			"sens": "plus-haut"
+			"label": "Tous les bâtiments",
+			"value": "batiments",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Livres de comptes placés",
-			"valeur": "livres",
-			"sens": "plus-haut"
+			"label": "Livres de comptes placés",
+			"value": "livres",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Membres de la Famille",
-			"valeur": "famille",
-			"sens": "plus-haut"
+			"label": "Membres de la Famille",
+			"value": "famille",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "liquide",
-			"libelle": "Argent liquide",
-			"aide": "L'argent posé devant vous, hors du coffre",
-			"type": "nombre",
+			"label": "Argent liquide",
+			"help": "L'argent posé devant vous, hors du coffre",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "coffre",
-			"libelle": "Argent du coffre",
-			"aide": "L'argent derrière votre écran, compté à sa pleine valeur",
-			"type": "nombre",
+			"label": "Argent du coffre",
+			"help": "L'argent derrière votre écran, compté à sa pleine valeur",
+			"type": "number",
 			"min": 0,
 			"max": 2000
 		},
 		{
 			"id": "speakeasies",
-			"libelle": "Speakeasies",
-			"unite": "un speakeasy",
-			"aide": "10 $ chacun. Ne comptez pas un bâtiment dont le quartier a un policier, sauf si un membre de votre Famille le protège",
+			"label": "Speakeasies",
+			"unit": "un speakeasy",
+			"help": "10 $ chacun. Ne comptez pas un bâtiment dont le quartier a un policier, sauf si un membre de votre Famille le protège",
 			"section": "Bâtiments en activité",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "distillerie",
-			"libelle": "Distillerie",
-			"unite": "une distillerie",
-			"aide": "20 $ si elle est en activité",
+			"label": "Distillerie",
+			"unit": "une distillerie",
+			"help": "20 $ si elle est en activité",
 			"section": "Bâtiments en activité",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 1
 		},
 		{
 			"id": "boites",
-			"libelle": "Boîtes de nuit",
-			"unite": "une boîte de nuit",
-			"aide": "15 $ chacune",
+			"label": "Boîtes de nuit",
+			"unit": "une boîte de nuit",
+			"help": "15 $ chacune",
 			"section": "Bâtiments en activité",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "casinos",
-			"libelle": "Casinos",
-			"unite": "un casino",
-			"aide": "20 $ chacun",
+			"label": "Casinos",
+			"unit": "un casino",
+			"help": "20 $ chacun",
 			"section": "Bâtiments en activité",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "aides",
-			"libelle": "Cartes Aide",
-			"aide": "Additionnez les montants de 5, 10 ou 20 $, une seule carte par sorte de bouteille, y compris derrière l'écran",
-			"type": "nombre",
+			"label": "Cartes Aide",
+			"help": "Additionnez les montants de 5, 10 ou 20 $, une seule carte par sorte de bouteille, y compris derrière l'écran",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "proteges",
-			"libelle": "Bâtiments protégés",
-			"unite": "un bâtiment protégé",
-			"aide": "Ceux qui ont un membre de votre Famille. Ne change pas le total",
+			"label": "Bâtiments protégés",
+			"unit": "un bâtiment protégé",
+			"help": "Ceux qui ont un membre de votre Famille. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "batiments",
-			"libelle": "Tous vos bâtiments",
-			"unite": "un bâtiment",
-			"aide": "Protégés ou non, en activité ou non. Ne change pas le total",
+			"label": "Tous vos bâtiments",
+			"unit": "un bâtiment",
+			"help": "Protégés ou non, en activité ou non. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "livres",
-			"libelle": "Livres de comptes placés",
-			"unite": "un livre placé",
-			"aide": "Ne change pas le total",
+			"label": "Livres de comptes placés",
+			"unit": "un livre placé",
+			"help": "Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "famille",
-			"libelle": "Membres de la Famille",
-			"unite": "un membre de la Famille",
-			"aide": "Sur le plateau principal, les quais et votre plateau Opérations. Ne change pas le total",
+			"label": "Membres de la Famille",
+			"unit": "un membre de la Famille",
+			"help": "Sur le plateau principal, les quais et votre plateau Opérations. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "gain-speakeasies",
-			"libelle": "Gain des speakeasies",
-			"valeur": {
-				"produit": [
+			"label": "Gain des speakeasies",
+			"value": {
+				"product": [
 					"speakeasies",
 					10
 				]
@@ -170,9 +170,9 @@
 		},
 		{
 			"id": "gain-distillerie",
-			"libelle": "Gain de la distillerie",
-			"valeur": {
-				"produit": [
+			"label": "Gain de la distillerie",
+			"value": {
+				"product": [
 					"distillerie",
 					20
 				]
@@ -180,9 +180,9 @@
 		},
 		{
 			"id": "gain-boites",
-			"libelle": "Gain des boîtes de nuit",
-			"valeur": {
-				"produit": [
+			"label": "Gain des boîtes de nuit",
+			"value": {
+				"product": [
 					"boites",
 					15
 				]
@@ -190,9 +190,9 @@
 		},
 		{
 			"id": "gain-casinos",
-			"libelle": "Gain des casinos",
-			"valeur": {
-				"produit": [
+			"label": "Gain des casinos",
+			"value": {
+				"product": [
 					"casinos",
 					20
 				]
@@ -200,7 +200,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"liquide",
 			"coffre",
 			"gain-speakeasies",
@@ -211,12 +211,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Speakeasy, Eagle-Gryphon Games, livret anglais, version 16",
+		"title": "Règle Speakeasy, Eagle-Gryphon Games, livret anglais, version 16",
 		"url": "https://c.tabletopia.com/games/speakeasy/rules/speakeasy-rules-v16/en",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et exemple page 20, bâtiments en activité page 7, cartes Aide page 24, solo page 6 du livret solo. Livret français introuvable en ligne : les termes sont traduits par nos soins et peuvent différer de ceux de la boîte française."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et exemple page 20, bâtiments en activité page 7, cartes Aide page 24, solo page 6 du livret solo. Livret français introuvable en ligne : les termes sont traduits par nos soins et peuvent différer de ceux de la boîte française."
 	},
-	"remarques": [
+	"notes": [
 		"Un bâtiment est en activité s'il n'y a pas de policier dans son quartier, ou si un membre de votre Famille le protège. Les autres ne rapportent rien.",
 		"L'argent du coffre compte en entier à la fin : la conversion de 2 pour 1 ne vaut que pour les dépenses en cours de partie.",
 		"En solo, ajoutez Jo à la partie et comptez son argent comme le vôtre, plus 1 $ par tuile Ville de son plateau, à ajouter à son argent liquide. Il faut avoir plus d'argent que Jo pour gagner."

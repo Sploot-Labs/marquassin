@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle civilisation marquera l'histoire ?",
-	"champs": {
+	"title": "Quelle civilisation marquera l'histoire ?",
+	"fields": {
 		"provinces": {
-			"icone": "zone",
-			"teinte": "rouge"
+			"icon": "zone",
+			"tint": "red"
 		},
 		"connaissances": {
-			"icone": "livreouvert",
-			"teinte": "bleu"
+			"icon": "open-book",
+			"tint": "blue"
 		},
 		"merveilles": {
-			"icone": "temple",
-			"teinte": "jaune"
+			"icon": "temple",
+			"tint": "yellow"
 		},
 		"politiques": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"culture": {
-			"icone": "colonne",
-			"teinte": "violet"
+			"icon": "column",
+			"tint": "purple"
 		},
 		"automa": {
-			"icone": "robot",
-			"teinte": "gris"
+			"icon": "robot",
+			"tint": "gray"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		}
 	}
 }

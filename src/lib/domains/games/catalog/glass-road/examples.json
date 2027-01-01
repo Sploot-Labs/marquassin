@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret : 3 sables (A) et Cabane sylvestre (B), deux exemples isolés réunis, le reste supposé à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "livret : 3 sables (A) et Cabane sylvestre (B), deux exemples isolés réunis, le reste supposé à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"conversion": 0,
@@ -25,18 +25,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1.5,
 			"B": 2
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : les trois améliorations à points contre les trois immédiates",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : les trois améliorations à points contre les trois immédiates",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"conversion": 5,
@@ -64,18 +64,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : Plateau de Lœss à -1 et demi-point décisif",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Plateau de Lœss à -1 et demi-point décisif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"conversion": 3,
@@ -97,18 +97,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 9.5,
 			"B": 9
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"conversion": 6,
@@ -130,11 +130,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

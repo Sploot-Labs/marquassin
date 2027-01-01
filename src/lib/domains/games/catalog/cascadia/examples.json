@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, Jade, Eric et Alain",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, Jade, Eric et Alain",
+		"rounds": 1,
+		"entries": {
 			"Jade": {
 				"0": {
 					"ours": 11,
@@ -49,19 +49,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jade": 98,
 			"Eric": 97,
 			"Alain": 95
 		},
-		"gagnants": [
+		"winners": [
 			"Jade"
 		]
 	},
 	{
-		"nom": "à 4, égalités en tête et au deuxième rang",
-		"manches": 1,
-		"saisies": {
+		"name": "à 4, égalités en tête et au deuxième rang",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ours": 0,
@@ -123,20 +123,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 20,
 			"C": 18,
 			"D": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "à 2, égalité départagée aux jetons Nature",
-		"manches": 1,
-		"saisies": {
+		"name": "à 2, égalité départagée aux jetons Nature",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ours": 0,
@@ -168,18 +168,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 24
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "seul, bonus à partir de 7 tuiles",
-		"manches": 1,
-		"saisies": {
+		"name": "seul, bonus à partir de 7 tuiles",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ours": 10,
@@ -196,10 +196,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

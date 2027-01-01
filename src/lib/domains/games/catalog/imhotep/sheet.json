@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "imhotep",
 	"version": 1,
-	"nom": "Imhotep, les bâtisseurs d'Égypte",
-	"motsCles": [
+	"name": "Imhotep, les bâtisseurs d'Égypte",
+	"keywords": [
 		"kosmos",
 		"iello",
 		"phil walker-harding",
@@ -14,41 +14,41 @@
 		"pierres",
 		"bateaux"
 	],
-	"symbole": "cube",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "cube",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pierres en réserve",
-			"valeur": "reserve",
-			"sens": "plus-haut"
+			"label": "Pierres en réserve",
+			"value": "reserve",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points de la piste",
-			"aide": "Pyramide, temple et bonus déjà marqués pendant les 6 manches. Ajoutez 40 par tour de piste complet",
+			"label": "Points de la piste",
+			"help": "Pyramide, temple et bonus déjà marqués pendant les 6 manches. Ajoutez 40 par tour de piste complet",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "chambre",
-			"libelle": "Chambre funéraire",
-			"aide": "Face A : chaque groupe de 1, 2, 3, 4 ou 5 pierres reliées vaut 1, 3, 6, 10 ou 15 points, puis 2 par pierre de plus. Face B : points des trois lignes",
+			"label": "Chambre funéraire",
+			"help": "Face A : chaque groupe de 1, 2, 3, 4 ou 5 pierres reliées vaut 1, 3, 6, 10 ou 15 points, puis 2 par pierre de plus. Face B : points des trois lignes",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150,
-			"raccourcis": [
+			"shortcuts": [
 				1,
 				3,
 				6,
@@ -58,70 +58,70 @@
 		},
 		{
 			"id": "obelisques",
-			"libelle": "Obélisques",
-			"aide": "Face A, du plus haut au plus bas : 10 et 1 à deux, 12, 6 et 1 à trois, 15, 10, 5 et 1 à quatre. Aucune pierre, aucun point. Face B : 1 par pierre isolée",
+			"label": "Obélisques",
+			"help": "Face A, du plus haut au plus bas : 10 et 1 à deux, 12, 6 et 1 à trois, 15, 10, 5 et 1 à quatre. Aucune pierre, aucun point. Face B : 1 par pierre isolée",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "decorations",
-			"libelle": "Décorations",
-			"aide": "Cartes vertes : pour chacune, 1 point par lot complet de 3 pierres sur son site, toutes couleurs réunies",
+			"label": "Décorations",
+			"help": "Cartes vertes : pour chacune, 1 point par lot complet de 3 pierres sur son site, toutes couleurs réunies",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "statues",
-			"libelle": "Statues",
-			"unite": "une statue",
-			"aide": "Nombre de cartes violettes",
+			"label": "Statues",
+			"unit": "une statue",
+			"help": "Nombre de cartes violettes",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "bleues",
-			"libelle": "Cartes bleues non jouées",
-			"unite": "une carte bleue",
-			"aide": "1 point par carte",
+			"label": "Cartes bleues non jouées",
+			"unit": "une carte bleue",
+			"help": "1 point par carte",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "colere",
-			"libelle": "Colère du pharaon",
-			"aide": "Variante : à cocher s'il vous manque une pierre sur au moins un des 4 monuments, 5 points de moins",
+			"label": "Colère du pharaon",
+			"help": "Variante : à cocher s'il vous manque une pierre sur au moins un des 4 monuments, 5 points de moins",
 			"section": "Variante et égalité",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": -5
 		},
 		{
 			"id": "reserve",
-			"libelle": "Pierres en réserve",
-			"unite": "une pierre",
-			"aide": "Ne rapportent rien, départagent une égalité",
+			"label": "Pierres en réserve",
+			"unit": "une pierre",
+			"help": "Ne rapportent rien, départagent une égalité",
 			"section": "Variante et égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-statues",
-			"libelle": "Points des statues",
-			"valeur": {
+			"label": "Points des statues",
+			"value": {
 				"table": {
-					"valeur": "statues",
+					"value": "statues",
 					"points": [
 						0,
 						1,
@@ -140,7 +140,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"chambre",
 			"obelisques",
@@ -151,12 +151,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle d'Imhotep, traduction française d'Eric Flumian du livret Kosmos",
+		"title": "Règle d'Imhotep, traduction française d'Eric Flumian du livret Kosmos",
 		"url": "https://cdn.1j1ju.com/medias/bd/63/51-imhotep-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret de l'édition française Iello n'a pas été trouvé. Décompte recoupé avec le livret anglais officiel de Thames & Kosmos."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret de l'édition française Iello n'a pas été trouvé. Décompte recoupé avec le livret anglais officiel de Thames & Kosmos."
 	},
-	"remarques": [
+	"notes": [
 		"Obélisques à égalité : additionnez les points des places occupées, partagez entre les personnes concernées et arrondissez à l'inférieur.",
 		"Égalité au total : le plus de pierres en réserve l'emporte, puis la victoire est partagée."
 	]

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 25 : décompte final de Jaune, 69 points (piste non donnée, mise à 0 ; adversaire inventé)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 25 : décompte final de Jaune, 69 points (piste non donnée, mise à 0 ; adversaire inventé)",
+		"rounds": 1,
+		"entries": {
 			"Jaune": {
 				"0": {
 					"piste": 0,
@@ -40,18 +40,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jaune": 69,
 			"Adversaire": 14
 		},
-		"gagnants": [
+		"winners": [
 			"Jaune"
 		]
 	},
 	{
-		"nom": "inventé : Pèlerins restés au temple, égalité départagée aux tuiles en conflit",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : Pèlerins restés au temple, égalité départagée aux tuiles en conflit",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 150,
@@ -85,18 +85,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 133,
 			"B": 133
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux inventions, puis aux avancées des Pèlerins",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux inventions, puis aux avancées des Pèlerins",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 94,
@@ -152,12 +152,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 117,
 			"B": 117,
 			"C": 117
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	}

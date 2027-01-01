@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "targui",
 	"version": 1,
-	"nom": "Targui",
-	"motsCles": [
+	"name": "Targui",
+	"keywords": [
 		"targi",
 		"touareg",
 		"desert",
@@ -16,110 +16,110 @@
 		"filosofia",
 		"deux joueurs"
 	],
-	"symbole": "soleil",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "sun",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 2
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Or",
-			"valeur": "or",
-			"sens": "plus-haut"
+			"label": "Or",
+			"value": "or",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Marchandises",
-			"valeur": "marchandises",
-			"sens": "plus-haut"
+			"label": "Marchandises",
+			"value": "marchandises",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "jetons",
-			"libelle": "Jetons Points de Victoire",
-			"aide": "Additionnez la valeur de vos jetons",
+			"label": "Jetons Points de Victoire",
+			"help": "Additionnez la valeur de vos jetons",
 			"section": "Points",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 41
 		},
 		{
 			"id": "cartes",
-			"libelle": "Points des cartes Tribu",
-			"aide": "Additionnez les croix imprimées en bas à droite de vos cartes posées",
+			"label": "Points des cartes Tribu",
+			"help": "Additionnez les croix imprimées en bas à droite de vos cartes posées",
 			"section": "Points",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "avantages",
-			"libelle": "Bonus écrits sur les cartes",
-			"aide": "Points de fin de partie donnés par le texte de vos cartes, 0 sans bonus",
+			"label": "Bonus écrits sur les cartes",
+			"help": "Points de fin de partie donnés par le texte de vos cartes, 0 sans bonus",
 			"section": "Points",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "identiques",
-			"libelle": "Rangées de symboles identiques",
-			"unite": "une rangée identique",
-			"aide": "4 cartes au même symbole : 4 points",
+			"label": "Rangées de symboles identiques",
+			"unit": "une rangée identique",
+			"help": "4 cartes au même symbole : 4 points",
 			"section": "Rangées complètes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "differentes",
-			"libelle": "Rangées de symboles différents",
-			"unite": "une rangée différente",
-			"aide": "4 cartes aux symboles tous différents : 2 points",
+			"label": "Rangées de symboles différents",
+			"unit": "une rangée différente",
+			"help": "4 cartes aux symboles tous différents : 2 points",
 			"section": "Rangées complètes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "or",
-			"libelle": "Or restant",
-			"aide": "Nombre de jetons Or à la fin",
+			"label": "Or restant",
+			"help": "Nombre de jetons Or à la fin",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "marchandises",
-			"libelle": "Marchandises restantes",
-			"aide": "Nombre de jetons dattes, sel et poivre à la fin",
+			"label": "Marchandises restantes",
+			"help": "Nombre de jetons dattes, sel et poivre à la fin",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 30
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-rangees",
-			"libelle": "Points des rangées",
-			"valeur": {
-				"somme": [
+			"label": "Points des rangées",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							4,
 							"identiques"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							"differentes"
 						]
@@ -129,7 +129,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"jetons",
 			"cartes",
 			"avantages",
@@ -137,12 +137,12 @@
 		]
 	},
 	"source": {
-		"titre": "Targui, règle française, IELLO 2018, « Fin du jeu et décompte », pages 5 et 6",
+		"title": "Targui, règle française, IELLO 2018, « Fin du jeu et décompte », pages 5 et 6",
 		"url": "https://cdn.1j1ju.com/medias/d1/d0/d8-targui-2018-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Jeu de base, sans l'extension. Le livret donne le score d'une seule personne : l'adversaire du premier exemple est inventé. Les maximums des points des cartes et des bonus ne viennent pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Jeu de base, sans l'extension. Le livret donne le score d'une seule personne : l'adversaire du premier exemple est inventé. Les maximums des points des cartes et des bonus ne viennent pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Une rangée incomplète, ou un symbole présent deux ou trois fois, ne rapporte rien.",
 		"Si le Pillard atteint la quatrième carte Attaque, chaque personne rend d'abord 1 Or ou 3 points, puis on compte.",
 		"Égalité : le plus d'Or, puis le plus de Marchandises. Si l'égalité persiste, le livret ne désigne pas de vainqueur."

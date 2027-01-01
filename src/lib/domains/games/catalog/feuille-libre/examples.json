@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "négatifs et égalité",
-		"manches": 2,
-		"saisies": {
+		"name": "négatifs et égalité",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"points": -5
@@ -20,11 +20,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

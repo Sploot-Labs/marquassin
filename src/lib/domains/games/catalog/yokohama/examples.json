@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret pages 9 et 10 : exemples partiels réunis, cases non données mises à 0, totaux calculés par nous",
-		"manches": 1,
-		"saisies": {
+		"name": "livret pages 9 et 10 : exemples partiels réunis, cases non données mises à 0, totaux calculés par nous",
+		"rounds": 1,
+		"entries": {
 			"Hisashi": {
 				"0": {
 					"piste": 0,
@@ -82,20 +82,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Hisashi": 28,
 			"Daryl": 16,
 			"Seiji": 8,
 			"Nobuaki": 4
 		},
-		"gagnants": [
+		"winners": [
 			"Hisashi"
 		]
 	},
 	{
-		"nom": "inventé : partie à deux, égalité au total départagée par l'ordre du tour",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à deux, égalité au total départagée par l'ordre du tour",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -133,18 +133,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80,
 			"B": 80
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : à trois, triple égalité à l'Église, une seule personne à la Douane",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : à trois, triple égalité à l'Église, une seule personne à la Douane",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 30,
@@ -203,12 +203,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 44,
 			"B": 51,
 			"C": 35
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "feuille de score du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "feuille de score du livret",
+		"rounds": 1,
+		"entries": {
 			"Mín": {
 				"0": {
 					"recherche": 24,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Mín": 55,
 			"Elwen": 54
 		},
-		"gagnants": [
+		"winners": [
 			"Mín"
 		]
 	},
 	{
-		"nom": "une tuile Peur coûte 2 points",
-		"manches": 1,
-		"saisies": {
+		"name": "une tuile Peur coûte 2 points",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"recherche": 10,
@@ -58,18 +58,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 5,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité, première loupe au Temple perdu",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, première loupe au Temple perdu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"recherche": 20,
@@ -103,19 +103,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20,
 			"C": 19
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité sans loupe au Temple perdu",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité sans loupe au Temple perdu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"recherche": 12,
@@ -137,18 +137,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"recherche": 12,
@@ -170,11 +170,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 12
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

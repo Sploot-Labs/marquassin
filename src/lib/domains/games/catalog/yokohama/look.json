@@ -1,69 +1,69 @@
 {
-	"titre": "Qui fait prospérer Yokohama ?",
-	"champs": {
+	"title": "Qui fait prospérer Yokohama ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "bleu"
+			"icon": "star",
+			"tint": "blue"
 		},
 		"ordre": {
-			"icone": "drapeaufin",
-			"teinte": "gris"
+			"icon": "finish-flag",
+			"tint": "gray"
 		},
 		"eglise": {
-			"icone": "temple",
-			"teinte": "jaune"
+			"icon": "temple",
+			"tint": "yellow"
 		},
 		"eglise-case": {
-			"icone": "grille",
-			"teinte": "jaune"
+			"icon": "grid",
+			"tint": "yellow"
 		},
 		"douane": {
-			"icone": "maison",
-			"teinte": "turquoise"
+			"icon": "house",
+			"tint": "turquoise"
 		},
 		"douane-case": {
-			"icone": "grille",
-			"teinte": "turquoise"
+			"icon": "grid",
+			"tint": "turquoise"
 		},
 		"industrie": {
-			"icone": "usine",
-			"teinte": "gris"
+			"icon": "factory",
+			"tint": "gray"
 		},
 		"angleterre": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"etats-unis": {
-			"icone": "drapeau",
-			"teinte": "violet"
+			"icon": "flag",
+			"tint": "purple"
 		},
 		"france": {
-			"icone": "drapeau",
-			"teinte": "bleu"
+			"icon": "flag",
+			"tint": "blue"
 		},
 		"allemagne": {
-			"icone": "drapeau",
-			"teinte": "noir"
+			"icon": "flag",
+			"tint": "black"
 		},
 		"pays-bas": {
-			"icone": "drapeau",
-			"teinte": "orange"
+			"icon": "flag",
+			"tint": "orange"
 		},
 		"negociants": {
-			"icone": "pion",
-			"teinte": "violet"
+			"icon": "pawn",
+			"tint": "purple"
 		},
 		"importees": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"yens": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"marchandises": {
-			"icone": "tonneau",
-			"teinte": "vert"
+			"icon": "barrel",
+			"tint": "green"
 		}
 	}
 }

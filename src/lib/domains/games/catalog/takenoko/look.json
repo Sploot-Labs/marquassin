@@ -1,21 +1,21 @@
 {
-	"titre": "Qui a su plaire à l'Empereur ?",
-	"champs": {
+	"title": "Qui a su plaire à l'Empereur ?",
+	"fields": {
 		"parcelles": {
-			"icone": "hexagone",
-			"teinte": "vert"
+			"icon": "hexagon",
+			"tint": "green"
 		},
 		"jardinier": {
-			"icone": "pelle",
-			"teinte": "brun"
+			"icon": "shovel",
+			"tint": "brown"
 		},
 		"panda": {
-			"icone": "patte",
-			"teinte": "noir"
+			"icon": "paw",
+			"tint": "black"
 		},
 		"empereur": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		}
 	}
 }

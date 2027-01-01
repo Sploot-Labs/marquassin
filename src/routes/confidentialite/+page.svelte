@@ -7,6 +7,8 @@
 	<h2>Avec un compte</h2>
 	<p>Le serveur de ce site enregistre votre nom ou pseudonyme, la partie publique de vos clés d'accès, vos groupes, et les parties, joueurs et feuilles que vous choisissez d'y garder. L'adresse e-mail est facultative : si vous entrez avec elle, le serveur la garde pour vous reconnaître. Elle ne sert à aucune publicité et n'est montrée à personne. Votre empreinte ou votre visage ne quitte jamais votre appareil.</p>
 	<p>Un cookie de connexion, strictement nécessaire, dure 180 jours au plus. Votre adresse réseau sert, une journée au plus et en mémoire, à limiter les tentatives de connexion et les envois de codes.</p>
+	<p>Le serveur note aussi, pour chaque connexion, le dernier jour de visite et si l'appareil utilise encore l'ancienne version du site. Cela sert à savoir quand ne plus la prendre en charge.</p>
+	<p>La mise à jour du format des données garde une copie de la base du serveur pendant 7 jours. Elle peut contenir ce que vous avez effacé entre-temps, puis elle est supprimée.</p>
 	<h2>Avec vos proches</h2>
 	<p>Relier un joueur à un compte demande l'accord des deux personnes. Chacune voit ensuite le nom de l'autre, les parties enregistrées dans un compte où elle a joué, et les statistiques de l'autre : ses parties, ses victoires et ses records par jeu. Ces statistiques comptent aussi des parties jouées sans elle, mais ne nomment jamais les autres joueurs. Les amis de vos proches ne voient rien de plus.</p>
 	<p>Un joueur sans compte, comme un parent ou un enfant, peut être partagé entre proches. Ceux qui le partagent voient ses statistiques. Demandez-lui son accord, ou préférez un pseudonyme.</p>

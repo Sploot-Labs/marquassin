@@ -1,29 +1,29 @@
 {
-	"titre": "Qui prend les commandes de la station ?",
-	"champs": {
+	"title": "Qui prend les commandes de la station ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"pieces": {
-			"icone": "piece",
-			"teinte": "orange"
+			"icon": "coin",
+			"tint": "orange"
 		},
 		"nourriture": {
-			"icone": "viande",
-			"teinte": "vert"
+			"icon": "meat",
+			"tint": "green"
 		},
 		"composants": {
-			"icone": "tentacule",
-			"teinte": "violet"
+			"icon": "tentacle",
+			"tint": "purple"
 		},
 		"avantages": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		},
 		"plateau": {
-			"icone": "soucoupe",
-			"teinte": "turquoise"
+			"icon": "saucer",
+			"tint": "turquoise"
 		}
 	}
 }

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 6, Linda, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 6, Linda, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Linda": {
 				"0": {
 					"peche": 32,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Linda": 73,
 			"Adversaire inventé": 62
 		},
-		"gagnants": [
+		"winners": [
 			"Linda"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux poissons",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux poissons",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"peche": 30,
@@ -53,18 +53,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : cartes Capitaine et trophées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : cartes Capitaine et trophées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"peche": 25,
@@ -97,12 +97,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 58,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

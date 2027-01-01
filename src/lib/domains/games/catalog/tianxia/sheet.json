@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "tianxia",
 	"version": 1,
-	"nom": "Tianxia",
-	"motsCles": [
+	"name": "Tianxia",
+	"keywords": [
 		"tianxia",
 		"tascini",
 		"petrelli",
@@ -17,202 +17,202 @@
 		"palais",
 		"gouverneurs"
 	],
-	"symbole": "tour",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "tower",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Tours construites",
-			"valeur": "tours",
-			"sens": "plus-haut"
+			"label": "Tours construites",
+			"value": "tours",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Murs construits",
-			"valeur": "murs",
-			"sens": "plus-haut"
+			"label": "Murs construits",
+			"value": "murs",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Pièces restantes",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Pièces restantes",
+			"value": "pieces",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final, avec les tours de piste (jetons 50/100 et 150/200)",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final, avec les tours de piste (jetons 50/100 et 150/200)",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "statues",
-			"libelle": "Statues de Jade",
-			"unite": "une statue",
-			"aide": "Sur votre plateau Famille : 1, 3, 6, 10, 15 ou 21 points pour 1 à 6 statues",
-			"type": "compteur",
+			"label": "Statues de Jade",
+			"unit": "une statue",
+			"help": "Sur votre plateau Famille : 1, 3, 6, 10, 15 ou 21 points pour 1 à 6 statues",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "blanc",
-			"libelle": "Piste blanche",
-			"aide": "Votre rang sur la piste. À égalité, le marqueur le plus bas de la pile passe devant",
+			"label": "Piste blanche",
+			"help": "Votre rang sur la piste. À égalité, le marqueur le plus bas de la pile passe devant",
 			"section": "Pistes Palais",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 7,
-					"libelle": "1er"
+					"value": 7,
+					"label": "1er"
 				},
 				{
-					"valeur": 4,
-					"libelle": "2e"
+					"value": 4,
+					"label": "2e"
 				},
 				{
-					"valeur": 2,
-					"libelle": "3e"
+					"value": 2,
+					"label": "3e"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Au-delà"
+					"value": 0,
+					"label": "Au-delà"
 				}
 			]
 		},
 		{
 			"id": "rouge",
-			"libelle": "Piste rouge",
+			"label": "Piste rouge",
 			"section": "Pistes Palais",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 7,
-					"libelle": "1er"
+					"value": 7,
+					"label": "1er"
 				},
 				{
-					"valeur": 4,
-					"libelle": "2e"
+					"value": 4,
+					"label": "2e"
 				},
 				{
-					"valeur": 2,
-					"libelle": "3e"
+					"value": 2,
+					"label": "3e"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Au-delà"
+					"value": 0,
+					"label": "Au-delà"
 				}
 			]
 		},
 		{
 			"id": "noir",
-			"libelle": "Piste noire",
+			"label": "Piste noire",
 			"section": "Pistes Palais",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 7,
-					"libelle": "1er"
+					"value": 7,
+					"label": "1er"
 				},
 				{
-					"valeur": 4,
-					"libelle": "2e"
+					"value": 4,
+					"label": "2e"
 				},
 				{
-					"valeur": 2,
-					"libelle": "3e"
+					"value": 2,
+					"label": "3e"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Au-delà"
+					"value": 0,
+					"label": "Au-delà"
 				}
 			]
 		},
 		{
 			"id": "bleu",
-			"libelle": "Piste bleue",
+			"label": "Piste bleue",
 			"section": "Pistes Palais",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 7,
-					"libelle": "1er"
+					"value": 7,
+					"label": "1er"
 				},
 				{
-					"valeur": 4,
-					"libelle": "2e"
+					"value": 4,
+					"label": "2e"
 				},
 				{
-					"valeur": 2,
-					"libelle": "3e"
+					"value": 2,
+					"label": "3e"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Au-delà"
+					"value": 0,
+					"label": "Au-delà"
 				}
 			]
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Cartes Objectif",
-			"aide": "Le total de vos 3 meilleures cartes au plus. Un même élément peut servir à plusieurs cartes",
+			"label": "Cartes Objectif",
+			"help": "Le total de vos 3 meilleures cartes au plus. Un même élément peut servir à plusieurs cartes",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "biens",
-			"libelle": "Ressources et Marchandises restantes",
-			"aide": "Comptées avec les Pièces : 1 point par lot de 5",
+			"label": "Ressources et Marchandises restantes",
+			"help": "Comptées avec les Pièces : 1 point par lot de 5",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces restantes",
-			"aide": "Leur valeur totale. Elles servent aussi au départage",
+			"label": "Pièces restantes",
+			"help": "Leur valeur totale. Elles servent aussi au départage",
 			"section": "Fin de partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "tours",
-			"libelle": "Tours construites",
-			"aide": "Ne rapportent rien ici : elles départagent les égalités",
+			"label": "Tours construites",
+			"help": "Ne rapportent rien ici : elles départagent les égalités",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 2
 		},
 		{
 			"id": "murs",
-			"libelle": "Murs construits",
-			"aide": "Départagent les égalités après les Tours",
+			"label": "Murs construits",
+			"help": "Départagent les égalités après les Tours",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-statues",
-			"libelle": "Points des Statues de Jade",
-			"valeur": {
+			"label": "Points des Statues de Jade",
+			"value": {
 				"table": {
-					"valeur": "statues",
+					"value": "statues",
 					"points": [
 						0,
 						1,
@@ -227,9 +227,9 @@
 		},
 		{
 			"id": "points-palais",
-			"libelle": "Points des pistes Palais",
-			"valeur": {
-				"somme": [
+			"label": "Points des pistes Palais",
+			"value": {
+				"sum": [
 					"blanc",
 					"rouge",
 					"noir",
@@ -239,11 +239,11 @@
 		},
 		{
 			"id": "points-reserve",
-			"libelle": "Points de la réserve",
-			"valeur": {
+			"label": "Points de la réserve",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"biens",
 							"pieces"
 						]
@@ -254,7 +254,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-statues",
 			"points-palais",
@@ -263,12 +263,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Tianxia, Board&Dice et Pixie Games, livret français",
+		"title": "Règle Tianxia, Board&Dice et Pixie Games, livret français",
 		"url": "https://media.play-in.com/pdf/rules_games/tianxia_fr.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final page 12, sans exemple chiffré. Les règles à une ou deux personnes viennent du livret anglais séparé, le livret français n'a pas été trouvé."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final page 12, sans exemple chiffré. Les règles à une ou deux personnes viennent du livret anglais séparé, le livret français n'a pas été trouvé."
 	},
-	"remarques": [
+	"notes": [
 		"Les points gagnés pendant la partie, batailles comprises, sont déjà sur la piste de score.",
 		"À moins de quatre, un marqueur d'une couleur inutilisée est posé sur la 4e case de chaque piste Palais. À deux, le Bot a aussi ses marqueurs.",
 		"Égalité : le plus de Tours, puis de Murs, puis de Pièces. Sinon, la victoire est partagée.",

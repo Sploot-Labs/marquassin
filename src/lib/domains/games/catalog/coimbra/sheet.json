@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "coimbra",
 	"version": 1,
-	"nom": "Coimbra",
-	"motsCles": [
+	"name": "Coimbra",
+	"keywords": [
 		"eggertspiele",
 		"plan b games",
 		"brasini",
@@ -14,197 +14,197 @@
 		"monastères",
 		"pèlerin"
 	],
-	"symbole": "livreouvert",
-	"ambiance": "mosaique",
-	"joueurs": {
+	"symbol": "open-book",
+	"theme": "mosaic",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final. Comptez 100 par tour complet. Peut être négatif",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final. Comptez 100 par tour complet. Peut être négatif",
+			"type": "number",
 			"min": -50,
 			"max": 500
 		},
 		{
 			"id": "voyages",
-			"libelle": "Cartes Voyage",
-			"aide": "Total des cartes qui portent un de vos disques, 0 sinon",
-			"type": "nombre",
+			"label": "Cartes Voyage",
+			"help": "Total des cartes qui portent un de vos disques, 0 sinon",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "grise",
-			"libelle": "Piste grise",
-			"aide": "Conseil. Points de la tuile pour votre place : 1re, 2e, et 3e seulement à quatre. 0 sinon",
+			"label": "Piste grise",
+			"help": "Conseil. Points de la tuile pour votre place : 1re, 2e, et 3e seulement à quatre. 0 sinon",
 			"section": "Pistes d'influence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "orange",
-			"libelle": "Piste orange",
-			"aide": "Marchands. Sur la même case, le disque du dessous est devant",
+			"label": "Piste orange",
+			"help": "Marchands. Sur la même case, le disque du dessous est devant",
 			"section": "Pistes d'influence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "violette",
-			"libelle": "Piste violette",
-			"aide": "Religieux. À deux, la 2e place ne rapporte que si elle est à 3 cases ou moins de la 1re",
+			"label": "Piste violette",
+			"help": "Religieux. À deux, la 2e place ne rapporte que si elle est à 3 cases ou moins de la 1re",
 			"section": "Pistes d'influence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "verte",
-			"libelle": "Piste verte",
-			"aide": "Érudits. Un disque resté sur la case 0 ne rapporte rien",
+			"label": "Piste verte",
+			"help": "Érudits. Un disque resté sur la case 0 ne rapporte rien",
 			"section": "Pistes d'influence",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "serie-5",
-			"libelle": "Séries de 5 diplômes",
-			"unite": "une série",
-			"aide": "12 points chacune. Diplômes tous différents ; un joker remplace n'importe lequel",
+			"label": "Séries de 5 diplômes",
+			"unit": "une série",
+			"help": "12 points chacune. Diplômes tous différents ; un joker remplace n'importe lequel",
 			"section": "Diplômes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "serie-4",
-			"libelle": "Séries de 4 diplômes",
-			"unite": "une série",
-			"aide": "8 points chacune",
+			"label": "Séries de 4 diplômes",
+			"unit": "une série",
+			"help": "8 points chacune",
 			"section": "Diplômes",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "serie-3",
-			"libelle": "Séries de 3 diplômes",
-			"unite": "une série",
-			"aide": "4 points chacune",
+			"label": "Séries de 3 diplômes",
+			"unit": "une série",
+			"help": "4 points chacune",
 			"section": "Diplômes",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "serie-2",
-			"libelle": "Séries de 2 diplômes",
-			"unite": "une série",
-			"aide": "2 points chacune",
+			"label": "Séries de 2 diplômes",
+			"unit": "une série",
+			"help": "2 points chacune",
 			"section": "Diplômes",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "serie-1",
-			"libelle": "Diplômes seuls",
-			"unite": "un diplôme",
-			"aide": "1 point chacun. Un diplôme ne sert que dans une série",
+			"label": "Diplômes seuls",
+			"unit": "un diplôme",
+			"help": "1 point chacun. Un diplôme ne sert que dans une série",
 			"section": "Diplômes",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "personnages",
-			"libelle": "Bonus de fin des Personnages",
-			"aide": "Total de vos cartes à bonus de fin de partie, 0 sinon",
+			"label": "Bonus de fin des Personnages",
+			"help": "Total de vos cartes à bonus de fin de partie, 0 sinon",
 			"section": "Personnages et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "gardes",
-			"libelle": "Gardes restants",
-			"aide": "1 point pour 2, en réunissant gardes, pièces et couronnes",
+			"label": "Gardes restants",
+			"help": "1 point pour 2, en réunissant gardes, pièces et couronnes",
 			"section": "Personnages et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces restantes",
+			"label": "Pièces restantes",
 			"section": "Personnages et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "couronnes",
-			"libelle": "Couronnes",
-			"aide": "Dernière manche : jetons, tuile Faveur, et drapeau où se trouve votre lion",
+			"label": "Couronnes",
+			"help": "Dernière manche : jetons, tuile Faveur, et drapeau où se trouve votre lion",
 			"section": "Personnages et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "Numéro du drapeau où se trouve votre lion ; le plus petit l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "Numéro du drapeau où se trouve votre lion ; le plus petit l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-influence",
-			"libelle": "Points des pistes d'influence",
-			"valeur": {
-				"somme": [
+			"label": "Points des pistes d'influence",
+			"value": {
+				"sum": [
 					"grise",
 					"orange",
 					"violette",
@@ -214,35 +214,35 @@
 		},
 		{
 			"id": "points-diplomes",
-			"libelle": "Points des diplômes",
-			"valeur": {
-				"somme": [
+			"label": "Points des diplômes",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							12,
 							"serie-5"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							8,
 							"serie-4"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"serie-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							2,
 							"serie-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							1,
 							"serie-1"
 						]
@@ -252,11 +252,11 @@
 		},
 		{
 			"id": "points-reserve",
-			"libelle": "Points des gardes, pièces et couronnes",
-			"valeur": {
+			"label": "Points des gardes, pièces et couronnes",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"gardes",
 							"pieces",
 							"couronnes"
@@ -268,7 +268,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"voyages",
 			"points-influence",
@@ -278,12 +278,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Coimbra, eggertspiele, 2018, livret en anglais",
+		"title": "Règle Coimbra, eggertspiele, 2018, livret en anglais",
 		"url": "https://cdn.1j1ju.com/medias/08/0e/b2-coimbra-rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 10 et 11, cartes pages 15 et 16. Le livret français n'a pas été trouvé : les termes français sont traduits par nos soins et peuvent différer de ceux de la boîte. Le livret ne chiffre pas de score complet."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte pages 10 et 11, cartes pages 15 et 16. Le livret français n'a pas été trouvé : les termes français sont traduits par nos soins et peuvent différer de ceux de la boîte. Le livret ne chiffre pas de score complet."
 	},
-	"remarques": [
+	"notes": [
 		"Les points gagnés en cours de partie sont déjà sur la piste de score : relevez-la avant le décompte final.",
 		"Pour chaque piste d'influence, lisez sur sa tuile les points de votre place. À deux ou trois, seules les deux premières places rapportent.",
 		"Formez les plus grandes séries de diplômes possibles. Ceux des monastères comptent aussi."

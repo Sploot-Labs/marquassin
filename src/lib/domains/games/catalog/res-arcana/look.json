@@ -1,33 +1,33 @@
 {
-	"titre": "Quel mage sera roi des arcanes ?",
-	"champs": {
+	"title": "Quel mage sera roi des arcanes ?",
+	"fields": {
 		"artefacts": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"monuments": {
-			"icone": "colonne",
-			"teinte": "jaune"
+			"icon": "column",
+			"tint": "yellow"
 		},
 		"lieux": {
-			"icone": "temple",
-			"teinte": "violet"
+			"icon": "temple",
+			"tint": "purple"
 		},
 		"premier-joueur": {
-			"icone": "medaille",
-			"teinte": "gris"
+			"icon": "medal",
+			"tint": "gray"
 		},
 		"statue": {
-			"icone": "trophee",
-			"teinte": "orange"
+			"icon": "trophy",
+			"tint": "orange"
 		},
 		"essences": {
-			"icone": "goutte",
-			"teinte": "bleu"
+			"icon": "drop",
+			"tint": "blue"
 		},
 		"or": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		}
 	}
 }

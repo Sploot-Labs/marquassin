@@ -424,5 +424,161 @@
 		"ended": false,
 		"empty": 0,
 		"sentence": "Victoire de Les verts avec 12 points."
+	},
+	"match-every-computation.json": {
+		"totals": {
+			"c0ffee00000000000000000000000001": 173,
+			"c0ffee00000000000000000000000002": 63
+		},
+		"ranks": {
+			"c0ffee00000000000000000000000001": 1,
+			"c0ffee00000000000000000000000002": 2
+		},
+		"winners": [
+			"c0ffee00000000000000000000000001"
+		],
+		"rounds": {
+			"c0ffee00000000000000000000000001": [
+				{
+					"score": 25,
+					"values": {
+						"facteur": 2,
+						"palier": 10,
+						"rang": 2
+					},
+					"missing": []
+				},
+				{
+					"score": 39,
+					"values": {
+						"facteur": 4,
+						"palier": 10,
+						"rang": 2
+					},
+					"missing": []
+				},
+				{
+					"score": 43,
+					"values": {
+						"facteur": 4,
+						"palier": 10,
+						"rang": 2
+					},
+					"missing": []
+				},
+				{
+					"score": 47,
+					"values": {
+						"facteur": 4,
+						"palier": 10,
+						"rang": 2
+					},
+					"missing": []
+				}
+			],
+			"c0ffee00000000000000000000000002": [
+				{
+					"score": 15,
+					"values": {
+						"facteur": null,
+						"palier": 2,
+						"rang": 2
+					},
+					"missing": []
+				},
+				{
+					"score": 15,
+					"values": {
+						"facteur": null,
+						"palier": 2,
+						"rang": 2
+					},
+					"missing": []
+				},
+				{
+					"score": 15,
+					"values": {
+						"facteur": null,
+						"palier": 2,
+						"rang": 2
+					},
+					"missing": []
+				},
+				{
+					"score": 13,
+					"values": {
+						"facteur": null,
+						"palier": 0,
+						"rang": 2
+					},
+					"missing": []
+				}
+			]
+		},
+		"final": {
+			"c0ffee00000000000000000000000001": {
+				"score": 19,
+				"values": {
+					"bilan": 154
+				},
+				"missing": []
+			},
+			"c0ffee00000000000000000000000002": {
+				"score": 5,
+				"values": {
+					"bilan": 58
+				},
+				"missing": []
+			}
+		},
+		"tieBreaks": {
+			"c0ffee00000000000000000000000001": [
+				null
+			],
+			"c0ffee00000000000000000000000002": [
+				-16
+			]
+		},
+		"tieBreak": null,
+		"victories": {
+			"c0ffee00000000000000000000000001": null,
+			"c0ffee00000000000000000000000002": null
+		},
+		"ended": true,
+		"empty": 0,
+		"sentence": "Victoire de Zoé avec 173 points."
+	},
+	"match-cooperative.json": {
+		"totals": {
+			"c0ffee00000000000000000000000020": 12
+		},
+		"ranks": {
+			"c0ffee00000000000000000000000020": 1
+		},
+		"winners": [
+			"c0ffee00000000000000000000000020"
+		],
+		"rounds": {
+			"c0ffee00000000000000000000000020": [
+				{
+					"score": 12,
+					"values": {},
+					"missing": []
+				}
+			]
+		},
+		"final": {
+			"c0ffee00000000000000000000000020": null
+		},
+		"tieBreaks": {
+			"c0ffee00000000000000000000000020": []
+		},
+		"tieBreak": null,
+		"victories": {
+			"c0ffee00000000000000000000000020": null
+		},
+		"ended": true,
+		"empty": 0,
+		"sentence": "Score du groupe : 12 points."
 	}
 }

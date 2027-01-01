@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11, Bleu ; adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11, Bleu ; adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Bleu": {
 				"0": {
 					"compositions": 5,
@@ -23,18 +23,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Bleu": 39,
 			"Adversaire": 29
 		},
-		"gagnants": [
+		"winners": [
 			"Bleu"
 		]
 	},
 	{
-		"nom": "inventé : égalité de Sculptures en tête, places suivantes, une personne sans Sculpture",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité de Sculptures en tête, places suivantes, une personne sans Sculpture",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"compositions": 5,
@@ -73,20 +73,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 28,
 			"C": 19,
 			"D": 22
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : trois nombres de Sculptures différents, égalité départagée au pion",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois nombres de Sculptures différents, égalité départagée au pion",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"compositions": 3,
@@ -119,19 +119,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 26,
 			"B": 26,
 			"C": 16
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo sans Sculpture, tasse de thé gardée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo sans Sculpture, tasse de thé gardée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"compositions": 6,
@@ -143,10 +143,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

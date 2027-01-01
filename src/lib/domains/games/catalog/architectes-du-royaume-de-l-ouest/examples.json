@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 19",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 19",
+		"rounds": 1,
+		"entries": {
 			"Rouge": {
 				"0": {
 					"batiments": 30,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Rouge": 38,
 			"Bleu": 40
 		},
-		"gagnants": [
+		"winners": [
 			"Bleu"
 		]
 	},
 	{
-		"nom": "exemple inventé : bouts des pistes et total négatif",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : bouts des pistes et total négatif",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 8,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 35,
 			"B": -16
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée à la vertu",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée à la vertu",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 20,
@@ -96,18 +96,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux pièces",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux pièces",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"batiments": 15,
@@ -131,11 +131,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

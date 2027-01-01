@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "santa-monica",
 	"version": 1,
-	"nom": "Santa Monica",
-	"motsCles": [
+	"name": "Santa Monica",
+	"keywords": [
 		"plage",
 		"rue",
 		"bord de mer",
@@ -15,114 +15,114 @@
 		"aeg",
 		"alderac"
 	],
-	"symbole": "vague",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "wave",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Dollars de sable restants",
-			"valeur": "dollars",
-			"sens": "plus-haut"
+			"label": "Dollars de sable restants",
+			"value": "dollars",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Plus longue chaîne",
-			"valeur": "chaine",
-			"sens": "plus-haut"
+			"label": "Plus longue chaîne",
+			"value": "chaine",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "cercles",
-			"libelle": "Cercles d'activité",
-			"aide": "Points des cercles qui contiennent exactement les personnes demandées",
+			"label": "Cercles d'activité",
+			"help": "Points des cercles qui contiennent exactement les personnes demandées",
 			"section": "Ville",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "vip",
-			"libelle": "Empreintes des VIP",
-			"aide": "Selon votre tuile de départ : points pour chaque symbole demandé sur les cartes visitées",
+			"label": "Empreintes des VIP",
+			"help": "Selon votre tuile de départ : points pour chaque symbole demandé sur les cartes visitées",
 			"section": "Ville",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "plage",
-			"libelle": "Cartes Plage",
-			"aide": "Rangée du haut : voisinages, chaînes et dollars de sable, sans les cercles",
+			"label": "Cartes Plage",
+			"help": "Rangée du haut : voisinages, chaînes et dollars de sable, sans les cercles",
 			"section": "Ville",
-			"type": "nombre",
+			"type": "number",
 			"min": -50,
 			"max": 150
 		},
 		{
 			"id": "rue",
-			"libelle": "Cartes Rue",
-			"aide": "Rangée du bas : voisinages, chaînes et dollars de sable, sans les cercles",
+			"label": "Cartes Rue",
+			"help": "Rangée du bas : voisinages, chaînes et dollars de sable, sans les cercles",
 			"section": "Ville",
-			"type": "nombre",
+			"type": "number",
 			"min": -50,
 			"max": 150
 		},
 		{
 			"id": "objectif-1",
-			"libelle": "Objectif 1 : vagues",
-			"aide": "Première ligne de la tuile : points de vos groupes de vagues",
+			"label": "Objectif 1 : vagues",
+			"help": "Première ligne de la tuile : points de vos groupes de vagues",
 			"section": "Tuile Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "objectif-2",
-			"libelle": "Objectif 2 : chaînes ou paires",
-			"aide": "Deuxième ligne de la tuile : chaînes de symboles, ou paires plage et rue",
+			"label": "Objectif 2 : chaînes ou paires",
+			"help": "Deuxième ligne de la tuile : chaînes de symboles, ou paires plage et rue",
 			"section": "Tuile Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "objectif-3",
-			"libelle": "Objectif 3 : personnes non placées",
-			"aide": "Troisième ligne de la tuile, souvent négative. Tuile orange : cercles remplis moins le malus",
+			"label": "Objectif 3 : personnes non placées",
+			"help": "Troisième ligne de la tuile, souvent négative. Tuile orange : cercles remplis moins le malus",
 			"section": "Tuile Objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": -50,
 			"max": 50
 		},
 		{
 			"id": "dollars",
-			"libelle": "Dollars de sable restants",
-			"aide": "Leur nombre, pour départager. Ne rapporte pas de points ici",
+			"label": "Dollars de sable restants",
+			"help": "Leur nombre, pour départager. Ne rapporte pas de points ici",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "chaine",
-			"libelle": "Plus longue chaîne",
-			"aide": "Nombre de symboles, si l'égalité persiste après les dollars de sable",
+			"label": "Plus longue chaîne",
+			"help": "Nombre de symboles, si l'égalité persiste après les dollars de sable",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 60
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"cercles",
 			"vip",
 			"plage",
@@ -133,12 +133,12 @@
 		]
 	},
 	"source": {
-		"titre": "Santa Monica, livret anglais, Alderac Entertainment Group, 2020",
+		"title": "Santa Monica, livret anglais, Alderac Entertainment Group, 2020",
 		"url": "https://www.yucata.de/game-plugins/santamonica/0.8.9/Santa-Monica-Rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie du livret hébergée par Yucata. Décompte pages 8 à 11, carnet page 2. Aucune édition française trouvée : les termes sont traduits par nos soins. Les plafonds sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Copie du livret hébergée par Yucata. Décompte pages 8 à 11, carnet page 2. Aucune édition française trouvée : les termes sont traduits par nos soins. Les plafonds sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Avant de compter, chacun peut déplacer ses touristes et VIP d'une case, et ses habitants de trois cases au plus.",
 		"Tuile bleue : la personne qui a le plus de personnes non placées perd 4 points, la deuxième 2 points. En cas d'égalité pour la première place, chacune perd 4 points et il n'y a pas de deuxième.",
 		"Tuile verte : 1 point de moins par carte qui porte au moins une personne non placée.",

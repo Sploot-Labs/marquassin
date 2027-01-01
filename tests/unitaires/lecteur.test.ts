@@ -4,8 +4,8 @@ import { loadPhotoGames, createPhotoReader, ReadingFailure } from '../../server/
 import { readingJsonSchema } from '../../src/lib/domains/match/model/photo-sheet.ts';
 
 const jeu = loadPhotoGames().get('pixies')!;
-const vide = { lu: true, doute: '', elements: [] };
-const lecture = { lisible: true, probleme: '', champs: { cartes: vide, spirales: vide, croix: vide, zone: vide } };
+const vide = { read: true, doubt: '', items: [] };
+const lecture = { readable: true, problem: '', fields: { cartes: vide, spirales: vide, croix: vide, zone: vide } };
 const usage = { input_tokens: 5000, output_tokens: 800 };
 
 function monter(reponse: unknown) {
@@ -34,13 +34,13 @@ test('envoie la photo, la fiche et le schéma', async () => {
 		max_tokens: 16000,
 		betas: ['server-side-fallback-2026-07-01'],
 		fallbacks: 'default',
-		output_config: { effort: 'medium', format: { type: 'json_schema', schema: readingJsonSchema(jeu.feuille) } }
+		output_config: { effort: 'medium', format: { type: 'json_schema', schema: readingJsonSchema(jeu.sheet) } }
 	});
 	const [{ content }] = corps.messages as [{ content: { type: string; source?: unknown }[] }];
 	expect(content.map((b) => b.type)).toEqual(['image', 'text']);
 	expect(content[0]!.source).toEqual({ type: 'base64', media_type: 'image/jpeg', data: '/9j/AAAA' });
-	expect(corps.system).toContain(jeu.fiche.contexte);
-	for (const d of Object.values(jeu.fiche.champs)) expect(corps.system).toContain(d);
+	expect(corps.system).toContain(jeu.card.context);
+	for (const d of Object.values(jeu.card.fields)) expect(corps.system).toContain(d);
 });
 test("rend la lecture et ce qu'elle a consommé", async () => {
 	const { surUsage, lire } = monter(reponse(JSON.stringify(lecture)));
@@ -50,11 +50,11 @@ test("rend la lecture et ce qu'elle a consommé", async () => {
 test.each(['refusal', 'max_tokens', 'schema_enforcement_failed'])('refuse une fin « %s »', async (fin) => {
 	const e = await echec(reponse(JSON.stringify(lecture), fin));
 	expect(e).toBeInstanceOf(ReadingFailure);
-	expect(e).toMatchObject({ reason: 'reponse', message: `fin : ${fin}` });
+	expect(e).toMatchObject({ reason: 'response', message: `fin : ${fin}` });
 });
 test('refuse un JSON coupé ou hors schéma', async () => {
-	expect(await echec(reponse('{"lisible": tr'))).toMatchObject({ reason: 'reponse' });
-	expect(await echec(reponse('{"lisible": true}'))).toMatchObject({ reason: 'reponse' });
+	expect(await echec(reponse('{"lisible": tr'))).toMatchObject({ reason: 'response' });
+	expect(await echec(reponse('{"lisible": true}'))).toMatchObject({ reason: 'response' });
 });
 test('distingue une panne du service, sans en recopier le message', async () => {
 	const e = await echec(new Anthropic.APIConnectionError({ message: 'secret' }));

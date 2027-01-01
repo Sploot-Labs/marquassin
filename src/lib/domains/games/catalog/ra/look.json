@@ -1,57 +1,57 @@
 {
-	"titre": "Qui a gagné les faveurs de Ra ?",
-	"champs": {
+	"title": "Qui a gagné les faveurs de Ra ?",
+	"fields": {
 		"dieux": {
-			"icone": "masque",
-			"teinte": "jaune"
+			"icon": "mask",
+			"tint": "yellow"
 		},
 		"pharaons": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"nil": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"crues": {
-			"icone": "goutte",
-			"teinte": "turquoise"
+			"icon": "drop",
+			"tint": "turquoise"
 		},
 		"civilisations": {
-			"icone": "tablette",
-			"teinte": "orange"
+			"icon": "tablet",
+			"tint": "orange"
 		},
 		"or": {
-			"icone": "pepite",
-			"teinte": "jaune"
+			"icon": "nugget",
+			"tint": "yellow"
 		},
 		"perte-non-payee": {
-			"icone": "moins",
-			"teinte": "gris"
+			"icon": "minus",
+			"tint": "gray"
 		},
 		"monuments-types": {
-			"icone": "temple",
-			"teinte": "brun"
+			"icon": "temple",
+			"tint": "brown"
 		},
 		"monuments-trois": {
-			"icone": "pyramide",
-			"teinte": "brun"
+			"icon": "pyramid",
+			"tint": "brown"
 		},
 		"monuments-quatre": {
-			"icone": "pyramide",
-			"teinte": "orange"
+			"icon": "pyramid",
+			"tint": "orange"
 		},
 		"monuments-cinq": {
-			"icone": "pyramide",
-			"teinte": "rouge"
+			"icon": "pyramid",
+			"tint": "red"
 		},
 		"soleils": {
-			"icone": "soleil",
-			"teinte": "jaune"
+			"icon": "sun",
+			"tint": "yellow"
 		},
 		"soleil-haut": {
-			"icone": "etoile",
-			"teinte": "orange"
+			"icon": "star",
+			"tint": "orange"
 		}
 	}
 }

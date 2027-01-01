@@ -23,8 +23,8 @@ for (const id of process.argv.slice(2))
 		dire(exemples.length > 0, `${id} : au moins un exemple`);
 		for (const ex of exemples) {
 			const r = jouerExemple(id, ex);
-			const ok = isDeepStrictEqual(r.totaux, ex.totaux) && (!ex.gagnants || isDeepStrictEqual(r.gagnants, ex.gagnants));
-			dire(ok, `${id} : ${ex.nom}${ok ? '' : `, obtenu ${JSON.stringify(r)}`}`);
+			const ok = isDeepStrictEqual(r.totals, ex.totals) && (!ex.winners || isDeepStrictEqual(r.winners, ex.winners));
+			dire(ok, `${id} : ${ex.name}${ok ? '' : `, obtenu ${JSON.stringify(r)}`}`);
 		}
 	} catch (e) {
 		dire(false, `${id} : ${(e as Error).message}`);

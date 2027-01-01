@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "nobles décisifs, exemple inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "nobles décisifs, exemple inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 10,
@@ -22,19 +22,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 15,
 			"C": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité, le moins de cartes achetées",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, le moins de cartes achetées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 12,
@@ -50,18 +50,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 15,
 			"B": 15
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"cartes": 13,
@@ -77,11 +77,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 16,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

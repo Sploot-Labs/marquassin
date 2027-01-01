@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "juicy-fruits",
 	"version": 1,
-	"nom": "Frutopia",
-	"motsCles": [
+	"name": "Frutopia",
+	"keywords": [
 		"juicy fruits",
 		"fruits",
 		"île",
@@ -16,95 +16,95 @@
 		"deep print games",
 		"capstone"
 	],
-	"symbole": "soleil",
-	"ambiance": "jungle",
-	"joueurs": {
+	"symbol": "sun",
+	"theme": "jungle",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Dernier à jouer",
-			"valeur": "ordre",
-			"sens": "plus-haut"
+			"label": "Dernier à jouer",
+			"value": "ordre",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste de score",
-			"aide": "Votre position avant de compter les boutiques. Ajoutez 100 par tour complet de piste",
-			"type": "nombre",
+			"label": "Piste de score",
+			"help": "Votre position avant de compter les boutiques. Ajoutez 100 par tour complet de piste",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "plages",
-			"libelle": "Location de transats",
-			"unite": "une plage sans bateau",
-			"aide": "Si vous avez cette boutique : nombre de vos plages sans bateau, 4 points chacune",
+			"label": "Location de transats",
+			"unit": "une plage sans bateau",
+			"help": "Si vous avez cette boutique : nombre de vos plages sans bateau, 4 points chacune",
 			"section": "Boutiques",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "mobiles",
-			"libelle": "Service de restauration",
-			"unite": "un aménagement mobile",
-			"aide": "Si vous avez cette boutique : nombre de vos aménagements marqués de couverts, 4 points chacun",
+			"label": "Service de restauration",
+			"unit": "un aménagement mobile",
+			"help": "Si vous avez cette boutique : nombre de vos aménagements marqués de couverts, 4 points chacun",
 			"section": "Boutiques",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "etoiles",
-			"libelle": "Office du tourisme",
-			"aide": "Si vous avez cette boutique : nombre d'étoiles sur vos bâtiments, 1 point chacune",
+			"label": "Office du tourisme",
+			"help": "Si vous avez cette boutique : nombre d'étoiles sur vos bâtiments, 1 point chacune",
 			"section": "Boutiques",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 27
 		},
 		{
 			"id": "bouteilles",
-			"libelle": "Vendeur de limonade",
-			"aide": "Avec l'usine de jus, si vous avez cette boutique : total des bouteilles sous vos deux pions Usine",
+			"label": "Vendeur de limonade",
+			"help": "Avec l'usine de jus, si vous avez cette boutique : total des bouteilles sous vos deux pions Usine",
 			"section": "Boutiques",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 10
 		},
 		{
 			"id": "ordre",
-			"libelle": "Ordre du tour",
-			"aide": "Seulement en cas d'égalité : 1 pour qui a commencé la partie, 2 pour la personne suivante, etc. Ne rapporte rien",
+			"label": "Ordre du tour",
+			"help": "Seulement en cas d'égalité : 1 pour qui a commencé la partie, 2 pour la personne suivante, etc. Ne rapporte rien",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 1,
 			"max": 4
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			{
-				"produit": [
+				"product": [
 					"plages",
 					4
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"mobiles",
 					4
 				]
@@ -114,12 +114,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Frutopia, Gigamic, 2021, livret français",
+		"title": "Règle Frutopia, Gigamic, 2021, livret français",
 		"url": "https://www.gigamic.com/index.php?controller=attachment&id_attachment=279",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 6, boutiques page 8, usine page 7. Mode solo lu dans le feuillet anglais. Le plafond de la piste n'est pas donné par le livret : il est choisi large."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 6, boutiques page 8, usine page 7. Mode solo lu dans le feuillet anglais. Le plafond de la piste n'est pas donné par le livret : il est choisi large."
 	},
-	"remarques": [
+	"notes": [
 		"Les points des bateaux, des aménagements, des glaces et de l'usine se marquent sur la piste pendant la partie. Seules les boutiques se comptent à la fin.",
 		"Chaque boutique n'existe qu'en un exemplaire : laissez vide celle que vous n'avez pas.",
 		"Les fruits restants ne rapportent rien.",

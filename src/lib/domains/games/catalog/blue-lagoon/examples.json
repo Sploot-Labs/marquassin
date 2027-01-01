@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 7 : fin de la phase d'Exploration",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 7 : fin de la phase d'Exploration",
+		"rounds": 1,
+		"entries": {
 			"Julia": {
 				"0": {
 					"iles": 8,
@@ -40,19 +40,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Julia": 92,
 			"Sacha": 91,
 			"Paul": 87
 		},
-		"gagnants": [
+		"winners": [
 			"Julia"
 		]
 	},
 	{
-		"nom": "inventé : deux phases, plus de quatre pions identiques",
-		"manches": 2,
-		"saisies": {
+		"name": "inventé : deux phases, plus de quatre pions identiques",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"iles": 8,
@@ -98,18 +98,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 178,
 			"B": 226
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux pions de la dernière phase",
-		"manches": 2,
-		"saisies": {
+		"name": "inventé : égalité départagée aux pions de la dernière phase",
+		"rounds": 2,
+		"entries": {
 			"A": {
 				"0": {
 					"iles": 7,
@@ -161,18 +161,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 108,
 			"B": 108
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : même nombre de pions, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : même nombre de pions, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"iles": 7,
@@ -204,11 +204,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 33
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

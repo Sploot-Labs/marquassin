@@ -1,8 +1,8 @@
 [
   {
-    "nom": "boîte inventée de trois aventures, deux réussies, étoiles relevées",
-    "manches": 3,
-    "saisies": {
+    "name": "boîte inventée de trois aventures, deux réussies, étoiles relevées",
+    "rounds": 3,
+    "entries": {
       "A": {
         "0": {
           "reussite": true,
@@ -17,21 +17,21 @@
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 2
     }
   },
   {
-    "nom": "cas de bord inventé : réussite sans étoile notée",
-    "manches": 1,
-    "saisies": {
+    "name": "cas de bord inventé : réussite sans étoile notée",
+    "rounds": 1,
+    "entries": {
       "A": {
         "0": {
           "reussite": true
         }
       }
     },
-    "totaux": {
+    "totals": {
       "A": 1
     }
   }

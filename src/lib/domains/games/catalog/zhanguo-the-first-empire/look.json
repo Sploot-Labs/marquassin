@@ -1,29 +1,29 @@
 {
-	"titre": "Qui a le mieux servi l'Empereur ?",
-	"champs": {
+	"title": "Qui a le mieux servi l'Empereur ?",
+	"fields": {
 		"piste": {
-			"icone": "etoile",
-			"teinte": "orange"
+			"icon": "star",
+			"tint": "orange"
 		},
 		"gouverneurs": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"alchimie": {
-			"icone": "pot",
-			"teinte": "bleu"
+			"icon": "pot",
+			"tint": "blue"
 		},
 		"mausolee": {
-			"icone": "temple",
-			"teinte": "jaune"
+			"icon": "temple",
+			"tint": "yellow"
 		},
 		"murailles": {
-			"icone": "barriere",
-			"teinte": "brun"
+			"icon": "fence",
+			"tint": "brown"
 		},
 		"soldats": {
-			"icone": "bouclier",
-			"teinte": "rouge"
+			"icon": "shield",
+			"tint": "red"
 		}
 	}
 }

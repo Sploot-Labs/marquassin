@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 15 : A est Stefania, B et C sont des adversaires inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 15 : A est Stefania, B et C sont des adversaires inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 62,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 131,
 			"B": 122,
 			"C": 117
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à deux, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à deux, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -68,19 +68,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 115,
 			"B": 115
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : quatre joueurs, avec des lignes à zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre joueurs, avec des lignes à zéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -122,13 +122,13 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 179,
 			"B": 71,
 			"C": 49,
 			"D": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

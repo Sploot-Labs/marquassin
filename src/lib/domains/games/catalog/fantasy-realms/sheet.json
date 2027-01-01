@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "fantasy-realms",
 	"version": 1,
-	"nom": "Fantasy Realms",
-	"motsCles": [
+	"name": "Fantasy Realms",
+	"keywords": [
 		"cartes",
 		"royaume",
 		"combinaisons",
@@ -11,170 +11,170 @@
 		"don't panic games",
 		"bruce glassco"
 	],
-	"symbole": "couronne",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "undergrowth",
+	"players": {
 		"min": 2,
 		"max": 7
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Total des forces de base le plus bas",
-			"valeur": "interne-forces",
-			"sens": "plus-bas"
+			"label": "Total des forces de base le plus bas",
+			"value": "interne-forces",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "base-1",
-			"libelle": "Force de la carte 1",
-			"aide": "Force de base imprimée, ou 0 si la carte est masquée",
+			"label": "Force de la carte 1",
+			"help": "Force de base imprimée, ou 0 si la carte est masquée",
 			"section": "Carte 1",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-1",
-			"libelle": "Bonus ou malus 1",
-			"aide": "Bonus moins malus de cette carte. Rien si elle est masquée",
+			"label": "Bonus ou malus 1",
+			"help": "Bonus moins malus de cette carte. Rien si elle est masquée",
 			"section": "Carte 1",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "base-2",
-			"libelle": "Force de la carte 2",
+			"label": "Force de la carte 2",
 			"section": "Carte 2",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-2",
-			"libelle": "Bonus ou malus 2",
+			"label": "Bonus ou malus 2",
 			"section": "Carte 2",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "base-3",
-			"libelle": "Force de la carte 3",
+			"label": "Force de la carte 3",
 			"section": "Carte 3",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-3",
-			"libelle": "Bonus ou malus 3",
+			"label": "Bonus ou malus 3",
 			"section": "Carte 3",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "base-4",
-			"libelle": "Force de la carte 4",
+			"label": "Force de la carte 4",
 			"section": "Carte 4",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-4",
-			"libelle": "Bonus ou malus 4",
+			"label": "Bonus ou malus 4",
 			"section": "Carte 4",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "base-5",
-			"libelle": "Force de la carte 5",
+			"label": "Force de la carte 5",
 			"section": "Carte 5",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-5",
-			"libelle": "Bonus ou malus 5",
+			"label": "Bonus ou malus 5",
 			"section": "Carte 5",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "base-6",
-			"libelle": "Force de la carte 6",
+			"label": "Force de la carte 6",
 			"section": "Carte 6",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-6",
-			"libelle": "Bonus ou malus 6",
+			"label": "Bonus ou malus 6",
 			"section": "Carte 6",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "base-7",
-			"libelle": "Force de la carte 7",
+			"label": "Force de la carte 7",
 			"section": "Carte 7",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-7",
-			"libelle": "Bonus ou malus 7",
+			"label": "Bonus ou malus 7",
 			"section": "Carte 7",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		},
 		{
 			"id": "base-8",
-			"libelle": "Force de la carte 8",
-			"aide": "Seulement si le Nécromancien vous a donné une carte de plus",
+			"label": "Force de la carte 8",
+			"help": "Seulement si le Nécromancien vous a donné une carte de plus",
 			"section": "Carte 8 (Nécromancien)",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "bonus-8",
-			"libelle": "Bonus ou malus 8",
+			"label": "Bonus ou malus 8",
 			"section": "Carte 8 (Nécromancien)",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": -200,
 			"max": 400
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-forces",
-			"libelle": "Forces de base",
-			"valeur": {
-				"somme": [
+			"label": "Forces de base",
+			"value": {
+				"sum": [
 					"base-1",
 					"base-2",
 					"base-3",
@@ -188,7 +188,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"interne-forces",
 			"bonus-1",
 			"bonus-2",
@@ -201,12 +201,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles de Fantasy Realms, Don't Panic Games, 2021",
+		"title": "Règles de Fantasy Realms, Don't Panic Games, 2021",
 		"url": "https://www.dontpanicgames.com/static/FANTASY_REALM_Rulebook_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne dit pas si une carte masquée compte dans le départage. Il précise qu'elle n'a plus de force de base : la feuille la compte donc pour 0."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne dit pas si une carte masquée compte dans le départage. Il précise qu'elle n'a plus de force de base : la feuille la compte donc pour 0."
 	},
-	"remarques": [
+	"notes": [
 		"Une carte masquée ne rapporte rien : ni force, ni bonus, ni malus.",
 		"Ordre de résolution : Doppelgänger, Mirage, Métamorphe, puis Livre des Mutations, puis malus effacés, et enfin malus restants.",
 		"Égalité : le total des forces de base le plus bas l'emporte.",

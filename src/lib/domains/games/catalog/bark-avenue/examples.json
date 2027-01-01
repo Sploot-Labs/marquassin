@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 : le chien Nico rapporte 24 $ à Ross (un seul chien, pas une partie entière), adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : le chien Nico rapporte 24 $ à Ross (un seul chien, pas une partie entière), adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chiens": 16,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 16
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : 5e étoile et publicités",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : 5e étoile et publicités",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chiens": 92,
@@ -62,19 +62,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 138,
 			"B": 144,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux avis",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux avis",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chiens": 80,
@@ -94,18 +94,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 116,
 			"B": 116
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chiens": 75,
@@ -125,11 +125,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 108,
 			"B": 108
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

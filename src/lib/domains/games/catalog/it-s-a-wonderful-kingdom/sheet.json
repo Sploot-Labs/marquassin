@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "it-s-a-wonderful-kingdom",
 	"version": 1,
-	"nom": "It's a Wonderful Kingdom",
-	"motsCles": [
+	"name": "It's a Wonderful Kingdom",
+	"keywords": [
 		"cartes",
 		"duel",
 		"royaume",
@@ -15,25 +15,25 @@
 		"frederic guerard",
 		"anthony wolff"
 	],
-	"symbole": "couronne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 2
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"victoires": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"victories": [
 		{
-			"libelle": "Seul à avoir fini la quête",
-			"valeur": {
-				"si": {
-					"et": [
+			"label": "Seul à avoir fini la quête",
+			"value": {
+				"if": {
+					"and": [
 						{
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										"quete",
 										0
 									]
@@ -45,11 +45,11 @@
 						{
 							"compare": [
 								{
-									"siVide": [
+									"ifEmpty": [
 										{
-											"autres": {
+											"others": {
 												"operation": "max",
-												"valeur": "quete"
+												"value": "quete"
 											}
 										},
 										1
@@ -61,59 +61,59 @@
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		}
 	],
-	"departage": [
+	"tieBreaks": [
 		{
-			"libelle": "Cartes dans le Duché",
-			"valeur": "cartes",
-			"sens": "plus-haut"
+			"label": "Cartes dans le Duché",
+			"value": "cartes",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Soldats",
-			"valeur": "soldats",
-			"sens": "plus-haut"
+			"label": "Soldats",
+			"value": "soldats",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "bruts",
-			"libelle": "Points bruts",
-			"aide": "Points inscrits sans multiplicateur sur les cartes de votre Duché",
-			"type": "nombre",
+			"label": "Points bruts",
+			"help": "Points inscrits sans multiplicateur sur les cartes de votre Duché",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "combos",
-			"libelle": "Points combos",
-			"aide": "Pour chaque carte qui multiplie un type de carte, carte Duché comprise : multiplicateur x nombre de cartes de ce type dans votre Duché",
-			"type": "nombre",
+			"label": "Points combos",
+			"help": "Pour chaque carte qui multiplie un type de carte, carte Duché comprise : multiplicateur x nombre de cartes de ce type dans votre Duché",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "calamites",
-			"libelle": "Calamités",
-			"unite": "une Calamité",
-			"aide": "Nombre de cartes Calamité dans votre Duché : 4 points perdus chacune. 0 avec le module Menace",
-			"type": "compteur",
+			"label": "Calamités",
+			"unit": "une Calamité",
+			"help": "Nombre de cartes Calamité dans votre Duché : 4 points perdus chacune. 0 avec le module Menace",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "menaces",
-			"libelle": "Points perdus en Menaces",
-			"aide": "Seulement avec ce module, sans le signe moins : total des valeurs négatives des Menaces non vaincues de votre zone de Construction",
+			"label": "Points perdus en Menaces",
+			"help": "Seulement avec ce module, sans le signe moins : total des valeurs négatives des Menaces non vaincues de votre zone de Construction",
 			"section": "Module Menace",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100,
-			"raccourcis": [
+			"shortcuts": [
 				2,
 				4,
 				5
@@ -121,58 +121,58 @@
 		},
 		{
 			"id": "quete",
-			"libelle": "Dernière étape de la quête",
-			"aide": "Seulement avec le module Quête : qui ne l'a pas remplie perd la partie",
+			"label": "Dernière étape de la quête",
+			"help": "Seulement avec le module Quête : qui ne l'a pas remplie perd la partie",
 			"section": "Module Quête",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "Non remplie"
+					"value": 0,
+					"label": "Non remplie"
 				},
 				{
-					"valeur": 1,
-					"libelle": "Remplie"
+					"value": 1,
+					"label": "Remplie"
 				}
 			]
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes dans le Duché",
-			"unite": "une carte",
-			"aide": "Ne rapportent aucun point : elles départagent une égalité",
+			"label": "Cartes dans le Duché",
+			"unit": "une carte",
+			"help": "Ne rapportent aucun point : elles départagent une égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "soldats",
-			"libelle": "Soldats",
-			"unite": "un Soldat",
-			"aide": "Ne rapportent aucun point : ils départagent si le nombre de cartes est égal",
+			"label": "Soldats",
+			"unit": "un Soldat",
+			"help": "Ne rapportent aucun point : ils départagent si le nombre de cartes est égal",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"bruts",
 			"combos",
 			{
-				"produit": [
+				"product": [
 					-4,
 					"calamites"
 				]
 			},
 			{
-				"oppose": {
-					"siVide": [
+				"negate": {
+					"ifEmpty": [
 						"menaces",
 						0
 					]
@@ -181,12 +181,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règles du jeu It's a Wonderful Kingdom, La Boîte de Jeu et Origames, livret français",
+		"title": "Règles du jeu It's a Wonderful Kingdom, La Boîte de Jeu et Origames, livret français",
 		"url": "https://www.laboitedejeu.fr/wp-content/uploads/2021/11/IWK-FR-STD-rules.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 6, exemple page 7, modules à partir de la page 8. Le livret cite une ardoise de score sans la montrer : les lignes suivent les trois étapes de son décompte. Les plafonds sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 6, exemple page 7, modules à partir de la page 8. Le livret cite une ardoise de score sans la montrer : les lignes suivent les trois étapes de son décompte. Les plafonds sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Les Krystalliums, les Soldats, les conseillers et les cartes encore en construction ne rapportent rien. Seules les Menaces non vaincues, avec leur module, coûtent des points depuis la zone de Construction.",
 		"Égalité : le plus de cartes dans le Duché, puis le plus de Soldats, sinon la victoire est partagée.",
 		"Module Quête : si personne n'a rempli la dernière étape, personne ne gagne. L'application désigne quand même le plus haut total.",

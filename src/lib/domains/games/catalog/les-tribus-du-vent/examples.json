@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 12 : Joachim, 43 points (B est un adversaire inventé)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 12 : Joachim, 43 points (B est un adversaire inventé)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fin": false,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 31
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : tous les plafonds, et aucun village",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : tous les plafonds, et aucun village",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fin": true,
@@ -77,20 +77,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 81,
 			"B": 0,
 			"C": 39,
 			"D": 42
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux jetons Eau",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux jetons Eau",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fin": true,
@@ -114,18 +114,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 34
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"fin": true,
@@ -149,11 +149,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 34,
 			"B": 34
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

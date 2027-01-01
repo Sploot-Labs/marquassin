@@ -1,53 +1,53 @@
 {
-	"titre": "Qui a le mieux investi sur la Lune ?",
-	"champs": {
+	"title": "Qui a le mieux investi sur la Lune ?",
+	"fields": {
 		"crypcoins": {
-			"icone": "piece",
-			"teinte": "gris"
+			"icon": "coin",
+			"tint": "gray"
 		},
 		"valeur-astrogo": {
-			"icone": "usine",
-			"teinte": "rose"
+			"icon": "factory",
+			"tint": "pink"
 		},
 		"parts-astrogo": {
-			"icone": "parchemin",
-			"teinte": "rose"
+			"icon": "scroll",
+			"tint": "pink"
 		},
 		"valeur-tawac": {
-			"icone": "usine",
-			"teinte": "turquoise"
+			"icon": "factory",
+			"tint": "turquoise"
 		},
 		"parts-tawac": {
-			"icone": "parchemin",
-			"teinte": "turquoise"
+			"icon": "scroll",
+			"tint": "turquoise"
 		},
 		"valeur-skymine": {
-			"icone": "usine",
-			"teinte": "jaune"
+			"icon": "factory",
+			"tint": "yellow"
 		},
 		"parts-skymine": {
-			"icone": "parchemin",
-			"teinte": "jaune"
+			"icon": "scroll",
+			"tint": "yellow"
 		},
 		"valeur-minerva": {
-			"icone": "usine",
-			"teinte": "violet"
+			"icon": "factory",
+			"tint": "purple"
 		},
 		"parts-minerva": {
-			"icone": "parchemin",
-			"teinte": "violet"
+			"icon": "scroll",
+			"tint": "purple"
 		},
 		"helium": {
-			"icone": "tonneau",
-			"teinte": "rouge"
+			"icon": "barrel",
+			"tint": "red"
 		},
 		"recherche": {
-			"icone": "longuevue",
-			"teinte": "bleu"
+			"icon": "spyglass",
+			"tint": "blue"
 		},
 		"jetons-speciaux": {
-			"icone": "etoile",
-			"teinte": "bleu"
+			"icon": "star",
+			"tint": "blue"
 		}
 	}
 }

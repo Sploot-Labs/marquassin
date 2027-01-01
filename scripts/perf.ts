@@ -9,9 +9,9 @@ import { demarrer } from '../tests/e2e/aides.ts';
 
 const port = 4176;
 const base = `http://localhost:${port}/`;
-const s = spawn('node', ['server/index.ts'], { env: { ...process.env, PORT: String(port), BASE_DONNEES: ':memory:' }, stdio: 'ignore' });
+const s = spawn('node', ['server/index.ts'], { env: { ...process.env, PORT: String(port), DATABASE: ':memory:' }, stdio: 'ignore' });
 const limite = setTimeout(() => (s.kill(), console.error('Trop long'), process.exit(1)), 90_000);
-for (let i = 0; i < 50; i++) if (await fetch(`${base}api/etat`).then((r) => r.ok, () => false)) break; else await new Promise((r) => setTimeout(r, 100));
+for (let i = 0; i < 50; i++) if (await fetch(`${base}api/status`).then((r) => r.ok, () => false)) break; else await new Promise((r) => setTimeout(r, 100));
 
 const nav = await chromium.launch();
 const mediane = (l: number[]) => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)]!;

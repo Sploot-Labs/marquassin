@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : points de piste inventés, avec les exemples chiffrés de chaque étape du livret",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : points de piste inventés, avec les exemples chiffrés de chaque étape du livret",
+		"rounds": 1,
+		"entries": {
 			"Violet": {
 				"0": {
 					"piste": 60,
@@ -80,20 +80,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Violet": 90,
 			"Orange": 78,
 			"Bleu": 57,
 			"Jaune": 59
 		},
-		"gagnants": [
+		"winners": [
 			"Violet"
 		]
 	},
 	{
-		"nom": "inventé : toutes les voitures, toutes les pistes, piste de score négative",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : toutes les voitures, toutes les pistes, piste de score négative",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": -3,
@@ -133,18 +133,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 87,
 			"B": 65
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux voitures",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux voitures",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -184,18 +184,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 56,
 			"B": 56
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux designs testés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux designs testés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -237,18 +237,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 59,
 			"B": 59
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux rotations",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux rotations",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -290,11 +290,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 53,
 			"B": 53
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

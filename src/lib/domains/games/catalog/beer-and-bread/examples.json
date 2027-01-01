@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 9 : bière 24, pain 26, score 24, avec un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 9 : bière 24, pain 26, score 24, avec un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"biere": 22,
@@ -19,18 +19,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 24,
 			"B": 21
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée par l'autre marchandise",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée par l'autre marchandise",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"biere": 20,
@@ -47,18 +47,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 22,
 			"B": 22
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : deux totaux égaux, le village sans le Moulin l'emporte",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : deux totaux égaux, le village sans le Moulin l'emporte",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"biere": 20,
@@ -74,18 +74,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucune carte Pain vendue, score nul",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucune carte Pain vendue, score nul",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"biere": 40,
@@ -100,11 +100,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 8
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

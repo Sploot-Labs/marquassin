@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "settlers-naissance-d-un-empire",
 	"version": 1,
-	"nom": "Settlers : Naissance d'un Empire",
-	"motsCles": [
+	"name": "Settlers : Naissance d'un Empire",
+	"keywords": [
 		"imperial settlers",
 		"colons",
 		"trzewiczek",
@@ -15,97 +15,97 @@
 		"japonais",
 		"cartes"
 	],
-	"symbole": "maison",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "house",
+	"theme": "meadow",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ouvriers et ressources restants",
-			"valeur": "reserve",
-			"sens": "plus-haut"
+			"label": "Ouvriers et ressources restants",
+			"value": "reserve",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Cartes en main",
-			"valeur": "main",
-			"sens": "plus-haut"
+			"label": "Cartes en main",
+			"value": "main",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Votre score sur la piste à la fin du cinquième round, avant de compter les lieux",
+			"label": "Points sur la piste",
+			"help": "Votre score sur la piste à la fin du cinquième round, avant de compter les lieux",
 			"section": "Pendant la partie",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "communs",
-			"libelle": "Lieux communs",
-			"unite": "un lieu commun",
-			"aide": "1 point chacun. Ne comptez pas les fondations",
+			"label": "Lieux communs",
+			"unit": "un lieu commun",
+			"help": "1 point chacun. Ne comptez pas les fondations",
 			"section": "Votre empire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 84
 		},
 		{
 			"id": "faction",
-			"libelle": "Lieux de faction",
-			"unite": "un lieu de faction",
-			"aide": "2 points chacun. Ne comptez pas les affaires glissées sous votre plateau",
+			"label": "Lieux de faction",
+			"unit": "un lieu de faction",
+			"help": "2 points chacun. Ne comptez pas les affaires glissées sous votre plateau",
 			"section": "Votre empire",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "japonais",
-			"libelle": "Bonus de l'Oratoire et de la Porte",
-			"aide": "Faction japonaise seulement : points de fin de partie indiqués sur ces deux cartes",
+			"label": "Bonus de l'Oratoire et de la Porte",
+			"help": "Faction japonaise seulement : points de fin de partie indiqués sur ces deux cartes",
 			"section": "Votre empire",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "reserve",
-			"libelle": "Ouvriers et ressources restants",
-			"aide": "Total de vos ouvriers, bois, pierres et nourritures à la fin",
+			"label": "Ouvriers et ressources restants",
+			"help": "Total de vos ouvriers, bois, pierres et nourritures à la fin",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "main",
-			"libelle": "Cartes en main",
-			"aide": "Nombre de cartes qu'il vous reste en main",
+			"label": "Cartes en main",
+			"help": "Nombre de cartes qu'il vous reste en main",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 120
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-lieux",
-			"libelle": "Points des lieux",
-			"valeur": {
-				"somme": [
+			"label": "Points des lieux",
+			"value": {
+				"sum": [
 					"communs",
 					{
-						"produit": [
+						"product": [
 							2,
 							"faction"
 						]
@@ -115,11 +115,11 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-lieux",
 			{
-				"siVide": [
+				"ifEmpty": [
 					"japonais",
 					0
 				]
@@ -127,12 +127,12 @@
 		]
 	},
 	"source": {
-		"titre": "Settlers : Naissance d'un Empire, règle française, Edge, « Fin de la partie », page 7",
+		"title": "Settlers : Naissance d'un Empire, règle française, Edge, « Fin de la partie », page 7",
 		"url": "https://cdn.1j1ju.com/medias/31/92/00-settlers-naissance-dun-empire-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Livret numérisé, lu sur image. Il ne chiffre aucun décompte complet : les exemples sont inventés. Il renvoie aux cartes pour les points de l'Oratoire et de la Porte. Les maximums ne viennent pas du décompte."
+		"checkedOn": "2026-12-27",
+		"note": "Livret numérisé, lu sur image. Il ne chiffre aucun décompte complet : les exemples sont inventés. Il renvoie aux cartes pour les points de l'Oratoire et de la Porte. Les maximums ne viennent pas du décompte."
 	},
-	"remarques": [
+	"notes": [
 		"La partie dure cinq rounds, puis on ajoute les points des lieux au score de la piste.",
 		"Au dernier round, on ne joue pas la phase d'entretien : les ouvriers et ressources restants servent à départager.",
 		"Égalité : le plus d'ouvriers et de ressources, puis le plus de cartes en main, puis la victoire est partagée.",

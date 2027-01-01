@@ -14,11 +14,11 @@ function mergeLogs(a: LogEntry[], b: LogEntry[]): LogEntry[] {
 }
 const PROPERTIES: Property[] = [
 	'participants',
-	'manches',
+	'rounds',
 	'note',
-	'statut',
-	'termineeLe',
-	'partage'
+	'status',
+	'finishedAt',
+	'share'
 ];
 
 /**
@@ -26,14 +26,14 @@ const PROPERTIES: Property[] = [
  * order of synchronisation does not change the result.
  */
 export function mergeMatch(a: Match, b: Match): Match {
-	if (a.supprimeLe || b.supprimeLe) return mergeDocument(a, b);
-	const recent = latest(a, a.modifieLe, b, b.modifieLe);
-	const entries: Record<string, Entry> = { ...a.saisies };
-	for (const [k, sb] of Object.entries(b.saisies)) {
+	if (a.deletedAt || b.deletedAt) return mergeDocument(a, b);
+	const recent = latest(a, a.updatedAt, b, b.updatedAt);
+	const entries: Record<string, Entry> = { ...a.entries };
+	for (const [k, sb] of Object.entries(b.entries)) {
 		const sa = entries[k];
 		entries[k] = sa ? latest(sa, sa.t, sb, sb.t) : sb;
 	}
-	const merged: Match = { ...recent, saisies: entries, dates: {} };
+	const merged: Match = { ...recent, entries, dates: {} };
 	for (const p of PROPERTIES) {
 		const ta = a.dates[p] ?? 0;
 		const tb = b.dates[p] ?? 0;
@@ -46,10 +46,10 @@ export function mergeMatch(a: Match, b: Match): Match {
 	 * Otherwise the two devices diverged: the logs are merged.
 	 */
 	const old = recent === a ? b : a;
-	const known = new Set([...recent.journal, ...recent.refaire].map((x) => x.id));
-	if (!old.journal.every((x) => known.has(x.id))) {
-		merged.journal = mergeLogs(a.journal, b.journal);
-		merged.refaire = [];
+	const known = new Set([...recent.log, ...recent.redo].map((x) => x.id));
+	if (!old.log.every((x) => known.has(x.id))) {
+		merged.log = mergeLogs(a.log, b.log);
+		merged.redo = [];
 	}
 	return merged;
 }

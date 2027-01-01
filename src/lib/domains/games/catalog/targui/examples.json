@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 3,
@@ -22,18 +22,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée à l'Or",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée à l'Or",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 6,
@@ -57,18 +57,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 28
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux Marchandises",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux Marchandises",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 5,
@@ -92,18 +92,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 29,
 			"B": 29
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité complète",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité complète",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 0,
@@ -127,11 +127,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 32,
 			"B": 32
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

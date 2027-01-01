@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "kanban-ev",
 	"version": 1,
-	"nom": "Kanban EV",
-	"motsCles": [
+	"name": "Kanban EV",
+	"keywords": [
 		"kanban",
 		"lacerda",
 		"eagle-gryphon",
@@ -13,272 +13,272 @@
 		"sandra",
 		"automobile"
 	],
-	"symbole": "usine",
-	"ambiance": "metropole",
-	"joueurs": {
+	"symbol": "factory",
+	"theme": "metropolis",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Voitures",
-			"valeur": "interne-voitures",
-			"sens": "plus-haut"
+			"label": "Voitures",
+			"value": "interne-voitures",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Designs testés",
-			"valeur": "nb-designs",
-			"sens": "plus-haut"
+			"label": "Designs testés",
+			"value": "nb-designs",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Rotations en réserve",
-			"valeur": "rotations",
-			"sens": "plus-haut"
+			"label": "Rotations en réserve",
+			"value": "rotations",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "Points de production relevés avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste",
+			"help": "Points de production relevés avant le décompte final",
+			"type": "number",
 			"min": -100,
 			"max": 500
 		},
 		{
 			"id": "objectif",
-			"libelle": "Objectif final",
-			"aide": "Total des réussites choisies sur la tuile. Dépensez 1 jeton de parole pour chacune, une seule fois la même",
+			"label": "Objectif final",
+			"help": "Total des réussites choisies sur la tuile. Dépensez 1 jeton de parole pour chacune, une seule fois la même",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "rotations",
-			"libelle": "Rotations en réserve",
-			"unite": "une rotation",
-			"aide": "1 point chacune",
+			"label": "Rotations en réserve",
+			"unit": "une rotation",
+			"help": "1 point chacune",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons de parole, livres et bons",
-			"unite": "un jeton, un livre ou un bon",
-			"aide": "1 point chacun sur votre plateau personnel, sans les jetons dépensés pour l'objectif final",
+			"label": "Jetons de parole, livres et bons",
+			"unit": "un jeton, un livre ou un bon",
+			"help": "1 point chacun sur votre plateau personnel, sans les jetons dépensés pour l'objectif final",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "citadines",
-			"libelle": "Citadines",
-			"unite": "une citadine",
-			"aide": "2 points chacune",
+			"label": "Citadines",
+			"unit": "une citadine",
+			"help": "2 points chacune",
 			"section": "Voitures dans vos garages",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "suv",
-			"libelle": "SUV",
-			"unite": "un SUV",
-			"aide": "3 points chacun",
+			"label": "SUV",
+			"unit": "un SUV",
+			"help": "3 points chacun",
 			"section": "Voitures dans vos garages",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "pickups",
-			"libelle": "Pick-up",
-			"unite": "un pick-up",
-			"aide": "4 points chacun",
+			"label": "Pick-up",
+			"unit": "un pick-up",
+			"help": "4 points chacun",
 			"section": "Voitures dans vos garages",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "sportives",
-			"libelle": "Voitures de sport",
-			"unite": "une voiture de sport",
-			"aide": "5 points chacune",
+			"label": "Voitures de sport",
+			"unit": "une voiture de sport",
+			"help": "5 points chacune",
 			"section": "Voitures dans vos garages",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "concepts",
-			"libelle": "Concept-cars",
-			"unite": "un concept-car",
-			"aide": "6 points chacun",
+			"label": "Concept-cars",
+			"unit": "un concept-car",
+			"help": "6 points chacun",
 			"section": "Voitures dans vos garages",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "formation-conception",
-			"libelle": "Conception",
-			"aide": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
+			"label": "Conception",
+			"help": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
 			"section": "Pistes de formation",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 5,
-					"libelle": "1re place"
+					"value": 5,
+					"label": "1re place"
 				},
 				{
-					"valeur": 3,
-					"libelle": "2e place"
+					"value": 3,
+					"label": "2e place"
 				},
 				{
-					"valeur": 1,
-					"libelle": "3e place"
+					"value": 1,
+					"label": "3e place"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune"
+					"value": 0,
+					"label": "Aucune"
 				}
 			]
 		},
 		{
 			"id": "formation-logistique",
-			"libelle": "Logistique",
-			"aide": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
+			"label": "Logistique",
+			"help": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
 			"section": "Pistes de formation",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 5,
-					"libelle": "1re place"
+					"value": 5,
+					"label": "1re place"
 				},
 				{
-					"valeur": 3,
-					"libelle": "2e place"
+					"value": 3,
+					"label": "2e place"
 				},
 				{
-					"valeur": 1,
-					"libelle": "3e place"
+					"value": 1,
+					"label": "3e place"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune"
+					"value": 0,
+					"label": "Aucune"
 				}
 			]
 		},
 		{
 			"id": "formation-assemblage",
-			"libelle": "Assemblage",
-			"aide": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
+			"label": "Assemblage",
+			"help": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
 			"section": "Pistes de formation",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 5,
-					"libelle": "1re place"
+					"value": 5,
+					"label": "1re place"
 				},
 				{
-					"valeur": 3,
-					"libelle": "2e place"
+					"value": 3,
+					"label": "2e place"
 				},
 				{
-					"valeur": 1,
-					"libelle": "3e place"
+					"value": 1,
+					"label": "3e place"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune"
+					"value": 0,
+					"label": "Aucune"
 				}
 			]
 		},
 		{
 			"id": "formation-recherche",
-			"libelle": "Recherche et développement",
-			"aide": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
+			"label": "Recherche et développement",
+			"help": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
 			"section": "Pistes de formation",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 5,
-					"libelle": "1re place"
+					"value": 5,
+					"label": "1re place"
 				},
 				{
-					"valeur": 3,
-					"libelle": "2e place"
+					"value": 3,
+					"label": "2e place"
 				},
 				{
-					"valeur": 1,
-					"libelle": "3e place"
+					"value": 1,
+					"label": "3e place"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune"
+					"value": 0,
+					"label": "Aucune"
 				}
 			]
 		},
 		{
 			"id": "formation-administration",
-			"libelle": "Administration",
-			"aide": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
+			"label": "Administration",
+			"help": "5, 3 ou 1 points. À égalité, le pion du dessus passe devant. Sans formation ici : aucune place",
 			"section": "Pistes de formation",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 5,
-					"libelle": "1re place"
+					"value": 5,
+					"label": "1re place"
 				},
 				{
-					"valeur": 3,
-					"libelle": "2e place"
+					"value": 3,
+					"label": "2e place"
 				},
 				{
-					"valeur": 1,
-					"libelle": "3e place"
+					"value": 1,
+					"label": "3e place"
 				},
 				{
-					"valeur": 0,
-					"libelle": "Aucune"
+					"value": 0,
+					"label": "Aucune"
 				}
 			]
 		},
 		{
 			"id": "designs",
-			"libelle": "Points des designs testés",
-			"aide": "Pour chaque design testé, la valeur de sa pièce sur la piste d'amélioration",
+			"label": "Points des designs testés",
+			"help": "Pour chaque design testé, la valeur de sa pièce sur la piste d'amélioration",
 			"section": "Designs testés",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "nb-designs",
-			"libelle": "Nombre de designs testés",
-			"unite": "un design testé",
-			"aide": "Le plus grand nombre l'emporte, après le nombre de voitures",
+			"label": "Nombre de designs testés",
+			"unit": "un design testé",
+			"help": "Le plus grand nombre l'emporte, après le nombre de voitures",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 35
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-voitures",
-			"libelle": "Nombre de voitures",
-			"valeur": {
-				"somme": [
+			"label": "Nombre de voitures",
+			"value": {
+				"sum": [
 					"citadines",
 					"suv",
 					"pickups",
@@ -289,35 +289,35 @@
 		},
 		{
 			"id": "points-voitures",
-			"libelle": "Points des voitures",
-			"valeur": {
-				"somme": [
+			"label": "Points des voitures",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							2,
 							"citadines"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"suv"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"pickups"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							5,
 							"sportives"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							6,
 							"concepts"
 						]
@@ -327,9 +327,9 @@
 		},
 		{
 			"id": "points-formation",
-			"libelle": "Points de formation",
-			"valeur": {
-				"somme": [
+			"label": "Points de formation",
+			"value": {
+				"sum": [
 					"formation-conception",
 					"formation-logistique",
 					"formation-assemblage",
@@ -340,7 +340,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"objectif",
 			"rotations",
@@ -351,12 +351,12 @@
 		]
 	},
 	"source": {
-		"titre": "Kanban EV, livret de règles en anglais, Eagle-Gryphon Games, 2020",
+		"title": "Kanban EV, livret de règles en anglais, Eagle-Gryphon Games, 2020",
 		"url": "https://www.rulespal.com/rulebooks/kanban-ev.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par RulesPal, décompte final page 24. Livret français complet introuvable : les termes français de la feuille peuvent différer de ceux de la boîte. Le livret chiffre chaque étape, jamais un score complet. Le mode solo n'est pas couvert."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par RulesPal, décompte final page 24. Livret français complet introuvable : les termes français de la feuille peuvent différer de ceux de la boîte. Le livret chiffre chaque étape, jamais un score complet. Le mode solo n'est pas couvert."
 	},
-	"remarques": [
+	"notes": [
 		"Un design testé est un design amélioré dont vous avez la voiture dans un garage.",
 		"Égalité : le plus de voitures, puis le plus de designs testés, puis le plus de rotations en réserve. Ensuite, la place est partagée.",
 		"Le mode solo, qui a son propre décompte, n'est pas couvert."

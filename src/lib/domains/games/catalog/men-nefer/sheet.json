@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "men-nefer",
 	"version": 1,
-	"nom": "Men-Nefer",
-	"motsCles": [
+	"name": "Men-Nefer",
+	"keywords": [
 		"men nefer",
 		"mennefer",
 		"memphis",
@@ -15,190 +15,190 @@
 		"millan",
 		"pharaons"
 	],
-	"symbole": "pyramide",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "pyramid",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 3,
-	"nomManche": "Ère",
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 3,
+	"roundName": "Ère",
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Pureté du cœur",
-			"valeur": {
-				"siVide": [
+			"label": "Pureté du cœur",
+			"value": {
+				"ifEmpty": [
 					"purete",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "immediats",
-			"libelle": "Points immédiats",
-			"aide": "Sceaux violets marqués pendant l'ère : hiéroglyphes, artisanat, sphinx taillés sans réserve. Sans les 10 points de départ",
+			"label": "Points immédiats",
+			"help": "Sceaux violets marqués pendant l'ère : hiéroglyphes, artisanat, sphinx taillés sans réserve. Sans les 10 points de départ",
 			"section": "Pendant l'ère",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "duat",
-			"libelle": "Douât",
-			"aide": "Comptez les sceaux ±1 entre votre cœur et votre plume : en moins s'ils ne se sont pas croisés, en plus s'ils se sont croisés",
+			"label": "Douât",
+			"help": "Comptez les sceaux ±1 entre votre cœur et votre plume : en moins s'ils ne se sont pas croisés, en plus s'ils se sont croisés",
 			"section": "Récolte, fin d'ère",
-			"type": "nombre",
+			"type": "number",
 			"min": -10,
 			"max": 10
 		},
 		{
 			"id": "contrats",
-			"libelle": "Contrats commerciaux",
-			"aide": "Valeur au dos de tous vos contrats retournés, ceux des ères passées compris",
+			"label": "Contrats commerciaux",
+			"help": "Valeur au dos de tous vos contrats retournés, ceux des ères passées compris",
 			"section": "Récolte, fin d'ère",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "necropole",
-			"libelle": "Nécropole",
-			"aide": "Pour chaque sarcophage placé, la somme des 2 tuiles Mastaba de sa ligne et de sa colonne",
+			"label": "Nécropole",
+			"help": "Pour chaque sarcophage placé, la somme des 2 tuiles Mastaba de sa ligne et de sa colonne",
 			"section": "Récolte, fin d'ère",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "obelisque",
-			"libelle": "Obélisque",
-			"aide": "Dernier sceau atteint ou dépassé par votre orbe",
+			"label": "Obélisque",
+			"help": "Dernier sceau atteint ou dépassé par votre orbe",
 			"section": "Récolte, fin d'ère",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				},
 				{
-					"valeur": 10,
-					"libelle": "10"
+					"value": 10,
+					"label": "10"
 				},
 				{
-					"valeur": 14,
-					"libelle": "14"
+					"value": 14,
+					"label": "14"
 				},
 				{
-					"valeur": 18,
-					"libelle": "18"
+					"value": 18,
+					"label": "18"
 				}
 			]
 		},
 		{
 			"id": "grande-pyramide",
-			"libelle": "Grande pyramide",
-			"aide": "Dernier sceau atteint ou dépassé par votre bloc de calcaire",
+			"label": "Grande pyramide",
+			"help": "Dernier sceau atteint ou dépassé par votre bloc de calcaire",
 			"section": "Récolte, fin d'ère",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 0,
-					"libelle": "0"
+					"value": 0,
+					"label": "0"
 				},
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				},
 				{
-					"valeur": 6,
-					"libelle": "6"
+					"value": 6,
+					"label": "6"
 				},
 				{
-					"valeur": 8,
-					"libelle": "8"
+					"value": 8,
+					"label": "8"
 				},
 				{
-					"valeur": 10,
-					"libelle": "10"
+					"value": 10,
+					"label": "10"
 				},
 				{
-					"valeur": 12,
-					"libelle": "12"
+					"value": 12,
+					"label": "12"
 				},
 				{
-					"valeur": 14,
-					"libelle": "14"
+					"value": 14,
+					"label": "14"
 				},
 				{
-					"valeur": 16,
-					"libelle": "16"
+					"value": 16,
+					"label": "16"
 				},
 				{
-					"valeur": 18,
-					"libelle": "18"
+					"value": 18,
+					"label": "18"
 				}
 			]
 		},
 		{
 			"id": "reines",
-			"libelle": "Pyramides des reines",
-			"aide": "Pour chaque pyramide, vos permissions posées multipliées par vos éléments de sa tuile. Notez la somme des trois",
+			"label": "Pyramides des reines",
+			"help": "Pour chaque pyramide, vos permissions posées multipliées par vos éléments de sa tuile. Notez la somme des trois",
 			"section": "Récolte, fin d'ère",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "purete",
-			"libelle": "Pureté du cœur",
-			"aide": "Seulement en cas d'égalité : valeur de la case du cœur plus valeur de la case de la plume",
+			"label": "Pureté du cœur",
+			"help": "Seulement en cas d'égalité : valeur de la case du cœur plus valeur de la case de la plume",
 			"section": "Égalité",
-			"portee": "partie",
-			"facultatif": true,
-			"type": "nombre",
+			"scope": "match",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 48
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			{
-				"si": {
+				"if": {
 					"compare": [
 						{
-							"numeroManche": true
+							"roundNumber": true
 						},
 						"=",
 						1
 					]
 				},
-				"alors": 10,
-				"sinon": 0
+				"then": 10,
+				"else": 0
 			},
 			"immediats",
 			"duat",
@@ -210,12 +210,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Men-Nefer, Ludonova, 2024, livret anglais",
+		"title": "Règle Men-Nefer, Ludonova, 2024, livret anglais",
 		"url": "https://ludonova.com/wp-content/uploads/2024/07/Men-Nefer_EN_Rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 17 à 19, tuiles page 20, départ à 10 points page 6. Livret français introuvable en ligne : les termes sont traduits par nos soins. Les valeurs de l'obélisque et de la grande pyramide sont lues sur l'image du plateau, page 4. Les plafonds des points immédiats, de la nécropole et des pyramides des reines sont larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 17 à 19, tuiles page 20, départ à 10 points page 6. Livret français introuvable en ligne : les termes sont traduits par nos soins. Les valeurs de l'obélisque et de la grande pyramide sont lues sur l'image du plateau, page 4. Les plafonds des points immédiats, de la nécropole et des pyramides des reines sont larges."
 	},
-	"remarques": [
+	"notes": [
 		"Tout le monde commence à 10 points : la feuille les ajoute à la première ère.",
 		"Le score ne descend jamais sous 0. Si la Douât vous y ramène, notez seulement les points réellement perdus.",
 		"Égalité : la plus grande pureté du cœur l'emporte, puis la victoire est partagée.",

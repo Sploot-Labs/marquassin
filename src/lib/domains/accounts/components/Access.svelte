@@ -8,8 +8,8 @@
 
 	interface AccessInfo {
 		email: string | null;
-		cles: number;
-		secours: boolean;
+		passkeys: number;
+		recoveryCode: boolean;
 	}
 	/** `byEmail`: the site sends e-mails. `version` changes when a key or a code is added. */
 	let {
@@ -22,12 +22,12 @@
 
 	let access = $state.raw<AccessInfo | null>(null);
 	/* A code was awaited before the reload: go back to it. */
-	let editing = $state(Boolean(readStep('/acces/email')));
-	let invite = $state(localSetting('invite-email') !== 'non');
+	let editing = $state(Boolean(readStep('/access/email')));
+	let invite = $state(localSetting('invite-email') !== 'no');
 
 	$effect(() => {
 		void version;
-		callApi<AccessInfo>('GET', '/acces').then((a) => (access = a), () => {});
+		callApi<AccessInfo>('GET', '/access').then((a) => (access = a), () => {});
 	});
 	async function update(a: AccessInfo) {
 		access = a;
@@ -41,7 +41,7 @@
 		<p>Ajoutez votre e-mail pour retrouver votre compte plus facilement.</p>
 		<div class="line">
 			<button class="btn primary" type="button" onclick={() => (editing = true)}>Ajouter mon e-mail</button>
-			<button class="btn" type="button" onclick={() => { invite = false; localSetting('invite-email', 'non'); }}>Plus tard</button>
+			<button class="btn" type="button" onclick={() => { invite = false; localSetting('invite-email', 'no'); }}>Plus tard</button>
 		</div>
 	</div>
 {/if}
@@ -52,15 +52,15 @@
 			{#if byEmail}<button class="btn" type="button" aria-label={access?.email ? "Changer l'e-mail" : 'Ajouter un e-mail'} onclick={() => (editing = true)}>{access?.email ? 'Changer' : 'Ajouter'}</button>{/if}
 		</li>
 	{/if}
-	<li><span><strong>Clés d'accès</strong> <span class="value">{access?.cles ?? ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewKey}>Ajouter une clé pour cet appareil</button></li>
-	<li><span><strong>Code de secours</strong> <span class="value">{access ? (access.secours ? 'créé' : 'aucun') : ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewCode}>Nouveau code de secours</button></li>
+	<li><span><strong>Clés d'accès</strong> <span class="value">{access?.passkeys ?? ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewKey}>Ajouter une clé pour cet appareil</button></li>
+	<li><span><strong>Code de secours</strong> <span class="value">{access ? (access.recoveryCode ? 'créé' : 'aucun') : ''}</span></span><button class="btn" type="button" disabled={busy} onclick={onNewCode}>Nouveau code de secours</button></li>
 </ul>
-{#if access?.email && !access.cles && !access.secours}
+{#if access?.email && !access.passkeys && !access.recoveryCode}
 	<p class="quiet">Si vous perdez cette boîte e-mail, vous perdez ce compte. Une clé ou un code de secours l'évite.</p>
 {/if}
 
 <Dialog title="Votre e-mail" bind:open={editing}>
-	<CodeForm path="/acces/email" title={access?.email ? 'Nouvelle adresse' : 'Ajouter une adresse'} help="Elle sert à entrer dans votre compte, et à rien d'autre." onDone={update} />
+	<CodeForm path="/access/email" title={access?.email ? 'Nouvelle adresse' : 'Ajouter une adresse'} help="Elle sert à entrer dans votre compte, et à rien d'autre." onDone={update} />
 </Dialog>
 
 <style>

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie à trois, objectifs Cluster et deux couleurs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie à trois, objectifs Cluster et deux couleurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 4,
@@ -34,19 +34,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 42,
 			"B": 41,
 			"C": 38
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux jetons Engrenage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux jetons Engrenage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 3,
@@ -68,18 +68,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 33,
 			"B": 33
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : mise en place avancée, égalité parfaite et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : mise en place avancée, égalité parfaite et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"jetons": 5,
@@ -114,12 +114,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43,
 			"C": 3
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

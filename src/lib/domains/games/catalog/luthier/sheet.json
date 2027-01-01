@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "luthier",
 	"version": 1,
-	"nom": "Luthier",
-	"motsCles": [
+	"name": "Luthier",
+	"keywords": [
 		"le génie de l'instrument",
 		"the art of the instrument",
 		"violon",
@@ -18,126 +18,126 @@
 		"dutrait",
 		"ouvriers"
 	],
-	"symbole": "medaille",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "medal",
+	"theme": "parlour",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Argent restant après conversion",
-			"valeur": "interne-argent-restant",
-			"sens": "plus-haut"
+			"label": "Argent restant après conversion",
+			"value": "interne-argent-restant",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Prestige sur la piste de score",
-			"aide": "Relevé avant le décompte final. Ajoutez 50 ou 100 si votre jeton le montre",
-			"type": "nombre",
+			"label": "Prestige sur la piste de score",
+			"help": "Relevé avant le décompte final. Ajoutez 50 ou 100 si votre jeton le montre",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "sieges",
-			"libelle": "Premières chaises occupées",
-			"unite": "une première chaise",
-			"aide": "Vos jetons au-dessus de la ligne dans l'orchestre. Chaque instrument rare compte. Le mécène Leopold II en ajoute une",
+			"label": "Premières chaises occupées",
+			"unit": "une première chaise",
+			"help": "Vos jetons au-dessus de la ligne dans l'orchestre. Chaque instrument rare compte. Le mécène Leopold II en ajoute une",
 			"section": "Orchestre",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "mecenes",
-			"libelle": "Pouvoirs de fin des mécènes B",
-			"aide": "Additionnez les points de vos mécènes B satisfaits. Leopold II se compte avec les premières chaises",
+			"label": "Pouvoirs de fin des mécènes B",
+			"help": "Additionnez les points de vos mécènes B satisfaits. Leopold II se compte avec les premières chaises",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "objectifs",
-			"libelle": "Objectifs personnels",
-			"aide": "Pour chaque objectif, seulement le plus haut niveau atteint",
+			"label": "Objectifs personnels",
+			"help": "Pour chaque objectif, seulement le plus haut niveau atteint",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "specialistes",
-			"libelle": "Cartes Ouvrier spécialisé",
-			"unite": "une carte Ouvrier spécialisé",
-			"aide": "Chacune donne 1 point",
+			"label": "Cartes Ouvrier spécialisé",
+			"unit": "une carte Ouvrier spécialisé",
+			"help": "Chacune donne 1 point",
 			"section": "Cartes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "finition-1",
-			"libelle": "Premier instrument",
-			"aide": "Prestige inscrit sur la carte. L'application en compte la moitié, arrondie au-dessus",
+			"label": "Premier instrument",
+			"help": "Prestige inscrit sur la carte. L'application en compte la moitié, arrondie au-dessus",
 			"section": "Restés sur le banc de finition",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "finition-2",
-			"libelle": "Second instrument",
-			"aide": "Prestige inscrit sur la carte, s'il y en a une deuxième",
+			"label": "Second instrument",
+			"help": "Prestige inscrit sur la carte, s'il y en a une deuxième",
 			"section": "Restés sur le banc de finition",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent",
-			"aide": "La somme, pas le nombre de pièces. Départage aussi les égalités",
+			"label": "Argent",
+			"help": "La somme, pas le nombre de pièces. Départage aussi les égalités",
 			"section": "Réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "autres",
-			"libelle": "Inspiration, matériaux et apprentis",
-			"aide": "Comptez-les tous ensemble. Avec l'argent, 10 ressources donnent 1 point",
+			"label": "Inspiration, matériaux et apprentis",
+			"help": "Comptez-les tous ensemble. Avec l'argent, 10 ressources donnent 1 point",
 			"section": "Réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-sieges",
-			"libelle": "Points des premières chaises",
-			"valeur": {
-				"si": {
+			"label": "Points des premières chaises",
+			"value": {
+				"if": {
 					"compare": [
 						{
-							"nombreJoueurs": true
+							"playerCount": true
 						},
 						">=",
 						4
 					]
 				},
-				"alors": {
-					"paliers": {
-						"valeur": "sieges",
-						"seuils": [
+				"then": {
+					"tiers": {
+						"value": "sieges",
+						"thresholds": [
 							[
 								0,
 								0
@@ -173,10 +173,10 @@
 						]
 					}
 				},
-				"sinon": {
-					"paliers": {
-						"valeur": "sieges",
-						"seuils": [
+				"else": {
+					"tiers": {
+						"value": "sieges",
+						"thresholds": [
 							[
 								0,
 								0
@@ -220,15 +220,15 @@
 		},
 		{
 			"id": "interne-finition",
-			"libelle": "Points du banc de finition",
-			"valeur": {
-				"somme": [
+			"label": "Points du banc de finition",
+			"value": {
+				"sum": [
 					{
 						"quotient": [
 							{
-								"somme": [
+								"sum": [
 									{
-										"siVide": [
+										"ifEmpty": [
 											"finition-1",
 											0
 										]
@@ -242,9 +242,9 @@
 					{
 						"quotient": [
 							{
-								"somme": [
+								"sum": [
 									{
-										"siVide": [
+										"ifEmpty": [
 											"finition-2",
 											0
 										]
@@ -260,11 +260,11 @@
 		},
 		{
 			"id": "points-ressources",
-			"libelle": "Points des ressources",
-			"valeur": {
+			"label": "Points des ressources",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"argent",
 							"autres"
 						]
@@ -275,20 +275,20 @@
 		},
 		{
 			"id": "interne-argent-restant",
-			"libelle": "Argent restant",
-			"valeur": {
+			"label": "Argent restant",
+			"value": {
 				"min": [
 					"argent",
 					{
 						"difference": [
 							{
-								"somme": [
+								"sum": [
 									"argent",
 									"autres"
 								]
 							},
 							{
-								"produit": [
+								"product": [
 									10,
 									"points-ressources"
 								]
@@ -300,7 +300,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-sieges",
 			"mecenes",
@@ -311,12 +311,12 @@
 		]
 	},
 	"source": {
-		"titre": "Luthier, livret anglais, Paverson Games, 2025",
+		"title": "Luthier, livret anglais, Paverson Games, 2025",
 		"url": "https://www.rulespal.com/rulebooks/luthier.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et exemple page 26, premières chaises pages 24 et 25. Le tableau des premières chaises est lu sur une image. Livret français introuvable en ligne : les termes sont traduits et peuvent différer de la boîte. Livret solo non lu."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et exemple page 26, premières chaises pages 24 et 25. Le tableau des premières chaises est lu sur une image. Livret français introuvable en ligne : les termes sont traduits et peuvent différer de la boîte. Livret solo non lu."
 	},
-	"remarques": [
+	"notes": [
 		"Les points des premières chaises suivent le nombre de participants : un barème de 1 à 3, un autre à 4.",
 		"Si l'adversaire automatique remplace une personne, ajoutez-le aux participants. Son décompte n'a pas été vérifié.",
 		"Encore à égalité après l'argent restant : la victoire est partagée."

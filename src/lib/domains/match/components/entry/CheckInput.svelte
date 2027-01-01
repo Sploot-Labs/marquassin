@@ -22,10 +22,10 @@
 </script>
 
 <label class={['check', { big: large }]}>
-	{#if view.icone}<Badge icon={view.icone} tint={view.teinte} />{/if}
+	{#if view.icon}<Badge icon={view.icon} tint={view.tint} />{/if}
 	<span class="text">
-		<span class="name">{field.libelle}</span><span class="sr">, {player}</span>
-		{#if view.aide}<span class="hint">{view.aide}</span>{/if}
+		<span class="name">{field.label}</span><span class="sr">, {player}</span>
+		{#if view.help}<span class="hint">{view.help}</span>{/if}
 	</span>
 	<input type="checkbox" {checked} onchange={(e) => onEnter(e.currentTarget.checked)} />
 </label>

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 8 : 97 points. L'argent, environ 570, est lu sur l'image. Adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 8 : 97 points. L'argent, environ 570, est lu sur l'image. Adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"navires": 3,
@@ -38,18 +38,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 97,
 			"B": 77
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à trois personnes, la plus proche à droite de la carte Navegador gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à trois personnes, la plus proche à droite de la carte Navegador gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"navires": 2,
@@ -105,12 +105,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 21,
 			"B": 21,
 			"C": 10
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

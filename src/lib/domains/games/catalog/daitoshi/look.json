@@ -1,61 +1,61 @@
 {
-	"titre": "Qui bâtira la ville de demain ?",
-	"champs": {
+	"title": "Qui bâtira la ville de demain ?",
+	"fields": {
 		"piste": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"foret": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"universite": {
-			"icone": "livreouvert",
-			"teinte": "vert"
+			"icon": "open-book",
+			"tint": "green"
 		},
 		"montagne": {
-			"icone": "montagne",
-			"teinte": "orange"
+			"icon": "mountain",
+			"tint": "orange"
 		},
 		"progres": {
-			"icone": "roue",
-			"teinte": "orange"
+			"icon": "wheel",
+			"tint": "orange"
 		},
 		"sous-sol": {
-			"icone": "pepite",
-			"teinte": "rose"
+			"icon": "nugget",
+			"tint": "pink"
 		},
 		"reputation": {
-			"icone": "medaille",
-			"teinte": "rose"
+			"icon": "medal",
+			"tint": "pink"
 		},
 		"riviere": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"absents": {
-			"icone": "hexagone",
-			"teinte": "bleu"
+			"icon": "hexagon",
+			"tint": "blue"
 		},
 		"riviere-rouge": {
-			"icone": "goutte",
-			"teinte": "rouge"
+			"icon": "drop",
+			"tint": "red"
 		},
 		"conflits": {
-			"icone": "feu",
-			"teinte": "rouge"
+			"icon": "fire",
+			"tint": "red"
 		},
 		"restes": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		},
 		"inventions": {
-			"icone": "usine",
-			"teinte": "violet"
+			"icon": "factory",
+			"tint": "purple"
 		},
 		"avancees": {
-			"icone": "pion",
-			"teinte": "gris"
+			"icon": "pawn",
+			"tint": "gray"
 		}
 	}
 }

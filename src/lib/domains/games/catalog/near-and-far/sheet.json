@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "near-and-far",
 	"version": 1,
-	"nom": "Near and Far : les royaumes du lointain",
-	"motsCles": [
+	"name": "Near and Far : les royaumes du lointain",
+	"keywords": [
 		"near and far",
 		"ryan laukat",
 		"red raven",
@@ -15,186 +15,186 @@
 		"atlas",
 		"above and below"
 	],
-	"symbole": "boussole",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "compass",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Carte qui gagne les égalités",
-			"valeur": {
-				"siVide": [
+			"label": "Carte qui gagne les égalités",
+			"value": {
+				"ifEmpty": [
 					"carte-egalite",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Réputation",
-			"valeur": "reputation",
-			"sens": "plus-haut"
+			"label": "Réputation",
+			"value": "reputation",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Pièces et gemmes",
-			"valeur": "pieces",
-			"sens": "plus-haut"
+			"label": "Pièces et gemmes",
+			"value": "pieces",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "tentes",
-			"libelle": "Tentes placées",
-			"unite": "une tente",
-			"aide": "Sur la carte, dans la mine et sur les menaces : 1 point chacune. L'application ajoute 2 points à partir de 14",
+			"label": "Tentes placées",
+			"unit": "une tente",
+			"help": "Sur la carte, dans la mine et sur les menaces : 1 point chacune. L'application ajoute 2 points à partir de 14",
 			"section": "Carte et routes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "routes",
-			"libelle": "Routes commerciales",
-			"aide": "Total des routes complètes. En haut de la carte : grand nombre si vous êtes seul sur la route, petit nombre si vous êtes deux",
+			"label": "Routes commerciales",
+			"help": "Total des routes complètes. En haut de la carte : grand nombre si vous êtes seul sur la route, petit nombre si vous êtes deux",
 			"section": "Carte et routes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "menaces",
-			"libelle": "Menaces vaincues",
-			"aide": "Points imprimés en haut des cartes, sans la tente posée dessus",
+			"label": "Menaces vaincues",
+			"help": "Points imprimés en haut des cartes, sans la tente posée dessus",
 			"section": "Carte et routes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "artefacts",
-			"libelle": "Artéfacts achetés",
-			"aide": "Total des points imprimés en haut à gauche",
+			"label": "Artéfacts achetés",
+			"help": "Total des points imprimés en haut à gauche",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "main",
-			"libelle": "Artéfacts restés en main",
-			"unite": "un artéfact en main",
-			"aide": "1 point de moins par carte non achetée",
+			"label": "Artéfacts restés en main",
+			"unit": "un artéfact en main",
+			"help": "1 point de moins par carte non achetée",
 			"section": "Cartes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 55
 		},
 		{
 			"id": "tresors",
-			"libelle": "3 cartes Trésor",
-			"aide": "5 points si les 3 emplacements Trésor de votre plateau sont remplis",
+			"label": "3 cartes Trésor",
+			"help": "5 points si les 3 emplacements Trésor de votre plateau sont remplis",
 			"section": "Cartes",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 5
 		},
 		{
 			"id": "bonus",
-			"libelle": "Autres bonus et malus",
-			"aide": "Bonus sous condition des artéfacts, trésors et cartes Monde, talents, règles de la carte jouée. 0 sans rien",
+			"label": "Autres bonus et malus",
+			"help": "Bonus sous condition des artéfacts, trésors et cartes Monde, talents, règles de la carte jouée. 0 sans rien",
 			"section": "Cartes",
-			"type": "nombre",
+			"type": "number",
 			"min": -60,
 			"max": 150
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces et gemmes",
-			"aide": "Nombre total, les deux ensemble : 1 point pour 2",
+			"label": "Pièces et gemmes",
+			"help": "Nombre total, les deux ensemble : 1 point pour 2",
 			"section": "Sac et chefs",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons Faction",
-			"unite": "un jeton Faction",
-			"aide": "1 point par jeton non utilisé",
+			"label": "Jetons Faction",
+			"unit": "un jeton Faction",
+			"help": "1 point par jeton non utilisé",
 			"section": "Sac et chefs",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 33
 		},
 		{
 			"id": "chefs",
-			"libelle": "Chefs",
-			"unite": "un chef",
-			"aide": "5 points chacun",
+			"label": "Chefs",
+			"unit": "un chef",
+			"help": "5 points chacun",
 			"section": "Sac et chefs",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "reputation",
-			"libelle": "Réputation",
-			"unite": "un cran de réputation",
-			"aide": "Position de votre marqueur sur la piste, pas les points. L'application les calcule",
+			"label": "Réputation",
+			"unit": "un cran de réputation",
+			"help": "Position de votre marqueur sur la piste, pas les points. L'application les calcule",
 			"section": "Réputation",
-			"type": "compteur",
+			"type": "counter",
 			"min": -6,
 			"max": 12
 		},
 		{
 			"id": "jour",
-			"libelle": "Ville de jour",
-			"aide": "À cocher si vous jouez sur la face Jour du plateau Ville : une seule personne suffit. Une réputation de -3 ou moins coûte alors 1 ou 2 points",
+			"label": "Ville de jour",
+			"help": "À cocher si vous jouez sur la face Jour du plateau Ville : une seule personne suffit. Une réputation de -3 ou moins coûte alors 1 ou 2 points",
 			"section": "Réputation",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		},
 		{
 			"id": "carte-egalite",
-			"libelle": "Carte qui gagne les égalités",
-			"aide": "Ne rapporte aucun point",
+			"label": "Carte qui gagne les égalités",
+			"help": "Ne rapporte aucun point",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-tentes",
-			"libelle": "Points des tentes",
-			"valeur": {
-				"somme": [
+			"label": "Points des tentes",
+			"value": {
+				"sum": [
 					"tentes",
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"tentes",
 								">=",
 								14
 							]
 						},
-						"alors": 2,
-						"sinon": 0
+						"then": 2,
+						"else": 0
 					}
 				]
 			}
 		},
 		{
 			"id": "points-pieces",
-			"libelle": "Points des pièces et gemmes",
-			"valeur": {
+			"label": "Points des pièces et gemmes",
+			"value": {
 				"quotient": [
 					"pieces",
 					2
@@ -203,9 +203,9 @@
 		},
 		{
 			"id": "points-chefs",
-			"libelle": "Points des chefs",
-			"valeur": {
-				"produit": [
+			"label": "Points des chefs",
+			"value": {
+				"product": [
 					5,
 					"chefs"
 				]
@@ -213,20 +213,20 @@
 		},
 		{
 			"id": "interne-jour",
-			"libelle": "Ville de jour",
-			"valeur": {
+			"label": "Ville de jour",
+			"value": {
 				"max": [
 					{
-						"siVide": [
+						"ifEmpty": [
 							"jour",
 							0
 						]
 					},
 					{
-						"autres": {
+						"others": {
 							"operation": "max",
-							"valeur": {
-								"siVide": [
+							"value": {
+								"ifEmpty": [
 									"jour",
 									0
 								]
@@ -238,19 +238,19 @@
 		},
 		{
 			"id": "interne-malus",
-			"libelle": "Malus de la Ville de jour",
-			"valeur": {
-				"si": {
+			"label": "Malus de la Ville de jour",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-jour",
 						">",
 						0
 					]
 				},
-				"alors": {
-					"paliers": {
-						"valeur": "reputation",
-						"seuils": [
+				"then": {
+					"tiers": {
+						"value": "reputation",
+						"thresholds": [
 							[
 								-6,
 								-2
@@ -266,18 +266,18 @@
 						]
 					}
 				},
-				"sinon": 0
+				"else": 0
 			}
 		},
 		{
 			"id": "points-reputation",
-			"libelle": "Points de réputation",
-			"valeur": {
+			"label": "Points de réputation",
+			"value": {
 				"difference": [
 					{
-						"paliers": {
-							"valeur": "reputation",
-							"seuils": [
+						"tiers": {
+							"value": "reputation",
+							"thresholds": [
 								[
 									-6,
 									0
@@ -306,23 +306,23 @@
 						}
 					},
 					{
-						"oppose": "interne-malus"
+						"negate": "interne-malus"
 					}
 				]
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-tentes",
 			"routes",
 			"menaces",
 			"artefacts",
 			{
-				"oppose": "main"
+				"negate": "main"
 			},
 			{
-				"siVide": [
+				"ifEmpty": [
 					"tresors",
 					0
 				]
@@ -335,12 +335,12 @@
 		]
 	},
 	"source": {
-		"titre": "Near and Far, règle française, « Fin de Partie », page 28, et « Ville Avancée (Jour) », page 36",
+		"title": "Near and Far, règle française, « Fin de Partie », page 28, et « Ville Avancée (Jour) », page 36",
 		"url": "https://cdn.1j1ju.com/medias/53/e0/95-near-and-far-les-royaumes-du-lointain-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Le livret ne chiffre aucun décompte complet : les exemples sont inventés, le premier reprend deux exemples partiels du livret. Les points des cases 10 et 12 de la piste de réputation sont lus sur une image du livret anglais. Les maximums des routes, menaces, artéfacts, bonus et pièces ne viennent pas du livret."
+		"checkedOn": "2026-12-27",
+		"note": "Le livret ne chiffre aucun décompte complet : les exemples sont inventés, le premier reprend deux exemples partiels du livret. Les points des cases 10 et 12 de la piste de réputation sont lus sur une image du livret anglais. Les maximums des routes, menaces, artéfacts, bonus et pièces ne viennent pas du livret."
 	},
-	"remarques": [
+	"notes": [
 		"Le décompte a lieu à la fin de la manche où une personne place sa 14e tente.",
 		"Réputation : 2 points à 4 ou 5, 3 à 6 ou 7, 4 à 8 ou 9, 5 à 10 ou 11, 7 à 12.",
 		"Une réputation basse ne coûte des points que sur la face Jour du plateau Ville : 1 point à -3 ou -4, 2 points à -5 ou -6.",

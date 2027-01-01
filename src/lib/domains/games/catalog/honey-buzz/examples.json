@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 12 : la joueuse jaune",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 12 : la joueuse jaune",
+		"rounds": 1,
+		"entries": {
 			"Jaune": {
 				"0": {
 					"pieces": 38,
@@ -13,17 +13,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Jaune": 86
 		},
-		"gagnants": [
+		"winners": [
 			"Jaune"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux ressources restantes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux ressources restantes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 40,
@@ -52,19 +52,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 79,
 			"B": 79,
 			"C": 36
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au nombre de commandes",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au nombre de commandes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 35,
@@ -84,18 +84,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 73,
 			"B": 73
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 50,
@@ -115,19 +115,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 68,
 			"B": 68
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo, concours négatifs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, concours négatifs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"pieces": 12,
@@ -138,10 +138,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": -3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

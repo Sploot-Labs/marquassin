@@ -1,33 +1,33 @@
 {
-	"titre": "Qui fait tourner l'Angleterre ?",
-	"regles": [
+	"title": "Qui fait tourner l'Angleterre ?",
+	"rules": [
 		"Canaux",
 		"Chemins de fer"
 	],
-	"champs": {
+	"fields": {
 		"liaisons": {
-			"icone": "rails",
-			"teinte": "gris"
+			"icon": "rails",
+			"tint": "gray"
 		},
 		"industries": {
-			"icone": "usine",
-			"teinte": "orange"
+			"icon": "factory",
+			"tint": "orange"
 		},
 		"marchands": {
-			"icone": "tonneau",
-			"teinte": "brun"
+			"icon": "barrel",
+			"tint": "brown"
 		},
 		"impayes": {
-			"icone": "livre",
-			"teinte": "rouge"
+			"icon": "book",
+			"tint": "red"
 		},
 		"revenu": {
-			"icone": "stats",
-			"teinte": "vert"
+			"icon": "stats",
+			"tint": "green"
 		},
 		"argent": {
-			"icone": "livre",
-			"teinte": "jaune"
+			"icon": "book",
+			"tint": "yellow"
 		}
 	},
 	"video": "SKfvpQWBTN0"

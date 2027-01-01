@@ -1,41 +1,41 @@
 {
-	"titre": "Qui a la bibliothèque la mieux rangée ?",
-	"champs": {
+	"title": "Qui a la bibliothèque la mieux rangée ?",
+	"fields": {
 		"commun1": {
-			"icone": "medaille",
-			"teinte": "rouge"
+			"icon": "medal",
+			"tint": "red"
 		},
 		"commun2": {
-			"icone": "medaille",
-			"teinte": "bleu"
+			"icon": "medal",
+			"tint": "blue"
 		},
 		"fin": {
-			"icone": "drapeaufin",
-			"teinte": "violet"
+			"icon": "finish-flag",
+			"tint": "purple"
 		},
 		"perso": {
-			"icone": "carte",
-			"teinte": "brun"
+			"icon": "card",
+			"tint": "brown"
 		},
 		"groupes3": {
-			"icone": "de3",
-			"teinte": "turquoise"
+			"icon": "die3",
+			"tint": "turquoise"
 		},
 		"groupes4": {
-			"icone": "de4",
-			"teinte": "vert"
+			"icon": "die4",
+			"tint": "green"
 		},
 		"groupes5": {
-			"icone": "de5",
-			"teinte": "jaune"
+			"icon": "die5",
+			"tint": "yellow"
 		},
 		"groupes6": {
-			"icone": "de6",
-			"teinte": "rose"
+			"icon": "die6",
+			"tint": "pink"
 		},
 		"place": {
-			"icone": "fauteuil",
-			"teinte": "gris"
+			"icon": "armchair",
+			"tint": "gray"
 		}
 	}
 }

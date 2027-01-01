@@ -1,61 +1,61 @@
 {
-	"titre": "Qui sera Grand Sultan ?",
-	"champs": {
+	"title": "Qui sera Grand Sultan ?",
+	"fields": {
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"vizirs": {
-			"icone": "pion",
-			"teinte": "jaune"
+			"icon": "pawn",
+			"tint": "yellow"
 		},
 		"sages": {
-			"icone": "pion",
-			"teinte": "blanc"
+			"icon": "pawn",
+			"tint": "white"
 		},
 		"djinns": {
-			"icone": "cartes",
-			"teinte": "violet"
+			"icon": "cards",
+			"tint": "purple"
 		},
 		"palmiers": {
-			"icone": "arbre",
-			"teinte": "vert"
+			"icon": "tree",
+			"tint": "green"
 		},
 		"palais": {
-			"icone": "temple",
-			"teinte": "orange"
+			"icon": "temple",
+			"tint": "orange"
 		},
 		"tuiles": {
-			"icone": "drapeau",
-			"teinte": "turquoise"
+			"icon": "flag",
+			"tint": "turquoise"
 		},
 		"serie-1": {
-			"icone": "vase",
-			"teinte": "brun"
+			"icon": "vase",
+			"tint": "brown"
 		},
 		"serie-2": {
-			"icone": "vase",
-			"teinte": "brun"
+			"icon": "vase",
+			"tint": "brown"
 		},
 		"serie-3": {
-			"icone": "vase",
-			"teinte": "brun"
+			"icon": "vase",
+			"tint": "brown"
 		},
 		"series-suivantes": {
-			"icone": "vase",
-			"teinte": "brun"
+			"icon": "vase",
+			"tint": "brown"
 		},
 		"jafaar": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"shamhat": {
-			"icone": "etoile",
-			"teinte": "gris"
+			"icon": "star",
+			"tint": "gray"
 		},
 		"haurvatat": {
-			"icone": "etoile",
-			"teinte": "vert"
+			"icon": "star",
+			"tint": "green"
 		}
 	}
 }

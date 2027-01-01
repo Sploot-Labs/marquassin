@@ -1,53 +1,53 @@
 {
-	"titre": "Quel peuple domine la galaxie ?",
-	"champs": {
+	"title": "Quel peuple domine la galaxie ?",
+	"fields": {
 		"reputation": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		},
 		"ambassadeurs": {
-			"icone": "main",
-			"teinte": "vert"
+			"icon": "hand",
+			"tint": "green"
 		},
 		"secteurs": {
-			"icone": "hexagone",
-			"teinte": "bleu"
+			"icon": "hexagon",
+			"tint": "blue"
 		},
 		"monolithes": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"decouvertes": {
-			"icone": "losange",
-			"teinte": "violet"
+			"icon": "diamond",
+			"tint": "purple"
 		},
 		"militaire": {
-			"icone": "epee",
-			"teinte": "rose"
+			"icon": "sword",
+			"tint": "pink"
 		},
 		"avancee": {
-			"icone": "grille",
-			"teinte": "vert"
+			"icon": "grid",
+			"tint": "green"
 		},
 		"nano": {
-			"icone": "adn",
-			"teinte": "jaune"
+			"icon": "dna",
+			"tint": "yellow"
 		},
 		"peuple": {
-			"icone": "soucoupe",
-			"teinte": "turquoise"
+			"icon": "saucer",
+			"tint": "turquoise"
 		},
 		"portails": {
-			"icone": "spirale",
-			"teinte": "bleu"
+			"icon": "spiral",
+			"tint": "blue"
 		},
 		"traitre": {
-			"icone": "masque",
-			"teinte": "rouge"
+			"icon": "mask",
+			"tint": "red"
 		},
 		"ressources": {
-			"icone": "cube",
-			"teinte": "brun"
+			"icon": "cube",
+			"tint": "brown"
 		}
 	}
 }

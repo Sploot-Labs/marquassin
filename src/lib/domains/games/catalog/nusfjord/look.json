@@ -1,33 +1,33 @@
 {
-	"titre": "Qui fait prospérer le port ?",
-	"champs": {
+	"title": "Qui fait prospérer le port ?",
+	"fields": {
 		"navires": {
-			"icone": "ancre",
-			"teinte": "bleu"
+			"icon": "anchor",
+			"tint": "blue"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "rouge"
+			"icon": "house",
+			"tint": "red"
 		},
 		"conditions": {
-			"icone": "etoile",
-			"teinte": "jaune"
+			"icon": "star",
+			"tint": "yellow"
 		},
 		"actions": {
-			"icone": "parchemin",
-			"teinte": "vert"
+			"icon": "scroll",
+			"tint": "green"
 		},
 		"or": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"emplacements": {
-			"icone": "grille",
-			"teinte": "gris"
+			"icon": "grid",
+			"tint": "gray"
 		},
 		"non-emises": {
-			"icone": "enveloppe",
-			"teinte": "brun"
+			"icon": "envelope",
+			"tint": "brown"
 		}
 	}
 }

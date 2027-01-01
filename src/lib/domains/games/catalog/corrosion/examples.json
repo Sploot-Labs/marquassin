@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 11 : 66 points, dont 11 points verts et 6 jetons spéciaux lus sur l'image. Adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : 66 points, dont 11 points verts et 6 jetons spéciaux lus sur l'image. Adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"verts": 11,
@@ -20,18 +20,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 66,
 			"B": 51
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité, le plus de jetons spéciaux gagne",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, le plus de jetons spéciaux gagne",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"verts": 20,
@@ -57,19 +57,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 54,
 			"B": 54,
 			"C": 36
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité jusqu'aux jetons spéciaux, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité jusqu'aux jetons spéciaux, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"verts": 12,
@@ -87,11 +87,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 27,
 			"B": 27
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

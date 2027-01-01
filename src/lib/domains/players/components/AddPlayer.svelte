@@ -38,14 +38,14 @@
 			error = 'Écrivez un nom, par exemple « Zoé ».';
 			return false;
 		}
-		if (known.some((j) => j.nom.toLowerCase() === trimmed.toLowerCase())) {
+		if (known.some((j) => j.name.toLowerCase() === trimmed.toLowerCase())) {
 			error = `« ${trimmed} » existe déjà. Choisissez un autre nom, ou touchez ce joueur dans la liste.`;
 			return false;
 		}
 		const player = newPlayer(trimmed, beside, newId(), share);
 		adding = true;
 		try {
-			await (await app.store()).save('joueur', player);
+			await (await app.store()).save('player', player);
 		} catch (x) {
 			console.error(x);
 			error = "Le joueur n'a pas pu être enregistré. Libérez de la place, puis réessayez.";

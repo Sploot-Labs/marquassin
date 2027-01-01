@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "keyflower",
 	"version": 1,
-	"nom": "Keyflower",
-	"motsCles": [
+	"name": "Keyflower",
+	"keywords": [
 		"key flower",
 		"breese",
 		"bleasdale",
@@ -17,77 +17,77 @@
 		"saisons",
 		"bateau"
 	],
-	"symbole": "maison",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "house",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "village",
-			"libelle": "Points inscrits sur les tuiles",
-			"aide": "Tuiles Printemps, Été et Automne : les points de la face visible, sans les quatre tuiles de la ligne suivante",
+			"label": "Points inscrits sur les tuiles",
+			"help": "Tuiles Printemps, Été et Automne : les points de la face visible, sans les quatre tuiles de la ligne suivante",
 			"section": "Votre village",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "depots",
-			"libelle": "Grange, Forgeron et Dépôts",
-			"aide": "Points des ressources posées sur ces tuiles d'Automne avant la fin de l'Hiver. L'or y remplace toute ressource",
+			"label": "Grange, Forgeron et Dépôts",
+			"help": "Points des ressources posées sur ces tuiles d'Automne avant la fin de l'Hiver. L'or y remplace toute ressource",
 			"section": "Votre village",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "tour",
-			"libelle": "Tuiles autour de l'Ordre du Tour",
-			"unite": "une tuile voisine",
-			"aide": "1 point par tuile voisine. Une tuile entre deux tuiles Ordre du Tour compte deux fois",
+			"label": "Tuiles autour de l'Ordre du Tour",
+			"unit": "une tuile voisine",
+			"help": "1 point par tuile voisine. Une tuile entre deux tuiles Ordre du Tour compte deux fois",
 			"section": "Votre village",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "hiver",
-			"libelle": "Tuiles Hiver",
-			"aide": "Total de vos tuiles Hiver. Chaque ressource, compétence ou ouvrier ne sert qu'une fois",
+			"label": "Tuiles Hiver",
+			"help": "Total de vos tuiles Hiver. Chaque ressource, compétence ou ouvrier ne sert qu'une fois",
 			"section": "Bonus et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "bateau",
-			"libelle": "Bateau de l'Hiver",
-			"aide": "Points du bateau pris à la fin de l'Hiver",
+			"label": "Bateau de l'Hiver",
+			"help": "Points du bateau pris à la fin de l'Hiver",
 			"section": "Bonus et réserve",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "or",
-			"libelle": "Pions Or restants",
-			"unite": "un pion Or",
-			"aide": "1 point par pion Or qui n'a servi à aucune tuile",
+			"label": "Pions Or restants",
+			"unit": "un pion Or",
+			"help": "1 point par pion Or qui n'a servi à aucune tuile",
 			"section": "Bonus et réserve",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 48
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"village",
 			"depots",
 			"tour",
@@ -97,12 +97,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Keyflower, R&D Games, jeu de base, version française",
+		"title": "Règle Keyflower, R&D Games, jeu de base, version française",
 		"url": "https://cdn.1j1ju.com/medias/98/33/e5-keyflower-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 9, tuiles pages 10 à 12. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les valeurs imprimées sur les tuiles ne sont pas toutes lisibles dans le livret, leurs points se saisissent donc en total. Les extensions ne sont pas couvertes."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 9, tuiles pages 10 à 12. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les valeurs imprimées sur les tuiles ne sont pas toutes lisibles dans le livret, leurs points se saisissent donc en total. Les extensions ne sont pas couvertes."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la victoire est partagée.",
 		"Tuiles Hiver, une seule fois : Cathédrale de Key 12 points. Par élément : Marché de Key 2 par ouvrier vert, Érudit 3 par compétence d'un type choisi, Salle des fêtes 1 par ouvrier d'une couleur choisie, Moulin à eau 1 par ressource d'un type choisi, sauf l'or.",
 		"Tuiles Hiver, par groupe complet : Apothicaire 3 pour 5 ouvriers, Guilde des artisans 3 pour un bleu, un rouge et un jaune, Guilde de Key 10 pour 5 compétences, Scribes 10 pour 3 compétences différentes, Marchands de tissus 5 pour 3 ressources différentes, Moulin à vent 5 pour 5 ressources.",

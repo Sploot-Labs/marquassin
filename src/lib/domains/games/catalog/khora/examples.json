@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 15 pour la gloire de A (5 de gloire, 6 connaissances majeures, 30 points). Le reste et B sont inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 15 pour la gloire de A (5 de gloire, 6 connaissances majeures, 30 points). Le reste et B sont inventés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 42,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 86,
 			"B": 77
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux drachmes, gloire à 0",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux drachmes, gloire à 0",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -67,19 +67,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 70,
 			"B": 70,
 			"C": 44
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité complète, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité complète, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 95,
@@ -101,11 +101,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 106,
 			"B": 106
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

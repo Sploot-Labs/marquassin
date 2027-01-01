@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret, page 6 (une seule personne)",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret, page 6 (une seule personne)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chiens": 2,
@@ -21,17 +21,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 80
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : espèces manquantes, mendicité et Scriptorium",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : espèces manquantes, mendicité et Scriptorium",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chiens": 1,
@@ -89,19 +89,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 10,
 			"B": 3,
 			"C": 6
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"chiens": 0,
@@ -137,11 +137,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

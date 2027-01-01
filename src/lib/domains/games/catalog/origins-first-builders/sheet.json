@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "origins-first-builders",
 	"version": 1,
-	"nom": "Origins: First Builders",
-	"motsCles": [
+	"name": "Origins: First Builders",
+	"keywords": [
 		"origins",
 		"first builders",
 		"premiers bâtisseurs",
@@ -17,58 +17,58 @@
 		"dés",
 		"district"
 	],
-	"symbole": "tour",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "tower",
+	"theme": "antiquity",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Tuiles Bâtiment dans la Cité",
-			"valeur": "batiments",
-			"sens": "plus-haut"
+			"label": "Tuiles Bâtiment dans la Cité",
+			"value": "batiments",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés avant le décompte final, avec les tours de piste (jetons +100 et +200)",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés avant le décompte final, avec les tours de piste (jetons +100 et +200)",
+			"type": "number",
 			"min": 0,
 			"max": 1000
 		},
 		{
 			"id": "or",
-			"libelle": "Or restant",
-			"aide": "1 point par ressource Or. Les autres ressources ne rapportent rien",
+			"label": "Or restant",
+			"help": "1 point par ressource Or. Les autres ressources ne rapportent rien",
 			"section": "Plateau individuel",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "conseillers",
-			"libelle": "Rangée des Conseillers",
-			"aide": "Le nombre inscrit à côté de votre Conseiller le plus à droite, 0 si vous n'en avez pas",
+			"label": "Rangée des Conseillers",
+			"help": "Le nombre inscrit à côté de votre Conseiller le plus à droite, 0 si vous n'en avez pas",
 			"section": "Plateau individuel",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "foret",
-			"libelle": "Temple de la Forêt",
-			"aide": "Les points de la case où se trouve votre marqueur, 0 s'il est au départ",
+			"label": "Temple de la Forêt",
+			"help": "Les points de la case où se trouve votre marqueur, 0 s'il est au départ",
 			"section": "Temples",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 70,
-			"valeurs": [
+			"values": [
 				0,
 				1,
 				3,
@@ -85,13 +85,13 @@
 		},
 		{
 			"id": "montagne",
-			"libelle": "Temple de la Montagne",
-			"aide": "Les points de la case où se trouve votre marqueur, 0 s'il est au départ",
+			"label": "Temple de la Montagne",
+			"help": "Les points de la case où se trouve votre marqueur, 0 s'il est au départ",
 			"section": "Temples",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 70,
-			"valeurs": [
+			"values": [
 				0,
 				1,
 				3,
@@ -108,13 +108,13 @@
 		},
 		{
 			"id": "mer",
-			"libelle": "Temple de la Mer",
-			"aide": "Les points de la case où se trouve votre marqueur, 0 s'il est au départ",
+			"label": "Temple de la Mer",
+			"help": "Les points de la case où se trouve votre marqueur, 0 s'il est au départ",
 			"section": "Temples",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 70,
-			"valeurs": [
+			"values": [
 				0,
 				1,
 				3,
@@ -131,32 +131,32 @@
 		},
 		{
 			"id": "sieges",
-			"libelle": "Dés sur les Sièges de Pouvoir",
-			"aide": "Pour chaque dé posé dans votre Cité : sa valeur multipliée par la hauteur de votre Tour de même couleur. Additionnez le tout",
+			"label": "Dés sur les Sièges de Pouvoir",
+			"help": "Pour chaque dé posé dans votre Cité : sa valeur multipliée par la hauteur de votre Tour de même couleur. Additionnez le tout",
 			"section": "Cité",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "batiments",
-			"libelle": "Tuiles Bâtiment dans la Cité",
-			"aide": "Ne rapportent rien : elles départagent les égalités. Comptez tout le monde de la même façon, Agora et Palais compris",
+			"label": "Tuiles Bâtiment dans la Cité",
+			"help": "Ne rapportent rien : elles départagent les égalités. Comptez tout le monde de la même façon, Agora et Palais compris",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 100
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-temples",
-			"libelle": "Points des deux Temples les plus faibles",
-			"valeur": {
+			"label": "Points des deux Temples les plus faibles",
+			"value": {
 				"difference": [
 					{
-						"somme": [
+						"sum": [
 							"foret",
 							"montagne",
 							"mer"
@@ -174,7 +174,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"or",
 			"conseillers",
@@ -183,12 +183,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Origins: First Builders, Board&Dice et Pixie Games, livret français",
+		"title": "Règle Origins: First Builders, Board&Dice et Pixie Games, livret français",
 		"url": "https://cdn.1j1ju.com/medias/53/d4/7d-origins-first-builders-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final et exemple pages 22 et 23. Les points des pistes de Temple sont lus sur l'image de la page 22."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final et exemple pages 22 et 23. Les points des pistes de Temple sont lus sur l'image de la page 22."
 	},
-	"remarques": [
+	"notes": [
 		"Saisissez les trois Temples : l'application écarte le plus élevé et compte les deux autres.",
 		"Les cartes District et les bonus gagnés pendant la partie sont déjà sur la piste de score.",
 		"Égalité : la personne qui a le plus de tuiles Bâtiment dans sa Cité l'emporte, sinon la victoire est partagée.",

@@ -1,29 +1,29 @@
 {
-	"titre": "Qui éclaire la plus belle forêt ?",
-	"champs": {
+	"title": "Qui éclaire la plus belle forêt ?",
+	"fields": {
 		"citrouilles": {
-			"icone": "legume",
-			"teinte": "orange"
+			"icon": "vegetable",
+			"tint": "orange"
 		},
 		"sorcieres": {
-			"icone": "lune",
-			"teinte": "vert"
+			"icon": "moon",
+			"tint": "green"
 		},
 		"orbes": {
-			"icone": "perle",
-			"teinte": "bleu"
+			"icon": "pearl",
+			"tint": "blue"
 		},
 		"coeurs": {
-			"icone": "coeur",
-			"teinte": "rose"
+			"icon": "heart",
+			"tint": "pink"
 		},
 		"arbres": {
-			"icone": "arbre",
-			"teinte": "gris"
+			"icon": "tree",
+			"tint": "gray"
 		},
 		"grille": {
-			"icone": "grille",
-			"teinte": "violet"
+			"icon": "grid",
+			"tint": "purple"
 		}
 	}
 }

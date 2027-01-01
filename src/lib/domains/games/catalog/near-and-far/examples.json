@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple composé : pièces de Kyle et jetons de Mary repris du livret, le reste inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple composé : pièces de Kyle et jetons de Mary repris du livret, le reste inventé",
+		"rounds": 1,
+		"entries": {
 			"Kyle": {
 				"0": {
 					"tentes": 12,
@@ -33,18 +33,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Kyle": 41,
 			"Mary": 47
 		},
-		"gagnants": [
+		"winners": [
 			"Mary"
 		]
 	},
 	{
-		"nom": "exemple inventé : quatre personnes, Ville de jour, tous les paliers hauts et bas",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : quatre personnes, Ville de jour, tous les paliers hauts et bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tentes": 15,
@@ -105,20 +105,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 69,
 			"B": 42,
 			"C": 22,
 			"D": 19
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : réputation basse sur la face crépuscule, sans malus, départage à la réputation",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : réputation basse sur la face crépuscule, sans malus, départage à la réputation",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tentes": 10,
@@ -148,18 +148,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 20,
 			"B": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : même réputation, départage aux pièces et gemmes",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : même réputation, départage aux pièces et gemmes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tentes": 12,
@@ -189,18 +189,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : une carte qui gagne les égalités passe avant la réputation",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : une carte qui gagne les égalités passe avant la réputation",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tentes": 12,
@@ -231,18 +231,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : trois personnes, égalité complète et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : trois personnes, égalité complète et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tentes": 13,
@@ -286,20 +286,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 28,
 			"B": 28,
 			"C": 20
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : face Jour cochée par une seule personne, malus de réputation pour l'autre",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : face Jour cochée par une seule personne, malus de réputation pour l'autre",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"tentes": 10,
@@ -330,11 +330,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 12,
 			"B": 10
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,49 +1,49 @@
 {
-	"titre": "Qui mène le meilleur troupeau ?",
-	"champs": {
+	"title": "Qui mène le meilleur troupeau ?",
+	"fields": {
 		"dollars": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "brun"
+			"icon": "house",
+			"tint": "brown"
 		},
 		"villes": {
-			"icone": "drapeau",
-			"teinte": "rouge"
+			"icon": "flag",
+			"tint": "red"
 		},
 		"gares": {
-			"icone": "train",
-			"teinte": "gris"
+			"icon": "train",
+			"tint": "gray"
 		},
 		"dangers": {
-			"icone": "montagne",
-			"teinte": "orange"
+			"icon": "mountain",
+			"tint": "orange"
 		},
 		"betail": {
-			"icone": "boeuf",
-			"teinte": "brun"
+			"icon": "ox",
+			"tint": "brown"
 		},
 		"objectifs": {
-			"icone": "parchemin",
-			"teinte": "turquoise"
+			"icon": "scroll",
+			"tint": "turquoise"
 		},
 		"chefs": {
-			"icone": "ticket",
-			"teinte": "violet"
+			"icon": "ticket",
+			"tint": "purple"
 		},
 		"travailleurs": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		},
 		"disque": {
-			"icone": "rond",
-			"teinte": "vert"
+			"icon": "circle",
+			"tint": "green"
 		},
 		"jeton": {
-			"icone": "medaille",
-			"teinte": "jaune"
+			"icon": "medal",
+			"tint": "yellow"
 		}
 	}
 }

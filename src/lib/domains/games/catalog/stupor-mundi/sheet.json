@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "stupor-mundi",
 	"version": 1,
-	"nom": "Stupor Mundi",
-	"motsCles": [
+	"name": "Stupor Mundi",
+	"keywords": [
 		"nestore mangone",
 		"quined games",
 		"pixie games",
@@ -15,160 +15,160 @@
 		"moyen âge",
 		"édits"
 	],
-	"symbole": "couronne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "crown",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Grandes structures",
-			"valeur": "grandes",
-			"sens": "plus-haut"
+			"label": "Grandes structures",
+			"value": "grandes",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste",
-			"aide": "La position de votre disque à la fin de la dernière manche, avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste",
+			"help": "La position de votre disque à la fin de la dernière manche, avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "structures",
-			"libelle": "Structures de votre château",
-			"unite": "une structure",
-			"aide": "Tours, murs et donjons construits, y compris la tour et le mur de départ. 1 point chacun",
+			"label": "Structures de votre château",
+			"unit": "une structure",
+			"help": "Tours, murs et donjons construits, y compris la tour et le mur de départ. 1 point chacun",
 			"section": "Château",
-			"type": "compteur",
+			"type": "counter",
 			"min": 2,
 			"max": 13
 		},
 		{
 			"id": "cubes",
-			"libelle": "Cubes de grain et de pierre",
-			"unite": "un cube",
-			"aide": "Ceux qui vous restent. Chacun compte comme 2 augustales",
+			"label": "Cubes de grain et de pierre",
+			"unit": "un cube",
+			"help": "Ceux qui vous restent. Chacun compte comme 2 augustales",
 			"section": "Réserves",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "augustales",
-			"libelle": "Augustales restantes",
-			"aide": "La valeur de vos pièces, sans y ajouter les cubes. 1 point par tranche entière de 6",
+			"label": "Augustales restantes",
+			"help": "La valeur de vos pièces, sans y ajouter les cubes. 1 point par tranche entière de 6",
 			"section": "Réserves",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 500
 		},
 		{
 			"id": "grandes",
-			"libelle": "Grandes structures",
-			"unite": "une grande structure",
-			"aide": "Ne rapportent rien ici : elles départagent les égalités",
+			"label": "Grandes structures",
+			"unit": "une grande structure",
+			"help": "Ne rapportent rien ici : elles départagent les égalités",
 			"section": "Départage",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 13
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "interne-tete",
-			"libelle": "Le plus de structures",
-			"valeur": {
-				"si": {
+			"label": "Le plus de structures",
+			"value": {
+				"if": {
 					"compare": [
 						"structures",
 						">=",
 						{
-							"autres": {
+							"others": {
 								"operation": "max",
-								"valeur": "structures"
+								"value": "structures"
 							}
 						}
 					]
 				},
-				"alors": 1,
-				"sinon": 0
+				"then": 1,
+				"else": 0
 			}
 		},
 		{
 			"id": "interne-suite",
-			"libelle": "Structures hors première place",
-			"valeur": {
-				"si": {
+			"label": "Structures hors première place",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-tete",
 						"=",
 						1
 					]
 				},
-				"alors": 0,
-				"sinon": "structures"
+				"then": 0,
+				"else": "structures"
 			}
 		},
 		{
 			"id": "majorite",
-			"libelle": "Majorité de structures",
-			"valeur": {
-				"si": {
+			"label": "Majorité de structures",
+			"value": {
+				"if": {
 					"compare": [
 						"interne-tete",
 						"=",
 						1
 					]
 				},
-				"alors": 4,
-				"sinon": {
-					"si": {
+				"then": 4,
+				"else": {
+					"if": {
 						"compare": [
 							{
-								"nombreJoueurs": true
+								"playerCount": true
 							},
 							"<=",
 							2
 						]
 					},
-					"alors": 0,
-					"sinon": {
-						"si": {
+					"then": 0,
+					"else": {
+						"if": {
 							"compare": [
 								"structures",
 								">=",
 								{
-									"autres": {
+									"others": {
 										"operation": "max",
-										"valeur": "interne-suite"
+										"value": "interne-suite"
 									}
 								}
 							]
 						},
-						"alors": 2,
-						"sinon": 0
+						"then": 2,
+						"else": 0
 					}
 				}
 			}
 		},
 		{
 			"id": "points-reserves",
-			"libelle": "Points des réserves",
-			"valeur": {
+			"label": "Points des réserves",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"augustales",
 							{
-								"produit": [
+								"product": [
 									"cubes",
 									2
 								]
@@ -181,7 +181,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"structures",
 			"majorite",
@@ -189,12 +189,12 @@
 		]
 	},
 	"source": {
-		"titre": "Stupor Mundi, Rulebook, Quined Games, livret anglais V19",
+		"title": "Stupor Mundi, Rulebook, Quined Games, livret anglais V19",
 		"url": "https://www.dropbox.com/scl/fi/hdwyne1gi19qkn1rmymm4/Stupor-Mundi-Rules-EN-V19.pdf?rlkey=s64knf5y754w3elpiwbovole9&dl=0",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte final page 16. Livret français non trouvé en ligne : les noms des cases sont traduits de l'anglais et peuvent différer de la boîte française."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte final page 16. Livret français non trouvé en ligne : les noms des cases sont traduits de l'anglais et peuvent différer de la boîte française."
 	},
-	"remarques": [
+	"notes": [
 		"Les points des alliés et des côtés fermés du château se marquent à chaque manche : ils sont déjà sur la piste.",
 		"Majorité : 4 points à qui a le plus de structures, 2 points à qui vient ensuite. À égalité, chacun gagne les points de la place. À deux, la seconde place ne rapporte rien.",
 		"Égalité : la personne qui a construit le plus de grandes structures l'emporte, sinon la victoire est partagée.",

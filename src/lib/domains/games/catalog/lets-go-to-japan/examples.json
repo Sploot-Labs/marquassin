@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 14 : bloc de score de M et H",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 14 : bloc de score de M et H",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lundi": 13,
@@ -32,18 +32,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 135,
 			"B": 117
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux cases parcourues, humeur négative",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux cases parcourues, humeur négative",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lundi": 10,
@@ -90,19 +90,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 110,
 			"B": 110,
 			"C": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité sans départage, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité sans départage, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"lundi": 12,
@@ -132,11 +132,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 110,
 			"B": 110
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

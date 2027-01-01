@@ -1,26 +1,26 @@
 {
-	"titre": "Quelle ville a grandi ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "Quelle ville a grandi ?",
+	"columns": 2,
+	"fields": {
 		"population": {
-			"icone": "joueurs",
-			"teinte": "bleu"
+			"icon": "players",
+			"tint": "blue"
 		},
 		"objectifs": {
-			"icone": "drapeaufin",
-			"teinte": "orange"
+			"icon": "finish-flag",
+			"tint": "orange"
 		},
 		"argent": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"reputation": {
-			"icone": "pouce",
-			"teinte": "rouge"
+			"icon": "thumb",
+			"tint": "red"
 		},
 		"revenu": {
-			"icone": "stats",
-			"teinte": "vert"
+			"icon": "stats",
+			"tint": "green"
 		}
 	},
 	"video": "_OC9PPkdPoo"

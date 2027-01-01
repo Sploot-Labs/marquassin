@@ -1,33 +1,33 @@
 {
-	"titre": "Qui rebâtira Rome ?",
-	"champs": {
+	"title": "Qui rebâtira Rome ?",
+	"fields": {
 		"influence": {
-			"icone": "couronne",
-			"teinte": "violet"
+			"icon": "crown",
+			"tint": "purple"
 		},
 		"coffre": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"bonus": {
-			"icone": "medaille",
-			"teinte": "orange"
+			"icon": "medal",
+			"tint": "orange"
 		},
 		"statue": {
-			"icone": "colonne",
-			"teinte": "gris"
+			"icon": "column",
+			"tint": "gray"
 		},
 		"muraille": {
-			"icone": "barriere",
-			"teinte": "brun"
+			"icon": "fence",
+			"tint": "brown"
 		},
 		"immediate": {
-			"icone": "trophee",
-			"teinte": "rouge"
+			"icon": "trophy",
+			"tint": "red"
 		},
 		"main": {
-			"icone": "cartes",
-			"teinte": "bleu"
+			"icon": "cards",
+			"tint": "blue"
 		}
 	}
 }

@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 21 : places de la Cène seulement, tout le reste mis à zéro (totaux additionnés d'après l'image)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 21 : places de la Cène seulement, tout le reste mis à zéro (totaux additionnés d'après l'image)",
+		"rounds": 1,
+		"entries": {
 			"Rouge": {
 				"0": {
 					"piste": 0,
@@ -33,19 +33,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Rouge": 24,
 			"Jaune": 12,
 			"Bleu": 9
 		},
-		"gagnants": [
+		"winners": [
 			"Rouge"
 		]
 	},
 	{
-		"nom": "inventé : partie complète, 7 Paraboles",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, 7 Paraboles",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 72,
@@ -67,18 +67,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 134,
 			"B": 125
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée à la tuile Illumination",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée à la tuile Illumination",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -101,18 +101,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 90,
 			"B": 90
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux faveurs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux faveurs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 50,
@@ -145,12 +145,12 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 60,
 			"B": 55,
 			"C": 60
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	}

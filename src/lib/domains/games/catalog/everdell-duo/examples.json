@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple inventé : partie ordinaire",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : partie ordinaire",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 24,
@@ -28,18 +28,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 57,
 			"B": 49
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux événements",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux événements",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 25,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux cartes en main",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux cartes en main",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 25,
@@ -98,18 +98,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 50,
 			"B": 50
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : départages non remplis, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : départages non remplis, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"base": 20,
@@ -127,11 +127,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 40,
 			"B": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

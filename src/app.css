@@ -401,30 +401,30 @@ details.paper[open] {
 }
 
 /* Couleurs des lignes de score. L'encre posée dessus garde 4,5 de contraste. */
-[data-tint='rouge'] { --t: #b3261e; --t-ink: #fff; }
-[data-tint='bleu'] { --t: #1f5fbf; --t-ink: #fff; }
-[data-tint='vert'] { --t: #277339; --t-ink: #fff; }
-[data-tint='jaune'] { --t: #f0b92b; --t-ink: #221700; }
-[data-tint='violet'] { --t: #7a3fa8; --t-ink: #fff; }
+[data-tint='red'] { --t: #b3261e; --t-ink: #fff; }
+[data-tint='blue'] { --t: #1f5fbf; --t-ink: #fff; }
+[data-tint='green'] { --t: #277339; --t-ink: #fff; }
+[data-tint='yellow'] { --t: #f0b92b; --t-ink: #221700; }
+[data-tint='purple'] { --t: #7a3fa8; --t-ink: #fff; }
 [data-tint='orange'] { --t: #ee8a30; --t-ink: #221000; }
-[data-tint='gris'] { --t: #5f6b78; --t-ink: #fff; }
-[data-tint='brun'] { --t: #7b4a26; --t-ink: #fff; }
-[data-tint='rose'] { --t: #b8326b; --t-ink: #fff; }
+[data-tint='gray'] { --t: #5f6b78; --t-ink: #fff; }
+[data-tint='brown'] { --t: #7b4a26; --t-ink: #fff; }
+[data-tint='pink'] { --t: #b8326b; --t-ink: #fff; }
 [data-tint='turquoise'] { --t: #0d7277; --t-ink: #fff; }
-[data-tint='noir'] { --t: #22262b; --t-ink: #fff; }
-[data-tint='blanc'] { --t: #ece7dc; --t-ink: #26231d; }
+[data-tint='black'] { --t: #22262b; --t-ink: #fff; }
+[data-tint='white'] { --t: #ece7dc; --t-ink: #26231d; }
 
 /* Couleurs des joueurs : toujours doublées du nom et d'un animal, d'un symbole en mode daltonien. */
-[data-color='rouge'] { --player: #b3261e; }
+[data-color='red'] { --player: #b3261e; }
 [data-color='orange'] { --player: #a84b00; }
-[data-color='jaune'] { --player: #7a6000; }
-[data-color='vert'] { --player: #1f7032; }
+[data-color='yellow'] { --player: #7a6000; }
+[data-color='green'] { --player: #1f7032; }
 [data-color='turquoise'] { --player: #006f73; }
-[data-color='bleu'] { --player: #1d5fbf; }
-[data-color='violet'] { --player: #6d3fc0; }
-[data-color='rose'] { --player: #b02a78; }
-[data-color='brun'] { --player: #7a4a2b; }
-[data-color='gris'] { --player: #55626a; }
+[data-color='blue'] { --player: #1d5fbf; }
+[data-color='purple'] { --player: #6d3fc0; }
+[data-color='pink'] { --player: #b02a78; }
+[data-color='brown'] { --player: #7a4a2b; }
+[data-color='gray'] { --player: #55626a; }
 
 @media (prefers-reduced-motion: reduce) {
 	*,

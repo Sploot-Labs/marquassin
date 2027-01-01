@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret pour Bleu, qui ne chiffre que le décompte final (piste laissée à 0), adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret pour Bleu, qui ne chiffre que le décompte final (piste laissée à 0), adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Bleu": {
 				"0": {
 					"piste": 0,
@@ -36,18 +36,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Bleu": 39,
 			"Rouge": 32
 		},
-		"gagnants": [
+		"winners": [
 			"Bleu"
 		]
 	},
 	{
-		"nom": "exemple inventé : égalité départagée aux clients servis",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : égalité départagée aux clients servis",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -85,18 +85,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 39,
 			"B": 39
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "exemple inventé : même nombre de clients, puis membres vivants, six cités et plus de cinq membres aux Archives",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé : même nombre de clients, puis membres vivants, six cités et plus de cinq membres aux Archives",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 5,
@@ -134,11 +134,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 51,
 			"B": 51
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

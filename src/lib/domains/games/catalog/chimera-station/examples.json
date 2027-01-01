@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, restes arrondis vers le bas",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, restes arrondis vers le bas",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 72,
@@ -31,19 +31,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 97,
 			"B": 91,
 			"C": 101
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "inventé : factions de la face B, Eco-Friendlies et Toughies",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : factions de la face B, Eco-Friendlies et Toughies",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 70,
@@ -75,19 +75,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 94,
 			"B": 95,
 			"C": 94
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : égalité, les composants départagent",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité, les composants départagent",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -107,11 +107,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 75,
 			"B": 75
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

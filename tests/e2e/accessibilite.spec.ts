@@ -39,7 +39,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await controler(page, 'pavé ouvert');
 		const t = page.getByRole('button', { name: 'Tableau', exact: true });
 		if (await t.isVisible()) await t.click();
-		await controler(page, 'tableau');
+		await controler(page, 'table');
 		await page.getByRole('button', { name: 'Options' }).click();
 		await controler(page, 'options');
 		await page.keyboard.press('Escape');
@@ -56,7 +56,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 		await page.getByRole('button', { name: 'Fiche de Ana' }).click();
 		await controler(page, 'fiche');
 		await page.getByRole('button', { name: "Changer le nom ou l'avatar" }).click();
-		await controler(page, 'joueur');
+		await controler(page, 'player');
 		await demarrer(page, 'yahtzee', ['Ida', 'Jo']);
 		await controler(page, 'yahtzee');
 	});
@@ -65,7 +65,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 for (const colorScheme of ['light', 'dark'] as const)
 	test(`axe, ambiances, ${colorScheme}`, async ({ page }) => {
 		await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-		for (const [jeu, ambiance] of [['pixies', 'sous-bois'], ['skyjo', 'mosaique'], ['7-wonders', 'antiquite'], ['skull-king', 'haute-mer']] as const) {
+		for (const [jeu, ambiance] of [['pixies', 'undergrowth'], ['skyjo', 'mosaic'], ['7-wonders', 'antiquity'], ['skull-king', 'high-seas']] as const) {
 			await demarrer(page, jeu, ['A', 'B', 'C'].map((x) => `${x} ${jeu}`));
 			await expect(page.locator('html')).toHaveAttribute('data-mood', ambiance);
 			await controler(page, jeu);
@@ -73,7 +73,7 @@ for (const colorScheme of ['light', 'dark'] as const)
 		}
 		/* Rechargée, la partie garde ses couleurs. Ailleurs, la table neutre revient. */
 		await page.reload();
-		await expect(page.locator('html')).toHaveAttribute('data-mood', 'haute-mer');
+		await expect(page.locator('html')).toHaveAttribute('data-mood', 'high-seas');
 		await page.getByRole('link', { name: /Quitter la partie/ }).click();
 		await expect(page.locator('html')).not.toHaveAttribute('data-mood');
 		await controler(page, 'accueil, partie à reprendre');
@@ -87,23 +87,23 @@ async function atteindre(page: Page, nom: string | RegExp) {
 		await page.keyboard.press('Tab');
 		const f = await page.evaluate(() => {
 			const e = document.activeElement as HTMLElement;
-			if (e === document.body) return { nom: '', visible: true, degage: true };
+			if (e === document.body) return { name: '', visible: true, degage: true };
 			const visible = (x: Element | null) => x !== null && getComputedStyle(x).outlineStyle !== 'none';
 			const r = e.getBoundingClientRect();
 			const x = Math.min(Math.max(r.x + r.width / 2, 1), innerWidth - 1);
 			const y = Math.min(Math.max(r.y + r.height / 2, 1), innerHeight - 1);
 			const dessus = document.elementFromPoint(x, y);
 			return {
-				nom: e.getAttribute('aria-label') ?? ((e as HTMLInputElement).labels?.[0]?.textContent || e.textContent || '').trim(),
+				name: e.getAttribute('aria-label') ?? ((e as HTMLInputElement).labels?.[0]?.textContent || e.textContent || '').trim(),
 				visible: visible(e) || visible(e.nextElementSibling) || visible(e.parentElement),
 				degage: e.contains(dessus) || Boolean(dessus?.contains(e)) || dessus === e.nextElementSibling
 			};
 		});
-		if (f.nom) {
-			expect(f.visible, `focus visible sur « ${f.nom} »`).toBe(true);
-			expect(f.degage, `focus non masqué sur « ${f.nom} »`).toBe(true);
+		if (f.name) {
+			expect(f.visible, `focus visible sur « ${f.name} »`).toBe(true);
+			expect(f.degage, `focus non masqué sur « ${f.name} »`).toBe(true);
 		}
-		if (typeof nom === 'string' ? f.nom === nom : nom.test(f.nom)) return;
+		if (typeof nom === 'string' ? f.name === nom : nom.test(f.name)) return;
 	}
 	throw new Error(`Jamais atteint au clavier : ${nom}`);
 }

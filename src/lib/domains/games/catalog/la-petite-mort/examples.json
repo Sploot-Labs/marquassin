@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé, deux Diplômes au même tour, départagés aux points d'âme",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, deux Diplômes au même tour, départagés aux points d'âme",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 5,
@@ -22,19 +22,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 4,
 			"C": 3
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé, égalité aux points d'âme, départagée aux personnages",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé, égalité aux points d'âme, départagée aux personnages",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"objectifs": 4,
@@ -50,11 +50,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 4
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,33 +1,33 @@
 {
-	"titre": "Quelle tribu gagne le plus de prestige ?",
-	"champs": {
+	"title": "Quelle tribu gagne le plus de prestige ?",
+	"fields": {
 		"prestige": {
-			"icone": "laurier",
-			"teinte": "jaune"
+			"icon": "laurel",
+			"tint": "yellow"
 		},
 		"batisseurs": {
-			"icone": "pelle",
-			"teinte": "brun"
+			"icon": "shovel",
+			"tint": "brown"
 		},
 		"inventeurs": {
-			"icone": "roue",
-			"teinte": "turquoise"
+			"icon": "wheel",
+			"tint": "turquoise"
 		},
 		"inventions": {
-			"icone": "anneau",
-			"teinte": "turquoise"
+			"icon": "ring",
+			"tint": "turquoise"
 		},
 		"artistes": {
-			"icone": "pinceau",
-			"teinte": "orange"
+			"icon": "brush",
+			"tint": "orange"
 		},
 		"batiments": {
-			"icone": "maison",
-			"teinte": "violet"
+			"icon": "house",
+			"tint": "purple"
 		},
 		"nourriture": {
-			"icone": "viande",
-			"teinte": "rouge"
+			"icon": "meat",
+			"tint": "red"
 		}
 	}
 }

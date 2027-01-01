@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "beyond-the-horizon",
 	"version": 1,
-	"nom": "Beyond the Horizon",
-	"motsCles": [
+	"name": "Beyond the Horizon",
+	"keywords": [
 		"chan",
 		"cranio creations",
 		"super meeple",
@@ -13,228 +13,228 @@
 		"leaders",
 		"beyond the sun"
 	],
-	"symbole": "hexagone",
-	"ambiance": "prairie",
-	"joueurs": {
+	"symbol": "hexagon",
+	"theme": "meadow",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Le moins de cubes sur les pistes de développement",
-			"valeur": {
-				"siVide": [
+			"label": "Le moins de cubes sur les pistes de développement",
+			"value": {
+				"ifEmpty": [
 					"cubes-restants",
 					24
 				]
 			},
-			"sens": "plus-bas"
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Le plus de population active disponible",
-			"valeur": {
-				"siVide": [
+			"label": "Le plus de population active disponible",
+			"value": {
+				"ifEmpty": [
 					"population",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		},
 		{
-			"libelle": "Le plus de pièces disponibles",
-			"valeur": {
-				"siVide": [
+			"label": "Le plus de pièces disponibles",
+			"value": {
+				"ifEmpty": [
 					"pieces",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "objectifs-premier",
-			"libelle": "Objectifs, en premier",
-			"unite": "un objectif en premier",
-			"aide": "Vos cubes sur la case de gauche des cartes Objectif. 5 points chacun",
+			"label": "Objectifs, en premier",
+			"unit": "un objectif en premier",
+			"help": "Vos cubes sur la case de gauche des cartes Objectif. 5 points chacun",
 			"section": "Objectifs",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "objectifs-suivants",
-			"libelle": "Objectifs, après un autre",
-			"unite": "un objectif après un autre",
-			"aide": "Vos cubes sur les cases de droite des cartes Objectif. 3 points chacun",
+			"label": "Objectifs, après un autre",
+			"unit": "un objectif après un autre",
+			"help": "Vos cubes sur les cases de droite des cartes Objectif. 3 points chacun",
 			"section": "Objectifs",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "techno-1",
-			"libelle": "Technologies de niveau I",
-			"unite": "une technologie I",
-			"aide": "1 point par technologie recherchée",
+			"label": "Technologies de niveau I",
+			"unit": "une technologie I",
+			"help": "1 point par technologie recherchée",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "techno-2",
-			"libelle": "Technologies de niveau II",
-			"unite": "une technologie II",
-			"aide": "2 points par technologie recherchée, technologies privées comprises",
+			"label": "Technologies de niveau II",
+			"unit": "une technologie II",
+			"help": "2 points par technologie recherchée, technologies privées comprises",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "techno-3",
-			"libelle": "Technologies de niveau III",
-			"unite": "une technologie III",
-			"aide": "3 points par technologie recherchée, technologies privées comprises",
+			"label": "Technologies de niveau III",
+			"unit": "une technologie III",
+			"help": "3 points par technologie recherchée, technologies privées comprises",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "techno-4",
-			"libelle": "Technologies de niveau IV",
-			"unite": "une technologie IV",
-			"aide": "4 points par technologie recherchée. Leur bonus se note à part",
+			"label": "Technologies de niveau IV",
+			"unit": "une technologie IV",
+			"help": "4 points par technologie recherchée. Leur bonus se note à part",
 			"section": "Technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 8
 		},
 		{
 			"id": "bonus-techno-4",
-			"libelle": "Bonus des technologies IV",
-			"aide": "Points de fin de partie écrits sur vos cartes de niveau IV, sans les 4 points de la carte",
+			"label": "Bonus des technologies IV",
+			"help": "Points de fin de partie écrits sur vos cartes de niveau IV, sans les 4 points de la carte",
 			"section": "Technologies",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "villages",
-			"libelle": "Villages colonisés",
-			"aide": "Total des points imprimés à côté des villages où se trouve votre cube",
+			"label": "Villages colonisés",
+			"help": "Total des points imprimés à côté des villages où se trouve votre cube",
 			"section": "Terrain",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes fortifiées",
-			"aide": "Total des points imprimés à côté des villes où se trouve votre cube",
+			"label": "Villes fortifiées",
+			"help": "Total des points imprimés à côté des villes où se trouve votre cube",
 			"section": "Terrain",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "batiments-premier",
-			"libelle": "Bâtiments, en premier",
-			"aide": "Points de la case de gauche, si votre cube y est et si quelqu'un d'autre a aussi construit ce bâtiment",
+			"label": "Bâtiments, en premier",
+			"help": "Points de la case de gauche, si votre cube y est et si quelqu'un d'autre a aussi construit ce bâtiment",
 			"section": "Terrain",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "batiments-bonus",
-			"libelle": "Bâtiments, bonus du milieu",
-			"aide": "Points au milieu de la tuile, pour chaque bâtiment construit, en premier ou non",
+			"label": "Bâtiments, bonus du milieu",
+			"help": "Points au milieu de la tuile, pour chaque bâtiment construit, en premier ou non",
 			"section": "Terrain",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "investissement",
-			"libelle": "Cubes d'investissement",
-			"unite": "un cube d'investissement",
-			"aide": "Tous vos cubes sur la piste d'investissement et au-delà. Elle rapporte à partir du 6e cube",
+			"label": "Cubes d'investissement",
+			"unit": "un cube d'investissement",
+			"help": "Tous vos cubes sur la piste d'investissement et au-delà. Elle rapporte à partir du 6e cube",
 			"section": "Civilisation",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "leaders",
-			"libelle": "Cartes Leader",
-			"aide": "Points de vos leaders, et ceux que le leader d'une autre personne vous accorde",
+			"label": "Cartes Leader",
+			"help": "Points de vos leaders, et ceux que le leader d'une autre personne vous accorde",
 			"section": "Civilisation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "gouvernement",
-			"libelle": "Démocratie",
-			"aide": "Points de votre carte Gouvernement. 0 s'il reste un cube sur votre piste d'infrastructure",
+			"label": "Démocratie",
+			"help": "Points de votre carte Gouvernement. 0 s'il reste un cube sur votre piste d'infrastructure",
 			"section": "Civilisation",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "cubes-restants",
-			"libelle": "Cubes de développement restants",
-			"unite": "un cube restant",
-			"aide": "Encore sur vos trois pistes de développement. Le moins gagne. Ne change pas le total",
+			"label": "Cubes de développement restants",
+			"unit": "un cube restant",
+			"help": "Encore sur vos trois pistes de développement. Le moins gagne. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "population",
-			"libelle": "Population active disponible",
-			"unite": "un pion actif",
-			"aide": "Pions actifs dans vos ressources disponibles. Le plus gagne. Ne change pas le total",
+			"label": "Population active disponible",
+			"unit": "un pion actif",
+			"help": "Pions actifs dans vos ressources disponibles. Le plus gagne. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 22
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces",
-			"aide": "Pièces dans vos ressources disponibles. Le plus gagne. Ne change pas le total",
+			"label": "Pièces",
+			"help": "Pièces dans vos ressources disponibles. Le plus gagne. Ne change pas le total",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 200
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-objectifs",
-			"libelle": "Points des objectifs",
-			"valeur": {
-				"somme": [
+			"label": "Points des objectifs",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							5,
 							"objectifs-premier"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"objectifs-suivants"
 						]
@@ -244,24 +244,24 @@
 		},
 		{
 			"id": "points-technologies",
-			"libelle": "Points des technologies, hors bonus",
-			"valeur": {
-				"somme": [
+			"label": "Points des technologies, hors bonus",
+			"value": {
+				"sum": [
 					"techno-1",
 					{
-						"produit": [
+						"product": [
 							2,
 							"techno-2"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							3,
 							"techno-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							4,
 							"techno-4"
 						]
@@ -271,12 +271,12 @@
 		},
 		{
 			"id": "points-investissement",
-			"libelle": "Points d'investissement",
-			"valeur": {
-				"somme": [
+			"label": "Points d'investissement",
+			"value": {
+				"sum": [
 					{
 						"table": {
-							"valeur": {
+							"value": {
 								"min": [
 									"investissement",
 									9
@@ -312,7 +312,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-objectifs",
 			"points-technologies",
 			"bonus-techno-4",
@@ -326,12 +326,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Beyond the Horizon, Super Meeple, livret français",
+		"title": "Règle Beyond the Horizon, Super Meeple, livret français",
 		"url": "https://www.supermeeple.com/wp-content/uploads/2015/02/Beyond-the-Horizon_FR.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte et départage page 11. Les valeurs de la piste d'investissement (1, 3, 5, 8) sont lues sur l'image du plateau Joueur, page 5."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte et départage page 11. Les valeurs de la piste d'investissement (1, 3, 5, 8) sont lues sur l'image du plateau Joueur, page 5."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le moins de cubes restants sur les pistes de développement, puis le plus de population active disponible, puis le plus de pièces.",
 		"Un bâtiment construit par une seule personne ne rapporte pas les points de la case de gauche. Le bonus du milieu reste acquis.",
 		"La démocratie rapporte ses points seulement si votre piste d'infrastructure est vide."

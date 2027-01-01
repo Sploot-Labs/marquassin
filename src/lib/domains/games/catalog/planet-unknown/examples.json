@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "exemple du livret pour Lucie, adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple du livret pour Lucie, adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"Lucie": {
 				"0": {
 					"planete": 15,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Lucie": 44,
 			"Adversaire inventé": 37
 		},
-		"gagnants": [
+		"winners": [
 			"Lucie"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité départagée aux cases libres",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité départagée aux cases libres",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"planete": 20,
@@ -61,18 +61,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "exemple inventé, égalité départagée aux météorites restantes",
-		"manches": 1,
-		"saisies": {
+		"name": "exemple inventé, égalité départagée aux météorites restantes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"planete": 20,
@@ -98,11 +98,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 43,
 			"B": 43
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

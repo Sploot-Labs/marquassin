@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 16, une seule personne",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 16, une seule personne",
+		"rounds": 1,
+		"entries": {
 			"Roser": {
 				"0": {
 					"nature": 31,
@@ -13,17 +13,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Roser": 74
 		},
-		"gagnants": [
+		"winners": [
 			"Roser"
 		]
 	},
 	{
-		"nom": "livret page 18, règles Expert, une seule personne",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 18, règles Expert, une seule personne",
+		"rounds": 1,
+		"entries": {
 			"Roser": {
 				"0": {
 					"nature": 35,
@@ -35,17 +35,17 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Roser": 117
 		},
-		"gagnants": [
+		"winners": [
 			"Roser"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée au Pilier le plus avancé",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée au Pilier le plus avancé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"nature": 40,
@@ -74,19 +74,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 58,
 			"B": 58,
 			"C": 28
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : règles Expert choisies par une seule personne, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : règles Expert choisies par une seule personne, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"nature": 30,
@@ -107,11 +107,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 81,
 			"B": 81
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

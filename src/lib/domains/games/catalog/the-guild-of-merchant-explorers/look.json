@@ -1,25 +1,25 @@
 {
-	"titre": "Qui revient les coffres pleins ?",
-	"champs": {
+	"title": "Qui revient les coffres pleins ?",
+	"fields": {
 		"pieces": {
-			"icone": "piece",
-			"teinte": "jaune"
+			"icon": "coin",
+			"tint": "yellow"
 		},
 		"vases": {
-			"icone": "vase",
-			"teinte": "orange"
+			"icon": "vase",
+			"tint": "orange"
 		},
 		"autres-tresors": {
-			"icone": "cartes",
-			"teinte": "brun"
+			"icon": "cards",
+			"tint": "brown"
 		},
 		"tours": {
-			"icone": "tour",
-			"teinte": "violet"
+			"icon": "tower",
+			"tint": "purple"
 		},
 		"villages": {
-			"icone": "maison",
-			"teinte": "vert"
+			"icon": "house",
+			"tint": "green"
 		}
 	}
 }

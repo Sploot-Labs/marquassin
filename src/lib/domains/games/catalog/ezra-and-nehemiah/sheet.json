@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "ezra-and-nehemiah",
 	"version": 1,
-	"nom": "Esdras et Néhémie",
-	"motsCles": [
+	"name": "Esdras et Néhémie",
+	"keywords": [
 		"ezra and nehemiah",
 		"ezra",
 		"nehemiah",
@@ -18,191 +18,191 @@
 		"shem phillips",
 		"macdonald"
 	],
-	"symbole": "temple",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "temple",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Avance sur la piste de l'autel",
-			"valeur": "autel",
-			"sens": "plus-bas"
+			"label": "Avance sur la piste de l'autel",
+			"value": "autel",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points déjà marqués",
-			"aide": "Position de votre marqueur avant le décompte final, après le 3e sabbat. Ajoutez 100 par tour de piste",
-			"type": "nombre",
+			"label": "Points déjà marqués",
+			"help": "Position de votre marqueur avant le décompte final, après le 3e sabbat. Ajoutez 100 par tour de piste",
+			"type": "number",
 			"min": -50,
 			"max": 300
 		},
 		{
 			"id": "batiments",
-			"libelle": "Murailles et portes",
-			"aide": "Total des points imprimés en bas à gauche des cartes que vous avez construites",
-			"type": "nombre",
+			"label": "Murailles et portes",
+			"help": "Total des points imprimés en bas à gauche des cartes que vous avez construites",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "developpement",
-			"libelle": "Tuiles Développement retournées",
-			"unite": "une tuile",
-			"aide": "2 points chacune",
-			"type": "compteur",
+			"label": "Tuiles Développement retournées",
+			"unit": "une tuile",
+			"help": "2 points chacune",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "scribes-1",
-			"libelle": "Rangée du bas",
-			"unite": "un scribe",
-			"aide": "1 point par scribe",
+			"label": "Rangée du bas",
+			"unit": "un scribe",
+			"help": "1 point par scribe",
 			"section": "Scribes par rangée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "scribes-2",
-			"libelle": "Deuxième rangée",
-			"unite": "un scribe",
-			"aide": "2 points par scribe",
+			"label": "Deuxième rangée",
+			"unit": "un scribe",
+			"help": "2 points par scribe",
 			"section": "Scribes par rangée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "scribes-3",
-			"libelle": "Troisième rangée",
-			"unite": "un scribe",
-			"aide": "3 points par scribe",
+			"label": "Troisième rangée",
+			"unit": "un scribe",
+			"help": "3 points par scribe",
 			"section": "Scribes par rangée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "scribes-4",
-			"libelle": "Rangée du haut",
-			"unite": "un scribe",
-			"aide": "4 points par scribe, sans les conditions des tuiles",
+			"label": "Rangée du haut",
+			"unit": "un scribe",
+			"help": "4 points par scribe, sans les conditions des tuiles",
 			"section": "Scribes par rangée",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 6
 		},
 		{
 			"id": "parchemins",
-			"libelle": "Conditions des parchemins du haut",
-			"aide": "Points de fin de partie des tuiles de la rangée du haut où vous avez un scribe. 0 si aucune",
-			"type": "nombre",
+			"label": "Conditions des parchemins du haut",
+			"help": "Points de fin de partie des tuiles de la rangée du haut où vous avez un scribe. 0 si aucune",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent",
-			"aide": "Valeur en argent de vos pièces et de vos bourses",
+			"label": "Argent",
+			"help": "Valeur en argent de vos pièces et de vos bourses",
 			"section": "Ressources restantes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"unite": "un or",
-			"aide": "Chaque or vaut 3 argent",
+			"label": "Or",
+			"unit": "un or",
+			"help": "Chaque or vaut 3 argent",
 			"section": "Ressources restantes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		},
 		{
 			"id": "materiaux",
-			"libelle": "Pierre, bois et nourriture",
-			"unite": "un élément",
-			"aide": "Tout additionné. Chaque élément vaut 2 argent",
+			"label": "Pierre, bois et nourriture",
+			"unit": "un élément",
+			"help": "Tout additionné. Chaque élément vaut 2 argent",
 			"section": "Ressources restantes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "cendres",
-			"libelle": "Cendres",
-			"unite": "une cendre",
-			"aide": "Chaque cendre vaut 1 argent",
+			"label": "Cendres",
+			"unit": "une cendre",
+			"help": "Chaque cendre vaut 1 argent",
 			"section": "Ressources restantes",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "taux",
-			"libelle": "Parchemin « 1 point pour 3 argent »",
-			"aide": "À cocher si votre scribe occupe cette tuile de la rangée du haut. Sinon, 1 point pour 5 argent",
+			"label": "Parchemin « 1 point pour 3 argent »",
+			"help": "À cocher si votre scribe occupe cette tuile de la rangée du haut. Sinon, 1 point pour 5 argent",
 			"section": "Ressources restantes",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		},
 		{
 			"id": "autel",
-			"libelle": "Rang sur la piste de l'autel",
-			"aide": "Le plus à droite est 1er et gagne 3 points. Sur une même case, le marqueur du dessous est devant. Ce rang départage les égalités",
-			"type": "choix",
+			"label": "Rang sur la piste de l'autel",
+			"help": "Le plus à droite est 1er et gagne 3 points. Sur une même case, le marqueur du dessous est devant. Ce rang départage les égalités",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1er"
+					"value": 1,
+					"label": "1er"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-scribes",
-			"libelle": "Points des scribes",
-			"valeur": {
-				"somme": [
+			"label": "Points des scribes",
+			"value": {
+				"sum": [
 					"scribes-1",
 					{
-						"produit": [
+						"product": [
 							"scribes-2",
 							2
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"scribes-3",
 							3
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"scribes-4",
 							4
 						]
@@ -212,18 +212,18 @@
 		},
 		{
 			"id": "valeur-argent",
-			"libelle": "Total converti en argent",
-			"valeur": {
-				"somme": [
+			"label": "Total converti en argent",
+			"value": {
+				"sum": [
 					"argent",
 					{
-						"produit": [
+						"product": [
 							"or",
 							3
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"materiaux",
 							2
 						]
@@ -234,46 +234,46 @@
 		},
 		{
 			"id": "points-argent",
-			"libelle": "Points de l'argent",
-			"valeur": {
+			"label": "Points de l'argent",
+			"value": {
 				"quotient": [
 					"valeur-argent",
 					{
-						"si": {
+						"if": {
 							"compare": [
 								"taux",
 								"=",
 								1
 							]
 						},
-						"alors": 3,
-						"sinon": 5
+						"then": 3,
+						"else": 5
 					}
 				]
 			}
 		},
 		{
 			"id": "points-autel",
-			"libelle": "Points de l'autel",
-			"valeur": {
-				"si": {
+			"label": "Points de l'autel",
+			"value": {
+				"if": {
 					"compare": [
 						"autel",
 						"=",
 						1
 					]
 				},
-				"alors": 3,
-				"sinon": 0
+				"then": 3,
+				"else": 0
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"batiments",
 			{
-				"produit": [
+				"product": [
 					"developpement",
 					2
 				]
@@ -285,12 +285,12 @@
 		]
 	},
 	"source": {
-		"titre": "Ezra and Nehemiah, Rulebook, Garphill Games, livret anglais de 40 pages",
+		"title": "Ezra and Nehemiah, Rulebook, Garphill Games, livret anglais de 40 pages",
 		"url": "https://www.garphill.com/cdn/shop/files/EzraNehemiah-Rulebook.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 29, rangées de parchemins pages 6 et 20, tuiles page 38. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums des points déjà marqués, des murailles, des parchemins et de l'argent sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 29, rangées de parchemins pages 6 et 20, tuiles page 38. Livret français non trouvé : les termes sont traduits et peuvent différer de la boîte de Pixie Games. Les maximums des points déjà marqués, des murailles, des parchemins et de l'argent sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : la personne la plus avancée sur la piste de l'autel l'emporte. Sur une même case, le marqueur du dessous est devant.",
 		"Le scribe posé sur une tuile de la rangée du haut rapporte ses 4 points en plus de la condition de la tuile.",
 		"Le mode solo n'est pas couvert : l'adversaire automatique suit des règles de décompte à part."

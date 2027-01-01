@@ -1,11 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "dune-imperium-uprising",
   "version": 1,
-  "nom": "Dune : Imperium, Insurrection",
-  "symbole": "eclair",
-  "ambiance": "galaxie",
-  "motsCles": [
+  "name": "Dune : Imperium, Insurrection",
+  "symbol": "bolt",
+  "theme": "galaxy",
+  "keywords": [
     "uprising",
     "cartes",
     "deckbuilding",
@@ -16,110 +16,110 @@
     "dire wolf",
     "lucky duck games"
   ],
-  "joueurs": {
+  "players": {
     "min": 1,
     "max": 4
   },
-  "mode": "individuel",
-  "manches": null,
-  "seuilFin": 10,
-  "gagnant": "plus-haut",
-  "departage": [
+  "mode": "individual",
+  "rounds": null,
+  "endThreshold": 10,
+  "winner": "highest",
+  "tieBreaks": [
     {
-      "libelle": "Épice",
-      "valeur": "epice",
-      "sens": "plus-haut"
+      "label": "Épice",
+      "value": "epice",
+      "direction": "highest"
     },
     {
-      "libelle": "Solari",
-      "valeur": "solari",
-      "sens": "plus-haut"
+      "label": "Solari",
+      "value": "solari",
+      "direction": "highest"
     },
     {
-      "libelle": "Eau",
-      "valeur": "eau",
-      "sens": "plus-haut"
+      "label": "Eau",
+      "value": "eau",
+      "direction": "highest"
     },
     {
-      "libelle": "Troupes en garnison",
-      "valeur": "troupes",
-      "sens": "plus-haut"
+      "label": "Troupes en garnison",
+      "value": "troupes",
+      "direction": "highest"
     }
   ],
-  "champs": [
+  "fields": [
     {
       "id": "points",
-      "type": "compteur",
-      "libelle": "Points de victoire gagnés",
-      "unite": "un point de victoire",
+      "type": "counter",
+      "label": "Points de victoire gagnés",
+      "unit": "un point de victoire",
       "min": -6,
       "max": 12,
-      "aide": "Pendant cette manche, moins les points perdus (alliance, influence)"
+      "help": "Pendant cette manche, moins les points perdus (alliance, influence)"
     },
     {
       "id": "intrigues",
-      "type": "compteur",
-      "libelle": "Intrigues de fin de partie",
-      "unite": "un point d'intrigue",
+      "type": "counter",
+      "label": "Intrigues de fin de partie",
+      "unit": "un point d'intrigue",
       "min": 0,
       "max": 12,
-      "portee": "partie",
-      "facultatif": true,
-      "aide": "Points des cartes Intrigue jouées à la toute fin"
+      "scope": "match",
+      "optional": true,
+      "help": "Points des cartes Intrigue jouées à la toute fin"
     },
     {
       "id": "epice",
-      "type": "nombre",
-      "libelle": "Épice",
+      "type": "number",
+      "label": "Épice",
       "min": 0,
       "max": 60,
-      "portee": "partie",
-      "facultatif": true,
+      "scope": "match",
+      "optional": true,
       "section": "Fin de partie : départage",
-      "aide": "À remplir seulement en cas d'égalité"
+      "help": "À remplir seulement en cas d'égalité"
     },
     {
       "id": "solari",
-      "type": "nombre",
-      "libelle": "Solari",
+      "type": "number",
+      "label": "Solari",
       "min": 0,
       "max": 60,
-      "portee": "partie",
-      "facultatif": true,
+      "scope": "match",
+      "optional": true,
       "section": "Fin de partie : départage"
     },
     {
       "id": "eau",
-      "type": "nombre",
-      "libelle": "Eau",
+      "type": "number",
+      "label": "Eau",
       "min": 0,
       "max": 30,
-      "portee": "partie",
-      "facultatif": true,
+      "scope": "match",
+      "optional": true,
       "section": "Fin de partie : départage"
     },
     {
       "id": "troupes",
-      "type": "nombre",
-      "libelle": "Troupes en garnison",
+      "type": "number",
+      "label": "Troupes en garnison",
       "min": 0,
       "max": 16,
-      "portee": "partie",
-      "facultatif": true,
+      "scope": "match",
+      "optional": true,
       "section": "Fin de partie : départage"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "depart",
-      "libelle": "Point de départ",
-      "valeur": {
-        "si": {
-          "et": [
+      "label": "Point de départ",
+      "value": {
+        "if": {
+          "and": [
             {
               "compare": [
                 {
-                  "numeroManche": true
+                  "roundNumber": true
                 },
                 "=",
                 1
@@ -128,7 +128,7 @@
             {
               "compare": [
                 {
-                  "nombreJoueurs": true
+                  "playerCount": true
                 },
                 "=",
                 4
@@ -136,30 +136,30 @@
             }
           ]
         },
-        "alors": 1,
-        "sinon": 0
+        "then": 1,
+        "else": 0
       }
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "points",
       "depart"
     ]
   },
   "final": {
-    "siVide": [
+    "ifEmpty": [
       "intrigues",
       0
     ]
   },
   "source": {
-    "titre": "Livret de règles Dune : Imperium, Insurrection, version française, Lucky Duck Games",
+    "title": "Livret de règles Dune : Imperium, Insurrection, version française, Lucky Duck Games",
     "url": "https://luckyduckgames.com/france/index.php?controller=attachment&id_attachment=1425",
-    "consulteLe": "2026-12-25",
-    "remarque": "Le mode à six vient du supplément « Parties à six joueurs » du même éditeur."
+    "checkedOn": "2026-12-25",
+    "note": "Le mode à six vient du supplément « Parties à six joueurs » du même éditeur."
   },
-  "remarques": [
+  "notes": [
     "La partie s'arrête à la fin de la manche où quelqu'un atteint 10 points, ou quand le paquet Conflit est vide.",
     "À quatre, chaque personne commence avec 1 point, ajouté automatiquement à la première manche. Sinon, on part de 0.",
     "Égalité : le plus d'épice, puis de Solari, puis d'eau, puis de troupes en garnison.",

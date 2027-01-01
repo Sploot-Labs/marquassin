@@ -1,18 +1,18 @@
 {
-	"titre": "La vie vous a souri ?",
-	"colonnes": 2,
-	"champs": {
+	"title": "La vie vous a souri ?",
+	"columns": 2,
+	"fields": {
 		"argent": {
-			"icone": "piece",
-			"teinte": "vert"
+			"icon": "coin",
+			"tint": "green"
 		},
 		"titres": {
-			"icone": "parchemin",
-			"teinte": "bleu"
+			"icon": "scroll",
+			"tint": "blue"
 		},
 		"jetons": {
-			"icone": "boussole",
-			"teinte": "orange"
+			"icon": "compass",
+			"tint": "orange"
 		}
 	}
 }

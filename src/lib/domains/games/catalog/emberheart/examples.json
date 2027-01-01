@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 21 : écarts de flamme d'Astride (A), Marie (B) et Fabien (C), toutes les autres cases mises à zéro",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 21 : écarts de flamme d'Astride (A), Marie (B) et Fabien (C), toutes les autres cases mises à zéro",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"dragons": 0,
@@ -37,19 +37,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 3,
 			"C": 8
 		},
-		"gagnants": [
+		"winners": [
 			"C"
 		]
 	},
 	{
-		"nom": "livret page 11 : attributs d'Astride (A), 7 de gloire, autres cases à zéro, avec un adversaire B inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 11 : attributs d'Astride (A), 7 de gloire, autres cases à zéro, avec un adversaire B inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"dragons": 0,
@@ -73,18 +73,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 7,
 			"B": 3
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : partie complète, égalité départagée aux cartes Dragon",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, égalité départagée aux cartes Dragon",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"dragons": 24,
@@ -110,18 +110,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 65,
 			"B": 65
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : écart de flamme au-delà de 10 cases",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : écart de flamme au-delà de 10 cases",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"dragons": 10,
@@ -145,11 +145,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 28
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

@@ -1,94 +1,94 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "scout",
 	"version": 1,
-	"nom": "Scout",
-	"motsCles": [
+	"name": "Scout",
+	"keywords": [
 		"cartes",
 		"cirque",
 		"oink games",
 		"kei kajino",
 		"spectacle"
 	],
-	"symbole": "cartes",
-	"ambiance": "fete",
-	"joueurs": {
+	"symbol": "cards",
+	"theme": "party",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": null,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": null,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "cartes",
-			"libelle": "Cartes récupérées",
-			"unite": "une carte récupérée",
-			"aide": "Cartes retournées devant vous : 1 point chacune",
-			"type": "compteur",
+			"label": "Cartes récupérées",
+			"unit": "une carte récupérée",
+			"help": "Cartes retournées devant vous : 1 point chacune",
+			"type": "counter",
 			"min": 0,
 			"max": 45
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons Scout",
-			"unite": "un jeton Scout",
-			"aide": "1 point chacun ; à 2, ceux que vous n'avez pas dépensés",
-			"type": "compteur",
+			"label": "Jetons Scout",
+			"unit": "un jeton Scout",
+			"help": "1 point chacun ; à 2, ceux que vous n'avez pas dépensés",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "main",
-			"libelle": "Cartes restées en main",
-			"unite": "une carte en main",
-			"aide": "1 point perdu par carte",
-			"type": "compteur",
+			"label": "Cartes restées en main",
+			"unit": "une carte en main",
+			"help": "1 point perdu par carte",
+			"type": "counter",
 			"min": 0,
 			"max": 45
 		},
 		{
 			"id": "imbattu",
-			"libelle": "Série restée imbattue",
-			"aide": "La manche s'arrête car personne n'a pu battre votre série : vos cartes en main ne coûtent rien",
-			"type": "case",
+			"label": "Série restée imbattue",
+			"help": "La manche s'arrête car personne n'a pu battre votre série : vos cartes en main ne coûtent rien",
+			"type": "check",
 			"points": 1,
 			"exclusive": true
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "perte",
-			"libelle": "Points perdus en main",
-			"valeur": {
-				"si": {
+			"label": "Points perdus en main",
+			"value": {
+				"if": {
 					"compare": [
 						"imbattu",
 						"=",
 						1
 					]
 				},
-				"alors": 0,
-				"sinon": {
-					"oppose": "main"
+				"then": 0,
+				"else": {
+					"negate": "main"
 				}
 			}
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"cartes",
 			"jetons",
 			"perte"
 		]
 	},
 	"source": {
-		"titre": "Scout, Game Instructions, Oink Games, version 1.1, 2021",
+		"title": "Scout, Game Instructions, Oink Games, version 1.1, 2021",
 		"url": "https://www.boardgamesbot.com/assets/games-library/scout/manual_eng.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Numérisation du livret anglais de l'éditeur, hébergée par un site tiers. Le livret français n'a pas été trouvé en ligne."
+		"checkedOn": "2026-12-27",
+		"note": "Numérisation du livret anglais de l'éditeur, hébergée par un site tiers. Le livret français n'a pas été trouvé en ligne."
 	},
-	"remarques": [
+	"notes": [
 		"Jouez autant de manches qu'il y a de joueurs, donc 2 manches à deux.",
 		"Le jeton Scout & Show et la série encore en jeu ne rapportent rien.",
 		"En cas d'égalité, la victoire est partagée."

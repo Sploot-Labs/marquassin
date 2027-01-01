@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "kepler-3042",
 	"version": 1,
-	"nom": "Kepler 3042",
-	"motsCles": [
+	"name": "Kepler 3042",
+	"keywords": [
 		"kepler-3042",
 		"espace",
 		"galaxie",
@@ -16,176 +16,176 @@
 		"origames",
 		"renegade"
 	],
-	"symbole": "planete",
-	"ambiance": "galaxie",
-	"joueurs": {
+	"symbol": "planet",
+	"theme": "galaxy",
+	"players": {
 		"min": 1,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Plus grand numéro terraformé",
-			"valeur": {
-				"siVide": [
+			"label": "Plus grand numéro terraformé",
+			"value": {
+				"ifEmpty": [
 					"numero",
 					0
 				]
 			},
-			"sens": "plus-haut"
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "proche",
-			"libelle": "Planètes de la zone proche",
-			"unite": "une planète proche",
-			"aide": "1 point chacune, colonisées ou terraformées",
+			"label": "Planètes de la zone proche",
+			"unit": "une planète proche",
+			"help": "1 point chacune, colonisées ou terraformées",
 			"section": "Planètes colonisées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 28
 		},
 		{
 			"id": "intermediaire",
-			"libelle": "Planètes de la zone intermédiaire",
-			"unite": "une planète intermédiaire",
-			"aide": "2 points chacune",
+			"label": "Planètes de la zone intermédiaire",
+			"unit": "une planète intermédiaire",
+			"help": "2 points chacune",
 			"section": "Planètes colonisées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 28
 		},
 		{
 			"id": "lointaine",
-			"libelle": "Planètes de la zone lointaine",
-			"unite": "une planète lointaine",
-			"aide": "3 points chacune",
+			"label": "Planètes de la zone lointaine",
+			"unit": "une planète lointaine",
+			"help": "3 points chacune",
 			"section": "Planètes colonisées",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 28
 		},
 		{
 			"id": "cinq-types",
-			"libelle": "Les cinq types de planètes",
-			"aide": "Au moins une rocheuse, une océanique, une super-Terre, une géante gazeuse et une alien",
+			"label": "Les cinq types de planètes",
+			"help": "Au moins une rocheuse, une océanique, une super-Terre, une géante gazeuse et une alien",
 			"section": "Planètes colonisées",
-			"type": "case",
+			"type": "check",
 			"points": 5
 		},
 		{
 			"id": "meme-type",
-			"libelle": "Trois planètes d'un même type",
-			"aide": "Au moins trois planètes du même type. Se compte une seule fois",
+			"label": "Trois planètes d'un même type",
+			"help": "Au moins trois planètes du même type. Se compte une seule fois",
 			"section": "Planètes colonisées",
-			"type": "case",
+			"type": "check",
 			"points": 3
 		},
 		{
 			"id": "terraformees",
-			"libelle": "Points des planètes terraformées",
-			"aide": "Additionnez les points inscrits sur vos cartes Planètes, face terraformée",
+			"label": "Points des planètes terraformées",
+			"help": "Additionnez les points inscrits sur vos cartes Planètes, face terraformée",
 			"section": "Terraformation et objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 150
 		},
 		{
 			"id": "objectif",
-			"libelle": "Objectif secret",
-			"aide": "Les points de la carte si vous l'avez réalisé, sinon 0",
+			"label": "Objectif secret",
+			"help": "Les points de la carte si vous l'avez réalisé, sinon 0",
 			"section": "Terraformation et objectif",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "piste-coloniale",
-			"libelle": "Piste de suprématie coloniale",
-			"aide": "Les points inscrits à hauteur de votre marqueur, entre les deux pistes",
+			"label": "Piste de suprématie coloniale",
+			"help": "Les points inscrits à hauteur de votre marqueur, entre les deux pistes",
 			"section": "Suprématie et technologies",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "piste-technologique",
-			"libelle": "Piste de suprématie technologique",
-			"aide": "Les points inscrits à hauteur de votre marqueur, entre les deux pistes",
+			"label": "Piste de suprématie technologique",
+			"help": "Les points inscrits à hauteur de votre marqueur, entre les deux pistes",
 			"section": "Suprématie et technologies",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "medailles",
-			"libelle": "Médailles de suprématie",
-			"unite": "une médaille",
-			"aide": "1 point chacune, coloniales et technologiques",
+			"label": "Médailles de suprématie",
+			"unit": "une médaille",
+			"help": "1 point chacune, coloniales et technologiques",
 			"section": "Suprématie et technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 24
 		},
 		{
 			"id": "technologies",
-			"libelle": "Technologies au niveau maximal",
-			"unite": "une technologie",
-			"aide": "2 points chacune",
+			"label": "Technologies au niveau maximal",
+			"unit": "une technologie",
+			"help": "2 points chacune",
 			"section": "Suprématie et technologies",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "mines",
-			"libelle": "Vaisseaux sur une mine",
-			"unite": "un vaisseau",
-			"aide": "2 points chacun",
+			"label": "Vaisseaux sur une mine",
+			"unit": "un vaisseau",
+			"help": "2 points chacun",
 			"section": "Flotte et ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		},
 		{
 			"id": "antimatiere",
-			"libelle": "Antimatière sur vos planètes",
-			"unite": "une antimatière",
-			"aide": "1 point chacune, carte Terre comprise. Le stockage et la fosse ne comptent pas",
+			"label": "Antimatière sur vos planètes",
+			"unit": "une antimatière",
+			"help": "1 point chacune, carte Terre comprise. Le stockage et la fosse ne comptent pas",
 			"section": "Flotte et ressources",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 12
 		},
 		{
 			"id": "numero",
-			"libelle": "Plus grand numéro terraformé",
-			"aide": "Le numéro le plus élevé parmi vos planètes terraformées. Laissez vide s'il n'y a pas d'égalité",
+			"label": "Plus grand numéro terraformé",
+			"help": "Le numéro le plus élevé parmi vos planètes terraformées. Laissez vide s'il n'y a pas d'égalité",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 28
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-planetes",
-			"libelle": "Points des zones",
-			"valeur": {
-				"somme": [
+			"label": "Points des zones",
+			"value": {
+				"sum": [
 					"proche",
 					{
-						"produit": [
+						"product": [
 							"intermediaire",
 							2
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							"lointaine",
 							3
 						]
@@ -195,7 +195,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"points-planetes",
 			"cinq-types",
 			"meme-type",
@@ -205,13 +205,13 @@
 			"piste-technologique",
 			"medailles",
 			{
-				"produit": [
+				"product": [
 					"technologies",
 					2
 				]
 			},
 			{
-				"produit": [
+				"product": [
 					"mines",
 					2
 				]
@@ -220,12 +220,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Kepler 3042, édition française Origames",
+		"title": "Règle Kepler 3042, édition française Origames",
 		"url": "https://cdn.1j1ju.com/medias/aa/68/19-kepler-3042-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte page 12, solo page 14. Copie hébergée par 1jour-1jeu. Le livret ne chiffre pas de partie complète : les exemples sont inventés. Les maximums des points de pistes, de cartes et d'objectif sont choisis larges."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte page 12, solo page 14. Copie hébergée par 1jour-1jeu. Le livret ne chiffre pas de partie complète : les exemples sont inventés. Les maximums des points de pistes, de cartes et d'objectif sont choisis larges."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : gagne la personne à égalité qui a terraformé la planète au numéro le plus élevé.",
 		"Une planète terraformée reste une planète colonisée : elle rapporte aussi les points de sa zone.",
 		"En solo, il faut atteindre 30, 40, 50 ou 60 points selon le niveau de la campagne, et remplir l'objectif de ce niveau et ceux des niveaux précédents. Additionnez les points de ces objectifs dans la case « Objectif secret ».",

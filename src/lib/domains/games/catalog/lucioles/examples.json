@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "un chapitre manqué puis repris",
-		"manches": 3,
-		"saisies": {
+		"name": "un chapitre manqué puis repris",
+		"rounds": 3,
+		"entries": {
 			"Duo": {
 				"0": {
 					"reussite": true
@@ -15,14 +15,14 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Duo": 2
 		}
 	},
 	{
-		"nom": "aventure terminée en huit chapitres",
-		"manches": 8,
-		"saisies": {
+		"name": "aventure terminée en huit chapitres",
+		"rounds": 8,
+		"entries": {
 			"Duo": {
 				"0": {
 					"reussite": true
@@ -50,10 +50,10 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Duo": 8
 		},
-		"gagnants": [
+		"winners": [
 			"Duo"
 		]
 	}

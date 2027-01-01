@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "canvas",
 	"version": 1,
-	"nom": "Canvas",
-	"motsCles": [
+	"name": "Canvas",
+	"keywords": [
 		"peinture",
 		"tableau",
 		"cartes transparentes",
@@ -11,81 +11,81 @@
 		"road to infamy",
 		"r2i"
 	],
-	"symbole": "pinceau",
-	"ambiance": "salon",
-	"joueurs": {
+	"symbol": "brush",
+	"theme": "parlour",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Jetons inspiration",
-			"valeur": "jetons",
-			"sens": "plus-haut"
+			"label": "Jetons inspiration",
+			"value": "jetons",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "rouges",
-			"libelle": "Rubans rouges",
-			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans rouges. Sans ruban : 0",
-			"type": "nombre",
+			"label": "Rubans rouges",
+			"help": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans rouges. Sans ruban : 0",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "verts",
-			"libelle": "Rubans verts",
-			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans verts. Sans ruban : 0",
-			"type": "nombre",
+			"label": "Rubans verts",
+			"help": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans verts. Sans ruban : 0",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "bleus",
-			"libelle": "Rubans bleus",
-			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans bleus. Sans ruban : 0",
-			"type": "nombre",
+			"label": "Rubans bleus",
+			"help": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans bleus. Sans ruban : 0",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "violets",
-			"libelle": "Rubans violets",
-			"aide": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans violets. Sans ruban : 0",
-			"type": "nombre",
+			"label": "Rubans violets",
+			"help": "Points indiqués sur la carte de score de cette couleur pour votre nombre de rubans violets. Sans ruban : 0",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "bonus",
-			"libelle": "Rubans bonus",
-			"unite": "un ruban bonus",
-			"aide": "Nombre de rubans gris : 2 points chacun",
-			"type": "compteur",
+			"label": "Rubans bonus",
+			"unit": "un ruban bonus",
+			"help": "Nombre de rubans gris : 2 points chacun",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons inspiration restants",
-			"unite": "un jeton inspiration",
-			"aide": "Ne rapportent rien, servent seulement à départager une égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"label": "Jetons inspiration restants",
+			"unit": "un jeton inspiration",
+			"help": "Ne rapportent rien, servent seulement à départager une égalité",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 20
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-bonus",
-			"libelle": "Points des rubans bonus",
-			"valeur": {
-				"produit": [
+			"label": "Points des rubans bonus",
+			"value": {
+				"product": [
 					"bonus",
 					2
 				]
@@ -93,7 +93,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"rouges",
 			"verts",
 			"bleus",
@@ -102,12 +102,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle française de Canvas, Road To Infamy Games",
+		"title": "Règle française de Canvas, Road To Infamy Games",
 		"url": "https://cdn.1j1ju.com/medias/39/a6/23-canvas-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Traduction française sans mise en page d'éditeur, comparée au livret anglais de 2020 : même décompte, même exemple. Les barèmes des douze cartes de score n'y figurent pas tous, les points se lisent donc sur les cartes."
+		"checkedOn": "2026-12-27",
+		"note": "Traduction française sans mise en page d'éditeur, comparée au livret anglais de 2020 : même décompte, même exemple. Les barèmes des douze cartes de score n'y figurent pas tous, les points se lisent donc sur les cartes."
 	},
-	"remarques": [
+	"notes": [
 		"Les quatre cartes de score changent à chaque partie : lisez sur chacune les points de votre nombre de rubans.",
 		"Avec deux ou trois cartes de score seulement, mettez 0 pour chaque couleur absente.",
 		"Égalité : le plus de jetons inspiration l'emporte, puis une personne neutre juge les tableaux.",

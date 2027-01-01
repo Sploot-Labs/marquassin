@@ -1,49 +1,49 @@
 {
-	"titre": "Quel jardin plaira à l'Empereur ?",
-	"champs": {
+	"title": "Quel jardin plaira à l'Empereur ?",
+	"fields": {
 		"piste": {
-			"icone": "trophee",
-			"teinte": "jaune"
+			"icon": "trophy",
+			"tint": "yellow"
 		},
 		"action": {
-			"icone": "cartes",
-			"teinte": "vert"
+			"icon": "cards",
+			"tint": "green"
 		},
 		"empereur": {
-			"icone": "couronne",
-			"teinte": "rouge"
+			"icon": "crown",
+			"tint": "red"
 		},
 		"fleuve": {
-			"icone": "vague",
-			"teinte": "bleu"
+			"icon": "wave",
+			"tint": "blue"
 		},
 		"centre": {
-			"icone": "livreouvert",
-			"teinte": "orange"
+			"icon": "open-book",
+			"tint": "orange"
 		},
 		"cercle": {
-			"icone": "rond",
-			"teinte": "orange"
+			"icon": "circle",
+			"tint": "orange"
 		},
 		"sommet": {
-			"icone": "haut",
-			"teinte": "rouge"
+			"icon": "up",
+			"tint": "red"
 		},
 		"raccords": {
-			"icone": "pot",
-			"teinte": "rose"
+			"icon": "pot",
+			"tint": "pink"
 		},
 		"restes": {
-			"icone": "parchemin",
-			"teinte": "brun"
+			"icon": "scroll",
+			"tint": "brown"
 		},
 		"feuilles": {
-			"icone": "plante",
-			"teinte": "vert"
+			"icon": "plant",
+			"tint": "green"
 		},
 		"fermentees": {
-			"icone": "feuille",
-			"teinte": "brun"
+			"icon": "leaf",
+			"tint": "brown"
 		}
 	}
 }

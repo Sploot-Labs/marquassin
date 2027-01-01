@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "royaume chiffré du livret pour B, avec un second joueur ajouté",
-		"manches": 1,
-		"saisies": {
+		"name": "royaume chiffré du livret pour B, avec un second joueur ajouté",
+		"rounds": 1,
+		"entries": {
 			"B": {
 				"0": {
 					"ble": 3,
@@ -24,18 +24,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"B": 29,
 			"C": 19
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "les deux bonus optionnels font la différence",
-		"manches": 1,
-		"saisies": {
+		"name": "les deux bonus optionnels font la différence",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ble": 10,
@@ -70,19 +70,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 48,
 			"B": 49,
 			"C": 46
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "égalité, le domaine le plus étendu passe avant les couronnes",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité, le domaine le plus étendu passe avant les couronnes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ble": 20,
@@ -108,18 +108,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "seconde égalité, le plus de couronnes",
-		"manches": 1,
-		"saisies": {
+		"name": "seconde égalité, le plus de couronnes",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ble": 20,
@@ -145,18 +145,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "égalité parfaite, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "égalité parfaite, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"ble": 20,
@@ -182,11 +182,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 30,
 			"B": 30
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

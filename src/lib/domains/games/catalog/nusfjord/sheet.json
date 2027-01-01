@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "nusfjord",
 	"version": 1,
-	"nom": "Nusfjord",
-	"motsCles": [
+	"name": "Nusfjord",
+	"keywords": [
 		"uwe rosenberg",
 		"lookout",
 		"mayfair",
@@ -14,85 +14,85 @@
 		"port",
 		"ouvriers"
 	],
-	"symbole": "poisson",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "fish",
+	"theme": "high-seas",
+	"players": {
 		"min": 1,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"champs": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
 		{
 			"id": "navires",
-			"libelle": "Points des navires",
-			"aide": "Valeurs imprimées sur vos tuiles : sloop 1, cotre 2, goélette 4",
-			"type": "nombre",
+			"label": "Points des navires",
+			"help": "Valeurs imprimées sur vos tuiles : sloop 1, cotre 2, goélette 4",
+			"type": "number",
 			"min": 0,
 			"max": 50
 		},
 		{
 			"id": "batiments",
-			"libelle": "Points fixes des bâtiments",
-			"aide": "Valeurs imprimées sur vos cartes, certaines sont négatives",
-			"type": "nombre",
+			"label": "Points fixes des bâtiments",
+			"help": "Valeurs imprimées sur vos cartes, certaines sont négatives",
+			"type": "number",
 			"min": -30,
 			"max": 150
 		},
 		{
 			"id": "conditions",
-			"libelle": "Bâtiments à astérisque",
-			"aide": "Points obtenus selon la condition de chaque carte, 0 sinon",
-			"type": "nombre",
+			"label": "Bâtiments à astérisque",
+			"help": "Points obtenus selon la condition de chaque carte, 0 sinon",
+			"type": "number",
 			"min": -30,
 			"max": 150
 		},
 		{
 			"id": "actions",
-			"libelle": "Actions émises",
-			"unite": "une action émise",
-			"aide": "1 point chacune, de toute couleur, si elle est en votre possession",
-			"type": "compteur",
+			"label": "Actions émises",
+			"unit": "une action émise",
+			"help": "1 point chacune, de toute couleur, si elle est en votre possession",
+			"type": "counter",
 			"min": 0,
 			"max": 25
 		},
 		{
 			"id": "or",
-			"libelle": "Or",
-			"aide": "1 point par or du plateau rond. Celui laissé dans la Réserve du port ne compte pas",
-			"type": "nombre",
+			"label": "Or",
+			"help": "1 point par or du plateau rond. Celui laissé dans la Réserve du port ne compte pas",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "emplacements",
-			"libelle": "Emplacements de bâtiment libres",
-			"unite": "un emplacement libre",
-			"aide": "1 point perdu chacun. Une case couverte par une forêt n'est pas libre",
+			"label": "Emplacements de bâtiment libres",
+			"unit": "un emplacement libre",
+			"help": "1 point perdu chacun. Une case couverte par une forêt n'est pas libre",
 			"section": "Points perdus",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 11
 		},
 		{
 			"id": "non-emises",
-			"libelle": "Actions non émises",
-			"unite": "une action non émise",
-			"aide": "1 point perdu chacune",
+			"label": "Actions non émises",
+			"unit": "une action non émise",
+			"help": "1 point perdu chacune",
 			"section": "Points perdus",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 3
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "pertes",
-			"libelle": "Points perdus",
-			"valeur": {
-				"oppose": {
-					"somme": [
+			"label": "Points perdus",
+			"value": {
+				"negate": {
+					"sum": [
 						"emplacements",
 						"non-emises"
 					]
@@ -101,7 +101,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"navires",
 			"batiments",
 			"conditions",
@@ -111,12 +111,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Nusfjord, Lookout Games et Mayfair Games, 2017, en anglais",
+		"title": "Règle Nusfjord, Lookout Games et Mayfair Games, 2017, en anglais",
 		"url": "https://boardgame.bg/nusfjord%20rules.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie du livret officiel hébergée par une boutique, décompte page 15. Pas de livret français trouvé : les termes sont traduits par nos soins. L'annexe qui détaille les bâtiments n'a pas pu être lue. L'édition Big Box et les paquets supplémentaires ne sont pas vérifiés."
+		"checkedOn": "2026-12-27",
+		"note": "Copie du livret officiel hébergée par une boutique, décompte page 15. Pas de livret français trouvé : les termes sont traduits par nos soins. L'annexe qui détaille les bâtiments n'a pas pu être lue. L'édition Big Box et les paquets supplémentaires ne sont pas vérifiés."
 	},
-	"remarques": [
+	"notes": [
 		"À égalité, la victoire est partagée.",
 		"Les actions restées sur le plateau Action ne rapportent rien : elles ne sont en possession de personne.",
 		"En solo, le décompte est le même. Selon le livret, un bon score se situe entre 30 et 40 points."

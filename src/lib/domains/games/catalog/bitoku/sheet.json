@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "bitoku",
 	"version": 1,
-	"nom": "Bitoku",
-	"motsCles": [
+	"name": "Bitoku",
+	"keywords": [
 		"bitoku",
 		"iello",
 		"devir",
@@ -17,156 +17,156 @@
 		"dés",
 		"cartes"
 	],
-	"symbole": "feuille",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "leaf",
+	"theme": "undergrowth",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Visions réalisées",
-			"valeur": "visions-nombre",
-			"sens": "plus-haut"
+			"label": "Visions réalisées",
+			"value": "visions-nombre",
+			"direction": "highest"
 		},
 		{
-			"libelle": "En tête de l'ordre du tour",
-			"valeur": "premier",
-			"sens": "plus-haut"
+			"label": "En tête de l'ordre du tour",
+			"value": "premier",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Place dans l'ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Place dans l'ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste Ascension",
-			"aide": "Relevés après avoir récolté une dernière fois vos Cristaux violets. Ajoutez 100 si votre drapeau est retourné",
-			"type": "nombre",
+			"label": "Points sur la piste Ascension",
+			"help": "Relevés après avoir récolté une dernière fois vos Cristaux violets. Ajoutez 100 si votre drapeau est retourné",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "premier",
-			"libelle": "En tête de l'ordre du tour",
-			"aide": "3 points pour la première position sur la piste",
+			"label": "En tête de l'ordre du tour",
+			"help": "3 points pour la première position sur la piste",
 			"section": "Ascension",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 3,
 			"exclusive": true
 		},
 		{
 			"id": "bitokus",
-			"libelle": "Types de Bitoku différents",
-			"unite": "un type",
-			"aide": "1, 2, 4, 7, 11, 16 ou 22 points. Les doubles ne comptent pas",
+			"label": "Types de Bitoku différents",
+			"unit": "un type",
+			"help": "1, 2, 4, 7, 11, 16 ou 22 points. Les doubles ne comptent pas",
 			"section": "Ascension",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 7
 		},
 		{
 			"id": "lac",
-			"libelle": "Trésors du lac",
-			"aide": "Total des 5 pistes Kodama. Sur une même case, partagez les points des places disputées, arrondis vers le bas",
+			"label": "Trésors du lac",
+			"help": "Total des 5 pistes Kodama. Sur une même case, partagez les points des places disputées, arrondis vers le bas",
 			"section": "Ascension",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "iwakura",
-			"libelle": "Rochers d'Iwakura",
-			"aide": "Pour chaque Rocher : éléments correspondants multipliés par vos Pèlerins placés à côté",
+			"label": "Rochers d'Iwakura",
+			"help": "Pour chaque Rocher : éléments correspondants multipliés par vos Pèlerins placés à côté",
 			"section": "Ascension",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "des",
-			"libelle": "Somme de vos 3 dés",
-			"aide": "Valeur des dés en fin de partie",
+			"label": "Somme de vos 3 dés",
+			"help": "Valeur des dés en fin de partie",
 			"section": "Gardiens",
-			"type": "nombre",
+			"type": "number",
 			"min": 3,
 			"max": 18
 		},
 		{
 			"id": "ressources",
-			"libelle": "Ressources restantes",
-			"aide": "Dés et ressources réunis : 1 point pour 4",
+			"label": "Ressources restantes",
+			"help": "Dés et ressources réunis : 1 point pour 4",
 			"section": "Gardiens",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "visions",
-			"libelle": "Points des cartes Vision",
-			"aide": "Visions réalisées, moins 1 ou 2 points par Vision manquée. Peut être négatif",
+			"label": "Points des cartes Vision",
+			"help": "Visions réalisées, moins 1 ou 2 points par Vision manquée. Peut être négatif",
 			"section": "Visions et plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": -56,
 			"max": 150
 		},
 		{
 			"id": "destin",
-			"libelle": "Points de votre plateau",
-			"aide": "Points violets découverts dans les zones Bâtiment et Cristal",
+			"label": "Points de votre plateau",
+			"help": "Points violets découverts dans les zones Bâtiment et Cristal",
 			"section": "Visions et plateau",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "visions-nombre",
-			"libelle": "Visions réalisées",
-			"unite": "une Vision",
-			"aide": "Le plus grand nombre l'emporte",
+			"label": "Visions réalisées",
+			"unit": "une Vision",
+			"help": "Le plus grand nombre l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 28
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "Si l'égalité persiste, la meilleure place l'emporte. La première se coche plus haut",
+			"label": "Place dans l'ordre du tour",
+			"help": "Si l'égalité persiste, la meilleure place l'emporte. La première se coche plus haut",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-bitokus",
-			"libelle": "Points des Bitokus",
-			"valeur": {
+			"label": "Points des Bitokus",
+			"value": {
 				"table": {
-					"valeur": "bitokus",
+					"value": "bitokus",
 					"points": [
 						0,
 						1,
@@ -182,11 +182,11 @@
 		},
 		{
 			"id": "points-gardiens",
-			"libelle": "Points des gardiens",
-			"valeur": {
+			"label": "Points des gardiens",
+			"value": {
 				"quotient": [
 					{
-						"somme": [
+						"sum": [
 							"des",
 							"ressources"
 						]
@@ -197,7 +197,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"premier",
 			"points-bitokus",
@@ -209,12 +209,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Bitoku, IELLO et Devir, jeu de base",
+		"title": "Règle Bitoku, IELLO et Devir, jeu de base",
 		"url": "https://cdn.1j1ju.com/medias/b2/03/96-bitoku-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte pages 14 et 15, cartes Vision page 16. Le mode solo contre le Tengu et l'extension Resutoran ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte pages 14 et 15, cartes Vision page 16. Le mode solo contre le Tengu et l'extension Resutoran ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Chaque élément ne sert qu'à une seule carte Vision. S'il vous en manque, choisissez celles que vous réalisez.",
 		"Pour les Rochers d'Iwakura, chaque Yama Uba compte comme un Yōkai au choix et chaque Shinigami comme un Mitama au choix."
 	]

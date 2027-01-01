@@ -1,29 +1,29 @@
 {
-	"titre": "Qui les a tous attrapés ?",
-	"champs": {
+	"title": "Qui les a tous attrapés ?",
+	"fields": {
 		"derniere": {
-			"icone": "couronne",
-			"teinte": "jaune"
+			"icon": "crown",
+			"tint": "yellow"
 		},
 		"billets": {
-			"icone": "ticket",
-			"teinte": "vert"
+			"icon": "ticket",
+			"tint": "green"
 		},
 		"proprietes": {
-			"icone": "patte",
-			"teinte": "bleu"
+			"icon": "paw",
+			"tint": "blue"
 		},
 		"hypotheques": {
-			"icone": "parchemin",
-			"teinte": "gris"
+			"icon": "scroll",
+			"tint": "gray"
 		},
 		"maisons": {
-			"icone": "maison",
-			"teinte": "turquoise"
+			"icon": "house",
+			"tint": "turquoise"
 		},
 		"hotels": {
-			"icone": "immeuble",
-			"teinte": "rouge"
+			"icon": "building",
+			"tint": "red"
 		}
 	}
 }

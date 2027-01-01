@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret, page 20 : trois personnes à égalité en tête de la somme des dés, à quatre (dés inventés, le reste vide)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 20 : trois personnes à égalité en tête de la somme des dés, à quatre (dés inventés, le reste vide)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"des-couleur": 9,
@@ -28,22 +28,22 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 4,
 			"B": 4,
 			"C": 4,
 			"D": 0
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B",
 			"C"
 		]
 	},
 	{
-		"nom": "livret, page 20 : égalité de la somme des dés à deux (nombres de dés inventés, le reste laissé vide)",
-		"manches": 1,
-		"saisies": {
+		"name": "livret, page 20 : égalité de la somme des dés à deux (nombres de dés inventés, le reste laissé vide)",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"des-couleur": 9,
@@ -57,19 +57,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 1,
 			"B": 1
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : une partie complète à trois, avec un malus de dés blancs",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : une partie complète à trois, avec un malus de dés blancs",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"des-couleur": 9,
@@ -134,19 +134,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 46,
 			"B": 37,
 			"C": 40
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : quatre joueurs, égalité au milieu de la somme des dés",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : quatre joueurs, égalité au milieu de la somme des dés",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"des-couleur": 4,
@@ -172,20 +172,20 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 0,
 			"B": 3,
 			"C": 3,
 			"D": 6
 		},
-		"gagnants": [
+		"winners": [
 			"D"
 		]
 	},
 	{
-		"nom": "inventé : seuil des dés blancs, puis égalité départagée par les ouvriers",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : seuil des dés blancs, puis égalité départagée par les ouvriers",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"des-couleur": 6,
@@ -227,11 +227,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 6,
 			"B": 6
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	}

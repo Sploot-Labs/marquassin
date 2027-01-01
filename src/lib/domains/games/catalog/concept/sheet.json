@@ -1,50 +1,50 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "concept",
   "version": 1,
-  "nom": "Concept",
-  "symbole": "loupe",
-  "ambiance": "fete",
-  "motsCles": [
+  "name": "Concept",
+  "symbol": "magnifier",
+  "theme": "party",
+  "keywords": [
     "devinette",
     "icônes",
     "mots",
     "repos production",
     "équipe"
   ],
-  "joueurs": {
+  "players": {
     "min": 4,
     "max": 12
   },
-  "mode": "individuel",
-  "manches": 1,
-  "gagnant": "plus-haut",
-  "champs": [
+  "mode": "individual",
+  "rounds": 1,
+  "winner": "highest",
+  "fields": [
     {
       "id": "devines",
-      "type": "compteur",
-      "libelle": "Mots devinés",
-      "unite": "un mot deviné",
+      "type": "counter",
+      "label": "Mots devinés",
+      "unit": "un mot deviné",
       "min": 0,
       "max": 12,
-      "aide": "2 points par jeton Point Double"
+      "help": "2 points par jeton Point Double"
     },
     {
       "id": "transmis",
-      "type": "compteur",
-      "libelle": "Mots fait deviner",
-      "unite": "un mot fait deviner",
+      "type": "counter",
+      "label": "Mots fait deviner",
+      "unit": "un mot fait deviner",
       "min": 0,
       "max": 12,
-      "aide": "1 point par jeton Point Simple, pour chaque membre du duo"
+      "help": "1 point par jeton Point Simple, pour chaque membre du duo"
     }
   ],
-  "calculs": [
+  "computations": [
     {
       "id": "points-devines",
-      "libelle": "Points des mots devinés",
-      "valeur": {
-        "produit": [
+      "label": "Points des mots devinés",
+      "value": {
+        "product": [
           2,
           "devines"
         ]
@@ -52,18 +52,18 @@
     }
   ],
   "score": {
-    "somme": [
+    "sum": [
       "points-devines",
       "transmis"
     ]
   },
   "source": {
-    "titre": "Livret de règles Concept, Repos Production",
+    "title": "Livret de règles Concept, Repos Production",
     "url": "https://cdn.1j1ju.com/medias/5b/b7/3f-concept-regle.pdf",
-    "consulteLe": "2026-12-25",
-    "remarque": "Copie du livret français hébergée par 1jour-1jeu. Le nombre de joueurs vient d'un article de L'Avenir, le livret ne l'indique pas."
+    "checkedOn": "2026-12-25",
+    "note": "Copie du livret français hébergée par 1jour-1jeu. Le nombre de joueurs vient d'un article de L'Avenir, le livret ne l'indique pas."
   },
-  "remarques": [
+  "notes": [
     "La partie s'arrête quand 12 mots ont été devinés.",
     "Un mot abandonné ne rapporte rien.",
     "En cas d'égalité, la victoire est partagée.",

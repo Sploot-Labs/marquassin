@@ -13,17 +13,17 @@
 		onChoose: (participant: string) => void;
 	} = $props();
 
-	const players = $derived(results.participants.filter((x) => !x.participant.retire));
+	const players = $derived(results.participants.filter((x) => !x.participant.removed));
 </script>
 
 <ul class="rack" aria-label="Choisir un joueur">
 	{#each players as x (x.participant.id)}
 		{const here = $derived(x.participant.id === activeId)}
 		<li>
-			<button type="button" data-color={x.participant.couleur} aria-current={here ? 'true' : undefined} onclick={() => onChoose(x.participant.id)}>
+			<button type="button" data-color={x.participant.color} aria-current={here ? 'true' : undefined} onclick={() => onChoose(x.participant.id)}>
 				<Token {...x.participant} />
 				<span class="digits">{#if x.total === null}<span class="sr">vide</span>{:else}{formatNumber(x.total)}{/if}</span>
-				<span class="small-name">{x.participant.nom}</span>
+				<span class="small-name">{x.participant.name}</span>
 			</button>
 		</li>
 	{/each}

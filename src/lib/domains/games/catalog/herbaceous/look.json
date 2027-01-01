@@ -1,33 +1,33 @@
 {
-	"titre": "Qui a la main la plus verte ?",
-	"champs": {
+	"title": "Qui a la main la plus verte ?",
+	"fields": {
 		"grand-pot": {
-			"icone": "pot",
-			"teinte": "bleu"
+			"icon": "pot",
+			"tint": "blue"
 		},
 		"jardiniere": {
-			"icone": "feuille",
-			"teinte": "violet"
+			"icon": "leaf",
+			"tint": "purple"
 		},
 		"petits-pots": {
-			"icone": "plante",
-			"teinte": "brun"
+			"icon": "plant",
+			"tint": "brown"
 		},
 		"bocal": {
-			"icone": "vase",
-			"teinte": "vert"
+			"icon": "vase",
+			"tint": "green"
 		},
 		"speciales": {
-			"icone": "etoile",
-			"teinte": "turquoise"
+			"icon": "star",
+			"tint": "turquoise"
 		},
 		"biscuit": {
-			"icone": "rond",
-			"teinte": "orange"
+			"icon": "circle",
+			"tint": "orange"
 		},
 		"jardin": {
-			"icone": "main",
-			"teinte": "jaune"
+			"icon": "hand",
+			"tint": "yellow"
 		}
 	}
 }

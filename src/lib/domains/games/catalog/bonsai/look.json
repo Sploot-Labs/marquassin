@@ -1,29 +1,29 @@
 {
-	"titre": "Qui fait pousser le plus beau bonsaï ?",
-	"champs": {
+	"title": "Qui fait pousser le plus beau bonsaï ?",
+	"fields": {
 		"feuilles": {
-			"icone": "feuille",
-			"teinte": "vert"
+			"icon": "leaf",
+			"tint": "green"
 		},
 		"fleurs": {
-			"icone": "plante",
-			"teinte": "rose"
+			"icon": "plant",
+			"tint": "pink"
 		},
 		"fruits": {
-			"icone": "rond",
-			"teinte": "orange"
+			"icon": "circle",
+			"tint": "orange"
 		},
 		"parchemins": {
-			"icone": "parchemin",
-			"teinte": "rouge"
+			"icon": "scroll",
+			"tint": "red"
 		},
 		"objectifs": {
-			"icone": "medaille",
-			"teinte": "brun"
+			"icon": "medal",
+			"tint": "brown"
 		},
 		"position": {
-			"icone": "pion",
-			"teinte": "bleu"
+			"icon": "pawn",
+			"tint": "blue"
 		}
 	}
 }

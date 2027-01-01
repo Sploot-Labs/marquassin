@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "Blanc : les six exemples de décompte du livret, pages 17 à 19, réunis en une seule ère. Total et adversaire B inventés",
-		"manches": 1,
-		"saisies": {
+		"name": "Blanc : les six exemples de décompte du livret, pages 17 à 19, réunis en une seule ère. Total et adversaire B inventés",
+		"rounds": 1,
+		"entries": {
 			"Blanc": {
 				"0": {
 					"immediats": 0,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"Blanc": 52,
 			"B": 42
 		},
-		"gagnants": [
+		"winners": [
 			"Blanc"
 		]
 	},
 	{
-		"nom": "inventé : trois ères, égalité départagée à la pureté du cœur",
-		"manches": 3,
-		"saisies": {
+		"name": "inventé : trois ères, égalité départagée à la pureté du cœur",
+		"rounds": 3,
+		"entries": {
 			"A": {
 				"0": {
 					"immediats": 2,
@@ -103,11 +103,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 108,
 			"B": 108
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

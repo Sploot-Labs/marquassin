@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : trois personnes, Coffre rempli à 4, 5 et 7 Formules",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : trois personnes, Coffre rempli à 4, 5 et 7 Formules",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 14,
@@ -46,19 +46,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 99,
 			"B": 80,
 			"C": 96
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité avec un Accomplissement, le nombre d'Expériences tranche",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité avec un Accomplissement, le nombre d'Expériences tranche",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 10,
@@ -91,18 +91,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 62
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : aucune ou une seule Formule ne rapporte rien, victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : aucune ou une seule Formule ne rapporte rien, victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 5,
@@ -134,11 +134,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 11,
 			"B": 11
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

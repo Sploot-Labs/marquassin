@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "livret page 20, A est Bleu : 405 $. B est un adversaire inventé",
-		"manches": 1,
-		"saisies": {
+		"name": "livret page 20, A est Bleu : 405 $. B est un adversaire inventé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"liquide": 50,
@@ -26,18 +26,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 405,
 			"B": 320
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité à 210 $ et en bâtiments protégés, le nombre de bâtiments départage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité à 210 $ et en bâtiments protégés, le nombre de bâtiments départage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"liquide": 30,
@@ -84,19 +84,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 210,
 			"B": 210,
 			"C": 60
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : solo, B est Jo, avec 80 $ en liquide et 4 tuiles Ville",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : solo, B est Jo, avec 80 $ en liquide et 4 tuiles Ville",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"liquide": 20,
@@ -120,11 +120,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 290,
 			"B": 254
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	}

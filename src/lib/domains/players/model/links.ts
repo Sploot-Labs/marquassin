@@ -1,13 +1,13 @@
 /** What the server says about linked players, at each synchronisation. */
 export interface Links {
 	/** To dictate to a friend, for example Léa#2075. */
-	identifiant: string;
+	identifier: string;
 	/** My player in my own list. */
-	moi: string | null;
-	proches: { id: string; nom: string }[];
+	me: string | null;
+	relatives: { id: string; name: string }[];
 	/** My players linked to an account, or shared with others. */
-	fiches: Record<string, { compte: string | null; avec: string[] }>;
+	cards: Record<string, { account: string | null; with: string[] }>;
 	/** From players of other lists to mine. */
 	alias: Record<string, string>;
-	demandes: { id: string; de: string; relier: boolean }[];
+	requests: { id: string; from: string; link: boolean }[];
 }

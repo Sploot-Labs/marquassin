@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "hansa-teutonica",
 	"version": 1,
-	"nom": "Hansa Teutonica",
-	"motsCles": [
+	"name": "Hansa Teutonica",
+	"keywords": [
 		"hansa teutonica big box",
 		"big box",
 		"matagot",
@@ -16,61 +16,61 @@
 		"marchands",
 		"prestige"
 	],
-	"symbole": "ancre",
-	"ambiance": "haute-mer",
-	"joueurs": {
+	"symbol": "anchor",
+	"theme": "high-seas",
+	"players": {
 		"min": 2,
 		"max": 5
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Capacité Actions la moins développée",
-			"valeur": "actions",
-			"sens": "plus-bas"
+			"label": "Capacité Actions la moins développée",
+			"value": "actions",
+			"direction": "lowest"
 		},
 		{
-			"libelle": "Points du réseau",
-			"valeur": "points-reseau",
-			"sens": "plus-haut"
+			"label": "Points du réseau",
+			"value": "points-reseau",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de prestige",
-			"aide": "Gagnés en cours de partie, relevés avant le décompte final",
-			"type": "nombre",
+			"label": "Points sur la piste de prestige",
+			"help": "Gagnés en cours de partie, relevés avant le décompte final",
+			"type": "number",
 			"min": 0,
 			"max": 100
 		},
 		{
 			"id": "capacites",
-			"libelle": "Capacités développées au maximum",
-			"unite": "une capacité",
-			"aide": "4 points chacune, pistes entièrement vidées. Les Clés de la ville ne comptent pas",
-			"type": "compteur",
+			"label": "Capacités développées au maximum",
+			"unit": "une capacité",
+			"help": "4 points chacune, pistes entièrement vidées. Les Clés de la ville ne comptent pas",
+			"type": "counter",
 			"min": 0,
 			"max": 4
 		},
 		{
 			"id": "jetons",
-			"libelle": "Jetons bonus",
-			"unite": "un jeton",
-			"aide": "Utilisés ou non. 1, 3, 6, 10, 15 ou 21 points pour 1, 2, 4, 6, 8 ou 10 jetons",
-			"type": "compteur",
+			"label": "Jetons bonus",
+			"unit": "un jeton",
+			"help": "Utilisés ou non. 1, 3, 6, 10, 15 ou 21 points pour 1, 2, 4, 6, 8 ou 10 jetons",
+			"type": "counter",
 			"min": 0,
 			"max": 30
 		},
 		{
 			"id": "coellen",
-			"libelle": "Points spéciaux de Coellen",
-			"aide": "Les cases occupées par vos marchands. Chaque case n'a qu'un seul occupant",
-			"facultatif": true,
-			"type": "cases",
-			"valeurs": [
+			"label": "Points spéciaux de Coellen",
+			"help": "Les cases occupées par vos marchands. Chaque case n'a qu'un seul occupant",
+			"optional": true,
+			"type": "cells",
+			"values": [
 				7,
 				8,
 				9,
@@ -79,66 +79,66 @@
 		},
 		{
 			"id": "villes",
-			"libelle": "Villes contrôlées",
-			"unite": "une ville",
-			"aide": "2 points chacune. À égalité de comptoirs, celui placé le plus à droite l'emporte",
-			"type": "compteur",
+			"label": "Villes contrôlées",
+			"unit": "une ville",
+			"help": "2 points chacune. À égalité de comptoirs, celui placé le plus à droite l'emporte",
+			"type": "counter",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "comptoirs",
-			"libelle": "Comptoirs du plus grand réseau",
-			"unite": "un comptoir",
-			"aide": "Tous vos comptoirs dans des villes reliées entre elles",
+			"label": "Comptoirs du plus grand réseau",
+			"unit": "un comptoir",
+			"help": "Tous vos comptoirs dans des villes reliées entre elles",
 			"section": "Réseau",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "cles",
-			"libelle": "Clés de la ville",
-			"aide": "Plus haute valeur dévoilée sur votre écritoire, 1 au départ",
+			"label": "Clés de la ville",
+			"help": "Plus haute valeur dévoilée sur votre écritoire, 1 au départ",
 			"section": "Réseau",
-			"type": "choix",
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1"
+					"value": 1,
+					"label": "1"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2"
+					"value": 2,
+					"label": "2"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3"
+					"value": 3,
+					"label": "3"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4"
+					"value": 4,
+					"label": "4"
 				}
 			]
 		},
 		{
 			"id": "actions",
-			"libelle": "Cases vidées sur la piste Actions",
-			"unite": "une case",
-			"aide": "Le plus petit nombre l'emporte. À remplir par les ex æquo seulement",
+			"label": "Cases vidées sur la piste Actions",
+			"unit": "une case",
+			"help": "Le plus petit nombre l'emporte. À remplir par les ex æquo seulement",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-capacites",
-			"libelle": "Points des capacités",
-			"valeur": {
-				"produit": [
+			"label": "Points des capacités",
+			"value": {
+				"product": [
 					4,
 					"capacites"
 				]
@@ -146,11 +146,11 @@
 		},
 		{
 			"id": "points-jetons",
-			"libelle": "Points des jetons bonus",
-			"valeur": {
-				"paliers": {
-					"valeur": "jetons",
-					"seuils": [
+			"label": "Points des jetons bonus",
+			"value": {
+				"tiers": {
+					"value": "jetons",
+					"thresholds": [
 						[
 							0,
 							0
@@ -185,9 +185,9 @@
 		},
 		{
 			"id": "points-villes",
-			"libelle": "Points des villes",
-			"valeur": {
-				"produit": [
+			"label": "Points des villes",
+			"value": {
+				"product": [
 					2,
 					"villes"
 				]
@@ -195,9 +195,9 @@
 		},
 		{
 			"id": "points-reseau",
-			"libelle": "Points du réseau",
-			"valeur": {
-				"produit": [
+			"label": "Points du réseau",
+			"value": {
+				"product": [
 					"comptoirs",
 					"cles"
 				]
@@ -205,7 +205,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"points-capacites",
 			"points-jetons",
@@ -215,12 +215,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Hansa Teutonica Big Box, Pegasus Spiele, version française distribuée par Matagot",
+		"title": "Règle Hansa Teutonica Big Box, Pegasus Spiele, version française distribuée par Matagot",
 		"url": "https://cdn.1j1ju.com/medias/c5/b8/9d-hansa-teutonica-big-box-regle.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par 1jour-1jeu, décompte page 8. Le barème est le même dans la règle française de la première édition (Argentum Verlag). Le livret ne chiffre que les points d'un réseau, pas un score complet. Premier départage : le livret français parle des capacités, le livret anglais de la seule capacité Actions, retenue ici. Les plateaux Est et Britannia, les cartes Mission et les Faveurs impériales ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par 1jour-1jeu, décompte page 8. Le barème est le même dans la règle française de la première édition (Argentum Verlag). Le livret ne chiffre que les points d'un réseau, pas un score complet. Premier départage : le livret français parle des capacités, le livret anglais de la seule capacité Actions, retenue ici. Les plateaux Est et Britannia, les cartes Mission et les Faveurs impériales ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Les points de Coellen, des villes et du réseau ne s'ajoutent qu'à la fin : ne les avancez pas sur la piste avant de la relever.",
 		"Dans la première édition, une égalité au total donne une victoire partagée, sans départage.",
 		"La Big Box se joue de 3 à 5. La partie à deux vient de la première édition."

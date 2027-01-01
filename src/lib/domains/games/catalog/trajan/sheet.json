@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "trajan",
 	"version": 1,
-	"nom": "Trajan",
-	"motsCles": [
+	"name": "Trajan",
+	"keywords": [
 		"feld",
 		"stefan feld",
 		"ammonit",
@@ -17,131 +17,131 @@
 		"mancala",
 		"empereur"
 	],
-	"symbole": "colonne",
-	"ambiance": "antiquite",
-	"joueurs": {
+	"symbol": "column",
+	"theme": "antiquity",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Place au sénat",
-			"valeur": "senat",
-			"sens": "plus-bas"
+			"label": "Place au sénat",
+			"value": "senat",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés après le dernier trimestre, avant le décompte final. Négatifs si votre marqueur est derrière la case départ",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés après le dernier trimestre, avant le décompte final. Négatifs si votre marqueur est derrière la case départ",
+			"type": "number",
 			"min": -100,
 			"max": 500
 		},
 		{
 			"id": "cartes",
-			"libelle": "Cartes marchandise en main",
-			"unite": "une carte",
-			"aide": "1 point par carte. Pas celles posées devant vous",
+			"label": "Cartes marchandise en main",
+			"unit": "une carte",
+			"help": "1 point par carte. Pas celles posées devant vous",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "ouvriers",
-			"libelle": "Ouvriers dans le camp d'ouvriers",
-			"unite": "un ouvrier",
-			"aide": "1 point chacun. Pas ceux des sites de construction",
+			"label": "Ouvriers dans le camp d'ouvriers",
+			"unit": "un ouvrier",
+			"help": "1 point chacun. Pas ceux des sites de construction",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "legionnaires",
-			"libelle": "Légionnaires dans le camp militaire",
-			"unite": "un légionnaire",
-			"aide": "1 point chacun. Pas ceux des provinces",
+			"label": "Légionnaires dans le camp militaire",
+			"unit": "un légionnaire",
+			"help": "1 point chacun. Pas ceux des provinces",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 15
 		},
 		{
 			"id": "sets-3",
-			"libelle": "Séries de 3 constructions",
-			"unite": "une série de 3",
-			"aide": "3 tuiles de même icône, joker compris : 10 points",
+			"label": "Séries de 3 constructions",
+			"unit": "une série de 3",
+			"help": "3 tuiles de même icône, joker compris : 10 points",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "sets-4",
-			"libelle": "Séries de 4 constructions",
-			"unite": "une série de 4",
-			"aide": "4 tuiles de même icône, joker compris : 20 points. Ne la comptez pas aussi en série de 3",
+			"label": "Séries de 4 constructions",
+			"unit": "une série de 4",
+			"help": "4 tuiles de même icône, joker compris : 20 points. Ne la comptez pas aussi en série de 3",
 			"section": "Décompte final",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 5
 		},
 		{
 			"id": "bonus",
-			"libelle": "Tuiles bonus",
-			"aide": "Total de vos tuiles bonus, 0 sinon. Le détail est dans les remarques",
+			"label": "Tuiles bonus",
+			"help": "Total de vos tuiles bonus, 0 sinon. Le détail est dans les remarques",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 300
 		},
 		{
 			"id": "senat",
-			"libelle": "Place au sénat",
-			"aide": "La meilleure place l'emporte. 1re : le disque du dessus de la pile, celui du dernier consul",
+			"label": "Place au sénat",
+			"help": "La meilleure place l'emporte. 1re : le disque du dessus de la pile, celui du dernier consul",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "choix",
+			"optional": true,
+			"type": "choice",
 			"options": [
 				{
-					"valeur": 1,
-					"libelle": "1re"
+					"value": 1,
+					"label": "1re"
 				},
 				{
-					"valeur": 2,
-					"libelle": "2e"
+					"value": 2,
+					"label": "2e"
 				},
 				{
-					"valeur": 3,
-					"libelle": "3e"
+					"value": 3,
+					"label": "3e"
 				},
 				{
-					"valeur": 4,
-					"libelle": "4e"
+					"value": 4,
+					"label": "4e"
 				}
 			]
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-constructions",
-			"libelle": "Points des constructions",
-			"valeur": {
-				"somme": [
+			"label": "Points des constructions",
+			"value": {
+				"sum": [
 					{
-						"produit": [
+						"product": [
 							10,
 							"sets-3"
 						]
 					},
 					{
-						"produit": [
+						"product": [
 							20,
 							"sets-4"
 						]
@@ -151,7 +151,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"cartes",
 			"ouvriers",
@@ -161,12 +161,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Trajan, Ammonit, 2011, traduction française de Christophe Muller",
+		"title": "Règle Trajan, Ammonit, 2011, traduction française de Christophe Muller",
 		"url": "https://www.letempledujeu.fr/IMG/pdf/trajan.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Copie hébergée par Le Temple du Jeu, décompte page 10. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les éditions suivantes n'ont pas été comparées."
+		"checkedOn": "2026-12-27",
+		"note": "Copie hébergée par Le Temple du Jeu, décompte page 10. Le livret ne chiffre aucun décompte complet : les exemples sont inventés. Les éditions suivantes n'ont pas été comparées."
 	},
-	"remarques": [
+	"notes": [
 		"Tuile bonus à icône pain, casque ou flamme : 9 points côté jaune, 6 côté gris, si vous avez encore au moins une tuile forum de cette icône. Les tuiles Trajan ne comptent pas.",
 		"Tuile bonus à deux marchandises : 3 points côté jaune, 2 côté gris, par carte de ces deux sortes posée devant vous. Une tuile forum joker marchandise non utilisée peut servir ici.",
 		"Tuile bonus des ouvriers : 1 point côté jaune, un demi-point côté gris (total arrondi vers le bas), par ouvrier sur un site de construction.",

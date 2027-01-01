@@ -1,8 +1,8 @@
 [
 	{
-		"nom": "inventé : partie complète, sans les cases de départage",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : partie complète, sans les cases de départage",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 58,
@@ -29,18 +29,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 176,
 			"B": 144
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux feuilles de thé",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux feuilles de thé",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -84,19 +84,19 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 115,
 			"B": 115,
 			"C": 64
 		},
-		"gagnants": [
+		"winners": [
 			"A"
 		]
 	},
 	{
-		"nom": "inventé : égalité départagée aux feuilles fermentées",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : égalité départagée aux feuilles fermentées",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 60,
@@ -126,18 +126,18 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 115,
 			"B": 115
 		},
-		"gagnants": [
+		"winners": [
 			"B"
 		]
 	},
 	{
-		"nom": "inventé : plus de 7 raccords, égalité complète et victoire partagée",
-		"manches": 1,
-		"saisies": {
+		"name": "inventé : plus de 7 raccords, égalité complète et victoire partagée",
+		"rounds": 1,
+		"entries": {
 			"A": {
 				"0": {
 					"piste": 40,
@@ -167,11 +167,11 @@
 				}
 			}
 		},
-		"totaux": {
+		"totals": {
 			"A": 62,
 			"B": 62
 		},
-		"gagnants": [
+		"winners": [
 			"A",
 			"B"
 		]

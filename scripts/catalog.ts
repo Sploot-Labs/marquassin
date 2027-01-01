@@ -7,7 +7,7 @@ import { GENERATED, readGames, writeIfChanged } from './games.ts';
 const HEADER = '// Written by « npm run games ». Do not edit.\n';
 const games = readGames();
 
-const index = games.map(({ sheet }) => catalogEntry(sheet)).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+const index = games.map(({ sheet }) => catalogEntry(sheet)).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
 writeIfChanged(
 	join(GENERATED, 'catalogue.ts'),
 	`${HEADER}import type { CatalogEntry } from '../domains/games/model/catalog-entry.ts';\n\n` +
@@ -24,7 +24,7 @@ for (const { id, look, box } of games) {
 		HEADER +
 			`export { default as sheet } from ${from}sheet${json}` +
 			(look ? `export { default as look } from ${from}look${json}` : '') +
-			(box ? `import { mm, sur } from ${from}box${json}export const box = { mm, sur };\n` : '')
+			(box ? `import { mm, certain } from ${from}box${json}export const box = { mm, certain };\n` : '')
 	);
 }
 /* A game that was removed or renamed. */

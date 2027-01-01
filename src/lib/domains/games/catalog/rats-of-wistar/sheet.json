@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "rats-of-wistar",
 	"version": 1,
-	"nom": "Les Rats de Wistar",
-	"motsCles": [
+	"name": "Les Rats de Wistar",
+	"keywords": [
 		"rats of wistar",
 		"cranio creations",
 		"intrafin games",
@@ -15,128 +15,128 @@
 		"ferme",
 		"inventions"
 	],
-	"symbole": "patte",
-	"ambiance": "sous-bois",
-	"joueurs": {
+	"symbol": "paw",
+	"theme": "undergrowth",
+	"players": {
 		"min": 2,
 		"max": 4
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Ordre du tour",
-			"valeur": "ordre",
-			"sens": "plus-bas"
+			"label": "Ordre du tour",
+			"value": "ordre",
+			"direction": "lowest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Points sur la piste de score",
-			"aide": "Relevés à la fin de la cinquième manche. La piste commence à 10",
-			"type": "nombre",
+			"label": "Points sur la piste de score",
+			"help": "Relevés à la fin de la cinquième manche. La piste commence à 10",
+			"type": "number",
 			"min": 0,
 			"max": 400
 		},
 		{
 			"id": "capacites",
-			"libelle": "Capacités débloquées",
-			"aide": "Points visibles là où vous avez retiré un cube. Ajoutez 2 si les cases 3 et 6 sont toutes deux libérées",
+			"label": "Capacités débloquées",
+			"help": "Points visibles là où vous avez retiré un cube. Ajoutez 2 si les cases 3 et 6 sont toutes deux libérées",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 19
 		},
 		{
 			"id": "lits",
-			"libelle": "Lits construits",
-			"aide": "Seulement la plus haute valeur découverte en retirant une tuile lit",
+			"label": "Lits construits",
+			"help": "Seulement la plus haute valeur découverte en retirant une tuile lit",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "pieces",
-			"libelle": "Pièces creusées",
-			"aide": "Seulement la plus haute valeur découverte, que les pièces soient occupées ou non",
+			"label": "Pièces creusées",
+			"help": "Seulement la plus haute valeur découverte, que les pièces soient occupées ou non",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "souris",
-			"libelle": "Souris invitées et fromage",
-			"aide": "Points inscrits sur les tuiles de votre plateau. Le fromage vaut 6",
+			"label": "Souris invitées et fromage",
+			"help": "Points inscrits sur les tuiles de votre plateau. Le fromage vaut 6",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "inventions",
-			"libelle": "Cartes invention jouées",
-			"aide": "Points inscrits sur les cartes, parfois négatifs",
+			"label": "Cartes invention jouées",
+			"help": "Points inscrits sur les cartes, parfois négatifs",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": -50,
 			"max": 200
 		},
 		{
 			"id": "effets",
-			"libelle": "Effets de fin de partie",
-			"aide": "Points donnés par les cartes invention dont l'effet s'applique à la fin",
+			"label": "Effets de fin de partie",
+			"help": "Points donnés par les cartes invention dont l'effet s'applique à la fin",
 			"section": "Décompte final",
-			"type": "nombre",
+			"type": "number",
 			"min": -50,
 			"max": 200
 		},
 		{
 			"id": "electricite",
-			"libelle": "Électricité avancée",
-			"aide": "2 points si vous avez ce jeton",
+			"label": "Électricité avancée",
+			"help": "2 points si vous avez ce jeton",
 			"section": "Décompte final",
-			"facultatif": true,
-			"type": "case",
+			"optional": true,
+			"type": "check",
 			"points": 2
 		},
 		{
 			"id": "restes",
-			"libelle": "Jetons et cartes en main",
-			"aide": "Bois, métal, jetons de mouvement et cartes invention en main, additionnés : 1 point par lot de 5",
+			"label": "Jetons et cartes en main",
+			"help": "Bois, métal, jetons de mouvement et cartes invention en main, additionnés : 1 point par lot de 5",
 			"section": "Restes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "jokers",
-			"libelle": "Jetons joker",
-			"aide": "1 point pour 2 jetons",
+			"label": "Jetons joker",
+			"help": "1 point pour 2 jetons",
 			"section": "Restes",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "ordre",
-			"libelle": "Place dans l'ordre du tour",
-			"aide": "1 pour la première place, après la dernière mise à jour. À points égaux, la première place l'emporte",
+			"label": "Place dans l'ordre du tour",
+			"help": "1 pour la première place, après la dernière mise à jour. À points égaux, la première place l'emporte",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 1,
 			"max": 4
 		}
 	],
-	"calculs": [
+	"computations": [
 		{
 			"id": "points-restes",
-			"libelle": "Points des jetons et cartes",
-			"valeur": {
+			"label": "Points des jetons et cartes",
+			"value": {
 				"quotient": [
 					"restes",
 					5
@@ -145,8 +145,8 @@
 		},
 		{
 			"id": "points-jokers",
-			"libelle": "Points des jokers",
-			"valeur": {
+			"label": "Points des jokers",
+			"value": {
 				"quotient": [
 					"jokers",
 					2
@@ -155,7 +155,7 @@
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			"capacites",
 			"lits",
@@ -169,12 +169,12 @@
 		]
 	},
 	"source": {
-		"titre": "Rats of Wistar Rulebook, Cranio Creations et Capstone Games, 2023, jeu de base (en anglais)",
+		"title": "Rats of Wistar Rulebook, Cranio Creations et Capstone Games, 2023, jeu de base (en anglais)",
 		"url": "https://www.rulespal.com/rulebooks/rats-of-wistar.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Décompte pages 16 et 17, capacités page 14. Copie du livret hébergée par un site tiers. Livret français d'Intrafin Games introuvable : les termes français sont traduits. Le mode solo et l'extension ne sont pas couverts."
+		"checkedOn": "2026-12-27",
+		"note": "Décompte pages 16 et 17, capacités page 14. Copie du livret hébergée par un site tiers. Livret français d'Intrafin Games introuvable : les termes français sont traduits. Le mode solo et l'extension ne sont pas couverts."
 	},
-	"remarques": [
+	"notes": [
 		"Les objectifs, les cartes héros et les récompenses immédiates se marquent en cours de partie : leurs points sont déjà sur la piste de score.",
 		"Pour les lits et pour les pièces, une seule valeur compte : la plus haute découverte.",
 		"Mettez l'ordre du tour à jour selon la place des chefs à la cabane de l'alchimiste avant de compter."

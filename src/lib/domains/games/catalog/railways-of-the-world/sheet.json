@@ -1,9 +1,9 @@
 {
-	"format": 1,
+	"format": 2,
 	"id": "railways-of-the-world",
 	"version": 1,
-	"nom": "Railways of the World",
-	"motsCles": [
+	"name": "Railways of the World",
+	"keywords": [
 		"railroad tycoon",
 		"chemin de fer",
 		"trains",
@@ -17,87 +17,87 @@
 		"obligations",
 		"locomotive"
 	],
-	"symbole": "rails",
-	"ambiance": "rails",
-	"joueurs": {
+	"symbol": "rails",
+	"theme": "rails",
+	"players": {
 		"min": 2,
 		"max": 6
 	},
-	"mode": "individuel",
-	"manches": 1,
-	"gagnant": "plus-haut",
-	"departage": [
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
 		{
-			"libelle": "Liaisons terminées",
-			"valeur": "liaisons",
-			"sens": "plus-haut"
+			"label": "Liaisons terminées",
+			"value": "liaisons",
+			"direction": "highest"
 		},
 		{
-			"libelle": "Argent restant",
-			"valeur": "argent",
-			"sens": "plus-haut"
+			"label": "Argent restant",
+			"value": "argent",
+			"direction": "highest"
 		}
 	],
-	"champs": [
+	"fields": [
 		{
 			"id": "piste",
-			"libelle": "Piste des revenus",
-			"aide": "Case de votre locomotive sur la piste à la fin de la partie, avant de reculer pour les obligations. Ajoutez les tours complets de piste",
+			"label": "Piste des revenus",
+			"help": "Case de votre locomotive sur la piste à la fin de la partie, avant de reculer pour les obligations. Ajoutez les tours complets de piste",
 			"section": "Décompte",
-			"type": "nombre",
+			"type": "number",
 			"min": 0,
 			"max": 200
 		},
 		{
 			"id": "obligations",
-			"libelle": "Obligations émises",
-			"unite": "une obligation",
-			"aide": "Chacune retire 1 point. Certains certificats en valent plusieurs : comptez leur valeur",
+			"label": "Obligations émises",
+			"unit": "une obligation",
+			"help": "Chacune retire 1 point. Certains certificats en valent plusieurs : comptez leur valeur",
 			"section": "Décompte",
-			"type": "compteur",
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "baron",
-			"libelle": "Carte Baron du rail",
-			"aide": "Points de votre carte si l'objectif est atteint, sinon 0. Pour un objectif du type « le plus » ou « le moins », une égalité ne rapporte rien. N'ajoutez pas des points déjà avancés sur la piste",
+			"label": "Carte Baron du rail",
+			"help": "Points de votre carte si l'objectif est atteint, sinon 0. Pour un objectif du type « le plus » ou « le moins », une égalité ne rapporte rien. N'ajoutez pas des points déjà avancés sur la piste",
 			"section": "Décompte",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 40
 		},
 		{
 			"id": "liaisons",
-			"libelle": "Liaisons terminées",
-			"unite": "une liaison",
-			"aide": "Seulement en cas d'égalité : vos liaisons complètes entre deux villes. Aucun point",
+			"label": "Liaisons terminées",
+			"unit": "une liaison",
+			"help": "Seulement en cas d'égalité : vos liaisons complètes entre deux villes. Aucun point",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "compteur",
+			"optional": true,
+			"type": "counter",
 			"min": 0,
 			"max": 60
 		},
 		{
 			"id": "argent",
-			"libelle": "Argent restant",
-			"aide": "Seulement si l'égalité persiste : en milliers de dollars, 12 pour 12 000 $. Aucun point",
+			"label": "Argent restant",
+			"help": "Seulement si l'égalité persiste : en milliers de dollars, 12 pour 12 000 $. Aucun point",
 			"section": "En cas d'égalité",
-			"facultatif": true,
-			"type": "nombre",
+			"optional": true,
+			"type": "number",
 			"min": 0,
 			"max": 500
 		}
 	],
 	"score": {
-		"somme": [
+		"sum": [
 			"piste",
 			{
-				"oppose": "obligations"
+				"negate": "obligations"
 			},
 			{
-				"siVide": [
+				"ifEmpty": [
 					"baron",
 					0
 				]
@@ -105,12 +105,12 @@
 		]
 	},
 	"source": {
-		"titre": "Règle Railways of the World, 2008, livret anglais",
+		"title": "Règle Railways of the World, 2008, livret anglais",
 		"url": "https://www.rulespal.com/rulebooks/railways-of-the-world.pdf",
-		"consulteLe": "2026-12-27",
-		"remarque": "Fin de partie page 6, lue sur l'image de la page. Ce livret ne parle pas des cartes Baron : leur décompte vient de la règle française de Railroad Tycoon (2005), pages 5 et 6, et d'une règle italienne de l'édition du 10e anniversaire, page 10. Les plafonds de saisie sont les nôtres."
+		"checkedOn": "2026-12-27",
+		"note": "Fin de partie page 6, lue sur l'image de la page. Ce livret ne parle pas des cartes Baron : leur décompte vient de la règle française de Railroad Tycoon (2005), pages 5 et 6, et d'une règle italienne de l'édition du 10e anniversaire, page 10. Les plafonds de saisie sont les nôtres."
 	},
-	"remarques": [
+	"notes": [
 		"Égalité : le plus de liaisons terminées, puis le plus d'argent. Le livret ne prévoit rien au-delà.",
 		"Railroad Tycoon, premier nom du jeu, se compte de la même façon : les obligations y sont appelées parts et les barons, nababs.",
 		"Les revenus et les dividendes du dernier tour se règlent avant le décompte."

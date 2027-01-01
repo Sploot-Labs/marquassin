@@ -12,15 +12,15 @@ export const jeu = (id: string): Sheet =>
 export const participants = (...noms: string[]): Participant[] =>
 	noms.map((nom) => ({
 		id: nom,
-		nom,
-		couleur: 'rouge',
-		symbole: 'etoile',
-		joueurs: [{ id: `j-${nom}`, nom }]
+		name: nom,
+		color: 'red',
+		symbol: 'star',
+		players: [{ id: `j-${nom}`, name: nom }]
 	}));
 
 /** `quoi` : un jeu fourni, ou une feuille qui n'est pas encore rangée. */
 export function partie(quoi: string | Sheet, ...noms: string[]): Match {
-	return createMatch(typeof quoi === 'string' ? jeu(quoi) : quoi, participants(...noms), { type: 'appareil' }, 1000);
+	return createMatch(typeof quoi === 'string' ? jeu(quoi) : quoi, participants(...noms), { type: 'device' }, 1000);
 }
 
 export function avec(p: Match, ...s: [Round, string, string, number | number[] | boolean | null][]) {
@@ -29,11 +29,11 @@ export function avec(p: Match, ...s: [Round, string, string, number | number[] |
 
 /** Partie au résultat connu. Les manches se comptent depuis 0, « F » est la fin de partie. */
 export interface Exemple {
-	nom: string;
-	manches: number;
-	saisies: Record<string, Record<string, Record<string, Value>>>;
-	totaux: Record<string, number | null>;
-	gagnants?: string[];
+	name: string;
+	rounds: number;
+	entries: Record<string, Record<string, Record<string, Value>>>;
+	totals: Record<string, number | null>;
+	winners?: string[];
 }
 const dossier = join(import.meta.dirname, '../../src/lib/domains/games/catalog');
 export const exemples = (): Record<string, Exemple[]> =>
@@ -41,11 +41,11 @@ export const exemples = (): Record<string, Exemple[]> =>
 		readdirSync(dossier).map((f) => [f, JSON.parse(readFileSync(join(dossier, f, 'examples.json'), 'utf8'))])
 	);
 export function partieExemple(quoi: string | Sheet, ex: Exemple): Match {
-	let p = { ...partie(quoi, ...Object.keys(ex.saisies)), manches: ex.manches };
-	for (const [qui, manches] of Object.entries(ex.saisies))
+	let p = { ...partie(quoi, ...Object.keys(ex.entries)), rounds: ex.rounds };
+	for (const [qui, manches] of Object.entries(ex.entries))
 		for (const [m, champs] of Object.entries(manches))
 			for (const [c, v] of Object.entries(champs)) {
-				if (!p.feuille.champs.some((x) => x.id === c)) throw new Error(`Champ inconnu : ${c}`);
+				if (!p.sheet.fields.some((x) => x.id === c)) throw new Error(`Champ inconnu : ${c}`);
 				p = avec(p, [m === 'F' ? 'F' : Number(m), qui, c, v]);
 			}
 	return p;
@@ -53,9 +53,9 @@ export function partieExemple(quoi: string | Sheet, ex: Exemple): Match {
 export function jouerExemple(quoi: string | Sheet, ex: Exemple) {
 	const r = computeScores(partieExemple(quoi, ex));
 	return {
-		totaux: Object.fromEntries(r.participants.map((x) => [x.participant.id, x.total])),
-		gagnants: r.participants.filter((x) => x.winner).map((x) => x.participant.id),
-		manquants: r.emptyCells
+		totals: Object.fromEntries(r.participants.map((x) => [x.participant.id, x.total])),
+		winners: r.participants.filter((x) => x.winner).map((x) => x.participant.id),
+		missing: r.emptyCells
 	};
 }
 
