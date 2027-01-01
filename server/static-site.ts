@@ -1,7 +1,7 @@
 /** Serves the built site and the optional pack of images. */
 import { createReadStream, statSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { extname, join, normalize, sep } from 'node:path';
+import { extname, join, resolve, sep } from 'node:path';
 import type { Settings } from './config.ts';
 
 const VISUAL = /^\/visuels\/(visuels\.js|[a-z0-9-]+\.webp)$/;
@@ -37,24 +37,32 @@ function fileAt(path: string) {
 	}
 }
 
+/** The full path of `name` in `folder`, or `null` if it leads outside. `name` comes from the visitor. */
+function inside(folder: string, name: string): string | null {
+	const path = resolve(folder, `.${sep}${name}`);
+	if (!path.startsWith(folder + sep)) return null;
+	return path;
+}
+
 export function createStaticSite({ site, visuals, prefix, secure }: Pick<Settings, 'site' | 'visuals' | 'prefix' | 'secure'>) {
 	const common = commonHeaders(secure);
 
 	return (req: IncomingMessage, res: ServerResponse, path: string): void => {
 		if (req.method !== 'GET' && req.method !== 'HEAD') return void res.writeHead(405, common).end();
-		let target: string;
+		let name: string;
 		try {
-			target = normalize(join(site, decodeURIComponent(path)));
+			name = decodeURIComponent(path);
 		} catch {
 			return void res.writeHead(400, common).end();
 		}
-		if ((target !== site && !target.startsWith(site + sep)) || target.includes('\0'))
-			return void res.writeHead(404, common).end();
+		const page = inside(site, `${name}/index.html`);
+		let target = path.endsWith('/') ? page : inside(site, name);
+		if (!target || !page || name.includes('\0')) return void res.writeHead(404, common).end();
 		let status = 200;
 		const image = VISUAL.exec(path)?.[1];
-		if (image && fileAt(join(visuals, image))) target = join(visuals, image);
-		if (path.endsWith('/')) target = join(target, 'index.html');
-		else if (!fileAt(target) && fileAt(join(target, 'index.html')))
+		const visual = image ? inside(visuals, image) : null;
+		if (visual && fileAt(visual)) target = visual;
+		if (!path.endsWith('/') && !fileAt(target) && fileAt(page))
 			return void res.writeHead(308, { ...common, Location: `${prefix}${path}/${/\?.*/.exec(req.url ?? '')?.[0] ?? ''}` }).end();
 		if (!fileAt(target)) {
 			status = 404;
