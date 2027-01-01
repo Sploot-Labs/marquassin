@@ -68,6 +68,63 @@ test('les doigts forment des groupes', async ({ page }) => {
 	await axe(page);
 });
 
+/** Note chaque vibration demandée, dans l'ordre. */
+async function noterVibrations(page: Page) {
+	await page.addInitScript(() => {
+		const notes: unknown[] = [];
+		Object.assign(window, { notes });
+		navigator.vibrate = (motif) => (notes.push(motif), true);
+	});
+	return () => page.evaluate(() => (window as unknown as { notes: (number | number[])[] }).notes);
+}
+const BATTEMENT = [18, 50, 28];
+
+test('le téléphone vibre avec le tirage du premier joueur', async ({ page }) => {
+	const notes = await noterVibrations(page);
+	await page.goto('tirage/');
+	const m = await mains(page);
+	await m.poser(0);
+	await m.poser(0, 1);
+	await expect.poll(async () => (await notes()).some((n) => Array.isArray(n))).toBe(true);
+	/* Un doigt levé coupe le battement. */
+	await m.lever(1);
+	await expect(message(page)).toHaveText('Il en faut au moins deux');
+	expect((await notes()).at(-1)).toBe(0);
+	await m.poser(0, 1);
+	await expect(message(page)).toHaveText('À toi de commencer !', { timeout: 12_000 });
+	const tout = await notes();
+	expect(tout.at(-1)).toEqual([40, 50, 400]);
+	expect(tout.filter((n) => n === 35).length).toBeGreaterThanOrEqual(3);
+	/* Après le dernier battement, les coups de la lumière se renforcent. */
+	const coups = tout.slice(tout.findLastIndex((n) => Array.isArray(n) && n.length === 3 && n[0] === 18) + 1, -1) as number[];
+	expect(coups.length).toBeGreaterThan(5);
+	expect(coups).toEqual([...coups].sort((a, b) => a - b));
+	expect(coups.at(-1)).toBe(45);
+});
+
+test('le téléphone vibre une fois par groupe', async ({ page }) => {
+	const notes = await noterVibrations(page);
+	await page.goto('tirage/');
+	await page.getByRole('radio', { name: '3 groupes' }).check();
+	const m = await mains(page);
+	await m.poser(0, 1, 2, 3);
+	await expect(message(page)).toHaveText('Les groupes sont faits', { timeout: 12_000 });
+	const tout = await notes();
+	expect(tout).toContainEqual(BATTEMENT);
+	expect(tout).toContain(45);
+	expect(tout.at(-1)).toEqual([90, 90, 90, 90, 90]);
+});
+
+test('sans animation, seuls la pose et le résultat vibrent', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	const notes = await noterVibrations(page);
+	await page.goto('tirage/');
+	const m = await mains(page);
+	await m.poser(0, 1);
+	await expect(message(page)).toHaveText('À toi de commencer !', { timeout: 12_000 });
+	expect((await notes()).filter((n) => n !== 0)).toEqual([35, 35, [40, 50, 400]]);
+});
+
 test('le téléphone lâche les doigts : la page explique', async ({ page }) => {
 	await page.goto('tirage/');
 	const m = await mains(page);
