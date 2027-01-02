@@ -1,0 +1,116 @@
+{
+	"format": 2,
+	"id": "azul",
+	"version": 1,
+	"name": "Azul",
+	"keywords": [
+		"tuiles",
+		"carreaux",
+		"faïence",
+		"azulejos",
+		"mosaïque",
+		"michael kiesling",
+		"plan b",
+		"next move"
+	],
+	"symbol": "grid",
+	"theme": "mosaic",
+	"players": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"tieBreaks": [
+		{
+			"label": "Lignes horizontales complètes",
+			"value": "lignes",
+			"direction": "highest"
+		}
+	],
+	"fields": [
+		{
+			"id": "piste",
+			"label": "Points sur la piste",
+			"help": "Votre score au moment où la partie s'arrête, avant les bonus",
+			"type": "number",
+			"min": 0,
+			"max": 300
+		},
+		{
+			"id": "lignes",
+			"label": "Lignes complètes",
+			"unit": "une ligne",
+			"help": "2 points par ligne horizontale de 5 tuiles sur votre mur",
+			"type": "counter",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "colonnes",
+			"label": "Colonnes complètes",
+			"unit": "une colonne",
+			"help": "7 points par colonne de 5 tuiles sur votre mur",
+			"type": "counter",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "couleurs",
+			"label": "Couleurs complètes",
+			"unit": "une couleur",
+			"help": "10 points par couleur dont les 5 tuiles sont sur votre mur",
+			"type": "counter",
+			"min": 0,
+			"max": 5
+		}
+	],
+	"computations": [
+		{
+			"id": "bonus",
+			"label": "Bonus de fin de partie",
+			"value": {
+				"sum": [
+					{
+						"product": [
+							2,
+							"lignes"
+						]
+					},
+					{
+						"product": [
+							7,
+							"colonnes"
+						]
+					},
+					{
+						"product": [
+							10,
+							"couleurs"
+						]
+					}
+				]
+			}
+		}
+	],
+	"score": {
+		"sum": [
+			"piste",
+			"bonus"
+		]
+	},
+	"source": {
+		"title": "Règle d'Azul, version française, Plan B Games, 2023, pages 4 et 5",
+		"url": "https://cdn.svc.asmodee.net/production-nextmove/uploads/2024/04/FR-Azul-Rules-Low-res.pdf",
+		"checkedOn": "2027-01-02",
+		"note": "Livret officiel. Il ne chiffre pas de partie complète : les exemples sont inventés. Les autres jeux de la gamme (Vitraux de Sintra, Pavillon d'été, Jardin de la reine) se comptent autrement."
+	},
+	"notes": [
+		"Pendant la partie, les points se marquent sur la piste de votre plateau. Cette feuille ajoute les bonus de la fin.",
+		"Une tuile posée seule vaut 1 point. Sinon, comptez les tuiles reliées en ligne, puis celles reliées en colonne, la nouvelle comprise à chaque fois.",
+		"Les tuiles de la ligne Plancher font perdre des points à chaque manche, sans jamais descendre sous 0.",
+		"Égalité : le plus de lignes horizontales complètes l'emporte, puis la victoire est partagée.",
+		"Le côté gris du plateau se compte de la même façon."
+	]
+}

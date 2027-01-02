@@ -1,0 +1,121 @@
+[
+	{
+		"name": "inventé : A pose sa dernière lettre et gagne celles de B",
+		"rounds": 3,
+		"entries": {
+			"A": {
+				"0": {
+					"mots": 24
+				},
+				"1": {
+					"mots": 32,
+					"scrabble": true
+				},
+				"2": {
+					"mots": 12
+				},
+				"F": {
+					"fini": true,
+					"reste": 0
+				}
+			},
+			"B": {
+				"0": {
+					"mots": 40
+				},
+				"1": {
+					"mots": 0
+				},
+				"2": {
+					"mots": 70
+				},
+				"F": {
+					"reste": 9
+				}
+			}
+		},
+		"totals": {
+			"A": 127,
+			"B": 101
+		},
+		"winners": [
+			"A"
+		]
+	},
+	{
+		"name": "inventé : partie bloquée, chacun perd ses lettres",
+		"rounds": 2,
+		"entries": {
+			"A": {
+				"0": {
+					"mots": 30
+				},
+				"1": {
+					"mots": 18
+				},
+				"F": {
+					"reste": 10
+				}
+			},
+			"B": {
+				"0": {
+					"mots": 22
+				},
+				"1": {
+					"mots": 21
+				},
+				"F": {
+					"reste": 1
+				}
+			}
+		},
+		"totals": {
+			"A": 38,
+			"B": 42
+		},
+		"winners": [
+			"B"
+		]
+	},
+	{
+		"name": "inventé : à trois, qui finit prend les lettres des deux autres",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"mots": 50
+				},
+				"F": {
+					"reste": 8
+				}
+			},
+			"B": {
+				"0": {
+					"mots": 45
+				},
+				"F": {
+					"reste": 3
+				}
+			},
+			"C": {
+				"0": {
+					"mots": 31
+				},
+				"F": {
+					"fini": true,
+					"reste": 0
+				}
+			}
+		},
+		"totals": {
+			"A": 42,
+			"B": 42,
+			"C": 42
+		},
+		"winners": [
+			"A",
+			"B",
+			"C"
+		]
+	}
+]

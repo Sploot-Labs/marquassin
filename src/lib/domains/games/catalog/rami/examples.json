@@ -1,0 +1,76 @@
+[
+	{
+		"name": "exemple de la règle, quatre personnes",
+		"rounds": 1,
+		"entries": {
+			"Joueur 1": {
+				"0": {
+					"main": 30
+				}
+			},
+			"Joueur 2": {
+				"0": {
+					"main": 25
+				}
+			},
+			"Joueur 3": {
+				"0": {
+					"main": 31
+				}
+			},
+			"Joueur 4": {
+				"0": {
+					"termine": true
+				}
+			}
+		},
+		"totals": {
+			"Joueur 1": 30,
+			"Joueur 2": 25,
+			"Joueur 3": 31,
+			"Joueur 4": 0
+		},
+		"winners": [
+			"Joueur 4"
+		]
+	},
+	{
+		"name": "inventé : rami sec, puis quelqu'un n'a rien posé",
+		"rounds": 2,
+		"entries": {
+			"A": {
+				"0": {
+					"sec": true
+				},
+				"1": {
+					"main": 47,
+					"rien": true
+				}
+			},
+			"B": {
+				"0": {
+					"main": 60
+				},
+				"1": {
+					"termine": true
+				}
+			},
+			"C": {
+				"0": {
+					"rien": true
+				},
+				"1": {
+					"main": 12
+				}
+			}
+		},
+		"totals": {
+			"A": 100,
+			"B": 200,
+			"C": 212
+		},
+		"winners": [
+			"A"
+		]
+	}
+]

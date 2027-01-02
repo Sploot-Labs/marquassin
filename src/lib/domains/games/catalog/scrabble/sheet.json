@@ -1,0 +1,99 @@
+{
+	"format": 2,
+	"id": "scrabble",
+	"version": 1,
+	"name": "Scrabble",
+	"keywords": [
+		"lettres",
+		"mots",
+		"mattel",
+		"hasbro",
+		"dictionnaire",
+		"mots croisés",
+		"classique"
+	],
+	"symbol": "grid",
+	"theme": "parlour",
+	"players": {
+		"min": 2,
+		"max": 4
+	},
+	"mode": "individual",
+	"rounds": null,
+	"roundName": "Tour",
+	"winner": "highest",
+	"fields": [
+		{
+			"id": "mots",
+			"label": "Points des mots",
+			"help": "Tous les mots formés à ce tour, cases de couleur comprises, sans la prime de 50. 0 si vous passez ou changez des lettres",
+			"type": "number",
+			"min": 0,
+			"max": 2000
+		},
+		{
+			"id": "scrabble",
+			"label": "Scrabble",
+			"help": "Vos sept lettres posées d'un coup, 50 points",
+			"type": "check",
+			"points": 50
+		},
+		{
+			"id": "fini",
+			"label": "A posé toutes ses lettres",
+			"help": "Le sac est vide et vous n'avez plus de lettre : vous gagnez la valeur de celles des autres. Personne si la partie est bloquée",
+			"section": "Fin de la partie",
+			"scope": "match",
+			"type": "check",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "reste",
+			"label": "Lettres restantes",
+			"help": "Valeur des lettres de votre chevalet, 0 si vous n'en avez plus. Un joker vaut 0",
+			"section": "Fin de la partie",
+			"scope": "match",
+			"type": "number",
+			"min": 0,
+			"max": 70
+		}
+	],
+	"score": {
+		"sum": [
+			"mots",
+			"scrabble"
+		]
+	},
+	"final": {
+		"if": {
+			"compare": [
+				"fini",
+				"=",
+				1
+			]
+		},
+		"then": {
+			"others": {
+				"operation": "sum",
+				"value": "reste"
+			}
+		},
+		"else": {
+			"negate": "reste"
+		}
+	},
+	"source": {
+		"title": "Règlement international du Scrabble classique, FISF, 2025/2026, articles 4.1.2 et 7",
+		"url": "https://fisf.net/documents/R%C3%A8glement_international_du%20Scrabble_classique.pdf",
+		"checkedOn": "2027-01-02",
+		"note": "Règlement de la fédération francophone, écrit pour deux et applicable à trois ou quatre selon elle. La notice de Mattel n'a pas été trouvée. Les exemples sont inventés."
+	},
+	"notes": [
+		"Une lettre posée sur une case de couleur compte dans chaque mot qu'elle forme à ce tour. La case ne sert plus ensuite.",
+		"Quand quelqu'un a posé sa dernière lettre et que le sac est vide, chacun perd la valeur de ses lettres et cette personne gagne le total des autres.",
+		"Si plus personne ne peut jouer, chacun perd la valeur de ses lettres et personne ne les gagne.",
+		"Le Scrabble duplicate, où tout le monde joue le même tirage, se compte autrement.",
+		"Égalité : la victoire est partagée."
+	]
+}

@@ -1,0 +1,125 @@
+{
+	"format": 2,
+	"id": "rami",
+	"version": 1,
+	"name": "Rami",
+	"keywords": [
+		"cartes",
+		"rummy",
+		"rami 51",
+		"brelan",
+		"tierce",
+		"joker",
+		"54 cartes",
+		"traditionnel",
+		"classique"
+	],
+	"symbol": "cards",
+	"theme": "table",
+	"players": {
+		"min": 2,
+		"max": 5
+	},
+	"mode": "individual",
+	"rounds": null,
+	"endThreshold": 500,
+	"winner": "lowest",
+	"fields": [
+		{
+			"id": "termine",
+			"label": "A terminé la manche",
+			"help": "Plus aucune carte en main, 0 point",
+			"type": "check",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "sec",
+			"label": "Rami sec",
+			"help": "Cette personne a fini alors que personne d'autre n'avait rien posé : 200 points pour chacun des autres",
+			"type": "check",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "main",
+			"label": "Cartes restées en main",
+			"help": "De 2 à 10 leur valeur, figures 10, as 11, joker 20",
+			"type": "number",
+			"min": 0,
+			"max": 300,
+			"shortcuts": [
+				10,
+				11,
+				20
+			],
+			"optional": true
+		},
+		{
+			"id": "rien",
+			"label": "N'a rien posé",
+			"help": "100 points, quelles que soient les cartes en main",
+			"type": "check",
+			"points": 100
+		}
+	],
+	"score": {
+		"if": {
+			"or": [
+				{
+					"compare": [
+						"termine",
+						"=",
+						1
+					]
+				},
+				{
+					"compare": [
+						"sec",
+						"=",
+						1
+					]
+				}
+			]
+		},
+		"then": 0,
+		"else": {
+			"if": {
+				"compare": [
+					{
+						"others": {
+							"operation": "max",
+							"value": "sec"
+						}
+					},
+					"=",
+					1
+				]
+			},
+			"then": 200,
+			"else": {
+				"if": {
+					"compare": [
+						"rien",
+						">",
+						0
+					]
+				},
+				"then": 100,
+				"else": "main"
+			}
+		}
+	},
+	"source": {
+		"title": "Règle du rami, Règles du Jeu.net",
+		"url": "https://www.regles-du-jeu.net/les-regles-du-rami/",
+		"checkedOn": "2027-01-02",
+		"note": "Jeu traditionnel, sans livret d'éditeur : les habitudes changent d'une table à l'autre. La valeur des cartes a été recoupée avec la page du rami 51 du même site et, sauf pour le joker, avec une autre règle publiée. Les 100 et 200 points ne viennent que de cette page."
+	},
+	"notes": [
+		"La partie s'arrête à la fin de la manche où quelqu'un atteint 500 points, et le plus petit total gagne. Pour jouer en 1000, continuez à ajouter des manches.",
+		"Au rami 51, comptez seulement les cartes en main. Après un rami sec, la règle consultée double la main des autres : notez le double dans « Cartes restées en main », sans cocher « Rami sec ».",
+		"L'as en main vaut 11 points ici. Certaines tables le comptent 1, et le joker 25 : notez alors votre propre total.",
+		"Égalité : la victoire est partagée."
+	]
+}

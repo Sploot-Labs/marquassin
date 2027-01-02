@@ -1,0 +1,88 @@
+[
+	{
+		"name": "inventé : les trois bonus",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"piste": 48,
+					"lignes": 2,
+					"colonnes": 1,
+					"couleurs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 61,
+					"lignes": 1
+				}
+			}
+		},
+		"totals": {
+			"A": 69,
+			"B": 63
+		},
+		"winners": [
+			"A"
+		]
+	},
+	{
+		"name": "inventé : égalité, le plus de lignes complètes gagne",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"piste": 40,
+					"lignes": 0,
+					"colonnes": 2
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 50,
+					"lignes": 2
+				}
+			},
+			"C": {
+				"0": {
+					"piste": 0
+				}
+			}
+		},
+		"totals": {
+			"A": 54,
+			"B": 54,
+			"C": 0
+		},
+		"winners": [
+			"B"
+		]
+	},
+	{
+		"name": "inventé : victoire partagée",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"piste": 30,
+					"lignes": 1,
+					"couleurs": 1
+				}
+			},
+			"B": {
+				"0": {
+					"piste": 40,
+					"lignes": 1
+				}
+			}
+		},
+		"totals": {
+			"A": 42,
+			"B": 42
+		},
+		"winners": [
+			"A",
+			"B"
+		]
+	}
+]

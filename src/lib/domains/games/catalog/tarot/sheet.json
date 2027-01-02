@@ -1,0 +1,392 @@
+{
+	"format": 2,
+	"id": "tarot",
+	"version": 1,
+	"name": "Tarot",
+	"keywords": [
+		"tarot français",
+		"cartes",
+		"plis",
+		"atouts",
+		"bouts",
+		"oudlers",
+		"garde",
+		"chien",
+		"petit au bout",
+		"78 cartes",
+		"traditionnel",
+		"classique"
+	],
+	"symbol": "cards",
+	"theme": "parlour",
+	"players": {
+		"min": 3,
+		"max": 5
+	},
+	"mode": "individual",
+	"rounds": null,
+	"roundName": "Donne",
+	"winner": "highest",
+	"fields": [
+		{
+			"id": "preneur",
+			"label": "Preneur",
+			"help": "La personne qui joue le contrat. Elle seule remplit les lignes du dessous",
+			"type": "check",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "appele",
+			"label": "Partenaire appelé",
+			"help": "À cinq seulement : qui a le roi appelé. Personne si le preneur joue seul",
+			"type": "check",
+			"points": 1,
+			"exclusive": true
+		},
+		{
+			"id": "contrat",
+			"label": "Contrat",
+			"type": "choice",
+			"optional": true,
+			"section": "La donne du preneur",
+			"options": [
+				{
+					"value": 1,
+					"label": "Prise"
+				},
+				{
+					"value": 2,
+					"label": "Garde"
+				},
+				{
+					"value": 4,
+					"label": "Garde sans"
+				},
+				{
+					"value": 6,
+					"label": "Garde contre"
+				}
+			]
+		},
+		{
+			"id": "bouts",
+			"label": "Bouts",
+			"help": "Le 21, le petit et l'excuse gagnés par l'attaque",
+			"type": "choice",
+			"optional": true,
+			"section": "La donne du preneur",
+			"options": [
+				{
+					"value": 0,
+					"label": "0"
+				},
+				{
+					"value": 1,
+					"label": "1"
+				},
+				{
+					"value": 2,
+					"label": "2"
+				},
+				{
+					"value": 3,
+					"label": "3"
+				}
+			]
+		},
+		{
+			"id": "points",
+			"label": "Points des plis",
+			"help": "Ceux de l'attaque, sur 91. Un demi-point va au camp qui gagne",
+			"type": "number",
+			"min": 0,
+			"max": 91,
+			"optional": true,
+			"section": "La donne du preneur"
+		},
+		{
+			"id": "petit",
+			"label": "Petit au bout",
+			"help": "Le petit dans le dernier pli, pour le camp qui gagne ce pli",
+			"type": "choice",
+			"optional": true,
+			"section": "Primes",
+			"options": [
+				{
+					"value": 1,
+					"label": "Attaque"
+				},
+				{
+					"value": -1,
+					"label": "Défense"
+				}
+			]
+		},
+		{
+			"id": "poignee",
+			"label": "Poignées",
+			"help": "Simple 20, double 30, triple 40, quel que soit le camp qui la montre",
+			"type": "number",
+			"min": 0,
+			"max": 120,
+			"shortcuts": [
+				20,
+				30,
+				40
+			],
+			"optional": true,
+			"section": "Primes"
+		},
+		{
+			"id": "chelem",
+			"label": "Chelem",
+			"help": "Tous les plis",
+			"type": "choice",
+			"optional": true,
+			"section": "Primes",
+			"options": [
+				{
+					"value": 400,
+					"label": "Annoncé, réussi"
+				},
+				{
+					"value": 200,
+					"label": "Réussi sans annonce"
+				},
+				{
+					"value": -200,
+					"label": "Annoncé et raté, ou subi"
+				}
+			]
+		}
+	],
+	"computations": [
+		{
+			"id": "ecart",
+			"label": "Écart avec le contrat",
+			"value": {
+				"difference": [
+					"points",
+					{
+						"table": {
+							"value": "bouts",
+							"points": [
+								56,
+								51,
+								41,
+								36
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "interne-contrat",
+			"label": "Contrat compté",
+			"value": {
+				"product": [
+					"contrat",
+					{
+						"if": {
+							"compare": [
+								"ecart",
+								">=",
+								0
+							]
+						},
+						"then": {
+							"sum": [
+								"ecart",
+								25
+							]
+						},
+						"else": {
+							"difference": [
+								"ecart",
+								25
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "donne",
+			"label": "Valeur de la donne",
+			"value": {
+				"if": {
+					"and": [
+						{
+							"compare": [
+								"preneur",
+								"=",
+								1
+							]
+						},
+						{
+							"compare": [
+								"interne-contrat",
+								"!=",
+								0
+							]
+						}
+					]
+				},
+				"then": {
+					"sum": [
+						"interne-contrat",
+						{
+							"if": {
+								"compare": [
+									"ecart",
+									">=",
+									0
+								]
+							},
+							"then": {
+								"ifEmpty": [
+									"poignee",
+									0
+								]
+							},
+							"else": {
+								"negate": {
+									"ifEmpty": [
+										"poignee",
+										0
+									]
+								}
+							}
+						},
+						{
+							"product": [
+								10,
+								"contrat",
+								{
+									"ifEmpty": [
+										"petit",
+										0
+									]
+								}
+							]
+						},
+						{
+							"ifEmpty": [
+								"chelem",
+								0
+							]
+						}
+					]
+				},
+				"else": {
+					"quotient": [
+						0,
+						0
+					]
+				}
+			}
+		},
+		{
+			"id": "interne-adverse",
+			"label": "Donne du preneur",
+			"value": {
+				"others": {
+					"operation": "max",
+					"value": "donne"
+				}
+			}
+		}
+	],
+	"score": {
+		"if": {
+			"compare": [
+				"preneur",
+				"=",
+				1
+			]
+		},
+		"then": {
+			"product": [
+				"donne",
+				{
+					"if": {
+						"and": [
+							{
+								"compare": [
+									{
+										"playerCount": true
+									},
+									"=",
+									5
+								]
+							},
+							{
+								"compare": [
+									{
+										"others": {
+											"operation": "max",
+											"value": "appele"
+										}
+									},
+									"=",
+									1
+								]
+							}
+						]
+					},
+					"then": 2,
+					"else": {
+						"difference": [
+							{
+								"playerCount": true
+							},
+							1
+						]
+					}
+				}
+			]
+		},
+		"else": {
+			"if": {
+				"and": [
+					{
+						"compare": [
+							{
+								"playerCount": true
+							},
+							"=",
+							5
+						]
+					},
+					{
+						"compare": [
+							"appele",
+							"=",
+							1
+						]
+					}
+				]
+			},
+			"then": "interne-adverse",
+			"else": {
+				"negate": "interne-adverse"
+			}
+		}
+	},
+	"source": {
+		"title": "Règlement officiel du tarot en donnes libres, Fédération Française de Tarot, pages 5 à 12",
+		"url": "https://fftarot.fr/assets/documents/ReglementFFT_DonnesLibres.pdf",
+		"checkedOn": "2027-01-02",
+		"note": "Les cinq donnes chiffrées du règlement servent d'exemples. Celles à trois et à cinq sont inventées d'après ses règles de partage."
+	},
+	"notes": [
+		"L'attaque doit faire 56 points sans bout, 51 avec un, 41 avec deux, 36 avec trois.",
+		"La donne vaut 25 points plus l'écart, multipliés par 1 pour une prise, 2 pour une garde, 4 pour une garde sans, 6 pour une garde contre. Le petit au bout vaut 10, multiplié de la même façon. Les poignées et le chelem ne sont pas multipliés.",
+		"Chaque défenseur gagne ou perd cette valeur, le preneur l'encaisse ou la paie pour chacun d'eux. À cinq, le preneur en prend les deux tiers et son partenaire un tiers.",
+		"Une poignée simple, double ou triple demande 10, 13 ou 15 atouts à quatre, 13, 15 ou 18 à trois, 8, 10 ou 13 à cinq. La prime va au camp qui gagne la donne. S'il y en a deux, additionnez-les.",
+		"Le total de chaque donne est nul : des scores négatifs sont normaux.",
+		"Si tout le monde passe, redistribuez sans rien noter."
+	]
+}

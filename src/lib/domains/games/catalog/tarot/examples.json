@@ -1,0 +1,128 @@
+[
+	{
+		"name": "les cinq donnes du règlement de la FFT, feuille de marque complète",
+		"rounds": 5,
+		"entries": {
+			"Nord": {
+				"3": {
+					"preneur": true,
+					"contrat": 2,
+					"bouts": 2,
+					"points": 52,
+					"poignee": 20
+				}
+			},
+			"Sud": {
+				"2": {
+					"preneur": true,
+					"contrat": 1,
+					"bouts": 2,
+					"points": 34,
+					"poignee": 20,
+					"petit": 1
+				},
+				"4": {
+					"preneur": true,
+					"contrat": 2,
+					"bouts": 2,
+					"points": 87,
+					"poignee": 20,
+					"petit": 1,
+					"chelem": 400
+				}
+			},
+			"Est": {
+				"0": {
+					"preneur": true,
+					"contrat": 2,
+					"bouts": 2,
+					"points": 49,
+					"poignee": 20,
+					"petit": 1
+				}
+			},
+			"Ouest": {
+				"1": {
+					"preneur": true,
+					"contrat": 4,
+					"bouts": 2,
+					"points": 45,
+					"petit": -1
+				}
+			}
+		},
+		"totals": {
+			"Nord": -446,
+			"Sud": 1346,
+			"Est": -390,
+			"Ouest": -510
+		},
+		"winners": [
+			"Sud"
+		]
+	},
+	{
+		"name": "inventé : à trois, le preneur compte double",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"contrat": 1,
+					"bouts": 1,
+					"points": 50
+				}
+			},
+			"B": {},
+			"C": {}
+		},
+		"totals": {
+			"A": -52,
+			"B": 26,
+			"C": 26
+		},
+		"winners": [
+			"B",
+			"C"
+		]
+	},
+	{
+		"name": "inventé : à cinq, avec un partenaire puis seul contre quatre",
+		"rounds": 2,
+		"entries": {
+			"A": {
+				"0": {
+					"preneur": true,
+					"contrat": 2,
+					"bouts": 3,
+					"points": 41
+				}
+			},
+			"B": {
+				"0": {
+					"appele": true
+				}
+			},
+			"C": {
+				"1": {
+					"preneur": true,
+					"contrat": 1,
+					"bouts": 0,
+					"points": 56
+				}
+			},
+			"D": {},
+			"E": {}
+		},
+		"totals": {
+			"A": 95,
+			"B": 35,
+			"C": 40,
+			"D": -85,
+			"E": -85
+		},
+		"winners": [
+			"A"
+		]
+	}
+]
