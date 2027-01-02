@@ -14,9 +14,10 @@
 	} = $props();
 
 	const players = $derived(results.participants.filter((x) => !x.participant.removed));
+	const longest = $derived(Math.max(...players.map((x) => (x.total === null ? 0 : formatNumber(x.total).length))));
 </script>
 
-<ul class="rack" aria-label="Choisir un joueur">
+<ul class={['rack', { long: longest > 3 }]} aria-label="Choisir un joueur">
 	{#each players as x (x.participant.id)}
 		{const here = $derived(x.participant.id === activeId)}
 		<li>
@@ -50,9 +51,12 @@
 		font-weight: 750;
 		text-align: right;
 	}
-	/* « −102 » fits on one line, with four players on a small phone. */
 	.rack .digits {
 		white-space: nowrap;
+	}
+	/* « −106 » or « 1 746 », at tarot: fewer plates on a row. */
+	.long {
+		grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
 	}
 	.rack :global(.token) {
 		font-size: 0.8125rem;

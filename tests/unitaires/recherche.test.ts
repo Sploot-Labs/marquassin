@@ -10,6 +10,8 @@ it.each([
 	['pixis', 'Pixies'],
 	['sky joe', 'Skyjo'],
 	['catane', 'Catan'],
+	['rami', 'Rami'],
+	['tarot', 'Tarot'],
 	['carcasonne', 'Carcassonne'],
 	['aventurier', 'Les Aventuriers du Rail Europe'],
 	['loup garou', 'Loup-Garou pour une nuit']
@@ -17,5 +19,5 @@ it.each([
 
 it('sans recherche, garde tout dans l’ordre', () => expect(search(catalogue, '  ')).toEqual(catalogue));
 it('garde les autres jeux trouvés après le plus proche', () => expect(noms('wonders')).toEqual(expect.arrayContaining(['7 Wonders (édition 2020)', '7 Wonders Architects', '7 Wonders Duel', 'World Wonders'])));
-it.each(['azul', 'tarot', 'rami', 'scrabble'])('ne propose rien d’approchant pour un jeu absent : %s', (q) => expect(noms(q)).toEqual([]));
+it.each(['backgammon', 'mikado', 'pictionary', 'trivial'])('ne propose rien d’approchant pour un jeu absent : %s', (q) => expect(noms(q)).toEqual([]));
 it('un nom approchant écarte les éditeurs approchants', () => expect(noms('pixis')).toEqual(['Pixies']));

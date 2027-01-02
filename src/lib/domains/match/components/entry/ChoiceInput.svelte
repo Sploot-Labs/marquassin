@@ -37,6 +37,10 @@
 		gap: 0.75rem;
 		padding-right: 3.25rem;
 	}
+	/* « Vider » comes down to this line. */
+	.hint {
+		padding-right: 3.25rem;
+	}
 	.corner {
 		position: absolute;
 		top: -0.2rem;
