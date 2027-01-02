@@ -68,3 +68,15 @@ test('the images already seen stay apart from the versions of the app', async ({
 	await expect(page.locator('.games img').first()).toHaveAttribute('src', /-couverture\./);
 	await expect.poll(() => page.locator('.games img').first().evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
 });
+
+test('no icon is empty', async ({ page }) => {
+	const empty = () => page.evaluate(() => [...document.querySelectorAll('svg path:not([d]), svg path[d=""]')].map((x) => x.closest('a, button, li')?.textContent?.trim() || 'icon'));
+	for (const path of ['', 'plus/', 'joueurs/', 'historique/', 'statistiques/', 'reglages/', 'compte/', 'groupes/', 'feuilles/', 'feuilles/creer/', 'demander/', 'imprimer/?jeu=skyjo', 'tirage/', 'nouvelle/?jeu=wingspan']) {
+		await page.goto(path);
+		await expect(page.locator('h1').first()).toBeAttached();
+		await page.waitForTimeout(200);
+		expect(await empty(), path || 'accueil').toEqual([]);
+	}
+	await demarrer(page, 'wingspan', ['Zoé', 'Max']);
+	expect(await empty(), 'partie').toEqual([]);
+});

@@ -9,7 +9,7 @@
 
 <span class={['token', { large }]} data-color={color}>
 	<svg viewBox="-6 -6 76 76" aria-hidden="true" focusable="false"><use href="{drawings}#{avatarOf(symbol)}" /></svg>
-	{#if app.colorBlind}<span class="sign"><Icon name={COLOR_SYMBOLS[color] ?? 'rond'} size={0.7} /></span>{/if}
+	{#if app.colorBlind}<span class="sign"><Icon name={COLOR_SYMBOLS[color] ?? 'circle'} size={0.7} /></span>{/if}
 </span>
 
 <style>
