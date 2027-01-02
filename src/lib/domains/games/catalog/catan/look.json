@@ -1,0 +1,25 @@
+{
+	"title": "Qui règne sur l'île ?",
+	"fields": {
+		"colonies": {
+			"icon": "house",
+			"tint": "orange"
+		},
+		"villes": {
+			"icon": "building",
+			"tint": "blue"
+		},
+		"cartes": {
+			"icon": "card",
+			"tint": "purple"
+		},
+		"route": {
+			"icon": "hexagon",
+			"tint": "green"
+		},
+		"armee": {
+			"icon": "sword",
+			"tint": "red"
+		}
+	}
+}

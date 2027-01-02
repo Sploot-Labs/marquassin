@@ -1,0 +1,110 @@
+[
+	{
+		"name": "inventé : victoire à 10 points avec la route la plus longue",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"colonies": 2,
+					"villes": 3,
+					"route": true
+				}
+			},
+			"B": {
+				"0": {
+					"colonies": 3,
+					"villes": 1,
+					"cartes": 1,
+					"armee": true
+				}
+			},
+			"C": {
+				"0": {
+					"colonies": 4,
+					"villes": 1
+				}
+			}
+		},
+		"totals": {
+			"A": 10,
+			"B": 8,
+			"C": 6
+		},
+		"winners": [
+			"A"
+		]
+	},
+	{
+		"name": "inventé : victoire grâce aux cartes cachées, sans route la plus longue",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"colonies": 5,
+					"villes": 1
+				}
+			},
+			"B": {
+				"0": {
+					"colonies": 1,
+					"villes": 2,
+					"cartes": 3,
+					"armee": true
+				}
+			},
+			"C": {
+				"0": {
+					"colonies": 2
+				}
+			},
+			"D": {
+				"0": {
+					"colonies": 3,
+					"villes": 2
+				}
+			}
+		},
+		"totals": {
+			"A": 7,
+			"B": 10,
+			"C": 2,
+			"D": 7
+		},
+		"winners": [
+			"B"
+		]
+	},
+	{
+		"name": "inventé : 11 points, les deux fiches prises au dernier tour",
+		"rounds": 1,
+		"entries": {
+			"A": {
+				"0": {
+					"colonies": 1,
+					"villes": 3,
+					"route": true,
+					"armee": true
+				}
+			},
+			"B": {
+				"0": {
+					"colonies": 5,
+					"villes": 2
+				}
+			},
+			"C": {
+				"0": {
+					"villes": 4
+				}
+			}
+		},
+		"totals": {
+			"A": 11,
+			"B": 9,
+			"C": 8
+		},
+		"winners": [
+			"A"
+		]
+	}
+]
