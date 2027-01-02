@@ -64,6 +64,7 @@ export const isFreeSheet = (id: string): boolean => id.startsWith('feuille-libre
 export function readGames(folder = CATALOG): GameFolder[] {
 	const problems: string[] = [];
 	const games: GameFolder[] = [];
+	const names = new Map<string, string>();
 	/* Names that start with a dot belong to the system, such as .DS_Store. */
 	const visible = (name: string) => !name.startsWith('.');
 	const entries = readdirSync(folder, { withFileTypes: true }).filter((e) => visible(e.name));
@@ -94,6 +95,9 @@ export function readGames(folder = CATALOG): GameFolder[] {
 			if (!read.ok) wrong.push(read.message);
 			else {
 				const sheet = read.value;
+				const name = sheet.name.toLowerCase();
+				if (names.has(name)) wrong.push(`même nom que ${names.get(name)}`);
+				else names.set(name, id);
 				if (sheet.id !== id) wrong.push(`l'identifiant de la feuille est ${sheet.id}`);
 				if (!sheet.source && !isFreeSheet(id)) wrong.push('source absente');
 				if (sheet.theme && !Object.hasOwn(themes, sheet.theme)) wrong.push('ambiance inconnue');

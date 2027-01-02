@@ -1,8 +1,10 @@
-import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { CATALOG, readGames, writeIfChanged } from '../../scripts/games.ts';
+import { REPLACED } from '../../src/lib/domains/games/model/replaced.ts';
+import { loadGame } from '../../src/lib/domains/games/services/catalog.ts';
 
 let folder: string;
 beforeEach(() => {
@@ -29,6 +31,7 @@ describe('one folder per game', () => {
 	it.each<[string, () => void, RegExp]>([
 		['a missing sheet', () => rmSync(join(folder, 'skyjo/sheet.json')), /skyjo : sheet\.json manque/],
 		['a missing example', () => rmSync(join(folder, 'skyjo/examples.json')), /skyjo : examples\.json manque/],
+		['two games with the same name', () => change('skyjo/sheet.json', (d) => (d.name = 'PIXIES')), /skyjo : même nom que pixies/],
 		['an empty list of examples', () => writeFileSync(join(folder, 'skyjo/examples.json'), '[]'), /skyjo : aucun exemple/],
 		['a game without its look', () => rmSync(join(folder, 'skyjo/look.json')), /skyjo : look\.json manque/],
 		['a file nobody reads', () => writeFileSync(join(folder, 'skyjo/box.jsn'), '{}'), /skyjo : box\.jsn inconnu/],
@@ -71,4 +74,9 @@ it('leaves a file alone when nothing changed, so that commands can run together'
 	expect(statSync(f).mtimeMs).toBe(before);
 	writeIfChanged(f, 'b');
 	expect(readFileSync(f, 'utf8')).toBe('b');
+});
+
+it.each(Object.entries(REPLACED))('%s, now %s, still opens from an old link or an old match', async (old, id) => {
+	expect(existsSync(join(CATALOG, old))).toBe(false);
+	expect((await loadGame(old))?.id).toBe(id);
 });

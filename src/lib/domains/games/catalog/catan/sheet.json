@@ -1,0 +1,103 @@
+{
+	"format": 2,
+	"id": "catan",
+	"version": 1,
+	"name": "Catan",
+	"keywords": [
+		"catane",
+		"les colons de catane",
+		"colons",
+		"klaus teuber",
+		"kosmos",
+		"asmodee",
+		"routes",
+		"mouton",
+		"commerce"
+	],
+	"symbol": "house",
+	"theme": "meadow",
+	"players": {
+		"min": 3,
+		"max": 4
+	},
+	"mode": "individual",
+	"rounds": 1,
+	"winner": "highest",
+	"fields": [
+		{
+			"id": "colonies",
+			"label": "Colonies",
+			"unit": "une colonie",
+			"help": "1 point chacune. Une colonie devenue ville ne compte plus ici",
+			"type": "counter",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "villes",
+			"label": "Villes",
+			"unit": "une ville",
+			"help": "2 points chacune",
+			"type": "counter",
+			"min": 0,
+			"max": 4
+		},
+		{
+			"id": "cartes",
+			"label": "Cartes Point de victoire",
+			"unit": "une carte",
+			"help": "1 point chacune. Dévoilez celles que vous gardiez cachées",
+			"type": "counter",
+			"min": 0,
+			"max": 5
+		},
+		{
+			"id": "route",
+			"label": "Route la plus longue",
+			"help": "2 points pour qui détient la fiche. Il faut au moins 5 routes qui se suivent",
+			"type": "check",
+			"points": 2,
+			"exclusive": true
+		},
+		{
+			"id": "armee",
+			"label": "Armée la plus puissante",
+			"help": "2 points pour qui détient la fiche. Il faut au moins 3 chevaliers joués",
+			"type": "check",
+			"points": 2,
+			"exclusive": true
+		}
+	],
+	"computations": [
+		{
+			"id": "points-villes",
+			"label": "Points des villes",
+			"value": {
+				"product": [
+					2,
+					"villes"
+				]
+			}
+		}
+	],
+	"score": {
+		"sum": [
+			"colonies",
+			"points-villes",
+			"cartes",
+			"route",
+			"armee"
+		]
+	},
+	"source": {
+		"title": "Catan, règle française du jeu de base, pages 2 à 5",
+		"url": "https://www.play-in.com/pdf/rules_games/catan_regles_fr.pdf",
+		"checkedOn": "2027-01-02",
+		"note": "Copie du livret hébergée par une boutique, comparée à la règle anglaise de 2015 publiée par catan.com. Le livret ne chiffre pas de décompte complet : les exemples sont inventés. Les extensions et l'édition remaniée récente n'ont pas été vérifiées."
+	},
+	"notes": [
+		"La partie s'arrête dès qu'une personne atteint 10 points pendant son propre tour : elle a gagné.",
+		"Une personne qui atteint 10 points pendant le tour d'une autre doit attendre le sien pour gagner. Si deux totaux sont égaux à la fin, c'est celle dont c'était le tour qui l'emporte : l'application, elle, affiche une égalité.",
+		"Si personne ne détient une fiche, laissez la ligne vide."
+	]
+}
