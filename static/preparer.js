@@ -46,6 +46,12 @@
 			h.dataset.mood = localStorage.getItem('mood') || 'table';
 			var j = localStorage.getItem('game');
 			if (j) h.dataset.game = j;
+			var c = localStorage.getItem('colors');
+			if (j && c && c.indexOf("[data-game='" + j + "']") === 0) {
+				var couleurs = new CSSStyleSheet();
+				couleurs.replaceSync(c);
+				document.adoptedStyleSheets = [couleurs];
+			}
 		}
 		/* Une feuille libre n'a pas de vidéo de règles : aucune place à garder. */
 		if (/\/nouvelle\/?$/.test(location.pathname) && /^(feuille-libre|$)/.test(new URLSearchParams(location.search).get('jeu') || ''))
@@ -104,7 +110,7 @@
 		});
 		var feuille = new CSSStyleSheet();
 		feuille.replaceSync('@supports (color:light-dark(#000,#fff)){' + css.join('') + '}');
-		document.adoptedStyleSheets = [feuille];
+		document.adoptedStyleSheets = [].concat(Array.from(document.adoptedStyleSheets), feuille);
 
 		var charger = function (id, sorte) {
 			if (jeux.indexOf(id) >= 0) new Image().src = dossier + id + '-' + sorte + '.webp';

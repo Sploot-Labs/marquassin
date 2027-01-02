@@ -1,5 +1,7 @@
 /**
- * Writes src/lib/generated/themes.css and emblems.svg from the themes and the emblem of each game.
+ * Writes src/lib/generated/themes.css, colors.json and emblems.svg from the themes and the emblem of each game.
+ * The home page shows every game: themes.css only has what a thumbnail needs. The other colours of a box
+ * go to colors.json, then to the file of the game.
  * With a pack of images in visuels, also writes visuels/visuels.js.
  * Too low a contrast stops the build: WCAG 1.4.3 and 1.4.11.
  */
@@ -158,19 +160,19 @@ for (const [id, a] of Object.entries(ambiances)) {
 	css += `${pour(":root[data-theme='dark']")} {\n\tcolor-scheme: dark;\n${bloc(sombre)}}\n`;
 }
 /* Les couleurs du jeu passent devant celles de son ambiance, dans les deux thèmes. */
+const boites: Record<string, string> = {};
 for (const [id, u] of Object.entries(univers)) {
 	const s = `[data-game='${id}']`.repeat(3);
-	css += `${s} {\n\t--slate: ${u.slate};\n\t--slate-2: ${eclaircir(u.slate)};\n\t--frame: ${u.accent};\n\t--vivid: ${vif(u.accent, u.slate)};\n}\n`;
-	if (!u.box) continue;
-	const j = habiller(u.box);
+	const j = u.box && habiller(u.box);
+	const { slate, frame } = j?.light ?? { slate: u.slate, frame: u.accent };
+	css += `${s} {\n\t--slate: ${slate};\n\t--slate-2: ${eclaircir(slate!)};\n\t--frame: ${frame};\n\t--vivid: ${vif(frame!, slate!)};\n}\n`;
+	if (!j) continue;
 	for (const c of [j.light, j.dark]) c.vivid = vif(c.frame!, c.slate!);
 	for (const theme of ['light', 'dark'] as const) verifier(id, theme, { ...base[theme], ...j[theme] });
-	const couleurs = Object.keys(j.light).map((k) => {
-		const [x, y] = [j.light[k]!, j.dark[k]!];
-		return `\t--${k}: ${x === y ? x : `light-dark(${x}, ${y})`};\n`;
-	});
-	/* Sans light-dark(), le jeu garde les couleurs de son ambiance. */
-	css += `@supports (color: light-dark(#000, #fff)) {\n${s} {\n${couleurs.join('')}}\n}\n`;
+	boites[id] = Object.keys(j.light)
+		.filter((k) => !['slate', 'slate-2', 'frame', 'vivid'].includes(k))
+		.map((k) => `--${k}:${j.light[k] === j.dark[k] ? j.light[k] : `light-dark(${j.light[k]},${j.dark[k]})`}`)
+		.join(';');
 }
 if (defauts.length) {
 	console.error(defauts.join('\n'));
@@ -182,6 +184,7 @@ if (!preparer.includes(`var(--slate) ${100 - IMAGE_ARDOISE * 100}%`) || !prepare
 	process.exit(1);
 }
 writeIfChanged(join(GENERATED, 'themes.css'), css);
+writeIfChanged(join(GENERATED, 'colors.json'), JSON.stringify(boites, null, '\t') + '\n');
 /* Un fichier d'images plutôt que du code : la page l'affiche sans l'attendre. La première forme hérite de fill. */
 writeIfChanged(
 	join(GENERATED, 'emblems.svg'),

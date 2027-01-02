@@ -1,5 +1,5 @@
 /** Writes the light index of the library, and one module per game, from the folders of the games. */
-import { existsSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { catalogEntry } from '../src/lib/domains/games/model/catalog-entry.ts';
 import { GENERATED, readGames, writeIfChanged } from './games.ts';
@@ -16,6 +16,8 @@ writeIfChanged(
 
 /* One module per game: one file to download, and one list of files instead of three. */
 const modules = join(GENERATED, 'games');
+/* Written by themes.ts, just before. */
+const colors = JSON.parse(readFileSync(join(GENERATED, 'colors.json'), 'utf8')) as Record<string, string>;
 for (const { id, look, box } of games) {
 	const from = `'../../domains/games/catalog/${id}/`;
 	const json = `.json' with { type: 'json' };\n`;
@@ -24,7 +26,8 @@ for (const { id, look, box } of games) {
 		HEADER +
 			`export { default as sheet } from ${from}sheet${json}` +
 			(look ? `export { default as look } from ${from}look${json}` : '') +
-			(box ? `import { mm, certain } from ${from}box${json}export const box = { mm, certain };\n` : '')
+			(box ? `import { mm, certain } from ${from}box${json}export const box = { mm, certain };\n` : '') +
+			(colors[id] ? `export const colors = ${JSON.stringify(colors[id])};\n` : '')
 	);
 }
 /* A game that was removed or renamed. */
