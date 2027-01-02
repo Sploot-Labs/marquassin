@@ -12,4 +12,6 @@ export interface GameFile {
 	sheet: Sheet;
 	look?: Look;
 	box?: Box;
+	/** Colours of the box, as CSS declarations. */
+	colors?: string;
 }

@@ -8,6 +8,8 @@ import { version } from '$app/env';
  */
 const PREFIX = 'marquassin-';
 const CACHE = PREFIX + version;
+/** The images already seen outlive the versions of the app: no second download, and still there offline. */
+const ARTWORK = `${PREFIX}artwork`;
 const root = new URL('./', self.location.href);
 const absolute = (path: string) => new URL(path.replace(/^\//, ''), root).href;
 
@@ -31,7 +33,7 @@ self.addEventListener('activate', (e) => {
 	e.waitUntil(
 		(async () => {
 			/* The previous version stays: a tab still open may need it. */
-			const old = (await caches.keys()).filter((c) => /^(marquassin|ardoise)-/.test(c) && c !== CACHE);
+			const old = (await caches.keys()).filter((c) => /^(marquassin|ardoise)-/.test(c) && c !== CACHE && c !== ARTWORK);
 			await Promise.all(old.slice(0, -1).map((c) => caches.delete(c)));
 			await self.clients.claim();
 		})()
@@ -57,11 +59,14 @@ self.addEventListener('fetch', (e) => {
 
 /** Returns the kept copy at once, and replaces it for the next visit. */
 async function serveArtwork(request: Request, url: URL): Promise<{ response: Response; refresh: Promise<unknown> }> {
-	const cache = await caches.open(CACHE);
+	const cache = await caches.open(ARTWORK);
 	const bare = url.origin + url.pathname;
-	const found = await cache.match(bare);
+	/* Before the first update, the images are in the cache of a version. */
+	const found = (await cache.match(bare)) ?? (await caches.match(bare));
 	const refresh = fetch(request).then(async (r) => {
 		if (r.ok) await cache.put(bare, r.clone());
+		/* Removed from the pack: the phone forgets it too. */
+		else if (r.status === 404) await cache.delete(bare);
 		return r;
 	});
 	if (!found) return { response: await refresh, refresh };

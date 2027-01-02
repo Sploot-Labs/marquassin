@@ -1,7 +1,8 @@
 /** Serves the built site and the optional pack of images. */
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, readFileSync, statSync } from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import type { Settings } from './config.ts';
 
 const VISUAL = /^\/visuels\/(visuels\.js|[a-z0-9-]+\.webp)$/;
@@ -46,6 +47,8 @@ function inside(folder: string, name: string): string | null {
 
 export function createStaticSite({ site, visuals, prefix, secure }: Pick<Settings, 'site' | 'visuals' | 'prefix' | 'secure'>) {
 	const common = commonHeaders(secure);
+	/** The list of the pack, compressed once per version: unlike the site, the pack is not built. */
+	let list = { etag: '', body: Buffer.alloc(0) };
 
 	return (req: IncomingMessage, res: ServerResponse, path: string): void => {
 		if (req.method !== 'GET' && req.method !== 'HEAD') return void res.writeHead(405, common).end();
@@ -76,17 +79,20 @@ export function createStaticSite({ site, visuals, prefix, secure }: Pick<Setting
 		const sent = encoding ? `${target}.${encoding === 'gzip' ? 'gz' : encoding}` : target;
 		const s = fileAt(sent)!;
 		const etag = `W/"${s.size.toString(36)}-${Math.trunc(s.mtimeMs).toString(36)}"`;
+		const zipped = target === visual && target.endsWith('.js') && accepted.includes('gzip');
+		if (zipped && list.etag !== etag) list = { etag, body: gzipSync(readFileSync(target)) };
 		const headers: Record<string, string | number> = {
 			...common,
 			'Content-Type': TYPES[extname(target)] ?? 'application/octet-stream',
 			'Cache-Control': path.includes('/immutable/') ? 'public, max-age=31536000, immutable' : 'no-cache',
 			ETag: etag,
 			Vary: 'Accept-Encoding',
-			...(encoding ? { 'Content-Encoding': encoding } : {})
+			...(encoding || zipped ? { 'Content-Encoding': encoding ?? 'gzip' } : {})
 		};
 		if (status === 200 && req.headers['if-none-match'] === etag) return void res.writeHead(304, headers).end();
-		res.writeHead(status, { ...headers, 'Content-Length': s.size });
+		res.writeHead(status, { ...headers, 'Content-Length': zipped ? list.body.length : s.size });
 		if (req.method === 'HEAD') return void res.end();
+		if (zipped) return void res.end(list.body);
 		createReadStream(sent).on('error', () => res.destroy()).pipe(res);
 	};
 }

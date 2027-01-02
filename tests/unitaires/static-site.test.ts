@@ -14,7 +14,7 @@ beforeAll(async () => {
 	for (const d of ['site/joueurs', 'site-prive', 'visuels']) mkdirSync(join(folder, d), { recursive: true });
 	for (const [f, text] of [
 		['site/index.html', 'accueil'], ['site/404.html', 'introuvable'], ['site/app.js', 'script'], ['site/app.js.br', 'compresse'],
-		['site/joueurs/index.html', 'joueurs'], ['secret.txt', 'SECRET'], ['site-prive/index.html', 'SECRET'], ['visuels/secret.txt', 'SECRET'], ['visuels/skyjo.webp', 'image']
+		['site/joueurs/index.html', 'joueurs'], ['secret.txt', 'SECRET'], ['site-prive/index.html', 'SECRET'], ['visuels/secret.txt', 'SECRET'], ['visuels/skyjo.webp', 'image'], ['visuels/visuels.js', 'liste']
 	] as const)
 		writeFileSync(join(folder, f), text);
 	const serve = createStaticSite({ site, visuals: join(folder, 'visuels'), prefix: '', secure: false });
@@ -43,6 +43,15 @@ it.each([
 it('a folder without its slash redirects, and a compressed copy is preferred', async () => {
 	expect(await get('/joueurs?a=1')).toMatchObject({ status: 308, location: '/joueurs/?a=1' });
 	expect((await get('/app.js', { 'Accept-Encoding': 'br' })).body).toBe('compresse');
+});
+it('the list of the pack is compressed, and follows its changes', async () => {
+	const address = `http://localhost:${(server.address() as AddressInfo).port}/visuels/visuels.js`;
+	const first = await fetch(address);
+	expect(first.headers.get('content-encoding')).toBe('gzip');
+	expect(await first.text()).toBe('liste');
+	writeFileSync(join(folder, 'visuels/visuels.js'), 'liste plus longue');
+	expect(await (await fetch(address)).text()).toBe('liste plus longue');
+	expect((await get('/visuels/visuels.js')).body).toBe('liste plus longue');
 });
 it.each([
 	'/../secret.txt', '/..%2fsecret.txt', '/%2e%2e/secret.txt', '/..%5csecret.txt', '/joueurs/../../secret.txt', '/../site-prive/', '/../site-prive', '/..%2fsite-prive%2f',

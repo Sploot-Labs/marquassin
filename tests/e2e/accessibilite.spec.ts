@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { catalogue } from '../../src/lib/generated/catalogue.ts';
 import { demarrer, sansDebordement, suivant, total } from './aides.ts';
 
 async function controler(page: Page, ou: string) {
@@ -82,7 +83,7 @@ for (const colorScheme of ['light', 'dark'] as const)
 /** Avance avec Tab jusqu'à l'élément voulu, et vérifie que le focus se voit. */
 async function atteindre(page: Page, nom: string | RegExp) {
 	/* Deux arrêts par jeu sur l'accueil : la limite suit la taille du catalogue. */
-	const limite = 100 + 2 * (await page.locator('a[href], button, input, select').count());
+	const limite = 200 + 2 * catalogue.length;
 	for (let i = 0; i < limite; i++) {
 		await page.keyboard.press('Tab');
 		const f = await page.evaluate(() => {

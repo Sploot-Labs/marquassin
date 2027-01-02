@@ -15,6 +15,8 @@ Image.MAX_IMAGE_PIXELS = 80_000_000
 racine = Path(__file__).resolve().parent.parent
 sortie = racine / 'visuels'
 jeux = racine / 'src/lib/domains/games/catalog'
+# Les couleurs d'une fiche, et leur nom dans emblem.json.
+BOITE = {'sombre': 'dark', 'accent': 'accent', 'fond': 'background'}
 
 
 def embleme(jeu):
@@ -77,10 +79,11 @@ def preparer(dossier):
         taille = list(lo.size)
     c = f['couleurs']
     visuel = {'sombre': c['sombre'], 'accent': c['accent'], 'fond': c['fond'], 'logo': taille, 'clair': (f.get('logo') or {}).get('clair', True)}
-    if f.get('credit'):
+    # L'application affiche le crédit exigé par une licence, {texte, url}. Un simple texte reste dans les sources.
+    if isinstance(f.get('credit'), dict):
         visuel['credit'] = f['credit']
     couverture(jeu, visuel)
-    return jeu, visuel, {k: f.get(k) for k in ('edition', 'logo', 'fond', 'style', 'reserve') if f.get(k)}
+    return jeu, visuel, {k: f.get(k) for k in ('edition', 'logo', 'fond', 'style', 'reserve', 'credit') if f.get(k)}
 
 
 if __name__ == '__main__':
@@ -89,7 +92,7 @@ if __name__ == '__main__':
     pack = json.loads(p_pack.read_text('utf8')) if p_pack.exists() else {}
     if len(sys.argv) < 2:
         with Pool(6) as pool:
-            pool.starmap(couverture, [(j, {**embleme(j)['boite'], **v}) for j, v in pack.items()])
+            pool.starmap(couverture, [(j, {**{k: embleme(j)['box'][cle] for k, cle in BOITE.items()}, **v}) for j, v in pack.items()])
         sys.exit()
     p_sources = sortie / 'sources.json'
     sources = json.loads(p_sources.read_text('utf8')) if p_sources.exists() else {}
@@ -100,8 +103,8 @@ if __name__ == '__main__':
                 print(f'{jeu} : sans illustration, ignoré')
                 continue
             entree = embleme(jeu)
-            entree['boite'] = {k: visuel[k] for k in ('sombre', 'accent', 'fond')}
-            pack[jeu] = {k: v for k, v in visuel.items() if k not in entree['boite']}
+            entree['box'] = {cle: visuel[k] for k, cle in BOITE.items()}
+            pack[jeu] = {k: v for k, v in visuel.items() if k not in BOITE}
             sources[jeu] = source
             (jeux / jeu / 'emblem.json').write_text(json.dumps(entree, ensure_ascii=False, indent='\t') + '\n', 'utf8', newline='\n')
     p_pack.write_text('{\n' + ',\n'.join(f'\t{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}' for k, v in pack.items()) + '\n}\n', 'utf8', newline='\n')

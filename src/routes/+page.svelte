@@ -24,6 +24,14 @@
 	let query = $state('');
 	let shownCount = $state(0);
 	let sort = $state<'tous' | 'favorites' | 'recents'>('tous');
+	/**
+	 * The page is written with the first games only, and receives the others once it is usable.
+	 * Reloaded, or coming from another screen, it has them all at once: it goes back to where it was.
+	 */
+	const FIRST = 24;
+	const firstVisit = () =>
+		document.querySelector('.games') && (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type === 'navigate';
+	let limit = $state(typeof document === 'undefined' || firstVisit() ? FIRST : Infinity);
 
 	const ongoing = $derived(matches.filter((p) => p.status === 'in-progress'));
 	const last = $derived(matches.find((p) => p.status === 'finished'));
@@ -45,6 +53,22 @@
 			: list;
 	});
 
+	const visible = $derived(query.trim() || shownCount || sort !== 'tous' ? games : games.slice(0, limit));
+
+	function showTheOthers() {
+		if (limit === Infinity) return;
+		/* Safari has no idle callback. */
+		const idle = 'requestIdleCallback' in window;
+		let timer = 0;
+		const later = (run: () => void) => (timer = idle ? requestIdleCallback(run, { timeout: 1000 }) : Number(setTimeout(run, 50)));
+		const more = () => {
+			limit = limit + 60 < games.length ? limit + 60 : Infinity;
+			if (limit !== Infinity) later(more);
+		};
+		later(more);
+		return () => (idle ? cancelIdleCallback(timer) : clearTimeout(timer));
+	}
+
 	async function load() {
 		const store = await app.store();
 		const [p, f] = await Promise.all([store.list('match'), store.list('sheet')]);
@@ -58,6 +82,27 @@
 		localSetting('home', skeleton);
 		document.documentElement.dataset.home = skeleton;
 	}
+	onMount(showTheOthers);
+	/* A reload puts the page back in its place before the list is complete: this does it again after. */
+	onMount(() => {
+		const PLACE = 'library-place';
+		const remember = () => {
+			try {
+				sessionStorage.setItem(PLACE, String(scrollY));
+			} catch {
+				/* Storage blocked: a reload starts from the top of the list. */
+			}
+		};
+		try {
+			const place = Number(sessionStorage.getItem(PLACE));
+			sessionStorage.removeItem(PLACE);
+			if (limit === Infinity && place > scrollY) scrollTo(0, place);
+		} catch {
+			/* Same. */
+		}
+		addEventListener('pagehide', remember);
+		return () => removeEventListener('pagehide', remember);
+	});
 	onMount(() => {
 		load().catch(console.error);
 		return onDocumentChange(() => void load());
@@ -154,8 +199,9 @@
 		</div>
 		<p class="sr" role="status">{games.length} {games.length > 1 ? 'jeux affichés' : 'jeu affiché'}</p>
 		{#if games.length}
-			<ul class="games">
-				{#each games as game (game.id)}<GameRow {game} />{/each}
+			<!-- With a keyboard, the next game must be there before the focus gets to the end. -->
+			<ul class="games" onfocusin={() => (limit = Infinity)}>
+				{#each visible as game (game.id)}<GameRow {game} />{/each}
 			</ul>
 		{:else}
 			<div class="paper stack tight">
