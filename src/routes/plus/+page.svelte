@@ -5,14 +5,14 @@
 	const matches = [
 		['Pour jouer', [
 			['/feuilles', 'Mes feuilles', 'Créer le décompte d\'un jeu qui manque', 'pencil'],
-			['/demander', 'Demander un jeu', 'Pour qu\'il rejoigne la bibliothèque', 'enveloppe'],
-			['/tirage', 'Tirer au sort', 'Un premier joueur, ou des groupes', 'de'],
-			['/imprimer', 'Imprimer', 'Des feuilles vierges à la taille de la boîte', 'imprimer']
+			['/demander', 'Demander un jeu', 'Pour qu\'il rejoigne la bibliothèque', 'envelope'],
+			['/tirage', 'Tirer au sort', 'Un premier joueur, ou des groupes', 'die'],
+			['/imprimer', 'Imprimer', 'Des feuilles vierges à la taille de la boîte', 'print']
 		]],
 		['Vous et l\'application', [
-			['/reglages', 'Réglages', 'Thème, écran allumé, sauvegarde', 'reglages'],
+			['/reglages', 'Réglages', 'Thème, écran allumé, sauvegarde', 'settings'],
 			['/compte', 'Compte', 'Facultatif, pour plusieurs appareils', 'account'],
-			['/groupes', 'Famille et amis', 'Groupes et classements', 'equipe']
+			['/groupes', 'Famille et amis', 'Groupes et classements', 'team']
 		]]
 	] as const;
 </script>

@@ -71,7 +71,7 @@
 
 <script lang="ts">
 	let { name, size = 1.5 }: { name: string; size?: number } = $props();
-	const d = $derived(commands[name] ?? playerSymbols[name] ?? symbols[name] ?? commands.crayon);
+	const d = $derived(commands[name] ?? playerSymbols[name] ?? symbols[name] ?? commands.pencil);
 </script>
 
 <svg
